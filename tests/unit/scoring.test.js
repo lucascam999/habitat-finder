@@ -268,21 +268,34 @@ test('targetsFromScore gives the walk-log target shape', async () => {
   assert.deepEqual(targetsFromScore(score), [{ speciesId: 'test-frog', group: 'frogs', presence: 0.9, p2: 0.5, exposure: 0.4 }]);
 });
 
-test('site score: snakes count more than frogs, travel and track cut it, never over 10', async () => {
-  const { siteScore, searchHours } = await import('../../src/scoring/site.js');
-  const sp = (id, today, best) => ({ speciesId: id, today, bestDay: best, presenceBasis: 'record' });
-  const mk = (groups) => ({ groups: Object.fromEntries(Object.entries(groups).map(([id, [t, b, list]]) => [id, { id, today: t, bestDay: b, species: list || [] }])), vetoes: [] });
+test('site score: rare species, diversity and snakes count; one common species cannot carry it', async () => {
+  const { siteScore, searchHours, worthOf } = await import('../../src/scoring/site.js');
+  const speciesById = new Map([
+    ['common-frog', { id: 'common-frog', taxon: 'frog' }],
+    ['rare-frog', { id: 'rare-frog', taxon: 'frog' }],
+    ['frog-b', { id: 'frog-b', taxon: 'frog' }],
+    ['frog-c', { id: 'frog-c', taxon: 'frog' }],
+    ['snake', { id: 'snake', taxon: 'snake' }]
+  ]);
+  const profiles = new Map([
+    ['common-frog', { share: 0.05 }], ['rare-frog', { share: 0.002 }], ['frog-b', { share: 0.01 }], ['frog-c', { share: 0.01 }], ['snake', { share: 0.003 }]
+  ]);
+  const sp = (id, today, best = today) => ({ speciesId: id, today, bestDay: best, presenceBasis: 'record' });
+  const mk = (groups) => ({ groups: Object.fromEntries(Object.entries(groups).map(([id, list]) => [id, { id, species: list }])), vetoes: [] });
   const spot = { difficulty: { level: 'easy' } };
-  const frogNight = siteScore(mk({ frogs: [0.9, 0.95] }), { spot });
-  const snakeNight = siteScore(mk({ snakes: [0.2, 0.25] }), { spot });
-  assert.ok(snakeNight.value > frogNight.value, 'a good snake night beats a good frog night');
-  const starred = siteScore(mk({ snakes: [0.2, 0.25, [sp('test-snake', 0.1, 0.15)]] }), { spot, starred: ['test-snake'] });
-  assert.ok(starred.value > snakeNight.value, 'a starred target adds');
-  const far = siteScore(mk({ snakes: [0.2, 0.25] }), { spot, km: 30 });
-  assert.ok(far.value < snakeNight.value, 'a long drive leaves less search time');
+  const opts = { spot, speciesById, profiles };
+  const common = siteScore(mk({ frogs: [sp('common-frog', 0.99)] }), opts);
+  assert.ok(common.ten < 1.5, `a sure common frog scores low (${common.ten})`);
+  const rare = siteScore(mk({ frogs: [sp('rare-frog', 0.3)] }), opts);
+  assert.ok(rare.value > common.value, 'a rarer frog at lower odds beats a sure common frog');
+  const diverse = siteScore(mk({ frogs: [sp('rare-frog', 0.3), sp('frog-b', 0.5), sp('frog-c', 0.5)] }), opts);
+  assert.ok(diverse.value > rare.value, 'more species, higher score');
+  const snake = siteScore(mk({ snakes: [sp('snake', 0.3)] }), opts);
+  assert.ok(snake.value > rare.value * 2, 'a snake counts far more than a frog at the same odds');
+  assert.ok(worthOf(speciesById.get('snake'), profiles.get('snake'), 'dusk') < worthOf(speciesById.get('snake'), profiles.get('snake'), 'snakes'));
+  const far = siteScore(mk({ snakes: [sp('snake', 0.3)] }), { ...opts, km: 30 });
+  assert.ok(far.value < snake.value, 'a long drive leaves less search time');
   assert.ok(searchHours(0, 'hard').hours < searchHours(0, 'easy').hours);
-  const perfect = siteScore(mk({ snakes: [1, 1, [sp('t', 1, 1)]], geckos: [1, 1], frogs: [1, 1], dusk: [1, 1] }), { spot, starred: ['t'] });
-  assert.equal(perfect.ten, 10);
-  const nothing = siteScore(mk({}), { spot });
-  assert.equal(nothing.value, 0, 'no chance, no score, however close');
+  assert.equal(siteScore(mk({}), opts).value, 0, 'no chance, no score');
+  assert.ok(siteScore(mk({ snakes: [sp('snake', 1)] }), opts).ten < 10, '10 is out of reach for one species');
 });
