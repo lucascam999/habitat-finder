@@ -132,7 +132,9 @@ export function renderIntel(root, data, ctx = {}) {
   }
   const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set() };
   let photosAsked = false;
-  const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
+  // A walk away from any app spot carries its own place name.
+  const placeNames = new Map((data['walk-logs'] || []).filter((l) => l.place).map((l) => [l.spotId, l.place.name]));
+  const spotName = (id) => data.spots.find((s) => s.id === id)?.name || placeNames.get(id) || id;
 
   // Targets are shared with the map's target picker through ctx when mounted
   // by main.js, so a star on either side shows on both.

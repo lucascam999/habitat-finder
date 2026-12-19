@@ -68,7 +68,9 @@ export function renderLog(root, data, ctx = {}) {
   const getScorer = ctx.getScorer || (() => null);
   const spots = new Map(data.spots.map((s) => [s.id, s]));
   const species = new Map(data.species.map((s) => [s.id, s]));
-  const spotName = (id) => spots.get(id)?.name || id;
+  // A walk away from any app spot carries its own place name.
+  const placeNames = new Map((data['walk-logs'] || []).filter((l) => l.place).map((l) => [l.spotId, l.place.name]));
+  const spotName = (id) => spots.get(id)?.name || placeNames.get(id) || id;
   const speciesName = (id) => species.get(id)?.commonName || id;
   const repoLogs = (data['walk-logs'] || []).map((l) => ({ ...l, origin: 'repo' }));
   let timer = null;
@@ -174,6 +176,7 @@ export function renderLog(root, data, ctx = {}) {
   function spotPicker(selected) {
     const select = el('select', { class: 'lg-input', 'aria-label': 'Spot' });
     const sorted = [...spots.values()].sort((a, b) => a.name.localeCompare(b.name));
+    if (!spots.has(selected) && placeNames.has(selected)) select.append(el('option', { value: selected, selected: true }, placeNames.get(selected)));
     for (const s of sorted) select.append(el('option', { value: s.id, selected: s.id === selected }, s.name));
     return select;
   }
@@ -244,6 +247,7 @@ export function renderLog(root, data, ctx = {}) {
     const base = i >= 0 ? logs[i] : { ...original, editsRepo: true };
     delete base.origin;
     const next = { ...base, spotId, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
+    if (spots.has(spotId)) delete next.place;
     if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
     if (notes) next.notes = notes; else delete next.notes;
     if (i >= 0) logs[i] = next; else logs.push(next);

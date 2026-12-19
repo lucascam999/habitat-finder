@@ -67,6 +67,7 @@ export function toSchemaRecord(log) {
     modelVersion: log.modelVersion || 'none',
     source: log.source || 'Logged in the Habitat Finder app'
   };
+  if (log.place) out.place = log.place;
   if (log.otherFinds) out.otherFinds = log.otherFinds;
   const weather = log.weatherNote || weatherLine(log.weather);
   if (weather) out.weatherNote = weather;

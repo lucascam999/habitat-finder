@@ -24,6 +24,17 @@
         "id": { "$ref": "#/$defs/id" },
         "date": { "type": "string", "format": "date" },
         "spotId": { "$ref": "#/$defs/id" },
+        "place": {
+          "description": "For a walk that is not at an app spot: a readable name and an area-level point (3 decimals at most). spotId then holds a made-up id for the place.",
+          "type": "object",
+          "required": ["name", "lat", "lng"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "lat": { "type": "number", "minimum": -44, "maximum": -10 },
+            "lng": { "type": "number", "minimum": 112, "maximum": 154 }
+          }
+        },
         "hours": { "type": "number", "minimum": 0.1, "maximum": 12 },
         "method": { "enum": ["walk", "cruise"] },
         "found": {

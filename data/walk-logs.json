@@ -2,6 +2,41 @@
   "schemaVersion": 1,
   "logs": [
     {
+      "id": "2026-11-14-acron-oval-garigal",
+      "date": "2026-11-14",
+      "spotId": "acron-oval-garigal",
+      "place": {
+        "name": "Acron Oval to Garigal (St Ives)",
+        "lat": -33.727,
+        "lng": 151.18
+      },
+      "hours": 2,
+      "method": "walk",
+      "found": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "how": "seen"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "how": "seen"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "how": "seen"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "how": "seen"
+        }
+      ],
+      "otherFinds": "Lots of yabbies, some carrying young",
+      "targets": [],
+      "modelVersion": "v2-2026-12-19",
+      "notes": "Logged from chat after the fact, so no model prediction was saved (targets empty) and it adds no calibration trials yet. Heard or seen was not stated: all set to seen, edit if needed. Lucas called the Leaf Green Tree Frog a Green Stream Frog (same species, Litoria phyllochroa). Walk length not logged; 2 hours assumed. Route was from Acron Oval down the Cascades Trail into Garigal NP. Red-crowned Toadlet is threatened: area level only.",
+      "source": "Lucas, project chat, 20 Dec 2026"
+    },
+    {
       "id": "2026-11-27-darri-track",
       "date": "2026-11-27",
       "spotId": "darri-track",
