@@ -2,7 +2,7 @@
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
-import { DEFAULT_FILTER, pickSpots } from './spot-filter.js';
+import { DEFAULT_FILTER, pickSpots, candidates } from './spot-filter.js';
 
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
 export const ZONE_MIN_ZOOM = 13;
@@ -83,7 +83,8 @@ export function tilesFor(bounds, z = TILE_ZOOM) {
  * Mount the map into `el`.
  * options: spots (verified spot records), habitatDir (default data/habitat),
  * onZoneTap(info | null), onSpotTap(spot), onPicked(list, filter),
- * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js).
+ * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js),
+ * scorer (from createScorer in scores.js; without it spots rank on habitat).
  * Returns a small controller.
  */
 export function mountMap(el, options = {}) {
@@ -226,9 +227,28 @@ export function mountMap(el, options = {}) {
     setFilter({ radiusKm: km });
   });
 
+  // Rank with tonight's scores once every candidate is scored; until then
+  // (or with no scorer) rank on habitat, and say which in data-ranking.
+  let ranking = 'habitat';
+  function rankNow() {
+    const scorer = options.scorer;
+    if (!scorer) return pickSpots(spots, filter);
+    const cands = candidates(spots, filter);
+    const values = scorer.values(cands, filter);
+    if (!values) {
+      const f = filter;
+      scorer.scoreAll(cands).then(() => { if (f === filter) drawSpots(); });
+      ranking = 'habitat';
+      return pickSpots(spots, filter);
+    }
+    ranking = 'tonight';
+    return pickSpots(spots, filter, (s) => values.get(s.id) ?? 0);
+  }
+
   function drawSpots() {
     markers.clearLayers();
-    picked = pickSpots(spots, filter);
+    picked = rankNow();
+    el.dataset.ranking = ranking;
     for (const p of picked) {
       const s = p.spot;
       const icon = L.divIcon({
@@ -251,7 +271,7 @@ export function mountMap(el, options = {}) {
       markers.addLayer(m);
     }
     el.dataset.spotCount = String(picked.length);
-    onPicked(picked, filter);
+    onPicked(picked, filter, ranking);
   }
 
   function setFilter(patch) {

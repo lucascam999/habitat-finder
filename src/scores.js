@@ -1,0 +1,84 @@
+// Live scores for the spots the map and Tonight need: tonight's weather and
+// local records, scored by src/scoring. Each spot is scored once per date and
+// page load, a few at a time. Display stays elsewhere: this only returns rows.
+import { scoreSpotLive, localDate } from './scoring/live.js';
+import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
+import { rankSpots } from './scoring/model.js';
+
+const CONCURRENCY = 4;
+
+/** Wrap fetch so identical URLs share one request. */
+function sharedFetch(fetcher) {
+  const cache = new Map();
+  return (url, init) => {
+    if (!cache.has(url)) cache.set(url, fetcher(url, init).then((r) => r.json()).then((body) => body, () => null));
+    return cache.get(url).then((body) => ({ ok: body !== null, json: async () => body }));
+  };
+}
+
+/**
+ * @param {object} data   Loaded datasets (needs scoring-model, activity-profiles, walk-logs, species).
+ * @param {object} [opts] { fetcher, date }
+ */
+export function createScorer(data, opts = {}) {
+  const date = opts.date || localDate();
+  const fetcher = sharedFetch(opts.fetcher || ((u, i) => fetch(u, i)));
+  const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
+  const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
+  let calibration = null;
+  try {
+    calibration = calibrate(trialsFromLogs(data['walk-logs'] || []));
+  } catch (err) {
+    console.warn('[habitat-finder] calibration skipped', err);
+  }
+  const rows = new Map(); // spot id -> { spot, score }
+  const pending = new Map(); // spot id -> promise
+
+  function scoreOne(spot) {
+    if (rows.has(spot.id)) return Promise.resolve(rows.get(spot.id));
+    if (!pending.has(spot.id)) {
+      pending.set(spot.id, scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher })
+        .then((score) => {
+          const row = { spot, score };
+          rows.set(spot.id, row);
+          return row;
+        })
+        .catch((err) => {
+          console.warn('[habitat-finder] score failed', spot.id, err);
+          return null;
+        })
+        .finally(() => pending.delete(spot.id)));
+    }
+    return pending.get(spot.id);
+  }
+
+  /** Score these spots (a few at a time). Resolves to their rows. */
+  async function scoreAll(spots) {
+    const queue = [...spots];
+    const out = [];
+    const worker = async () => {
+      while (queue.length) {
+        const row = await scoreOne(queue.shift());
+        if (row) out.push(row);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, queue.length) }, worker));
+    return out;
+  }
+
+  /**
+   * Ranking value per spot id for a map filter, from the scoring engine.
+   * Returns null until every given spot has a score.
+   */
+  function values(spots, filter) {
+    if (!spots.every((s) => rows.has(s.id))) return null;
+    const ranked = rankSpots(spots.map((s) => rows.get(s.id)), {
+      speciesId: filter.speciesId || undefined,
+      kind: filter.time === 'dusk' ? 'dusk' : 'night',
+      limit: Infinity
+    });
+    return new Map(ranked.map((r) => [r.spot.id, r.value]));
+  }
+
+  return { date, rows, scoreAll, values, groupModels, profiles, calibration };
+}

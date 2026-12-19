@@ -1,4 +1,5 @@
-import { loadAll } from './load.js';
+import { loadAll, dataDir } from './load.js';
+import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS } from './map.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER } from './spot-filter.js';
 import { searchPlaces } from './geocode.js';
@@ -93,6 +94,9 @@ function taskList(tasks) {
 let mapCtl = null;
 let picked = [];
 let currentFilter = DEFAULT_FILTER;
+let rankingText = 'ranked on habitat';
+// Live scores (weather and local records). Test fixtures stay offline.
+let scorer = null;
 
 function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
@@ -165,7 +169,7 @@ function showZone(info, data) {
     box.replaceChildren(
       el('div', { class: 'label' }, `Top ${f.top}: ${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`),
       picked.length ? list : el('div', { class: 'meta' }, `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
-      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ranked on habitat until tonight's scores arrive.`));
+      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ${rankingText}.`));
     return;
   }
   const near = mapCtl?.nearestSpot(info.latlng);
@@ -327,15 +331,18 @@ async function start() {
     }
   }
   try {
+    if (dataDir() === 'data') scorer = createScorer(data);
     mapCtl = mountMap(document.getElementById('map'), {
       spots: data.spots,
+      scorer,
       onZoneTap: (info) => {
         if (info && document.body.dataset.view !== 'map') showTab('map');
         if (info) setSheet('half');
         showZone(info, data);
       },
-      onPicked: (list, f) => {
+      onPicked: (list, f, ranking) => {
         picked = list;
+        rankingText = ranking === 'tonight' ? "ranked on tonight's chances" : scorer ? "ranked on habitat while tonight's chances load" : 'ranked on habitat';
         currentFilter = f;
         const place = document.getElementById('place-btn');
         if (place) place.textContent = placeLabel(f);

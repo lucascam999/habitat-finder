@@ -161,9 +161,16 @@ def fetch_svtm(raw):
             if len(data.get('features', [])) < 1000 and not data.get('exceededTransferLimit'):
                 break
             offset += 1000
+    def safe(c):
+        try:
+            one(c)
+        except Exception as e:  # the server sometimes fails one heavy cell: report it, keep going
+            print('failed cell', c, e, flush=True)
+            return c
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, cells))
+        failed = [c for c in pool.map(safe, cells) if c]
+    print('svtm failed cells', failed, flush=True)
 
 
 if __name__ == '__main__':

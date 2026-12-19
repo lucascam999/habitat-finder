@@ -18,6 +18,9 @@ test.beforeEach(async ({ page }, testInfo) => {
   // Map tiles come from outside hosts. Serve a blank tile so tests never need the network.
   await page.route(/basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  // Live scoring sources: empty answers, so tests never need the network.
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
+    route.fulfill({ contentType: 'application/json', body: '{}' }));
   testInfo.errors_ = errors;
   testInfo.warnings_ = warnings;
 });
