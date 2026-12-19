@@ -50,3 +50,21 @@ test('real spots: never more pins than asked, all within the radius', () => {
     for (const p of list) assert.ok(p.km <= 100);
   }
 });
+
+test('Snakes / Frogs toggle keeps only that taxon, at night and at dusk', async () => {
+  const { useSpecies } = await import('../../src/spot-filter.js');
+  useSpecies([
+    { id: 'a', taxon: 'frog' }, { id: 'b', taxon: 'frog' }, { id: 'c', taxon: 'lizard' },
+    { id: 'd', taxon: 'snake' }, { id: 'e', taxon: 'snake' }
+  ]);
+  try {
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs' })), ['frog-walk']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes' })), []);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', mode: 'cruise' })), ['cruise']);
+    // e is a made-up diurnal snake: a dusk target only.
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', time: 'dusk' })), ['dusk-only']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs', time: 'dusk' })), []);
+  } finally {
+    useSpecies([]);
+  }
+});

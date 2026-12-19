@@ -19,8 +19,10 @@ export const ZONES = {
 export const BASEMAPS = {
   dark: {
     label: 'Dark',
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    options: { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }
+    // OpenStreetMap's own tiles, darkened in CSS (.hf-dark-tiles). Carto's dark tiles
+    // now need an API key and showed a watermark on the live site (Lucas, 19 Dec 2026).
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    options: { maxZoom: 19, className: 'hf-dark-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }
   },
   topo: {
     label: 'Topo',
@@ -115,11 +117,10 @@ export function mountMap(el, options = {}) {
   setBasemap(options.basemap || 'dark');
 
   const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
-  const bushStyle = { stroke: false, fill: true, fillColor: cssVar('--bushland', '#2c4a33'), fillOpacity: 0.75 };
   const zoneStyle = (f) => ({ stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
 
-  // Public bushland as one flat green shape, shown zoomed out.
-  const bushland = L.geoJSON(null, { style: bushStyle, interactive: false });
+  // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
+  const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false });
   // Habitat zones, loaded tile by tile from zoom 13.
   const zones = L.geoJSON(null, { style: zoneStyle });
   const loaded = new Map();

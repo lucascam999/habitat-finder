@@ -31,6 +31,7 @@ export function createScorer(data, opts = {}) {
   } catch (err) {
     console.warn('[habitat-finder] calibration skipped', err);
   }
+  const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
   const rows = new Map(); // spot id -> { spot, score }
   const pending = new Map(); // spot id -> promise
 
@@ -72,6 +73,15 @@ export function createScorer(data, opts = {}) {
    */
   function values(spots, filter) {
     if (!spots.every((s) => rows.has(s.id))) return null;
+    const taxon = { snakes: 'snake', frogs: 'frog' }[filter.group];
+    if (taxon && !filter.speciesId) {
+      // Snakes or Frogs only: chance of any of that taxon's species in tonight's (or dusk's) groups.
+      const groups = filter.time === 'dusk' ? ['dusk'] : ['frogs', 'snakes', 'geckos'];
+      return new Map(spots.map((s) => {
+        const sp = groups.flatMap((g) => rows.get(s.id).score.groups[g]?.species || []).filter((x) => taxonOf.get(x.speciesId) === taxon);
+        return [s.id, 1 - sp.reduce((miss, x) => miss * (1 - x.today), 1)];
+      }));
+    }
     const ranked = rankSpots(spots.map((s) => rows.get(s.id)), {
       speciesId: filter.speciesId || undefined,
       kind: filter.time === 'dusk' ? 'dusk' : 'night',

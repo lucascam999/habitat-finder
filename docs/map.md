@@ -21,7 +21,7 @@ Keep raw downloads out of the repo. Only `data/habitat/` is committed.
 4. **Zones** come from `data/habitat-zones.json` (vegetation formation, with map unit overrides). Saline wetlands are left out, and open water counts only under 2 ha.
    Where the Sydney Metro map has no data (Berowra Valley, north of the Hawkesbury) the State Vegetation Type Map fills in.
 5. **Size**: touching pieces of the same zone and community are merged, edges are simplified to 4 m (well inside the 15 m keep-away), and specks under 150 m2 are dropped. About 23 MB in all, with the largest tile about 330 KB once gzipped.
-6. **Output**: `data/habitat/bushland.json` is the flat green shape shown below zoom 13. `data/habitat/zones/{x}_{y}.json` are web map tiles at zoom 12, loaded from zoom 13. `data/habitat/index.json` lists the tiles, the vegetation community names, and the sources with checked dates.
+6. **Output**: `data/habitat/bushland.json` is a lighter overview in the same 4 zone colours, shown below zoom 13 (merged, simplified, then clipped back to public land; `check.py` checks it too). `data/habitat/zones/{x}_{y}.json` are web map tiles at zoom 12, loaded from zoom 13. `data/habitat/index.json` lists the tiles, the vegetation community names, and the sources with checked dates.
 
 ## Sources
 
