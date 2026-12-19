@@ -1,0 +1,79 @@
+import { test, expect } from '@playwright/test';
+
+const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com|server\.arcgisonline/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
+  testInfo.errors_ = errors;
+});
+
+test.afterEach(async ({}, testInfo) => {
+  expect(testInfo.errors_, 'console and page errors').toEqual([]);
+});
+
+async function openLog(page) {
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => { localStorage.removeItem('hf.walkLogs.v1'); localStorage.removeItem('hf.activeWalk.v1'); });
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Log' }).click();
+  await expect(page.locator('#tab-log')).toBeVisible();
+}
+
+test('log shows the walks already in the data', async ({ page }) => {
+  await openLog(page);
+  await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(3);
+  await expect(page.locator('#tab-log [data-log-id="2026-11-27-darri-track"]')).toContainText('Broad-tailed Gecko');
+});
+
+test('live walk: tap species, survives a reload, finish saves it', async ({ page }) => {
+  await openLog(page);
+  await page.locator('#tab-log select').selectOption('darri-track');
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
+  await tile.click();
+  await expect(tile).toContainText('heard');
+  await tile.click();
+  await expect(tile).toContainText('seen');
+  await page.getByRole('button', { name: /One more Red-crowned Toadlet/ }).click();
+  await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('x2');
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Log' }).click();
+  await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('seen x2');
+  await page.getByRole('button', { name: 'Finish walk' }).click();
+  await expect(page.locator('#tab-log .lg-flash')).toContainText('1 find');
+  await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(4);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));
+  expect(stored[0].found).toEqual([expect.objectContaining({ speciesId: 'red-crowned-toadlet', how: 'seen', count: 2 })]);
+});
+
+test('past walk form validates, saves a blank night, and delete needs two taps', async ({ page }) => {
+  await openLog(page);
+  await page.getByRole('button', { name: 'or add a past walk' }).click();
+  await page.getByLabel('Hours').fill('20');
+  await page.getByRole('button', { name: 'Save walk' }).click();
+  await expect(page.locator('#tab-log .lg-error')).toContainText('between 0.25 and 12');
+  await page.getByLabel('Hours').fill('1.5');
+  await page.getByRole('button', { name: 'Save walk' }).click();
+  const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' });
+  await expect(card).toContainText('Blank night');
+  const del = card.getByRole('button', { name: /Delete walk/ });
+  await del.click();
+  await expect(card).toHaveCount(1);
+  await del.click();
+  await expect(card).toHaveCount(0);
+});
+
+test('CSV export downloads every walk', async ({ page }) => {
+  await openLog(page);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export CSV' }).click()]);
+  const text = await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString());
+  expect(text.split('\n')[0]).toContain('date,spot,method');
+  expect(text.trim().split('\n')).toHaveLength(4);
+});

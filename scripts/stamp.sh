@@ -6,7 +6,7 @@
 set -eu
 SITE="$1"
 V="$2"
-sed -i "s#src/main.js\"#src/main.js?v=$V\"#; s#src/styles.css\"#src/styles.css?v=$V\"#" "$SITE/index.html"
+sed -i -E "s#src/main.js\"#src/main.js?v=$V\"#; s#(src/[a-z-]+\.css)\"#\1?v=$V\"#g" "$SITE/index.html"
 JS=$(find "$SITE/src" -name '*.js')
 # shellcheck disable=SC2086
 sed -i -E "s#(from '\.\.?/[a-z/-]+\.js)'#\1?v=$V'#g" $JS
