@@ -1,0 +1,90 @@
+import { test, expect } from '@playwright/test';
+
+const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
+  testInfo.errors_ = errors;
+});
+
+test.afterEach(async ({}, testInfo) => {
+  expect(testInfo.errors_, 'console and page errors').toEqual([]);
+});
+
+async function openIntel(page, hash = '') {
+  await page.goto(`/index.html${hash}`);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  if (!hash) await page.getByRole('tab', { name: 'Intel' }).click();
+  await expect(page.locator('#tab-intel')).toBeVisible();
+}
+
+test('lists every species with search and group filters', async ({ page }) => {
+  await openIntel(page);
+  const rows = page.locator('#tab-intel [data-species-id]');
+  const total = await rows.count();
+  expect(total).toBeGreaterThan(100);
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('toadlet');
+  await expect(rows.first()).toContainText('Toadlet');
+  expect(await rows.count()).toBeLessThan(total);
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('zzzz');
+  await expect(page.locator('#tab-intel')).toContainText('No species match');
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('');
+  await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'Snakes' }).click();
+  const snakes = await rows.count();
+  expect(snakes).toBeGreaterThan(5);
+  expect(snakes).toBeLessThan(total);
+});
+
+test('tap opens the full overview, back returns to the list', async ({ page }) => {
+  await openIntel(page);
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('Red-crowned');
+  await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
+  await expect(page.locator('#tab-intel')).toContainText('How to find it');
+  await expect(page.locator('#tab-intel')).toContainText('Calling records by month');
+  await expect(page.locator('#tab-intel')).toContainText('Sources');
+  expect(page.url()).toContain('#species=red-crowned-toadlet');
+  await page.goBack();
+  await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
+});
+
+test('a species link opens straight to its overview', async ({ page }) => {
+  await openIntel(page, '#species=broad-tailed-gecko');
+  await expect(page.locator('#tab-intel h2')).toHaveText('Broad-tailed Gecko');
+  await page.getByRole('button', { name: 'Back to all species' }).click();
+  await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
+});
+
+test('targets toggle from the overview, life list and filters', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.evaluate(() => { localStorage.removeItem('hf-targets'); localStorage.removeItem('hf.walkLogs.v1'); });
+  await openIntel(page);
+  const rows = page.locator('#tab-intel [data-species-id]');
+  // Default targets are Bandy-bandy and Golden-crowned Snake.
+  await page.locator('#tab-intel [data-filter="targets"]').click();
+  await expect(rows).toHaveCount(2);
+  await page.locator('#tab-intel [data-filter="targets"]').click();
+  // Walks in the data put Broad-tailed Gecko on the life list.
+  await page.locator('#tab-intel .in-lifecount').click();
+  await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
+  const lifeCount = await rows.count();
+  expect(lifeCount).toBeGreaterThan(0);
+  await page.locator('#tab-intel [data-filter="notfound"]').click();
+  await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toHaveCount(0);
+  await page.locator('#tab-intel [data-filter="notfound"]').click();
+  // Star a species from its overview and it shows up as a target everywhere.
+  await page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').click();
+  await expect(page.locator('#tab-intel .in-lifeline')).toContainText('first found');
+  await page.getByRole('button', { name: /Make it a target/ }).click();
+  await expect(page.locator('#tab-intel .in-target')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-targets')))).toContain('broad-tailed-gecko');
+  await page.getByRole('button', { name: 'Back to all species' }).click();
+  await page.locator('#tab-intel [data-filter="targets"]').click();
+  await expect(rows).toHaveCount(3);
+});

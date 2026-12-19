@@ -61,3 +61,17 @@ test('storage helpers survive broken JSON and blocked storage', () => {
   assert.deepEqual(readStore(broken, 'k', []), []);
   assert.equal(writeStore(broken, 'k', [1]), false);
 });
+
+import { addFix, toGpx, trackKm } from '../../src/log-core.js';
+
+test('GPS track keeps fixes 10 m apart, drops inaccurate ones, measures km', () => {
+  const pts = [];
+  assert.equal(addFix(pts, -33.7, 151.1, 5, 't1'), true);
+  assert.equal(addFix(pts, -33.70001, 151.1, 5, 't2'), false); // about 1 m
+  assert.equal(addFix(pts, -33.701, 151.1, 80, 't3'), false); // poor accuracy
+  assert.equal(addFix(pts, -33.709, 151.1, 5, 't4'), true); // about 1 km
+  assert.equal(trackKm(pts), 1);
+  const gpx = toGpx({ date: '2026-12-19', track: pts }, 'Darri & co');
+  assert.match(gpx, /<trkpt lat="-33.709" lon="151.1"><time>t4<\/time><\/trkpt>/);
+  assert.match(gpx, /Darri &amp; co 2026-12-19/);
+});

@@ -113,3 +113,49 @@ export function writeStore(storage, key, value) {
     return false;
   }
 }
+
+/** Metres between two [lat, lng] points (haversine). */
+export function metresBetween(a, b) {
+  const R = 6371000;
+  const rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad;
+  const dLng = (b[1] - a[1]) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** Track length in km, one decimal. Points are [lat, lng, isoTime]. */
+export function trackKm(points = []) {
+  let m = 0;
+  for (let i = 1; i < points.length; i++) m += metresBetween(points[i - 1], points[i]);
+  return Math.round(m / 100) / 10;
+}
+
+/**
+ * Add a GPS fix to a track if it moved at least minMetres from the last
+ * point and is accurate enough. Returns true when the point was kept.
+ */
+export function addFix(points, lat, lng, accuracy, when, minMetres = 10, maxAccuracy = 50) {
+  if (accuracy > maxAccuracy) return false;
+  const last = points[points.length - 1];
+  if (last && metresBetween(last, [lat, lng]) < minMetres) return false;
+  points.push([Math.round(lat * 1e6) / 1e6, Math.round(lng * 1e6) / 1e6, when]);
+  return true;
+}
+
+const xml = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
+
+/** GPX 1.1 file for a walk's track. */
+export function toGpx(log, name) {
+  const pts = (log.track || []).map(([lat, lng, t]) => `      <trkpt lat="${lat}" lon="${lng}">${t ? `<time>${xml(t)}</time>` : ''}</trkpt>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Habitat Finder" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>${xml(name)} ${xml(log.date)}</name>
+    <trkseg>
+${pts}
+    </trkseg>
+  </trk>
+</gpx>
+`;
+}

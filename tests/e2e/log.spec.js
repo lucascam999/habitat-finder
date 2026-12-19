@@ -77,3 +77,27 @@ test('CSV export downloads every walk', async ({ page }) => {
   expect(text.split('\n')[0]).toContain('date,spot,method');
   expect(text.trim().split('\n')).toHaveLength(4);
 });
+
+test('live walk records a GPS track and a photo, both kept on the saved walk', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -33.700, longitude: 151.100, accuracy: 5 });
+  await openLog(page);
+  await page.locator('#tab-log select').selectOption('darri-track');
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await page.getByRole('button', { name: 'Record track' }).click();
+  await expect(page.locator('#lg-gps-state')).toContainText('1 point');
+  await context.setGeolocation({ latitude: -33.709, longitude: 151.100, accuracy: 5 });
+  await expect(page.locator('#lg-gps-state')).toContainText('1 km, 2 points');
+  await page.locator('#tab-log input[type=file]').setInputFiles({ name: 'frog.png', mimeType: 'image/png', buffer: BLANK_PNG });
+  await expect(page.locator('#tab-log [data-photos-for="active"] img')).toHaveCount(1);
+  // Tapping a species redraws the view; the track must survive it.
+  await page.locator('#tab-log [data-species="red-crowned-toadlet"]').click();
+  await expect(page.locator('#lg-gps-state')).toContainText('2 points');
+  await page.getByRole('button', { name: 'Finish walk' }).click();
+  const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' }).first();
+  await expect(card).toContainText('1 km');
+  await expect(card.locator('.lg-photos img')).toHaveCount(1);
+  const download = page.waitForEvent('download');
+  await card.getByRole('button', { name: /GPX/ }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.gpx$/);
+});

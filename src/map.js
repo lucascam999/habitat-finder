@@ -37,7 +37,7 @@ export const BASEMAPS = {
 };
 
 // Keep the ring clear of the floating toggles and the sheet.
-const FIT = { paddingTopLeft: [8, 130], paddingBottomRight: [8, 230] };
+const FIT = { paddingTopLeft: [8, 90], paddingBottomRight: [8, 230] };
 function radiusBounds(f) {
   const dLat = f.radiusKm / 111.2;
   const dLng = f.radiusKm / (111.32 * Math.cos((f.origin.lat * Math.PI) / 180));
@@ -64,6 +64,24 @@ async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.json();
+}
+
+// The overview is the map's biggest file: start it with the app, not after the data.
+const early = new Map();
+export function prefetchHabitat(dir = 'data/habitat') {
+  for (const f of ['index.json', 'bushland.json']) {
+    const url = `${dir}/${f}`;
+    if (!early.has(url)) {
+      const p = fetchJson(url);
+      p.catch(() => {}); // reported when the map uses it
+      early.set(url, p);
+    }
+  }
+}
+function fetchEarly(url) {
+  const p = early.get(url);
+  early.delete(url);
+  return p || fetchJson(url);
 }
 
 // Keys of the zone tiles that cover a bounding box.
@@ -122,14 +140,17 @@ export function mountMap(el, options = {}) {
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false });
   // Habitat zones, loaded tile by tile from zoom 13.
-  const zones = L.geoJSON(null, { style: zoneStyle });
-  const loaded = new Map();
+  // One layer per zone tile, so tiles far from view can be dropped again and a
+  // long pan on a phone never leaves thousands of shapes on the canvas.
+  const zones = L.featureGroup();
+  const loaded = new Map(); // tile key -> 'loading' | L.GeoJSON
+  const KEEP_TILES = 16;
   let index = null;
   let selected = null;
 
   zones.on('click', (e) => {
     L.DomEvent.stopPropagation(e);
-    if (selected) zones.resetStyle(selected);
+    if (selected) selected.setStyle(zoneStyle(selected.feature));
     selected = e.layer;
     selected.setStyle({ fillOpacity: 1, stroke: true, color: cssVar('--text', '#e6eee8'), weight: 1.2, opacity: 0.8 });
     const p = e.layer.feature.properties;
@@ -141,26 +162,44 @@ export function mountMap(el, options = {}) {
     });
   });
   map.on('click', () => {
-    if (selected) zones.resetStyle(selected);
+    if (selected) selected.setStyle(zoneStyle(selected.feature));
     selected = null;
     onZoneTap(null);
   });
 
+  function visibleTiles(pad = 0) {
+    const b = map.getBounds().pad(pad);
+    return tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
+      .filter((k) => index.tiles.includes(k));
+  }
+
+  function pruneTiles() {
+    if (loaded.size <= KEEP_TILES) return;
+    const keep = new Set(visibleTiles(1));
+    for (const [k, layer] of loaded) {
+      if (keep.has(k) || layer === 'loading') continue;
+      if (selected && layer.hasLayer(selected)) continue;
+      zones.removeLayer(layer);
+      loaded.delete(k);
+    }
+  }
+
   async function loadVisibleZones() {
     if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
-    const b = map.getBounds();
-    const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
-      .filter((k) => index.tiles.includes(k) && !loaded.has(k));
+    const want = visibleTiles().filter((k) => !loaded.has(k));
     await Promise.all(want.map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        zones.addData(await fetchJson(`${habitatDir}/zones/${k}.json`));
-        loaded.set(k, 'done');
+        const layer = L.geoJSON(await fetchJson(`${habitatDir}/zones/${k}.json`), { style: zoneStyle });
+        if (loaded.get(k) !== 'loading') return;
+        loaded.set(k, layer);
+        zones.addLayer(layer);
       } catch (err) {
         loaded.delete(k);
         onIssue(`zone tile ${k} failed: ${err.message}`);
       }
     }));
+    pruneTiles();
   }
 
   function updateLayers() {
@@ -178,8 +217,8 @@ export function mountMap(el, options = {}) {
 
   const ready = (async () => {
     try {
-      index = await fetchJson(`${habitatDir}/index.json`);
-      bushland.addData(await fetchJson(`${habitatDir}/bushland.json`));
+      index = await fetchEarly(`${habitatDir}/index.json`);
+      bushland.addData(await fetchEarly(`${habitatDir}/bushland.json`));
     } catch (err) {
       onIssue(`habitat layers failed: ${err.message}`);
     }
@@ -294,11 +333,31 @@ export function mountMap(el, options = {}) {
   // tappable element (and tests can find it).
   const siteRenderer = L.svg({ padding: 0.5 });
   let siteOn = false;
+  const stopPins = new Map();
+  // Light up one numbered stop; pan to it unless it is already in view above the sheet.
+  function focusStop(n, pan = true) {
+    for (const [k, pin] of stopPins) {
+      pin.getElement()?.classList.toggle('hot', k === n);
+      pin.setZIndexOffset(k === n ? 1000 : 0);
+    }
+    const pin = stopPins.get(n);
+    if (!pin || !pan) return;
+    const size = map.getSize();
+    const p = map.latLngToContainerPoint(pin.getLatLng());
+    const visible = p.x > 20 && p.x < size.x - 20 && p.y > 80 && p.y < size.y * 0.5 - 10;
+    if (!visible) {
+      // Centre the stop in the strip of map above the half-height sheet.
+      const target = map.containerPointToLatLng([size.x / 2, size.y * 0.25 + 40]);
+      const centre = map.getCenter();
+      map.panTo([centre.lat + pin.getLatLng().lat - target.lat, centre.lng + pin.getLatLng().lng - target.lng]);
+    }
+  }
   function pinIcon(text, cls) {
     return L.divIcon({ className: `hf-pin ${cls}`, html: `<span>${text}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] });
   }
-  function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true) {
+  function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true, onStopTap = () => {}) {
     site.clearLayers();
+    stopPins.clear();
     const bounds = L.latLngBounds([[spot.location.lat, spot.location.lng], [spot.parking.lat, spot.parking.lng]]);
     const opts = route ? route.options : [];
     const sel = opts.find((o) => o.id === selectedId) || opts[0];
@@ -315,7 +374,12 @@ export function mountMap(el, options = {}) {
       if (on) bounds.extend(line.getBounds());
       if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
     }
-    for (const st of sel?.stops || []) site.addLayer(L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false }));
+    for (const st of sel?.stops || []) {
+      const pin = L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false, riseOnHover: true });
+      pin.on('click', (e) => { L.DomEvent.stopPropagation(e); focusStop(st.n, false); onStopTap(st.n); });
+      stopPins.set(st.n, pin);
+      site.addLayer(pin);
+    }
     site.addLayer(L.marker([spot.parking.lat, spot.parking.lng], { icon: pinIcon('P', 'park'), title: spot.parking.name, keyboard: false }));
     if (!opts.length) {
       site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: '#f2d27a', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));
@@ -337,6 +401,7 @@ export function mountMap(el, options = {}) {
   function clearSite() {
     if (!siteOn) return;
     site.clearLayers();
+    stopPins.clear();
     site.remove();
     markers.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
@@ -348,6 +413,7 @@ export function mountMap(el, options = {}) {
   return {
     showSite,
     clearSite,
+    focusStop,
     map,
     ready,
     setBasemap,
@@ -364,10 +430,23 @@ export function mountMap(el, options = {}) {
       return best;
     },
     // Use the phone's position as the start point.
+    // Resolves once the start point moves; rejects with the browser's reason.
     locate() {
-      map.once('locationfound', (e) => setFilter({ origin: { lat: e.latlng.lat, lng: e.latlng.lng, name: 'My location' } }));
-      map.once('locationerror', (e) => onIssue(`location: ${e.message}`));
-      map.locate({ setView: false, maximumAge: 60000, timeout: 15000 });
+      return new Promise((resolve, reject) => {
+        const found = (e) => {
+          map.off('locationerror', failed);
+          setFilter({ origin: { lat: e.latlng.lat, lng: e.latlng.lng, name: 'My location' } });
+          resolve(e.latlng);
+        };
+        const failed = (e) => {
+          map.off('locationfound', found);
+          onIssue(`location: ${e.message}`);
+          reject(Object.assign(new Error(e.message), { code: e.code }));
+        };
+        map.once('locationfound', found);
+        map.once('locationerror', failed);
+        map.locate({ setView: false, maximumAge: 60000, timeout: 15000, enableHighAccuracy: false });
+      });
     },
     invalidate() {
       map.invalidateSize();

@@ -1,0 +1,20 @@
+/* App-wide polish from the phone QA pass (19 Dec 2026). */
+
+/* One clear keyboard focus ring everywhere. */
+button:focus-visible, a:focus-visible, select:focus-visible, [role="tab"]:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tab content fades in when it changes. */
+@keyframes hf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sheet > section:not([hidden]) { animation: hf-in 0.18s ease-out; }
+
+/* No taps highlighted grey on iOS; buttons give their own feedback. */
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+.sheet button:active:not(:disabled), .sheet .btn:active, .dock button:active { transform: scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .sheet button:active, .sheet .btn:active, .dock button:active { transform: none; }
+}

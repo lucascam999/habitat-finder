@@ -69,3 +69,21 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .lg-export { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 2px 4px; }
 .lg-export .chip { cursor: pointer; font: inherit; font-size: 0.78rem; }
 .lg-export .meta { width: 100%; }
+
+/* Photos and GPS track */
+.lg-gps-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lg-gps p.meta { margin: 8px 0 0; }
+.lg-photo-btn { position: relative; cursor: pointer; }
+.lg-photo-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lg-file { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.lg-photos { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+.lg-photos:empty { display: none; }
+.lg-photo-cell { position: relative; flex: 0 0 auto; }
+.lg-photo img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.lg-photo-x { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.lg-gpx { margin-top: 8px; }
+
+/* Comfortable tap targets on a phone (QA pass 19 Dec) */
+.lg-method button, .lg-export .chip, .lg-photo-btn, .lg-gps .chip { min-height: 38px; }
+.lg-past-link .linkish, .lg-gpx { min-height: 36px; display: inline-flex; align-items: center; }
+.lg-wx-missing { font-style: italic; }

@@ -74,7 +74,7 @@ test('corrupt fixture: an unreadable file does not blank the other tabs', async 
   await open(page, '?data=tests/fixtures/corrupt');
   await expect(page.locator('#data-issues')).toContainText('data issue');
   await page.getByRole('tab', { name: 'Intel' }).click();
-  await expect(page.locator('#tab-intel')).toContainText('2 species loaded');
+  await expect(page.locator('#tab-intel')).toContainText('2 of 2 species');
   for (const tab of ['map', 'tonight', 'log', 'intel']) {
     await expect(page.locator(`#tab-${tab} h2`)).toHaveCount(1);
   }

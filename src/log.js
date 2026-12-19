@@ -8,11 +8,13 @@
 
 import {
   ACTIVE_KEY, LOGS_KEY, hoursBetween, logId, logsToCsv, nextHow, readStore,
-  spotTargets, toSchemaRecord, weatherLine, writeStore
+  addFix, spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
+import * as photoStore from './photo-store.js';
 import { fetchInputs, localDate, scoreSpotLive } from './scoring/live.js';
 import * as calib from './scoring/calibrate.js';
 
+const trackLabel = (t) => `${trackKm(t)} km, ${t.length} point${t.length === 1 ? '' : 's'}`;
 const HOW_LABEL = { heard: 'heard', seen: 'seen' };
 
 function el(tag, attrs = {}, ...children) {
@@ -72,6 +74,8 @@ export function renderLog(root, data, ctx = {}) {
   let timer = null;
   let view = 'home'; // home | past
   let lastSpotId = null;
+  let watchId = null;
+  const geo = ctx.geolocation === undefined ? globalThis.navigator?.geolocation : ctx.geolocation;
 
   const localLogs = () => readStore(storage, LOGS_KEY, []);
   const saveLocal = (logs) => writeStore(storage, LOGS_KEY, logs);
@@ -86,6 +90,38 @@ export function renderLog(root, data, ctx = {}) {
   function stopTimer() {
     if (timer) clearInterval(timer);
     timer = null;
+  }
+
+  function stopGps() {
+    if (watchId !== null && geo) geo.clearWatch(watchId);
+    watchId = null;
+  }
+
+  // Photo strip: thumbnails for a log (or the walk in progress, 'active'),
+  // loaded from IndexedDB after the view draws. Tap a thumbnail to open it.
+  function photoStrip(id, { removable = false } = {}) {
+    const strip = el('div', { class: 'lg-photos', 'data-photos-for': id });
+    photoStore.photosFor(id).then((list) => {
+      for (const p of list) {
+        const url = URL.createObjectURL(p.blob);
+        const img = el('img', { src: url, alt: 'Walk photo', loading: 'lazy' });
+        const link = el('a', { href: url, target: '_blank', rel: 'noopener', class: 'lg-photo' }, img);
+        const cell = el('div', { class: 'lg-photo-cell' }, link);
+        if (removable) {
+          const x = el('button', { type: 'button', class: 'lg-photo-x', 'aria-label': 'Remove photo' }, '\u00d7');
+          x.addEventListener('click', () => photoStore.removePhoto(p.id).then(() => cell.remove()));
+          cell.append(x);
+        }
+        strip.append(cell);
+      }
+    }).catch(() => {});
+    return strip;
+  }
+
+  function photoButton(onFiles, label = 'Add photos') {
+    const input = el('input', { type: 'file', accept: 'image/*', multiple: true, class: 'lg-file', 'aria-label': label });
+    input.addEventListener('change', () => { if (input.files?.length) onFiles([...input.files]); input.value = ''; });
+    return el('label', { class: 'chip lg-photo-btn' }, input, el('span', { 'aria-hidden': 'true' }, label));
   }
 
   // Species tiles: tap cycles not found, heard, seen. Seen tiles get a count.
@@ -169,13 +205,13 @@ export function renderLog(root, data, ctx = {}) {
     const fresh = localLogs();
     const i = fresh.findIndex((l) => l.id === id);
     if (i >= 0) {
-      fresh[i] = { ...fresh[i], weather: log.weather, targets: log.targets || fresh[i].targets, modelVersion: log.modelVersion || fresh[i].modelVersion };
+      fresh[i] = { ...fresh[i], weather: log.weather, weatherTried: true, targets: log.targets || fresh[i].targets, modelVersion: log.modelVersion || fresh[i].modelVersion };
       saveLocal(fresh);
       if (view === 'home' && !active()) draw();
     }
   }
 
-  function saveWalk({ spotId, date, hours, method, finds, otherFinds, notes, startedAt, endedAt }) {
+  function saveWalk({ spotId, date, hours, method, finds, otherFinds, notes, startedAt, endedAt, track }) {
     const logs = localLogs();
     const taken = new Set([...repoLogs, ...logs].map((l) => l.id));
     const id = logId(date, spotId, taken);
@@ -185,7 +221,8 @@ export function renderLog(root, data, ctx = {}) {
       ...(otherFinds ? { otherFinds } : {}),
       ...(notes ? { notes } : {}),
       targets: [], modelVersion: 'pending', source: 'Logged in the Habitat Finder app',
-      ...(startedAt ? { startedAt } : {}), ...(endedAt ? { endedAt } : {})
+      ...(startedAt ? { startedAt } : {}), ...(endedAt ? { endedAt } : {}),
+      ...(track?.length > 1 ? { track, km: trackKm(track) } : {})
     });
     if (!saveLocal(logs)) {
       flash('Could not save on this phone. Storage may be full or blocked.', 'error');
@@ -204,21 +241,62 @@ export function renderLog(root, data, ctx = {}) {
 
   function liveView(walk) {
     const finds = walk.finds;
-    const persist = () => { setActive(walk); draw(); };
+    // The GPS watcher writes points straight to storage, so pick them up
+    // before saving anything else from this view.
+    const keep = () => { const cur = active(); if (cur?.track) walk.track = cur.track; setActive(walk); };
+    const persist = () => { keep(); draw(); };
     const head = el('div', { class: 'lg-live-head' },
       el('div', {}, el('div', { class: 'label' }, 'Walking'), el('h2', { class: 'lg-title' }, spotName(walk.spotId))),
       el('div', { class: 'lg-clock', 'aria-label': 'Time walking' }, el('i', { class: 'lg-dot', 'aria-hidden': 'true' }), el('span', { id: 'lg-elapsed' }, elapsed(walk.startedAt))));
     const note = el('textarea', { class: 'lg-input lg-note', rows: '2', placeholder: 'Quick note: other animals, conditions', 'aria-label': 'Quick note' });
     note.value = walk.note || '';
-    note.addEventListener('input', () => { walk.note = note.value; setActive(walk); });
+    note.addEventListener('input', () => { walk.note = note.value; keep(); });
+    // GPS track: optional, only while this page is open and the screen is on.
+    const gpsState = el('span', { class: 'meta', id: 'lg-gps-state' }, walk.track?.length ? trackLabel(walk.track) : 'Off');
+    const gpsBtn = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!walk.gps) }, walk.gps ? 'Stop track' : 'Record track');
+    const startGps = () => {
+      if (!geo || watchId !== null) return;
+      watchId = geo.watchPosition((pos) => {
+        const w = active();
+        if (!w || !w.gps) { stopGps(); return; }
+        w.track = w.track || [];
+        if (addFix(w.track, pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, nowTime())) {
+          walk.track = w.track;
+          setActive(w);
+          const t = document.getElementById('lg-gps-state');
+          if (t) t.textContent = trackLabel(w.track);
+        }
+      }, (err) => {
+        const t = document.getElementById('lg-gps-state');
+        if (t) t.textContent = err.code === 1 ? 'Location blocked. Allow it in your browser settings.' : 'No GPS fix yet';
+      }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+    };
+    gpsBtn.addEventListener('click', () => {
+      walk.gps = !walk.gps;
+      if (!walk.gps) stopGps();
+      keep();
+      draw();
+    });
+    if (walk.gps) startGps(); else stopGps();
+    const gpsCard = geo ? el('div', { class: 'card tile lg-gps' },
+      el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'GPS track'), gpsState), gpsBtn),
+      walk.gps ? el('p', { class: 'meta' }, 'Keep this page open. Most phones pause GPS when the screen locks.') : null) : null;
+
+    const photoBox = el('div', { class: 'card tile' },
+      el('div', { class: 'lg-gps-row' }, el('div', { class: 'label' }, 'Photos'),
+        photoButton((files) => photoStore.addPhotos('active', files).then(() => draw()).catch(() => flash('Could not save that photo on this phone.', 'error')))),
+      photoStrip('active', { removable: true }));
+
     const finish = el('button', { type: 'button', class: 'btn pri' }, 'Finish walk');
     finish.addEventListener('click', () => {
       const endedAt = nowTime();
+      stopGps();
       const id = saveWalk({
         spotId: walk.spotId, date: walk.date, hours: hoursBetween(walk.startedAt, endedAt), method: walk.method,
-        finds, otherFinds: '', notes: walk.note || '', startedAt: walk.startedAt, endedAt
+        finds, otherFinds: '', notes: walk.note || '', startedAt: walk.startedAt, endedAt, track: active()?.track || walk.track
       });
       if (id) {
+        photoStore.reassign('active', id).then((n) => { if (n) draw(); }).catch(() => {});
         setActive(null);
         const n = Object.keys(finds).length;
         flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}. Adding the weather...` : 'Walk saved as a blank night. Blanks teach the scores too.');
@@ -227,7 +305,7 @@ export function renderLog(root, data, ctx = {}) {
     });
     const cancel = el('button', { type: 'button', class: 'btn ghost' }, 'Discard walk');
     cancel.addEventListener('click', () => {
-      if (cancel.dataset.confirm) { setActive(null); draw({ top: true }); return; }
+      if (cancel.dataset.confirm) { stopGps(); photoStore.removePhotos('active').catch(() => {}); setActive(null); draw({ top: true }); return; }
       cancel.dataset.confirm = '1';
       cancel.textContent = 'Tap again to discard';
       setTimeout(() => { if (cancel.isConnected) { delete cancel.dataset.confirm; cancel.textContent = 'Discard walk'; } }, 4000);
@@ -243,6 +321,8 @@ export function renderLog(root, data, ctx = {}) {
       findsGrid(walk.spotId, finds, persist),
       addSpeciesField(finds, persist),
       el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
+      photoBox,
+      gpsCard,
       finish,
       cancel
     ];
@@ -256,6 +336,9 @@ export function renderLog(root, data, ctx = {}) {
     const method = el('select', { class: 'lg-input', 'aria-label': 'Method' }, el('option', { value: 'walk' }, 'Walk'), el('option', { value: 'cruise' }, 'Road cruise'));
     const other = el('input', { type: 'text', class: 'lg-input', placeholder: 'Birds, mammals, anything else', 'aria-label': 'Other animals' });
     const notes = el('textarea', { class: 'lg-input', rows: '3', placeholder: 'How it went', 'aria-label': 'Notes' });
+    let pending = [];
+    const pendingNote = el('span', { class: 'meta' }, 'None');
+    const pastPhotos = photoButton((files) => { pending = pending.concat(files); pendingNote.textContent = `${pending.length} photo${pending.length === 1 ? '' : 's'} ready`; });
     const gridBox = el('div');
     const redraw = () => gridBox.replaceChildren(findsGrid(spotSel.value, state.finds, redraw), addSpeciesField(state.finds, redraw));
     spotSel.addEventListener('change', () => { state.finds = {}; redraw(); });
@@ -268,7 +351,11 @@ export function renderLog(root, data, ctx = {}) {
       if (!(h >= 0.25 && h <= 12)) { error.textContent = 'Hours must be between 0.25 and 12.'; error.hidden = false; return; }
       for (const f of Object.values(state.finds)) delete f.at;
       const id = saveWalk({ spotId: spotSel.value, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
-      if (id) { flash('Walk saved. Adding the weather for that night...'); view = 'home'; }
+      if (id) {
+        flash('Walk saved. Adding the weather for that night...');
+        view = 'home';
+        if (pending.length) photoStore.addPhotos(id, pending).then(() => draw()).catch(() => {});
+      }
       draw({ top: true });
     });
     const back = el('button', { type: 'button', class: 'btn ghost' }, 'Cancel');
@@ -280,7 +367,8 @@ export function renderLog(root, data, ctx = {}) {
       el('div', { class: 'label lg-sec' }, 'What did you find?'),
       el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
       gridBox,
-      el('div', { class: 'card tile' }, field('Other animals', other), field('Notes', notes)),
+      el('div', { class: 'card tile' }, field('Other animals', other), field('Notes', notes),
+        el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'Photos'), pendingNote), pastPhotos)),
       error, save, back
     ];
   }
@@ -289,14 +377,21 @@ export function renderLog(root, data, ctx = {}) {
     const chips = el('div', { class: 'lg-chips' });
     for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesName(f.speciesId), el('small', {}, ` ${f.how}${f.count > 1 ? ` x${f.count}` : ''}`)));
     const weather = log.weatherNote || weatherLine(log.weather);
-    const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}`, weather].filter(Boolean).join('. ');
+    const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${log.km ? `, ${log.km} km` : ''}`, weather].filter(Boolean).join('. ');
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, spotName(log.spotId)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
-      el('div', { class: 'meta' }, meta || (log.origin === 'phone' ? 'Weather loading...' : '')),
+      el('div', { class: 'meta' }, meta),
+      log.origin === 'phone' && !weather ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
       log.found.length ? chips : el('div', { class: 'meta lg-blank' }, 'Blank night: nothing found.'),
       log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
       log.notes ? el('details', { class: 'lg-notes' }, el('summary', {}, 'Notes'), el('p', {}, log.notes)) : null);
     if (log.origin === 'phone') {
+      card.append(photoStrip(log.id));
+      if (log.track?.length > 1) {
+        const gpx = el('button', { type: 'button', class: 'linkish lg-gpx' }, 'Download GPS track (GPX)');
+        gpx.addEventListener('click', () => download(`${log.id}.gpx`, toGpx(log, spotName(log.spotId)), 'application/gpx+xml'));
+        card.append(gpx);
+      }
       const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${spotName(log.spotId)}` }, 'Delete');
       del.addEventListener('click', () => {
         if (!del.dataset.confirm) {
@@ -306,6 +401,7 @@ export function renderLog(root, data, ctx = {}) {
           return;
         }
         saveLocal(localLogs().filter((l) => l.id !== log.id));
+        photoStore.removePhotos(log.id).catch(() => {});
         draw();
       });
       card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Saved on this phone'), del));
@@ -313,7 +409,17 @@ export function renderLog(root, data, ctx = {}) {
     return card;
   }
 
+  // Walks saved offline get their weather the next time the Log opens online.
+  const retried = new Set();
+  function retryWeather() {
+    if (globalThis.navigator?.onLine === false) return;
+    for (const l of localLogs()) {
+      if (!l.weather && !l.weatherNote && l.weatherTried && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
+    }
+  }
+
   function home() {
+    retryWeather();
     const select = spotPicker(lastSpotId || ctx.suggestSpot?.() || data.spots[0]?.id);
     select.addEventListener('change', () => { lastSpotId = select.value; });
     const start = el('button', { type: 'button', class: 'btn pri' }, 'Start walk');
@@ -325,6 +431,7 @@ export function renderLog(root, data, ctx = {}) {
     }
     start.addEventListener('click', () => {
       lastSpotId = select.value;
+      photoStore.removePhotos('active').catch(() => {});
       setActive({ spotId: select.value, date: localDate(), startedAt: nowTime(), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
       flashMsg = null;
       draw({ top: true });
@@ -366,8 +473,8 @@ export function renderLog(root, data, ctx = {}) {
     const walk = active();
     let parts;
     if (walk && spots.has(walk.spotId)) parts = liveView(walk);
-    else if (view === 'past') { stopTimer(); parts = pastForm(); }
-    else { stopTimer(); parts = home(); }
+    else if (view === 'past') { stopTimer(); stopGps(); parts = pastForm(); }
+    else { stopTimer(); stopGps(); parts = home(); }
     root.replaceChildren(...parts.filter(Boolean));
     if (top) {
       const sheet = root.closest('.sheet');
@@ -377,5 +484,15 @@ export function renderLog(root, data, ctx = {}) {
   }
 
   draw();
-  return { redraw: draw };
+  return {
+    redraw: draw,
+    /** Open the Log home with this spot picked (from the spot detail view). */
+    pickSpot(id) {
+      if (!spots.has(id)) return;
+      lastSpotId = id;
+      if (!active()) view = 'home';
+      flashMsg = null;
+      draw({ top: true });
+    }
+  };
 }

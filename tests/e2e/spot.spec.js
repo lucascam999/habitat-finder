@@ -42,6 +42,13 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await expect(page.locator('#map .hf-pin.stop')).toHaveCount(1);
   // Pins and ring step aside while a site is open.
   await expect(page.locator('#map [data-map-spot]')).toHaveCount(0);
+  // A stop in the list lights up its pin on the map, and a pin lights up its stop.
+  await detail.locator('.sd-stops li').first().click();
+  await expect(detail.locator('.sd-stops li').first()).toHaveClass(/hot/);
+  await expect(page.locator('#map .hf-pin.stop.hot')).toHaveCount(1);
+  await detail.locator('.sd-stops li').first().evaluate((li) => li.classList.remove('hot'));
+  await page.locator('#map .hf-pin.stop').first().click();
+  await expect(detail.locator('.sd-stops li').first()).toHaveClass(/hot/);
 
   await detail.locator('[data-route="short"]').click();
   await expect(detail.locator('[data-route="short"]')).toHaveAttribute('aria-pressed', 'true');
@@ -81,4 +88,12 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await expect(page.locator('#map .hf-route')).toHaveCount(5);
   await detail.locator('[data-route="best-habitat"]').click();
   await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'best-habitat');
+});
+
+test('spot detail: Log a walk opens the Log tab with that spot picked', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  await page.locator('#tab-spot [data-log-here]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'log');
+  await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
 });

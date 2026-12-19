@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine } from '../../src/spot-detail.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -129,4 +129,11 @@ test('stop targets: creek stops take frogs from any zone, rock stops their own z
   assert.deepEqual(stopTargets(spot, { kind: 'crossing', habitat: 'wetland-creek' }, names), ['Frog One']);
   assert.deepEqual(stopTargets(spot, { kind: 'rock', habitat: 'heath-rock' }, names), ['Gecko One']);
   assert.deepEqual(stopTargets(spot, { kind: 'note', habitat: 'heath-rock' }, names), []);
+});
+
+test('stopSummary counts stops by kind and skips notes', () => {
+  const stops = [{ kind: 'rock' }, { kind: 'crossing' }, { kind: 'rock' }, { kind: 'note' }, { kind: 'waterfall' }];
+  assert.equal(stopSummary(stops), '1 creek crossing, 1 waterfall, 2 rock walls');
+  assert.equal(stopSummary([{ kind: 'note' }]), '');
+  assert.equal(stopSummary(undefined), '');
 });

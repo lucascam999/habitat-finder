@@ -1,12 +1,14 @@
 import { loadAll, dataDir } from './load.js';
 import { createScorer } from './scores.js';
-import { mountMap, BASEMAPS } from './map.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies } from './spot-filter.js';
+import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked } from './spot-filter.js';
+import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
-import { renderSpotDetail, defaultOption, ROUTE_COLOURS } from './spot-detail.js';
+import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS } from './spot-detail.js';
 import { renderLog } from './log.js';
+import { renderIntel } from './intel.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
@@ -38,6 +40,7 @@ function showTab(name) {
   if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
+  if (name === 'intel') intelApi?.refresh?.();
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
@@ -178,12 +181,14 @@ function openSpot(id, optionId, fit = true) {
     selected,
     noRouteReason: route?.notMapped,
     onSelect: (opt) => openSpot(id, opt),
-    onClose: () => closeSpot()
+    onStopTap: (n) => mapCtl?.focusStop(n),
+    onClose: () => closeSpot(),
+    onLog: () => { logApi?.pickSpot(id); showTab('log'); }
   });
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
-  mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit);
+  mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
 }
 
@@ -205,6 +210,8 @@ let currentFilter = DEFAULT_FILTER;
 let rankingText = 'ranked on habitat';
 let speciesById = new Map();
 let starred = loadTargets();
+let intelApi = null;
+let logApi = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
 
@@ -236,7 +243,16 @@ function startPanel() {
   const home = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home, Wahroonga');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
   home.addEventListener('click', () => { mapCtl?.setFilter({ origin: HOME }); close(); });
-  gps.addEventListener('click', () => { mapCtl?.locate(); close(); });
+  gps.addEventListener('click', () => {
+    close();
+    if (!mapCtl) return;
+    mapNote('Finding your location...');
+    mapCtl.locate().then(
+      () => mapNote('Starting from your location.'),
+      (err) => mapNote(err.code === 1
+        ? 'Location is blocked for this site. Allow it in your browser settings, or search a place instead.'
+        : 'Could not find your location. Try again outside, or search a place instead.', 6000));
+  });
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, home, gps),
@@ -244,7 +260,9 @@ function startPanel() {
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
   place.setAttribute('aria-expanded', 'false');
+  place.setAttribute('aria-controls', 'start-panel');
   place.addEventListener('click', () => {
+    closeTargets();
     panel.hidden = !panel.hidden;
     place.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) input.focus();
@@ -270,7 +288,7 @@ function startPanel() {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', { class: 'target-head' },
@@ -339,10 +357,44 @@ function fillTargets() {
 function openTargets() {
   const panel = document.getElementById('target-panel');
   if (!panel) return;
+  closeStart();
   panel.hidden = false;
   document.getElementById('target-chip')?.setAttribute('aria-expanded', 'true');
   fillTargets();
 }
+
+function closeStart() {
+  const panel = document.getElementById('start-panel');
+  if (panel) panel.hidden = true;
+  document.getElementById('place-btn')?.setAttribute('aria-expanded', 'false');
+}
+
+// Short note over the map, eg when the phone will not share its location.
+let noteTimer = null;
+function mapNote(text, ms = 3000) {
+  let note = document.getElementById('map-note');
+  if (!note) {
+    note = el('div', { id: 'map-note', class: 'map-note', role: 'status', 'aria-live': 'polite' });
+    document.body.append(note);
+  }
+  note.textContent = text;
+  note.hidden = false;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { note.hidden = true; }, ms);
+}
+
+// Escape, or a tap anywhere outside, closes the open panel.
+function closePanelsOutside(e) {
+  const inside = (id) => document.getElementById(id)?.contains(e.target);
+  if (!inside('start-panel') && !inside('place-btn')) closeStart();
+  if (!inside('target-panel') && !inside('target-chip')) closeTargets();
+}
+document.addEventListener('pointerdown', closePanelsOutside);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  closeStart();
+  closeTargets();
+});
 
 function closeTargets() {
   const panel = document.getElementById('target-panel');
@@ -368,6 +420,14 @@ function targetPanel(data) {
   document.body.append(panel);
 }
 
+// Spots already walked: imported logs plus walks logged on this phone.
+function refreshWalked(data) {
+  const phone = readStore(globalThis.localStorage, LOGS_KEY, []);
+  const ids = [...(data['walk-logs'] || []), ...(Array.isArray(phone) ? phone : [])].map((l) => l?.spotId).filter(Boolean);
+  useWalked(ids);
+  return new Set(ids).size;
+}
+
 // Fill the map tile with the tapped zone, or the default text when nothing is tapped.
 function showZone(info, data) {
   const box = document.getElementById('map-info');
@@ -377,13 +437,15 @@ function showZone(info, data) {
     const f = currentFilter;
     const list = el('ol', { class: 'picked' });
     for (const p of picked.slice(0, 3)) {
-      const li = el('li', { 'data-picked': p.spot.id }, el('button', { type: 'button', class: 'linkish' }, `${p.spot.name}, ${p.km} km`));
+      const li = el('li', { 'data-picked': p.spot.id }, el('b', { class: 'n', 'aria-hidden': 'true' }, String(p.rank)), el('button', { type: 'button', class: 'linkish' }, `${p.spot.name}, ${p.km} km`));
       li.querySelector('button').addEventListener('click', () => openSpot(p.spot.id));
       list.append(li);
     }
     box.replaceChildren(
       targetHead(f),
-      picked.length ? list : el('div', { class: 'meta' }, `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
+      picked.length ? list : el('div', { class: 'meta' }, f.newOnly
+        ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots only, or try a bigger radius.`
+        : `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
       el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ${rankingText}.`));
     return;
   }
@@ -452,7 +514,15 @@ const RENDERERS = {
     }
     const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
     target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
-    chips.append(target);
+    chips.prepend(target);
+    const fresh = el('button', { type: 'button', id: 'new-only', class: 'chip', 'aria-pressed': 'false', title: 'Hide spots you have already walked' }, 'New spots only');
+    fresh.addEventListener('click', () => {
+      const on = fresh.getAttribute('aria-pressed') !== 'true';
+      fresh.setAttribute('aria-pressed', String(on));
+      if (on) refreshWalked(data); // pick up walks logged since the page loaded
+      mapCtl?.setFilter({ newOnly: on });
+    });
+    chips.append(fresh);
     document.body.append(chips);
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
@@ -497,13 +567,14 @@ const RENDERERS = {
     );
   },
   log(root, data) {
-    renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
+    logApi = renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
   },
   intel(root, data) {
-    root.replaceChildren(
-      el('h2', {}, 'Intel'),
-      emptyCard(`${data.species.length} species loaded. The ID cheat sheet arrives in roadmap step 5.`)
-    );
+    intelApi = renderIntel(root, data, {
+      openSpot: (id) => openSpot(id),
+      getTargets: () => starred,
+      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); }
+    });
   }
 };
 
@@ -523,6 +594,7 @@ function renderIssues(issues) {
 }
 
 async function start() {
+  prefetchHabitat();
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
@@ -536,13 +608,14 @@ async function start() {
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
   });
-  showTab(location.hash === '#roadmap' ? 'roadmap' : 'tonight');
+  showTab(location.hash === '#roadmap' ? 'roadmap' : location.hash.startsWith('#species=') ? 'intel' : 'tonight');
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
     const result = await loadAll();
     data = result.data;
     useSpecies(data.species);
+    refreshWalked(data);
     renderIssues(result.issues);
   } catch (err) {
     renderIssues([{ dataset: 'app', path: '$', message: err.message }]);
