@@ -1,0 +1,54 @@
+{
+  "$id": "candidates",
+  "title": "Unverified candidate spot",
+  "description": "A possible spot that has passed automated checks only: public land (NPWS Estate layer or mapped public bushland), not in a park closed at night (access records), and iNaturalist sightings counted. Nobody has checked the track, parking or hazards yet. Shown on the map marked Unverified, never ranked with verified spots. A candidate becomes a spot only after the full spot method.",
+  "file": { "key": "candidates" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "tier", "location", "distanceKm", "tenure", "sightings", "checks", "origin", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "tier": { "const": "unverified" },
+        "location": {
+          "type": "object",
+          "required": ["lat", "lng", "precision"],
+          "additionalProperties": false,
+          "properties": {
+            "lat": { "$ref": "#/$defs/lat" },
+            "lng": { "$ref": "#/$defs/lng" },
+            "precision": { "const": "area" }
+          }
+        },
+        "distanceKm": { "type": "number", "minimum": 0, "description": "Straight line from Wahroonga." },
+        "tenure": {
+          "type": "object",
+          "required": ["kind", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["npws-open-at-night", "public-bushland"] },
+            "park": { "type": "string", "minLength": 1 },
+            "accessId": { "$ref": "#/$defs/id" },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        },
+        "sightings": {
+          "type": "object",
+          "required": ["radiusKm", "allTime", "last90Days", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "radiusKm": { "type": "number", "minimum": 0.1 },
+            "allTime": { "type": "integer", "minimum": 0 },
+            "last90Days": { "type": "integer", "minimum": 0 },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        },
+        "checks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "origin": { "$ref": "#/$defs/source" },
+        "checked": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

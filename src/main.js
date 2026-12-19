@@ -809,6 +809,7 @@ async function start() {
     if (dataDir() === 'data') scorer = createScorer(data);
     mapCtl = mountMap(document.getElementById('map'), {
       spots: data.spots,
+      unverified: data.candidates || [],
       scorer,
       onSpotTap: (spot) => openSpot(spot.id),
       onZoneTap: (info) => {

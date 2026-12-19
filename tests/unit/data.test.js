@@ -69,3 +69,14 @@ test('roadmap steps are numbered 1 to n with no gaps', () => {
   const { data } = checkAll(loadFiles('data'), schemas);
   assert.deepEqual(data.roadmap.map((r) => r.step), data.roadmap.map((_, i) => i + 1));
 });
+
+test('unverified candidates: real file passes its schema and stays off verified spots', () => {
+  const { data, issues } = checkAll(loadFiles('data'), schemas);
+  assert.deepEqual(issues.filter((i) => i.dataset === 'candidates'), []);
+  assert.ok(data.candidates.length > 0);
+  const spotIds = new Set(data.spots.map((s) => s.id));
+  for (const c of data.candidates) {
+    assert.equal(c.tier, 'unverified');
+    assert.ok(!spotIds.has(c.id), c.id);
+  }
+});

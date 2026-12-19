@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "candidates": [
+    {
+      "id": "test-candidate-gully",
+      "name": "Test Candidate Gully (made up)",
+      "tier": "unverified",
+      "location": { "lat": -33.7, "lng": 151.13, "precision": "area" },
+      "distanceKm": 2.5,
+      "tenure": {
+        "kind": "public-bushland",
+        "source": { "url": "https://example.org/test-bushland", "title": "Made-up test source", "checked": "2026-01-01" }
+      },
+      "sightings": {
+        "radiusKm": 1,
+        "allTime": 12,
+        "last90Days": 1,
+        "source": { "url": "https://example.org/test-sightings", "title": "Made-up test sightings", "checked": "2026-01-01" }
+      },
+      "checks": ["Made-up fixture record for tests."],
+      "origin": { "url": "https://example.org/test-origin", "title": "Made-up test origin", "checked": "2026-01-01" },
+      "checked": "2026-01-01"
+    }
+  ]
+}
