@@ -189,3 +189,29 @@ test('map: real data switches from habitat ranking to tonight\'s scores @site', 
   expect(n).toBeGreaterThan(0);
   expect(n).toBeLessThanOrEqual(10);
 });
+
+test('tonight: quick rows open a drop-down overview and tap again to close @site', async ({ page }) => {
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Tonight' }).click();
+  const rows = page.locator('#tab-tonight details.q-item');
+  await expect(rows.first()).toBeVisible();
+  const first = rows.first();
+  await expect(first.locator('.q-pct')).toContainText('%');
+  await expect(first.locator('.q-km')).toContainText(' km');
+  await expect(first.locator('.q-body')).toBeHidden();
+  await first.locator('summary').click();
+  await expect(first.locator('.q-body')).toBeVisible();
+  await expect(first.locator('.score-line')).toContainText('hours');
+  // Opening another closes the first.
+  if (await rows.count() > 1) {
+    await rows.nth(1).locator('summary').click();
+    await expect(first).not.toHaveAttribute('open', '');
+    await rows.nth(1).locator('summary').click();
+    await expect(rows.nth(1)).not.toHaveAttribute('open', '');
+  }
+  // The open-spot button still reaches the full spot page.
+  await first.locator('summary').click();
+  await first.locator('.q-open').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
+});
