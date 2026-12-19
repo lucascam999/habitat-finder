@@ -12,7 +12,7 @@ import { renderIntel } from './intel.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
-const VIEWS = [...TABS, 'roadmap', 'spot'];
+const VIEWS = [...TABS, 'spot'];
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -22,7 +22,7 @@ function el(tag, attrs = {}, ...children) {
 }
 
 // How far the sheet is pulled up for each view. The grab handle toggles it.
-const SHEET_STATE = { map: 'peek', tonight: 'half', log: 'full', intel: 'full', roadmap: 'full', spot: 'site' };
+const SHEET_STATE = { map: 'peek', tonight: 'half', log: 'full', intel: 'full', spot: 'site' };
 
 function setSheet(state) {
   const sheet = document.getElementById('sheet');
@@ -47,7 +47,6 @@ function showTab(name) {
     const btn = document.querySelector(`[data-tab="${v}"]`);
     if (btn) btn.setAttribute('aria-selected', String(v === name));
   }
-  document.getElementById('open-roadmap')?.setAttribute('aria-pressed', String(name === 'roadmap'));
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
@@ -63,15 +62,6 @@ function emptyCard(text) {
 }
 
 const TASK_MARK = { done: 'Done', active: 'Now', next: 'Next', todo: '' };
-
-function taskList(tasks) {
-  const list = el('ul', { class: 'tasks' });
-  for (const t of tasks) {
-    const mark = TASK_MARK[t.status];
-    list.append(el('li', { class: t.status, 'data-status': t.status }, t.title, ...(mark ? [el('span', { class: 'tag' }, mark)] : [])));
-  }
-  return list;
-}
 
 let mapCtl = null;
 // Tonight: the map's picked spots with their live chances. Lucas (19 Dec):
@@ -713,30 +703,6 @@ const RENDERERS = {
     tonightData = data;
     drawTonight();
   },
-  roadmap(root, data) {
-    const STATUS = { done: 'Done', active: 'In progress', next: 'Up next', todo: 'Not started' };
-    const list = el('ol', { class: 'timeline' });
-    for (const step of [...data.roadmap].sort((a, b) => a.step - b.step)) {
-      let summary = step.summary;
-      if (step.progress?.kind === 'spots-verified') {
-        summary += ` ${Math.min(data.spots.length, step.progress.target)} of ${step.progress.target} verified.`;
-      }
-      list.append(el('li', { class: `step ${step.status}`, 'data-step': String(step.step), 'data-status': step.status },
-        el('span', { class: 'dot', 'aria-hidden': 'true' }),
-        el('div', { class: 'name' }, `${step.step}. ${step.title}`),
-        el('div', { class: 'meta' }, `${STATUS[step.status]}. ${summary}`),
-        taskList(step.tasks || [])
-      ));
-    }
-    const tasks = data.roadmap.flatMap((r) => r.tasks || []);
-    const done = tasks.filter((t) => t.status === 'done').length;
-    root.replaceChildren(
-      el('h2', {}, 'Roadmap'),
-      el('p', { class: 'muted' }, `Start to finish. ${done} of ${tasks.length} tasks done.`),
-      el('div', { class: 'bar' }, el('i', { style: `width: ${tasks.length ? Math.round((100 * done) / tasks.length) : 0}%` })),
-      data.roadmap.length ? list : emptyCard('Roadmap could not be loaded.')
-    );
-  },
   log(root, data) {
     logApi = renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
   },
@@ -769,17 +735,13 @@ async function start() {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
-  document.getElementById('open-roadmap')?.addEventListener('click', () => showTab('roadmap'));
   document.getElementById('sheet-grab')?.addEventListener('click', toggleSheet);
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#roadmap') showTab('roadmap');
-  });
   window.addEventListener('popstate', () => {
     const m = location.hash.match(/^#spot=([a-z0-9-]+)$/);
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
   });
-  showTab(location.hash === '#roadmap' ? 'roadmap' : location.hash.startsWith('#species=') ? 'intel' : 'tonight');
+  showTab(location.hash.startsWith('#species=') ? 'intel' : 'tonight');
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {

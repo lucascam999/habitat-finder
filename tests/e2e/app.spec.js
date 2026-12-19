@@ -91,30 +91,6 @@ test('data folder parameter rejects anything but a plain relative path', async (
   await expect(page.locator('#data-issues')).toBeHidden();
 });
 
-test('roadmap: opens from the header and shows every step from the data @site', async ({ page }) => {
-  await open(page);
-  await page.locator('#open-roadmap').click();
-  await expect(page.locator('#tab-roadmap')).toBeVisible();
-  await expect(page.locator('main > section:visible')).toHaveCount(1);
-  const steps = page.locator('#tab-roadmap .step');
-  await expect(steps).toHaveCount(7);
-  await expect(steps.first().locator('.tasks li[data-status="done"]').first()).toBeVisible();
-  expect(await page.locator('#tab-roadmap .tasks li').count()).toBeGreaterThan(30);
-  // Count comes from the shipped data, so adding spots never breaks this test.
-  const shipped = JSON.parse(readFileSync(new URL('../../data/spots.json', import.meta.url), 'utf8')).spots.length;
-  const roadmap = JSON.parse(readFileSync(new URL('../../data/roadmap.json', import.meta.url), 'utf8'));
-  const target = roadmap.roadmap.find((s) => s.id === 'verified-spots').progress.target;
-  await expect(page.locator('[data-step="3"]')).toContainText(`${Math.min(shipped, target)} of ${target} verified`);
-  await page.getByRole('tab', { name: 'Tonight' }).click();
-  await expect(page.locator('#tab-roadmap')).toBeHidden();
-});
-
-test('roadmap: spot progress counts verified spots and #roadmap opens it directly', async ({ page }) => {
-  await open(page, '?data=tests/fixtures/good#roadmap');
-  await expect(page.locator('#tab-roadmap')).toBeVisible();
-  await expect(page.locator('[data-step="2"]')).toContainText('2 of 10 verified');
-});
-
 test('an older cached page without the roadmap button still draws the app', async ({ page }) => {
   await page.route('**/index.html', async (route) => {
     const res = await route.fetch();
@@ -125,4 +101,19 @@ test('an older cached page without the roadmap button still draws the app', asyn
   });
   await open(page);
   await expect(page.locator('#tab-tonight h2')).toHaveText('Tonight');
+});
+
+test('installable: manifest, icons and logo load, roadmap is gone @site', async ({ page, request }) => {
+  await open(page);
+  await expect(page.locator('.topbar .logo')).toBeVisible();
+  await expect(page.locator('#open-roadmap')).toHaveCount(0);
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const manifest = await (await request.get(new URL(href, page.url()).href)).json();
+  expect(manifest.display).toBe('standalone');
+  for (const icon of manifest.icons) {
+    const res = await request.get(new URL(icon.src, new URL(href, page.url())).href);
+    expect(res.ok(), icon.src).toBe(true);
+  }
+  const touch = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
+  expect((await request.get(new URL(touch, page.url()).href)).ok()).toBe(true);
 });

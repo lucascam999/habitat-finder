@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0e1411">
   <title>Habitat Finder</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Habitat">
   <link rel="stylesheet" href="src/styles.css">
   <link rel="stylesheet" href="src/log.css">
   <link rel="stylesheet" href="src/intel.css">
@@ -18,9 +24,8 @@
   <div id="map" class="map-canvas" aria-label="Map"></div>
 
   <header class="topbar">
-    <h1>Habitat Finder</h1>
+    <h1><img class="logo" src="icons/logo.svg" alt="" width="26" height="26">Habitat Finder</h1>
     <button id="place-btn" class="place" type="button" title="Change start point and radius">Wahroonga, 30 km</button>
-    <button id="open-roadmap" class="pill-btn" type="button" aria-pressed="false">Roadmap</button>
   </header>
   <details id="data-issues" class="issues" hidden></details>
 
@@ -30,7 +35,6 @@
     <section id="tab-tonight"></section>
     <section id="tab-log" hidden></section>
     <section id="tab-intel" hidden></section>
-    <section id="tab-roadmap" hidden></section>
     <section id="tab-spot" class="spot-detail" hidden aria-label="Spot detail"></section>
   </main>
 

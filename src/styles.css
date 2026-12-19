@@ -133,41 +133,6 @@ h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 .legend { display: flex; flex-direction: column; gap: 5px; font-size: 0.74rem; color: var(--muted); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
-/* Roadmap timeline (layout B, chosen 19 Dec 2026). */
-.timeline { list-style: none; margin: 8px 0 0; padding: 0 0 0 28px; position: relative; }
-.timeline::before {
-  content: ""; position: absolute; left: 9px; top: 8px; bottom: 24px;
-  width: 2px; background: var(--line);
-}
-.step { position: relative; margin-bottom: 18px; }
-.step .dot {
-  position: absolute; left: -28px; top: 1px;
-  width: 20px; height: 20px; border-radius: 50%;
-  background: var(--bg); border: 2px solid var(--muted);
-  display: flex; align-items: center; justify-content: center;
-}
-.step.done .dot { background: var(--accent); border-color: var(--accent); }
-.step.done .dot::after { content: ""; width: 5px; height: 9px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
-.step.active .dot { background: var(--accent-2); border-color: var(--accent-2); }
-.step.next .dot { background: #9fc7d0; border-color: #9fc7d0; }
-.step .name { font-weight: 600; font-size: 0.95rem; }
-.step.todo .name { color: var(--muted); }
-.step .meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.45; }
-.bar { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; margin: 6px 0 16px; }
-.bar i { display: block; height: 100%; background: var(--accent); }
-.tasks { list-style: none; margin: 8px 0 0; padding: 0; }
-.tasks li { position: relative; padding: 3px 0 3px 16px; font-size: 0.8rem; color: var(--muted); }
-.tasks li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--muted); }
-.tasks li.done { color: var(--text); }
-.tasks li.done::before { background: var(--accent); border-color: var(--accent); }
-.tasks li.active { color: var(--text); }
-.tasks li.active::before { background: var(--accent-2); border-color: var(--accent-2); }
-.tasks li.next::before { background: #9fc7d0; border-color: #9fc7d0; }
-.tasks .tag { margin-left: 6px; font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; }
-.tasks li.done .tag { color: var(--accent); }
-.tasks li.active .tag { color: var(--accent-2); }
-.tasks li.next .tag { color: #9fc7d0; }
-
 /* Map (roadmap step 4). Kept at the end of the file on purpose. */
 .map-canvas.leaflet-container { background: #141c17; font: inherit; }
 .map-canvas .leaflet-top { top: calc(var(--topbar-h) + 110px + env(safe-area-inset-top)); }

@@ -18,3 +18,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .sheet button:active, .sheet .btn:active, .dock button:active { transform: none; }
 }
+
+/* Logo in the top pill */
+.topbar h1 { display: flex; align-items: center; gap: 8px; }
+.topbar h1 .logo { width: 26px; height: 26px; border-radius: 7px; flex: none; }

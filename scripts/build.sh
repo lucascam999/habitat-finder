@@ -5,6 +5,6 @@ set -eu
 OUT="$1"
 rm -rf "$OUT"
 mkdir -p "$OUT"
-cp -r index.html src schemas data vendor "$OUT/"
+cp -r index.html manifest.webmanifest icons src schemas data vendor "$OUT/"
 touch "$OUT/.nojekyll"
 scripts/stamp.sh "$OUT" "$2"
