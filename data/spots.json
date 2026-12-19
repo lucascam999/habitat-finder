@@ -2622,6 +2622,319 @@
           }
         ]
       }
+    },
+    {
+      "id": "little-digger-track-moores-creek",
+      "name": "Little Digger Track, Moores Creek (Roseville)",
+      "subareaId": "middle-harbour-lindfield-roseville",
+      "location": {
+        "lat": -33.7735,
+        "lng": 151.1915,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Roseville Ave at Amarna Pde, Roseville (street)",
+        "lat": -33.7782,
+        "lng": 151.1865,
+        "note": "Track start under the old oak opposite Little Digger Park. Residential street: park legally and quietly."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "krg-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Little Digger Track",
+        "source": {
+          "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Little-Digger-Track",
+          "title": "Ku-ring-gai Council: Little Digger Track (starts at Roseville Ave and Amarna Pde opposite Little Digger Park, follows Moores Creek past the golf course into a sandstone gully to the Carlyle Rd fire trail junction; 2 km return, medium)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Ku-ring-gai Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the Moores Creek valley from Roseville Ave to Moores Creek Reserve is outside Garigal NP",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.7735&lng=151.1915&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 800 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 0.8,
+        "allTime": 52,
+        "last90Days": 3,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Moores Creek pools and small falls",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Ferny sandstone gully and overhangs",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Bush track with steps down into a sandstone gully (KRG: 2 km return, medium)"
+      },
+      "howTo": [
+        "Park on Roseville Ave and start at the oak tree opposite Little Digger Park, at the corner of Amarna Pde.",
+        "Follow Moores Creek down past the golf course into the gully, stopping at each pool to listen for frogs.",
+        "Scan the sandstone overhangs by headlamp for geckos, without touching or lifting anything.",
+        "Turn back at the Carlyle Rd fire trail junction. Do not carry on along the Two Creeks Track to Middle Harbour at night: the council brochure says that track passes through Garigal NP, which is closed after dark."
+      ],
+      "hazards": [
+        "Track is impassable during rain (KRG brochure)",
+        "Steps and slippery sandstone in the gully",
+        "Urban runoff: litter and a sewage smell reported at the first pool, so keep hands out of the water"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Little-Digger-Track",
+            "title": "Ku-ring-gai Council: Little Digger Track (starts at Roseville Ave and Amarna Pde opposite Little Digger Park, follows Moores Creek past the golf course into a sandstone gully to the Carlyle Rd fire trail junction; 2 km return, medium)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/ia-things-to-do/two-creeks-track.pdf",
+            "title": "Ku-ring-gai Council: Two Creeks Track brochure (Moores Creek; impassable during rain; the track passes through Garigal National Park)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://hikingtheworld.blog/2021/09/05/two-creeks-track-loop-a-short-but-scenic-circuit/",
+            "title": "Hiking the World: Two Creeks Track loop (Little Digger Track: ferny gully, sandstone overhangs, side tracks to Babbage Falls and Little Falls; litter and a sewage smell at the first pool)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the Moores Creek valley from Roseville Ave to Moores Creek Reserve is outside Garigal NP",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0",
+            "title": "NSW POI layer: Little Digger Park (-33.7773, 151.1866) and Moores Creek Reserve",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.7735&lng=151.1915&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 800 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "berowra-track-waratah-bay",
+      "name": "Berowra Track, Berowra station to Waratah Bay",
+      "subareaId": "bobbin-head-cowan-creek",
+      "location": {
+        "lat": -33.6235,
+        "lng": 151.158,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Berowra station (street parking nearby)",
+        "lat": -33.6235,
+        "lng": 151.1537,
+        "note": "The track starts at Berowra station. Park legally near the station and check signs, or come by train."
+      },
+      "walkInKm": 0.3,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "walking-track",
+        "name": "Berowra Track (Great North Walk link to Cowan Creek)",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kuringgai-track-to-berowra-station",
+          "title": "NPWS: Mount Ku-ring-gai track to Berowra Station (follows Cowan Creek north to Waratah Bay, then a steep climb to Berowra Station; Grade 3; park always open)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the track east of the Pacific Motorway down Waratah Gully to Waratah Bay is in Ku-ring-gai Chase NP",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6235&lng=151.158&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 80,
+        "last90Days": 25,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Waratah Gully and creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone steps and rock outcrops on the descent",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3,
+        "ascentM": null,
+        "surface": "Steep bush track and rock steps down to the bay; about 1.5 km each way, measured roughly off OpenStreetMap (estimate)"
+      },
+      "howTo": [
+        "Start at Berowra station and take the Berowra Track down Waratah Gully into Ku-ring-gai Chase NP, which is open at night.",
+        "Work the rock steps and outcrops on the way down by headlamp for Broad-tailed Geckos (4 records within 1 km, 2 in the last 90 days).",
+        "Listen for frogs along Waratah Creek, then turn back at Waratah Bay. Save the climb back up for when you still have energy.",
+        "Giant Burrowing Frog has been recorded nearby: keep any record at park level."
+      ],
+      "hazards": [
+        "Steep climb back up to Berowra station (NPWS)",
+        "Rock steps, slippery when wet",
+        "Tidal mud at Waratah Bay"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kuringgai-track-to-berowra-station",
+            "title": "NPWS: Mount Ku-ring-gai track to Berowra Station (follows Cowan Creek north to Waratah Bay, then a steep climb to Berowra Station; Grade 3; park always open)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://maps.bushwalk.com/j/20GHRM/badge",
+            "title": "Wild Walks: Berowra to Mt Kuring-gai (car or train access at the Berowra end; bush track along Cowan Creek)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the track east of the Pacific Motorway down Waratah Gully to Waratah Bay is in Ku-ring-gai Chase NP",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=15/-33.6245/151.1580",
+            "title": "OpenStreetMap: Berowra Track from Berowra station down Waratah Creek to Waratah Bay",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6235&lng=151.158&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1 km",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
     }
   ]
 }
