@@ -24,6 +24,35 @@
         "listening"
       ],
       "accessId": "krg-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Darri Track",
+        "source": {
+          "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Darri-Track",
+          "title": "Ku-ring-gai Council: Darri Track",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Ku-ring-gai Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Darri-Track",
+          "title": "Ku-ring-gai Council track page; NPWS Estate layer shows the Bedford Ave start is outside the national park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.71&lng=151.158&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 2,
+        "allTime": 510,
+        "last90Days": 33,
+        "checked": "2026-12-19"
+      },
       "zones": [
         {
           "name": "Cowan Creek pools and crossings",
@@ -181,6 +210,35 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "Short paths from Duckholes picnic area to the creek",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/duckholes-picnic-area",
+          "title": "NPWS: Duckholes picnic area",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6638&lng=151.2547&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 190,
+        "last90Days": 10,
+        "checked": "2026-12-19"
+      },
       "zones": [
         {
           "name": "McCarrs Creek pools at the Duckhole",
@@ -301,6 +359,1345 @@
           {
             "url": "https://www.inaturalist.org/observations?lat=-33.6638&lng=151.2547&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
             "title": "iNaturalist: research-grade herp records within 1.5 km of the Duckhole",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blue-gum-walk",
+      "name": "Blue Gum Walk, Joes Mountain and Waitara Creek",
+      "subareaId": "berowra-valley-hornsby",
+      "location": {
+        "lat": -33.7005,
+        "lng": 151.0868,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Rosemead Rd, Hornsby (street)",
+        "lat": -33.7005,
+        "lng": 151.0868,
+        "note": "Walk start per Hornsby Council. Street parking; check signs."
+      },
+      "walkInKm": 0.3,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "hornsby-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Blue Gum Walk",
+        "source": {
+          "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+          "title": "Hornsby Shire Council: Blue Gum Walk",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Hornsby Shire Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: start is council land, lower walk is Berowra Valley NP",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.697&lng=151.085&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 380,
+        "last90Days": 30,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Blue gum forest and gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Waitara Creek cascades and pools",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone walls and boulders",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 4,
+        "ascentM": 200,
+        "surface": "Bush track with steep descents, loose surfaces and creek crossings"
+      },
+      "howTo": [
+        "Park on Rosemead Rd, Hornsby, and start down the Blue Gum Walk into the blue gum forest.",
+        "Work the gully floor slowly. Golden-crowned Snakes and Small-eyed Snakes hunt in leaf litter on warm, humid nights: look along track edges, never turn rocks or logs.",
+        "At Waitara Creek, stop at each cascade and pool to listen before using a torch.",
+        "Scan sandstone walls and boulders by headlamp for Broad-tailed Geckos.",
+        "Turn back the way you came, or before any crossing that looks high."
+      ],
+      "hazards": [
+        "Creek crossings may be impassable after heavy rain (check the Waitara Creek crossing near Ginger Meggs Park)",
+        "Fishponds stepping stones flood, and the pool has a history of swimming deaths",
+        "Steep, slippery or loose sections and fallen timber",
+        "Limited mobile coverage: download the map first",
+        "Do not walk on Total Fire Ban days"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+            "title": "Hornsby Shire Council: Blue Gum Walk",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.trailhiking.com.au/hikes/blue-gum-walk-joes-mountain-circuit/",
+            "title": "Trail Hiking Australia: Blue Gum Walk, Joes Mountain circuit (trailhead coordinates)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://bushwalk.com/j/RGA5XX",
+            "title": "Wild Walks: Hornsby to Mt Kuring-gai (Fishponds stepping stones, swimming fatalities)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer (trailhead outside the NP, Fishponds inside Berowra Valley NP)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.697&lng=151.085&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1.5 km of the Blue Gum Walk",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-track-bradley-reserve",
+      "name": "STEP Track, Bradley Reserve (council section)",
+      "subareaId": "lane-cove-headwaters",
+      "location": {
+        "lat": -33.7526,
+        "lng": 151.103,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Canoon Rd, South Turramurra (street, near the courts)",
+        "lat": -33.7495,
+        "lng": 151.1022,
+        "note": "Or the end of Kingsford Ave. Park on the street, not inside the courts car park, unless you have confirmed it has no gate."
+      },
+      "walkInKm": 0.4,
+      "methods": [
+        "trail",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "krg-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "STEP Track",
+        "source": {
+          "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/STEP-Track",
+          "title": "Ku-ring-gai Council: STEP Track",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Ku-ring-gai Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Bradley Reserve is outside Lane Cove NP, which runs along the river",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.752&lng=151.103&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 656,
+        "last90Days": 67,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge, hanging swamp and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Coachwood gully and waterfall (above the river flat)",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.7,
+        "ascentM": 98,
+        "surface": "Service trail, boardwalk and stepped bush track with short steep hills"
+      },
+      "howTo": [
+        "Start from Canoon Rd near the courts or the end of Kingsford Ave and follow the STEP Track signs into Bradley Reserve.",
+        "Stay on the council section after dark: turn back before the river flat and the Great North Walk junction. The river corridor is Lane Cove NP, which closes at 7pm in daylight saving and 6pm otherwise.",
+        "On the ridge, scan sandstone outcrops and the hanging swamp edges by headlamp for Broad-tailed Geckos and small snakes. Never turn rocks.",
+        "In the gully, stop at the waterfall and boardwalk to listen for frogs before using a torch.",
+        "Golden-crowned Snakes have been recorded here recently: walk the gully track slowly on warm, humid nights and watch the leaf litter at the track edge."
+      ],
+      "hazards": [
+        "Short steep hills and not all cliff edges are fenced",
+        "Slippery boardwalk and rock after rain",
+        "Crossing into Lane Cove NP after closing time is not allowed"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/STEP-Track",
+            "title": "Ku-ring-gai Council: STEP Track (Kingsford Ave start, Canoon Rd and Cove St entries)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.bushwalk.com/j/N781GD",
+            "title": "Wild Walks: STEP Track circuit (Canoon courts start coordinates, 2.7 km, 98 m climb, Class 3)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27BRADLEY+RESERVE%27&outFields=*&outSR=4326&f=json",
+            "title": "NSW Spatial Services POI: Bradley Reserve position",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: Lane Cove NP runs along the river west of Bradley Reserve",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park/visitor-info",
+            "title": "NPWS: Lane Cove NP hours (9am to 7pm daylight saving, to 6pm otherwise)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.752&lng=151.103&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1 km of Bradley Reserve",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "west-head-rd-dusk-cruise",
+      "name": "West Head Rd dusk cruise (inside the gate, out before it locks)",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.652,
+        "lng": 151.26,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Duckholes picnic area car park (start and finish)",
+        "lat": -33.6636,
+        "lng": 151.2541,
+        "note": "Outside the West Head gate. Stop inside the gate only at signed car parks, never on the road edge."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "public-road",
+        "name": "West Head Rd, Ku-ring-gai Chase NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase visitor info (West Head gates 8:30pm to 6am daylight saving, 6pm to 6am otherwise)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 356,
+        "last90Days": 11,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and road cuttings along West Head Rd",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 5,
+        "ascentM": null,
+        "surface": "Sealed road, driven slowly; about 2.4 km straight line from Duckholes to the north end of the record cluster, so about 5 km there and back by road (estimate)"
+      },
+      "howTo": [
+        "Daylight saving only: enter the West Head gate after sunset and be back out before it locks at 8:30pm. In standard time the gate locks at 6pm, so this cruise does not work then.",
+        "Pay the $12 vehicle entry in the Park'nPay app before you go in.",
+        "Drive slowly with fitted driving lamps through the sandstone heath and cuttings north of Duckholes. Most of the park's 29 Bandy-bandy records on iNaturalist sit on this stretch.",
+        "Do not use a hand-held spotlight while moving. Stop only in signed car parks, then look on foot with a headlamp at the car park edge.",
+        "Never walk along West Head Rd at night. For a walk afterwards, park at Duckholes outside the gate."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm in daylight saving: a car left inside is locked in",
+        "Fast traffic and no safe verge on West Head Rd",
+        "Wildlife and cyclists on the road at dusk"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase visitor info (West Head gates 8:30pm to 6am daylight saving, 6pm to 6am otherwise)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?taxon_id=35073&nelat=-33.64&nelng=151.30&swlat=-33.73&swlng=151.12&quality_grade=research",
+            "title": "iNaturalist: research-grade Bandy-bandy records, Ku-ring-gai Chase (29, most on West Head Rd)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fishponds-berowra-creek",
+      "name": "Fishponds, Berowra Creek",
+      "subareaId": "berowra-valley-hornsby",
+      "location": {
+        "lat": -33.6926,
+        "lng": 151.0832,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Rosemead Rd, Hornsby (street)",
+        "lat": -33.7005,
+        "lng": 151.0868,
+        "note": "Same start as the Blue Gum Walk. Street parking; check signs."
+      },
+      "walkInKm": 1.2,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "berowra-valley-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Blue Gum Walk to the Great North Walk, Fishponds side track",
+        "source": {
+          "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+          "title": "Hornsby Shire Council: Blue Gum Walk (Fishponds 2.4 km return from Rosemead Rd)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Fishponds is in Berowra Valley National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6926&lng=151.0832&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1 km of Fishponds",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 172,
+        "last90Days": 8,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Fishponds pool and Berowra Creek edges",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone boulders and walls above the creek",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 2.4,
+        "ascentM": null,
+        "surface": "Steep bush track down to the creek, rock steps and flood-prone stepping stones"
+      },
+      "howTo": [
+        "Park on Rosemead Rd, Hornsby, and walk down to the Great North Walk, then take the side track to Fishponds (about 2.4 km return per Hornsby Council).",
+        "Do not cross the stepping stones at night or when the creek is up. Work the near bank only.",
+        "Listen at the pool edge first for frogs, then scan the sandstone boulders above the creek for Broad-tailed Geckos.",
+        "Most records here are day species (Water Dragons, skinks). Treat this as a back-up to the Blue Gum Walk on frog nights."
+      ],
+      "hazards": [
+        "Fishponds has a history of swimming deaths: stay out of the water",
+        "Stepping stones flood; never cross flooded waterways",
+        "Steep, slippery descent",
+        "Limited mobile coverage"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+            "title": "Hornsby Shire Council: Blue Gum Walk (Fishponds 2.4 km return from Rosemead Rd)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://bushwalk.com/j/RGA5XX",
+            "title": "Wild Walks: Hornsby to Mt Kuring-gai via Rosemead Park and Fishponds (stepping stones flood prone, swimming fatalities)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27FISHPONDS+WATERHOLE%27&outFields=*&outSR=4326&f=json",
+            "title": "NSW Spatial Services POI: Fishponds Waterhole position",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: Fishponds is in Berowra Valley National Park",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/visitor-info",
+            "title": "NPWS: Berowra Valley NP is always open",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gibberagong-track-bobbin-head",
+      "name": "Gibberagong Track, Cockle Creek from Bobbin Head",
+      "subareaId": "bobbin-head-cowan-creek",
+      "location": {
+        "lat": -33.6592,
+        "lng": 151.1596,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bobbin Head",
+        "lat": -33.6592,
+        "lng": 151.1596,
+        "note": "NPWS lists parking at Bobbin Head and gives no gate time for it, unlike the Sphinx (7pm) and West Head gates. Check signs on arrival and never leave the car anywhere gated. $12 vehicle entry via Park'nPay."
+      },
+      "walkInKm": 0.3,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "walking-track",
+        "name": "Gibberagong walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gibberagong-walking-track",
+          "title": "NPWS: Gibberagong walking track (8.3 km return, Grade 3, mangrove boardwalk, creek crossings)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6592&lng=151.1596&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.2 km of Bobbin Head",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.2,
+        "allTime": 536,
+        "last90Days": 41,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Mangrove boardwalk and Cockle Creek",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone slopes and forest above the creek",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4,
+        "ascentM": null,
+        "surface": "Boardwalk, then bush track with several creek crossings (full track 8.3 km return; about 2 km each way suits a night walk)"
+      },
+      "howTo": [
+        "Park at Bobbin Head and follow the signs onto the Gibberagong track and the mangrove boardwalk.",
+        "On the boardwalk, stop and listen: Eastern Dwarf Tree Frogs are the most recorded frog here.",
+        "Past the boardwalk, scan sandstone outcrops beside the track for Broad-tailed Geckos and watch the track for snakes on warm nights.",
+        "Turn back at the first creek crossing that looks high or after about 2 km."
+      ],
+      "hazards": [
+        "Several creek crossings rise after rain",
+        "Tidal mangrove boardwalk can be slippery",
+        "Vehicle entry fee applies; Sphinx car park gate locks at 7pm, so do not use it for this walk"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gibberagong-walking-track",
+            "title": "NPWS: Gibberagong walking track (8.3 km return, Grade 3, mangrove boardwalk, creek crossings)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gibberagong-walking-track/visitor-info",
+            "title": "NPWS: Gibberagong visitor info (parking at Bobbin Head, $12 vehicle fee, no Bobbin Head gate time listed)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27BOBBIN+HEAD+PICNIC+AREA%27&outFields=*&outSR=4326&f=json",
+            "title": "NSW Spatial Services POI: Bobbin Head Picnic Area position",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "larool-creek-wareemba",
+      "name": "Larool Creek from Wareemba Ave, Thornleigh",
+      "subareaId": "berowra-valley-hornsby",
+      "location": {
+        "lat": -33.7072,
+        "lng": 151.0805,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Wareemba Ave, Thornleigh (street)",
+        "lat": -33.7098,
+        "lng": 151.0806,
+        "note": "Street parking at the track start. Check signs."
+      },
+      "walkInKm": 0.1,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "hornsby-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Track along Larool Creek from Wareemba Ave (Wild Walks route)",
+        "source": {
+          "url": "https://www.bushwalk.com/j/Z09IJQ",
+          "title": "Wild Walks: Wareemba Ave to Thornleigh Station (start coordinates, Larool Creek causeway, Class 4, rough track)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Hornsby Shire Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://landcare.nsw.gov.au/groups/wareemba-ave",
+          "title": "Landcare NSW: Wareemba Ave Bushcare, Hornsby Shire Council, western bank of Larool Creek",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.707&lng=151.08&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1 km of upper Larool Creek",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 204,
+        "last90Days": 22,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Larool Creek banks and causeway",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Gully forest and sandstone above the creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Rough bush track with short steep hills and a concrete causeway over the creek"
+      },
+      "howTo": [
+        "Park on Wareemba Ave, Thornleigh, and take the track down to Larool Creek.",
+        "Walk about 1 km along the creek and back the same way, staying on the track.",
+        "Listen at the causeway and pools first: Leaf Green Tree Frogs are the most recorded frog here.",
+        "Golden-crowned Snakes have 5 research-grade records within 1 km, 2 in the last 90 days: walk the gully sections slowly on warm, humid nights and watch the track edge."
+      ],
+      "hazards": [
+        "Creek water quality is poor (Hornsby Council review): keep hands out of the water",
+        "Causeway and fords flood after rain",
+        "Rough track with fallen timber and short steep hills",
+        "Not all cliffs are fenced"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.bushwalk.com/j/Z09IJQ",
+            "title": "Wild Walks: Wareemba Ave to Thornleigh Station (start coordinates, Larool Creek causeway, Class 4, rough track)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://landcare.nsw.gov.au/groups/wareemba-ave",
+            "title": "Landcare NSW: Wareemba Ave Bushcare, Hornsby Shire Council, western bank of Larool Creek",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: the Wareemba Ave start and first 600 m are outside the national park",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.hornsby.nsw.gov.au/__data/assets/pdf_file/0003/249582/Site-010-Larool-Creek,-Thornleigh.pdf",
+            "title": "Hornsby Council waterway health review, Larool Creek (poor water quality)",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "warrimoo-track-st-ives-chase",
+      "name": "Warrimoo Track, St Ives Chase ridge to Cowan Creek",
+      "subareaId": "cowan-creek-headwaters",
+      "location": {
+        "lat": -33.6965,
+        "lng": 151.1675,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Timbarra Rd, St Ives Chase (street, at the Warrimoo Track start)",
+        "lat": -33.7007,
+        "lng": 151.1658,
+        "note": "Wild Walks lists free parking at the start. It is a residential street: park legally, keep noise down and check signs."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Warrimoo Track (fire trail section to the lookout, then walking track to Cowan Creek)",
+        "source": {
+          "url": "https://maps.bushwalk.com/j/5TUI2O",
+          "title": "Wild Walks: Warrimoo Track to Bobbin Head (start at Timbarra Rd and Warrimoo Track, -33.7007, 151.1658; free parking at the start; Class 3; not all cliffs fenced)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the fire trail and lookout fall inside Ku-ring-gai Chase NP; the boundary is about 10 m from the Timbarra Rd start",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6965&lng=151.1675&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 72,
+        "last90Days": 5,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Ridge fire trail and sandstone lookout",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Upper Cowan Creek below the lookout",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Gentle fire trail to a lookout (about 1 km each way); past that a narrow, steep bush track to the creek"
+      },
+      "howTo": [
+        "Park on Timbarra Rd, St Ives Chase, and enter at the Warrimoo Track sign. You are in Ku-ring-gai Chase NP from the first few metres, which is open at night.",
+        "Walk the fire trail slowly to the lookout and back. Scan rock outcrops and the trail edge by headlamp for geckos and snakes crossing.",
+        "Only go down the steep track to Cowan Creek at night if you have walked it in daylight first. At the creek, listen for frogs rather than searching soaks.",
+        "Check the tide before going along the creek: a sandstone overhang squeezes the track and parts go under water at high tide.",
+        "Giant Burrowing Frog is threatened: keep any record at reserve level and never share the exact site."
+      ],
+      "hazards": [
+        "Steep, narrow descent from the lookout to Cowan Creek",
+        "Not all cliffs are fenced (Wild Walks)",
+        "Creekside track partly under water at high tide",
+        "1080 fox baiting is run in Ku-ring-gai Chase NP at times: keep dogs out"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://maps.bushwalk.com/j/5TUI2O",
+            "title": "Wild Walks: Warrimoo Track to Bobbin Head (start at Timbarra Rd and Warrimoo Track, -33.7007, 151.1658; free parking at the start; Class 3; not all cliffs fenced)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://hikingtheworld.blog/2019/09/14/st-ives-to-mt-ku-ring-gai-via-warrimoo-track/",
+            "title": "Hiking the World: St Ives to Mt Kuring-gai via Warrimoo Track (fire trail about 1 km to a lookout, then a narrow track drops steeply to Cowan Creek; a sandstone overhang squeezes the track at high tide)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the fire trail and lookout fall inside Ku-ring-gai Chase NP; the boundary is about 10 m from the Timbarra Rd start",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6965&lng=151.1675&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1 km",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase NP visitor info (always open; only some gates close)",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bobbin-head-roads-night-cruise",
+      "name": "Bobbin Head Rd and Ku-ring-gai Chase Rd night cruise",
+      "subareaId": "bobbin-head-cowan-creek",
+      "location": {
+        "lat": -33.6712,
+        "lng": 151.1463,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bobbin Head (signed car parks at the bottom of both roads)",
+        "lat": -33.6592,
+        "lng": 151.1596,
+        "note": "Turn around or stop only in signed car parks. NPWS gives no night gate time for Bobbin Head parking, unlike the Sphinx car park (7pm): check signs on arrival and never stop anywhere gated."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "public-road",
+        "name": "Bobbin Head Rd (from North Turramurra) and Ku-ring-gai Chase Rd (from Mt Colah), through Ku-ring-gai Chase NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase visitor info (park always open; entry by Bobbin Head Rd at North Turramurra and Ku-ring-gai Chase Rd off the Pacific Motorway; only the West Head and Sphinx car park gates close; $12 per vehicle per day)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: both roads run through Ku-ring-gai Chase National Park between the North Turramurra and Mt Colah park boundaries",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6712&lng=151.1463&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3 km (includes the busy Bobbin Head picnic area, so totals carry observer bias)",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 3,
+        "allTime": 1070,
+        "last90Days": 99,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Ridge-top road sections through sandstone woodland and heath",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Descents into the Cockle Creek and Cowan Creek gullies",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 10,
+        "ascentM": null,
+        "surface": "Sealed, winding park roads; about 10 km from North Turramurra down to Bobbin Head and up to Mt Colah, measured roughly off OpenStreetMap (estimate)"
+      },
+      "howTo": [
+        "Pay the $12 vehicle entry in the Park'nPay app before you go in. The park and both roads stay open at night; only the West Head and Sphinx car park gates close.",
+        "Enter from Bobbin Head Rd at North Turramurra, drive down to Bobbin Head and out up Ku-ring-gai Chase Rd to Mt Colah (or the reverse), slowly, with fitted driving lamps.",
+        "Watch the road surface and edges on warm nights, best after rain, for snakes and frogs crossing. Giant Burrowing Frogs move on wet nights: a crossing record stays at park level, never a precise site.",
+        "Do not use a hand-held spotlight while moving. Stop only in signed car parks, then look on foot with a headlamp at the car park edge.",
+        "Do not walk along either road at night: they are narrow and winding with no safe verge."
+      ],
+      "hazards": [
+        "Narrow, winding roads with steep drops and no safe verge",
+        "Wildlife and cyclists on the road at dusk",
+        "Do not stop on the road itself to look at an animal: pull into a signed car park"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase visitor info (park always open; entry by Bobbin Head Rd at North Turramurra and Ku-ring-gai Chase Rd off the Pacific Motorway; only the West Head and Sphinx car park gates close; $12 per vehicle per day)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: both roads run through Ku-ring-gai Chase National Park between the North Turramurra and Mt Colah park boundaries",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6712&lng=151.1463&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3 km (includes the busy Bobbin Head picnic area, so totals carry observer bias)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=14/-33.6712/151.1463",
+            "title": "OpenStreetMap: road alignment of Bobbin Head Rd and Ku-ring-gai Chase Rd",
             "checked": "2026-12-19"
           }
         ]

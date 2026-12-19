@@ -48,7 +48,9 @@
       "howTo": [
         "Walk the creek line slowly and listen."
       ],
-      "hazards": [],
+      "hazards": [
+        "Test hazard"
+      ],
       "verified": {
         "date": "2026-12-19",
         "sources": [
@@ -58,6 +60,35 @@
             "checked": "2026-12-19"
           }
         ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
       }
     },
     {
@@ -107,7 +138,9 @@
       "howTo": [
         "Walk the creek line slowly and listen."
       ],
-      "hazards": [],
+      "hazards": [
+        "Test hazard"
+      ],
       "verified": {
         "date": "2026-12-19",
         "sources": [
@@ -117,6 +150,35 @@
             "checked": "2026-12-19"
           }
         ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
       }
     },
     {
@@ -166,7 +228,9 @@
       "howTo": [
         "Walk the creek line slowly and listen."
       ],
-      "hazards": [],
+      "hazards": [
+        "Test hazard"
+      ],
       "verified": {
         "date": "2026-12-19",
         "sources": [
@@ -177,7 +241,36 @@
           }
         ]
       },
-      "colour": "red"
+      "colour": "red",
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
     },
     {
       "id": "test-illegal-walkin",
@@ -226,7 +319,9 @@
       "howTo": [
         "Walk the creek line slowly and listen."
       ],
-      "hazards": [],
+      "hazards": [
+        "Test hazard"
+      ],
       "verified": {
         "date": "2026-12-19",
         "sources": [
@@ -236,6 +331,484 @@
             "checked": "2026-12-19"
           }
         ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Parks",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "test-wrong-tenure",
+      "name": "Test wrong tenure",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [
+        "Test hazard"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "A private owner",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "test-far-parking",
+      "name": "Test far parking",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.650000000000006,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [
+        "Test hazard"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "test-cruise-off-road",
+      "name": "Test cruise off road",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [
+        "Test hazard"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "test-private-land",
+      "name": "Test private land",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [
+        "Test hazard"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": false,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "test-open-bush",
+      "name": "Test open bush",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [
+        "Test hazard"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "route": {
+        "kind": "off-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
       }
     }
   ]

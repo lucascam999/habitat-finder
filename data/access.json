@@ -162,6 +162,63 @@
           "checked": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "hornsby-council-bushland",
+      "name": "Hornsby Shire Council bushland reserves",
+      "landManager": "Hornsby Shire Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park legally on the street at the track entry and check signs on the night."
+      },
+      "notes": "The council walk pages list no opening hours, only a warning not to walk on Total Fire Ban days. That is absence of a stated closure, not a written permission, so recheck signs at each entry. Tracks that run on into Berowra Valley NP fall under that park's record (always open).",
+      "sources": [
+        {
+          "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+          "title": "Hornsby Shire Council: Blue Gum Walk",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/visitor-info",
+          "title": "NPWS: Berowra Valley National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "garigal-np",
+      "name": "Garigal National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "06:00",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "No evening parking inside the park."
+      },
+      "notes": "NPWS states the park is open 6am to 6pm, or 8pm in daylight saving, so after-dark walk-ins inside the NP boundary are treated as not legal. In daylight saving a dusk walk must be out by 8pm. Council reserves beside the park (for example on Middle Harbour Creek) need their own access record.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+          "title": "NPWS: Garigal National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
     }
   ]
 }

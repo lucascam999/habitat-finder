@@ -93,7 +93,9 @@ test('roadmap: opens from the header and shows every step from the data @site', 
   expect(await page.locator('#tab-roadmap .tasks li').count()).toBeGreaterThan(30);
   // Count comes from the shipped data, so adding spots never breaks this test.
   const shipped = JSON.parse(readFileSync(new URL('../../data/spots.json', import.meta.url), 'utf8')).spots.length;
-  await expect(page.locator('[data-step="3"]')).toContainText(`${Math.min(shipped, 10)} of 10 verified`);
+  const roadmap = JSON.parse(readFileSync(new URL('../../data/roadmap.json', import.meta.url), 'utf8'));
+  const target = roadmap.roadmap.find((s) => s.id === 'verified-spots').progress.target;
+  await expect(page.locator('[data-step="3"]')).toContainText(`${Math.min(shipped, target)} of ${target} verified`);
   await page.getByRole('tab', { name: 'Tonight' }).click();
   await expect(page.locator('#tab-roadmap')).toBeHidden();
 });

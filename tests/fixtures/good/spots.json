@@ -48,7 +48,9 @@
       "howTo": [
         "Walk the creek line slowly and listen."
       ],
-      "hazards": [],
+      "hazards": [
+        "Test hazard"
+      ],
       "verified": {
         "date": "2026-12-19",
         "sources": [
@@ -58,6 +60,35 @@
             "checked": "2026-12-19"
           }
         ]
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
       }
     },
     {
@@ -106,7 +137,9 @@
       "howTo": [
         "Walk the creek line slowly and listen."
       ],
-      "hazards": [],
+      "hazards": [
+        "Test hazard"
+      ],
       "verified": {
         "date": "2026-12-19",
         "sources": [
@@ -116,6 +149,35 @@
             "checked": "2026-12-19"
           }
         ]
+      },
+      "route": {
+        "kind": "public-road",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Parks",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
       }
     }
   ]
