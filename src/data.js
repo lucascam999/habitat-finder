@@ -7,7 +7,7 @@
 import { validate } from './validate.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {

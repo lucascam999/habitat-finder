@@ -1,0 +1,95 @@
+{
+  "$id": "roadmap",
+  "title": "Roadmap step",
+  "description": "One step of the project roadmap from the brief, shown on the Roadmap page.",
+  "file": {
+    "key": "roadmap"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "step",
+        "title",
+        "status",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "done",
+            "active",
+            "next",
+            "todo"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "progress": {
+          "description": "Live progress worked out from the data. spots-verified counts records in data/spots.json.",
+          "type": "object",
+          "required": [
+            "kind",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "spots-verified"
+              ]
+            },
+            "target": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "done",
+                  "active",
+                  "next",
+                  "todo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
