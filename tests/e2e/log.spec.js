@@ -147,6 +147,7 @@ test('past walk at another place: name, pin, saved and offered again', async ({ 
   await expect(card).toContainText('Bandy-bandy');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));
   expect(stored[0].place).toEqual(expect.objectContaining({ name: 'Test Creek crossing', lat: expect.any(Number) }));
+  expect(stored[0].spotId).toBe('place-test-creek-crossing');
   // The place is offered in the list next time.
   await page.getByRole('button', { name: 'or add a past walk' }).click();
   await expect(page.locator('#tab-log select').first().locator('option[value="place:Test Creek crossing"]')).toHaveCount(1);
