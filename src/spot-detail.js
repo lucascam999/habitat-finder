@@ -209,6 +209,12 @@ function profileSvg(o, colour) {
  * @param {HTMLElement} root
  * @param {object} ctx { spot, route, access, speciesById, scoreView, selected, onSelect(optionId), onClose() }
  */
+function logButton(onLog) {
+  const b = el('button', { type: 'button', class: 'btn', 'data-log-here': '' }, 'Log a walk');
+  b.addEventListener('click', onLog);
+  return b;
+}
+
 export function renderSpotDetail(root, ctx) {
   const { spot, route, access, speciesById, scoreView } = ctx;
   const options = orderedOptions(route);
@@ -324,7 +330,8 @@ export function renderSpotDetail(root, ctx) {
   const park = o?.parking || spot.parking;
   parts.push(el('div', { class: 'sd-buttons' },
     el('a', { class: 'btn pri', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'data-directions': '' }, 'Directions'),
-    el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info')));
+    el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info'),
+    ctx.onLog ? logButton(ctx.onLog) : null));
 
   if (route) {
     parts.push(el('div', { class: 'meta sd-sources' }, 'Route data: ',

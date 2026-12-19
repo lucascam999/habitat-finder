@@ -205,7 +205,7 @@ export function renderLog(root, data, ctx = {}) {
     const fresh = localLogs();
     const i = fresh.findIndex((l) => l.id === id);
     if (i >= 0) {
-      fresh[i] = { ...fresh[i], weather: log.weather, targets: log.targets || fresh[i].targets, modelVersion: log.modelVersion || fresh[i].modelVersion };
+      fresh[i] = { ...fresh[i], weather: log.weather, weatherTried: true, targets: log.targets || fresh[i].targets, modelVersion: log.modelVersion || fresh[i].modelVersion };
       saveLocal(fresh);
       if (view === 'home' && !active()) draw();
     }
@@ -380,7 +380,8 @@ export function renderLog(root, data, ctx = {}) {
     const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${log.km ? `, ${log.km} km` : ''}`, weather].filter(Boolean).join('. ');
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, spotName(log.spotId)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
-      el('div', { class: 'meta' }, meta || (log.origin === 'phone' ? 'Weather loading...' : '')),
+      el('div', { class: 'meta' }, meta),
+      log.origin === 'phone' && !weather ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
       log.found.length ? chips : el('div', { class: 'meta lg-blank' }, 'Blank night: nothing found.'),
       log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
       log.notes ? el('details', { class: 'lg-notes' }, el('summary', {}, 'Notes'), el('p', {}, log.notes)) : null);
@@ -408,7 +409,17 @@ export function renderLog(root, data, ctx = {}) {
     return card;
   }
 
+  // Walks saved offline get their weather the next time the Log opens online.
+  const retried = new Set();
+  function retryWeather() {
+    if (globalThis.navigator?.onLine === false) return;
+    for (const l of localLogs()) {
+      if (!l.weather && !l.weatherNote && l.weatherTried && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
+    }
+  }
+
   function home() {
+    retryWeather();
     const select = spotPicker(lastSpotId || ctx.suggestSpot?.() || data.spots[0]?.id);
     select.addEventListener('change', () => { lastSpotId = select.value; });
     const start = el('button', { type: 'button', class: 'btn pri' }, 'Start walk');
@@ -473,5 +484,15 @@ export function renderLog(root, data, ctx = {}) {
   }
 
   draw();
-  return { redraw: draw };
+  return {
+    redraw: draw,
+    /** Open the Log home with this spot picked (from the spot detail view). */
+    pickSpot(id) {
+      if (!spots.has(id)) return;
+      lastSpotId = id;
+      if (!active()) view = 'home';
+      flashMsg = null;
+      draw({ top: true });
+    }
+  };
 }

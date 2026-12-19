@@ -82,3 +82,8 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .lg-photo img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 .lg-photo-x { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
 .lg-gpx { margin-top: 8px; }
+
+/* Comfortable tap targets on a phone (QA pass 19 Dec) */
+.lg-method button, .lg-export .chip, .lg-photo-btn, .lg-gps .chip { min-height: 38px; }
+.lg-past-link .linkish, .lg-gpx { min-height: 36px; display: inline-flex; align-items: center; }
+.lg-wx-missing { font-style: italic; }

@@ -89,3 +89,11 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await detail.locator('[data-route="best-habitat"]').click();
   await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'best-habitat');
 });
+
+test('spot detail: Log a walk opens the Log tab with that spot picked', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  await page.locator('#tab-spot [data-log-here]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'log');
+  await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
+});

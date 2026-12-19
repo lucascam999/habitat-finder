@@ -166,7 +166,8 @@ function openSpot(id, optionId, fit = true) {
     noRouteReason: route?.notMapped,
     onSelect: (opt) => openSpot(id, opt),
     onStopTap: (n) => mapCtl?.focusStop(n),
-    onClose: () => closeSpot()
+    onClose: () => closeSpot(),
+    onLog: () => { logApi?.pickSpot(id); showTab('log'); }
   });
   showTab('spot');
   root.dataset.spot = id;
@@ -194,6 +195,7 @@ let rankingText = 'ranked on habitat';
 let speciesById = new Map();
 let starred = loadTargets();
 let intelApi = null;
+let logApi = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
 
@@ -481,7 +483,7 @@ const RENDERERS = {
     );
   },
   log(root, data) {
-    renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
+    logApi = renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
   },
   intel(root, data) {
     intelApi = renderIntel(root, data, {
