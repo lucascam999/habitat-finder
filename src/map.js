@@ -2,8 +2,8 @@
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
+import { DEFAULT_FILTER, pickSpots } from './spot-filter.js';
 
-export const HOME = { lat: -33.7177, lng: 151.1153, name: 'Wahroonga' };
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
 export const ZONE_MIN_ZOOM = 13;
 // Zone tiles are cut on the standard web map grid at this zoom.
@@ -34,14 +34,13 @@ export const BASEMAPS = {
   }
 };
 
-// Bottom filter chips. Each tests one spot record.
-export const FILTERS = {
-  all: { label: 'All', test: () => true },
-  walks: { label: 'Walks', test: (s) => s.methods.some((m) => m === 'trail' || m === 'listening' || m === 'rock-wall') },
-  creeks: { label: 'Creeks', test: (s) => s.methods.includes('creek') },
-  cruise: { label: 'Cruise', test: (s) => s.methods.includes('road-cruise') },
-  easy: { label: 'Easy', test: (s) => s.difficulty.level === 'easy' }
-};
+// Keep the ring clear of the floating toggles and the sheet.
+const FIT = { paddingTopLeft: [8, 130], paddingBottomRight: [8, 230] };
+function radiusBounds(f) {
+  const dLat = f.radiusKm / 111.2;
+  const dLng = f.radiusKm / (111.32 * Math.cos((f.origin.lat * Math.PI) / 180));
+  return [[f.origin.lat - dLat, f.origin.lng - dLng], [f.origin.lat + dLat, f.origin.lng + dLng]];
+}
 
 let cssAdded = false;
 function addLeafletCss() {
@@ -83,7 +82,8 @@ export function tilesFor(bounds, z = TILE_ZOOM) {
 /**
  * Mount the map into `el`.
  * options: spots (verified spot records), habitatDir (default data/habitat),
- * onZoneTap(info | null), onSpotTap(spot), onIssue(message), basemap, filter.
+ * onZoneTap(info | null), onSpotTap(spot), onPicked(list, filter),
+ * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js).
  * Returns a small controller.
  */
 export function mountMap(el, options = {}) {
@@ -93,11 +93,14 @@ export function mountMap(el, options = {}) {
     habitatDir = 'data/habitat',
     onZoneTap = () => {},
     onSpotTap = () => {},
+    onPicked = () => {},
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true })
-    .setView([HOME.lat, HOME.lng], 12);
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true });
+  // Open on the whole search radius. Set before any tiles load, so no tile
+  // request is cancelled by a second move.
+  map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
   map.attributionControl.setPrefix(false);
 
   let base = null;
@@ -183,24 +186,62 @@ export function mountMap(el, options = {}) {
   })();
   map.on('moveend zoomend', updateLayers);
 
-  // Spot markers. Coordinates are area level only (checked in src/data.js).
+  // Only the best few spots get a pin (Lucas: never hundreds). Coordinates
+  // are area level only (checked in src/data.js).
   const markers = L.layerGroup().addTo(map);
-  let filter = options.filter || 'all';
+  let filter = { ...DEFAULT_FILTER, ...(options.filter || {}) };
+  let picked = [];
+
+  // Search radius: a dashed ring with a handle you drag to resize it.
+  const ring = L.circle([filter.origin.lat, filter.origin.lng], {
+    radius: filter.radiusKm * 1000, color: cssVar('--accent', '#7cc47f'), weight: 1.5, dashArray: '6 6',
+    fill: false, interactive: false
+  }).addTo(map);
+  const originDot = L.circleMarker([filter.origin.lat, filter.origin.lng], {
+    radius: 6, color: cssVar('--text', '#e6eee8'), weight: 2, fillColor: cssVar('--accent', '#7cc47f'), fillOpacity: 1, interactive: false
+  }).addTo(map);
+  const handle = L.marker([0, 0], {
+    draggable: true, keyboard: false, zIndexOffset: 500,
+    icon: L.divIcon({ className: 'hf-ring-handle', html: '<span></span>', iconSize: null, iconAnchor: [0, 0] })
+  }).addTo(map);
+  const handleText = () => { const n = handle.getElement()?.querySelector('span'); if (n) n.textContent = `${filter.radiusKm} km`; };
+  handle.on('add', handleText);
+  function placeRing() {
+    const o = L.latLng(filter.origin.lat, filter.origin.lng);
+    ring.setLatLng(o).setRadius(filter.radiusKm * 1000);
+    originDot.setLatLng(o);
+    // Handle sits on the ring due east of the start point.
+    handle.setLatLng([o.lat, o.lng + filter.radiusKm / (111.32 * Math.cos((o.lat * Math.PI) / 180))]);
+    handleText();
+  }
+  const snap = (km) => Math.min(100, Math.max(5, Math.round(km / 5) * 5));
+  handle.on('drag', () => {
+    const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
+    ring.setRadius(km * 1000);
+    const n = handle.getElement()?.querySelector('span');
+    if (n) n.textContent = `${km} km`;
+  });
+  handle.on('dragend', () => {
+    const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
+    setFilter({ radiusKm: km });
+  });
+
   function drawSpots() {
     markers.clearLayers();
-    const test = (FILTERS[filter] || FILTERS.all).test;
-    for (const s of spots) {
-      if (!test(s)) continue;
+    picked = pickSpots(spots, filter);
+    for (const p of picked) {
+      const s = p.spot;
       const icon = L.divIcon({
         className: 'hf-spot',
-        html: `<span class="hf-dot"></span><span class="hf-name"></span>`,
+        html: '<span class="hf-rank"></span><span class="hf-name"></span>',
         iconSize: null,
-        iconAnchor: [9, 9]
+        iconAnchor: [14, 14]
       });
-      const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });
+      const m = L.marker([s.location.lat, s.location.lng], { icon, title: `${p.rank}. ${s.name}`, keyboard: true });
       m.on('add', () => {
         const node = m.getElement();
         node.dataset.mapSpot = s.id;
+        node.querySelector('.hf-rank').textContent = String(p.rank);
         node.querySelector('.hf-name').textContent = s.name;
       });
       m.on('click', (e) => {
@@ -209,31 +250,43 @@ export function mountMap(el, options = {}) {
       });
       markers.addLayer(m);
     }
-    el.dataset.spotCount = String(markers.getLayers().length);
+    el.dataset.spotCount = String(picked.length);
+    onPicked(picked, filter);
   }
+
+  function setFilter(patch) {
+    const before = filter.origin;
+    filter = { ...filter, ...patch };
+    placeRing();
+    drawSpots();
+    if (patch.origin && patch.origin !== before) {
+      map.fitBounds(radiusBounds(filter), FIT);
+    }
+  }
+  placeRing();
   drawSpots();
 
   return {
     map,
     ready,
     setBasemap,
-    setFilter(key) {
-      filter = FILTERS[key] ? key : 'all';
-      drawSpots();
-    },
-    // Nearest visible spot to a point, for the tapped-zone tile.
+    setFilter,
+    getFilter: () => filter,
+    picked: () => picked,
+    // Nearest verified spot to a point, for the tapped-zone tile.
     nearestSpot(latlng) {
-      const test = (FILTERS[filter] || FILTERS.all).test;
       let best = null;
       for (const s of spots) {
-        if (!test(s)) continue;
         const km = map.distance(latlng, [s.location.lat, s.location.lng]) / 1000;
         if (!best || km < best.km) best = { spot: s, km: Math.round(km * 10) / 10 };
       }
       return best;
     },
+    // Use the phone's position as the start point.
     locate() {
-      map.locate({ setView: true, maxZoom: 14 });
+      map.once('locationfound', (e) => setFilter({ origin: { lat: e.latlng.lat, lng: e.latlng.lng, name: 'My location' } }));
+      map.once('locationerror', (e) => onIssue(`location: ${e.message}`));
+      map.locate({ setView: false, maximumAge: 60000, timeout: 15000 });
     },
     invalidate() {
       map.invalidateSize();
