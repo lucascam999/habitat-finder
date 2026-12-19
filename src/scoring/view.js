@@ -1,0 +1,76 @@
+// Turn a scoreSpot() result into what the spot score panel shows.
+// Pure, no DOM, so the tests check the wording and numbers directly.
+
+const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Snakes', geckos: 'Geckos', dusk: 'Dusk' };
+const GROUP_NOUN = { frogs: 'frog', snakes: 'snake', geckos: 'gecko', dusk: 'dusk' };
+const SPECIES_GROUP = { frogs: 'Frog', snakes: 'Night snake', geckos: 'Gecko', dusk: 'Dusk' };
+const NIGHT = ['frogs', 'geckos', 'snakes'];
+const UNIT = { tempWindow: ' C', meanMin10: ' C', rain72: ' mm', rainDuring: ' mm/h', windMax: ' km/h', gustMax: ' km/h', rhWindow: '%', cloudDay: '% cloud', moonlight: '' };
+
+/** Whole percent, never rounding a real chance down to 0 or up to 100. */
+export function pct(p) {
+  if (p <= 0) return 0;
+  if (p >= 1) return 100;
+  return Math.min(99, Math.max(1, Math.round(p * 100)));
+}
+
+function fmt(v, input) {
+  if (v === null || v === undefined) return '?';
+  if (input === 'moonlight') return v < 0.05 ? 'Moon down' : `Moonlight ${Math.round(v * 100)}%`;
+  return `${Math.round(v * 10) / 10}${UNIT[input] ?? ''}`;
+}
+
+/**
+ * @param {object} score  scoreSpot() result.
+ * @param {Map<string, object>} speciesById  species.json records.
+ * @param {number} [top]  How many likely species to list.
+ */
+export function spotView(score, speciesById, top = 5) {
+  const groups = ['frogs', 'geckos', 'snakes', 'dusk']
+    .filter((g) => score.groups[g])
+    .map((g) => ({ id: g, label: GROUP_LABEL[g], pct: pct(score.groups[g].today), bestPct: pct(score.groups[g].bestDay) }));
+
+  const night = NIGHT.filter((g) => score.groups[g]).map((g) => score.groups[g]);
+  const species = night
+    .flatMap((g) => g.species.map((s) => ({ ...s, group: g.id })))
+    .sort((a, b) => b.today - a.today)
+    .slice(0, top)
+    .map((s) => ({
+      id: s.speciesId,
+      name: speciesById.get(s.speciesId)?.commonName ?? s.speciesId,
+      kind: SPECIES_GROUP[s.group],
+      pct: pct(s.today)
+    }));
+
+  const lead = night.slice().sort((a, b) => b.today - a.today)[0];
+  const strong = night.filter((g) => g.today >= 0.3);
+  let headline;
+  if (score.vetoes.length) headline = `Not tonight: ${score.vetoes[0].label.toLowerCase()}`;
+  else if (strong.length >= 2) headline = 'An all-round night';
+  else if (lead && lead.today >= 0.3) headline = `A ${GROUP_NOUN[lead.id]} night`;
+  else headline = 'A quiet night';
+
+  const expected = Math.round(score.expected * 10) / 10;
+  const finds = expected < 0.5 ? 'a find is a long shot' : `about ${expected} species in ${score.hours} hours`;
+
+  // What holds tonight back: night-group factors costing 20% or more.
+  const holding = [];
+  for (const g of night) {
+    for (const f of g.conditions?.factors ?? []) {
+      if (!f.missing && f.multiplier <= 0.8) holding.push({ text: `${fmt(f.value, f.input)}: ${GROUP_LABEL[g.id].toLowerCase()} x${f.multiplier}`, low: true, m: f.multiplier });
+    }
+  }
+  holding.sort((a, b) => a.m - b.m);
+
+  return {
+    pct: pct(score.today),
+    bestPct: pct(score.bestDay),
+    headline,
+    finds,
+    groups,
+    species,
+    holding: holding.slice(0, 4),
+    forecast: score.forecast,
+    vetoed: score.vetoes.length > 0
+  };
+}
