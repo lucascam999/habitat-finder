@@ -261,3 +261,9 @@ test('spot view: percent never shows 0 or 100 for a real chance, headline and fi
   const chilly = spotView(scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(cold), date: '2026-01-20' }), names);
   assert.ok(chilly.holding.length > 0 && chilly.holding.every((h) => / x0\./.test(h.text)));
 });
+
+test('targetsFromScore gives the walk-log target shape', async () => {
+  const { targetsFromScore } = await import('../../src/scoring/calibrate.js');
+  const score = { groups: { frogs: { id: 'frogs', species: [{ speciesId: 'test-frog', presence: 0.9, p2: 0.5, season: 0.8, weather: 0.5 }] } } };
+  assert.deepEqual(targetsFromScore(score), [{ speciesId: 'test-frog', group: 'frogs', presence: 0.9, p2: 0.5, exposure: 0.4 }]);
+});

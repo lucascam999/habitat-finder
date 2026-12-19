@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { scoreSpotLive, localDate } from '../src/scoring/live.js';
 import { toTen } from '../src/scoring/model.js';
+import { targetsFromScore, MODEL_VERSION } from '../src/scoring/calibrate.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const data = {
@@ -16,7 +17,6 @@ const data = {
 };
 const groupModels = new Map(read('scoring-model').groups.map((g) => [g.id, g]));
 const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]));
-const MODEL_VERSION = 'v2-2026-12-19';
 
 const pct = (p) => `${Math.round(p * 100)}%`;
 
@@ -31,13 +31,7 @@ async function backfill() {
     if (log.targets.length) continue;
     const spot = data.spots.find((s) => s.id === log.spotId);
     const r = await scoreOne(spot, log.date, log.hours);
-    log.targets = Object.values(r.groups).flatMap((g) => g.species.map((s) => ({
-      speciesId: s.speciesId,
-      group: g.id,
-      presence: s.presence,
-      p2: s.p2,
-      exposure: Math.round(s.season * s.weather * 1000) / 1000
-    })));
+    log.targets = targetsFromScore(r);
     log.modelVersion = MODEL_VERSION;
     console.log(`${log.id}: night ${pct(r.today)} (${toTen(r.today)}/10), ${log.targets.length} targets`);
   }
