@@ -13,11 +13,12 @@ function el(tag, attrs = {}, ...children) {
 
 function showTab(name) {
   for (const v of VIEWS) {
-    document.getElementById(`tab-${v}`).hidden = v !== name;
+    const section = document.getElementById(`tab-${v}`);
+    if (section) section.hidden = v !== name;
     const btn = document.querySelector(`[data-tab="${v}"]`);
     if (btn) btn.setAttribute('aria-selected', String(v === name));
   }
-  document.getElementById('open-roadmap').setAttribute('aria-pressed', String(name === 'roadmap'));
+  document.getElementById('open-roadmap')?.setAttribute('aria-pressed', String(name === 'roadmap'));
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
@@ -122,7 +123,10 @@ async function start() {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
-  document.getElementById('open-roadmap').addEventListener('click', () => showTab('roadmap'));
+  document.getElementById('open-roadmap')?.addEventListener('click', () => showTab('roadmap'));
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#roadmap') showTab('roadmap');
+  });
   showTab(location.hash === '#roadmap' ? 'roadmap' : 'tonight');
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
@@ -136,6 +140,7 @@ async function start() {
 
   for (const name of VIEWS) {
     const root = document.getElementById(`tab-${name}`);
+    if (!root) continue;
     try {
       RENDERERS[name](root, data);
     } catch (err) {

@@ -22,6 +22,6 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/serve.mjs 4173',
     url: 'http://127.0.0.1:4173/index.html',
-    reuseExistingServer: !process.env.CI
+    reuseExistingServer: !process.env.CI && !process.env.SITE_DIR
   }
 });

@@ -31,6 +31,12 @@ jobs:
         run: npm run test:e2e
         env:
           CI: true
+      - name: Browser tests against the built, cache-stamped site
+        run: |
+          scripts/build.sh _site "${GITHUB_SHA::8}"
+          SITE_DIR=_site npx playwright test --grep @site
+        env:
+          CI: true
       - name: Keep the browser report if anything failed
         if: failure()
         uses: actions/upload-artifact@v7
@@ -54,11 +60,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
-      - name: Collect the app files (no tests or fixtures)
-        run: |
-          mkdir _site
-          cp -r index.html src schemas data _site/
-          touch _site/.nojekyll
+      - name: Build the site (app files only, cache-stamped)
+        run: scripts/build.sh _site "${GITHUB_SHA::8}"
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
