@@ -1,4 +1,144 @@
 {
   "schemaVersion": 1,
-  "access": []
+  "access": [
+    {
+      "id": "kcnp-west-head",
+      "name": "Ku-ring-gai Chase NP: West Head Rd gate",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "vehicle-gate",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:30"
+        },
+        "standard": {
+          "open": "06:00",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park outside the gate at Duckholes car park (West Head Rd, just past the McCarrs Creek Rd junction, on the right, before the gate), or at the Centre Trail base. Never park inside the gate for an evening walk, and never walk West Head Rd itself at night.",
+        "name": "Duckholes car park"
+      },
+      "notes": "The park is always open; only the West Head vehicle gates lock. Road cruise legal only on the open side of the gate, or inside it while the gate is open with the car out before close. $12 per vehicle per day applies inside. Duckholes parking rule is from Lucas's ground truth; its coordinates are not yet verified.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "kcnp",
+      "name": "Ku-ring-gai Chase NP (no gate)",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park legally on the street or at an ungated car park. Never use a gated car park for an evening walk."
+      },
+      "notes": "Always open but may close for poor weather or fire danger. Exceptions with their own gates: West Head (see kcnp-west-head) and the Sphinx Memorial car park, whose gate closes overnight from 7pm.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lane-cove-np",
+      "name": "Lane Cove National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "09:00",
+          "close": "19:00"
+        },
+        "standard": {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "No evening parking inside the park."
+      },
+      "notes": "NPWS states the park is open 9am to 7pm in daylight saving and until 6pm otherwise, so after-dark walk-ins inside the NP boundary are treated as not legal until shown otherwise. Ungated street entries (for example Kingsford Ave for the STEP Track) may lead onto council land first: those parts need their own access record.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park/visitor-info",
+          "title": "NPWS: Lane Cove National Park visitor info",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-lane-cove-national-park/visitor-info",
+          "title": "NPWS: Great North Walk, Lane Cove NP visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "berowra-valley-np",
+      "name": "Berowra Valley National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park legally on the street at a track entry. Not in Crosslands Reserve (gate hours 8am to 7:30pm daylight saving, 9am to 5pm otherwise) or Barnetts Rd Reserve (closed sunset to sunrise)."
+      },
+      "notes": "Always open but may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/visitor-info",
+          "title": "NPWS: Berowra Valley National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "royal-np",
+      "name": "Royal National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "07:00",
+          "close": "20:30"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "20:30"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "No after-dark walk-ins. Cruise public through roads only and stop only where legal parking exists."
+      },
+      "notes": "NPWS gives one set of hours (7am to 8:30pm) with no seasonal split. Through roads staying open for cruising is Lucas's rule; the NPWS page does not address it, so confirm per road before listing a cruise.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+          "title": "NPWS: Royal National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    }
+  ]
 }

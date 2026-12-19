@@ -1,4 +1,662 @@
 {
   "schemaVersion": 1,
-  "species": []
+  "species": [
+    {
+      "id": "common-eastern-froglet",
+      "commonName": "Common Eastern Froglet",
+      "scientificName": "Crinia signifera",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25231,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Often calls by day as well.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25231",
+          "title": "iNaturalist taxon: Crinia signifera",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/crinia-signifera",
+          "title": "FrogID: Common Eastern Froglet",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "red-crowned-toadlet",
+      "commonName": "Red-crowned Toadlet",
+      "scientificName": "Pseudophryne australis",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 25258,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Threatened: show at area or reserve level only.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25258",
+          "title": "iNaturalist taxon: Pseudophryne australis",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10692",
+          "title": "NSW BioNet threatened species profile: Red-crowned Toadlet (Vulnerable, NSW)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-australis",
+          "title": "FrogID: Red-crowned Toadlet",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "perons-tree-frog",
+      "commonName": "Peron's Tree Frog",
+      "scientificName": "Pengilleyia peronii",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633155,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Formerly Litoria peronii.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633155",
+          "title": "iNaturalist taxon: Pengilleyia peronii",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-peronii",
+          "title": "FrogID: Peron's Tree Frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "tylers-tree-frog",
+      "commonName": "Tyler's Tree Frog",
+      "scientificName": "Pengilleyia tyleri",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633158,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Formerly Litoria tyleri.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633158",
+          "title": "iNaturalist taxon: Pengilleyia tyleri",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "striped-marsh-frog",
+      "commonName": "Striped Marsh Frog",
+      "scientificName": "Limnodynastes peronii",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 22039,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22039",
+          "title": "iNaturalist taxon: Limnodynastes peronii",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "commonName": "Eastern Banjo Frog",
+      "scientificName": "Limnodynastes dumerilii",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 22038,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22038",
+          "title": "iNaturalist taxon: Limnodynastes dumerilii",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "leaf-green-tree-frog",
+      "commonName": "Leaf Green Tree Frog",
+      "scientificName": "Dryopsophus phyllochrous",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632589,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Formerly Litoria phyllochroa.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632589",
+          "title": "iNaturalist taxon: Dryopsophus phyllochrous",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "commonName": "Eastern Dwarf Tree Frog",
+      "scientificName": "Drymomantis fallax",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632579,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Formerly Litoria fallax.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632579",
+          "title": "iNaturalist taxon: Drymomantis fallax",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "bleating-tree-frog",
+      "commonName": "Bleating Tree Frog",
+      "scientificName": "Colleeneremia dentata",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632554,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Formerly Litoria dentata.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632554",
+          "title": "iNaturalist taxon: Colleeneremia dentata",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "commonName": "Lesueur's Stony-creek Frog",
+      "scientificName": "Rhyaconastes lesueuri",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633177,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Formerly Litoria lesueuri.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633177",
+          "title": "iNaturalist taxon: Rhyaconastes lesueuri",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "smooth-toadlet",
+      "commonName": "Smooth Toadlet",
+      "scientificName": "Uperoleia laevigata",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25281,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25281",
+          "title": "iNaturalist taxon: Uperoleia laevigata",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "haswells-froglet",
+      "commonName": "Haswell's Froglet",
+      "scientificName": "Paracrinia haswelli",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25302,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25302",
+          "title": "iNaturalist taxon: Paracrinia haswelli",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "great-barred-frog",
+      "commonName": "Great Barred Frog",
+      "scientificName": "Mixophyes fasciolatus",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 22066,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22066",
+          "title": "iNaturalist taxon: Mixophyes fasciolatus",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "giant-burrowing-frog",
+      "commonName": "Giant Burrowing Frog",
+      "scientificName": "Heleioporus australiacus",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 22042,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Threatened: show at area or reserve level only. In Sydney restricted to Hawkesbury Sandstone (FrogID).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22042",
+          "title": "iNaturalist taxon: Heleioporus australiacus",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10398",
+          "title": "NSW BioNet threatened species profile: Giant Burrowing Frog (Vulnerable, NSW)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/heleioporus-australiacus",
+          "title": "FrogID: Giant Burrowing Frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "green-and-golden-bell-frog",
+      "commonName": "Green and Golden Bell Frog",
+      "scientificName": "Ranoidea aurea",
+      "group": "frogs",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 517069,
+      "notes": "Activity class is a judgement call: Sydney frog surveys are done at night, but the source does not state calling hours. Listen only. Never pinpoint a site.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/517069",
+          "title": "iNaturalist taxon: Ranoidea aurea",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10483",
+          "title": "NSW BioNet threatened species profile: Green and Golden Bell Frog (Endangered, NSW)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "bandy-bandy",
+      "commonName": "Bandy-bandy",
+      "scientificName": "Vermicella annulata",
+      "group": "snakes",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 35073,
+      "notes": "Lucas's top target. Road cruising is the main method.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35073",
+          "title": "iNaturalist taxon: Vermicella annulata",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.australianwildlife.org/en-us/animals/eastern-bandy-bandy-snake",
+          "title": "Australian Wildlife Conservancy: Eastern Bandy-bandy",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "golden-crowned-snake",
+      "commonName": "Golden-crowned Snake",
+      "scientificName": "Cacophis squamulosus",
+      "group": "snakes",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 35046,
+      "notes": "Lucas's lifer target. Deep forest and sandstone areas (Australian Museum).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35046",
+          "title": "iNaturalist taxon: Cacophis squamulosus",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
+          "title": "Australian Museum: Golden-crowned Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "diamond-python",
+      "commonName": "Diamond Python",
+      "scientificName": "Morelia spilota spilota",
+      "group": "snakes",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 32175,
+      "notes": "Nocturnal but may bask in trees by day (Australian Museum).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/32175",
+          "title": "iNaturalist taxon: Morelia spilota spilota",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/diamond-python/",
+          "title": "Australian Museum: Diamond Python",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "small-eyed-snake",
+      "commonName": "Eastern Small-eyed Snake",
+      "scientificName": "Cryptophis nigrescens",
+      "group": "snakes",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 35134,
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35134",
+          "title": "iNaturalist taxon: Cryptophis nigrescens",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/small-eyed-snake/",
+          "title": "Australian Museum: Small-eyed Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "brown-tree-snake",
+      "commonName": "Brown Tree Snake",
+      "scientificName": "Boiga irregularis",
+      "group": "snakes",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 27686,
+      "notes": "Range reaches south to the Sydney area (Queensland Government).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/27686",
+          "title": "iNaturalist taxon: Boiga irregularis",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://environment.des.qld.gov.au/wildlife/animals-az/brown_tree_snake.html",
+          "title": "Queensland Government: Brown tree snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "broad-headed-snake",
+      "commonName": "Broad-headed Snake",
+      "scientificName": "Hoplocephalus bungaroides",
+      "group": "snakes",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 35234,
+      "notes": "Threatened: area or reserve level only. Never advise rock turning.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35234",
+          "title": "iNaturalist taxon: Hoplocephalus bungaroides",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10413",
+          "title": "NSW BioNet threatened species profile: Broad-headed Snake (Endangered, NSW)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "broad-tailed-gecko",
+      "commonName": "Broad-tailed Gecko",
+      "scientificName": "Phyllurus platurus",
+      "group": "geckos",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 109465,
+      "notes": "Same species as Southern Leaf-tailed Gecko. Muse listed both names as separate targets.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/109465",
+          "title": "iNaturalist taxon: Phyllurus platurus",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/reptiles/southern-leaf-tailed-gecko",
+          "title": "Field of Mars EEC: Southern leaf-tailed gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lesueurs-velvet-gecko",
+      "commonName": "Lesueur's Velvet Gecko",
+      "scientificName": "Amalosia lesueurii",
+      "group": "geckos",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 107383,
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/107383",
+          "title": "iNaturalist taxon: Amalosia lesueurii",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Amalosia_lesueurii",
+          "title": "Wikipedia: Amalosia lesueurii (citing Griffiths 1987, Reptiles of the Sydney Region)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "commonName": "Red-bellied Black Snake",
+      "scientificName": "Pseudechis porphyriacus",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 35153,
+      "notes": "Primarily diurnal, can stay active into the late evening when warm. Dusk group only.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35153",
+          "title": "iNaturalist taxon: Pseudechis porphyriacus",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/red-bellied-black-snake/",
+          "title": "Australian Museum: Red-bellied Black Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-brown-snake",
+      "commonName": "Eastern Brown Snake",
+      "scientificName": "Pseudonaja textilis",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 35140,
+      "notes": "Dusk group only.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35140",
+          "title": "iNaturalist taxon: Pseudonaja textilis",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/eastern-brown-snake/",
+          "title": "Australian Museum: Eastern Brown Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "tiger-snake",
+      "commonName": "Tiger Snake",
+      "scientificName": "Notechis scutatus",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 35178,
+      "notes": "Largely diurnal but forages on warm evenings. Kept dusk only, a cautious call.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35178",
+          "title": "iNaturalist taxon: Notechis scutatus",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/tiger-snake/",
+          "title": "Australian Museum: Tiger Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "marsh-snake",
+      "commonName": "Marsh Snake",
+      "scientificName": "Hemiaspis signata",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 35245,
+      "notes": "Diurnal, may be active at night in hot weather. Kept dusk only, a cautious call.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35245",
+          "title": "iNaturalist taxon: Hemiaspis signata",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.snakecatchers.com.au/marsh-snake.php",
+          "title": "Snake Catchers: Marsh Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "common-tree-snake",
+      "commonName": "Common Tree Snake",
+      "scientificName": "Dendrelaphis punctulatus",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 26638,
+      "notes": "Active by day, sleeps in hollows and foliage at night. Dusk group only.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/26638",
+          "title": "iNaturalist taxon: Dendrelaphis punctulatus",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://environment.qld.gov.au/wildlife/animals/living-with/snakes/common-tree-snake",
+          "title": "Queensland Government: Common tree snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lace-monitor",
+      "commonName": "Lace Monitor",
+      "scientificName": "Varanus varius",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 39469,
+      "notes": "Classed diurnal per Lucas's rules. A source stating activity time is still to find.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39469",
+          "title": "iNaturalist taxon: Varanus varius",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "heath-monitor",
+      "commonName": "Heath Monitor",
+      "scientificName": "Varanus rosenbergi",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": true,
+      "inatTaxonId": 39441,
+      "notes": "Threatened: area level only. Classed diurnal; BioNet does not state activity time.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39441",
+          "title": "iNaturalist taxon: Varanus rosenbergi",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10826",
+          "title": "NSW BioNet threatened species profile: Rosenberg's Goanna (Vulnerable, NSW)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "water-dragon",
+      "commonName": "Eastern Water Dragon",
+      "scientificName": "Intellagama lesueurii",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 146186,
+      "notes": "Dusk group only.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/146186",
+          "title": "iNaturalist taxon: Intellagama lesueurii",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/water-dragon/",
+          "title": "Australian Museum: Water Dragon",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-water-skink",
+      "commonName": "Eastern Water Skink",
+      "scientificName": "Eulamprus quoyii",
+      "group": "dusk",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 100709,
+      "notes": "Dusk group only.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/100709",
+          "title": "iNaturalist taxon: Eulamprus quoyii",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Eulamprus_quoyii",
+          "title": "Wikipedia: Eulamprus quoyii",
+          "checked": "2026-12-19"
+        }
+      ]
+    }
+  ]
 }
