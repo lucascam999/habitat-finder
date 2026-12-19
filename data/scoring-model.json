@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "id": "frogs",
+      "label": "Frogs",
+      "window": {
+        "start": "20:00",
+        "end": "23:00"
+      },
+      "why": "Frog surveys belong in the first 2 to 3 hours after sunset (NSW frog survey guide 2020, s3).",
+      "windowEvidence": [
+        "nsw-frog-survey-guide-2020"
+      ],
+      "factors": [
+        {
+          "key": "warmth",
+          "label": "10-day warmth",
+          "input": "meanMin10",
+          "points": [
+            [
+              6,
+              0.5
+            ],
+            [
+              10,
+              0.85
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "evidence": [
+            "thompson-2022-frogid",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": true,
+          "why": "Thompson et al. 2022 rank recent warmth highly, but in Sydney records the 10-day mean minimum added nothing once evening temperature and season were counted. So it only penalises genuinely cold spells (judgement call on the points).",
+          "affects": "activity"
+        },
+        {
+          "key": "temp",
+          "label": "Evening temperature",
+          "input": "tempWindow",
+          "points": [
+            [
+              10,
+              0.2
+            ],
+            [
+              13,
+              0.3
+            ],
+            [
+              16,
+              0.5
+            ],
+            [
+              19,
+              0.6
+            ],
+            [
+              23,
+              0.7
+            ],
+            [
+              25,
+              1
+            ]
+          ],
+          "evidence": [
+            "melbourne-water-frog-census",
+            "plenderleith-2018-calling",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "Sydney night records within season: 0.23 to 0.28 below 14 C, 0.54 to 0.64 from 16 to 24 C, best at 24 C or more. Temperature was also the strongest driver in Queensland frogs (Plenderleith et al. 2018); avoid below 12 C (Melbourne Water).",
+          "affects": "activity"
+        },
+        {
+          "key": "rain72",
+          "label": "Rain in the last 3 days",
+          "input": "rain72",
+          "points": [
+            [
+              0,
+              0.5
+            ],
+            [
+              2,
+              0.55
+            ],
+            [
+              5,
+              0.7
+            ],
+            [
+              25,
+              1
+            ]
+          ],
+          "evidence": [
+            "lemckert-penman-mahony-2013",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "Sydney records: under 2 mm in 72 hours about 0.5 of a soaking (25 mm or more), 2 to 25 mm about 0.7. Matches 72-hour rain helping 8 of 9 NSW pond frogs (Lemckert et al. 2013).",
+          "affects": "activity"
+        },
+        {
+          "key": "rain-now",
+          "label": "Rain during the walk",
+          "input": "rainDuring",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              10,
+              0.7
+            ]
+          ],
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true,
+          "why": "Heavy rain mutes calls and eyeshine (NSW guide s2.5), but light rain did not reduce Sydney frog records, so only downpours over 5 mm an hour count against. Judgement call on the points.",
+          "affects": "detection"
+        },
+        {
+          "key": "wind",
+          "label": "Sustained wind",
+          "input": "windMax",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              20,
+              0.7
+            ],
+            [
+              30,
+              0.4
+            ]
+          ],
+          "evidence": [
+            "melbourne-water-frog-census",
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true,
+          "why": "Wind dries frogs and scatters calls; the only number found is avoid above 20 km/h.",
+          "affects": "detection"
+        },
+        {
+          "key": "humidity",
+          "label": "Humidity",
+          "input": "rhWindow",
+          "points": [
+            [
+              50,
+              0.6
+            ],
+            [
+              70,
+              0.85
+            ],
+            [
+              90,
+              1
+            ]
+          ],
+          "evidence": [
+            "lemckert-penman-mahony-2013",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "Sydney records: nights under 70% humidity about 0.6 to 0.7 of humid nights. Never a gate (Lucas's rule): the worst case is 0.6.",
+          "affects": "activity"
+        },
+        {
+          "key": "moon",
+          "label": "Moonlight",
+          "input": "moonlight",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0.9
+            ]
+          ],
+          "evidence": [
+            "cheng-2026-moonlight",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": true,
+          "why": "No overall moon effect for amphibians across 231 studies; Sydney frog records on moonlit nights were 0.86 to 0.94 of dark ones. Small negative only, at most 10%.",
+          "affects": "detection"
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "gust-veto",
+          "input": "gustMax",
+          "above": 40,
+          "label": "Gusts over 40 km/h in the walk window",
+          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        },
+        {
+          "id": "storm-veto",
+          "input": "thunder",
+          "above": 0,
+          "label": "Thunderstorm forecast",
+          "why": "Lightning risk on exposed tracks. Safety rule, not an activity effect.",
+          "evidence": [],
+          "judgementCall": true
+        },
+        {
+          "id": "flood-veto",
+          "input": "rainDuring",
+          "above": 15,
+          "label": "Over 15 mm an hour of rain",
+          "why": "Flash flooding at creek crossings. Safety rule and judgement call.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        }
+      ]
+    },
+    {
+      "id": "snakes",
+      "label": "Nocturnal snakes",
+      "window": {
+        "start": "20:00",
+        "end": "23:00"
+      },
+      "why": "Sydney records of nocturnal snakes peak 8pm to 11pm after correcting for observer effort.",
+      "windowEvidence": [
+        "inat-sydney-effort-profiles"
+      ],
+      "factors": [
+        {
+          "key": "temp",
+          "label": "Evening temperature",
+          "input": "tempWindow",
+          "points": [
+            [
+              10,
+              0.05
+            ],
+            [
+              14,
+              0.06
+            ],
+            [
+              16,
+              0.1
+            ],
+            [
+              18,
+              0.2
+            ],
+            [
+              21,
+              0.4
+            ],
+            [
+              23,
+              0.62
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              33,
+              0.8
+            ]
+          ],
+          "evidence": [
+            "nsw-reptile-survey-guide-2022",
+            "llewelyn-shine-webb-2005",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "Sydney night records within season keep rising with temperature: 0.05 at 12 to 14 C, 0.22 at 18 to 20 C, 0.41 at 20 to 22 C, 0.62 at 22 to 24 C, best at 24 C or more. Fits the NSW guide (spotlight above 18 C). The drop above 30 C is a judgement call.",
+          "affects": "activity"
+        },
+        {
+          "key": "rain-now",
+          "label": "Rain during the search",
+          "input": "rainDuring",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              0.7
+            ],
+            [
+              2,
+              0.35
+            ],
+            [
+              5,
+              0.25
+            ]
+          ],
+          "evidence": [
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "Sydney records: rain during the evening cut nocturnal snake records sharply (about 0.25 at 1 to 3 mm an hour).",
+          "affects": "detection"
+        },
+        {
+          "key": "moon",
+          "label": "Moonlight",
+          "input": "moonlight",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0.9
+            ]
+          ],
+          "evidence": [
+            "cheng-2026-moonlight",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": true,
+          "why": "No overall moon effect for reptiles across 231 studies; Sydney snake records were mixed (0.6 to 1). Small negative only, at most 10%.",
+          "affects": "detection"
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "gust-veto",
+          "input": "gustMax",
+          "above": 40,
+          "label": "Gusts over 40 km/h in the walk window",
+          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        },
+        {
+          "id": "storm-veto",
+          "input": "thunder",
+          "above": 0,
+          "label": "Thunderstorm forecast",
+          "why": "Lightning risk on exposed tracks. Safety rule, not an activity effect.",
+          "evidence": [],
+          "judgementCall": true
+        },
+        {
+          "id": "flood-veto",
+          "input": "rainDuring",
+          "above": 15,
+          "label": "Over 15 mm an hour of rain",
+          "why": "Flash flooding at creek crossings. Safety rule and judgement call.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        }
+      ]
+    },
+    {
+      "id": "geckos",
+      "label": "Geckos",
+      "window": {
+        "start": "20:00",
+        "end": "23:00"
+      },
+      "why": "Sydney gecko records peak 8pm to 10pm after correcting for observer effort.",
+      "windowEvidence": [
+        "inat-sydney-effort-profiles"
+      ],
+      "factors": [
+        {
+          "key": "temp",
+          "label": "Evening temperature",
+          "input": "tempWindow",
+          "points": [
+            [
+              10,
+              0.1
+            ],
+            [
+              13,
+              0.12
+            ],
+            [
+              16,
+              0.22
+            ],
+            [
+              18,
+              0.32
+            ],
+            [
+              21,
+              0.4
+            ],
+            [
+              23,
+              0.59
+            ],
+            [
+              25,
+              1
+            ]
+          ],
+          "evidence": [
+            "nsw-reptile-survey-guide-2022",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "Sydney gecko night records within season: 0.12 at 12 to 14 C, 0.28 at 16 to 18 C, 0.41 at 20 to 22 C, 0.59 at 22 to 24 C, best at 24 C or more. NSW guidance: avoid below 16 to 18 C.",
+          "affects": "activity"
+        },
+        {
+          "key": "humidity",
+          "label": "Humidity",
+          "input": "rhWindow",
+          "points": [
+            [
+              40,
+              0.85
+            ],
+            [
+              60,
+              0.95
+            ],
+            [
+              70,
+              1
+            ]
+          ],
+          "evidence": [
+            "nsw-reptile-survey-guide-2022",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": true,
+          "why": "NSW guidance (for other gecko species) avoids nights under 60% humidity, but Sydney gecko records showed no clear humidity effect, so it is a small factor. Judgement call.",
+          "affects": "activity"
+        },
+        {
+          "key": "wind",
+          "label": "Sustained wind",
+          "input": "windMax",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              15,
+              0.85
+            ],
+            [
+              30,
+              0.6
+            ]
+          ],
+          "evidence": [
+            "lardner-2016-gecko-detection",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": true,
+          "why": "Strong wind cut gecko detections on Guam (Lardner et al. 2016); Sydney gecko records were 0.8 to 0.85 above 15 km/h. Points above 25 km/h are a judgement call.",
+          "affects": "detection"
+        },
+        {
+          "key": "moon",
+          "label": "Moonlight",
+          "input": "moonlight",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0.8
+            ]
+          ],
+          "evidence": [
+            "lardner-2016-gecko-detection",
+            "inat-sydney-weather-fit"
+          ],
+          "judgementCall": false,
+          "why": "28% more geckos with no moon up than a near-full moon up (Lardner et al. 2016). Sydney gecko records were mixed (0.76 to 1), so 20% at most.",
+          "affects": "detection"
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "gust-veto",
+          "input": "gustMax",
+          "above": 40,
+          "label": "Gusts over 40 km/h in the walk window",
+          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        },
+        {
+          "id": "storm-veto",
+          "input": "thunder",
+          "above": 0,
+          "label": "Thunderstorm forecast",
+          "why": "Lightning risk on exposed tracks. Safety rule, not an activity effect.",
+          "evidence": [],
+          "judgementCall": true
+        },
+        {
+          "id": "flood-veto",
+          "input": "rainDuring",
+          "above": 15,
+          "label": "Over 15 mm an hour of rain",
+          "why": "Flash flooding at creek crossings. Safety rule and judgement call.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "label": "Dusk lizards and snakes",
+      "window": {
+        "start": "sunset-60",
+        "end": "sunset+30"
+      },
+      "why": "Diurnal species are only dusk targets (Lucas's rule). Their Sydney records fall away after 7pm.",
+      "windowEvidence": [
+        "inat-sydney-effort-profiles"
+      ],
+      "factors": [
+        {
+          "key": "temp",
+          "label": "Late afternoon temperature",
+          "input": "tempWindow",
+          "points": [
+            [
+              15,
+              0.2
+            ],
+            [
+              20,
+              0.6
+            ],
+            [
+              24,
+              1
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              34,
+              0.7
+            ]
+          ],
+          "evidence": [
+            "spence-bailey-2010-trapping",
+            "butler-malone-clemann-2005"
+          ],
+          "judgementCall": true,
+          "why": "Reptile captures rose with temperature, best with maxima of about 25 to 30 C; tiger snakes were more active on warmer days.",
+          "affects": "activity"
+        },
+        {
+          "key": "sun",
+          "label": "Daytime cloud",
+          "input": "cloudDay",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              50,
+              0.9
+            ],
+            [
+              90,
+              0.6
+            ]
+          ],
+          "evidence": [
+            "butler-malone-clemann-2005"
+          ],
+          "judgementCall": true,
+          "why": "Tiger snakes were more active on days with less cloud. Points are a judgement call.",
+          "affects": "activity"
+        },
+        {
+          "key": "rain-now",
+          "label": "Rain at dusk",
+          "input": "rainDuring",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0.6
+            ]
+          ],
+          "evidence": [
+            "butler-malone-clemann-2005"
+          ],
+          "judgementCall": true,
+          "why": "Rain had no significant effect on tiger snake activity, but basking lizards leave the open when it rains. Judgement call.",
+          "affects": "detection"
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "gust-veto",
+          "input": "gustMax",
+          "above": 40,
+          "label": "Gusts over 40 km/h in the walk window",
+          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "evidence": [
+            "nsw-frog-survey-guide-2020"
+          ],
+          "judgementCall": true
+        },
+        {
+          "id": "storm-veto",
+          "input": "thunder",
+          "above": 0,
+          "label": "Thunderstorm forecast",
+          "why": "Lightning risk on exposed tracks. Safety rule, not an activity effect.",
+          "evidence": [],
+          "judgementCall": true
+        }
+      ]
+    }
+  ]
+}

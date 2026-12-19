@@ -1,0 +1,103 @@
+# Scoring model v2: the chance of finding each species tonight
+
+Written 19 Dec 2026 by the scoring thread. Replaces the Muse factor-points model (audit in the project brief, section 4). Every number below traces to a record in [`data/evidence.json`](../../data/evidence.json), to Sydney iNaturalist data analysed here, or is marked **judgement call**. Lucas's walk logs then correct the numbers over time.
+
+## Why a new model
+
+The Muse model added up points for weather factors and multiplied by a habitat score. That gives a number, but not a meaning: a 9.1 on the STEP Track night did not say what Lucas could expect, and the three logged walks ran opposite to the scores. It also could not learn, because a points total cannot be checked against a blank night.
+
+The new model predicts something that can be checked: **the chance of finding each target species on this walk tonight**. Each walk log then says, species by species, whether the guess was too high or too low.
+
+## The formula
+
+For species *s* at a spot on a night:
+
+> **P(find s) = presence x (1 - (1 - p2) ^ (season x weather x hours / 2))**
+
+| Part | Meaning | Where it comes from |
+|---|---|---|
+| presence | Chance *s* lives in the habitat the walk covers | Zone likelihood at the spot, then local iNaturalist records |
+| p2 | Chance of finding *s* in 2 hours of searching on a perfect night where it lives | Sydney iNaturalist "herp nights", then walk logs |
+| season | How active *s* is on this date, 0 to 1 | Sydney iNaturalist records corrected for observer effort, plus calling records for frogs |
+| weather | Tonight's conditions, 0 to 1 | Curves in [`data/scoring-model.json`](../../data/scoring-model.json), each citing evidence |
+| hours | Search time | Default 2 hours (8 to 10pm) |
+
+This is the standard occupancy idea: recording a species needs it to be there and to be detected, and a blank does not mean absent ([MacKenzie et al. 2002](https://doi.org/10.1890/0012-9658(2002)083[2248:ESORWD]2.0.CO;2)). The exponent form treats search effort as exposure: if each hour carries the same small chance, chances compound, and more animals or more activity act like more exposure ([Royle and Nichols 2003](https://www.uvm.edu/~tdonovan/Occupancy%20Exercises/Exercise7/RoyleNichols2003.pdf)). So 4 hours on a half-good night equals 2 hours on a perfect one.
+
+Weather and season multiply, as in a log-link count model of night transects ([Lardner et al. 2016](https://www.usgs.gov/publications/detection-rates-geckos-visual-surveys-turning-confounding-variables-useful-knowledge)). Each multiplier is at most 1, so **tonight can never beat the spot's best-day chance** (Lucas's rule, now true by construction rather than by a cap).
+
+### From species to the headline
+
+- **Group chance** (frogs, nocturnal snakes, geckos, dusk): the chance of at least one of the group's targets, 1 - product of (1 - P). Species are treated as independent, a **judgement call**.
+- **Night headline**: the chance of at least one night target. Dusk species are never in it (Lucas's rule); they get their own dusk line, scored from an hour before sunset to 30 minutes after.
+- **Expected finds**: the sum of the species chances, which is the average number of target species a walk like this turns up.
+- **Best-day potential**: the same sum with season and weather at 1. It depends only on habitat, records and effort.
+- **Target mode**: any one species' chance, for lifers (Bandy-bandy, Golden-crowned Snake, Diamond Python).
+
+## Presence
+
+1. **Habitat use** from the best zone likelihood the spot lists for the species: likely 0.9, possible 0.6, occasional 0.3. **Judgement call**: these labels are relative suitability, not probabilities ([Phillips and Elith 2013](https://doi.org/10.1890/12-1520.1) make the same point), so the calibration step is what turns them into real numbers.
+2. **Local records** (iNaturalist research grade, spot radius), fetched live on every load:
+   - a record in the last 90 days: presence at least 0.9 (recent records outweigh totals);
+   - an older record: habitat use stands;
+   - threatened species: iNaturalist obscures their locations, so no local record is expected and habitat use stands;
+   - no record: every herp record nearby was a chance to log the species. With *n* nearby herp records and the species making up a share *q* of herp records region-wide, the chance it is present yet unrecorded falls as (1 - q)^n. Bayes from an even prior gives the landscape chance. This is the target-group idea of [Phillips et al. 2009](https://www.whoi.edu/cms/files/Phillips_EcolApp_2009_53454.pdf), applied to absences. It is gentle on purpose: a rare snake with no records near a busy track only drops a little.
+3. Record density is never used as abundance (Lucas's rule: it is observer bias).
+
+## Base find rate p2
+
+From all Sydney herp records on iNaturalist, a **herp night** is one observer, one evening, one 2 km cell, with 2 or more herp records after 6pm. In cells where a species has ever been recorded, p2 starts as the share of herp nights that logged it. This undercounts: people skip common frogs and some nights are short, so each group has a floor (**judgement call**): common frogs 0.5, because frogs are mostly heard and iNaturalist undercounts calls (one night search found an occupied frog site 70% of the time in [Heard et al. 2006](https://doi.org/10.1071/WR04080)); rarer frogs 0.15; geckos 0.1; snakes 0.03, the bottom of the 3 to 46% per-visit snake detection range in [Durso et al. 2011](https://sites.google.com/view/ugasrelpublications/reprints/3178). Dusk species use late-afternoon visits (3 to 8pm) instead of nights, floor 0.1. Then walk logs take over (below).
+
+## Season and hour
+
+For each species, records per month divided by all-taxa records per month in the same Sydney box. Dividing by everyone's records removes general observer effort (more people out in summer, iNaturalist growing). Smoothed across neighbouring months, and blended with the group's pooled curve when records are few (weight n / (n + 60)). Frogs with calling records in [Lemckert and Mahony 2008](https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf) average the two curves. This counts season once (audit fix 2) and per species, as the research thread recommended.
+
+The same method by local hour gives each species' best hours. Effort-corrected Sydney records put nocturnal snakes and geckos at 8 to 10pm, which backs the 8 to 11pm walk window.
+
+## Weather curves
+
+Each group has piecewise curves from an input to a multiplier, with the evidence and reasoning stored beside it in `data/scoring-model.json`. The curves were first drawn from the literature, then checked against ten years of Sydney data: `scripts/fit-weather.mjs` matched 2,724 evenings of iNaturalist night records (3,672 frog, 599 nocturnal snake, 999 gecko, across 137 species) to Open-Meteo historical weather, with season and observer effort held constant ([`weather-fit.json`](weather-fit.json)). Where the Sydney data clearly disagreed with a borrowed rule, the data won and the conflict is written into the factor's note.
+
+| Group | Inputs | What the Sydney data changed |
+|---|---|---|
+| Frogs | Evening temperature, 72 h rain, humidity, 10-day warmth, heavy rain during the walk, wind, moon | 72 h rain matters more than the old cap (dry spell about 0.5 of a soaking); humid nights clearly better; 10-day warmth added nothing beyond tonight's temperature, so it only flags real cold spells; light rain during the walk did not hurt |
+| Nocturnal snakes | Evening temperature, rain during the search, moon | Temperature keeps paying up to 24 C (0.22 at 18 to 20 C, 0.62 at 22 to 24 C), so 18 C is a floor, not the sweet spot. No gain after rain and no humidity effect once temperature is counted, so both were dropped despite the NSW guide (conflict noted). Rain during the evening cuts records hard |
+| Geckos | Evening temperature, wind, humidity, moon | Same steady rise with temperature to 24 C; humidity effect not seen in Sydney, kept small; moon kept at 20% at most from Lardner et al. (Sydney data mixed) |
+| Dusk | Late afternoon temperature, daytime cloud, rain at dusk | Not yet fitted (needs daytime effort); literature only |
+
+How this answers the six audit fixes:
+
+1. **Gust veto**: every group vetoes gusts over 40 km/h anywhere in its own window (the 15 Dec 52 km/h night is now a veto).
+2. **Season once**: per-species season curve only, no gate. The weather fit also holds season constant, so weather effects are not season in disguise.
+3. **Rain in amounts**: rain curves run on millimetres (72 h total, and the wettest hour of the walk).
+4. **Frog weights from evidence**: season carries the most (per species), then temperature, then 72 h rain and humidity, as Thompson et al. 2022 rank them and the Sydney data confirms.
+5. **Snake temperature**: built on air temperature from Sydney records, with 18 C (NSW guide) as the point below which a night is poor.
+6. **Moon**: computed for each hour of the walk at the spot (phase, height above the horizon, cloud), and only a small negative: at most 10%, or 20% for geckos (Lardner et al. 2016 and the Sydney data agree).
+
+Humidity is never a gate, and pressure is not used.
+
+## How it keeps learning
+
+1. **Every load** pulls tonight's forecast (Open-Meteo) and the last 90 days of local records (iNaturalist), and rescores every spot. So the picture changes day to day.
+2. **Every week** a scheduled job reruns `scripts/refit-profiles.mjs` on the newest iNaturalist records (season, hours, base rates) and commits the result when the tests pass.
+3. **Every walk log** stores the chances the model gave each target species that night. [`src/scoring/calibrate.js`](../../src/scoring/calibrate.js) fits a rate multiplier per group, then per species, by maximum a posteriori with a log-normal prior (sigma 0.7, **judgement call**), so one blank night cannot crush a rate, but a season of walks can. The Brier score (0 perfect, 0.25 a coin toss) is tracked so we can see whether the model is getting better.
+4. **New evidence** goes into `data/evidence.json` and the curves cite it; a test fails if a curve cites evidence that does not exist or has no evidence without being marked a judgement call.
+
+## Known limits
+
+- iNaturalist records show where and when people look and what they bother to log. Effort correction removes a lot of that, not all.
+- Species with few Sydney records (Tyler's Tree Frog, Small-eyed Snake, Broad-headed Snake) lean on their group curves.
+- Independence between species within a group is an assumption.
+- Three walk logs cannot calibrate much yet. Fitted on them anyway, the model under-predicted heard frogs (about 2.7 times too low) and was about right for snakes and dusk species; Brier score 0.117 before, 0.080 after, over 61 species-walk pairs. The multipliers move as logs come in.
+
+## First check against Lucas's walks
+
+Scored with the weather of each night (walk length assumed where not logged):
+
+| Walk | Old score | New: any night target | Frogs | Snakes | Geckos | Found |
+|---|---|---|---|---|---|---|
+| Darri Track, 27 Nov | 7.7 | 70% | 67% | 1% | 8% | 3 frogs heard (Red-crowned Toadlets many), Broad-tailed Gecko |
+| Duckhole, 10 Dec | 8.4 | 42% | 37% | 4% | 5% | Water Dragon at dusk (dusk chance 48%), 1 frog unidentified |
+| STEP Track, 17 Dec | 9.1 | 75% | 70% | 6% | 10% | 4 frogs heard, no snakes or geckos |
+
+The STEP night that felt dead scored 9.1 under the old model. The new one calls it a frog night with a 6% snake chance and 10% gecko chance, which is what happened.

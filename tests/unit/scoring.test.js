@@ -1,0 +1,244 @@
+// Scoring engine rules. Spots and weather here are made up.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { curve, seasonOn, groupConditions, presence, findChance, anyOf, scoreSpot, toTen, rankSpots } from '../../src/scoring/model.js';
+import { calibrate, skill, trialsFromLogs } from '../../src/scoring/calibrate.js';
+import { moonIllumination, sunAltitude } from '../../src/scoring/astro.js';
+import { nightInputs, resolveWindow } from '../../src/scoring/weather.js';
+import { checkAll } from '../../src/data.js';
+import { loadFiles, loadSchemas, readJson } from './helpers.js';
+
+const model = readJson('data/scoring-model.json').groups;
+const groupModels = new Map(model.map((g) => [g.id, g]));
+
+const flatProfile = (id, p2 = 0.5) => ({ id, season: new Array(12).fill(1), hour: new Array(24).fill(1), share: 0.01, p2 });
+const profiles = new Map(['frog-a', 'snake-a', 'gecko-a', 'lizard-a'].map((id) => [id, flatProfile(id)]));
+
+const spot = (id, extra = {}) => ({
+  id,
+  methods: ['trail'],
+  difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+  zones: [
+    { name: 'Creek', habitat: 'wetland-creek', targets: [
+      { speciesId: 'frog-a', group: 'frogs', likelihood: 'likely' },
+      { speciesId: 'snake-a', group: 'snakes', likelihood: 'possible' },
+      { speciesId: 'lizard-a', group: 'dusk', likelihood: 'likely' }
+    ] },
+    { name: 'Rock', habitat: 'heath-rock', targets: [
+      { speciesId: 'gecko-a', group: 'geckos', likelihood: 'occasional' },
+      { speciesId: 'frog-a', group: 'frogs', likelihood: 'possible' }
+    ] }
+  ],
+  ...extra
+});
+
+const perfect = { tempWindow: 26, meanMin10: 19, rain72: 30, rainDuring: 0, windMax: 0, gustMax: 5, rhWindow: 90, moonlight: 0, cloudDay: 0, thunder: 0 };
+const cold = { tempWindow: 9, meanMin10: 6, rain72: 0, rainDuring: 0, windMax: 25, gustMax: 30, rhWindow: 45, moonlight: 1, cloudDay: 90, thunder: 0 };
+const allGroups = (inp) => ({ frogs: inp, snakes: inp, geckos: inp, dusk: inp });
+
+test('curve interpolates and stays flat past the ends', () => {
+  const pts = [[10, 0], [20, 1]];
+  assert.equal(curve(pts, 5), 0);
+  assert.equal(curve(pts, 15), 0.5);
+  assert.equal(curve(pts, 30), 1);
+  assert.equal(curve(pts, null), null);
+});
+
+test('season wraps from December into January', () => {
+  const months = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  assert.ok(seasonOn(months, '2026-01-15') > 0.95);
+  const endDec = seasonOn(months, '2026-12-31');
+  assert.ok(endDec > 0.4 && endDec < 0.6, `31 Dec sits halfway to mid January, got ${endDec}`);
+  assert.ok(seasonOn(months, '2026-07-01') === 0);
+});
+
+test('scoring model: curves stay between 0 and 1, x rises, evidence exists', () => {
+  const ids = new Set(readJson('data/evidence.json').evidence.map((e) => e.id));
+  for (const g of model) {
+    for (const f of g.factors) {
+      f.points.forEach(([, y]) => assert.ok(y >= 0 && y <= 1, `${g.id}.${f.key} y=${y}`));
+      for (let i = 1; i < f.points.length; i++) assert.ok(f.points[i][0] > f.points[i - 1][0], `${g.id}.${f.key} x must rise`);
+      for (const e of f.evidence) assert.ok(ids.has(e), `${g.id}.${f.key}: unknown evidence ${e}`);
+      if (f.evidence.length === 0) assert.equal(f.judgementCall, true);
+    }
+    for (const v of g.vetoes) for (const e of v.evidence) assert.ok(ids.has(e), `${g.id}.${v.id}: unknown evidence ${e}`);
+  }
+});
+
+test('scoring model: every night group vetoes gusts over 40 km/h in the walk window', () => {
+  for (const id of ['frogs', 'snakes', 'geckos']) {
+    const v = groupModels.get(id).vetoes.find((x) => x.input === 'gustMax');
+    assert.equal(v.above, 40);
+    assert.equal(groupConditions(groupModels.get(id), { ...perfect, gustMax: 52 }).vetoes.length, 1);
+    assert.equal(groupConditions(groupModels.get(id), { ...perfect, windMax: 15, gustMax: 39 }).vetoes.length, 0);
+  }
+});
+
+test('missing weather costs nothing and is flagged, never scored as perfect silently', () => {
+  const c = groupConditions(groupModels.get('frogs'), { ...perfect, rhWindow: null });
+  const f = c.factors.find((x) => x.input === 'rhWindow');
+  assert.equal(f.missing, true);
+  assert.equal(f.multiplier, 1);
+});
+
+test('moon is a small negative only, except the gecko effect from Lardner et al.', () => {
+  for (const g of model) {
+    const m = g.factors.find((f) => f.input === 'moonlight');
+    if (!m) continue;
+    const full = curve(m.points, 1);
+    assert.ok(full >= (g.id === 'geckos' ? 0.75 : 0.9), `${g.id} moon too strong: ${full}`);
+  }
+});
+
+test('presence: recent local records outweigh totals; a well-searched blank lowers it', () => {
+  assert.ok(presence('possible', { last90: 1, allTime: 3 }).psi >= 0.9);
+  assert.equal(presence('possible', { allTime: 3 }).psi, 0.6);
+  const lots = presence('likely', {}, 1000, 0.01).psi;
+  const few = presence('likely', {}, 5, 0.01).psi;
+  assert.ok(lots < few, 'more blank searching nearby means lower presence');
+  assert.equal(presence('likely', {}, 0, 0.01).basis, 'unsurveyed');
+  assert.equal(presence('likely', {}, 1000, 0.01, true).psi, 0.9, 'threatened records are obscured, so a blank proves nothing');
+});
+
+test('hours and activity trade off: 4 hours at half activity equals 2 hours at full', () => {
+  const a = findChance(0.8, 0.4, 0.5, 4);
+  const b = findChance(0.8, 0.4, 1, 2);
+  assert.ok(Math.abs(a - b) < 1e-12);
+  assert.ok(findChance(0.8, 0.4, 1, 4) > b);
+  assert.ok(findChance(0.8, 0.4, 1, 1000) <= 0.8, 'never above presence');
+});
+
+test('anyOf combines independent chances', () => {
+  assert.ok(Math.abs(anyOf([0.5, 0.5]) - 0.75) < 1e-12);
+  assert.equal(anyOf([]), 0);
+});
+
+test('tonight never beats the best-day potential, whatever the weather', () => {
+  const s = spot('test-a');
+  for (let i = 0; i < 200; i++) {
+    const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+    const inp = { tempWindow: rnd(0, 35), meanMin10: rnd(0, 25), rain72: rnd(0, 60), rainDuring: rnd(0, 12), windMax: rnd(0, 35), gustMax: rnd(0, 39), rhWindow: rnd(20, 100), moonlight: rnd(0, 1), cloudDay: rnd(0, 100), thunder: 0 };
+    const r = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(inp), date: '2026-02-10' });
+    assert.ok(r.today <= r.bestDay + 1e-12);
+    for (const g of Object.values(r.groups)) assert.ok(g.today <= g.bestDay + 1e-12);
+  }
+});
+
+test('a perfect night beats a cold windy one, and a veto zeroes the night', () => {
+  const s = spot('test-a');
+  const good = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(perfect), date: '2026-01-20' });
+  const bad = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(cold), date: '2026-01-20' });
+  assert.ok(good.today > bad.today);
+  assert.ok(Math.abs(good.today - good.bestDay) < 1e-9, 'perfect weather in peak season reaches best-day');
+  const storm = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups({ ...perfect, gustMax: 60 }), date: '2026-01-20' });
+  assert.equal(storm.today, 0);
+  assert.equal(storm.vetoes[0].id, 'gust-veto');
+});
+
+test('dusk species never count toward the night headline', () => {
+  const s = spot('test-a');
+  const r = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(perfect), date: '2026-01-20' });
+  const nightIds = ['frogs', 'snakes', 'geckos'].flatMap((g) => r.groups[g].species.map((x) => x.speciesId));
+  assert.ok(!nightIds.includes('lizard-a'));
+  assert.ok(r.groups.dusk.today > 0);
+  const nightOnly = anyOf(['frogs', 'snakes', 'geckos'].map((g) => r.groups[g].today));
+  assert.ok(Math.abs(r.today - nightOnly) < 1e-12);
+});
+
+test('a species takes its best zone likelihood at the spot', () => {
+  const r = scoreSpot({ spot: spot('test-a'), groupModels, profiles, inputs: null, date: '2026-01-20' });
+  assert.equal(r.groups.frogs.species[0].likelihood, 'likely');
+  assert.equal(r.forecast, false);
+});
+
+test('0 to 10 display: one decimal, never rounds up to a perfect 10', () => {
+  assert.equal(toTen(0.999), 9.9);
+  assert.equal(toTen(1), 10);
+  assert.equal(toTen(0.456), 4.5);
+});
+
+test('ranking filters by method, difficulty and target species', () => {
+  const rows = [
+    { spot: spot('walk-easy'), score: scoreSpot({ spot: spot('walk-easy'), groupModels, profiles, inputs: allGroups(perfect), date: '2026-01-20' }) },
+    { spot: spot('cruise-hard', { methods: ['road-cruise'], difficulty: { level: 'hard', distanceKm: 20, ascentM: 0, surface: 'road' } }), score: null }
+  ];
+  rows[1].score = scoreSpot({ spot: rows[1].spot, groupModels, profiles, inputs: allGroups(perfect), date: '2026-01-20' });
+  assert.deepEqual(rankSpots(rows, { method: 'cruise' }).map((r) => r.spot.id), ['cruise-hard']);
+  assert.deepEqual(rankSpots(rows, { method: 'walk' }).map((r) => r.spot.id), ['walk-easy']);
+  assert.deepEqual(rankSpots(rows, { difficulty: 'easy' }).map((r) => r.spot.id), ['walk-easy']);
+  assert.equal(rankSpots(rows, { speciesId: 'gecko-a' }).length, 2);
+  assert.equal(rankSpots(rows, { speciesId: 'nobody' }).length, 0);
+  assert.equal(rankSpots(rows, { kind: 'dusk' }).length, 2);
+});
+
+test('calibration: finds push the rate up, blanks push it down, and one walk moves it only so far', () => {
+  const t = (found) => ({ speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.3, exposure: 1, hours: 2, found });
+  const up = calibrate([t(true), t(true), t(true)]);
+  const down = calibrate([t(false), t(false), t(false)]);
+  assert.ok(up.groups.frogs > 1);
+  assert.ok(down.groups.frogs < 1);
+  const one = calibrate([t(false)]);
+  assert.ok(one.groups.frogs > 0.3, `one blank should not crush the rate, got ${one.groups.frogs}`);
+  assert.deepEqual(calibrate([]), { groups: {}, species: {}, trials: 0 });
+});
+
+test('calibration improves the Brier score on the walks it learnt from', () => {
+  const trials = [];
+  for (let i = 0; i < 30; i++) trials.push({ speciesId: 'snake-a', group: 'snakes', presence: 0.8, p2: 0.6, exposure: 1, hours: 2, found: i % 10 === 0 });
+  const cal = calibrate(trials);
+  assert.ok(skill(trials, cal).brier < skill(trials).brier);
+});
+
+test('trialsFromLogs makes one trial per target per walk', () => {
+  const logs = [{ hours: 2, found: [{ speciesId: 'frog-a', how: 'heard' }], targets: [
+    { speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.5, exposure: 0.8 },
+    { speciesId: 'snake-a', group: 'snakes', presence: 0.5, p2: 0.1, exposure: 0.8 }
+  ] }];
+  const tr = trialsFromLogs(logs);
+  assert.deepEqual(tr.map((x) => x.found), [true, false]);
+});
+
+test('moon: full and new moons, and the sun is up at Sydney noon', () => {
+  assert.ok(moonIllumination(new Date('2024-01-25T17:54:00Z')) > 0.98);
+  assert.ok(moonIllumination(new Date('2024-01-11T11:57:00Z')) < 0.02);
+  assert.ok(sunAltitude(new Date('2026-12-21T02:00:00Z'), -33.72, 151.12) > 70);
+  assert.ok(sunAltitude(new Date('2026-12-21T12:00:00Z'), -33.72, 151.12) < 0);
+});
+
+test('weather inputs come from the walk window, with gusts and 72 hour rain', () => {
+  const days = ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'];
+  const time = [];
+  const h = { temperature_2m: [], relative_humidity_2m: [], precipitation: [], wind_speed_10m: [], wind_gusts_10m: [], cloud_cover: [], weather_code: [] };
+  for (const d of days) {
+    for (let i = 0; i < 24; i++) {
+      time.push(`${d}T${String(i).padStart(2, '0')}:00`);
+      const inWin = d === '2026-12-18' && i >= 20 && i < 23;
+      h.temperature_2m.push(inWin ? 21 : 15);
+      h.relative_humidity_2m.push(80);
+      h.precipitation.push(d === '2026-12-16' && i === 10 ? 12 : 0);
+      h.wind_speed_10m.push(inWin ? 12 : 30);
+      h.wind_gusts_10m.push(inWin && i === 22 ? 52 : 20);
+      h.cloud_cover.push(100);
+      h.weather_code.push(3);
+    }
+  }
+  const om = { utc_offset_seconds: 39600, hourly: { time, ...h }, daily: { time: days, temperature_2m_min: days.map(() => 14), sunset: days.map((d) => `${d}T20:05`) } };
+  const inp = nightInputs(om, '2026-12-18', { start: '20:00', end: '23:00' }, { lat: -33.7, lng: 151.1 });
+  assert.equal(inp.tempWindow, 21);
+  assert.equal(inp.windMax, 12);
+  assert.equal(inp.gustMax, 52, 'the 52 km/h gust of 15 Dec style nights must be seen');
+  assert.equal(inp.rain72, 12);
+  assert.equal(inp.rain24, 0);
+  assert.equal(inp.meanMin10, 14);
+  assert.equal(inp.moonlight, 0, 'full cloud hides the moon');
+  const dusk = resolveWindow({ start: 'sunset-60', end: 'sunset+30' }, 20 * 60 + 5);
+  assert.deepEqual(dusk, { start: 19 * 60 + 5, end: 20 * 60 + 35 });
+});
+
+test('activity profiles cover every species and stay between 0 and 1', () => {
+  const { data, issues } = checkAll(loadFiles('data'), loadSchemas());
+  assert.deepEqual(issues.filter((i) => i.dataset === 'activity-profiles'), []);
+  const ids = new Set(data['activity-profiles'].map((p) => p.id));
+  for (const s of data.species) assert.ok(ids.has(s.id), `no activity profile for ${s.id}`);
+  for (const p of data['activity-profiles']) assert.equal(Math.max(...p.season), 1, `${p.id} season must peak at 1`);
+});

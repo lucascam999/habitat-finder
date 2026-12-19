@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "id": "frogs",
+      "label": "Test frogs",
+      "window": {
+        "start": "20:00",
+        "end": "23:00"
+      },
+      "why": "Made-up test group.",
+      "windowEvidence": [],
+      "factors": [
+        {
+          "key": "temp",
+          "label": "Test temperature",
+          "input": "tempWindow",
+          "points": [
+            [
+              10,
+              0
+            ],
+            [
+              20,
+              1
+            ]
+          ],
+          "evidence": [],
+          "judgementCall": true,
+          "why": "Made-up test curve.",
+          "affects": "activity"
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "test-gust",
+          "input": "gustMax",
+          "above": 40,
+          "label": "Test gust",
+          "why": "Made-up test veto.",
+          "evidence": [],
+          "judgementCall": true
+        }
+      ]
+    }
+  ]
+}

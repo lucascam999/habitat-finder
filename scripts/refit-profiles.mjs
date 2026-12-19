@@ -1,0 +1,257 @@
+#!/usr/bin/env node
+// Rebuild data/activity-profiles.json from iNaturalist, so the model keeps
+// learning as new records come in. Run by .github/workflows/refit.yml weekly,
+// or by hand: node scripts/refit-profiles.mjs [--cache /tmp/inat-cache.json]
+//
+// Method (docs/research/scoring-model.md has the reasoning):
+// 1. Season: each species' records per month divided by all-taxa records per
+//    month in the same box. Dividing by everyone's records removes general
+//    observer effort (target-group correction, Phillips et al. 2009).
+// 2. Hour: the same, by local hour of observation.
+// 3. Small samples lean on their group's pooled curve: weight n / (n + 60).
+// 4. Base find rate p2: among "herp nights" (one observer, one evening, one
+//    2 km cell, 2+ herp records after 6pm) in cells where the species has ever
+//    been recorded, the share that logged it. People skip common species and
+//    some nights are short, so this undercounts. Group floors in FLOORS are
+//    judgement calls until Lucas's walk logs calibrate them.
+
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+const ROOT = new URL('../', import.meta.url);
+const BOX = { nelat: -33.4, nelng: 151.4, swlat: -34.2, swlng: 150.6 };
+const API = 'https://api.inaturalist.org';
+const HERPS = '20978,26036'; // Amphibia, Reptilia
+const SHRINK = 60;
+const CELL = 0.02; // degrees, about 2 km
+// Floors (judgement calls). Frogs are mostly heard, and iNaturalist undercounts
+// calls, so common callers (share of herp records 1% or more) start at 0.5,
+// below the 0.70 per-visit night detection in Heard et al. 2006.
+const FLOORS = { frogs: 0.15, frogsCommon: 0.5, snakes: 0.03, geckos: 0.1, dusk: 0.1 };
+const CEILING = 0.9;
+
+const args = process.argv.slice(2);
+const cachePath = args.includes('--cache') ? args[args.indexOf('--cache') + 1] : null;
+const today = new Date().toISOString().slice(0, 10);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(path) {
+  const url = `${API}${path}`;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-refit' } });
+      if (res.ok) {
+        await sleep(1100); // iNaturalist asks for about 1 request a second
+        return await res.json();
+      }
+      console.error(`HTTP ${res.status} ${url}`);
+    } catch (err) {
+      console.error(`retry ${attempt + 1}: ${err.message}`);
+    }
+    await sleep(4000 * (attempt + 1));
+  }
+  throw new Error(`failed: ${url}`);
+}
+
+const box = new URLSearchParams(Object.entries(BOX).map(([k, v]) => [k, String(v)])).toString();
+
+async function monthHistogram(taxonIds) {
+  const t = taxonIds ? `&taxon_id=${taxonIds}` : '';
+  const d = await get(`/v1/observations/histogram?${box}&verifiable=true&date_field=observed&interval=month_of_year${t}`);
+  return Array.from({ length: 12 }, (_, i) => d.results.month_of_year[String(i + 1)] ?? 0);
+}
+
+async function allTaxaHours() {
+  // Hourly time series in UTC since 2015, folded into Sydney local hours.
+  const d = await get(`/v1/observations/histogram?${box}&verifiable=true&date_field=observed&interval=hour&d1=2015-01-01`);
+  const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hourCycle: 'h23' });
+  const hours = new Array(24).fill(0);
+  for (const [iso, n] of Object.entries(d.results.hour)) {
+    if (n) hours[Number(fmt.format(new Date(iso)))] += n;
+  }
+  return hours;
+}
+
+async function herpRecords(cache, save) {
+  // Resumable: progress is kept in the cache so a stopped run picks up again.
+  cache.herpsPartial ??= { idAbove: 0, out: [] };
+  const out = cache.herpsPartial.out;
+  let idAbove = cache.herpsPartial.idAbove;
+  const fields = 'id,user.id,time_observed_at,location,taxon.id,taxon.ancestor_ids';
+  for (;;) {
+    const d = await get(`/v2/observations?${box}&verifiable=true&taxon_id=${HERPS}&per_page=200&order_by=id&order=asc&id_above=${idAbove}&fields=${fields}`);
+    if (!d.results.length) break;
+    for (const o of d.results) {
+      out.push({
+        user: o.user?.id ?? null,
+        time: o.time_observed_at ?? null,
+        loc: o.location ?? null,
+        taxa: o.taxon ? [o.taxon.id, ...(o.taxon.ancestor_ids ?? [])] : []
+      });
+    }
+    idAbove = d.results[d.results.length - 1].id;
+    cache.herpsPartial.idAbove = idAbove;
+    if (out.length % 5000 < 200) {
+      console.error(`${out.length} herp records`);
+      save();
+    }
+  }
+  return out;
+}
+
+const smooth = (xs) => xs.map((_, i) => 0.25 * xs[(i + xs.length - 1) % xs.length] + 0.5 * xs[i] + 0.25 * xs[(i + 1) % xs.length]);
+const norm = (xs) => {
+  const m = Math.max(...xs);
+  return m > 0 ? xs.map((x) => x / m) : xs.map(() => 1);
+};
+const perEffort = (counts, effort) => {
+  const tc = counts.reduce((a, b) => a + b, 0) || 1;
+  const te = effort.reduce((a, b) => a + b, 0) || 1;
+  return counts.map((c, i) => (effort[i] ? c / tc / (effort[i] / te) : 0));
+};
+const r2 = (x) => Math.round(x * 100) / 100;
+const r4 = (x) => Math.round(x * 10000) / 10000;
+
+/** Local hour and evening date from an ISO time with offset, e.g. 2026-12-12T21:49:00+10:00. */
+function localParts(iso) {
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2})/.exec(iso);
+  if (!m) return null;
+  const hour = Number(m[2]);
+  let evening = m[1];
+  if (hour < 6) {
+    const d = new Date(`${m[1]}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 1);
+    evening = d.toISOString().slice(0, 10);
+  }
+  return { hour, evening };
+}
+
+async function main() {
+  const species = JSON.parse(readFileSync(new URL('data/species.json', ROOT))).species;
+  const calling = new Map();
+  try {
+    for (const p of JSON.parse(readFileSync(new URL('data/species-profiles.json', ROOT))).profiles) {
+      if (p.callingRecordsByMonth) calling.set(p.id, p.callingRecordsByMonth.counts);
+    }
+  } catch { /* optional */ }
+
+  const cache = cachePath && existsSync(cachePath) ? JSON.parse(readFileSync(cachePath)) : {};
+  const save = () => { if (cachePath) writeFileSync(cachePath, JSON.stringify(cache)); };
+  cache.allMonths ??= await monthHistogram(null);
+  cache.allHours ??= await allTaxaHours();
+  cache.months ??= {};
+  for (const s of species) {
+    if (!cache.months[s.id]) cache.months[s.id] = await monthHistogram(s.inatTaxonId);
+  }
+  save();
+  if (!cache.herps) {
+    cache.herps = await herpRecords(cache, save);
+    delete cache.herpsPartial;
+    save();
+  }
+
+  const { allMonths, allHours, herps } = cache;
+  const groupOf = (s) => (s.activity === 'diurnal' ? 'dusk' : s.group);
+
+  // Per species: hour counts, present cells; per visit: herp-night sets.
+  const hours = new Map(species.map((s) => [s.id, new Array(24).fill(0)]));
+  const cells = new Map(species.map((s) => [s.id, new Set()]));
+  const visits = new Map();
+  const cellOf = (loc) => {
+    const [lat, lng] = loc.split(',').map(Number);
+    return `${Math.floor(lat / CELL)}:${Math.floor(lng / CELL)}`;
+  };
+  for (const r of herps) {
+    const hits = species.filter((s) => r.taxa.includes(s.inatTaxonId));
+    const cell = r.loc ? cellOf(r.loc) : null;
+    const lp = r.time ? localParts(r.time) : null;
+    for (const s of hits) {
+      if (cell) cells.get(s.id).add(cell);
+      if (lp) hours.get(s.id)[lp.hour]++;
+    }
+    // Night visits (6pm to 3am) for night groups; late-afternoon visits
+    // (3pm to 8pm) for the dusk group.
+    const kinds = [];
+    if (lp && (lp.hour >= 18 || lp.hour < 3)) kinds.push('night');
+    if (lp && lp.hour >= 15 && lp.hour < 20) kinds.push('dusk');
+    if (cell && r.user) {
+      for (const kind of kinds) {
+        const key = `${kind}|${r.user}|${lp.evening}|${cell}`;
+        if (!visits.has(key)) visits.set(key, { kind, cell, n: 0, species: new Set() });
+        const v = visits.get(key);
+        v.n++;
+        for (const s of hits) v.species.add(s.id);
+      }
+    }
+  }
+  const herpNights = [...visits.values()].filter((v) => v.n >= 2);
+  const nightCount = herpNights.filter((v) => v.kind === 'night').length;
+  const totalHerps = herps.length;
+
+  // Raw effort-corrected curves per species, then pooled per group.
+  const raw = new Map();
+  for (const s of species) {
+    const m = cache.months[s.id];
+    const h = hours.get(s.id);
+    raw.set(s.id, {
+      n: m.reduce((a, b) => a + b, 0),
+      nTimed: h.reduce((a, b) => a + b, 0),
+      season: norm(smooth(perEffort(m, allMonths))),
+      hour: norm(smooth(perEffort(h, allHours)))
+    });
+  }
+  const pooled = {};
+  for (const g of ['frogs', 'snakes', 'geckos', 'dusk']) {
+    const members = species.filter((s) => groupOf(s) === g);
+    const m = new Array(12).fill(0);
+    const h = new Array(24).fill(0);
+    for (const s of members) {
+      cache.months[s.id].forEach((v, i) => { m[i] += v; });
+      hours.get(s.id).forEach((v, i) => { h[i] += v; });
+    }
+    pooled[g] = { season: norm(smooth(perEffort(m, allMonths))), hour: norm(smooth(perEffort(h, allHours))) };
+  }
+
+  const profiles = species.map((s) => {
+    const g = groupOf(s);
+    const r = raw.get(s.id);
+    const ws = r.n / (r.n + SHRINK);
+    const wh = r.nTimed / (r.nTimed + SHRINK);
+    let season = r.season.map((v, i) => ws * v + (1 - ws) * pooled[g].season[i]);
+    const basis = [`${r.n} records (season weight ${r2(ws)})`, `${r.nTimed} timed`];
+    if (calling.has(s.id)) {
+      const c = norm(smooth(calling.get(s.id)));
+      season = season.map((v, i) => (v + c[i]) / 2);
+      basis.push('season averaged with Lemckert and Mahony 2008 calling records');
+    }
+    season = norm(season).map((v) => Math.max(0.02, r2(v)));
+    const hour = norm(r.hour.map((v, i) => wh * v + (1 - wh) * pooled[g].hour[i])).map(r2);
+
+    const present = cells.get(s.id);
+    const kind = g === 'dusk' ? 'dusk' : 'night';
+    const nightsHere = herpNights.filter((v) => v.kind === kind && present.has(v.cell));
+    const withS = nightsHere.filter((v) => v.species.has(s.id)).length;
+    const floor = g === 'frogs' && r.n / Math.max(1, totalHerps) >= 0.01 ? FLOORS.frogsCommon : FLOORS[g];
+    // Empirical rate with a weak pull to the floor when visits are few.
+    const rate = (withS + 2 * floor) / (nightsHere.length + 2);
+    const p2 = Math.min(CEILING, Math.max(floor, rate));
+    basis.push(`found on ${withS} of ${nightsHere.length} herp ${kind === 'dusk' ? 'late afternoons' : 'nights'} in its 2 km cells; floor ${floor}`);
+    return {
+      id: s.id,
+      season,
+      hour,
+      share: r4(r.n / Math.max(1, totalHerps)),
+      p2: r2(p2),
+      records: { total: r.n, timed: r.nTimed, herpNights: nightsHere.length, nightsWithSpecies: withS },
+      basis: basis.join('; '),
+      updated: today
+    };
+  });
+
+  writeFileSync(new URL('data/activity-profiles.json', ROOT), `${JSON.stringify({ schemaVersion: 1, profiles }, null, 2)}\n`);
+  console.error(`wrote ${profiles.length} profiles from ${totalHerps} herp records, ${nightCount} herp nights`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

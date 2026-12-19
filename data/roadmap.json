@@ -39,13 +39,33 @@
       "id": "scoring-engine",
       "step": 2,
       "title": "Scoring engine",
-      "status": "next",
+      "status": "active",
       "updated": "2026-12-19",
-      "summary": "The six fixes from the audit, with the working shown under every score. Mockups first.",
+      "summary": "A real chance of finding each species tonight, from occupancy research, 10 years of Sydney records and live weather, learning from every walk log. Mockups of how it looks next.",
       "tasks": [
         {
           "title": "Mock up how a score and its working look",
-          "status": "next"
+          "status": "active"
+        },
+        {
+          "title": "Chance-of-finding model from occupancy and detection research",
+          "status": "done"
+        },
+        {
+          "title": "Season and hours per species from 48,000 Sydney iNaturalist records",
+          "status": "done"
+        },
+        {
+          "title": "Check weather curves against 10 years of Sydney nights",
+          "status": "done"
+        },
+        {
+          "title": "Learn from walk logs (calibration and accuracy score)",
+          "status": "done"
+        },
+        {
+          "title": "Weekly automatic refit from new records",
+          "status": "done"
         },
         {
           "title": "Research: weather and activity evidence for every factor",
@@ -53,27 +73,27 @@
         },
         {
           "title": "Gust veto over the 8 to 11pm walk window",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Count season once, not twice",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Rain scored in amount bands",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Re-weight frogs from Thompson et al. 2022 (FrogID)",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Rebuild the nocturnal snake temperature band",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Moon at 9pm local, small negative only",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Confirm the lunar paper (Cheng et al. 2026 is real)",
@@ -81,14 +101,18 @@
         },
         {
           "title": "Spot Today = group activity x habitat potential",
-          "status": "todo"
+          "status": "done"
         },
         {
           "title": "Working panel under every score",
-          "status": "todo"
+          "status": "next"
         },
         {
           "title": "Tests for every scoring rule",
+          "status": "done"
+        },
+        {
+          "title": "Live scores on Map and Tonight, ranked with filters",
           "status": "todo"
         }
       ]
