@@ -77,18 +77,19 @@ let mapCtl = null;
 // most likely species, what is holding it back).
 let tonightRoot = null;
 let tonightData = null;
-const TONIGHT_ROW = 'pills'; // or 'columns'
+const TONIGHT_ROW = 'pills'; // Lucas chose pills, 19 Dec (or 'columns')
 
 const SHORT = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Snakes', dusk: 'Dusk' };
 
-function quickRow(spot, view) {
+function quickRow(spot, view, km) {
+  const name = el('span', { class: 'name' }, spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
   const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id}` }, el('small', {}, SHORT[g.id] || g.label), el('b', {}, `${g.pct}%`)));
   const pct = el('b', { class: 'q-pct' }, `${view.pct}%`);
   if (TONIGHT_ROW === 'columns') {
-    return el('summary', { class: 'q-row q-columns' }, el('span', { class: 'name' }, spot.name), el('span', { class: 'q-groups' }, ...groups), pct);
+    return el('summary', { class: 'q-row q-columns' }, name, el('span', { class: 'q-groups' }, ...groups), pct);
   }
   return el('summary', { class: 'q-row q-pills' },
-    el('span', { class: 'q-top' }, el('span', { class: 'name' }, spot.name), pct),
+    el('span', { class: 'q-top' }, name, pct),
     el('span', { class: 'q-groups' }, ...groups));
 }
 
@@ -117,6 +118,7 @@ function drawTonight() {
   if (!root || !data) return;
   const species = new Map(data.species.map((s) => [s.id, s]));
   const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
+  const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
   const open = root.querySelector('details.q-item[open]')?.dataset.scoreId;
   const list = el('ul', { class: 'spot-list' });
   let scored = 0;
@@ -125,7 +127,7 @@ function drawTonight() {
     if (row) {
       scored++;
       const view = spotView(row.score, species);
-      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view), overview(spot, view));
+      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, kmById.get(spot.id)), overview(spot, view));
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {

@@ -157,6 +157,7 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await expect(rows.first()).toBeVisible();
   const first = rows.first();
   await expect(first.locator('.q-pct')).toContainText('%');
+  await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
   await first.locator('summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
