@@ -45,8 +45,14 @@ test('tabs switch and only one shows at a time @site', async ({ page }) => {
   await open(page);
   for (const tab of ['map', 'log', 'intel', 'tonight']) {
     await page.getByRole('tab', { name: tab, exact: false }).click();
-    await expect(page.locator(`#tab-${tab}`)).toBeVisible();
-    await expect(page.locator('main > section:visible')).toHaveCount(1);
+    if (tab === 'map') {
+      // Map view (layout A): the sheet steps aside and spot cards float over the map.
+      await expect(page.locator('#map-cards')).toBeVisible();
+      await expect(page.locator('#sheet')).toBeHidden();
+    } else {
+      await expect(page.locator(`#tab-${tab}`)).toBeVisible();
+      await expect(page.locator('main > section:visible')).toHaveCount(1);
+    }
     await expect(page.locator(`[data-tab="${tab}"]`)).toHaveAttribute('aria-selected', 'true');
   }
 });

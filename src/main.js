@@ -333,6 +333,7 @@ function startPanel() {
   place.setAttribute('aria-controls', 'start-panel');
   place.addEventListener('click', () => {
     closeTargets();
+    closeFilters();
     panel.hidden = !panel.hidden;
     place.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) input.focus();
@@ -428,6 +429,7 @@ function openTargets() {
   const panel = document.getElementById('target-panel');
   if (!panel) return;
   closeStart();
+  closeFilters();
   panel.hidden = false;
   document.getElementById('target-chip')?.setAttribute('aria-expanded', 'true');
   fillTargets();
@@ -458,13 +460,52 @@ function closePanelsOutside(e) {
   const inside = (id) => document.getElementById(id)?.contains(e.target);
   if (!inside('start-panel') && !inside('place-btn')) closeStart();
   if (!inside('target-panel') && !inside('target-chip')) closeTargets();
+  if (!inside('filter-panel') && !inside('filter-btn')) closeFilters();
+  if (!inside('layers-panel') && !inside('layers-btn')) closeLayers();
 }
 document.addEventListener('pointerdown', closePanelsOutside);
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   closeStart();
   closeTargets();
+  closeFilters();
+  closeLayers();
 });
+
+// Filter sheet: the summary pill names the current picks.
+const SUMMARY = { mode: { walk: 'Walk', cruise: 'Cruise' }, time: { night: 'Night', dusk: 'Dusk' }, group: { all: 'All', snakes: 'Snakes', frogs: 'Frogs' }, effort: { easy: 'Easy', any: 'Any', hard: 'Hard' } };
+function drawSummary(f) {
+  const btn = document.getElementById('filter-btn');
+  if (!btn) return;
+  const bits = ['mode', 'time', 'group', 'effort'].map((k) => SUMMARY[k][f[k]]);
+  if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
+  if (f.newOnly) bits.push('New');
+  btn.replaceChildren(el('span', { class: 'tune', 'aria-hidden': 'true' }), bits.join(' \u00b7 '));
+  btn.setAttribute('aria-label', `Filters: ${bits.join(', ')}`);
+  const done = document.querySelector('[data-filter-done]');
+  if (done) done.textContent = picked.length ? `Show ${picked.length} spot${picked.length === 1 ? '' : 's'}` : 'No spots match: close';
+}
+
+function closeLayers() {
+  const panel = document.getElementById('layers-panel');
+  if (panel) panel.hidden = true;
+  document.getElementById('layers-btn')?.setAttribute('aria-expanded', 'false');
+}
+
+function openFilters() {
+  const panel = document.getElementById('filter-panel');
+  if (!panel) return;
+  closeStart();
+  closeTargets();
+  panel.hidden = false;
+  document.getElementById('filter-btn')?.setAttribute('aria-expanded', 'true');
+}
+
+function closeFilters() {
+  const panel = document.getElementById('filter-panel');
+  if (panel) panel.hidden = true;
+  document.getElementById('filter-btn')?.setAttribute('aria-expanded', 'false');
+}
 
 function closeTargets() {
   const panel = document.getElementById('target-panel');
@@ -499,32 +540,63 @@ function refreshWalked(data) {
 }
 
 // Fill the map tile with the tapped zone, or the default text when nothing is tapped.
+const LEVEL = { easy: 'easy', moderate: 'moderate', hard: 'hard' };
+
+function spotCard(p) {
+  const s = p.spot;
+  const tonight = rankingText.startsWith("ranked on tonight");
+  const pct = tonight ? Math.round(p.score * 100) : null;
+  const card = el('button', { type: 'button', class: 'spot-card', 'data-card': s.id },
+    el('span', { class: 'rk' }, String(p.rank)),
+    el('span', { class: 'body' },
+      el('b', {}, s.name),
+      el('small', {}, `${p.km} km away \u00b7 walk in ${s.walkInKm} km \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
+      ...(pct !== null ? [el('span', { class: 'bar' }, el('i', { style: `width: ${Math.min(100, Math.max(2, pct))}%` }))] : [])),
+    el('span', { class: 'pct' }, pct !== null ? `${pct}%` : 'Habitat'));
+  card.addEventListener('click', () => openSpot(s.id));
+  return card;
+}
+
+let cardObserver = null;
+// Fill the spot cards with tonight's picks, or the tapped zone.
 function showZone(info, data) {
   const box = document.getElementById('map-info');
   if (!box) return;
   box.classList.toggle('zone', Boolean(info));
+  cardObserver?.disconnect();
   if (!info) {
     const f = currentFilter;
-    const list = el('ol', { class: 'picked' });
-    for (const p of picked.slice(0, 3)) {
-      const li = el('li', { 'data-picked': p.spot.id }, el('b', { class: 'n', 'aria-hidden': 'true' }, String(p.rank)), el('button', { type: 'button', class: 'linkish' }, `${p.spot.name}, ${p.km} km`));
-      li.querySelector('button').addEventListener('click', () => openSpot(p.spot.id));
-      list.append(li);
-    }
-    box.replaceChildren(
-      targetHead(f),
-      picked.length ? list : el('div', { class: 'meta' }, f.newOnly
-        ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots only, or try a bigger radius.`
-        : `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
+    const head = el('div', { class: 'cards-head' }, targetHead(f),
       el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ${rankingText}.`));
+    if (!picked.length) {
+      box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.newOnly
+        ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots only, or try a bigger radius.`
+        : `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another filter.`));
+      return;
+    }
+    const strip = el('div', { class: 'spot-cards', role: 'list', 'aria-label': 'Best spots' });
+    for (const p of picked) strip.append(spotCard(p));
+    box.replaceChildren(head, strip);
+    // Swiping lights up the pin of the card in the middle.
+    if ('IntersectionObserver' in window) {
+      cardObserver = new IntersectionObserver((entries) => {
+        const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (seen && strip.scrollLeft > 4) mapCtl?.focusSpot(seen.target.dataset.card);
+      }, { root: strip, threshold: 0.75 });
+      for (const c of strip.children) cardObserver.observe(c);
+    }
     return;
   }
   const near = mapCtl?.nearestSpot(info.latlng);
-  box.replaceChildren(
-    el('div', { class: 'label' }, 'Zone'),
-    el('div', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
-    el('div', { class: 'community' }, info.community),
-    el('div', { class: 'meta' }, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.'));
+  const close = el('button', { type: 'button', class: 'link', 'aria-label': 'Close zone' }, '\u2715');
+  close.addEventListener('click', () => showZone(null, data));
+  box.replaceChildren(el('div', { class: 'spot-card zone-card' },
+    el('span', { class: 'body' },
+      el('span', { class: 'label' }, 'Zone'),
+      el('b', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
+      el('span', { class: 'community' }, info.community),
+      el('small', {}, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.')),
+    close));
 }
 
 // In the spot view a tapped zone shows its community name in a small label.
@@ -550,28 +622,43 @@ const RENDERERS = {
       });
       bases.append(btn);
     }
-    root.replaceChildren(
-      el('h2', { class: 'sr-only' }, 'Map'),
-      el('div', { class: 'tiles' },
-        el('div', { class: 'card tile', id: 'map-info' }),
-        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Habitat zones'), legend)
-      ),
-      el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Basemap'), bases)
-    );
+    // Layout A (Lucas, 19 Dec 2026): spot cards float over the map; the sheet stays
+    // out of the way on the Map view. Zone key and basemap sit behind one button.
+    root.replaceChildren(el('h2', { class: 'sr-only' }, 'Map'));
+    document.getElementById('map-cards')?.remove();
+    document.getElementById('layers-btn')?.remove();
+    document.getElementById('layers-panel')?.remove();
+    document.body.append(el('section', { id: 'map-cards', class: 'map-cards', 'aria-label': 'Tonight on the map' },
+      el('div', { id: 'map-info' })));
+    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'map-fab', 'aria-expanded': 'false', 'aria-controls': 'layers-panel' }, 'Zones');
+    const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' },
+      el('div', { class: 'label' }, 'Habitat zones'), legend,
+      el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'),
+      el('div', { class: 'label' }, 'Basemap'), bases);
+    layersBtn.addEventListener('click', () => {
+      layers.hidden = !layers.hidden;
+      layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
+    });
+    document.body.append(layersBtn, layers);
     showZone(null, data);
 
-    // Mode toggles float under the top pill, shown only on the Map view (style B, chosen 19 Dec 2026).
+    // Filters fold into one summary pill that opens a filter sheet (Lucas, 19 Dec:
+    // the toggle row was too cluttered). The Target chip stays beside it.
     document.querySelector('.map-chips')?.remove();
+    document.getElementById('filter-panel')?.remove();
     const chips = el('div', { class: 'map-chips', role: 'group', 'aria-label': 'Spot filters' });
+    const summary = el('button', { type: 'button', id: 'filter-btn', class: 'chip summary', 'aria-expanded': 'false', 'aria-controls': 'filter-panel' });
+    summary.addEventListener('click', () => (document.getElementById('filter-panel')?.hidden === false ? closeFilters() : openFilters()));
     const TOGGLES = [
-      ['mode', [['walk', 'Walk'], ['cruise', 'Cruise']]],
-      ['time', [['night', 'Night'], ['dusk', 'Dusk']]],
-      ['group', [['all', 'All'], ['snakes', 'Snakes'], ['frogs', 'Frogs']]],
-      ['effort', [['easy', 'Easy'], ['any', 'Any'], ['hard', 'Hard']]],
-      ['top', [[10, 'Top 10'], [20, '20']]]
+      ['mode', 'How', [['walk', 'Walk'], ['cruise', 'Road cruise']]],
+      ['time', 'When', [['night', 'Night'], ['dusk', 'Dusk']]],
+      ['group', 'Animals', [['all', 'All'], ['snakes', 'Snakes'], ['frogs', 'Frogs']]],
+      ['effort', 'Difficulty', [['easy', 'Easy'], ['any', 'Any'], ['hard', 'Hard']]],
+      ['top', 'Show', [[10, 'Top 10'], [20, 'Top 20']]]
     ];
-    for (const [key, opts] of TOGGLES) {
-      const tog = el('div', { class: 'tog', role: 'group', 'data-toggle': key });
+    const body = el('div', { class: 'filter-body' });
+    for (const [key, title, opts] of TOGGLES) {
+      const tog = el('div', { class: 'tog', role: 'group', 'aria-label': title, 'data-toggle': key });
       for (const [value, label] of opts) {
         const btn = el('button', { type: 'button', 'data-value': String(value), 'aria-pressed': String(DEFAULT_FILTER[key] === value) }, label);
         btn.addEventListener('click', () => {
@@ -580,11 +667,8 @@ const RENDERERS = {
         });
         tog.append(btn);
       }
-      chips.append(tog);
+      body.append(el('div', { class: 'label' }, title), tog);
     }
-    const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
-    target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
-    chips.prepend(target);
     const fresh = el('button', { type: 'button', id: 'new-only', class: 'chip', 'aria-pressed': 'false', title: 'Hide spots you have already walked' }, 'New spots only');
     fresh.addEventListener('click', () => {
       const on = fresh.getAttribute('aria-pressed') !== 'true';
@@ -592,10 +676,27 @@ const RENDERERS = {
       if (on) refreshWalked(data); // pick up walks logged since the page loaded
       mapCtl?.setFilter({ newOnly: on });
     });
-    chips.append(fresh);
+    body.querySelector('[data-toggle="top"]').after(fresh);
+    const reset = el('button', { type: 'button', class: 'link', 'data-filter-reset': '' }, 'Reset');
+    reset.addEventListener('click', () => {
+      for (const [key] of TOGGLES) {
+        const tog = body.querySelector(`[data-toggle="${key}"]`);
+        pressOne(tog, tog.querySelector(`[data-value="${DEFAULT_FILTER[key]}"]`));
+      }
+      fresh.setAttribute('aria-pressed', 'false');
+      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, time: DEFAULT_FILTER.time, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
+    });
+    const done = el('button', { type: 'button', class: 'done', 'data-filter-done': '' }, 'Show spots');
+    done.addEventListener('click', closeFilters);
+    document.body.append(el('div', { id: 'filter-panel', class: 'target-panel filter-panel card', role: 'dialog', 'aria-label': 'Filters', hidden: '' },
+      el('div', { class: 'target-top' }, el('h3', {}, 'Filters'), reset), body, done));
+    const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
+    target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
+    chips.append(summary, target);
     document.body.append(chips);
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
+    drawSummary(currentFilter);
     startPanel();
   },
   tonight(root, data) {
@@ -725,6 +826,7 @@ async function start() {
         document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.radius) === f.radiusKm)));
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
+        drawSummary(f);
         drawTonight();
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
