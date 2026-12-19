@@ -273,9 +273,11 @@ export function renderLog(root, data, ctx = {}) {
   function saveWalk({ spotId, place, date, hours, method, finds, otherFinds, notes, startedAt, endedAt, track }) {
     const logs = localLogs();
     const taken = new Set([...repoLogs, ...logs].map((l) => l.id));
-    const id = logId(date, spotId || `place-${slug(place.name)}`, taken);
+    // Walks at Lucas's own places keep a made-up spotId plus place (schema, PR 49).
+    const sid = spotId || `place-${slug(place.name)}`;
+    const id = logId(date, sid, taken);
     logs.push({
-      id, date, spotId: spotId || null, ...(place ? { place } : {}), hours, method,
+      id, date, spotId: sid, ...(place ? { place } : {}), hours, method,
       found: Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}) })),
       ...(otherFinds ? { otherFinds } : {}),
       ...(notes ? { notes } : {}),
@@ -300,7 +302,7 @@ export function renderLog(root, data, ctx = {}) {
     const i = logs.findIndex((l) => l.id === original.id);
     const base = i >= 0 ? logs[i] : { ...original, editsRepo: true };
     delete base.origin;
-    const next = { ...base, spotId: spotId || null, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
+    const next = { ...base, spotId: spotId || `place-${slug(place.name)}`, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
     if (place) next.place = place; else delete next.place;
     if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
     if (notes) next.notes = notes; else delete next.notes;
@@ -587,7 +589,7 @@ export function renderLog(root, data, ctx = {}) {
       // Walks at Lucas's own places are not spots yet: they export as spot
       // leads (name, pin, date, finds) for the spot research to follow up.
       const placeLeads = local.filter((l) => l.place).map((l) => ({ name: l.place.name, lat: l.place.lat, lng: l.place.lng, date: l.date, found: l.found.map((f) => ({ speciesId: f.speciesId, how: f.how })), ...(l.notes ? { notes: l.notes } : {}) }));
-      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.filter((l) => l.spotId).map(toSchemaRecord), placeLeads }, null, 2) + '\n', 'application/json');
+      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map(toSchemaRecord), placeLeads }, null, 2) + '\n', 'application/json');
     });
     const finds = logs.reduce((n, l) => n + l.found.length, 0);
     const speciesSeen = new Set(logs.flatMap((l) => l.found.map((f) => f.speciesId))).size;
