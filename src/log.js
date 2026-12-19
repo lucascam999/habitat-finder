@@ -127,7 +127,7 @@ export function renderLog(root, data, ctx = {}) {
   }
 
   // Species tiles: tap cycles not found, heard, seen. Seen tiles get a count.
-  function findsGrid(spotId, finds, onChange) {
+  function findsGrid(spotId, finds, onChange, { stamp = false } = {}) {
     const ids = spotTargets(spots.get(spotId)).map((t) => t.speciesId);
     for (const id of Object.keys(finds)) if (!ids.includes(id)) ids.push(id);
     const grid = el('div', { class: 'lg-grid', role: 'group', 'aria-label': 'Species found' });
@@ -141,7 +141,7 @@ export function renderLog(root, data, ctx = {}) {
       el('span', { class: 'lg-sp-state' }, f ? `${HOW_LABEL[f.how]}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : 'tap: heard, seen'));
       tile.addEventListener('click', () => {
         const how = nextHow(f?.how);
-        if (how) finds[id] = { how, count: how === 'seen' ? 1 : undefined, at: f?.at || nowTime() };
+        if (how) finds[id] = { how, count: how === 'seen' ? 1 : undefined, ...(stamp || f?.at ? { at: f?.at || nowTime() } : {}) };
         else delete finds[id];
         onChange();
       });
@@ -156,14 +156,14 @@ export function renderLog(root, data, ctx = {}) {
     return grid;
   }
 
-  function addSpeciesField(finds, onChange) {
+  function addSpeciesField(finds, onChange, { stamp = false } = {}) {
     const listId = 'lg-species-list';
     const input = el('input', { type: 'text', class: 'lg-input', list: listId, placeholder: 'Add another species', 'aria-label': 'Add another species', autocomplete: 'off' });
     const opts = el('datalist', { id: listId }, ...[...species.values()].sort((a, b) => a.commonName.localeCompare(b.commonName)).map((s) => el('option', { value: s.commonName })));
     const pick = () => {
       const s = [...species.values()].find((x) => x.commonName.toLowerCase() === input.value.trim().toLowerCase());
       if (s && !finds[s.id]) {
-        finds[s.id] = { how: 'seen', count: 1, at: nowTime() };
+        finds[s.id] = { how: 'seen', count: 1, ...(stamp ? { at: nowTime() } : {}) };
         onChange();
       }
     };
@@ -338,8 +338,8 @@ export function renderLog(root, data, ctx = {}) {
     return [
       head,
       el('p', { class: 'meta lg-help' }, 'Tap a species when you find it: once for heard, twice for seen. Anything not tapped counts as a blank when you finish.'),
-      findsGrid(walk.spotId, finds, persist),
-      addSpeciesField(finds, persist),
+      findsGrid(walk.spotId, finds, persist, { stamp: true }),
+      addSpeciesField(finds, persist, { stamp: true }),
       el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
       photoBox,
       gpsCard,

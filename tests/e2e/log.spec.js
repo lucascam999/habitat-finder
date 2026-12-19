@@ -110,7 +110,8 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
   await expect(tile).toContainText('heard');
   await tile.click();
-  await expect(tile).toContainText('seen');
+  // Edits add the find to the walk without stamping a time.
+  await expect(tile.locator('.lg-sp-state')).toHaveText('seen');
   await page.getByRole('button', { name: 'Save changes' }).click();
   const card = page.locator(`#tab-log [data-log-id="${id}"]`);
   await expect(card).toHaveCount(1);
