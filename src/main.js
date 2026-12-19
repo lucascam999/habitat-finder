@@ -1,6 +1,6 @@
 import { loadAll, dataDir } from './load.js';
 import { createScorer } from './scores.js';
-import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
+import { mountMap, BASEMAPS, prefetchHabitat, lensFor, LENS_COLOUR, LENS_OPACITY } from './map.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
@@ -462,6 +462,22 @@ document.addEventListener('keydown', (e) => {
   closeLayers();
 });
 
+// Zone key: the 4 zones, or how likely the chosen group is (habitat lens).
+const LENS_NAME = { frogs: 'frogs', snakes: 'night snakes', geckos: 'geckos', dusk: 'dusk lizards and snakes' };
+function drawLegend(lens) {
+  const legend = document.getElementById('zone-legend');
+  if (!legend) return;
+  const label = legend.previousElementSibling;
+  if (!lens) {
+    if (label) label.textContent = 'Habitat zones';
+    legend.replaceChildren(...ZONES.map(([key, name]) => el('span', {}, el('i', { style: `background: var(--zone-${key})` }), name)));
+    return;
+  }
+  if (label) label.textContent = `Habitat for ${LENS_NAME[lens] || lens}`;
+  legend.replaceChildren(...['likely', 'possible', 'occasional'].map((l) =>
+    el('span', {}, el('i', { style: `background: ${LENS_COLOUR[lens]}; opacity: ${LENS_OPACITY[l]}` }), l[0].toUpperCase() + l.slice(1))));
+}
+
 // Filter sheet: the summary pill names the current picks.
 const SUMMARY = { mode: { walk: 'Walk', cruise: 'Cruise' }, time: { night: 'Night', dusk: 'Dusk' }, group: { all: 'All', snakes: 'Snakes', frogs: 'Frogs' }, effort: { easy: 'Easy', any: 'Any', hard: 'Hard' } };
 function drawSummary(f) {
@@ -542,7 +558,8 @@ function spotCard(p) {
       el('b', {}, s.name),
       el('small', {}, `${p.km} km away \u00b7 walk in ${s.walkInKm} km \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(pct !== null ? [el('span', { class: 'bar' }, el('i', { style: `width: ${Math.min(100, Math.max(2, pct))}%` }))] : [])),
-    el('span', { class: 'pct' }, pct !== null ? `${pct}%` : 'Habitat'));
+    // Never show a flat 100%: the model is a chance, not a promise.
+    el('span', { class: 'pct' }, pct !== null ? (pct >= 99 ? '99%+' : `${pct}%`) : 'Habitat'));
   card.addEventListener('click', () => openSpot(s.id));
   return card;
 }
@@ -599,7 +616,7 @@ function zoneToast(info) {
 
 const RENDERERS = {
   map(root, data) {
-    const legend = el('div', { class: 'legend' });
+    const legend = el('div', { class: 'legend', id: 'zone-legend' });
     for (const [key, label] of ZONES) {
       legend.append(el('span', {}, el('i', { style: `background: var(--zone-${key})` }), label));
     }
@@ -769,8 +786,11 @@ async function start() {
   }
   try {
     if (dataDir() === 'data') scorer = createScorer(data);
+    const groupOf = new Map(data.species.map((sp) => [sp.id, sp.group]));
     mapCtl = mountMap(document.getElementById('map'), {
       spots: data.spots,
+      zonePotential: data['habitat-zones'] || [],
+      speciesGroup: (id) => groupOf.get(id),
       unverified: data.candidates || [],
       scorer,
       onSpotTap: (spot) => openSpot(spot.id),
@@ -790,6 +810,7 @@ async function start() {
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
+        drawLegend(lensFor(f, (id) => groupOf.get(id)));
         drawTonight();
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)

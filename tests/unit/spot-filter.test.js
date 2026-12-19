@@ -79,3 +79,4 @@ test('New spots only hides walked spots', async () => {
     useWalked([]);
   }
 });
+

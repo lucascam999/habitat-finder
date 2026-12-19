@@ -6,6 +6,16 @@ import { DEFAULT_FILTER, pickSpots, candidates } from './spot-filter.js';
 
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
 export const ZONE_MIN_ZOOM = 13;
+export const LENS_COLOUR = { frogs: '#6fc3e0', snakes: '#e3b25a', geckos: '#c9a2e0', dusk: '#e8946a' };
+export const LENS_OPACITY = { likely: 0.85, possible: 0.45, occasional: 0.18 };
+
+/** Which group's habitat the map shows for a filter, or null for the 4 zones. */
+export function lensFor(filter, speciesGroup = () => null) {
+  if (filter.speciesId) return speciesGroup(filter.speciesId) || null;
+  if (filter.time === 'dusk') return 'dusk';
+  if (filter.group === 'snakes' || filter.group === 'frogs') return filter.group;
+  return null;
+}
 // Zone tiles are cut on the standard web map grid at this zoom.
 const TILE_ZOOM = 12;
 
@@ -137,7 +147,18 @@ export function mountMap(el, options = {}) {
   setBasemap(options.basemap || 'dark');
 
   const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
-  const zoneStyle = (f) => ({ stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
+  // Habitat lens (Lucas picked C, 20 Dec 2026): with Snakes, Frogs, Dusk or a
+  // target species chosen, zones turn one colour, brighter where that group is
+  // more likely, from the research thread's per-zone potential
+  // (data/habitat-zones.json, each a sourced judgement call). All shows the 4 zones.
+  const potential = new Map((options.zonePotential || []).map((z) => [z.id, z.potential || {}]));
+  const speciesGroup = options.speciesGroup || (() => null);
+  let lens = null;
+  const zoneStyle = (f) => {
+    if (!lens) return { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 };
+    const l = potential.get(f.properties.z)?.[lens]?.likelihood;
+    return { stroke: false, fill: true, fillColor: LENS_COLOUR[lens], fillOpacity: LENS_OPACITY[l] ?? 0.08 };
+  };
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false });
@@ -248,6 +269,8 @@ export function mountMap(el, options = {}) {
   // are area level only (checked in src/data.js).
   const markers = L.layerGroup().addTo(map);
   let filter = { ...DEFAULT_FILTER, ...(options.filter || {}) };
+  lens = lensFor(filter, speciesGroup);
+  el.dataset.lens = lens || 'zones';
   let picked = [];
 
   // Search radius: a dashed ring with a handle you drag to resize it.
@@ -363,6 +386,14 @@ export function mountMap(el, options = {}) {
   function setFilter(patch) {
     const before = filter.origin;
     filter = { ...filter, ...patch };
+    const nextLens = lensFor(filter, speciesGroup);
+    if (nextLens !== lens) {
+      lens = nextLens;
+      el.dataset.lens = lens || 'zones';
+      bushland.setStyle(zoneStyle);
+      zones.eachLayer((layer) => layer.setStyle?.(zoneStyle));
+      if (selected) selected.setStyle({ stroke: true, color: cssVar('--text', '#e6eee8'), weight: 1.2, opacity: 0.8 });
+    }
     placeRing();
     drawSpots();
     if (patch.origin && patch.origin !== before) {

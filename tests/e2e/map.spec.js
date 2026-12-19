@@ -81,7 +81,10 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('#map-info')).toContainText('road cruise, night, any difficulty');
   // Snakes only: the made-up cruise has a frog at night and a snake at dusk only.
+  await expect(box).toHaveAttribute('data-lens', 'zones');
   await page.locator('[data-toggle="group"] [data-value="snakes"]').click();
+  // Habitat lens: snakes shade the zones by how likely snakes are.
+  await expect(box).toHaveAttribute('data-lens', 'snakes');
   await expect(box).toHaveAttribute('data-spot-count', '0');
   await page.locator('[data-toggle="time"] [data-value="dusk"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
