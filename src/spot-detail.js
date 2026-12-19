@@ -185,6 +185,8 @@ export function renderSpotDetail(root, ctx) {
       chips.append(b);
     }
     parts.push(chips);
+    // Keep the chosen chip in view when the row scrolls sideways.
+    requestAnimationFrame(() => chips.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
 
     const stats = el('div', { class: 'sd-stats' });
     for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
