@@ -420,7 +420,7 @@
         "surface": "Short informal paths and sandstone platforms beside the creek"
       },
       "howTo": [
-        "Park in the Duckholes picnic area car park before the West Head gate. Do not walk along West Head Rd or McCarrs Creek Rd at night.",
+        "Park in the Duckholes picnic area car park before the West Head gate. Never walk along McCarrs Creek Rd. West Head Rd can be walked only after the gate locks: see the West Head Rd night walk spot.",
         "Arrive before dark the first time to learn the way down to the pools. On 10 Dec 2026 Lucas could only reach about 50 m of habitat in the dark.",
         "Listen first: stand still at the pool edge for a few minutes before using a torch. Threatened frogs here are listen only, at area level.",
         "Scan the sandstone platforms and their edges slowly by headlamp for Bandy-bandies and geckos on warm, humid nights.",
@@ -1059,7 +1059,7 @@
         "Pay the $12 vehicle entry in the Park'nPay app before you go in.",
         "Drive slowly with fitted driving lamps through the sandstone heath and cuttings north of Duckholes. Most of the park's 29 Bandy-bandy records on iNaturalist sit on this stretch.",
         "Do not use a hand-held spotlight while moving. Stop only in signed car parks, then look on foot with a headlamp at the car park edge.",
-        "Never walk along West Head Rd at night. For a walk afterwards, park at Duckholes outside the gate."
+        "For a walk afterwards, park at Duckholes outside the gate: once the gate locks you can walk West Head Rd itself (see the West Head Rd night walk spot)."
       ],
       "hazards": [
         "Gate locks at 8:30pm in daylight saving: a car left inside is locked in",
@@ -4822,6 +4822,439 @@
           {
             "url": "https://www.inaturalist.org/observations?lat=-33.664&lng=151.262&radius=0.9&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
             "title": "iNaturalist: research-grade herp records within 900 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "america-bay-track-dusk",
+      "name": "America Bay track, dusk only (West Head)",
+      "subareaId": "west-head-plateau",
+      "location": {
+        "lat": -33.599,
+        "lng": 151.268,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "America Bay track car park, West Head Rd (inside the gate)",
+        "lat": -33.6009,
+        "lng": 151.2723,
+        "note": "Inside the West Head gate. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "America Bay walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track/visitor-info",
+          "title": "NPWS: America Bay walking track (small gravel car park on West Head Rd at the start; 1.8 km return, grade 3; short steep hills, 3 large steps, one rock-hop creek crossing, water over the track after rain)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park, West Head precinct",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.599&lng=151.268&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 800 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 0.8,
+        "allTime": 45,
+        "last90Days": 3,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Creek crossing and gully above the falls",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.8,
+        "ascentM": null,
+        "surface": "Bush track with short steep hills, 3 large steps and a rock-hop creek crossing (NPWS: 1.8 km return, grade 3)"
+      },
+      "howTo": [
+        "Daylight saving only. Drive in through the West Head gate after about 7:15pm, pay the $12 vehicle entry in the Park'nPay app, and park at the track's own car park.",
+        "Hard rule (Lucas, 19 Dec): be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+        "Walk down to the creek crossing and listen there as the light goes. Threatened frogs here are listen only, at area level.",
+        "Turn back at the creek or the top of the falls. Do not go down to the bay at dusk."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm: being late means being locked in",
+        "Rock-hop creek crossing and water over the track after rain (NPWS)",
+        "Steep hills and large steps, narrow rocky sections"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track/visitor-info",
+            "title": "NPWS: America Bay walking track (small gravel car park on West Head Rd at the start; 1.8 km return, grade 3; short steep hills, 3 large steps, one rock-hop creek crossing, water over the track after rain)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park, West Head precinct",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.599&lng=151.268&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 800 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "willunga-trig-dusk",
+      "name": "Willunga Trig heath, dusk only (West Head)",
+      "subareaId": "west-head-plateau",
+      "location": {
+        "lat": -33.6175,
+        "lng": 151.2625,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Near Number 6 post, West Head Rd (inside the gate)",
+        "lat": -33.6171,
+        "lng": 151.2629,
+        "note": "Inside the West Head gate. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "Willunga Trig walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/willunga-trig-walking-track/visitor-info",
+          "title": "NPWS: Willunga Trig walking track (starts at Number 6 post on West Head Rd, parking near the post; 1.5 km return, grade 4; rocky formed track; limited signage and mobile reception)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park, West Head precinct",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6175&lng=151.2625&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 800 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 0.8,
+        "allTime": 37,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and rock on the trig ridge",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Heath soaks and seepages",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.5,
+        "ascentM": null,
+        "surface": "Rocky formed track with gentle hills and occasional steps (NPWS: 1.5 km return, grade 4)"
+      },
+      "howTo": [
+        "Daylight saving only. Drive in through the West Head gate after about 7:15pm, pay the $12 vehicle entry in the Park'nPay app, and park at the track's own car park.",
+        "Hard rule (Lucas, 19 Dec): be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+        "Walk the heath slowly in the last light: Common Scaly-foots are active at dusk here. Look, never touch or lift.",
+        "Listen at the soaks for frogs. Threatened frogs here are listen only, at area level."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm: being late means being locked in",
+        "Rocky track, limited signage and mobile reception (NPWS)",
+        "Open rock at the trig: keep back from any edge in poor light"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/willunga-trig-walking-track/visitor-info",
+            "title": "NPWS: Willunga Trig walking track (starts at Number 6 post on West Head Rd, parking near the post; 1.5 km return, grade 4; rocky formed track; limited signage and mobile reception)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park, West Head precinct",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6175&lng=151.2625&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 800 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "west-head-rd-night-walk",
+      "name": "West Head Rd night walk from Duckholes",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.652,
+        "lng": 151.26,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Duckholes picnic area car park (outside the gate)",
+        "lat": -33.6636,
+        "lng": 151.2541,
+        "note": "Outside the West Head gate, usable all night. Limited spaces. Never park on McCarrs Creek Rd."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "public-road",
+        "name": "West Head Road (on foot, after the gate locks)",
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Transport Theme: West Head Road, a public road (local road class) from McCarrs Creek Rd through the park",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: West Head Rd runs through Ku-ring-gai Chase National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 356,
+        "last90Days": 11,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and road cuttings north of Duckholes",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Roadside woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 5,
+        "ascentM": 150,
+        "surface": "Sealed park road, walked on foot after the vehicle gate locks; narrow shoulder in places"
+      },
+      "howTo": [
+        "Park at Duckholes, outside the gate. Start walking only after the gate locks (8:30pm in daylight saving, 6pm otherwise) and the last cars have left, so the road is almost empty.",
+        "Wear a headlamp and something reflective or hi-vis. Walk on the right, facing any traffic, and step fully off the road for any vehicle: rangers and residents' cars can still come through.",
+        "Walk slowly north into the sandstone heath and cuttings, sweeping the road surface and verges. This is the stretch where most of the park's Bandy-bandy records sit. Look, never touch or lift, and move any snake on the road only by waiting for it to cross.",
+        "Turn back after about 2.5 km and return the same way. Never walk McCarrs Creek Rd: it has no verge and an 80 km/h limit.",
+        "Lucas's tip: you can also reach West Head Rd from the north end of the Centre Trail."
+      ],
+      "hazards": [
+        "Walking on a road: hi-vis, headlamp, face traffic, step off for every vehicle",
+        "Narrow shoulder and blind bends in the cuttings: shoulder width not yet checked, look it over by day first",
+        "Never on McCarrs Creek Rd (no verge, 80 km/h)"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+            "title": "Lucas (19 Dec 2026, local knowledge): you can walk up West Head Rd from near the Centre Trail; it is not far",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close to vehicles 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/duckholes-picnic-area",
+            "title": "NPWS: Duckholes picnic area, off West Head Road near its corner with McCarrs Creek Road; limited parking",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: West Head Road, a public road (local road class) from McCarrs Creek Rd through the park",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: West Head Rd runs through Ku-ring-gai Chase National Park",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1.5 km of West Head Rd north of Duckholes",
             "checked": "2026-12-19"
           }
         ]
