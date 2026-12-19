@@ -31,6 +31,22 @@ export function spotView(score, speciesById, top = 5) {
     .map((g) => ({ id: g, label: GROUP_LABEL[g], pct: pct(score.groups[g].today), bestPct: pct(score.groups[g].bestDay) }));
 
   const night = NIGHT.filter((g) => score.groups[g]).map((g) => score.groups[g]);
+  // Every potential species at the spot, night groups first, best chance first.
+  const asItem = (s, group) => ({
+    id: s.speciesId,
+    name: speciesById.get(s.speciesId)?.commonName ?? s.speciesId,
+    kind: SPECIES_GROUP[group],
+    group,
+    likelihood: s.likelihood,
+    recent: s.presenceBasis === 'recent-record',
+    threatened: Boolean(speciesById.get(s.speciesId)?.threatened),
+    chance: s.today,
+    pct: pct(s.today)
+  });
+  const allSpecies = [
+    ...night.flatMap((g) => g.species.map((s) => asItem(s, g.id))).sort((a, b) => b.chance - a.chance),
+    ...(score.groups.dusk?.species ?? []).map((s) => asItem(s, 'dusk')).sort((a, b) => b.chance - a.chance)
+  ];
   const species = night
     .flatMap((g) => g.species.map((s) => ({ ...s, group: g.id })))
     .sort((a, b) => b.today - a.today)
@@ -69,6 +85,7 @@ export function spotView(score, speciesById, top = 5) {
     finds,
     groups,
     species,
+    allSpecies,
     holding: holding.slice(0, 4),
     forecast: score.forecast,
     vetoed: score.vetoes.length > 0

@@ -11,7 +11,6 @@ import { scoreSpotLive, localDate } from '../src/scoring/live.js';
 import { calibrate, trialsFromLogs } from '../src/scoring/calibrate.js';
 import { siteScore } from '../src/scoring/site.js';
 import { DEFAULT_FILTER, candidates } from '../src/spot-filter.js';
-import { DEFAULT_TARGETS } from '../src/targets.js';
 import { kmBetween } from '../src/data.js';
 
 const arg = (name, dflt) => {
@@ -28,6 +27,7 @@ const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]
 const calibration = calibrate(trialsFromLogs(read('walk-logs').logs));
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
+const speciesById = new Map(data.species.map((s) => [s.id, s]));
 
 // Same spots the app would consider: walk and cruise, night, inside the radius.
 const pool = new Map();
@@ -38,7 +38,7 @@ for (const spot of pool.values()) {
   try {
     const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration });
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
-    const site = siteScore(score, { spot, starred: DEFAULT_TARGETS, km });
+    const site = siteScore(score, { spot, speciesById, profiles, km });
     const pct = (g) => Math.round((score.groups[g]?.today ?? 0) * 100);
     const top = Object.values(score.groups).flatMap((g) => g.species).sort((a, b) => b.today - a.today).slice(0, 3)
       .map((s) => `${names.get(s.speciesId) || s.speciesId} ${Math.round(s.today * 100)}%`);

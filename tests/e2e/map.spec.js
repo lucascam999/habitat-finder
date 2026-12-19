@@ -201,14 +201,15 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await expect(first.locator('.q-g').first()).toContainText('%');
   await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
-  await first.locator('summary').click();
+  await first.locator(':scope > summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
   await expect(first.locator('.score-line')).toContainText('hours');
+  await expect(first.locator('.sc-row').first()).toContainText('%');
   // Opening another closes the first.
   if (await rows.count() > 1) {
-    await rows.nth(1).locator('summary').click();
+    await rows.nth(1).locator(':scope > summary').click();
     await expect(first).not.toHaveAttribute('open', '');
-    await rows.nth(1).locator('summary').click();
+    await rows.nth(1).locator(':scope > summary').click();
     await expect(rows.nth(1)).not.toHaveAttribute('open', '');
   }
   // Sort by distance puts the nearest first.
@@ -218,7 +219,9 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   expect(nums).toEqual([...nums].sort((a, b) => a - b));
   await page.locator('#tab-tonight .q-sort').selectOption('site');
   // The open-spot button still reaches the full spot page.
-  await first.locator('summary').click();
+  await first.locator(':scope > summary').click();
   await first.locator('.q-open').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
+  await expect(page.locator('#tab-spot .sd-likely .sc-row').first()).toContainText('%');
+  await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10');
 });
