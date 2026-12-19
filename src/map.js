@@ -6,6 +6,11 @@ import { DEFAULT_FILTER, pickSpots, candidates } from './spot-filter.js';
 
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
 export const ZONE_MIN_ZOOM = 13;
+// Hanging swamps and soaks on sandstone, matched by vegetation community name.
+// The research file (data/habitat-zones.json) ties upland heath swamps and soaks
+// to Giant Burrowing Frog breeding seeps. Outlined from zoom 13.
+export const SWAMP_COMMUNITY = /upland swamp|heath swamps|cliff-face soak|seepage|button grass/i;
+export const SWAMP_COLOUR = '#7fe0cf';
 // Zone tiles are cut on the standard web map grid at this zoom.
 const TILE_ZOOM = 12;
 
@@ -137,7 +142,10 @@ export function mountMap(el, options = {}) {
   setBasemap(options.basemap || 'dark');
 
   const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
-  const zoneStyle = (f) => ({ stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
+  const isSwamp = (f) => f.properties.c !== undefined && SWAMP_COMMUNITY.test(index?.communities?.[f.properties.c] || '');
+  const zoneStyle = (f) => (isSwamp(f)
+    ? { stroke: true, color: SWAMP_COLOUR, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 }
+    : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false });
@@ -160,6 +168,7 @@ export function mountMap(el, options = {}) {
       zone: p.z,
       zoneLabel: ZONES[p.z],
       community: index?.communities?.[p.c] ?? 'Unnamed vegetation community',
+      swamp: isSwamp(e.layer.feature),
       latlng: e.latlng
     });
   });
