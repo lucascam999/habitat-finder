@@ -3088,6 +3088,166 @@
           }
         ]
       }
+    },
+    {
+      "id": "mccarrs-creek-rd-night-cruise",
+      "name": "McCarrs Creek Rd night cruise (Terrey Hills to Duckholes)",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.665,
+        "lng": 151.2445,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Duckholes picnic area car park",
+        "lat": -33.6636,
+        "lng": 151.2541,
+        "note": "Outside the West Head gate, so not locked at night. The only safe place to stop on this road: never stop on the verge of McCarrs Creek Rd."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "public-road",
+        "name": "McCarrs Creek Rd, Ku-ring-gai Chase NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase visitor info (park always open; 'Enter the park from McCarrs Creek Road'; only the West Head and Sphinx car park gates close)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: McCarrs Creek Rd between Terrey Hills and the Duckholes runs through Ku-ring-gai Chase NP",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.665&lng=151.2445&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 140,
+        "last90Days": 9,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Ridge heath and gully crossings along McCarrs Creek Rd",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 10,
+        "ascentM": null,
+        "surface": "Sealed public road, 80 km/h limit; about 5 km each way between Terrey Hills and the Duckholes, measured roughly off OpenStreetMap (estimate)"
+      },
+      "howTo": [
+        "Drive McCarrs Creek Rd from Terrey Hills toward the Duckholes and back, slowly but without holding up traffic. The road and the park stay open at night, all year.",
+        "Use fitted driving lamps only. No hand-held spotlight while moving.",
+        "If you see an animal, carry on to the Duckholes car park and walk back only within the car park edge: never stop or walk on McCarrs Creek Rd itself.",
+        "Best on warm, humid nights after rain. Bandy-bandy (5 records) and Giant Burrowing Frog (3, 2 in the last 90 days) have been recorded within 1.5 km: keep any threatened-species record at park level."
+      ],
+      "hazards": [
+        "80 km/h road with no safe verge: never park on the side of McCarrs Creek Rd",
+        "Cyclists and wildlife on the road at dusk",
+        "Fast traffic behind you: pull fully into the Duckholes car park to let it pass"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase visitor info (park always open; 'Enter the park from McCarrs Creek Road'; only the West Head and Sphinx car park gates close)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: McCarrs Creek Rd between Terrey Hills and the Duckholes runs through Ku-ring-gai Chase NP",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=14/-33.6620/151.2350",
+            "title": "OpenStreetMap: McCarrs Creek Rd alignment from Terrey Hills to the West Head Rd junction",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.665&lng=151.2445&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1.5 km",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
     }
   ]
 }
