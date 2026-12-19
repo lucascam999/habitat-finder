@@ -99,13 +99,31 @@ for f in load('veg') + load('vegx'):
         continue
     name = (p.get('PCTName') or '').strip() or (p.get('MapUnitNam') or '').split(': ', 1)[-1].strip()
     veg.append((g, z, name))
-# Statewide vegetation map (SVTM) fills the cells the Sydney Metro map leaves out.
-# fetch.py names each file by its 0.02 degree cell, so the cells come from the names.
-GAP_CELL = 0.02
-gap = unary_union([box(int(i) * GAP_CELL, int(j) * GAP_CELL, (int(i) + 1) * GAP_CELL, (int(j) + 1) * GAP_CELL)
-                   for i, j, _ in (os.path.basename(p)[:-5].split('_') for p in glob.glob(os.path.join(RAW, 'svtm', '*.json')))])
+# Statewide vegetation map (SVTM) fills what the Sydney Metro map leaves out:
+# whole 0.02 degree cells with no Sydney Metro polygon (Berowra Valley, north of
+# the Hawkesbury), plus park land it leaves blank inside mapped cells (eg Lyrebird
+# Gully). fetch.py holds both rules, so fetching and building always agree.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetch as habitat_fetch  # noqa: E402
+GAP_CELL = habitat_fetch.GAP_CELL
+# Whole empty cells are kept as fetched (some run just past the study box, north
+# of the Hawkesbury); park land blanks are kept inside the box, since parks run
+# far beyond it.
+gap = unary_union([box(i * GAP_CELL, j * GAP_CELL, (i + 1) * GAP_CELL, (j + 1) * GAP_CELL)
+                   for i, j in habitat_fetch.empty_cells(RAW)]
+                  + [habitat_fetch.park_gap(RAW).intersection(box(*habitat_fetch.BBOX))])
+print('gap area ha', round(gap.area * 1.03e10 / 1e4), flush=True)
 gap = transform(to_m, gap) if not gap.is_empty else gap
-shapely.prepare(gap)
+# Cut the gap into 0.02 degree pieces so each statewide polygon is only
+# intersected with the few pieces it touches (one huge shape is very slow).
+gx0, gy0, gx1, gy1 = transform(to_deg, gap).bounds if not gap.is_empty else (0, 0, 0, 0)
+gap_cells_m = [transform(to_m, box(i * GAP_CELL, j * GAP_CELL, (i + 1) * GAP_CELL, (j + 1) * GAP_CELL))
+               for i in range(int(gx0 // GAP_CELL), int(gx1 // GAP_CELL) + 1)
+               for j in range(int(gy0 // GAP_CELL), int(gy1 // GAP_CELL) + 1)]
+gap_pieces = [x for x in (polys(gap.intersection(c)) for c in gap_cells_m) if not x.is_empty]
+for x in gap_pieces:
+    shapely.prepare(x)
+gap_tree = STRtree(gap_pieces)
 seen = set()
 for p in sorted(glob.glob(os.path.join(RAW, 'svtm', '*.json'))):
     for f in json.load(open(p)).get('features', []):
@@ -117,7 +135,11 @@ for p in sorted(glob.glob(os.path.join(RAW, 'svtm', '*.json'))):
         z = by_form.get(form)
         if not z:
             continue
-        g = polys(geom_m(f).intersection(gap))
+        gm = geom_m(f)
+        hits = [gap_pieces[i] for i in gap_tree.query(gm, predicate='intersects')]
+        if not hits:
+            continue
+        g = polys(unary_union([gm.intersection(x) for x in hits]))
         if g.is_empty:
             continue
         veg.append((g, z, (f['properties'].get('PCTName') or '').strip()))
