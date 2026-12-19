@@ -328,8 +328,37 @@ export function mountMap(el, options = {}) {
       markers.addLayer(m);
     }
     el.dataset.spotCount = String(picked.length);
+    drawExtras();
     onPicked(picked, filter, ranking);
   }
+
+  // Zoomed in (13+), every other spot that fits the toggles and sits in view
+  // also gets a small unranked pin, so remote bush spots outside the top 10/20
+  // (e.g. West Head) are never invisible when he looks at that area.
+  const extras = L.layerGroup().addTo(map);
+  function drawExtras() {
+    extras.clearLayers();
+    if (map.getZoom() < ZONE_MIN_ZOOM) { el.dataset.extraCount = '0'; return; }
+    const shown = new Set(picked.map((p) => p.spot.id));
+    const view = map.getBounds().pad(0.2);
+    let n = 0;
+    for (const s of candidates(spots, filter)) {
+      if (shown.has(s.id) || !view.contains([s.location.lat, s.location.lng])) continue;
+      const icon = L.divIcon({ className: 'hf-spot hf-spot-extra', html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
+      const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });
+      m.on('add', () => {
+        const node = m.getElement();
+        node.dataset.mapSpot = s.id;
+        node.dataset.extra = 'true';
+        node.querySelector('.hf-name').textContent = s.name;
+      });
+      m.on('click', (e) => { L.DomEvent.stopPropagation(e); onSpotTap(s); });
+      extras.addLayer(m);
+      n++;
+    }
+    el.dataset.extraCount = String(n);
+  }
+  map.on('moveend zoomend', () => drawExtras());
 
   function setFilter(patch) {
     const before = filter.origin;
@@ -403,7 +432,7 @@ export function mountMap(el, options = {}) {
       bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
     }
     if (!siteOn) {
-      markers.remove(); ring.remove(); originDot.remove(); handle.remove();
+      markers.remove(); extras.remove(); ring.remove(); originDot.remove(); handle.remove();
       site.addTo(map);
       siteOn = true;
       el.dataset.site = spot.id;
@@ -420,7 +449,7 @@ export function mountMap(el, options = {}) {
     site.clearLayers();
     stopPins.clear();
     site.remove();
-    markers.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
+    markers.addTo(map); extras.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
     delete el.dataset.site;
     delete el.dataset.siteRoute;
