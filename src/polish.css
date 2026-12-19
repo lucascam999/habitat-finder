@@ -1,5 +1,14 @@
 /* App-wide polish from the phone QA pass (19 Dec 2026). */
 
+/* Font: Space Grotesk (Lucas's pick, option C, 19 Dec). Self-hosted, OFL. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../vendor/fonts/space-grotesk-latin.woff2) format('woff2');
+}
+
 /* One clear keyboard focus ring everywhere. */
 button:focus-visible, a:focus-visible, select:focus-visible, [role="tab"]:focus-visible, summary:focus-visible {
   outline: 2px solid var(--accent);
@@ -22,3 +31,9 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 /* Logo in the top pill */
 .topbar h1 { display: flex; align-items: center; gap: 8px; }
 .topbar h1 .logo { width: 26px; height: 26px; border-radius: 7px; flex: none; }
+.topbar h1, .topbar .place { white-space: nowrap; }
+.topbar h1 { min-width: 0; }
+@media (max-width: 380px) {
+  .topbar h1 { font-size: 1rem; gap: 6px; }
+  .topbar h1 .logo { width: 22px; height: 22px; }
+}
