@@ -1,4 +1,7 @@
 import { loadAll } from './load.js';
+import { mountMap, BASEMAPS } from './map.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER } from './spot-filter.js';
+import { searchPlaces } from './geocode.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
@@ -28,6 +31,7 @@ function toggleSheet() {
 
 function showTab(name) {
   setSheet(SHEET_STATE[name] || 'half');
+  document.body.dataset.view = name;
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
@@ -86,22 +90,140 @@ function taskList(tasks) {
   return list;
 }
 
+let mapCtl = null;
+let picked = [];
+let currentFilter = DEFAULT_FILTER;
+
+function pressOne(group, btn) {
+  group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+}
+
+const MODE_TEXT = { walk: 'walk', cruise: 'road cruise' };
+const TIME_TEXT = { night: 'night', dusk: 'dusk' };
+const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
+
+function placeLabel(f) {
+  return `${f.origin.name.replace(/^Home, /, '')}, ${f.radiusKm} km`;
+}
+
+// Start point and radius: the place button in the top pill opens this panel.
+function startPanel() {
+  const place = document.getElementById('place-btn');
+  if (!place || document.getElementById('start-panel')) return;
+  const input = el('input', { type: 'search', placeholder: 'Search a place, eg Royal National Park', 'aria-label': 'Search a place' });
+  const results = el('ul', { class: 'place-results' });
+  const radius = el('div', { class: 'seg', role: 'group', 'aria-label': 'Radius' });
+  for (const km of RADIUS_STEPS) {
+    const b = el('button', { type: 'button', 'data-radius': String(km), 'aria-pressed': String(km === currentFilter.radiusKm) }, `${km} km`);
+    b.addEventListener('click', () => { mapCtl?.setFilter({ radiusKm: km }); close(); });
+    radius.append(b);
+  }
+  const home = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home, Wahroonga');
+  const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
+  home.addEventListener('click', () => { mapCtl?.setFilter({ origin: HOME }); close(); });
+  gps.addEventListener('click', () => { mapCtl?.locate(); close(); });
+  const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
+    el('div', { class: 'label' }, 'Start from'), input, results,
+    el('div', { class: 'chips' }, home, gps),
+    el('div', { class: 'label' }, 'Radius (or drag the ring on the map)'), radius);
+  document.body.append(panel);
+  function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
+  place.setAttribute('aria-expanded', 'false');
+  place.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    place.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) input.focus();
+  });
+  let timer = null;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      try {
+        const found = await searchPlaces(input.value);
+        results.replaceChildren(...found.map((p) => {
+          const b = el('button', { type: 'button' }, p.name);
+          b.addEventListener('click', () => { mapCtl?.setFilter({ origin: p }); input.value = ''; results.replaceChildren(); close(); });
+          return el('li', {}, b);
+        }));
+      } catch (err) {
+        results.replaceChildren(el('li', { class: 'muted' }, 'Place search is not reachable right now.'));
+        console.warn('[habitat-finder] place search', err);
+      }
+    }, 350);
+  });
+}
+
+// Fill the map tile with the tapped zone, or the default text when nothing is tapped.
+function showZone(info, data) {
+  const box = document.getElementById('map-info');
+  if (!box) return;
+  box.classList.toggle('zone', Boolean(info));
+  if (!info) {
+    const f = currentFilter;
+    const list = el('ol', { class: 'picked' });
+    for (const p of picked.slice(0, 3)) list.append(el('li', { 'data-picked': p.spot.id }, `${p.spot.name}, ${p.km} km`));
+    box.replaceChildren(
+      el('div', { class: 'label' }, `Top ${f.top}: ${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`),
+      picked.length ? list : el('div', { class: 'meta' }, `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
+      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ranked on habitat until tonight's scores arrive.`));
+    return;
+  }
+  const near = mapCtl?.nearestSpot(info.latlng);
+  box.replaceChildren(
+    el('div', { class: 'label' }, 'Zone'),
+    el('div', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
+    el('div', { class: 'community' }, info.community),
+    el('div', { class: 'meta' }, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.'));
+}
+
 const RENDERERS = {
   map(root, data) {
     const legend = el('div', { class: 'legend' });
     for (const [key, label] of ZONES) {
       legend.append(el('span', {}, el('i', { style: `background: var(--zone-${key})` }), label));
     }
+    const bases = el('div', { class: 'seg', role: 'group', 'aria-label': 'Basemap' });
+    for (const [key, b] of Object.entries(BASEMAPS)) {
+      const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
+      btn.addEventListener('click', () => {
+        pressOne(bases, btn);
+        mapCtl?.setBasemap(key);
+      });
+      bases.append(btn);
+    }
     root.replaceChildren(
       el('h2', { class: 'sr-only' }, 'Map'),
       el('div', { class: 'tiles' },
-        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Habitat zones'), legend),
-        el('div', { class: 'card tile', id: 'map-info' },
-          el('div', { class: 'label' }, 'Verified spots'),
-          el('div', { class: 'stat' }, String(data.spots.length)),
-          el('div', { class: 'meta' }, 'Tap a zone on the map for its vegetation community.'))
-      )
+        el('div', { class: 'card tile', id: 'map-info' }),
+        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Habitat zones'), legend)
+      ),
+      el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Basemap'), bases)
     );
+    showZone(null, data);
+
+    // Mode toggles float under the top pill, shown only on the Map view (style B, chosen 19 Dec 2026).
+    document.querySelector('.map-chips')?.remove();
+    const chips = el('div', { class: 'map-chips', role: 'group', 'aria-label': 'Spot filters' });
+    const TOGGLES = [
+      ['mode', [['walk', 'Walk'], ['cruise', 'Cruise']]],
+      ['time', [['night', 'Night'], ['dusk', 'Dusk']]],
+      ['effort', [['easy', 'Easy'], ['any', 'Any'], ['hard', 'Hard']]],
+      ['top', [[10, 'Top 10'], [20, '20']]]
+    ];
+    for (const [key, opts] of TOGGLES) {
+      const tog = el('div', { class: 'tog', role: 'group', 'data-toggle': key });
+      for (const [value, label] of opts) {
+        const btn = el('button', { type: 'button', 'data-value': String(value), 'aria-pressed': String(DEFAULT_FILTER[key] === value) }, label);
+        btn.addEventListener('click', () => {
+          pressOne(tog, btn);
+          mapCtl?.setFilter({ [key]: value });
+        });
+        tog.append(btn);
+      }
+      chips.append(tog);
+    }
+    document.body.append(chips);
+    startPanel();
   },
   tonight(root, data) {
     const rings = el('div', { class: 'rings' });
@@ -203,6 +325,28 @@ async function start() {
       root.replaceChildren(el('p', { class: 'error' }, `This tab failed to draw: ${err.message}`));
       console.warn(`[habitat-finder] tab ${name} failed`, err);
     }
+  }
+  try {
+    mapCtl = mountMap(document.getElementById('map'), {
+      spots: data.spots,
+      onZoneTap: (info) => {
+        if (info && document.body.dataset.view !== 'map') showTab('map');
+        if (info) setSheet('half');
+        showZone(info, data);
+      },
+      onPicked: (list, f) => {
+        picked = list;
+        currentFilter = f;
+        const place = document.getElementById('place-btn');
+        if (place) place.textContent = placeLabel(f);
+        document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.radius) === f.radiusKm)));
+        if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
+      },
+      onIssue: (m) => console.warn('[habitat-finder] map', m)
+    });
+    window.__hfMap = mapCtl;
+  } catch (err) {
+    console.warn('[habitat-finder] map failed', err);
   }
   document.body.dataset.ready = 'true';
 }

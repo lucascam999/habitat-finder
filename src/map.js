@@ -1,0 +1,298 @@
+// Map tab: basemaps, public bushland, the 4 habitat zones and spot markers.
+// The shell mounts it with mountMap(element, options) and decides where the
+// tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
+import * as L from '../vendor/leaflet/leaflet.esm.js';
+import { DEFAULT_FILTER, pickSpots } from './spot-filter.js';
+
+// Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
+export const ZONE_MIN_ZOOM = 13;
+// Zone tiles are cut on the standard web map grid at this zoom.
+const TILE_ZOOM = 12;
+
+export const ZONES = {
+  'wet-forest-gully': 'Wet forest / gully',
+  'woodland-ridge': 'Woodland / ridge',
+  'heath-rock': 'Heath and rock',
+  'wetland-creek': 'Wetland / creek'
+};
+
+export const BASEMAPS = {
+  dark: {
+    label: 'Dark',
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    options: { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }
+  },
+  topo: {
+    label: 'Topo',
+    url: 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    options: { maxZoom: 19, maxNativeZoom: 16, attribution: '&copy; Spatial Services NSW' }
+  },
+  satellite: {
+    label: 'Satellite',
+    url: 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}',
+    options: { maxZoom: 19, attribution: '&copy; Spatial Services NSW' }
+  }
+};
+
+// Keep the ring clear of the floating toggles and the sheet.
+const FIT = { paddingTopLeft: [8, 130], paddingBottomRight: [8, 230] };
+function radiusBounds(f) {
+  const dLat = f.radiusKm / 111.2;
+  const dLng = f.radiusKm / (111.32 * Math.cos((f.origin.lat * Math.PI) / 180));
+  return [[f.origin.lat - dLat, f.origin.lng - dLng], [f.origin.lat + dLat, f.origin.lng + dLng]];
+}
+
+let cssAdded = false;
+function addLeafletCss() {
+  if (cssAdded || document.querySelector('link[data-leaflet]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = new URL('../vendor/leaflet/leaflet.css', import.meta.url).href;
+  link.dataset.leaflet = '';
+  document.head.append(link);
+  cssAdded = true;
+}
+
+function cssVar(name, fallback) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+// Keys of the zone tiles that cover a bounding box.
+export function tilesFor(bounds, z = TILE_ZOOM) {
+  const n = 2 ** z;
+  const x = (lng) => Math.floor(((lng + 180) / 360) * n);
+  const y = (lat) => {
+    const r = (lat * Math.PI) / 180;
+    return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n);
+  };
+  const keys = [];
+  for (let tx = x(bounds.west); tx <= x(bounds.east); tx++) {
+    for (let ty = y(bounds.north); ty <= y(bounds.south); ty++) keys.push(`${tx}_${ty}`);
+  }
+  return keys;
+}
+
+/**
+ * Mount the map into `el`.
+ * options: spots (verified spot records), habitatDir (default data/habitat),
+ * onZoneTap(info | null), onSpotTap(spot), onPicked(list, filter),
+ * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js).
+ * Returns a small controller.
+ */
+export function mountMap(el, options = {}) {
+  addLeafletCss();
+  const {
+    spots = [],
+    habitatDir = 'data/habitat',
+    onZoneTap = () => {},
+    onSpotTap = () => {},
+    onPicked = () => {},
+    onIssue = (m) => console.warn('[habitat-finder] map', m)
+  } = options;
+
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true });
+  // Open on the whole search radius. Set before any tiles load, so no tile
+  // request is cancelled by a second move.
+  map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
+  map.attributionControl.setPrefix(false);
+
+  let base = null;
+  function setBasemap(key) {
+    const b = BASEMAPS[key] || BASEMAPS.dark;
+    if (base) base.remove();
+    base = L.tileLayer(b.url, b.options).addTo(map);
+    base.bringToBack();
+    el.dataset.basemap = BASEMAPS[key] ? key : 'dark';
+  }
+  setBasemap(options.basemap || 'dark');
+
+  const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
+  const bushStyle = { stroke: false, fill: true, fillColor: cssVar('--bushland', '#2c4a33'), fillOpacity: 0.75 };
+  const zoneStyle = (f) => ({ stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
+
+  // Public bushland as one flat green shape, shown zoomed out.
+  const bushland = L.geoJSON(null, { style: bushStyle, interactive: false });
+  // Habitat zones, loaded tile by tile from zoom 13.
+  const zones = L.geoJSON(null, { style: zoneStyle });
+  const loaded = new Map();
+  let index = null;
+  let selected = null;
+
+  zones.on('click', (e) => {
+    L.DomEvent.stopPropagation(e);
+    if (selected) zones.resetStyle(selected);
+    selected = e.layer;
+    selected.setStyle({ fillOpacity: 1, stroke: true, color: cssVar('--text', '#e6eee8'), weight: 1.2, opacity: 0.8 });
+    const p = e.layer.feature.properties;
+    onZoneTap({
+      zone: p.z,
+      zoneLabel: ZONES[p.z],
+      community: index?.communities?.[p.c] ?? 'Unnamed vegetation community',
+      latlng: e.latlng
+    });
+  });
+  map.on('click', () => {
+    if (selected) zones.resetStyle(selected);
+    selected = null;
+    onZoneTap(null);
+  });
+
+  async function loadVisibleZones() {
+    if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
+    const b = map.getBounds();
+    const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
+      .filter((k) => index.tiles.includes(k) && !loaded.has(k));
+    await Promise.all(want.map(async (k) => {
+      loaded.set(k, 'loading');
+      try {
+        zones.addData(await fetchJson(`${habitatDir}/zones/${k}.json`));
+        loaded.set(k, 'done');
+      } catch (err) {
+        loaded.delete(k);
+        onIssue(`zone tile ${k} failed: ${err.message}`);
+      }
+    }));
+  }
+
+  function updateLayers() {
+    const zoomedIn = map.getZoom() >= ZONE_MIN_ZOOM;
+    el.dataset.zoneMode = zoomedIn ? 'zones' : 'bushland';
+    if (zoomedIn) {
+      bushland.remove();
+      zones.addTo(map);
+      loadVisibleZones();
+    } else {
+      zones.remove();
+      bushland.addTo(map);
+    }
+  }
+
+  const ready = (async () => {
+    try {
+      index = await fetchJson(`${habitatDir}/index.json`);
+      bushland.addData(await fetchJson(`${habitatDir}/bushland.json`));
+    } catch (err) {
+      onIssue(`habitat layers failed: ${err.message}`);
+    }
+    updateLayers();
+    el.dataset.mapReady = 'true';
+  })();
+  map.on('moveend zoomend', updateLayers);
+
+  // Only the best few spots get a pin (Lucas: never hundreds). Coordinates
+  // are area level only (checked in src/data.js).
+  const markers = L.layerGroup().addTo(map);
+  let filter = { ...DEFAULT_FILTER, ...(options.filter || {}) };
+  let picked = [];
+
+  // Search radius: a dashed ring with a handle you drag to resize it.
+  const ring = L.circle([filter.origin.lat, filter.origin.lng], {
+    radius: filter.radiusKm * 1000, color: cssVar('--accent', '#7cc47f'), weight: 1.5, dashArray: '6 6',
+    fill: false, interactive: false
+  }).addTo(map);
+  const originDot = L.circleMarker([filter.origin.lat, filter.origin.lng], {
+    radius: 6, color: cssVar('--text', '#e6eee8'), weight: 2, fillColor: cssVar('--accent', '#7cc47f'), fillOpacity: 1, interactive: false
+  }).addTo(map);
+  const handle = L.marker([0, 0], {
+    draggable: true, keyboard: false, zIndexOffset: 500,
+    icon: L.divIcon({ className: 'hf-ring-handle', html: '<span></span>', iconSize: null, iconAnchor: [0, 0] })
+  }).addTo(map);
+  const handleText = () => { const n = handle.getElement()?.querySelector('span'); if (n) n.textContent = `${filter.radiusKm} km`; };
+  handle.on('add', handleText);
+  function placeRing() {
+    const o = L.latLng(filter.origin.lat, filter.origin.lng);
+    ring.setLatLng(o).setRadius(filter.radiusKm * 1000);
+    originDot.setLatLng(o);
+    // Handle sits on the ring due east of the start point.
+    handle.setLatLng([o.lat, o.lng + filter.radiusKm / (111.32 * Math.cos((o.lat * Math.PI) / 180))]);
+    handleText();
+  }
+  const snap = (km) => Math.min(100, Math.max(5, Math.round(km / 5) * 5));
+  handle.on('drag', () => {
+    const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
+    ring.setRadius(km * 1000);
+    const n = handle.getElement()?.querySelector('span');
+    if (n) n.textContent = `${km} km`;
+  });
+  handle.on('dragend', () => {
+    const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
+    setFilter({ radiusKm: km });
+  });
+
+  function drawSpots() {
+    markers.clearLayers();
+    picked = pickSpots(spots, filter);
+    for (const p of picked) {
+      const s = p.spot;
+      const icon = L.divIcon({
+        className: 'hf-spot',
+        html: '<span class="hf-rank"></span><span class="hf-name"></span>',
+        iconSize: null,
+        iconAnchor: [14, 14]
+      });
+      const m = L.marker([s.location.lat, s.location.lng], { icon, title: `${p.rank}. ${s.name}`, keyboard: true });
+      m.on('add', () => {
+        const node = m.getElement();
+        node.dataset.mapSpot = s.id;
+        node.querySelector('.hf-rank').textContent = String(p.rank);
+        node.querySelector('.hf-name').textContent = s.name;
+      });
+      m.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        onSpotTap(s);
+      });
+      markers.addLayer(m);
+    }
+    el.dataset.spotCount = String(picked.length);
+    onPicked(picked, filter);
+  }
+
+  function setFilter(patch) {
+    const before = filter.origin;
+    filter = { ...filter, ...patch };
+    placeRing();
+    drawSpots();
+    if (patch.origin && patch.origin !== before) {
+      map.fitBounds(radiusBounds(filter), FIT);
+    }
+  }
+  placeRing();
+  drawSpots();
+
+  return {
+    map,
+    ready,
+    setBasemap,
+    setFilter,
+    getFilter: () => filter,
+    picked: () => picked,
+    // Nearest verified spot to a point, for the tapped-zone tile.
+    nearestSpot(latlng) {
+      let best = null;
+      for (const s of spots) {
+        const km = map.distance(latlng, [s.location.lat, s.location.lng]) / 1000;
+        if (!best || km < best.km) best = { spot: s, km: Math.round(km * 10) / 10 };
+      }
+      return best;
+    },
+    // Use the phone's position as the start point.
+    locate() {
+      map.once('locationfound', (e) => setFilter({ origin: { lat: e.latlng.lat, lng: e.latlng.lng, name: 'My location' } }));
+      map.once('locationerror', (e) => onIssue(`location: ${e.message}`));
+      map.locate({ setView: false, maximumAge: 60000, timeout: 15000 });
+    },
+    invalidate() {
+      map.invalidateSize();
+    },
+    destroy() {
+      map.remove();
+    }
+  };
+}

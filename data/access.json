@@ -190,6 +190,91 @@
           "checked": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "garigal-np",
+      "name": "Garigal National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "06:00",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "No evening parking inside the park."
+      },
+      "notes": "NPWS states the park is open 6am to 6pm, or 8pm in daylight saving, so after-dark walk-ins inside the NP boundary are treated as not legal. In daylight saving a dusk walk must be out by 8pm. Council reserves beside the park (for example on Middle Harbour Creek) need their own access record.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+          "title": "NPWS: Garigal National Park visitor info",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "willoughby-council-bushland",
+      "name": "Willoughby City Council bushland reserves",
+      "landManager": "Willoughby City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park legally on the street at the track entry, considerately, and check signs on the night."
+      },
+      "notes": "Council reserve pages list no opening hours. The parks FAQ prohibits camping or staying overnight, which an evening walk does not do. That is absence of a stated closure, not a written permission, so recheck signs at each entry. Where a track runs on into Lane Cove NP, that park's own access record applies (closed at night).",
+      "sources": [
+        {
+          "url": "https://willoughby.nsw.gov.au/Residents/Parks-and-recreation/Parks-reserves-and-playgrounds/Blue-Gum-Reserve",
+          "title": "Willoughby City Council: Blue Gum Reserve (no hours listed)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.willoughby.nsw.gov.au/Residents/Parks-and-recreation/Parks-reserves-and-playgrounds/Frequently-Asked-Questions",
+          "title": "Willoughby City Council: parks FAQ (prohibited activities include staying overnight)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "north-sydney-council-bushland",
+      "name": "North Sydney Council bushland reserves",
+      "landManager": "North Sydney Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking is limited around these reserves: park legally, quietly, and check signs on the night."
+      },
+      "notes": "The council's reserve pages and its list of prohibited activities in parks and reserves state no opening hours and no night closure. That is absence of a stated closure, not a written permission, so recheck signs at each entry.",
+      "sources": [
+        {
+          "url": "https://www.northsydney.nsw.gov.au/directory-record/1541/gore-cove-reserve",
+          "title": "North Sydney Council: Gore Cove Reserve walk (no hours listed)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.northsydney.nsw.gov.au/recreation-facilities/prohibited-activities-parks-reserves",
+          "title": "North Sydney Council: prohibited activities in parks and reserves (no night closure listed)",
+          "checked": "2026-12-19"
+        }
+      ]
     }
   ]
 }
