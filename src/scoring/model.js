@@ -82,8 +82,10 @@ export function groupConditions(groupModel, inputs) {
  * @param {{allTime?: number, last90?: number}} local  Local research-grade records of the species.
  * @param {number} herpTotal   All herp records in the same radius (search effort).
  * @param {number} share       The species' share of herp records region-wide.
+ * @param {boolean} [obscured] Threatened species: iNaturalist hides their exact
+ *                             places, so a blank nearby proves nothing.
  */
-export function presence(likelihood, local = {}, herpTotal = 0, share = 0) {
+export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false) {
   const h = HABITAT_USE[likelihood] ?? 0;
   const last90 = local.last90 ?? 0;
   const allTime = local.allTime ?? 0;
@@ -92,6 +94,7 @@ export function presence(likelihood, local = {}, herpTotal = 0, share = 0) {
     return { psi: Math.max(h, 0.9), landscape: 1, habitat: h, basis: 'recent-record' };
   }
   if (allTime > 0) return { psi: h, landscape: 1, habitat: h, basis: 'record' };
+  if (obscured) return { psi: h, landscape: 1, habitat: h, basis: 'obscured' };
   // No local record. Each herp record nearby was a chance to log this species
   // (target-group effort, Phillips et al. 2009). Bayes from an even prior.
   const missed = Math.pow(1 - Math.min(0.5, share), herpTotal);
@@ -120,8 +123,9 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {number} [args.herpTotal]     All local herp records (same radius).
  * @param {number} [args.hours]         Search hours.
  * @param {object} [args.calibration]   From calibrate(): rate multipliers per group and species.
+ * @param {Set<string>} [args.threatened] Species ids whose iNaturalist records are obscured.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set() }) {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
@@ -142,7 +146,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       groups[t.group] = { id: t.group, label: gm.label, conditions: cond, species: [] };
     }
     const g = groups[t.group];
-    const pres = presence(t.likelihood, local[t.speciesId], herpTotal, prof.share);
+    const pres = presence(t.likelihood, local[t.speciesId], herpTotal, prof.share, threatened.has(t.speciesId));
     const season = seasonOn(prof.season, date);
     const k = (calibration?.groups?.[t.group] ?? 1) * (calibration?.species?.[t.speciesId] ?? 1);
     const p2 = 1 - Math.pow(1 - prof.p2, k);

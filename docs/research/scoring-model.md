@@ -40,6 +40,7 @@ Weather and season multiply, as in a log-link count model of night transects ([L
 2. **Local records** (iNaturalist research grade, spot radius), fetched live on every load:
    - a record in the last 90 days: presence at least 0.9 (recent records outweigh totals);
    - an older record: habitat use stands;
+   - threatened species: iNaturalist obscures their locations, so no local record is expected and habitat use stands;
    - no record: every herp record nearby was a chance to log the species. With *n* nearby herp records and the species making up a share *q* of herp records region-wide, the chance it is present yet unrecorded falls as (1 - q)^n. Bayes from an even prior gives the landscape chance. This is the target-group idea of [Phillips et al. 2009](https://www.whoi.edu/cms/files/Phillips_EcolApp_2009_53454.pdf), applied to absences. It is gentle on purpose: a rare snake with no records near a busy track only drops a little.
 3. Record density is never used as abundance (Lucas's rule: it is observer bias).
 
@@ -87,7 +88,7 @@ Humidity is never a gate, and pressure is not used.
 - iNaturalist records show where and when people look and what they bother to log. Effort correction removes a lot of that, not all.
 - Species with few Sydney records (Tyler's Tree Frog, Small-eyed Snake, Broad-headed Snake) lean on their group curves.
 - Independence between species within a group is an assumption.
-- Three walk logs cannot calibrate much yet. Fitted on them anyway, the model under-predicted heard frogs (about 2.7 times too low) and was about right for snakes and dusk species; Brier score 0.118 before, 0.085 after, over 61 species-walk pairs. The multipliers move as logs come in.
+- Three walk logs cannot calibrate much yet. Fitted on them anyway, the model under-predicted heard frogs (about 2.7 times too low) and was about right for snakes and dusk species; Brier score 0.117 before, 0.080 after, over 61 species-walk pairs. The multipliers move as logs come in.
 
 ## First check against Lucas's walks
 
@@ -95,7 +96,7 @@ Scored with the weather of each night (walk length assumed where not logged):
 
 | Walk | Old score | New: any night target | Frogs | Snakes | Geckos | Found |
 |---|---|---|---|---|---|---|
-| Darri Track, 27 Nov | 7.7 | 69% | 65% | 1% | 8% | 3 frogs heard (Red-crowned Toadlets many), Broad-tailed Gecko |
+| Darri Track, 27 Nov | 7.7 | 70% | 67% | 1% | 8% | 3 frogs heard (Red-crowned Toadlets many), Broad-tailed Gecko |
 | Duckhole, 10 Dec | 8.4 | 42% | 37% | 4% | 5% | Water Dragon at dusk (dusk chance 48%), 1 frog unidentified |
 | STEP Track, 17 Dec | 9.1 | 75% | 70% | 6% | 10% | 4 frogs heard, no snakes or geckos |
 

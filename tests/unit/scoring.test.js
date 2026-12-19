@@ -97,6 +97,7 @@ test('presence: recent local records outweigh totals; a well-searched blank lowe
   const few = presence('likely', {}, 5, 0.01).psi;
   assert.ok(lots < few, 'more blank searching nearby means lower presence');
   assert.equal(presence('likely', {}, 0, 0.01).basis, 'unsurveyed');
+  assert.equal(presence('likely', {}, 1000, 0.01, true).psi, 0.9, 'threatened records are obscured, so a blank proves nothing');
 });
 
 test('hours and activity trade off: 4 hours at half activity equals 2 hours at full', () => {

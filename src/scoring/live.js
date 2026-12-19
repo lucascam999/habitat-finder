@@ -54,5 +54,6 @@ export async function scoreSpotLive({ spot, data, groupModels, profiles, date, h
   ]);
   const [allTime, recent, total] = loc;
   const { local, herpTotal } = parseLocal({ allTime, recent, total }, data.species);
-  return scoreSpot({ spot, groupModels, profiles, inputs, date, local, herpTotal, hours, calibration });
+  const threatened = new Set(data.species.filter((s) => s.threatened).map((s) => s.id));
+  return scoreSpot({ spot, groupModels, profiles, inputs, date, local, herpTotal, hours, calibration, threatened });
 }
