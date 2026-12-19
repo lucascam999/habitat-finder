@@ -4,7 +4,7 @@
   "description": "One paper, survey guideline or reference checked for the scoring model and Intel tab. Each finding names the groups and factors it bears on, so every scoring weight can trace to a record here. status says how far the claim was checked.",
   "file": { "key": "evidence" },
   "$defs": {
-    "factor": { "enum": ["temp", "basking", "warmth", "rain", "humidity", "wind", "sky", "season", "pressure", "activity-time", "habitat"] },
+    "factor": { "enum": ["temp", "basking", "warmth", "rain", "humidity", "wind", "sky", "season", "pressure", "activity-time", "habitat", "detection", "presence"] },
     "record": {
       "type": "object",
       "required": ["id", "citation", "kind", "status", "findings", "sources"],

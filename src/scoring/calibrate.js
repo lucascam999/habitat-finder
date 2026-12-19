@@ -1,0 +1,107 @@
+// Learn from Lucas's walk logs. Pure functions, no DOM.
+//
+// Each logged walk tells us, for every target species at that spot, whether
+// it was found. The model's guess for each was
+//   P = presence x (1 - (1 - p2) ^ (k x exposure x hours / 2))
+// where k is a learnt multiplier on the base find rate (k = 1 means the
+// starting numbers were right). k is fitted per group, then per species, by
+// maximum a posteriori with a log-normal prior centred on 1 (group) or on the
+// group's k (species), so a handful of walks nudges the numbers and many walks
+// move them a lot. sigma 0.7 means one walk cannot swing a rate by more than
+// about two-fold. This is a judgement call, standard shrinkage practice.
+
+export const PRIOR_SIGMA = 0.7;
+const GRID = Array.from({ length: 241 }, (_, i) => -3 + i * 0.025); // log k from -3 to 3
+
+function chance(t, k) {
+  const p2 = 1 - Math.pow(1 - Math.min(0.999, t.p2), k);
+  return t.presence * (1 - Math.pow(1 - p2, (t.exposure * t.hours) / 2));
+}
+
+function logLik(trials, k) {
+  let ll = 0;
+  for (const t of trials) {
+    const p = Math.min(1 - 1e-6, Math.max(1e-6, chance(t, k)));
+    ll += t.found ? Math.log(p) : Math.log(1 - p);
+  }
+  return ll;
+}
+
+function fitK(trials, priorLogK, sigma = PRIOR_SIGMA) {
+  let best = priorLogK;
+  let bestScore = -Infinity;
+  for (const lk of GRID) {
+    const score = logLik(trials, Math.exp(lk)) - ((lk - priorLogK) ** 2) / (2 * sigma ** 2);
+    if (score > bestScore) {
+      bestScore = score;
+      best = lk;
+    }
+  }
+  return Math.exp(best);
+}
+
+/**
+ * Turn logged walks into trials: one per target species per walk.
+ * @param {object[]} logs   Walk-log records with `targets` (from the score saved
+ *                          at log time) and `found` (species ids found).
+ */
+export function trialsFromLogs(logs) {
+  const out = [];
+  for (const log of logs) {
+    const found = new Set(log.found.map((f) => f.speciesId));
+    for (const t of log.targets) {
+      out.push({ ...t, hours: log.hours, found: found.has(t.speciesId) });
+    }
+  }
+  return out;
+}
+
+/**
+ * Fit rate multipliers from trials.
+ * @returns {{groups: Record<string, number>, species: Record<string, number>, trials: number}}
+ */
+export function calibrate(trials) {
+  const groups = {};
+  const species = {};
+  const byGroup = new Map();
+  for (const t of trials) {
+    if (!byGroup.has(t.group)) byGroup.set(t.group, []);
+    byGroup.get(t.group).push(t);
+  }
+  for (const [g, ts] of byGroup) {
+    groups[g] = round3(fitK(ts, 0));
+    const bySp = new Map();
+    for (const t of ts) {
+      if (!bySp.has(t.speciesId)) bySp.set(t.speciesId, []);
+      bySp.get(t.speciesId).push(t);
+    }
+    for (const [s, sts] of bySp) {
+      // Species rate relative to its group's fitted rate.
+      const kS = fitK(sts, Math.log(groups[g]));
+      species[s] = round3(kS / groups[g]);
+    }
+  }
+  return { groups, species, trials: trials.length };
+}
+
+/**
+ * How good the guesses were: Brier score (0 is perfect, 0.25 is a coin toss
+ * at 50%) and the share found compared with the share predicted.
+ */
+export function skill(trials, cal = null) {
+  if (!trials.length) return { brier: null, predicted: null, observed: null, n: 0 };
+  let brier = 0;
+  let pred = 0;
+  let obs = 0;
+  for (const t of trials) {
+    const k = (cal?.groups?.[t.group] ?? 1) * (cal?.species?.[t.speciesId] ?? 1);
+    const p = chance(t, k);
+    brier += (p - (t.found ? 1 : 0)) ** 2;
+    pred += p;
+    obs += t.found ? 1 : 0;
+  }
+  const n = trials.length;
+  return { brier: round3(brier / n), predicted: round3(pred / n), observed: round3(obs / n), n };
+}
+
+const round3 = (x) => Math.round(x * 1000) / 1000;

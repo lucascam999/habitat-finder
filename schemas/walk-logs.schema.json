@@ -1,0 +1,52 @@
+{
+  "$id": "walk-logs",
+  "title": "Walk logs",
+  "description": "One record per walk or cruise Lucas logs. targets holds what the model predicted for each target species at the time, so calibration can compare guesses with finds. Finds and blanks both count.",
+  "file": { "key": "logs" },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": ["speciesId", "group", "presence", "p2", "exposure"],
+      "additionalProperties": false,
+      "properties": {
+        "speciesId": { "$ref": "#/$defs/id" },
+        "group": { "$ref": "#/$defs/group" },
+        "presence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "p2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "exposure": { "description": "Season x weather multiplier on the night, 0 to 1.", "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "date", "spotId", "hours", "method", "found", "targets", "modelVersion", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "date": { "type": "string", "format": "date" },
+        "spotId": { "$ref": "#/$defs/id" },
+        "hours": { "type": "number", "minimum": 0.1, "maximum": 12 },
+        "method": { "enum": ["walk", "cruise"] },
+        "found": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["speciesId", "how"],
+            "additionalProperties": false,
+            "properties": {
+              "speciesId": { "$ref": "#/$defs/id" },
+              "how": { "enum": ["seen", "heard"] },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "otherFinds": { "type": "string" },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/target" } },
+        "oldScore": { "description": "Score the old (Muse) app gave the night, kept for comparison.", "type": "number", "minimum": 0, "maximum": 10 },
+        "modelVersion": { "type": "string", "minLength": 1 },
+        "weatherNote": { "type": "string" },
+        "notes": { "type": "string" },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+// Turn an Open-Meteo forecast into the inputs the scoring model reads.
+// Pure functions, no DOM and no network, so the tests run them in Node.
+//
+// Expects a response requested with timezone=Australia/Sydney (or the place's
+// own zone), past_days >= 10, and these hourly fields: temperature_2m,
+// relative_humidity_2m, precipitation, wind_speed_10m, wind_gusts_10m,
+// cloud_cover, weather_code. Daily: temperature_2m_min, sunset.
+
+import { moonlight } from './astro.js';
+
+export const OPEN_METEO_HOURLY = [
+  'temperature_2m', 'relative_humidity_2m', 'precipitation', 'wind_speed_10m',
+  'wind_gusts_10m', 'cloud_cover', 'weather_code'
+];
+export const OPEN_METEO_DAILY = ['temperature_2m_min', 'sunset'];
+
+/** Build the Open-Meteo forecast URL for a place. */
+export function forecastUrl(lat, lng, timezone = 'Australia/Sydney') {
+  const p = new URLSearchParams({
+    latitude: lat.toFixed(3),
+    longitude: lng.toFixed(3),
+    hourly: OPEN_METEO_HOURLY.join(','),
+    daily: OPEN_METEO_DAILY.join(','),
+    timezone,
+    past_days: '10',
+    forecast_days: '7',
+    wind_speed_unit: 'kmh'
+  });
+  return `https://api.open-meteo.com/v1/forecast?${p}`;
+}
+
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const max = (xs) => (xs.length ? Math.max(...xs) : null);
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const round1 = (x) => (x === null ? null : Math.round(x * 10) / 10);
+
+function hhmmToMin(s) {
+  const [h, m] = s.split(':').map(Number);
+  return h * 60 + m;
+}
+
+/**
+ * Resolve a window like {start: "20:00", end: "23:00"} or
+ * {start: "sunset-60", end: "sunset+30"} into minutes after local midnight.
+ */
+export function resolveWindow(window, sunsetMin) {
+  const one = (s) => {
+    const m = /^sunset([+-]\d+)$/.exec(s);
+    if (m) return sunsetMin + Number(m[1]);
+    return hhmmToMin(s);
+  };
+  return { start: one(window.start), end: one(window.end) };
+}
+
+/**
+ * Inputs for one night and one search window.
+ * @param {object} om      Open-Meteo JSON (hourly times are local, "YYYY-MM-DDTHH:MM").
+ * @param {string} date    Local date "YYYY-MM-DD" of the evening scored.
+ * @param {{start: string, end: string}} window
+ * @param {{lat: number, lng: number}} place
+ */
+export function nightInputs(om, date, window, place) {
+  const t = om.hourly.time;
+  const idx = (iso) => t.indexOf(iso);
+  const dayIdx = om.daily.time.indexOf(date);
+  if (dayIdx < 0) throw new Error(`no daily data for ${date}`);
+  const sunsetIso = om.daily.sunset[dayIdx];
+  const sunsetMin = sunsetIso ? hhmmToMin(sunsetIso.slice(11, 16)) : 20 * 60;
+  const win = resolveWindow(window, sunsetMin);
+
+  // Hours inside the window: each hourly value stands for its whole hour.
+  const hours = [];
+  for (let m = Math.floor(win.start / 60) * 60; m < win.end; m += 60) {
+    const d = new Date(`${date}T00:00:00Z`);
+    d.setUTCMinutes(m);
+    const iso = d.toISOString().slice(0, 13) + ':00';
+    const i = idx(iso);
+    if (i >= 0) hours.push(i);
+  }
+  if (!hours.length) throw new Error(`no hourly data in the window on ${date}`);
+  const pick = (key) => hours.map((i) => om.hourly[key][i]).filter((v) => v !== null && v !== undefined);
+
+  // Rain sums over 24 h and 72 h ending at the window start.
+  const startIso = om.hourly.time[hours[0]];
+  const s = idx(startIso);
+  const rainBack = (h) => sum(om.hourly.precipitation.slice(Math.max(0, s - h), s).map((v) => v ?? 0));
+
+  // 10-day mean of daily minimum temperature, ending on the scored date.
+  const mins = om.daily.temperature_2m_min.slice(Math.max(0, dayIdx - 9), dayIdx + 1).filter((v) => v !== null);
+
+  // Daytime cloud 9am to 5pm for the dusk group.
+  const day = [];
+  for (let h = 9; h <= 17; h++) {
+    const i = idx(`${date}T${String(h).padStart(2, '0')}:00`);
+    if (i >= 0 && om.hourly.cloud_cover[i] !== null) day.push(om.hourly.cloud_cover[i]);
+  }
+
+  // Moonlight averaged over the window, with an offset for the place's zone.
+  const offsetSec = om.utc_offset_seconds ?? 0;
+  const moon = hours.map((i) => {
+    const local = Date.parse(`${om.hourly.time[i]}:00Z`);
+    const utc = new Date(local - offsetSec * 1000 + 30 * 60000);
+    return moonlight(utc, place.lat, place.lng, om.hourly.cloud_cover[i]);
+  });
+
+  return {
+    date,
+    window: { startMin: win.start, endMin: win.end, hours: hours.length },
+    tempWindow: round1(mean(pick('temperature_2m'))),
+    rhWindow: round1(mean(pick('relative_humidity_2m'))),
+    windMax: round1(max(pick('wind_speed_10m'))),
+    gustMax: round1(max(pick('wind_gusts_10m'))),
+    rainDuring: round1(max(pick('precipitation'))),
+    thunder: pick('weather_code').some((c) => c >= 95) ? 1 : 0,
+    rain24: round1(rainBack(24)),
+    rain72: round1(rainBack(72)),
+    meanMin10: mins.length >= 5 ? round1(mean(mins)) : null,
+    cloudDay: round1(mean(day)),
+    moonlight: Math.round(mean(moon) * 100) / 100
+  };
+}

@@ -979,6 +979,413 @@
           "checked": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "royle-nichols-2003",
+      "citation": "Royle, J.A. & Nichols, J.D. (2003). Estimating abundance from repeated presence-absence data or point counts. Ecology 84(3), 777-790.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Method paper (general)",
+      "findings": [
+        {
+          "text": "With N animals at a site, each detected independently with probability r, the chance of detecting the species at all is 1 - (1 - r)^N. So detection rises with abundance, and differences in abundance show up as differences in detection.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "detection"
+          ]
+        }
+      ],
+      "caveats": "Assumes independent detection of individuals and a closed population over the survey.",
+      "sources": [
+        {
+          "url": "https://www.uvm.edu/~tdonovan/Occupancy%20Exercises/Exercise7/RoyleNichols2003.pdf",
+          "title": "Royle & Nichols 2003, full text (course copy)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "mackenzie-2002-occupancy",
+      "citation": "MacKenzie, D.I., Nichols, J.D., Lachman, G.B., Droege, S., Royle, J.A. & Langtimm, C.A. (2002). Estimating site occupancy rates when detection probabilities are less than one. Ecology 83(8), 2248-2255.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Method paper (general)",
+      "findings": [
+        {
+          "text": "The chance of recording a species on a visit is the chance it is there (occupancy) times the chance of detecting it given it is there. A blank visit does not mean absence.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "detection",
+            "presence"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1890/0012-9658(2002)083[2248:ESORWD]2.0.CO;2",
+          "title": "MacKenzie et al. 2002, Ecology",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "phillips-2009-target-group",
+      "citation": "Phillips, S.J., Dudik, M., Elith, J., Graham, C.H., Lehmann, A., Leathwick, J. & Ferrier, S. (2009). Sample selection bias and presence-only distribution models: implications for background and pseudo-absence data. Ecological Applications 19(1), 181-197.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "226 species, six regions",
+      "findings": [
+        {
+          "text": "Using all records of the same target group (collected the same way) as the measure of where and when people searched corrects much of the sampling bias in presence-only records. Background choice mattered about as much as model choice.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "presence",
+            "season",
+            "activity-time"
+          ]
+        }
+      ],
+      "caveats": "Assumes all species in the target group are recorded with the same methods and effort.",
+      "sources": [
+        {
+          "url": "https://www.whoi.edu/cms/files/Phillips_EcolApp_2009_53454.pdf",
+          "title": "Phillips et al. 2009, full text",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lardner-2016-gecko-detection",
+      "citation": "Lardner, B., Rodda, G.H., Yackel Adams, A.A., Savidge, J.A. & Reed, R.N. (2016). Detection rates of geckos in visual surveys: turning confounding variables into useful knowledge. Journal of Herpetology.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Guam, 9,475 night transect surveys",
+      "findings": [
+        {
+          "text": "Gecko counts on night transects were modelled with a log link (negative binomial), so each condition multiplies the encounter rate.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "detection"
+          ]
+        },
+        {
+          "text": "Searcher differed up to six-fold and headlamp at least two-fold. Strong wind cut detections by a similar order. Rain raised counts slightly.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "wind",
+            "rain",
+            "detection"
+          ]
+        },
+        {
+          "text": "28% more geckos were seen with a waning crescent moon below the horizon than with a near-full moon above it.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Tropical island, introduced house geckos, not Sydney rock geckos. Used for direction and rough size only.",
+      "sources": [
+        {
+          "url": "https://www.usgs.gov/publications/detection-rates-geckos-visual-surveys-turning-confounding-variables-useful-knowledge",
+          "title": "USGS publication page with abstract",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "durso-2011-snake-detection",
+      "citation": "Durso, A.M., Willson, J.D. & Winne, C.T. (2011). Needles in haystacks: estimating detection probability and occupancy of rare and cryptic snakes. Biological Conservation 144, 1508-1515.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "South-eastern USA, 7 aquatic snake species",
+      "findings": [
+        {
+          "text": "Per-visit detection probability for snakes ranged from about 3% to 46%; 5 to 63 blank visits were needed to be confident a species was absent.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection"
+          ]
+        }
+      ],
+      "caveats": "Aquatic snakes in the USA, mostly trapping and searches. Used only for the order of magnitude of snake detection.",
+      "sources": [
+        {
+          "url": "https://sites.google.com/view/ugasrelpublications/reprints/3178",
+          "title": "SREL reprint 3178 page with abstract",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "spence-bailey-2010-trapping",
+      "citation": "Spence-Bailey, L.M., Nimmo, D.G., Kelly, L.T., Bennett, A.F. & Clarke, M.F. (2010). Maximising trapping efficiency in reptile surveys: the role of seasonality, weather conditions and moon phase on capture success. Wildlife Research 37(2), 104-115.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Murray Mallee, 280 sites",
+      "findings": [
+        {
+          "text": "Reptile captures rose with daily temperature, and more were caught in spring than summer despite cooler spring weather (breeding movement). Recommends maxima above about 25 to 30 C and overnight minima around 15 C. Rain and moon affected some species; blind snakes were caught more in rain and at full moon.",
+          "groups": [
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "season",
+            "rain",
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Pitfall trapping in semi-arid mallee, not night searching in Sydney.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR09157",
+          "title": "Spence-Bailey et al. 2010, Wildlife Research",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "webb-shine-1998-thermoregulation",
+      "citation": "Webb, J.K. & Shine, R. (1998). Thermoregulation by a nocturnal elapid snake (Hoplocephalus bungaroides) in southeastern Australia. Physiological Zoology 71(6), 680-692.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Sydney sandstone, 19 radio-tracked snakes",
+      "findings": [
+        {
+          "text": "Broad-headed Snakes prefer 28.1 to 31.1 C body temperature; prey capture improves from 20 to 30 C. Bad weather stopped them reaching preferred temperatures on about 30% of days. The 2 hours around dusk are the key foraging window.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp",
+            "activity-time",
+            "basking"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1086/515979",
+          "title": "Webb & Shine 1998, Physiological Zoology",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "plenderleith-2018-calling",
+      "citation": "Plenderleith, T., Stratford, D., Lollback, G.W. et al. (2018). Calling phenology of a diverse amphibian assemblage in response to meteorological conditions. International Journal of Biometeorology 62, 873-882.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "South-east Queensland forest, 45 ponds, 19 species",
+      "findings": [
+        {
+          "text": "Temperature was the strongest weather influence on calling, especially for explosive summer breeders. Species split into explosive summer, prolonged, opportunistic and winter breeders, so responses differ by species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "season"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s00484-017-1490-2",
+          "title": "Plenderleith et al. 2018, Int J Biometeorology",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "inat-sydney-effort-profiles",
+      "citation": "Habitat Finder analysis of iNaturalist verifiable records, Greater Sydney box (33.4 to 34.2 S, 150.6 to 151.4 E), all years to Dec 2026. Each species' records by month and by local hour divided by all-taxa records in the same month or hour (target-group effort correction).",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Effort-corrected, Sydney herp records peak December to March and drop to about a quarter in June and July. Nocturnal snakes peak in February (Bandy-bandy, Golden-crowned, Small-eyed, Broad-headed).",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "season"
+          ]
+        },
+        {
+          "text": "Nocturnal species' effort-corrected records peak from 8pm to 10pm local (Bandy-bandy 9pm, Broad-tailed Gecko 9pm, Peron's Tree Frog 8 to 9pm). Red-bellied Black Snake, Eastern Brown, Lace Monitor and Water Dragon have under 10% of records after 7pm.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "activity-time"
+          ]
+        }
+      ],
+      "caveats": "Records reflect when people look and what they choose to log, not only when animals are active. Dividing by all-taxa records removes general effort but not herp-specific choices. Species with under about 60 timed records are noisy and are blended with their group profile.",
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/observations/histogram?nelat=-33.40&nelng=151.40&swlat=-34.20&swlng=150.60&verifiable=true&interval=month_of_year",
+          "title": "iNaturalist API month histogram (add taxon_id per species)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "heard-2006-growling-grass-frog",
+      "citation": "Heard, G.W., Robertson, P. & Scroggie, M.P. (2006). Assessing detection probabilities for the endangered growling grass frog (Litoria raniformis) in southern Victoria. Wildlife Research 33(7), 557-564.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Southern Victoria",
+      "findings": [
+        {
+          "text": "At occupied sites, one night spotlight search found adults with probability 0.70 (95% interval 0.59 to 0.80); one day search only 0.11. Single visits underestimate occupancy.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "detection",
+            "activity-time"
+          ]
+        }
+      ],
+      "caveats": "One threatened species, spotlighting not listening. Used only as an anchor for the base find rate of common frogs.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR04080",
+          "title": "Heard et al. 2006, Wildlife Research",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "canessa-2012-frog-detection",
+      "citation": "Canessa, S., Heard, G.W., Parris, K.M. & McCarthy, M.A. (2012). Integrating variability in detection probabilities when designing wildlife surveys: a case study of amphibians from south-eastern Australia. Biodiversity and Conservation 21, 729-744.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "South-eastern Australia, aural surveys of 3 frogs",
+      "findings": [
+        {
+          "text": "For Common Eastern Froglet, detection by call was best explained by survey date, duration and time of day alone; adding weather did not help. Humidity mattered for Limnodynastes dumerilii and water temperature for L. tasmaniensis.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "detection",
+            "season",
+            "humidity",
+            "temp"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s10531-011-0211-0",
+          "title": "Canessa et al. 2012, Biodiversity and Conservation",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "inat-sydney-weather-fit",
+      "citation": "Habitat Finder analysis (scripts/fit-weather.mjs): 2,724 Sydney evenings 2016 to 2026 with iNaturalist night records (3,102 frog, 489 nocturnal snake, 654 gecko records timed 7pm to midnight), matched to Open-Meteo historical weather at 33.75 S 151.1 E. Binomial model of each group's share of all night records, with a 2-harmonic season curve and a year trend, so each effect is within season. Results in docs/research/weather-fit.json.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Evening temperature was the strongest weather effect for all three night groups, within season. Relative to nights of 24 C or more: snakes 0.07 at 12 to 14 C, 0.27 at 18 to 20 C, 0.47 at 20 to 22 C, 0.74 at 22 to 24 C; geckos 0.17, 0.44, 0.54, 0.72; frogs 0.29, 0.6, 0.6, 0.65.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "temp"
+          ]
+        },
+        {
+          "text": "Frogs: 25 mm or more of rain in the previous 72 hours gave the most records; under 2 mm about 0.55 of that. Humid nights (70% or more) about 0.9 to 1, drier nights 0.6 to 0.75. Light rain during the evening did not reduce frog records.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "humidity"
+          ]
+        },
+        {
+          "text": "Nocturnal snakes: no gain after rain once temperature and season were counted (dry 72 hours was best, wetter 0.7 to 0.84), and rain during the evening cut records sharply (1 to 3 mm an hour about 0.25 alone). Humidity had no clear effect.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "rain",
+            "humidity"
+          ]
+        },
+        {
+          "text": "10-day mean minimum added nothing once evening temperature and season were in the model (it was flat or slightly negative). Moonlight: brighter, clearer nights 0.8 to 0.95 of dark nights for all three groups. Wind: small effects, geckos 0.8 to 0.85 above 15 km/h.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "warmth",
+            "sky",
+            "wind"
+          ]
+        }
+      ],
+      "caveats": "Records reflect people as well as animals. Other night taxa (moths) also rise on warm humid nights, which understates effects; herpers choosing good nights overstates them. One weather point stands for all of Sydney. Read as direction and rough size. Rerun weekly by .github/workflows/refit.yml.",
+      "sources": [
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&end_date=2026-12-13&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&daily=temperature_2m_min&timezone=Australia%2FSydney",
+          "title": "Open-Meteo historical weather API (query used)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://api.inaturalist.org/v1/observations?nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&verifiable=true&taxon_id=20978,26036",
+          "title": "iNaturalist API: Sydney herp records",
+          "checked": "2026-12-19"
+        }
+      ]
     }
   ]
 }

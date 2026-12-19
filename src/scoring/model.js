@@ -1,0 +1,223 @@
+// Habitat Finder scoring model: the chance of finding each species tonight.
+// Pure functions, no DOM and no network. See docs/research/scoring-model.md.
+//
+// For species s at a spot on a night:
+//
+//   P(find s) = presence x (1 - (1 - p2) ^ (activity x detection x hours / 2))
+//
+//   presence   chance s lives in the habitat the walk covers (occupancy,
+//              MacKenzie et al. 2002), from the spot's zone likelihood and
+//              local iNaturalist records.
+//   p2         chance of finding s in 2 hours of searching on a perfect night
+//              where it lives (base detection, per species, learnt over time).
+//   activity   season x weather multipliers, each 0 to 1 (log-link model,
+//              as in Lardner et al. 2016), from data/scoring-model.json.
+//   detection  conditions that hide animals without changing activity
+//              (wind, heavy rain, bright moon).
+//   hours      search effort. Exposure adds up, so 4 hours on a half-good
+//              night equals 2 hours on a perfect one (Royle & Nichols 2003).
+//
+// Because activity and detection never exceed 1, tonight can never beat the
+// spot's best-day chance (Lucas's rule: a good night cannot lift a spot above
+// its habitat).
+
+export const HABITAT_USE = { likely: 0.9, possible: 0.6, occasional: 0.3 };
+export const NIGHT_GROUPS = ['frogs', 'snakes', 'geckos'];
+export const DEFAULT_HOURS = 2;
+
+/** Piecewise straight-line curve, flat beyond the ends. */
+export function curve(points, x) {
+  if (x === null || x === undefined || Number.isNaN(x)) return null;
+  if (x <= points[0][0]) return points[0][1];
+  for (let i = 1; i < points.length; i++) {
+    const [x1, y1] = points[i];
+    const [x0, y0] = points[i - 1];
+    if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+  }
+  return points[points.length - 1][1];
+}
+
+/**
+ * Season multiplier for a date from 12 monthly values (each centred mid-month),
+ * interpolated around the year so 31 Dec and 1 Jan sit together.
+ */
+export function seasonOn(months, date) {
+  const d = new Date(`${date}T12:00:00Z`);
+  const start = Date.UTC(d.getUTCFullYear(), 0, 1);
+  const len = (Date.UTC(d.getUTCFullYear() + 1, 0, 1) - start) / 86400000;
+  const pos = (((d - start) / 86400000 + 0.5) / len) * 12 - 0.5; // 0 = mid Jan
+  const i0 = Math.floor(pos);
+  const f = pos - i0;
+  const a = months[((i0 % 12) + 12) % 12];
+  const b = months[(((i0 + 1) % 12) + 12) % 12];
+  return a + (b - a) * f;
+}
+
+/**
+ * How tonight's weather sits for one group.
+ * @returns {{activity: number, detection: number, factors: object[], vetoes: object[]}}
+ */
+export function groupConditions(groupModel, inputs) {
+  let activity = 1;
+  let detection = 1;
+  const factors = groupModel.factors.map((f) => {
+    const value = inputs[f.input];
+    const raw = curve(f.points, value);
+    // Missing weather never scores as perfect: it is shown as unknown and
+    // costs nothing, so the score leans on season and habitat.
+    const mult = raw === null ? 1 : raw;
+    if (f.affects === 'detection') detection *= mult;
+    else activity *= mult;
+    return { key: f.key, label: f.label, input: f.input, value: value ?? null, multiplier: round2(mult), missing: raw === null, affects: f.affects, judgementCall: f.judgementCall, evidence: f.evidence, why: f.why };
+  });
+  const vetoes = groupModel.vetoes
+    .filter((v) => inputs[v.input] !== null && inputs[v.input] !== undefined && inputs[v.input] > v.above)
+    .map((v) => ({ id: v.id, label: v.label, value: inputs[v.input], why: v.why }));
+  return { activity, detection, factors, vetoes };
+}
+
+/**
+ * Chance the species uses the habitat this spot's walk covers.
+ * @param {string} likelihood  Best zone likelihood for the species at the spot.
+ * @param {{allTime?: number, last90?: number}} local  Local research-grade records of the species.
+ * @param {number} herpTotal   All herp records in the same radius (search effort).
+ * @param {number} share       The species' share of herp records region-wide.
+ */
+export function presence(likelihood, local = {}, herpTotal = 0, share = 0) {
+  const h = HABITAT_USE[likelihood] ?? 0;
+  const last90 = local.last90 ?? 0;
+  const allTime = local.allTime ?? 0;
+  if (last90 > 0) {
+    // Recent records outweigh totals: someone found it here this season.
+    return { psi: Math.max(h, 0.9), landscape: 1, habitat: h, basis: 'recent-record' };
+  }
+  if (allTime > 0) return { psi: h, landscape: 1, habitat: h, basis: 'record' };
+  // No local record. Each herp record nearby was a chance to log this species
+  // (target-group effort, Phillips et al. 2009). Bayes from an even prior.
+  const missed = Math.pow(1 - Math.min(0.5, share), herpTotal);
+  const landscape = (0.5 * missed) / (0.5 * missed + 0.5);
+  return { psi: h * landscape, landscape, habitat: h, basis: herpTotal ? 'no-record' : 'unsurveyed' };
+}
+
+/** Chance of finding a species in `hours` of search with exposure `x` (0 to 1). */
+export function findChance(psi, p2, exposure, hours = DEFAULT_HOURS) {
+  const p = Math.min(0.999, Math.max(0, p2));
+  return psi * (1 - Math.pow(1 - p, (exposure * hours) / 2));
+}
+
+/** Chance of at least one of several independent finds. */
+export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
+
+/**
+ * Score one spot for one night.
+ * @param {object} args
+ * @param {object} args.spot            Spot record from data/spots.json.
+ * @param {Map<string, object>} args.groupModels  Group id to scoring-model record.
+ * @param {Map<string, object>} args.profiles     Species id to activity profile.
+ * @param {Record<string, object>} args.inputs    Group id to nightInputs() result (null: no forecast).
+ * @param {string} args.date            Local date of the evening.
+ * @param {Record<string, {allTime: number, last90: number}>} [args.local]  Local records per species.
+ * @param {number} [args.herpTotal]     All local herp records (same radius).
+ * @param {number} [args.hours]         Search hours.
+ * @param {object} [args.calibration]   From calibrate(): rate multipliers per group and species.
+ */
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null }) {
+  // Best likelihood per species and group across the spot's zones.
+  const targets = new Map();
+  for (const zone of spot.zones) {
+    for (const t of zone.targets) {
+      const key = `${t.group}:${t.speciesId}`;
+      const prev = targets.get(key);
+      if (!prev || HABITAT_USE[t.likelihood] > HABITAT_USE[prev.likelihood]) targets.set(key, { ...t, zone: zone.name });
+    }
+  }
+
+  const groups = {};
+  for (const t of targets.values()) {
+    const gm = groupModels.get(t.group);
+    const prof = profiles.get(t.speciesId);
+    if (!gm || !prof) continue;
+    if (!groups[t.group]) {
+      const cond = inputs?.[t.group] ? groupConditions(gm, inputs[t.group]) : null;
+      groups[t.group] = { id: t.group, label: gm.label, conditions: cond, species: [] };
+    }
+    const g = groups[t.group];
+    const pres = presence(t.likelihood, local[t.speciesId], herpTotal, prof.share);
+    const season = seasonOn(prof.season, date);
+    const k = (calibration?.groups?.[t.group] ?? 1) * (calibration?.species?.[t.speciesId] ?? 1);
+    const p2 = 1 - Math.pow(1 - prof.p2, k);
+    const vetoed = g.conditions?.vetoes.length > 0;
+    const weather = g.conditions ? g.conditions.activity * g.conditions.detection : 1;
+    const exposure = vetoed ? 0 : season * weather;
+    g.species.push({
+      speciesId: t.speciesId,
+      likelihood: t.likelihood,
+      zone: t.zone,
+      presence: round2(pres.psi),
+      presenceBasis: pres.basis,
+      p2: round2(p2),
+      season: round2(season),
+      weather: round2(weather),
+      today: findChance(pres.psi, p2, exposure, hours),
+      bestDay: findChance(pres.psi, p2, 1, hours)
+    });
+  }
+
+  for (const g of Object.values(groups)) {
+    g.species.sort((a, b) => b.today - a.today);
+    g.today = anyOf(g.species.map((s) => s.today));
+    g.bestDay = anyOf(g.species.map((s) => s.bestDay));
+    g.expected = g.species.reduce((a, s) => a + s.today, 0);
+  }
+  const night = NIGHT_GROUPS.filter((id) => groups[id]).map((id) => groups[id]);
+  const all = night.flatMap((g) => g.species);
+  return {
+    spotId: spot.id,
+    date,
+    hours,
+    groups,
+    today: anyOf(all.map((s) => s.today)),
+    bestDay: anyOf(all.map((s) => s.bestDay)),
+    expected: all.reduce((a, s) => a + s.today, 0),
+    vetoes: [...new Map(night.flatMap((g) => g.conditions?.vetoes ?? []).map((v) => [v.id, v])).values()],
+    forecast: Boolean(inputs)
+  };
+}
+
+/** A 0 to 10 display score with one decimal: 10 only for a certain find. */
+export const toTen = (p) => Math.floor(p * 100) / 10;
+
+const round2 = (x) => Math.round(x * 100) / 100;
+
+/**
+ * Rank scored spots for the map and Tonight list.
+ * @param {object[]} rows   [{spot, score}] where score is from scoreSpot().
+ * @param {object} [opts]
+ * @param {'night'|'dusk'|'frogs'|'snakes'|'geckos'} [opts.kind]  What to rank on.
+ * @param {'walk'|'cruise'} [opts.method]
+ * @param {'easy'|'moderate'|'hard'} [opts.difficulty]  Keep spots at or below this level.
+ * @param {string} [opts.speciesId]  Rank on one target species.
+ * @param {number} [opts.limit]
+ */
+export function rankSpots(rows, opts = {}) {
+  const levels = ['easy', 'moderate', 'hard'];
+  const value = ({ score }) => {
+    if (opts.speciesId) {
+      const s = Object.values(score.groups).flatMap((g) => g.species).filter((x) => x.speciesId === opts.speciesId);
+      return s.length ? Math.max(...s.map((x) => x.today)) : 0;
+    }
+    if (!opts.kind || opts.kind === 'night') return score.today;
+    return score.groups[opts.kind]?.today ?? 0;
+  };
+  return rows
+    .filter(({ spot }) => {
+      if (opts.method === 'cruise' && !spot.methods.includes('road-cruise')) return false;
+      if (opts.method === 'walk' && spot.methods.every((m) => m === 'road-cruise')) return false;
+      if (opts.difficulty && spot.difficulty && levels.indexOf(spot.difficulty.level) > levels.indexOf(opts.difficulty)) return false;
+      return true;
+    })
+    .map((row) => ({ ...row, value: value(row) }))
+    .filter((row) => row.value > 0)
+    .sort((a, b) => b.value - a.value || b.score.bestDay - a.score.bestDay)
+    .slice(0, opts.limit ?? 25);
+}
