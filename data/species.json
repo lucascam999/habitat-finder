@@ -340,10 +340,10 @@
       "commonName": "Diamond Python",
       "scientificName": "Morelia spilota spilota",
       "group": "snakes",
-      "activity": "nocturnal",
+      "activity": "crepuscular",
       "threatened": false,
       "inatTaxonId": 32175,
-      "notes": "Nocturnal but may bask in trees by day (Australian Museum).",
+      "notes": "Sources disagree. Slip and Shine 1988 radio-tracked pythons near Sydney and found them generally diurnal; the Australian Museum calls it nocturnal but says it basks by day. Classed crepuscular and kept as a night target pending Lucas's call.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/32175",
@@ -353,6 +353,11 @@
         {
           "url": "https://australian.museum/learn/animals/reptiles/diamond-python/",
           "title": "Australian Museum: Diamond Python",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR9880515",
+          "title": "Slip and Shine 1988, Habitat use, movements and activity patterns of free-ranging diamond pythons, Wildlife Research 15",
           "checked": "2026-12-19"
         }
       ]
@@ -535,15 +540,20 @@
       "id": "marsh-snake",
       "commonName": "Marsh Snake",
       "scientificName": "Hemiaspis signata",
-      "group": "dusk",
-      "activity": "diurnal",
+      "group": "snakes",
+      "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 35245,
-      "notes": "Diurnal, may be active at night in hot weather. Kept dusk only, a cautious call.",
+      "notes": "Llewelyn, Shine and Webb 2005 found it active mostly at night at relatively low body temperatures. Snake Catchers calls it diurnal; the peer-reviewed study wins.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/35245",
           "title": "iNaturalist taxon: Hemiaspis signata",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO04037",
+          "title": "Llewelyn, Shine and Webb 2005, Thermal regimes and diel activity patterns of four species of small elapid snakes, Australian Journal of Zoology 53",
           "checked": "2026-12-19"
         },
         {
