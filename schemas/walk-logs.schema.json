@@ -23,9 +23,9 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "date": { "type": "string", "format": "date" },
-        "spotId": { "$ref": "#/$defs/id" },
+        "spotId": { "description": "The app spot, or null for a walk at a place Lucas pinned (see place).", "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
         "place": {
-          "description": "For a walk that is not at an app spot: a readable name and an area-level point (3 decimals at most). spotId then holds a made-up id for the place.",
+          "description": "For a walk that is not at an app spot: a readable name and an area-level point (3 decimals at most). spotId is then null.",
           "type": "object",
           "required": ["name", "lat", "lng"],
           "additionalProperties": false,

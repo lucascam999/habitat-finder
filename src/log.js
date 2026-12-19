@@ -11,6 +11,11 @@ import {
   addFix, spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import * as photoStore from './photo-store.js';
+import * as L from '../vendor/leaflet/leaflet.esm.js';
+
+const OTHER = '__other';
+const HOME = [-33.718, 151.117]; // Wahroonga, the default start point
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'place';
 import { fetchInputs, localDate, scoreSpotLive } from './scoring/live.js';
 import * as calib from './scoring/calibrate.js';
 
@@ -68,9 +73,14 @@ export function renderLog(root, data, ctx = {}) {
   const getScorer = ctx.getScorer || (() => null);
   const spots = new Map(data.spots.map((s) => [s.id, s]));
   const species = new Map(data.species.map((s) => [s.id, s]));
-  // A walk away from any app spot carries its own place name.
-  const placeNames = new Map((data['walk-logs'] || []).filter((l) => l.place).map((l) => [l.spotId, l.place.name]));
-  const spotName = (id) => spots.get(id)?.name || placeNames.get(id) || id;
+  const spotName = (id) => spots.get(id)?.name || id;
+  // Where a walk was: a spot, or a place Lucas named and pinned himself.
+  const whereName = (log) => log.place?.name || spotName(log.spotId);
+  function myPlaces() {
+    const byName = new Map();
+    for (const l of localLogs()) if (l.place?.name) byName.set(l.place.name, l.place);
+    return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
   const speciesName = (id) => species.get(id)?.commonName || id;
   const repoLogs = (data['walk-logs'] || []).map((l) => ({ ...l, origin: 'repo' }));
   let timer = null;
@@ -173,12 +183,55 @@ export function renderLog(root, data, ctx = {}) {
     return el('div', { class: 'lg-add' }, input, opts);
   }
 
-  function spotPicker(selected) {
+  function spotPicker(selected, { places = false } = {}) {
     const select = el('select', { class: 'lg-input', 'aria-label': 'Spot' });
     const sorted = [...spots.values()].sort((a, b) => a.name.localeCompare(b.name));
-    if (!spots.has(selected) && placeNames.has(selected)) select.append(el('option', { value: selected, selected: true }, placeNames.get(selected)));
-    for (const s of sorted) select.append(el('option', { value: s.id, selected: s.id === selected }, s.name));
+    const spotGroup = places ? el('optgroup', { label: 'Spots' }) : select;
+    for (const s of sorted) spotGroup.append(el('option', { value: s.id, selected: s.id === selected }, s.name));
+    if (places) {
+      select.append(spotGroup);
+      const mine = myPlaces();
+      if (mine.length) select.append(el('optgroup', { label: 'Your places' }, ...mine.map((pl) => el('option', { value: `place:${pl.name}`, selected: selected === `place:${pl.name}` }, pl.name))));
+      select.append(el('option', { value: OTHER, selected: selected === OTHER }, 'Other place: drop a pin'));
+    }
     return select;
+  }
+
+  // Name a new place and drop a pin on a small map. Coordinates are kept to
+  // 4 decimals (about 10 m) and export as spot leads for the data work.
+  function placePicker(onChange) {
+    const name = el('input', { type: 'text', class: 'lg-input', placeholder: 'Place name, eg Lane Cove River at Fullers Bridge', 'aria-label': 'Place name', maxlength: '80' });
+    const where = el('span', { class: 'meta', 'data-pin': '' }, 'Tap the map to drop a pin.');
+    const box = el('div', { class: 'lg-pinmap', role: 'application', 'aria-label': 'Map: tap to drop a pin' });
+    const state = { name: '', lat: null, lng: null };
+    let map = null;
+    let marker = null;
+    const setPin = (lat, lng) => {
+      state.lat = Math.round(lat * 1e4) / 1e4;
+      state.lng = Math.round(lng * 1e4) / 1e4;
+      where.textContent = `Pin at ${state.lat}, ${state.lng}`;
+      if (map) {
+        if (marker) marker.setLatLng([state.lat, state.lng]);
+        else marker = L.circleMarker([state.lat, state.lng], { radius: 9, color: '#0e1411', weight: 2, fillColor: '#e3c26b', fillOpacity: 1 }).addTo(map);
+      }
+      onChange(state);
+    };
+    name.addEventListener('input', () => { state.name = name.value.trim(); onChange(state); });
+    const locate = el('button', { type: 'button', class: 'chip' }, 'Use my location');
+    locate.addEventListener('click', () => {
+      const geo = globalThis.navigator?.geolocation;
+      if (!geo) { where.textContent = 'Location is not available here. Tap the map instead.'; return; }
+      geo.getCurrentPosition((pos) => { setPin(pos.coords.latitude, pos.coords.longitude); map?.setView([state.lat, state.lng], 15); },
+        () => { where.textContent = 'Could not get your location. Tap the map instead.'; }, { enableHighAccuracy: true, timeout: 15000 });
+    });
+    // Leaflet needs the box in the page before it can size itself.
+    requestAnimationFrame(() => {
+      if (!box.isConnected) return;
+      map = L.map(box, { zoomControl: true, attributionControl: true }).setView(HOME, 11);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'hf-dark-tiles', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+      map.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng));
+    });
+    return { el: el('div', { class: 'lg-place' }, name, box, el('div', { class: 'lg-gps-row' }, where, locate)), state };
   }
 
   // Weather snapshot and model predictions, added after saving so a slow
@@ -187,17 +240,18 @@ export function renderLog(root, data, ctx = {}) {
     const logs = localLogs();
     const log = logs.find((l) => l.id === id);
     const spot = spots.get(log?.spotId);
-    if (!log || !spot) return;
+    const loc = spot?.location || (log?.place ? { lat: log.place.lat, lng: log.place.lng } : null);
+    if (!log || !loc) return;
     const scorer = getScorer();
     const groupModels = scorer?.groupModels || new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
     try {
-      const inputs = await fetchInputs({ lat: spot.location.lat, lng: spot.location.lng, date: log.date, groupModels });
+      const inputs = await fetchInputs({ lat: loc.lat, lng: loc.lng, date: log.date, groupModels });
       const w = inputs && (inputs.frogs || inputs.snakes || Object.values(inputs).find(Boolean));
       if (w) log.weather = w;
     } catch (err) {
       console.warn('[habitat-finder] log weather skipped', err);
     }
-    if (scorer && typeof calib.targetsFromScore === 'function') {
+    if (spot && scorer && typeof calib.targetsFromScore === 'function') {
       try {
         const row = log.date === scorer.date ? scorer.rows.get(spot.id) : null;
         const score = row?.score || await scoreSpotLive({ spot, data, groupModels: scorer.groupModels, profiles: scorer.profiles, date: log.date, calibration: scorer.calibration });
@@ -216,12 +270,12 @@ export function renderLog(root, data, ctx = {}) {
     }
   }
 
-  function saveWalk({ spotId, date, hours, method, finds, otherFinds, notes, startedAt, endedAt, track }) {
+  function saveWalk({ spotId, place, date, hours, method, finds, otherFinds, notes, startedAt, endedAt, track }) {
     const logs = localLogs();
     const taken = new Set([...repoLogs, ...logs].map((l) => l.id));
-    const id = logId(date, spotId, taken);
+    const id = logId(date, spotId || `place-${slug(place.name)}`, taken);
     logs.push({
-      id, date, spotId, hours, method,
+      id, date, spotId: spotId || null, ...(place ? { place } : {}), hours, method,
       found: Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}) })),
       ...(otherFinds ? { otherFinds } : {}),
       ...(notes ? { notes } : {}),
@@ -241,13 +295,13 @@ export function renderLog(root, data, ctx = {}) {
 
   // Save changes to an earlier walk. Walks from the repo are copied onto this
   // phone with the change (editsRepo), so they export for calibration.
-  function updateWalk(original, { spotId, date, hours, method, finds, otherFinds, notes }) {
+  function updateWalk(original, { spotId, place, date, hours, method, finds, otherFinds, notes }) {
     const logs = localLogs();
     const i = logs.findIndex((l) => l.id === original.id);
     const base = i >= 0 ? logs[i] : { ...original, editsRepo: true };
     delete base.origin;
-    const next = { ...base, spotId, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
-    if (spots.has(spotId)) delete next.place;
+    const next = { ...base, spotId: spotId || null, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
+    if (place) next.place = place; else delete next.place;
     if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
     if (notes) next.notes = notes; else delete next.notes;
     if (i >= 0) logs[i] = next; else logs.push(next);
@@ -355,7 +409,34 @@ export function renderLog(root, data, ctx = {}) {
   function pastForm(existing = null) {
     const state = { finds: {} };
     for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}) };
-    const spotSel = spotPicker(existing?.spotId || lastSpotId || data.spots[0]?.id);
+    const startSel = existing ? (existing.place ? `place:${existing.place.name}` : existing.spotId) : lastSpotId || data.spots[0]?.id;
+    const spotSel = spotPicker(startSel, { places: true });
+    if (existing?.place && !spotSel.querySelector(`option[value="place:${CSS.escape(existing.place.name)}"]`)) {
+      spotSel.prepend(el('option', { value: `place:${existing.place.name}`, selected: true }, existing.place.name));
+    }
+    let picker = null;
+    const placeBox = el('div', { class: 'lg-placebox' });
+    const showPlace = () => {
+      if (spotSel.value === OTHER) {
+        if (!picker) { picker = placePicker(() => {}); }
+        placeBox.replaceChildren(picker.el);
+      } else placeBox.replaceChildren();
+    };
+    // Where the walk was: { spotId } or { place }. Null with a message if not ready.
+    const whereNow = () => {
+      const v = spotSel.value;
+      if (v === OTHER) {
+        if (!picker?.state.name) return { error: 'Give the place a name.' };
+        if (picker.state.lat === null) return { error: 'Drop a pin on the map for the place.' };
+        return { spotId: null, place: { name: picker.state.name, lat: picker.state.lat, lng: picker.state.lng } };
+      }
+      if (v.startsWith('place:')) {
+        const name = v.slice(6);
+        const pl = myPlaces().find((x) => x.name === name) || (existing?.place?.name === name ? existing.place : null);
+        return pl ? { spotId: null, place: pl } : { error: 'That place could not be found.' };
+      }
+      return { spotId: v };
+    };
     const date = el('input', { type: 'date', class: 'lg-input', value: existing?.date || localDate(), max: localDate(), 'aria-label': 'Date' });
     const hours = el('input', { type: 'number', class: 'lg-input', min: '0.25', max: '12', step: '0.25', value: String(existing?.hours ?? 2), inputmode: 'decimal', 'aria-label': 'Hours' });
     const method = el('select', { class: 'lg-input', 'aria-label': 'Method' }, el('option', { value: 'walk' }, 'Walk'), el('option', { value: 'cruise', selected: existing?.method === 'cruise' }, 'Road cruise'));
@@ -366,8 +447,9 @@ export function renderLog(root, data, ctx = {}) {
     const pendingNote = el('span', { class: 'meta' }, 'None');
     const pastPhotos = photoButton((files) => { pending = pending.concat(files); pendingNote.textContent = `${pending.length} photo${pending.length === 1 ? '' : 's'} ready`; });
     const gridBox = el('div');
-    const redraw = () => gridBox.replaceChildren(findsGrid(spotSel.value, state.finds, redraw), addSpeciesField(state.finds, redraw));
-    spotSel.addEventListener('change', () => { state.finds = {}; redraw(); });
+    const redraw = () => gridBox.replaceChildren(spots.has(spotSel.value) ? findsGrid(spotSel.value, state.finds, redraw) : findsGrid(null, state.finds, redraw), addSpeciesField(state.finds, redraw));
+    spotSel.addEventListener('change', () => { if (!existing) state.finds = {}; showPlace(); redraw(); });
+    showPlace();
     redraw();
     const error = el('p', { class: 'lg-error', role: 'alert', hidden: true });
     const save = el('button', { type: 'button', class: 'btn pri' }, existing ? 'Save changes' : 'Save walk');
@@ -375,8 +457,10 @@ export function renderLog(root, data, ctx = {}) {
       const h = Number(hours.value);
       if (!date.value || date.value > localDate()) { error.textContent = 'Pick a date that is today or earlier.'; error.hidden = false; return; }
       if (!(h >= 0.25 && h <= 12)) { error.textContent = 'Hours must be between 0.25 and 12.'; error.hidden = false; return; }
+      const at = whereNow();
+      if (at.error) { error.textContent = at.error; error.hidden = false; return; }
       if (existing) {
-        const id = updateWalk(existing, { spotId: spotSel.value, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
+        const id = updateWalk(existing, { ...at, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
         if (id) {
           flash('Changes saved.');
           view = 'home';
@@ -387,7 +471,7 @@ export function renderLog(root, data, ctx = {}) {
         return;
       }
       for (const f of Object.values(state.finds)) delete f.at;
-      const id = saveWalk({ spotId: spotSel.value, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
+      const id = saveWalk({ ...at, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
       if (id) {
         flash('Walk saved. Adding the weather for that night...');
         view = 'home';
@@ -401,7 +485,7 @@ export function renderLog(root, data, ctx = {}) {
     return [
       el('h2', {}, existing ? 'Edit walk' : 'Add a past walk'),
       existing ? el('p', { class: 'meta lg-help' }, 'Tap a species to switch between heard, seen and not found.') : null,
-      el('div', { class: 'card tile' }, field('Spot', spotSel), el('div', { class: 'lg-row3' }, field('Date', date), field('Hours', hours), field('Method', method))),
+      el('div', { class: 'card tile' }, field('Where', spotSel), placeBox, el('div', { class: 'lg-row3' }, field('Date', date), field('Hours', hours), field('Method', method))),
       el('div', { class: 'label lg-sec' }, 'What did you find?'),
       existing ? null : el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
       gridBox,
@@ -417,13 +501,13 @@ export function renderLog(root, data, ctx = {}) {
     const weather = log.weatherNote || weatherLine(log.weather);
     const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${log.km ? `, ${log.km} km` : ''}`, weather].filter(Boolean).join('. ');
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
-      el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, spotName(log.spotId)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
+      el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
       el('div', { class: 'meta' }, meta),
       log.origin === 'phone' && !weather ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
       log.found.length ? chips : el('div', { class: 'meta lg-blank' }, 'Blank night: nothing found.'),
       log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
       log.notes ? el('details', { class: 'lg-notes' }, el('summary', {}, 'Notes'), el('p', {}, log.notes)) : null);
-    const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${spotName(log.spotId)} on ${longDate(log.date)}` }, 'Edit');
+    const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${whereName(log)} on ${longDate(log.date)}` }, 'Edit');
     edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
     if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, ''), edit));
     if (log.origin === 'edited') {
@@ -435,10 +519,10 @@ export function renderLog(root, data, ctx = {}) {
       card.append(photoStrip(log.id));
       if (log.track?.length > 1) {
         const gpx = el('button', { type: 'button', class: 'linkish lg-gpx' }, 'Download GPS track (GPX)');
-        gpx.addEventListener('click', () => download(`${log.id}.gpx`, toGpx(log, spotName(log.spotId)), 'application/gpx+xml'));
+        gpx.addEventListener('click', () => download(`${log.id}.gpx`, toGpx(log, whereName(log)), 'application/gpx+xml'));
         card.append(gpx);
       }
-      const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${spotName(log.spotId)}` }, 'Delete');
+      const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${whereName(log)}` }, 'Delete');
       del.addEventListener('click', () => {
         if (!del.dataset.confirm) {
           del.dataset.confirm = '1';
@@ -500,7 +584,10 @@ export function renderLog(root, data, ctx = {}) {
     const json = el('button', { type: 'button', class: 'chip' }, 'Export for calibration');
     json.addEventListener('click', () => {
       const local = localLogs();
-      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map(toSchemaRecord) }, null, 2) + '\n', 'application/json');
+      // Walks at Lucas's own places are not spots yet: they export as spot
+      // leads (name, pin, date, finds) for the spot research to follow up.
+      const placeLeads = local.filter((l) => l.place).map((l) => ({ name: l.place.name, lat: l.place.lat, lng: l.place.lng, date: l.date, found: l.found.map((f) => ({ speciesId: f.speciesId, how: f.how })), ...(l.notes ? { notes: l.notes } : {}) }));
+      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.filter((l) => l.spotId).map(toSchemaRecord), placeLeads }, null, 2) + '\n', 'application/json');
     });
     const finds = logs.reduce((n, l) => n + l.found.length, 0);
     const speciesSeen = new Set(logs.flatMap((l) => l.found.map((f) => f.speciesId))).size;
