@@ -4,6 +4,8 @@
 import { scoreSpotLive, localDate } from './scoring/live.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots } from './scoring/model.js';
+import { siteScore } from './scoring/site.js';
+import { kmBetween } from './data.js';
 
 const CONCURRENCY = 4;
 
@@ -32,6 +34,14 @@ export function createScorer(data, opts = {}) {
     console.warn('[habitat-finder] calibration skipped', err);
   }
   const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
+  const speciesById = new Map((data.species || []).map((s) => [s.id, s]));
+
+  /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
+  function site(spotId, km = null) {
+    const row = rows.get(spotId);
+    if (!row) return null;
+    return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
+  }
   const rows = new Map(); // spot id -> { spot, score }
   const pending = new Map(); // spot id -> promise
 
@@ -82,6 +92,10 @@ export function createScorer(data, opts = {}) {
         return [s.id, 1 - sp.reduce((miss, x) => miss * (1 - x.today), 1)];
       }));
     }
+    if (!filter.speciesId && filter.time !== 'dusk') {
+      // Overall: the site score, so travel, track and Lucas's targets count.
+      return new Map(spots.map((s) => [s.id, site(s.id, filter.origin ? kmBetween(filter.origin, s.location) : null).value]));
+    }
     const ranked = rankSpots(spots.map((s) => rows.get(s.id)), {
       speciesId: filter.speciesId || undefined,
       kind: filter.time === 'dusk' ? 'dusk' : 'night',
@@ -90,5 +104,5 @@ export function createScorer(data, opts = {}) {
     return new Map(ranked.map((r) => [r.spot.id, r.value]));
   }
 
-  return { date, rows, scoreAll, values, groupModels, profiles, calibration };
+  return { date, rows, scoreAll, values, site, groupModels, profiles, calibration };
 }

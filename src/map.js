@@ -37,7 +37,7 @@ export const BASEMAPS = {
 };
 
 // Keep the ring clear of the floating toggles and the sheet.
-const FIT = { paddingTopLeft: [8, 90], paddingBottomRight: [8, 230] };
+const FIT = { paddingTopLeft: [8, 110], paddingBottomRight: [8, 250] };
 function radiusBounds(f) {
   const dLat = f.radiusKm / 111.2;
   const dLng = f.radiusKm / (111.32 * Math.cos((f.origin.lat * Math.PI) / 180));
@@ -120,7 +120,7 @@ export function mountMap(el, options = {}) {
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true });
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.5 });
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
   map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
@@ -437,6 +437,15 @@ export function mountMap(el, options = {}) {
     setFilter,
     getFilter: () => filter,
     picked: () => picked,
+    // Spot cards (layout A): light up one pin and bring it into view.
+    focusSpot(id) {
+      for (const n of el.querySelectorAll('.hf-spot.hl')) n.classList.remove('hl');
+      const p = picked.find((x) => x.spot.id === id);
+      if (!p) return;
+      markers.eachLayer((m) => { if (m.getElement()?.dataset.mapSpot === id) m.getElement().classList.add('hl'); });
+      const ll = L.latLng(p.spot.location.lat, p.spot.location.lng);
+      if (!map.getBounds().pad(-0.15).contains(ll)) map.panTo(ll);
+    },
     // Nearest verified spot to a point, for the tapped-zone tile.
     nearestSpot(latlng) {
       let best = null;

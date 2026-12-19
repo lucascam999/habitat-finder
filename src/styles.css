@@ -412,3 +412,89 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-stop-sum { font-weight: 600; margin: 2px 0 4px; }
 .hf-unverified-tip { font-size: 12px; }
 .hf-unverified-tip::before { content: none; }
+.q-pct small { font-size: 0.7rem; font-weight: 500; color: var(--muted); margin-left: 1px; }
+.q-site { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 2px 0 8px; }
+.q-site b { color: var(--text); }
+.q-sortbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 8px 2px 2px; font-size: 0.8rem; color: var(--muted); }
+.q-sort { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font: inherit; }
+/* Bigger tap targets for cold fingers at night: about 40 px, drawn the same size. */
+.map-chips .tog button, .map-chips .chip { min-height: 38px; }
+.map-chips .tog { padding: 2px; }
+.seg button { min-height: 34px; }
+.hf-rank { position: relative; }
+.hf-rank::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+/* Compact filters: one summary pill opens the filter sheet (Lucas, 19 Dec 2026). */
+.chip.summary { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-weight: 600; }
+.chip.summary .tune { width: 14px; height: 10px; flex: none; background:
+  linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat,
+  linear-gradient(currentColor, currentColor) 0 4px / 70% 2px no-repeat,
+  linear-gradient(currentColor, currentColor) 0 8px / 40% 2px no-repeat; color: var(--accent); }
+.filter-panel { padding-top: 14px; }
+.filter-body { overflow-y: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 12px; }
+.filter-body .label { margin-top: 8px; }
+.filter-body .tog { background: var(--panel-2); }
+.filter-body .tog button { min-height: 38px; padding: 6px 16px; }
+.filter-body #new-only { min-height: 38px; margin-top: 2px; }
+.filter-panel .done {
+  font: inherit; font-weight: 650; font-size: 0.95rem; width: 100%; min-height: 46px; border: 0; border-radius: 14px;
+  background: var(--accent); color: var(--bg); margin-top: 4px;
+}
+/* Layout A: spot cards over the map (Lucas, 19 Dec 2026). The sheet steps aside on Map. */
+body[data-view="map"] #sheet { display: none; }
+.map-cards { position: fixed; z-index: 3; left: 0; right: 0; bottom: calc(var(--dock-h) + 6px); display: none; pointer-events: none; }
+body[data-view="map"] .map-cards { display: block; }
+.map-cards > * { pointer-events: auto; }
+.cards-head {
+  display: inline-flex; flex-direction: column; gap: 1px; margin: 0 16px 6px; max-width: calc(100% - 32px);
+  background: var(--float); border: 1px solid var(--line); border-radius: 12px; padding: 5px 10px;
+}
+.cards-head .label { margin: 0; font-size: 0.66rem; }
+.cards-head .meta { font-size: 0.68rem; }
+.cards-head .target-head { gap: 6px; }
+.spot-cards {
+  display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 6px;
+  scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+}
+.spot-cards::-webkit-scrollbar { display: none; }
+.spot-card {
+  flex: none; width: min(82vw, 330px); scroll-snap-align: center; display: flex; align-items: flex-start; gap: 10px;
+  font: inherit; text-align: left; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 20px; padding: 13px 14px; box-shadow: 0 8px 24px #000c; min-height: 84px;
+}
+.spot-card .rk {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--accent); background: var(--bg);
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+}
+.spot-card .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.spot-card b { font-size: 0.95rem; line-height: 1.25; }
+.spot-card small { font-size: 0.74rem; color: var(--muted); }
+.spot-card .pct { font-weight: 750; color: var(--accent); font-size: 1.05rem; white-space: nowrap; }
+.spot-card .bar { height: 5px; border-radius: 3px; background: var(--panel-2); overflow: hidden; margin-top: 5px; }
+.spot-card .bar i { display: block; height: 100%; background: var(--accent); }
+.spot-card.empty { display: block; margin: 0 16px; width: auto; font-size: 0.85rem; color: var(--muted); min-height: 0; }
+.zone-card { margin: 0 16px; width: auto; }
+.zone-card .community { font-size: 0.8rem; line-height: 1.3; }
+.hf-spot.hl .hf-rank { background: var(--accent); color: var(--bg); transform: scale(1.15); }
+.map-fab {
+  position: fixed; z-index: 3; right: 12px; top: calc(var(--topbar-h) + 70px + env(safe-area-inset-top)); display: none;
+  min-width: 46px; height: 40px; padding: 0 12px; border-radius: 20px; font: inherit; font-size: 0.78rem; font-weight: 600;
+  background: var(--float); color: var(--text); border: 1px solid var(--line); box-shadow: 0 4px 14px #0009;
+}
+body[data-view="map"] .map-fab { display: block; }
+.layers-panel { position: fixed; z-index: 5; right: 12px; top: calc(var(--topbar-h) + 116px + env(safe-area-inset-top)); width: 230px; margin: 0; box-shadow: 0 8px 24px #000c; }
+.layers-panel[hidden] { display: none; }
+.layers-panel .legend { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; font-size: 0.8rem; }
+.layers-panel .label { margin-top: 6px; }
+/* Potential species with tonight's chance and a relative bar (20 Dec). */
+.sc-list { list-style: none; margin: 0; padding: 0; }
+.sc-row { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.sc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.88rem; }
+.sc-top b { color: var(--accent); }
+.sc-row.g-dusk .sc-top b { color: var(--accent-2); }
+.sc-bar { height: 5px; border-radius: 3px; background: var(--line); margin: 5px 0 3px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.sc-row.g-snakes .sc-bar i { background: #e9a38f; }
+.sc-row.g-geckos .sc-bar i { background: #b9c7a5; }
+.sc-row.g-dusk .sc-bar i { background: var(--accent-2); }
+.sc-row small { display: block; color: var(--muted); font-size: 0.72rem; line-height: 1.3; }
+.sc-more > summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; padding: 8px 0 2px; }

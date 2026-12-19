@@ -66,7 +66,12 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   // Walk + night: only the made-up gully walk.
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeVisible();
+  // Filters live in one sheet behind the summary pill.
+  await expect(page.locator('#filter-btn')).toContainText('Walk · Night · All · Any');
+  await page.locator('#filter-btn').click();
+  await expect(page.locator('#filter-panel')).toBeVisible();
   await page.locator('[data-toggle="mode"] [data-value="cruise"]').click();
+  await expect(page.locator('#filter-btn')).toContainText('Cruise · Night');
   await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await page.locator('[data-toggle="effort"] [data-value="hard"]').click();
@@ -90,6 +95,8 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 50 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
 
+  await page.locator('#layers-btn').click();
+  await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
   await page.locator('[data-basemap="satellite"]').click();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
 });
@@ -157,12 +164,24 @@ test('map: New spots only hides spots already walked on this phone', async ({ pa
   await openMap(page, '?data=tests/fixtures/good');
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-spot-count', '1');
+  await page.locator('#filter-btn').click();
   await page.locator('#new-only').click();
   await expect(page.locator('#new-only')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-filter-done]')).toHaveText('No spots match: close');
   await expect(box).toHaveAttribute('data-spot-count', '0');
   await expect(page.locator('#map-info')).toContainText('you have walked them all');
   await page.locator('#new-only').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
+});
+
+test('map: spot cards sit over the map, tap one to open the spot', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  await expect(page.locator('#sheet')).toBeHidden();
+  const card = page.locator('[data-card="test-gully-walk"]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Test Gully Walk');
+  await card.click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
 });
 
 test('map: search a place to start from', async ({ page }) => {
@@ -197,23 +216,33 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   const rows = page.locator('#tab-tonight details.q-item');
   await expect(rows.first()).toBeVisible();
   const first = rows.first();
-  await expect(first.locator('.q-pct')).toContainText('%');
+  await expect(first.locator('.q-pct')).toContainText('/10');
+  await expect(first.locator('.q-g').first()).toContainText('%');
   await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
-  await first.locator('summary').click();
+  await first.locator(':scope > summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
   await expect(first.locator('.score-line')).toContainText('hours');
+  await expect(first.locator('.sc-row').first()).toContainText('%');
   // Opening another closes the first.
   if (await rows.count() > 1) {
-    await rows.nth(1).locator('summary').click();
+    await rows.nth(1).locator(':scope > summary').click();
     await expect(first).not.toHaveAttribute('open', '');
-    await rows.nth(1).locator('summary').click();
+    await rows.nth(1).locator(':scope > summary').click();
     await expect(rows.nth(1)).not.toHaveAttribute('open', '');
   }
+  // Sort by distance puts the nearest first.
+  await page.locator('#tab-tonight .q-sort').selectOption('distance');
+  const kms = await page.locator('#tab-tonight details.q-item .q-km').allTextContents();
+  const nums = kms.map((t) => parseFloat(t));
+  expect(nums).toEqual([...nums].sort((a, b) => a - b));
+  await page.locator('#tab-tonight .q-sort').selectOption('site');
   // The open-spot button still reaches the full spot page.
-  await first.locator('summary').click();
+  await first.locator(':scope > summary').click();
   await first.locator('.q-open').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
+  await expect(page.locator('#tab-spot .sd-likely .sc-row').first()).toContainText('%');
+  await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10');
 });
 
 test('map: unverified candidates load but stay hidden until zoomed in', async ({ page }) => {

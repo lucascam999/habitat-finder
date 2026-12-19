@@ -101,3 +101,25 @@ Scored with the weather of each night (walk length assumed where not logged):
 | STEP Track, 17 Dec | 9.1 | 75% | 70% | 6% | 10% | 4 frogs heard, no snakes or geckos |
 
 The STEP night that felt dead scored 9.1 under the old model. The new one calls it a frog night with a 6% snake chance and 10% gecko chance, which is what happened.
+
+## Site score (19 Dec 2026, reworked 20 Dec)
+
+Lucas asked for an overall score that says how exciting a site is, not the highest group chance. His words (20 Dec): frogs turn up on nearly every summer walk, so a high chance of a common species should not make a high score. Uncommon or exciting species (Giant Burrowing Frog, Screaming Tree Frog), high diversity (seven frogs, several geckos) and above all snakes should. One abundant species must never carry the score. With a target species picked, rank on that species alone. The group percentages stay as they are. Code: `src/scoring/site.js`.
+
+**Worth of a species.** novelty = log(0.05 / share) / log(0.05 / 0.001), clamped to 0.1 to 1, where share is the species' share of all Sydney herp records (data/activity-profiles.json, refreshed weekly). So a species making up 5% or more of records (Peron's Tree Frog, Water Dragon) is worth 0.1, and one at 0.1% or less is worth 1. Snakes: max(novelty, 0.6) x 5, so every snake is worth 3 to 5. Dusk-group species x 0.5 (the trip is a night trip).
+
+Record share measures how often people meet and photograph a species, not true abundance (observer bias, see phillips-2009-target-group). That is close to what "common" means for Lucas, so it is used as is.
+
+**Interest.** Sum over species of worth x chance in 2 hours. Summing is what rewards diversity, and a species can add at most its worth, so a sure find of a common frog adds 0.1 at most.
+
+**Formula.** Tonight = 1 - exp(-interest tonight / 1.5). Place = the same with Best-day chances, which carry habitat and past and recent records. Trip = search hours left in a 3-hour evening after the round-trip drive (straight-line km x 1.35 at 40 km/h), capped at 2, at least 0.5, x1 easy, x0.9 moderate, x0.75 hard. score = (70% Tonight + 30% Place) x (75% + 25% Trip), floored to one decimal. A spot with no chance scores 0.
+
+**Scale.** 1.5 puts the best verified spot on a perfect night (Bobbin Head roads, interest about 2.4 on 20 Dec) at Place 0.8, leaving room above for warm nights when the snakes are out too.
+
+**Target species.** With a species picked in the target filter, the map ranks spots on that species' chance (rankSpots), and Tonight shows and sorts by it.
+
+**Judgement calls, marked as such**: the novelty bounds, the x5 snake bonus, the dusk discount, the scale, the 3-hour evening, 40 km/h and the difficulty factors. The road factor of 1.35 is a little under the about 1.4 that Boscoe, Henry and Zdeb 2012 (https://doi.org/10.1080/00330124.2011.583586) report for US driving versus straight-line distance. Only the title was checked here, so treat it as unverified.
+
+**First results (20 Dec, a cool 19.6 C night for snakes, from Wahroonga)**: Bobbin Head roads 7.7, West Head Rd 7.2, the Duckhole 6.6, Darri 6.3. Frog-heavy spots with few rarities now sit low even with a 99% frog chance: Frog Hollow 3.6, Warriewood Wetlands 2.6. Refuge Rock is lowest at 0.3. The biggest contributors are Red-crowned Toadlet, Giant Burrowing Frog, Thick-tailed Gecko, Wallum Rocket Frog, Golden-crowned Snake and Bandy-bandy.
+
+**To evolve**: once Lucas's walk logs hold enough nights, check the snake bonus and scale against which trips he rates as good.

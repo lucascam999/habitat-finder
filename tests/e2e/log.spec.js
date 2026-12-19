@@ -101,3 +101,25 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   await card.getByRole('button', { name: /GPX/ }).click();
   expect((await download).suggestedFilename()).toMatch(/\.gpx$/);
 });
+
+test('edit a walk from the data: heard becomes seen, shows in Intel, undo restores it', async ({ page }) => {
+  await openLog(page);
+  const id = '2026-11-27-darri-track';
+  await page.locator(`#tab-log [data-edit="${id}"]`).click();
+  await expect(page.locator('#tab-log h2')).toHaveText('Edit walk');
+  const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
+  await expect(tile).toContainText('heard');
+  await tile.click();
+  await expect(tile).toContainText('seen');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  const card = page.locator(`#tab-log [data-log-id="${id}"]`);
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText('Red-crowned Toadlet seen');
+  await expect(card).toContainText('Edited on this phone');
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await page.locator('#tab-intel .in-lifecount').click();
+  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]')).toContainText('Seen');
+  await page.getByRole('tab', { name: 'Log' }).click();
+  await card.getByRole('button', { name: 'Undo edits' }).click();
+  await expect(card).toContainText('Red-crowned Toadlet heard');
+});

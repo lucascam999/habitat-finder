@@ -24,7 +24,7 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // and "as many other relevant filters" (19 Dec 2026).
 const FILTERS = [
   ['active', 'Active now'], ['targets', 'My targets'], ['life', 'On my life list'],
-  ['notfound', 'Not found yet'], ['spots', 'In my spots'], ['threatened', 'Threatened']
+  ['notseen', 'Not seen'], ['spots', 'In my spots'], ['threatened', 'Threatened']
 ];
 
 /**
@@ -136,7 +136,11 @@ export function renderIntel(root, data, ctx = {}) {
   const getTargets = () => new Set(ctx.getTargets ? ctx.getTargets() : loadTargets());
   const setTargets = (ids) => (ctx.setTargets ? ctx.setTargets(ids) : saveTargets(ids));
   let targets = getTargets();
-  const readLogs = () => [...(data['walk-logs'] || []), ...readStore(ctx.storage || globalThis.localStorage, LOGS_KEY, [])];
+  const readLogs = () => {
+    const local = readStore(ctx.storage || globalThis.localStorage, LOGS_KEY, []);
+    const ids = new Set(local.map((l) => l.id)); // phone edits replace repo walks
+    return [...(data['walk-logs'] || []).filter((l) => !ids.has(l.id)), ...local];
+  };
   let life = lifeList(readLogs());
 
   function toggleTarget(id) {
@@ -151,7 +155,7 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('active') && monthStrength(profiles.get(sp.id))[nowMonth] < 0.5) return false;
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
-    if (f.has('notfound') && life.has(sp.id)) return false;
+    if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
     if (f.has('spots') && !spotsFor.has(sp.id)) return false;
     if (f.has('threatened') && !sp.threatened) return false;
     if (!state.q) return true;
@@ -235,8 +239,8 @@ export function renderIntel(root, data, ctx = {}) {
       const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, label);
       b.addEventListener('click', () => {
         if (state.filters.has(id)) state.filters.delete(id); else state.filters.add(id);
-        if (id === 'life') state.filters.delete('notfound');
-        if (id === 'notfound') state.filters.delete('life');
+        if (id === 'life') state.filters.delete('notseen');
+        if (id === 'notseen') state.filters.delete('life');
         filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter))));
         fillList();
       });
@@ -245,7 +249,14 @@ export function renderIntel(root, data, ctx = {}) {
     const seenCount = [...life.values()].filter((l) => l.seen).length;
     const lifeBtn = el('button', { type: 'button', class: 'in-lifecount', 'aria-label': `Life list: ${life.size} species found, ${seenCount} seen. Show them.` },
       el('b', {}, String(life.size)), el('span', {}, 'life list'));
-    lifeBtn.addEventListener('click', () => { state.filters.add('life'); state.filters.delete('notfound'); draw(); });
+    lifeBtn.addEventListener('click', () => {
+      const sheet = root.closest('.sheet');
+      state.listScroll = sheet?.scrollTop || 0;
+      state.lifeView = true;
+      draw();
+      if (sheet) sheet.scrollTop = 0;
+      root.querySelector('h2')?.focus({ preventScroll: true });
+    });
     countEl = el('span', { class: 'meta', role: 'status' });
     listEl = el('ul', { class: 'in-list' });
     fillList();
@@ -335,6 +346,43 @@ export function renderIntel(root, data, ctx = {}) {
     ];
   }
 
+  // Full life list: every species found on a walk, newest first.
+  function lifeView() {
+    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '\u2039 All species');
+    back.addEventListener('click', () => { state.lifeView = false; draw({ focus: true }); });
+    const order = state.lifeSort || 'recent';
+    const entries = [...life.entries()].filter(([id]) => byId.has(id));
+    entries.sort(order === 'az'
+      ? (a, b) => byId.get(a[0]).commonName.localeCompare(byId.get(b[0]).commonName)
+      : (a, b) => b[1].first.localeCompare(a[1].first) || byId.get(a[0]).commonName.localeCompare(byId.get(b[0]).commonName));
+    const sort = el('div', { class: 'seg', role: 'group', 'aria-label': 'Sort life list' });
+    for (const [id, label] of [['recent', 'Newest first'], ['az', 'A to Z']]) {
+      const b = el('button', { type: 'button', 'aria-pressed': String(order === id) }, label);
+      b.addEventListener('click', () => { state.lifeSort = id; draw(); });
+      sort.append(b);
+    }
+    const seen = entries.filter(([, l]) => l.seen).length;
+    const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+    const list = el('ul', { class: 'in-list in-lifelist' }, ...entries.map(([id, l]) => {
+      const sp = byId.get(id);
+      const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${sp.commonName}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)} at ${spotName(l.spotId)}. Open overview.` },
+        thumb(sp),
+        el('span', { class: 'in-row-body' },
+          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, sp.commonName),
+            el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard')),
+          el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${spotName(l.spotId)}`),
+          el('span', { class: 'meta' }, `${l.walks} walk${l.walks === 1 ? '' : 's'}`)));
+      b.addEventListener('click', () => open(id));
+      return el('li', {}, b);
+    }));
+    return [
+      back,
+      el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
+      el('div', { class: 'in-sort' }, sort),
+      entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.')
+    ];
+  }
+
   function draw({ focus = false } = {}) {
     targets = getTargets();
     life = lifeList(readLogs());
@@ -342,6 +390,9 @@ export function renderIntel(root, data, ctx = {}) {
     if (state.open && byId.has(state.open)) {
       root.replaceChildren(...detailView(state.open).filter(Boolean));
       if (sheet) sheet.scrollTop = 0;
+      if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
+    } else if (state.lifeView) {
+      root.replaceChildren(...lifeView());
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else {
       root.replaceChildren(...listView());

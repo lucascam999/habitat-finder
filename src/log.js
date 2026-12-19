@@ -83,8 +83,10 @@ export function renderLog(root, data, ctx = {}) {
   const setActive = (w) => writeStore(storage, ACTIVE_KEY, w);
 
   function allLogs() {
-    const local = localLogs().map((l) => ({ ...l, origin: 'phone' }));
-    return [...repoLogs, ...local].sort((a, b) => b.date.localeCompare(a.date) || (b.startedAt || '').localeCompare(a.startedAt || ''));
+    const local = localLogs().map((l) => ({ ...l, origin: l.editsRepo ? 'edited' : 'phone' }));
+    // A walk from the repo that was edited on this phone shows the phone copy.
+    const editedIds = new Set(local.map((l) => l.id));
+    return [...repoLogs.filter((l) => !editedIds.has(l.id)), ...local].sort((a, b) => b.date.localeCompare(a.date) || (b.startedAt || '').localeCompare(a.startedAt || ''));
   }
 
   function stopTimer() {
@@ -232,6 +234,24 @@ export function renderLog(root, data, ctx = {}) {
     return id;
   }
 
+  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}) }));
+
+  // Save changes to an earlier walk. Walks from the repo are copied onto this
+  // phone with the change (editsRepo), so they export for calibration.
+  function updateWalk(original, { spotId, date, hours, method, finds, otherFinds, notes }) {
+    const logs = localLogs();
+    const i = logs.findIndex((l) => l.id === original.id);
+    const base = i >= 0 ? logs[i] : { ...original, editsRepo: true };
+    delete base.origin;
+    const next = { ...base, spotId, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
+    if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
+    if (notes) next.notes = notes; else delete next.notes;
+    if (i >= 0) logs[i] = next; else logs.push(next);
+    if (!saveLocal(logs)) { flash('Could not save on this phone. Storage may be full or blocked.', 'error'); return null; }
+    return next.id;
+  }
+
+  let editing = null;
   let flashMsg = null;
   function flash(text, kind = 'ok') {
     flashMsg = { text, kind };
@@ -328,14 +348,16 @@ export function renderLog(root, data, ctx = {}) {
     ];
   }
 
-  function pastForm() {
+  function pastForm(existing = null) {
     const state = { finds: {} };
-    const spotSel = spotPicker(lastSpotId || data.spots[0]?.id);
-    const date = el('input', { type: 'date', class: 'lg-input', value: localDate(), max: localDate(), 'aria-label': 'Date' });
-    const hours = el('input', { type: 'number', class: 'lg-input', min: '0.25', max: '12', step: '0.25', value: '2', inputmode: 'decimal', 'aria-label': 'Hours' });
-    const method = el('select', { class: 'lg-input', 'aria-label': 'Method' }, el('option', { value: 'walk' }, 'Walk'), el('option', { value: 'cruise' }, 'Road cruise'));
-    const other = el('input', { type: 'text', class: 'lg-input', placeholder: 'Birds, mammals, anything else', 'aria-label': 'Other animals' });
+    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}) };
+    const spotSel = spotPicker(existing?.spotId || lastSpotId || data.spots[0]?.id);
+    const date = el('input', { type: 'date', class: 'lg-input', value: existing?.date || localDate(), max: localDate(), 'aria-label': 'Date' });
+    const hours = el('input', { type: 'number', class: 'lg-input', min: '0.25', max: '12', step: '0.25', value: String(existing?.hours ?? 2), inputmode: 'decimal', 'aria-label': 'Hours' });
+    const method = el('select', { class: 'lg-input', 'aria-label': 'Method' }, el('option', { value: 'walk' }, 'Walk'), el('option', { value: 'cruise', selected: existing?.method === 'cruise' }, 'Road cruise'));
+    const other = el('input', { type: 'text', class: 'lg-input', placeholder: 'Birds, mammals, anything else', 'aria-label': 'Other animals', value: existing?.otherFinds || '' });
     const notes = el('textarea', { class: 'lg-input', rows: '3', placeholder: 'How it went', 'aria-label': 'Notes' });
+    notes.value = existing?.notes || '';
     let pending = [];
     const pendingNote = el('span', { class: 'meta' }, 'None');
     const pastPhotos = photoButton((files) => { pending = pending.concat(files); pendingNote.textContent = `${pending.length} photo${pending.length === 1 ? '' : 's'} ready`; });
@@ -344,11 +366,22 @@ export function renderLog(root, data, ctx = {}) {
     spotSel.addEventListener('change', () => { state.finds = {}; redraw(); });
     redraw();
     const error = el('p', { class: 'lg-error', role: 'alert', hidden: true });
-    const save = el('button', { type: 'button', class: 'btn pri' }, 'Save walk');
+    const save = el('button', { type: 'button', class: 'btn pri' }, existing ? 'Save changes' : 'Save walk');
     save.addEventListener('click', () => {
       const h = Number(hours.value);
       if (!date.value || date.value > localDate()) { error.textContent = 'Pick a date that is today or earlier.'; error.hidden = false; return; }
       if (!(h >= 0.25 && h <= 12)) { error.textContent = 'Hours must be between 0.25 and 12.'; error.hidden = false; return; }
+      if (existing) {
+        const id = updateWalk(existing, { spotId: spotSel.value, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
+        if (id) {
+          flash('Changes saved.');
+          view = 'home';
+          editing = null;
+          if (pending.length) photoStore.addPhotos(id, pending).then(() => draw()).catch(() => {});
+        }
+        draw({ top: true });
+        return;
+      }
       for (const f of Object.values(state.finds)) delete f.at;
       const id = saveWalk({ spotId: spotSel.value, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
       if (id) {
@@ -359,13 +392,14 @@ export function renderLog(root, data, ctx = {}) {
       draw({ top: true });
     });
     const back = el('button', { type: 'button', class: 'btn ghost' }, 'Cancel');
-    back.addEventListener('click', () => { view = 'home'; draw({ top: true }); });
+    back.addEventListener('click', () => { view = 'home'; editing = null; draw({ top: true }); });
     const field = (label, input) => el('label', { class: 'lg-field' }, el('span', { class: 'label' }, label), input);
     return [
-      el('h2', {}, 'Add a past walk'),
+      el('h2', {}, existing ? 'Edit walk' : 'Add a past walk'),
+      existing ? el('p', { class: 'meta lg-help' }, 'Tap a species to switch between heard, seen and not found.') : null,
       el('div', { class: 'card tile' }, field('Spot', spotSel), el('div', { class: 'lg-row3' }, field('Date', date), field('Hours', hours), field('Method', method))),
       el('div', { class: 'label lg-sec' }, 'What did you find?'),
-      el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
+      existing ? null : el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
       gridBox,
       el('div', { class: 'card tile' }, field('Other animals', other), field('Notes', notes),
         el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'Photos'), pendingNote), pastPhotos)),
@@ -385,6 +419,14 @@ export function renderLog(root, data, ctx = {}) {
       log.found.length ? chips : el('div', { class: 'meta lg-blank' }, 'Blank night: nothing found.'),
       log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
       log.notes ? el('details', { class: 'lg-notes' }, el('summary', {}, 'Notes'), el('p', {}, log.notes)) : null);
+    const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${spotName(log.spotId)} on ${longDate(log.date)}` }, 'Edit');
+    edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
+    if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, ''), edit));
+    if (log.origin === 'edited') {
+      const undo = el('button', { type: 'button', class: 'lg-del' }, 'Undo edits');
+      undo.addEventListener('click', () => { saveLocal(localLogs().filter((l) => l.id !== log.id)); draw(); });
+      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Edited on this phone'), el('span', { class: 'lg-foot-btns' }, edit, undo)));
+    }
     if (log.origin === 'phone') {
       card.append(photoStrip(log.id));
       if (log.track?.length > 1) {
@@ -404,7 +446,7 @@ export function renderLog(root, data, ctx = {}) {
         photoStore.removePhotos(log.id).catch(() => {});
         draw();
       });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Saved on this phone'), del));
+      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Saved on this phone'), el('span', { class: 'lg-foot-btns' }, edit, del)));
     }
     return card;
   }
@@ -473,7 +515,7 @@ export function renderLog(root, data, ctx = {}) {
     const walk = active();
     let parts;
     if (walk && spots.has(walk.spotId)) parts = liveView(walk);
-    else if (view === 'past') { stopTimer(); stopGps(); parts = pastForm(); }
+    else if (view === 'past') { stopTimer(); stopGps(); parts = pastForm(editing); }
     else { stopTimer(); stopGps(); parts = home(); }
     root.replaceChildren(...parts.filter(Boolean));
     if (top) {
