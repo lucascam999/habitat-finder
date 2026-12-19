@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "evidence": [
+    {
+      "id": "test-paper",
+      "citation": "Test Author (2000). A made-up paper for fixtures. Journal of Tests 1, 1-2.",
+      "kind": "paper",
+      "status": "abstract",
+      "findings": [
+        { "text": "Test finding.", "groups": ["frogs"], "factors": ["season"] }
+      ],
+      "sources": [{ "url": "https://example.org/test-paper", "title": "Test paper", "checked": "2026-01-01" }]
+    }
+  ]
+}
