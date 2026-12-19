@@ -1,0 +1,36 @@
+# Habitat map
+
+How the Map tab's habitat layer is made. Rebuild it whenever the zone mapping in `data/habitat-zones.json` or a source layer changes.
+
+## Rebuild
+
+```sh
+pip install shapely            # once
+python3 -I scripts/habitat/fetch.py /tmp/habitat-raw
+python3 -I scripts/habitat/build.py /tmp/habitat-raw data/habitat-zones.json data/habitat
+python3 -I scripts/habitat/check.py /tmp/habitat-raw data/habitat   # must report 0 overlaps
+```
+
+Keep raw downloads out of the repo. Only `data/habitat/` is committed.
+
+## Method
+
+1. **Public land** is NPWS estate plus land zoned RE1 (Public Recreation), C1 (National Parks and Nature Reserves) or C2 (Environmental Conservation) in the NSW LEPs.
+2. **Private land is cut out with true polygon clipping.** Every residential, business, industrial, rural, C3, C4 and private recreation zone, and every street-addressed property under 4000 m2 (house lots), is grown by 15 m and subtracted. `check.py` fails the build if any zone polygon overlaps one of them.
+3. **Habitat** is mapped native vegetation clipped to that public land. Golf courses and mown ovals inside RE1 stay dark because they carry no native vegetation.
+4. **Zones** come from `data/habitat-zones.json` (vegetation formation, with map unit overrides). Saline wetlands are left out, and open water counts only under 2 ha.
+5. **Output**: `data/habitat/bushland.json` is the flat green shape shown below zoom 13. `data/habitat/zones/{x}_{y}.json` are web map tiles at zoom 12, loaded from zoom 13. `data/habitat/index.json` lists the tiles, the vegetation community names, and the sources with checked dates.
+
+## Sources
+
+- NSW Sydney Metro vegetation v3.1 (OEH 2016), CC BY: https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2
+- NSW State Vegetation Type Map, fills gaps in the Sydney Metro map: https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3
+- NPWS managed land: https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0
+- NSW LEP land zoning: https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2
+- NSW property boundaries: https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12
+
+## Known limits
+
+- C2 land can include a private bush block larger than 4000 m2. The vegetation map usually marks the house and garden as urban, so it is not drawn, but this is not guaranteed.
+- Vegetation does not show cliffs or rock walls, which matter most for geckos.
+- Every zone is potential habitat only, labelled likely, possible or occasional, never a guarantee.
