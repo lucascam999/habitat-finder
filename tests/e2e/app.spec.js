@@ -24,14 +24,14 @@ async function open(page, query = '') {
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
 }
 
-test('real data: loads clean with no data issues or warnings', async ({ page }, testInfo) => {
+test('real data: loads clean with no data issues or warnings @site', async ({ page }, testInfo) => {
   await open(page);
   await expect(page.locator('#data-issues')).toBeHidden();
   await expect(page.locator('#tab-tonight h2')).toHaveText('Tonight');
   expect(testInfo.warnings_).toEqual([]);
 });
 
-test('tabs switch and only one shows at a time', async ({ page }) => {
+test('tabs switch and only one shows at a time @site', async ({ page }) => {
   await open(page);
   for (const tab of ['map', 'log', 'intel', 'tonight']) {
     await page.getByRole('tab', { name: tab, exact: false }).click();
@@ -75,7 +75,7 @@ test('data folder parameter rejects anything but a plain relative path', async (
   await expect(page.locator('#data-issues')).toBeHidden();
 });
 
-test('roadmap: opens from the header and shows every step from the data', async ({ page }) => {
+test('roadmap: opens from the header and shows every step from the data @site', async ({ page }) => {
   await open(page);
   await page.locator('#open-roadmap').click();
   await expect(page.locator('#tab-roadmap')).toBeVisible();
@@ -93,4 +93,16 @@ test('roadmap: spot progress counts verified spots and #roadmap opens it directl
   await open(page, '?data=tests/fixtures/good#roadmap');
   await expect(page.locator('#tab-roadmap')).toBeVisible();
   await expect(page.locator('[data-step="2"]')).toContainText('2 of 10 verified');
+});
+
+test('an older cached page without the roadmap button still draws the app', async ({ page }) => {
+  await page.route('**/index.html', async (route) => {
+    const res = await route.fetch();
+    const html = (await res.text())
+      .replace(/<button id="open-roadmap"[^]*?<\/button>/, '')
+      .replace('<section id="tab-roadmap" hidden></section>', '');
+    await route.fulfill({ response: res, body: html });
+  });
+  await open(page);
+  await expect(page.locator('#tab-tonight h2')).toHaveText('Tonight');
 });
