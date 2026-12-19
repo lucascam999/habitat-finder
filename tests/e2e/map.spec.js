@@ -57,16 +57,43 @@ test('map: flat bushland zoomed out, zones from zoom 13, tap a zone @site', asyn
   await expect(card).toContainText(/Nearest spot: .+ km|never a guarantee/);
 });
 
-test('map: basemap switch and spot filters', async ({ page }) => {
+test('map: mode toggles pick the best spots and the radius ring moves', async ({ page }) => {
   await openMap(page, '?data=tests/fixtures/good');
   const box = page.locator('#map');
-  await expect(box).toHaveAttribute('data-spot-count', '2');
+  // Walk + night: only the made-up gully walk.
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeVisible();
+  await page.locator('[data-toggle="mode"] [data-value="cruise"]').click();
+  await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await page.locator('[data-toggle="effort"] [data-value="hard"]').click();
+  await expect(box).toHaveAttribute('data-spot-count', '0');
+  await expect(page.locator('#map-info')).toContainText('No verified spots match');
+  await page.locator('[data-toggle="effort"] [data-value="any"]').click();
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(page.locator('#map-info')).toContainText('road cruise, night, any difficulty');
+
+  // Radius from the start panel, then the ring handle shows it.
+  await page.locator('#place-btn').click();
+  await page.locator('[data-radius="50"]').click();
+  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 50 km');
+  await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
+
   await page.locator('[data-basemap="satellite"]').click();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
-  await page.locator('[data-filter="cruise"]').click();
-  await expect(page.locator('[data-filter="cruise"]')).toHaveAttribute('aria-pressed', 'true');
-  const n = Number(await box.getAttribute('data-spot-count'));
-  expect(n).toBeLessThanOrEqual(2);
-  await page.locator('[data-filter="all"]').click();
-  await expect(box).toHaveAttribute('data-spot-count', '2');
+});
+
+test('map: search a place to start from', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (route) => route.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify({ results: [{ name: 'Testville', admin1: 'New South Wales', country_code: 'AU', latitude: -34.1, longitude: 151.05 }] })
+  }));
+  await openMap(page, '?data=tests/fixtures/good');
+  await page.locator('#place-btn').click();
+  await page.locator('#start-panel input').fill('Testville');
+  await page.locator('.place-results button', { hasText: 'Testville' }).click();
+  await expect(page.locator('#place-btn')).toHaveText('Testville, New South Wales, AU, 30 km');
+  await expect(page.locator('#start-panel')).toBeHidden();
+  // The made-up spots are about 45 km away, so none are in range.
+  await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');
 });
