@@ -358,6 +358,7 @@ body[data-view="spot"] .topbar { display: none; }
 }
 .btn.pri { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .sd-sources { font-size: 0.72rem; margin: 0 4px 8px; }
+.sd-sources a { display: inline; margin-top: 0; font-size: inherit; }
 .zone-toast {
   position: fixed; z-index: 3; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top));
   background: var(--float); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 0.8rem;
