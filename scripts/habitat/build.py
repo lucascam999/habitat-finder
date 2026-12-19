@@ -29,7 +29,9 @@ BUFFER_M = 15
 # ignored anyway; this list is what gets the 15 m keep-away buffer.
 PRIVATE_PREFIXES = ('R', 'E', 'MU', 'B', 'IN', 'RU', 'C3', 'C4', 'SP1', 'SP3', 'RE2')
 PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
-SMALL_WATER_HA = 2  # open water counts only as ponds and dams, not estuaries
+SMALL_WATER_HA = 2
+SIMPLIFY_M = 4  # vertex spacing tolerance, well under the 15 m keep-away buffer
+MIN_AREA_M2 = 150  # drop specks too small to see or walk  # open water counts only as ponds and dams, not estuaries
 
 # Local metre grid around Sydney (equirectangular), accurate to well under 1%.
 LAT0 = math.radians(-33.75)
@@ -164,7 +166,7 @@ for tx in range(x0, x1 + 1):
         if public.is_empty:
             continue
         shapely.prepare(public)
-        feats = []
+        parts = {}
         for i in veg_tree.query(tb):
             g, z, name = veg[i]
             if not public.intersects(g):
@@ -172,15 +174,21 @@ for tx in range(x0, x1 + 1):
             part = polys(g.intersection(tb).intersection(public))
             if part.is_empty or part.area < 50:
                 continue
-            part = part.simplify(2, preserve_topology=True)
-            if part.is_empty:
-                continue
-            overview.append(part)
             if name not in comm_index:
                 comm_index[name] = len(communities)
                 communities.append(name)
-            gj = mapping(shapely.set_precision(transform(to_deg, part), 1e-5))
-            feats.append({'type': 'Feature', 'properties': {'z': z, 'c': comm_index[name]}, 'geometry': gj})
+            parts.setdefault((z, comm_index[name]), []).append(part)
+        # Merge touching pieces of the same zone and community, so shared edges
+        # (the statewide map comes from 5 m raster cells) cost no vertices.
+        feats = []
+        for (z, c), group in parts.items():
+            merged = polys(unary_union(group).simplify(SIMPLIFY_M, preserve_topology=True))
+            for piece in shapely.get_parts(merged):
+                if piece.area < MIN_AREA_M2:
+                    continue
+                overview.append(piece)
+                gj = mapping(shapely.set_precision(transform(to_deg, piece), 1e-5))
+                feats.append({'type': 'Feature', 'properties': {'z': z, 'c': c}, 'geometry': gj})
         if feats:
             key = f'{tx}_{ty}'
             tiles.append(key)

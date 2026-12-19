@@ -19,7 +19,9 @@ Keep raw downloads out of the repo. Only `data/habitat/` is committed.
 2. **Private land is cut out with true polygon clipping.** Every residential, business, industrial, rural, C3, C4 and private recreation zone, and every street-addressed property under 4000 m2 (house lots), is grown by 15 m and subtracted. `check.py` fails the build if any zone polygon overlaps one of them.
 3. **Habitat** is mapped native vegetation clipped to that public land. Golf courses and mown ovals inside RE1 stay dark because they carry no native vegetation.
 4. **Zones** come from `data/habitat-zones.json` (vegetation formation, with map unit overrides). Saline wetlands are left out, and open water counts only under 2 ha.
-5. **Output**: `data/habitat/bushland.json` is the flat green shape shown below zoom 13. `data/habitat/zones/{x}_{y}.json` are web map tiles at zoom 12, loaded from zoom 13. `data/habitat/index.json` lists the tiles, the vegetation community names, and the sources with checked dates.
+   Where the Sydney Metro map has no data (Berowra Valley, north of the Hawkesbury) the State Vegetation Type Map fills in.
+5. **Size**: touching pieces of the same zone and community are merged, edges are simplified to 4 m (well inside the 15 m keep-away), and specks under 150 m2 are dropped. About 23 MB in all, with the largest tile about 330 KB once gzipped.
+6. **Output**: `data/habitat/bushland.json` is the flat green shape shown below zoom 13. `data/habitat/zones/{x}_{y}.json` are web map tiles at zoom 12, loaded from zoom 13. `data/habitat/index.json` lists the tiles, the vegetation community names, and the sources with checked dates.
 
 ## Sources
 
