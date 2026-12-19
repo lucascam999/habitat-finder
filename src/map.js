@@ -66,6 +66,24 @@ async function fetchJson(url) {
   return res.json();
 }
 
+// The overview is the map's biggest file: start it with the app, not after the data.
+const early = new Map();
+export function prefetchHabitat(dir = 'data/habitat') {
+  for (const f of ['index.json', 'bushland.json']) {
+    const url = `${dir}/${f}`;
+    if (!early.has(url)) {
+      const p = fetchJson(url);
+      p.catch(() => {}); // reported when the map uses it
+      early.set(url, p);
+    }
+  }
+}
+function fetchEarly(url) {
+  const p = early.get(url);
+  early.delete(url);
+  return p || fetchJson(url);
+}
+
 // Keys of the zone tiles that cover a bounding box.
 export function tilesFor(bounds, z = TILE_ZOOM) {
   const n = 2 ** z;
@@ -122,14 +140,17 @@ export function mountMap(el, options = {}) {
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false });
   // Habitat zones, loaded tile by tile from zoom 13.
-  const zones = L.geoJSON(null, { style: zoneStyle });
-  const loaded = new Map();
+  // One layer per zone tile, so tiles far from view can be dropped again and a
+  // long pan on a phone never leaves thousands of shapes on the canvas.
+  const zones = L.featureGroup();
+  const loaded = new Map(); // tile key -> 'loading' | L.GeoJSON
+  const KEEP_TILES = 16;
   let index = null;
   let selected = null;
 
   zones.on('click', (e) => {
     L.DomEvent.stopPropagation(e);
-    if (selected) zones.resetStyle(selected);
+    if (selected) selected.setStyle(zoneStyle(selected.feature));
     selected = e.layer;
     selected.setStyle({ fillOpacity: 1, stroke: true, color: cssVar('--text', '#e6eee8'), weight: 1.2, opacity: 0.8 });
     const p = e.layer.feature.properties;
@@ -141,26 +162,44 @@ export function mountMap(el, options = {}) {
     });
   });
   map.on('click', () => {
-    if (selected) zones.resetStyle(selected);
+    if (selected) selected.setStyle(zoneStyle(selected.feature));
     selected = null;
     onZoneTap(null);
   });
 
+  function visibleTiles(pad = 0) {
+    const b = map.getBounds().pad(pad);
+    return tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
+      .filter((k) => index.tiles.includes(k));
+  }
+
+  function pruneTiles() {
+    if (loaded.size <= KEEP_TILES) return;
+    const keep = new Set(visibleTiles(1));
+    for (const [k, layer] of loaded) {
+      if (keep.has(k) || layer === 'loading') continue;
+      if (selected && layer.hasLayer(selected)) continue;
+      zones.removeLayer(layer);
+      loaded.delete(k);
+    }
+  }
+
   async function loadVisibleZones() {
     if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
-    const b = map.getBounds();
-    const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
-      .filter((k) => index.tiles.includes(k) && !loaded.has(k));
+    const want = visibleTiles().filter((k) => !loaded.has(k));
     await Promise.all(want.map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        zones.addData(await fetchJson(`${habitatDir}/zones/${k}.json`));
-        loaded.set(k, 'done');
+        const layer = L.geoJSON(await fetchJson(`${habitatDir}/zones/${k}.json`), { style: zoneStyle });
+        if (loaded.get(k) !== 'loading') return;
+        loaded.set(k, layer);
+        zones.addLayer(layer);
       } catch (err) {
         loaded.delete(k);
         onIssue(`zone tile ${k} failed: ${err.message}`);
       }
     }));
+    pruneTiles();
   }
 
   function updateLayers() {
@@ -178,8 +217,8 @@ export function mountMap(el, options = {}) {
 
   const ready = (async () => {
     try {
-      index = await fetchJson(`${habitatDir}/index.json`);
-      bushland.addData(await fetchJson(`${habitatDir}/bushland.json`));
+      index = await fetchEarly(`${habitatDir}/index.json`);
+      bushland.addData(await fetchEarly(`${habitatDir}/bushland.json`));
     } catch (err) {
       onIssue(`habitat layers failed: ${err.message}`);
     }
@@ -364,10 +403,23 @@ export function mountMap(el, options = {}) {
       return best;
     },
     // Use the phone's position as the start point.
+    // Resolves once the start point moves; rejects with the browser's reason.
     locate() {
-      map.once('locationfound', (e) => setFilter({ origin: { lat: e.latlng.lat, lng: e.latlng.lng, name: 'My location' } }));
-      map.once('locationerror', (e) => onIssue(`location: ${e.message}`));
-      map.locate({ setView: false, maximumAge: 60000, timeout: 15000 });
+      return new Promise((resolve, reject) => {
+        const found = (e) => {
+          map.off('locationerror', failed);
+          setFilter({ origin: { lat: e.latlng.lat, lng: e.latlng.lng, name: 'My location' } });
+          resolve(e.latlng);
+        };
+        const failed = (e) => {
+          map.off('locationfound', found);
+          onIssue(`location: ${e.message}`);
+          reject(Object.assign(new Error(e.message), { code: e.code }));
+        };
+        map.once('locationfound', found);
+        map.once('locationerror', failed);
+        map.locate({ setView: false, maximumAge: 60000, timeout: 15000, enableHighAccuracy: false });
+      });
     },
     invalidate() {
       map.invalidateSize();

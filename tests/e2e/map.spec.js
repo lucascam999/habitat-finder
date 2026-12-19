@@ -124,6 +124,34 @@ test('map: target chip ranks spots for one species, diurnal ones at dusk only', 
   await expect(page.locator('#map-info')).toContainText('Top 10: walk, night');
 });
 
+test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (ok, fail) => setTimeout(() => fail({ code: 1, message: 'User denied Geolocation' }), 50);
+  });
+  await openMap(page, '?data=tests/fixtures/good');
+  const start = page.locator('#start-panel');
+  const targets = page.locator('#target-panel');
+  await page.locator('#target-chip').click();
+  await expect(targets).toBeVisible();
+  await page.locator('#place-btn').click();
+  await expect(start).toBeVisible();
+  await expect(targets).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(start).toBeHidden();
+  await page.locator('#target-chip').click();
+  await expect(targets).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(targets).toBeHidden();
+  await page.locator('#place-btn').click();
+  await expect(start).toBeVisible();
+  await page.mouse.click(200, 600);
+  await expect(start).toBeHidden();
+  await page.locator('#place-btn').click();
+  await page.locator('[data-start="gps"]').click();
+  await expect(page.locator('#map-note')).toContainText('Location is blocked');
+  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
+});
+
 test('map: search a place to start from', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (route) => route.fulfill({
     contentType: 'application/json',

@@ -353,3 +353,11 @@ body[data-view="spot"] .topbar { display: none; }
 }
 .zone-toast span { width: 100%; color: var(--muted); }
 .linkish { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+/* Map note: short status over the map (location found, blocked, etc). */
+.map-note {
+  position: fixed; z-index: 7; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--dock-h) + 96px); max-width: min(92vw, 420px);
+  background: var(--float); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+  padding: 9px 14px; font-size: 0.82rem; line-height: 1.35; box-shadow: 0 8px 24px #000c; text-align: center;
+}
+.map-note[hidden] { display: none; }

@@ -1,6 +1,6 @@
 import { loadAll, dataDir } from './load.js';
 import { createScorer } from './scores.js';
-import { mountMap, BASEMAPS } from './map.js';
+import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies } from './spot-filter.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -220,7 +220,16 @@ function startPanel() {
   const home = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home, Wahroonga');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
   home.addEventListener('click', () => { mapCtl?.setFilter({ origin: HOME }); close(); });
-  gps.addEventListener('click', () => { mapCtl?.locate(); close(); });
+  gps.addEventListener('click', () => {
+    close();
+    if (!mapCtl) return;
+    mapNote('Finding your location...');
+    mapCtl.locate().then(
+      () => mapNote('Starting from your location.'),
+      (err) => mapNote(err.code === 1
+        ? 'Location is blocked for this site. Allow it in your browser settings, or search a place instead.'
+        : 'Could not find your location. Try again outside, or search a place instead.', 6000));
+  });
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, home, gps),
@@ -228,7 +237,9 @@ function startPanel() {
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
   place.setAttribute('aria-expanded', 'false');
+  place.setAttribute('aria-controls', 'start-panel');
   place.addEventListener('click', () => {
+    closeTargets();
     panel.hidden = !panel.hidden;
     place.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) input.focus();
@@ -323,10 +334,44 @@ function fillTargets() {
 function openTargets() {
   const panel = document.getElementById('target-panel');
   if (!panel) return;
+  closeStart();
   panel.hidden = false;
   document.getElementById('target-chip')?.setAttribute('aria-expanded', 'true');
   fillTargets();
 }
+
+function closeStart() {
+  const panel = document.getElementById('start-panel');
+  if (panel) panel.hidden = true;
+  document.getElementById('place-btn')?.setAttribute('aria-expanded', 'false');
+}
+
+// Short note over the map, eg when the phone will not share its location.
+let noteTimer = null;
+function mapNote(text, ms = 3000) {
+  let note = document.getElementById('map-note');
+  if (!note) {
+    note = el('div', { id: 'map-note', class: 'map-note', role: 'status', 'aria-live': 'polite' });
+    document.body.append(note);
+  }
+  note.textContent = text;
+  note.hidden = false;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { note.hidden = true; }, ms);
+}
+
+// Escape, or a tap anywhere outside, closes the open panel.
+function closePanelsOutside(e) {
+  const inside = (id) => document.getElementById(id)?.contains(e.target);
+  if (!inside('start-panel') && !inside('place-btn')) closeStart();
+  if (!inside('target-panel') && !inside('target-chip')) closeTargets();
+}
+document.addEventListener('pointerdown', closePanelsOutside);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  closeStart();
+  closeTargets();
+});
 
 function closeTargets() {
   const panel = document.getElementById('target-panel');
@@ -502,6 +547,7 @@ function renderIssues(issues) {
 }
 
 async function start() {
+  prefetchHabitat();
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
