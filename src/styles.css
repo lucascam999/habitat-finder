@@ -1,12 +1,24 @@
+/* Field Green theme, chosen by Lucas on 19 Dec 2026 (mockup option A). */
 :root {
   color-scheme: dark;
-  --bg: #0f1512;
-  --panel: #18211c;
-  --text: #e4ece6;
-  --muted: #8fa397;
-  --accent: #6fbf73;
-  --warn: #e0b354;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #0e1411;
+  --panel: #17201b;
+  --panel-2: #1e2a23;
+  --line: #26342c;
+  --text: #e6eee8;
+  --muted: #8ea195;
+  --accent: #7cc47f;
+  --accent-2: #e3c26b;
+  --warn: #e3c26b;
+  --radius: 16px;
+  /* Habitat zone colours for the map (step 4). */
+  --zone-wet-forest-gully: #3d6b4c;
+  --zone-woodland-ridge: #6b7d47;
+  --zone-heath-rock: #8a7a5a;
+  --zone-wetland-creek: #3f6f7a;
+  --bushland: #2c4a33;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
 body {
@@ -17,22 +29,60 @@ body {
   display: flex;
   flex-direction: column;
 }
-header { padding: 12px 16px; background: var(--panel); }
-h1 { margin: 0; font-size: 1.1rem; }
-main { flex: 1; padding: 16px; padding-bottom: 80px; }
-.muted { color: var(--muted); }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 10px;
+}
+h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+header .sub { font-size: 0.75rem; color: var(--muted); }
+h2 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 600; }
+main { flex: 1; padding: 4px 14px 96px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
 .error { color: var(--warn); }
-.issues { margin: 8px 16px 0; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; color: var(--warn); font-size: 0.85rem; }
-.spot-list { list-style: none; padding: 0; }
-.spot-list li { padding: 12px; margin-bottom: 8px; background: var(--panel); border-radius: 8px; }
+.label {
+  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); margin: 14px 2px 6px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+.chip {
+  font: inherit; font-size: 0.78rem;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--panel-2); color: var(--muted);
+  border: 1px solid var(--line);
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.issues {
+  margin: 0 14px 10px; padding: 10px 12px;
+  border: 1px solid var(--warn); border-radius: 12px;
+  color: var(--warn); font-size: 0.82rem; background: var(--panel);
+}
+.issues ul { margin: 8px 0 0; padding-left: 18px; }
+.spot-list { list-style: none; padding: 0; margin: 0; }
+.spot-list .name { font-weight: 600; font-size: 0.95rem; }
+.spot-list .meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+.empty { text-align: center; padding: 28px 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.75rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 nav {
   position: fixed; bottom: 0; left: 0; right: 0;
   display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--panel);
-  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
 }
 nav button {
+  font: inherit; font-size: 0.75rem;
   background: none; border: 0; color: var(--muted);
-  padding: 14px 0; font-size: 0.95rem;
+  padding: 4px 0; display: flex; flex-direction: column; align-items: center; gap: 3px;
 }
+nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 nav button[aria-selected="true"] { color: var(--accent); font-weight: 600; }

@@ -18,30 +18,49 @@ function showTab(name) {
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
+const ZONES = [
+  ['wet-forest-gully', 'Wet forest / gully'],
+  ['woodland-ridge', 'Woodland / ridge'],
+  ['heath-rock', 'Heath and rock'],
+  ['wetland-creek', 'Wetland / creek']
+];
+
+function emptyCard(text) {
+  return el('div', { class: 'card empty muted' }, text);
+}
+
 const RENDERERS = {
   map(root, data) {
+    const legend = el('div', { class: 'legend' });
+    for (const [key, label] of ZONES) {
+      legend.append(el('span', {}, el('i', { style: `background: var(--zone-${key})` }), label));
+    }
     root.replaceChildren(
       el('h2', {}, 'Map'),
-      el('p', { class: 'muted' }, `${data.spots.length} verified spot(s). The map arrives in roadmap step 4.`)
+      el('div', { class: 'card' }, el('div', { class: 'label', style: 'margin-top: 0' }, 'Habitat zones'), legend),
+      emptyCard(`${data.spots.length} verified spot(s). The map arrives in roadmap step 4.`)
     );
   },
   tonight(root, data) {
     const list = el('ul', { class: 'spot-list' });
     for (const spot of data.spots) {
-      list.append(el('li', { 'data-spot-id': spot.id }, spot.name));
+      list.append(el('li', { class: 'card', 'data-spot-id': spot.id },
+        el('div', { class: 'name' }, spot.name),
+        el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)
+      ));
     }
     root.replaceChildren(
       el('h2', {}, 'Tonight'),
-      data.spots.length ? list : el('p', { class: 'muted' }, 'No verified spots yet. Spots arrive in roadmap step 3.')
+      data.spots.length ? list : emptyCard('No verified spots yet. Spots arrive in roadmap step 3.')
     );
   },
   log(root) {
-    root.replaceChildren(el('h2', {}, 'Log'), el('p', { class: 'muted' }, 'Walk log arrives in roadmap step 5.'));
+    root.replaceChildren(el('h2', {}, 'Log'), emptyCard('The walk log arrives in roadmap step 5.'));
   },
   intel(root, data) {
     root.replaceChildren(
       el('h2', {}, 'Intel'),
-      el('p', { class: 'muted' }, `${data.species.length} species loaded. The ID cheat sheet arrives in roadmap step 5.`)
+      emptyCard(`${data.species.length} species loaded. The ID cheat sheet arrives in roadmap step 5.`)
     );
   }
 };
