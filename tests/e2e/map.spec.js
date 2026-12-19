@@ -10,6 +10,9 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
   await page.route(/basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  // Live scoring sources: empty answers, so tests never need the network.
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
+    route.fulfill({ contentType: 'application/json', body: '{}' }));
   testInfo.errors_ = errors;
 });
 
@@ -96,4 +99,14 @@ test('map: search a place to start from', async ({ page }) => {
   await expect(page.locator('#start-panel')).toBeHidden();
   // The made-up spots are about 45 km away, so none are in range.
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');
+});
+
+test('map: real data switches from habitat ranking to tonight\'s scores @site', async ({ page }) => {
+  await openMap(page);
+  const box = page.locator('#map');
+  await expect(box).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await expect(page.locator('#map-info')).toContainText("ranked on tonight's chances");
+  const n = Number(await box.getAttribute('data-spot-count'));
+  expect(n).toBeGreaterThan(0);
+  expect(n).toBeLessThanOrEqual(10);
 });
