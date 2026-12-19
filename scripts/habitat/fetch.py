@@ -117,12 +117,35 @@ SVTM = BASE + '/VIS/SVTM_NSW_Extant_PCT/MapServer/3'
 GAP_CELL = 0.02  # degrees, about 2 km
 
 
-def gap_cells(raw):
+PARK_GAP_MIN_HA = 2
+PARK_GAP_EDGE = 0.0005  # about 50 m: Sydney Metro polygons this close count as mapped
+
+
+def park_gap(raw):
+    # Park land (NPWS estate or zone C1) with no Sydney Metro vegetation within
+    # about 50 m, in pieces of 2 ha or more. Cleared land inside parks is rare,
+    # and the statewide map only holds native vegetation, so filling these with
+    # it adds no habitat where there is none. Needs shapely.
+    import glob
+    import shapely
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    def geoms(prefix, keep=lambda f: True):
+        return [shapely.make_valid(shape(f['geometry'])) for p in glob.glob(os.path.join(raw, f'{prefix}_*.json'))
+                for f in json.load(open(p))['features'] if f.get('geometry') and keep(f)]
+    park = unary_union(geoms('npws') + geoms('zoning', lambda f: f['properties'].get('SYM_CODE') == 'C1'))
+    veg = unary_union([g.buffer(PARK_GAP_EDGE) for g in geoms('veg')])
+    ha = 1.03e10 / 1e4  # square degrees to hectares near Sydney
+    return unary_union([g for g in shapely.get_parts(park.difference(veg)) if g.area * ha >= PARK_GAP_MIN_HA])
+
+
+def empty_cells(raw):
     # Cells holding national park or conservation land but no Sydney Metro
     # vegetation polygon. The Sydney Metro map leaves out parts of Hornsby
     # (Berowra Valley) and everything north of the Hawkesbury, so the statewide
     # map fills those cells. Needs shapely.
     import glob
+    import shapely
     from shapely.geometry import shape, box
     from shapely.strtree import STRtree
     def geoms(prefix, keep=lambda f: True):
@@ -137,6 +160,22 @@ def gap_cells(raw):
             c = box(i * GAP_CELL, j * GAP_CELL, (i + 1) * GAP_CELL, (j + 1) * GAP_CELL)
             if len(public.query(c, predicate='intersects')) and not len(veg.query(c, predicate='intersects')):
                 cells.append((i, j))
+    return cells
+
+
+def gap_cells(raw):
+    import shapely
+    from shapely.geometry import box
+    cells = empty_cells(raw)
+    # Also cells touching park land (NPWS or C1) that the Sydney Metro map
+    # leaves blank, eg Lyrebird Gully in Berowra Valley. Same rule as build.py.
+    seen = set(cells)
+    for g in shapely.get_parts(park_gap(raw)):
+        x0, y0, x1, y1 = g.bounds
+        for i in range(int(x0 // GAP_CELL), int(x1 // GAP_CELL) + 1):
+            for j in range(int(y0 // GAP_CELL), int(y1 // GAP_CELL) + 1):
+                if (i, j) not in seen and box(i * GAP_CELL, j * GAP_CELL, (i + 1) * GAP_CELL, (j + 1) * GAP_CELL).intersects(g):
+                    seen.add((i, j)); cells.append((i, j))
     return cells
 
 

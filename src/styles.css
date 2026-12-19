@@ -415,3 +415,9 @@ body[data-view="spot"] .topbar { display: none; }
 .q-site b { color: var(--text); }
 .q-sortbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 8px 2px 2px; font-size: 0.8rem; color: var(--muted); }
 .q-sort { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font: inherit; }
+/* Bigger tap targets for cold fingers at night: about 40 px, drawn the same size. */
+.map-chips .tog button, .map-chips .chip { min-height: 38px; }
+.map-chips .tog { padding: 2px; }
+.seg button { min-height: 34px; }
+.hf-rank { position: relative; }
+.hf-rank::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
