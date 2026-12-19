@@ -11,7 +11,23 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+// How far the sheet is pulled up for each view. The grab handle toggles it.
+const SHEET_STATE = { map: 'peek', tonight: 'half', log: 'full', intel: 'full', roadmap: 'full' };
+
+function setSheet(state) {
+  const sheet = document.getElementById('sheet');
+  if (sheet) sheet.dataset.state = state;
+}
+
+function toggleSheet() {
+  const sheet = document.getElementById('sheet');
+  if (!sheet) return;
+  const next = { peek: 'half', half: 'full', full: 'half' };
+  setSheet(next[sheet.dataset.state] || 'half');
+}
+
 function showTab(name) {
+  setSheet(SHEET_STATE[name] || 'half');
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
@@ -33,6 +49,32 @@ function emptyCard(text) {
   return el('div', { class: 'card empty muted' }, text);
 }
 
+const GROUPS = [['frogs', 'Frogs'], ['snakes', 'Snakes'], ['geckos', 'Geckos'], ['dusk', 'Dusk']];
+
+/** Ring gauge. value is 0 to 10, or null before scores exist. */
+function ring(label, value) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const r = 18;
+  const c = 2 * Math.PI * r;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 46 46');
+  svg.setAttribute('aria-hidden', 'true');
+  const track = document.createElementNS(NS, 'circle');
+  Object.entries({ cx: 23, cy: 23, r, class: 'track' }).forEach(([k, v]) => track.setAttribute(k, v));
+  svg.append(track);
+  if (value !== null) {
+    const arc = document.createElementNS(NS, 'circle');
+    Object.entries({ cx: 23, cy: 23, r, class: 'arc', 'stroke-dasharray': `${(value / 10) * c} ${c}` })
+      .forEach(([k, v]) => arc.setAttribute(k, v));
+    svg.append(arc);
+  }
+  const text = document.createElementNS(NS, 'text');
+  Object.entries({ x: 23, y: 27, 'text-anchor': 'middle' }).forEach(([k, v]) => text.setAttribute(k, v));
+  text.textContent = value === null ? '?' : value.toFixed(1);
+  svg.append(text);
+  return el('div', { class: 'ring' }, svg, label);
+}
+
 const TASK_MARK = { done: 'Done', active: 'Now', next: 'Next', todo: '' };
 
 function taskList(tasks) {
@@ -51,21 +93,34 @@ const RENDERERS = {
       legend.append(el('span', {}, el('i', { style: `background: var(--zone-${key})` }), label));
     }
     root.replaceChildren(
-      el('h2', {}, 'Map'),
-      el('div', { class: 'card' }, el('div', { class: 'label', style: 'margin-top: 0' }, 'Habitat zones'), legend),
-      emptyCard(`${data.spots.length} verified spot(s). The map arrives in roadmap step 4.`)
+      el('h2', { class: 'sr-only' }, 'Map'),
+      el('div', { class: 'tiles' },
+        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Habitat zones'), legend),
+        el('div', { class: 'card tile', id: 'map-info' },
+          el('div', { class: 'label' }, 'Verified spots'),
+          el('div', { class: 'stat' }, String(data.spots.length)),
+          el('div', { class: 'meta' }, 'Tap a zone on the map for its vegetation community.'))
+      )
     );
   },
   tonight(root, data) {
+    const rings = el('div', { class: 'rings' });
+    for (const [, label] of GROUPS) rings.append(ring(label, null));
+    const groupTile = el('div', { class: 'card tile' },
+      el('div', { class: 'label' }, 'Group activity'),
+      rings,
+      el('div', { class: 'meta' }, 'Scores arrive with the scoring engine (roadmap step 2).')
+    );
     const list = el('ul', { class: 'spot-list' });
-    for (const spot of data.spots) {
-      list.append(el('li', { class: 'card', 'data-spot-id': spot.id },
+    data.spots.forEach((spot, i) => {
+      list.append(el('li', { class: i === 0 ? 'card tile hero' : 'row', 'data-spot-id': spot.id },
         el('div', { class: 'name' }, spot.name),
         el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)
       ));
-    }
+    });
     root.replaceChildren(
       el('h2', {}, 'Tonight'),
+      groupTile,
       data.spots.length ? list : emptyCard('No verified spots yet. Spots arrive in roadmap step 3.')
     );
   },
@@ -124,6 +179,7 @@ async function start() {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
   document.getElementById('open-roadmap')?.addEventListener('click', () => showTab('roadmap'));
+  document.getElementById('sheet-grab')?.addEventListener('click', toggleSheet);
   window.addEventListener('hashchange', () => {
     if (location.hash === '#roadmap') showTab('roadmap');
   });

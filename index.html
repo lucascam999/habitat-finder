@@ -10,24 +10,31 @@
   <script type="module" src="src/main.js"></script>
 </head>
 <body>
-  <header>
+  <!-- Layout: Blend A, chosen 19 Dec 2026. Full-screen map, floating top pill,
+       pull-up tile sheet, floating tab pill. The map mounts into #map. -->
+  <div id="map" class="map-canvas" aria-label="Map"></div>
+
+  <header class="topbar">
     <h1>Habitat Finder</h1>
-    <span class="sub">Wahroonga, 30 km
-      <button id="open-roadmap" class="link" type="button" aria-pressed="false">Roadmap</button></span>
+    <span class="place">Wahroonga, 30 km</span>
+    <button id="open-roadmap" class="pill-btn" type="button" aria-pressed="false">Roadmap</button>
   </header>
   <details id="data-issues" class="issues" hidden></details>
-  <main>
+
+  <main id="sheet" class="sheet" data-state="half">
+    <button id="sheet-grab" class="grab" type="button" aria-label="Expand or shrink the panel"></button>
     <section id="tab-map" hidden></section>
     <section id="tab-tonight"></section>
     <section id="tab-log" hidden></section>
     <section id="tab-intel" hidden></section>
     <section id="tab-roadmap" hidden></section>
   </main>
-  <nav role="tablist">
-    <button role="tab" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
-    <button role="tab" data-tab="tonight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>Tonight</button>
-    <button role="tab" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Log</button>
-    <button role="tab" data-tab="intel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Intel</button>
+
+  <nav class="dock" role="tablist">
+    <button role="tab" data-tab="map">Map</button>
+    <button role="tab" data-tab="tonight">Tonight</button>
+    <button role="tab" data-tab="log">Log</button>
+    <button role="tab" data-tab="intel">Intel</button>
   </nav>
 </body>
 </html>
