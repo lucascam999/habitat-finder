@@ -197,7 +197,8 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   const rows = page.locator('#tab-tonight details.q-item');
   await expect(rows.first()).toBeVisible();
   const first = rows.first();
-  await expect(first.locator('.q-pct')).toContainText('%');
+  await expect(first.locator('.q-pct')).toContainText('/10');
+  await expect(first.locator('.q-g').first()).toContainText('%');
   await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
   await first.locator('summary').click();
@@ -210,6 +211,12 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
     await rows.nth(1).locator('summary').click();
     await expect(rows.nth(1)).not.toHaveAttribute('open', '');
   }
+  // Sort by distance puts the nearest first.
+  await page.locator('#tab-tonight .q-sort').selectOption('distance');
+  const kms = await page.locator('#tab-tonight details.q-item .q-km').allTextContents();
+  const nums = kms.map((t) => parseFloat(t));
+  expect(nums).toEqual([...nums].sort((a, b) => a - b));
+  await page.locator('#tab-tonight .q-sort').selectOption('site');
   // The open-spot button still reaches the full spot page.
   await first.locator('summary').click();
   await first.locator('.q-open').click();

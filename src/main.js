@@ -85,10 +85,10 @@ const TONIGHT_ROW = 'pills'; // Lucas chose pills, 19 Dec (or 'columns')
 
 const SHORT = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Snakes', dusk: 'Dusk' };
 
-function quickRow(spot, view, km) {
+function quickRow(spot, view, km, site) {
   const name = el('span', { class: 'name' }, spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
   const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id}` }, el('small', {}, SHORT[g.id] || g.label), el('b', {}, `${g.pct}%`)));
-  const pct = el('b', { class: 'q-pct' }, `${view.pct}%`);
+  const pct = el('b', { class: 'q-pct', title: 'Site score out of 10' }, site.ten.toFixed(1), el('small', {}, '/10'));
   if (TONIGHT_ROW === 'columns') {
     return el('summary', { class: 'q-row q-columns' }, name, el('span', { class: 'q-groups' }, ...groups), pct);
   }
@@ -97,8 +97,21 @@ function quickRow(spot, view, km) {
     el('span', { class: 'q-groups' }, ...groups));
 }
 
-function overview(spot, view) {
-  const meta = el('div', { class: 'meta' }, `${spot.difficulty.level}, ${spot.difficulty.distanceKm} km. Best night here ${view.bestPct}%.`);
+function siteWorking(site, km) {
+  const pc = (x) => `${Math.round(x * 100)}%`;
+  const mins = Math.round(site.drive * 30);
+  const snake = site.groups.find((g) => g.id === 'snakes');
+  const target = site.groups.find((g) => g.id === 'targets');
+  const bits = [
+    `Tonight ${pc(site.parts.tonight)} of a great night (snakes count most: ${pc(snake.today)} tonight, your targets ${pc(target.today)}).`,
+    `Place ${pc(site.parts.place)} of the best spot we know, from habitat and past records${site.recent ? `, ${site.recent} species recorded nearby in the last 90 days` : ''}.`,
+    km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`
+  ];
+  return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10. `), bits.join(' '));
+}
+
+function overview(spot, view, site, km, species) {
+  const meta = el('div', { class: 'meta' }, `${spot.difficulty.level}, ${spot.difficulty.distanceKm} km. Chance of any night find ${view.pct}%, best night here ${view.bestPct}%.`);
   const line = el('div', { class: 'score-line' }, `${view.headline}: `, el('em', {}, view.finds));
   const tiles = el('div', { class: 'score-tiles' });
   for (const g of view.groups) {
@@ -106,7 +119,7 @@ function overview(spot, view) {
   }
   const list = el('ul', { class: 'score-species' });
   for (const s of view.species) list.append(el('li', {}, el('span', {}, s.name, el('small', {}, s.kind)), el('b', {}, `${s.pct}%`)));
-  const parts = [meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.species.length ? list : el('div', { class: 'meta' }, 'No night targets listed')];
+  const parts = [siteWorking(site, km), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.species.length ? list : el('div', { class: 'meta' }, 'No night targets listed')];
   if (view.holding.length) {
     const chips = el('div', { class: 'chips' });
     for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
@@ -114,6 +127,39 @@ function overview(spot, view) {
   }
   parts.push(el('button', { type: 'button', class: 'q-open', 'data-spot-id': spot.id }, 'Open spot, routes and access'));
   return el('div', { class: 'q-body' }, ...parts);
+}
+
+// Sort for the Tonight list (Lucas, 19 Dec). Higher first, distance nearest first.
+const SORTS = [
+  ['site', 'Overall score'],
+  ['distance', 'Distance'],
+  ['snakes', 'Snakes'],
+  ['frogs', 'Frogs'],
+  ['geckos', 'Geckos'],
+  ['dusk', 'Dusk lizards'],
+  ['targets', 'Your targets'],
+  ['any', 'Any find tonight'],
+  ['expected', 'Species expected'],
+  ['best', 'Best-night potential']
+];
+const SORT_KEY = 'hf-tonight-sort';
+let tonightSort = (() => { try { const v = localStorage.getItem(SORT_KEY); return SORTS.some(([k]) => k === v) ? v : 'site'; } catch { return 'site'; } })();
+
+function sortValue(key, r) {
+  const g = (id) => r.score.groups[id]?.today ?? 0;
+  switch (key) {
+    case 'distance': return -(r.km ?? 1e9);
+    case 'snakes': case 'frogs': case 'geckos': case 'dusk': return g(key);
+    case 'targets': {
+      const star = new Set(starred);
+      const ps = Object.values(r.score.groups).flatMap((x) => x.species).filter((x) => star.has(x.speciesId)).map((x) => x.today);
+      return 1 - ps.reduce((m, p) => m * (1 - p), 1);
+    }
+    case 'any': return r.score.today;
+    case 'expected': return r.score.expected;
+    case 'best': return r.score.bestDay;
+    default: return r.site.value;
+  }
 }
 
 function drawTonight() {
@@ -125,30 +171,45 @@ function drawTonight() {
   const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
   const open = root.querySelector('details.q-item[open]')?.dataset.scoreId;
   const list = el('ul', { class: 'spot-list' });
-  let scored = 0;
-  for (const spot of spots) {
+  const rows = spots.map((spot) => {
     const row = scorer?.rows.get(spot.id);
-    if (row) {
-      scored++;
-      const view = spotView(row.score, species);
-      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, kmById.get(spot.id)), overview(spot, view));
+    const km = kmById.get(spot.id) ?? null;
+    return row ? { spot, km, score: row.score, site: scorer.site(spot.id, km) } : { spot, km };
+  });
+  const scoredRows = rows.filter((r) => r.score);
+  scoredRows.sort((a, b) => sortValue(tonightSort, b) - sortValue(tonightSort, a) || b.site.value - a.site.value);
+  for (const r of [...scoredRows, ...rows.filter((x) => !x.score)]) {
+    const { spot, km } = r;
+    if (r.score) {
+      const view = spotView(r.score, species);
+      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, km, r.site), overview(spot, view, r.site, km, species));
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {
       list.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
     }
   }
-  // Everything else stays behind show-all (project rule: best 20 to 30 by default).
+  const scored = scoredRows.length;
+  const sort = el('select', { class: 'q-sort', 'aria-label': 'Sort spots by' }, ...SORTS.map(([k, label]) => el('option', { value: k }, label)));
+  sort.value = tonightSort;
+  sort.addEventListener('change', () => {
+    tonightSort = sort.value;
+    try { localStorage.setItem(SORT_KEY, tonightSort); } catch { /* private mode */ }
+    drawTonight();
+  });
+  const sortBar = el('label', { class: 'q-sortbar' }, el('span', {}, 'Sort by'), sort);
+// Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
   const rest = data.spots.filter((s) => !shown.has(s.id));
   const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${data.spots.length} spots`));
   const restList = el('ul', { class: 'spot-list' });
   for (const spot of rest) restList.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
   more.append(restList);
-  const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Chance of at least one night target in 2 hours. Tap a spot for the details. Potential, never a guarantee.';
+  const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
+    ...(scored ? [sortBar] : []),
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
     ...(rest.length ? [more] : [])
   );
@@ -635,7 +696,7 @@ async function start() {
     }
   }
   try {
-    if (dataDir() === 'data') scorer = createScorer(data);
+    if (dataDir() === 'data') scorer = createScorer(data, { starred: () => starred });
     mapCtl = mountMap(document.getElementById('map'), {
       spots: data.spots,
       scorer,
