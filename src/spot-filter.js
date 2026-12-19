@@ -12,6 +12,7 @@ export const DEFAULT_FILTER = Object.freeze({
   top: 10, // 10 | 20
   group: 'all', // all | snakes | frogs
   speciesId: null, // rank by one target species
+  newOnly: false, // hide spots he has already walked
   radiusKm: 30,
   origin: HOME
 });
@@ -20,6 +21,15 @@ const NIGHT_GROUPS = new Set(['frogs', 'snakes', 'geckos']);
 const GROUP_TAXON = { snakes: 'snake', frogs: 'frog' };
 // speciesId -> taxon (frog, snake, lizard, turtle), from species.json.
 let taxa = new Map();
+
+// Spot ids he has walked (his imported logs plus walks logged in the app).
+let walked = new Set();
+export function useWalked(ids = []) {
+  walked = new Set(ids);
+}
+export function isWalked(spot) {
+  return walked.has(spot.id);
+}
 
 /** Give the filter the species list, so Snakes or Frogs works at dusk too. */
 export function useSpecies(species = []) {
@@ -71,7 +81,7 @@ export function habitatScore(spot, time, speciesId = null, group = 'all') {
 export function candidates(spots, filter = DEFAULT_FILTER) {
   const f = { ...DEFAULT_FILTER, ...filter };
   return spots.filter((s) => matchesMode(s, f.mode) && (f.speciesId || matchesTime(s, f.time, f.group)) &&
-    matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && kmBetween(f.origin, s.location) <= f.radiusKm);
+    matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && !(f.newOnly && walked.has(s.id)) && kmBetween(f.origin, s.location) <= f.radiusKm);
 }
 
 /**

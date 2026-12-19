@@ -37,7 +37,7 @@ export const BASEMAPS = {
 };
 
 // Keep the ring clear of the floating toggles and the sheet.
-const FIT = { paddingTopLeft: [8, 130], paddingBottomRight: [8, 230] };
+const FIT = { paddingTopLeft: [8, 90], paddingBottomRight: [8, 230] };
 function radiusBounds(f) {
   const dLat = f.radiusKm / 111.2;
   const dLng = f.radiusKm / (111.32 * Math.cos((f.origin.lat * Math.PI) / 180));

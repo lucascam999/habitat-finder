@@ -1,7 +1,8 @@
 import { loadAll, dataDir } from './load.js';
 import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies } from './spot-filter.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked } from './spot-filter.js';
+import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
@@ -267,7 +268,7 @@ function startPanel() {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', { class: 'target-head' },
@@ -399,6 +400,14 @@ function targetPanel(data) {
   document.body.append(panel);
 }
 
+// Spots already walked: imported logs plus walks logged on this phone.
+function refreshWalked(data) {
+  const phone = readStore(globalThis.localStorage, LOGS_KEY, []);
+  const ids = [...(data['walk-logs'] || []), ...(Array.isArray(phone) ? phone : [])].map((l) => l?.spotId).filter(Boolean);
+  useWalked(ids);
+  return new Set(ids).size;
+}
+
 // Fill the map tile with the tapped zone, or the default text when nothing is tapped.
 function showZone(info, data) {
   const box = document.getElementById('map-info');
@@ -408,13 +417,15 @@ function showZone(info, data) {
     const f = currentFilter;
     const list = el('ol', { class: 'picked' });
     for (const p of picked.slice(0, 3)) {
-      const li = el('li', { 'data-picked': p.spot.id }, el('button', { type: 'button', class: 'linkish' }, `${p.spot.name}, ${p.km} km`));
+      const li = el('li', { 'data-picked': p.spot.id }, el('b', { class: 'n', 'aria-hidden': 'true' }, String(p.rank)), el('button', { type: 'button', class: 'linkish' }, `${p.spot.name}, ${p.km} km`));
       li.querySelector('button').addEventListener('click', () => openSpot(p.spot.id));
       list.append(li);
     }
     box.replaceChildren(
       targetHead(f),
-      picked.length ? list : el('div', { class: 'meta' }, `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
+      picked.length ? list : el('div', { class: 'meta' }, f.newOnly
+        ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots only, or try a bigger radius.`
+        : `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
       el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ${rankingText}.`));
     return;
   }
@@ -483,7 +494,15 @@ const RENDERERS = {
     }
     const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
     target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
-    chips.append(target);
+    chips.prepend(target);
+    const fresh = el('button', { type: 'button', id: 'new-only', class: 'chip', 'aria-pressed': 'false', title: 'Hide spots you have already walked' }, 'New spots only');
+    fresh.addEventListener('click', () => {
+      const on = fresh.getAttribute('aria-pressed') !== 'true';
+      fresh.setAttribute('aria-pressed', String(on));
+      if (on) refreshWalked(data); // pick up walks logged since the page loaded
+      mapCtl?.setFilter({ newOnly: on });
+    });
+    chips.append(fresh);
     document.body.append(chips);
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
@@ -567,6 +586,7 @@ async function start() {
     const result = await loadAll();
     data = result.data;
     useSpecies(data.species);
+    refreshWalked(data);
     renderIssues(result.issues);
   } catch (err) {
     renderIssues([{ dataset: 'app', path: '$', message: err.message }]);

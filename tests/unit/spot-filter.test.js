@@ -68,3 +68,14 @@ test('Snakes / Frogs toggle keeps only that taxon, at night and at dusk', async 
     useSpecies([]);
   }
 });
+
+test('New spots only hides walked spots', async () => {
+  const { useWalked } = await import('../../src/spot-filter.js');
+  useWalked(['frog-walk']);
+  try {
+    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: true })), ['gecko-walk-hard']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: false })), ['frog-walk', 'gecko-walk-hard']);
+  } finally {
+    useWalked([]);
+  }
+});

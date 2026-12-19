@@ -152,6 +152,19 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
 });
 
+test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'x', date: '2026-01-01', spotId: 'test-gully-walk' }])));
+  await openMap(page, '?data=tests/fixtures/good');
+  const box = page.locator('#map');
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await page.locator('#new-only').click();
+  await expect(page.locator('#new-only')).toHaveAttribute('aria-pressed', 'true');
+  await expect(box).toHaveAttribute('data-spot-count', '0');
+  await expect(page.locator('#map-info')).toContainText('you have walked them all');
+  await page.locator('#new-only').click();
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+});
+
 test('map: search a place to start from', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (route) => route.fulfill({
     contentType: 'application/json',
