@@ -376,3 +376,10 @@ body[data-view="spot"] .topbar { display: none; }
 .q-item[open] > summary .q-groups { display: none; }
 .q-body .label { margin-top: 12px; }
 .q-km { font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+
+/* Stop kinds: water stops blue, rock stops sandstone, notes plain. */
+.sd-pin.k-crossing, .sd-pin.k-road-crossing, .sd-pin.k-waterfall, .sd-pin.k-creekside,
+.hf-pin.k-crossing span, .hf-pin.k-road-crossing span, .hf-pin.k-waterfall span, .hf-pin.k-creekside span { color: #8ec5e8; border-color: #8ec5e8; }
+.sd-pin.k-rock, .hf-pin.k-rock span { color: #e3c26b; border-color: #e3c26b; }
+.sd-pin.k-note, .hf-pin.k-note span { color: var(--text); border-color: var(--muted); }
+.sd-look { font-size: 0.78rem; color: var(--accent); margin-top: 3px; }

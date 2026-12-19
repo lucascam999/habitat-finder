@@ -14,7 +14,7 @@ mapped public track or road, never a line drawn across the bush.
 Checks (the build fails on any of them):
 - every walking stretch off a public road lies on public bushland
   (data/habitat/bushland.json, which already excludes house lots) or the NPWS
-  estate (EDP/Estate layer), apart from short links of at most 120 m (footpaths, car park edges).
+  estate (EDP/Estate layer) or is zoned RE1, C1 or C2, apart from short links of at most 120 m (footpaths, car park edges).
 - the route starts within 250 m of the spot's parking point.
 Requires shapely 2.
 """
@@ -28,6 +28,9 @@ RECIPES, CACHE, OUT = sys.argv[1:4]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROADS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5'
 CONTOURS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Elevation_and_Depth_Theme/MapServer/2'
+WATER = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Water_Theme/MapServer'
+ZONING = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2'
+PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
 ESTATE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0'
 LAT0 = math.radians(-33.75)
 KX, KY = 111320 * math.cos(LAT0), 110574
@@ -127,6 +130,34 @@ def build_graph(feats, allowed):
 
 OSM_CLASS = {'path': 9, 'footway': 9, 'steps': 9, 'bridleway': 9, 'cycleway': 9, 'pedestrian': 9, 'track': 8,
              'residential': 6, 'unclassified': 6, 'living_street': 6, 'service': 7, 'tertiary': 4, 'secondary': 3, 'primary': 2}
+
+_zone_cache = {}
+def zone_at(lng, lat):
+    """Land zoning code at a point (NSW EPI primary planning layer)."""
+    key = (round(lng, 5), round(lat, 5))
+    if key in _zone_cache: return _zone_cache[key]
+    path = os.path.join(CACHE, 'zoning.json')
+    disk = json.load(open(path)) if os.path.exists(path) else {}
+    k = f'{key[0]},{key[1]}'
+    if k not in disk:
+        q = urllib.parse.urlencode({'geometry': k, 'geometryType': 'esriGeometryPoint', 'inSR': 4326, 'spatialRel': 'esriSpatialRelIntersects',
+                                    'outFields': 'SYM_CODE', 'returnGeometry': 'false', 'f': 'json'})
+        with urllib.request.urlopen(f'{ZONING}/query?{q}', timeout=60) as r:
+            feats = json.load(r).get('features', [])
+        disk[k] = feats[0]['attributes']['SYM_CODE'] if feats else None
+        json.dump(disk, open(path, 'w'))
+    _zone_cache[key] = disk[k]
+    return disk[k]
+
+def run_is_public(pieces):
+    """An off-bushland run still counts as public land when every 25 m of it
+    is zoned public recreation or conservation (RE1, C1, C2)."""
+    for seg in pieces:
+        n = max(1, int(seg.length // 25))
+        for i in range(n + 1):
+            x, y = ll(seg.interpolate(i / n, normalized=True).coords[0])
+            if zone_at(x, y) not in PUBLIC_ZONES: return False
+    return True
 
 def osm_features(path):
     """OSM ways as features shaped like the NSW ones. Skips anything private,
@@ -239,6 +270,109 @@ def tidy_name(base, kind):
     t = t.replace('Ku-Ring-Gai', 'Ku-ring-gai').replace('Kuring-Gai', 'Kuring-gai')
     return t[:2] + t[2].upper() + t[3:] if t.startswith('Mc') and len(t) > 2 else t
 
+STOP_TEXT = {
+    'crossing': ('Creek crossing{name}', 'wetland-creek',
+                 'Stop here. Torch off, listen a few minutes for calling frogs, then scan the banks, wet rock and pool edges. Crossings rise after rain: never cross a flooded creek.'),
+    'waterfall': ('Waterfall{name}', 'wetland-creek',
+                  'Plunge pools and wet rock faces: listen first, then scan the spray zone and pool edges. Slippery rock: stay on the track.'),
+    'creekside': ('Creekside stretch{name}', 'wetland-creek',
+                  'The track runs beside the creek here. Walk slowly, stop at pools and soaks to listen, and scan the leaf litter on the bank. Listen only at soaks; never dig or search them.'),
+    'road-crossing': ('Road over a creek{name}', 'wetland-creek',
+                      'Slow right down here. Frogs and snakes cross roads near water, most on warm nights after rain. Stop only in a signed car park, never on the road.'),
+    'rock': ('Rock walls and ledges', 'heath-rock',
+             'Steep sandstone beside the track (from the 2 m contours). Scan rock faces, crevices and overhang edges by headlamp for geckos and small snakes. Look only: never lift or flip rocks.'),
+}
+STOP_RANK = {'road-crossing': 0, 'crossing': 0, 'waterfall': 1, 'note': 2, 'creekside': 3, 'rock': 4}
+
+def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False):
+    """Microhabitat stops along a walking route, from mapped data only:
+    creek crossings (route meets a mapped watercourse), waterfalls (mapped
+    hydro points within 40 m), creekside stretches (100 m or more within 30 m
+    of a watercourse) and rock walls (12 m or more of height inside 25 m of
+    the track, which on Sydney sandstone means cliff lines and ledges)."""
+    L = line.length
+    found = []
+    for c in creeks:
+        inter = line.intersection(c['geom'])
+        if inter.is_empty: continue
+        for pt in getattr(inter, 'geoms', [inter]):
+            if pt.geom_type == 'Point': found.append(('road-crossing' if cruise else 'crossing', line.project(pt), c['name']))
+    if cruise:
+        found.sort(key=lambda x: x[1])
+        kept = []
+        for k, d, name in found:
+            if all(abs(d - kd) >= 300 for _, kd, _ in kept): kept.append((k, d, name))
+        found = kept[:max_stops]
+        return [{'kind': k, 'd': d, 'title': STOP_TEXT[k][0].format(name=f': {name}' if name else ''), 'habitat': STOP_TEXT[k][1], 'text': STOP_TEXT[k][2]} for k, d, name in found]
+    for f in falls:
+        if line.distance(f['geom']) <= 40: found.append(('waterfall', line.project(f['geom']), f['name']))
+    # creekside runs, sampled every 20 m
+    run_start, run_name = None, ''
+    d = 0.0
+    while d <= L + 20:
+        near = None
+        if d <= L:
+            pt = line.interpolate(d)
+            for c in creeks:
+                if c['geom'].distance(pt) <= 30: near = c; break
+        if near is not None and run_start is None: run_start, run_name = d, near['name']
+        if near is None and run_start is not None:
+            if d - run_start >= 100: found.append(('creekside', (run_start + d) / 2, run_name))
+            run_start = None
+        d += 20
+    # rock walls: height range of contours within 25 m of a sample point
+    d, last_rock = 0.0, -1e9
+    while d <= L:
+        pt = line.interpolate(d)
+        circle = pt.buffer(25)
+        zs = [contours[i]['z'] for i in ctree.query(circle) if contours[i]['geom'].intersects(circle)]
+        if zs and max(zs) - min(zs) >= 12 and d - last_rock > 150:
+            found.append(('rock', d, '')); last_rock = d
+        d += 20
+    # one stop per 120 m, most useful kind wins
+    found.sort(key=lambda x: (STOP_RANK[x[0]], x[1]))
+    kept = []
+    for k, d, name in found:
+        if all(abs(d - kd) >= 120 for _, kd, _ in kept): kept.append((k, d, name))
+    kept = sorted(sorted(kept, key=lambda x: STOP_RANK[x[0]])[:max_stops], key=lambda x: x[1])
+    out = []
+    for k, d, name in kept:
+        title, habitat, text = STOP_TEXT[k]
+        out.append({'kind': k, 'd': d, 'title': title.format(name=f': {name}' if name else ''), 'habitat': habitat, 'text': text})
+    return out
+
+LIKE_W = {'likely': 3, 'possible': 2, 'occasional': 1}
+
+def habitat_weights(spot):
+    """How much each habitat zone is worth for this spot's night targets
+    (likely 3, possible 2, occasional 1; dusk targets do not count). A
+    judgement call for ranking track stretches, not a probability."""
+    w = {}
+    for z in spot['zones']:
+        for t in z['targets']:
+            if t['group'] == 'dusk': continue
+            w[z['habitat']] = w.get(z['habitat'], 0) + LIKE_W[t['likelihood']]
+    top = max(w.values()) if w else 1
+    return {k: v / top for k, v in w.items()}
+
+def best_habitat_end(g, start, budget, edge_value):
+    """Out-and-back end point within budget metres of start whose path collects
+    the most habitat value. Shortest-path tree from the start, so the route is
+    the direct way there along mapped tracks."""
+    dist, score, pq = {start: 0.0}, {start: 0.0}, [(0.0, start)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]: continue
+        for v, e, _ in g.adj[u]:
+            val = edge_value(e)
+            if val is None: continue
+            nd = d + e['len']
+            if nd > budget: continue
+            if nd < dist.get(v, 1e18):
+                dist[v] = nd; score[v] = score[u] + val * e['len']; heapq.heappush(pq, (nd, v))
+    best = max(score, key=lambda n: score[n])
+    return best, score[best], dist[best]
+
 def main():
     recipes = json.load(open(RECIPES))
     spots = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data/spots.json')))['spots']}
@@ -267,6 +401,11 @@ def main():
         contours = [{'z': f['properties']['elevation'], 'geom': LineString([m(c) for c in line])}
                     for f in cont['features'] for line in lines_of(f) if len(line) > 1]
         ctree = STRtree([c['geom'] for c in contours])
+        hl = query(WATER + '/5', bbox, 'classsubtype=1', 'hydroname,hydronametype,perenniality', f'hydroline_{key}.json')
+        creeks = [{'name': tidy_name(f['properties']['hydroname'], f['properties'].get('hydronametype')) if f['properties'].get('hydroname') else '',
+                   'geom': LineString([m(c) for c in line])} for f in hl['features'] for line in lines_of(f) if len(line) > 1]
+        hp = query(WATER + '/1', bbox, 'ancillaryhydrotype=6', 'generalname,ancillaryhydrotype', f'falls_{key}.json')
+        falls = [{'name': (f['properties'].get('generalname') or '').title(), 'geom': Point(m(f['geometry']['coordinates']))} for f in hp['features'] if f['geometry']]
         # habitat zones touching the bbox, for the habitat mix along the route
         from shapely.geometry import box as _box
         bush_local = bush_m.intersection(_box(lo * KX, la * KY, hi * KX, ha * KY))
@@ -286,122 +425,181 @@ def main():
             bush_local = unary_union([bush_local] + [pg.buffer(5) for _, pg in parks])
         park = m((spot['parking']['lng'], spot['parking']['lat']))
         options, used = [], set()
-        for o in r['options']:
-            allowed = {9, 8, 6, 7, 11, 2, 3, 4, 5} if o['mode'] == 'walk' else {1, 2, 3, 4, 5, 6, 7, 11}
-            src = o.get('source', 'osm' if osm else 'nsw')
-            if src == 'osm' and not osm: raise SystemExit(f"{r['spotId']}/{o['id']}: no OSM cache, run the fetch job")
-            g = build_graph((osm if src == 'osm' else roads)['features'], allowed)
-            used.add(src)
-            g.walk = o['mode'] == 'walk'
-            wps = [m(w) for w in o['waypoints']]
-            ids = []
-            for w in wps:
-                n, d = nearest(g, w)
-                if d > (120 if not ids else 60): raise SystemExit(f"{r['spotId']}/{o['id']}: waypoint {ll(w)} is {d:.0f} m from any mapped track")
-                ids.append(n)
-            legs = []
-            for a, b in zip(ids, ids[1:]): legs += dijkstra(g, a, b)
-            pts, parts = stitch(legs)
-            line = LineString(pts)
-            if o.get('cutAtM'):  # turn-back point part way along a longer track
-                line = substring(line, 0, o['cutAtM'])
-                pts = list(line.coords)
-            one_way = line.length
-            start_gap = math.dist(pts[0], park) if not o.get('parking') else math.dist(pts[0], m((o['parking']['lng'], o['parking']['lat'])))
-            if o['mode'] == 'walk' and start_gap > 250: raise SystemExit(f"{r['spotId']}/{o['id']}: route starts {start_gap:.0f} m from parking")
-            # public land check for walking stretches
-            off = 0.0
-            busy = sum(e['len'] for e in parts if e['props'].get('functionhierarchy') in (2, 3, 4, 5))
-            if o['mode'] == 'walk' and busy > 300:
-                raise SystemExit(f"{r['spotId']}/{o['id']}: {busy:.0f} m of the walk is along a main road")
-            if o['mode'] == 'walk':
-                # Runs of consecutive track pieces off public bushland. A run
-                # ends at a public road or when the track is back on bushland.
-                run, run_at = 0.0, None
+        auto = []
+        main_opt = next((o for o in r['options'] if o['mode'] == 'walk' and o['pick'] == 'main'), None)
+        if main_opt and not any(o['pick'] == 'habitat' for o in r['options']) and not r.get('noBestHabitat'):
+            weights = habitat_weights(spot)
+            gb = build_graph(roads['features'], {9, 8, 6, 7, 11})
+            from shapely.geometry import box as _b2
+            ev_cache = {}
+            def edge_value(e):
+                k = id(e)
+                if k in ev_cache: return ev_cache[k]
+                fh = e['props'].get('functionhierarchy')
+                seg = LineString(e['pts'])
+                val = 0.0
+                if fh in (8, 9):
+                    if seg.difference(bush_local).length > 0.5 * e['len']:
+                        val = 0.0  # off public land: worth nothing (and the run check limits it to short links)
+                    else:
+                        mid = seg.interpolate(0.5, normalized=True)
+                        for i in ztree.query(mid.buffer(10)):
+                            if zpolys[i][0].distance(mid) <= 10: val = weights.get(zpolys[i][1], 0.0); break
+                        if any(c['geom'].distance(mid) <= 30 for c in creeks): val = (val or 0.0) + 0.5
+                        for name, pg in parks:
+                            if pg.contains(mid):
+                                rec = next((a for a in access if a['name'].lower().startswith(name.lower().replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                                if rec is None or not rec['nightWalkInLegal']: val = None
+                                break
+                ev_cache[k] = val
+                return val
+            s0, _ = nearest(gb, m(main_opt['waypoints'][0]))
+            budget = r.get('bestHabitatBudgetM', 1500)
+            end, sc, dd = best_habitat_end(gb, s0, budget, edge_value)
+            print(f"{r['spotId']}: best-habitat end {dd:.0f} m, score {sc:.0f}, start snap {_:.0f} m")
+            if dd > 300:
+                auto.append({'id': 'best-habitat', 'label': 'Best habitat', 'mode': 'walk', 'pick': 'habitat', 'auto': True,
+                             'waypoints': [main_opt['waypoints'][0], list(ll(gb.xy[end]))],
+                             'summary': f'Built for herping: the stretch of mapped track within {budget / 1000:g} km of the start that passes the most habitat suited to this spot\'s night targets, there and back.'})
+        def build_option(o):
+                allowed = {9, 8, 6, 7, 11, 2, 3, 4, 5} if o['mode'] == 'walk' else {1, 2, 3, 4, 5, 6, 7, 11}
+                src = o.get('source', 'nsw')
+                if src == 'osm' and not osm: raise SystemExit(f"{r['spotId']}/{o['id']}: no OSM cache, run the fetch job")
+                g = build_graph((osm if src == 'osm' else roads)['features'], allowed)
+                used.add(src)
+                g.walk = o['mode'] == 'walk'
+                wps = [m(w) for w in o['waypoints']]
+                ids = []
+                for w in wps:
+                    n, d = nearest(g, w)
+                    if d > (120 if not ids else 60): raise SystemExit(f"{r['spotId']}/{o['id']}: waypoint {ll(w)} is {d:.0f} m from any mapped track")
+                    ids.append(n)
+                legs = []
+                for a, b in zip(ids, ids[1:]): legs += dijkstra(g, a, b)
+                pts, parts = stitch(legs)
+                line = LineString(pts)
+                if o.get('cutAtM'):  # turn-back point part way along a longer track
+                    line = substring(line, 0, o['cutAtM'])
+                    pts = list(line.coords)
+                one_way = line.length
+                start_gap = math.dist(pts[0], park) if not o.get('parking') else math.dist(pts[0], m((o['parking']['lng'], o['parking']['lat'])))
+                if o['mode'] == 'walk' and start_gap > 250: raise SystemExit(f"{r['spotId']}/{o['id']}: route starts {start_gap:.0f} m from parking")
+                # public land check for walking stretches
+                off = 0.0
+                busy = sum(e['len'] for e in parts if e['props'].get('functionhierarchy') in (2, 3, 4, 5))
+                if o['mode'] == 'walk' and busy > 300:
+                    raise SystemExit(f"{r['spotId']}/{o['id']}: {busy:.0f} m of the walk is along a main road")
+                if o['mode'] == 'walk':
+                    # Runs of consecutive track pieces off public bushland. A run
+                    # ends at a public road or when the track is back on bushland.
+                    run, run_at = 0.0, None
+                    for e in parts:
+                        fh = e['props'].get('functionhierarchy')
+                        if fh in (2, 3, 4, 5, 6, 7, 11):  # public road or laneway: verge and footpath
+                            run = 0.0; continue
+                        seg = LineString(e['pts'])
+                        outside = seg.difference(bush_local).length
+                        off += outside
+                        if outside < 0.5:
+                            run = 0.0; continue
+                        if run == 0.0: run_pieces = []
+                        run += outside; run_at = run_at if run > outside else seg.coords[0]
+                        run_pieces.append(seg)
+                        if run > LINK_MAX_M and not o.get('allowOffBushland') and not run_is_public(run_pieces):
+                            raise SystemExit(f"{r['spotId']}/{o['id']}: {run:.0f} m of {CLASS.get(fh, fh)} in a row lies off public bushland, from {ll(run_at)}")
+                crossed = []
+                for name, pg in parks:
+                    inside = line.intersection(pg).length
+                    if inside < 30: continue
+                    crossed.append(name)
+                    rec = next((a for a in access if a['name'].lower().startswith(name.lower().replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                    if rec is None:
+                        raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
+                    legal = rec['nightWalkInLegal'] if o['mode'] == 'walk' else rec['roadCruiseLegal']
+                    if not legal:
+                        raise SystemExit(f"{r['spotId']}/{o['id']}: {inside:.0f} m inside {name}, closed to night {'walk-ins' if o['mode'] == 'walk' else 'cruising'} ({rec['id']})")
+                up, down, steep, profile, (zmin, zmax) = climb(line, [contours[i] for i in ctree.query(line)])
+                back = o.get('return', 'same-way')
+                if back == 'same-way':
+                    total_km = 2 * one_way / 1000; total_up = up + down
+                else:
+                    total_km = one_way / 1000; total_up = up
+                # habitat mix: sample every 20 m
+                mix, n, samples = {}, 0, []
+                d = 0.0
+                while d <= one_way:
+                    p = line.interpolate(d); n += 1
+                    hit = 'none'
+                    for i in ztree.query(p.buffer(10)):
+                        if zpolys[i][0].distance(p) <= 10: hit = zpolys[i][1]; break
+                    mix[hit] = mix.get(hit, 0) + 1
+                    samples.append((d, hit))
+                    d += 20
+                mix = {k: round(v * 100 / n) for k, v in sorted(mix.items(), key=lambda kv: -kv[1])}
+                surfaces = {}
                 for e in parts:
                     fh = e['props'].get('functionhierarchy')
-                    if fh in (2, 3, 4, 5, 6, 7, 11):  # public road or laneway: verge and footpath
-                        run = 0.0; continue
-                    seg = LineString(e['pts'])
-                    outside = seg.difference(bush_local).length
-                    off += outside
-                    if outside < 0.5:
-                        run = 0.0; continue
-                    run += outside; run_at = run_at if run > outside else seg.coords[0]
-                    if run > LINK_MAX_M and not o.get('allowOffBushland'):
-                        raise SystemExit(f"{r['spotId']}/{o['id']}: {run:.0f} m of {CLASS.get(fh, fh)} in a row lies off public bushland, from {ll(run_at)}")
-            crossed = []
-            for name, pg in parks:
-                inside = line.intersection(pg).length
-                if inside < 30: continue
-                crossed.append(name)
-                rec = next((a for a in access if a['name'].lower().startswith(name.lower().replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
-                if rec is None:
-                    raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
-                legal = rec['nightWalkInLegal'] if o['mode'] == 'walk' else rec['roadCruiseLegal']
-                if not legal:
-                    raise SystemExit(f"{r['spotId']}/{o['id']}: {inside:.0f} m inside {name}, closed to night {'walk-ins' if o['mode'] == 'walk' else 'cruising'} ({rec['id']})")
-            up, down, steep, profile, (zmin, zmax) = climb(line, [contours[i] for i in ctree.query(line)])
-            back = o.get('return', 'same-way')
-            if back == 'same-way':
-                total_km = 2 * one_way / 1000; total_up = up + down
-            else:
-                total_km = one_way / 1000; total_up = up
-            # habitat mix: sample every 20 m
-            mix, n, samples = {}, 0, []
-            d = 0.0
-            while d <= one_way:
-                p = line.interpolate(d); n += 1
-                hit = 'none'
-                for i in ztree.query(p.buffer(10)):
-                    if zpolys[i][0].distance(p) <= 10: hit = zpolys[i][1]; break
-                mix[hit] = mix.get(hit, 0) + 1
-                samples.append((d, hit))
-                d += 20
-            mix = {k: round(v * 100 / n) for k, v in sorted(mix.items(), key=lambda kv: -kv[1])}
-            surfaces = {}
-            for e in parts:
-                fh = e['props'].get('functionhierarchy')
-                label = CLASS.get(fh, 'road') if o['mode'] == 'walk' else SURFACE.get(e['props'].get('surface'), 'unknown') + ' road'
-                surfaces[label] = surfaces.get(label, 0) + e['len']
-            surf = {k: round(v * 100 / one_way) for k, v in sorted(surfaces.items(), key=lambda kv: -kv[1])}
-            level = difficulty(total_km, total_up, steep, surf) if o['mode'] == 'walk' else 'easy'
-            names = []
-            for e in parts:
-                nm = e['props'].get('roadnamebase')
-                if nm:
-                    full = nm if e['props'].get('osm') else tidy_name(nm, e['props'].get('roadnametype'))
-                    if full not in names: names.append(full)
-            coords = [[round(c[1], 5), round(c[0], 5)] for c in (ll(p) for p in line.simplify(3).coords)]
-            opt = {
-                'id': o['id'], 'label': o['label'], 'mode': o['mode'], 'pick': o.get('pick', 'main'),
-                'summary': o['summary'], 'return': back,
-                'lengthKm': round(total_km, 1), 'climbM': total_up, 'steepestPct': steep,
-                'heightRangeM': [zmin, zmax] if zmin is not None else None,
-                'level': level, 'surface': surf, 'habitatMix': mix,
-                'mappedNames': names, 'parks': crossed, 'path': coords,
-                'profile': [[dd, z] for dd, z in profile][:400]
-            }
-            if o.get('parking'): opt['parking'] = o['parking']
-            if o.get('nearbySpotId'): opt['nearbySpotId'] = o['nearbySpotId']
-            if o.get('stops'):
-                opt['stops'] = []
-                for i, st in enumerate(o['stops']):
+                    label = CLASS.get(fh, 'road') if o['mode'] == 'walk' else SURFACE.get(e['props'].get('surface'), 'unknown') + ' road'
+                    surfaces[label] = surfaces.get(label, 0) + e['len']
+                surf = {k: round(v * 100 / one_way) for k, v in sorted(surfaces.items(), key=lambda kv: -kv[1])}
+                level = difficulty(total_km, total_up, steep, surf) if o['mode'] == 'walk' else 'easy'
+                names = []
+                for e in parts:
+                    nm = e['props'].get('roadnamebase')
+                    if nm:
+                        full = nm if e['props'].get('osm') else tidy_name(nm, e['props'].get('roadnametype'))
+                        if full not in names: names.append(full)
+                coords = [[round(c[1], 5), round(c[0], 5)] for c in (ll(p) for p in line.simplify(3).coords)]
+                opt = {
+                    'id': o['id'], 'label': o['label'], 'mode': o['mode'], 'pick': o.get('pick', 'main'),
+                    'summary': o['summary'], 'return': back,
+                    'lengthKm': round(total_km, 1), 'climbM': total_up, 'steepestPct': steep,
+                    'heightRangeM': [zmin, zmax] if zmin is not None else None,
+                    'level': level, 'surface': surf, 'habitatMix': mix,
+                    'mappedNames': names, 'parks': crossed, 'path': coords,
+                    'profile': [[dd, z] for dd, z in profile][:400]
+                }
+                if o.get('parking'): opt['parking'] = o['parking']
+                if o.get('nearbySpotId'): opt['nearbySpotId'] = o['nearbySpotId']
+                stops = []
+                stops = find_stops(line, creeks, falls, contours, ctree, cruise=o['mode'] == 'cruise')
+                for st in o.get('stops', []):  # hand-written notes, e.g. where to turn back
                     want = min(st['atM'], one_way) if 'atM' in st else st['atFrac'] * one_way
-                    # Move the stop to the nearest point (within 30% of the
-                    # route) that the habitat map puts in the stop's zone.
-                    fits = [sd for sd, z in samples if z == st['habitat'] and abs(sd - want) <= 0.3 * one_way]
-                    if fits: want = min(fits, key=lambda sd: abs(sd - want))
-                    p = line.interpolate(want)
-                    lat_lng = ll(p.coords[0])
-                    opt['stops'].append({'n': i + 1, 'title': st['title'], 'at': [round(lat_lng[1], 5), round(lat_lng[0], 5)], 'habitat': st['habitat'], 'text': st['text']})
-            options.append(opt)
-            print(f"{r['spotId']}/{o['id']}: {names} main-road {busy:.0f} m, {opt['lengthKm']} km, climb {total_up} m, steepest {steep}%, {level}, mix {mix}, off-bushland links {off:.0f} m")
+                    stops.append({'kind': 'note', 'd': want, 'title': st['title'], 'habitat': st['habitat'], 'text': st['text']})
+                if o['mode'] == 'walk' and not [s for s in stops if s['kind'] != 'note'] and samples:
+                    # No mapped water or rock: one stop in the middle, in whatever
+                    # habitat the map shows there.
+                    zd = min(samples, key=lambda x: abs(x[0] - one_way / 2))
+                    z = zd[1] if zd[1] != 'none' else 'woodland-ridge'
+                    znames = {'wet-forest-gully': 'Wet forest', 'woodland-ridge': 'Woodland on the ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland'}
+                    stops.append({'kind': 'habitat', 'd': zd[0], 'title': znames[z], 'habitat': z,
+                                  'text': 'No creek or rock wall is mapped on this stretch. Walk the track edges slowly for snakes crossing, and scan any rock outcrops and fallen timber by headlamp without moving them.'})
+                stops.sort(key=lambda s: s['d'])
+                if stops:
+                    opt['stops'] = []
+                    for i, st in enumerate(stops):
+                        lat_lng = ll(line.interpolate(st['d']).coords[0])
+                        opt['stops'].append({'n': i + 1, 'kind': st['kind'], 'title': st['title'], 'at': [round(lat_lng[1], 5), round(lat_lng[0], 5)], 'habitat': st['habitat'], 'text': st['text']})
+                print(f"{r['spotId']}/{o['id']}: stops {[s['kind'] for s in opt.get('stops', [])]} main-road {busy:.0f} m, {opt['lengthKm']} km, climb {total_up} m, steepest {steep}%, {level}, mix {mix}, off-bushland links {off:.0f} m")
+                return opt
+        for o in r['options'] + auto:
+            if o.get('auto'):
+                try:
+                    opt = build_option(o)
+                except SystemExit as err:
+                    print(f"{r['spotId']}/{o['id']}: skipped ({err})"); continue
+                same = next((x for x in options if x['path'] == opt['path']), None)
+                if same:
+                    print(f"{r['spotId']}/{o['id']}: same as {same['id']}, skipped"); continue
+                options.append(opt); continue
+            options.append(build_option(o))
+
         sources = []
         if 'osm' in used:
-            sources.append({'url': 'https://www.openstreetmap.org/copyright', 'title': f"OpenStreetMap contributors, ODbL: tracks and roads (fetched {osm['fetched']}). Private, informal and closed ways excluded.", 'checked': osm['fetched']})
+            sources.append({'url': 'https://www.openstreetmap.org/copyright', 'title': f"OpenStreetMap contributors, ODbL, via {osm['osmBase']}: tracks and roads. Ways closed to walkers excluded.", 'checked': osm['fetched']})
         if 'nsw' in used:
             sources.append({'url': ROADS, 'title': 'NSW Spatial Services, NSW Transport Theme: Road Segment (paths, fire trails, roads). CC BY.', 'checked': TODAY})
+        sources.append({'url': WATER, 'title': 'NSW Spatial Services, Water Theme: watercourses and waterfalls (creek crossing and creekside stops). CC BY.', 'checked': TODAY})
         sources.append({'url': CONTOURS, 'title': 'NSW Spatial Services, Elevation and Depth Theme: 2 m contours (climb and descent). CC BY.', 'checked': TODAY})
         out.append({'id': r['spotId'], 'options': options, 'sources': sources})
     for sid, why in recipes.get('notMapped', {}).items():

@@ -21,7 +21,8 @@
         "title",
         "at",
         "habitat",
-        "text"
+        "text",
+        "kind"
       ],
       "additionalProperties": false,
       "properties": {
@@ -47,6 +48,18 @@
         "text": {
           "type": "string",
           "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "crossing",
+            "road-crossing",
+            "waterfall",
+            "creekside",
+            "rock",
+            "habitat",
+            "note"
+          ],
+          "description": "crossing, waterfall and creekside come from NSW watercourses; rock from steep 2 m contours beside the track; note is hand-written."
         }
       }
     },
@@ -88,7 +101,8 @@
             "main",
             "short",
             "long",
-            "flat"
+            "flat",
+            "habitat"
           ]
         },
         "summary": {
