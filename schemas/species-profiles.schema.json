@@ -1,29 +1,229 @@
 {
   "$id": "species-profiles",
   "title": "Species profile",
-  "description": "Sourced natural history for one species in data/species.json (id matches). Feeds per-species season scoring and the Intel tab. Grows field by field, schema first.",
-  "file": { "key": "profiles" },
+  "description": "Sourced overview for one species in data/species.json (id matches): when, where and how to find it, its weather triggers, ID and ethics. Feeds per-species scoring and the Intel tab. Claims without a species-specific source say so and fall back to group evidence.",
+  "file": {
+    "key": "profiles"
+  },
   "$defs": {
     "record": {
       "type": "object",
-      "required": ["id", "sources"],
+      "required": [
+        "id",
+        "sources"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
         "callingRecordsByMonth": {
           "description": "Frogs only. Count of calling records in each month, January first, as printed in the source. Raw counts, not a probability.",
           "type": "object",
-          "required": ["counts", "region", "evidence"],
+          "required": [
+            "counts",
+            "region",
+            "evidence"
+          ],
           "additionalProperties": false,
           "properties": {
-            "counts": { "type": "array", "minItems": 12, "maxItems": 12, "items": { "type": "integer", "minimum": 0 } },
-            "region": { "type": "string", "minLength": 1 },
-            "evidence": { "$ref": "#/$defs/id" }
+            "counts": {
+              "type": "array",
+              "minItems": 12,
+              "maxItems": 12,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "$ref": "#/$defs/id"
+            }
           }
         },
-        "notes": { "type": "string" },
-        "sources": { "$ref": "#/$defs/sources" }
+        "notes": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "peakMonths": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/month"
+              }
+            },
+            "timeOfDay": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "triggers": {
+          "description": "Species-specific weather and activity triggers. basis says whether they come from a source on this species or fall back to group evidence.",
+          "type": "object",
+          "required": [
+            "text",
+            "basis"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "enum": [
+                "species",
+                "related-species",
+                "group"
+              ]
+            },
+            "minTempC": {
+              "type": "number"
+            },
+            "rain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "humidity": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "where": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "microhabitat": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zones": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "wet-forest-gully",
+                  "woodland-ridge",
+                  "heath-rock",
+                  "wetland-creek"
+                ]
+              }
+            }
+          }
+        },
+        "how": {
+          "type": "object",
+          "required": [
+            "methods",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "methods": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "spotlight-walk",
+                  "listen",
+                  "road-cruise",
+                  "rock-wall",
+                  "creek-search",
+                  "dusk-scan",
+                  "not-a-field-target"
+                ]
+              }
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "call": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identification": {
+          "type": "object",
+          "required": [
+            "features"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "features": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lookAlikes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "howToTell"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "howToTell": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "diet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conservation": {
+          "type": "string",
+          "minLength": 1
+        }
       }
+    },
+    "month": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
     }
   }
 }
