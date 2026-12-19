@@ -3716,6 +3716,489 @@
           }
         ]
       }
+    },
+    {
+      "id": "frog-hollow-wahroonga-reserve",
+      "name": "Frog Hollow Fire Trail, Frasers Brook (North Wahroonga)",
+      "subareaId": "cowan-creek-headwaters",
+      "location": {
+        "lat": -33.7005,
+        "lng": 151.1295,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "End of Lister Street, North Wahroonga (street)",
+        "lat": -33.7041,
+        "lng": 151.1276,
+        "note": "Fire trail gate at the end of the street. Residential street: park legally and quietly, never across the gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "krg-council-bushland",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Frog Hollow Fire Trail to the Gibberagong Track",
+        "source": {
+          "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/grosvenor-street-to-gwydir-avenue-track-brochure.pdf",
+          "title": "Ku-ring-gai Council: Grosvenor Street to Gwydir Avenue Track brochure (Lister Street is a marked entry point; fire trails and Gibberagong track link; 6.5 km one way, moderate)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Ku-ring-gai Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Frog Hollow Fire Trail and Frasers Brook valley are outside Ku-ring-gai Chase NP (council land); the KCNP boundary is about 500 m north",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.7&lng=151.129&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.0,
+        "allTime": 96,
+        "last90Days": 11,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Frasers Brook crossing and creek flats",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone fire trail and ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.2,
+        "ascentM": null,
+        "surface": "Unsealed fire trail, steady descent to Frasers Brook and a climb back out"
+      },
+      "howTo": [
+        "Park at the end of Lister Street and walk in on the Frog Hollow Fire Trail.",
+        "Stop at the Frasers Brook crossing (about 0.5 km in) and listen for a few minutes before using a torch.",
+        "Carry on along the fire trail north to the Gibberagong Track junction near the national park boundary, then return the same way.",
+        "Stay on the fire trail at night. Skip the Peninsula Track and the Cliff Oval track: both have cliff edges, and the side tracks are informal and poorly signed."
+      ],
+      "hazards": [
+        "Cliff edges at Cliff Oval and on the Peninsula Track ridge: keep to the fire trail",
+        "Sewage overflow warning sign at Frasers Brook: keep hands out of the water",
+        "Many informal unmarked side tracks: carry a downloaded map"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/grosvenor-street-to-gwydir-avenue-track-brochure.pdf",
+            "title": "Ku-ring-gai Council: Grosvenor Street to Gwydir Avenue Track brochure (Lister Street is a marked entry point; fire trails and Gibberagong track link; 6.5 km one way, moderate)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://hikingtheworld.blog/2020/04/23/frog-hollow-circuit-wahroonga-reserve/",
+            "title": "Hiking the World: Frog Hollow circuit, Wahroonga Reserve (starts at the end of Lister Street on the Frog Hollow Fire Trail; service trail crosses Frasers Brook about 0.5 km in; sewage overflow sign; cliff at Cliff Oval and a sheer drop on the Peninsula Track; many informal tracks)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Frog Hollow Fire Trail and Frasers Brook valley are outside Ku-ring-gai Chase NP (council land); the KCNP boundary is about 500 m north",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.7&lng=151.129&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "twin-creeks-browns-field",
+      "name": "Twin Creeks and Browns Field (Wahroonga)",
+      "subareaId": "lane-cove-headwaters",
+      "location": {
+        "lat": -33.738,
+        "lng": 151.11,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Campbell Drive near Browns Field, Wahroonga (street)",
+        "lat": -33.7352,
+        "lng": 151.1092,
+        "note": "Park on the street, not in any gated car park. Residential street: park legally and quietly."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "krg-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Twin Creeks and Browns Field Track",
+        "source": {
+          "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Twin-Creeks-and-Browns-Field-Track",
+          "title": "Ku-ring-gai Council: Twin Creeks and Browns Field Track (Campbell Drive via Twin Creeks to Mitchell Crescent, Wahroonga; 4 km return, moderate, steep rough sections and steps; rainforest along the creek, then tall eucalypt forest)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Ku-ring-gai Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Twin Creeks Reserve and Browns Field are outside the NPWS estate; Lane Cove NP is about 1 km west",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.738&lng=151.11&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 800 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 0.8,
+        "allTime": 38,
+        "last90Days": 3,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Rainforest creek line below Browns Field",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Creek crossings and pools",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Blackbutt slopes and Howson fire trail ridge",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4,
+        "ascentM": null,
+        "surface": "Narrow creek track with steps and creek crossings, then fire trail (KRG: 4 km return, moderate)"
+      },
+      "howTo": [
+        "Park on Campbell Drive and start at Browns Field.",
+        "Follow the creek track downstream, stopping at each pool and crossing to listen for frogs.",
+        "Scan sandstone faces and fallen timber edges by headlamp for Broad-tailed Geckos. Look, never touch or lift.",
+        "Return the way you came, or loop up to Mitchell Crescent and the Howson fire trail. The track is not signposted: carry a downloaded map."
+      ],
+      "hazards": [
+        "Creek crossings and slippery ground after rain",
+        "Steep, rough sections and steps (KRG)",
+        "Track not signposted"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Twin-Creeks-and-Browns-Field-Track",
+            "title": "Ku-ring-gai Council: Twin Creeks and Browns Field Track (Campbell Drive via Twin Creeks to Mitchell Crescent, Wahroonga; 4 km return, moderate, steep rough sections and steps; rainforest along the creek, then tall eucalypt forest)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/twin-creeks-and-browns-field-track-brochure.pdf",
+            "title": "Ku-ring-gai Council: Twin Creeks and Browns Field Track brochure (Campbell Drive to Mitchell Crescent; Browns Field in a volcanic diatreme; Lane Cove catchment)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://escapeandexplore.com.au/tracks-trails/kuringais-last-subtropical-forest/",
+            "title": "Escape and Explore: Ku-ring-gai's last subtropical forest (starts at Browns Field at the bottom of Campbell Drive; creek track, creek crossings, fire trail through Twin Creeks Reserve to Howson Oval; not signposted)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Twin Creeks Reserve and Browns Field are outside the NPWS estate; Lane Cove NP is about 1 km west",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.738&lng=151.11&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 800 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "callicoma-walk-cherrybrook",
+      "name": "Callicoma Walk to Berowra Creek (Cherrybrook)",
+      "subareaId": "berowra-valley-hornsby",
+      "location": {
+        "lat": -33.7205,
+        "lng": 151.051,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Shepherds Drive at the Lakes of Cherrybrook (street)",
+        "lat": -33.7212,
+        "lng": 151.0448,
+        "note": "Park on Shepherds Drive, not in any gated car park. Track starts at the Lakes of Cherrybrook."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "hornsby-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Callicoma Walk (Blackwattle, Callicoma and Pecan tracks)",
+        "source": {
+          "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/HSC01849-Self-Guided-Maps_Callicoma_FA.pdf",
+          "title": "Hornsby Shire Council: Callicoma Walk self-guided map (start points at Francis Greenway/Macquarie Dr and Shepherds/Macquarie Dr at the Lakes of Cherrybrook; Nyrippin Creek crossing, Coachwood Grotto, sandstone overhangs, Berowra Creek confluence; no hours listed)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Hornsby Shire Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the Blackwattle track from the Lakes of Cherrybrook is outside the NPWS estate (Hornsby council land); the Callicoma and Pecan tracks to Berowra Creek are in Berowra Valley NP, which is always open; no Berowra Valley Regional Park land on this route",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.7205&lng=151.051&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 800 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 0.8,
+        "allTime": 277,
+        "last90Days": 16,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Coachwood Grotto and Blackbutt gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone overhangs and ridge",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Nyrippin Creek and the Berowra Creek confluence",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.6,
+        "ascentM": null,
+        "surface": "Bush track and fire trail down to Berowra Creek and back (full Callicoma loop 5.1 km, grade 3)"
+      },
+      "howTo": [
+        "Park on Shepherds Drive at the Lakes of Cherrybrook and take the Blackwattle track east into the bush.",
+        "Follow the Callicoma and Pecan tracks down to Berowra Creek, stopping at the overhangs to scan by headlamp. Look, never touch or lift.",
+        "At Berowra Creek, stand still and listen for frogs, then return the same way.",
+        "Do not walk on Total Fire Ban days (Hornsby Council)."
+      ],
+      "hazards": [
+        "Creek crossings and slippery, loose surfaces (Hornsby Council)",
+        "Fallen timber and sloping ground",
+        "Patchy mobile coverage: download the map first"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Callicoma-Walk",
+            "title": "Hornsby Shire Council: Callicoma Walk (start at Francis Greenway Dr and Macquarie Dr, Cherrybrook; 5.1 km, grade 3; creek crossings, slippery surfaces, no Total Fire Ban days)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/HSC01849-Self-Guided-Maps_Callicoma_FA.pdf",
+            "title": "Hornsby Shire Council: Callicoma Walk self-guided map (start points at Francis Greenway/Macquarie Dr and Shepherds/Macquarie Dr at the Lakes of Cherrybrook; Nyrippin Creek crossing, Coachwood Grotto, sandstone overhangs, Berowra Creek confluence; no hours listed)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.trailhiking.com.au/callicoma-loop",
+            "title": "Trail Hiking Australia: Callicoma Loop (start -33.7217, 151.0442 on Shepherds Drive at the Lakes of Cherrybrook)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the Blackwattle track from the Lakes of Cherrybrook is outside the NPWS estate (Hornsby council land); the Callicoma and Pecan tracks to Berowra Creek are in Berowra Valley NP, which is always open; no Berowra Valley Regional Park land on this route",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.7205&lng=151.051&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 800 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
     }
   ]
 }
