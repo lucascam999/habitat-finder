@@ -3997,9 +3997,9 @@
     },
     {
       "id": "mustard-bellied-snake",
-      "summary": "Snake recorded once within 50 km. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "summary": "Small brown snake with a yellow-orange nape band, endemic to south-east NSW. Recorded once within 50 km.",
       "when": {
-        "text": "Seasonal pattern from local records only. Only 1 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
+        "text": "Only 1 local record. Only 1 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
@@ -4007,7 +4007,7 @@
         "basis": "group"
       },
       "where": {
-        "text": "Recorded within 50 km of Wahroonga (iNaturalist).",
+        "text": "South-eastern NSW only (Australian Reptile Online Database, cited via Wikipedia).",
         "zones": [
           "heath-rock",
           "woodland-ridge"
@@ -4017,9 +4017,26 @@
         "methods": [
           "dusk-scan"
         ],
-        "text": "Chance find only; no specific method yet."
+        "text": "Chance find only. Never handle."
       },
+      "identification": {
+        "features": "Brown to grey with a darker head and a yellow to orange band over the nape (ARod, via Wikipedia).",
+        "size": "About 40 cm",
+        "lookAlikes": [
+          {
+            "name": "Golden-crowned Snake",
+            "howToTell": "Golden-crowned has a pink belly and a yellowish crown on the head, and is nocturnal."
+          }
+        ]
+      },
+      "diet": "Mainly lizards (ARod, via Wikipedia).",
+      "conservation": "Not listed; IUCN Least Concern (Shea et al. 2018, via Wikipedia). Venomous.",
       "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Drysdalia_rhodogaster",
+          "title": "Wikipedia: Mustard-bellied snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=35273&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: mustard-bellied-snake",
@@ -5631,9 +5648,9 @@
     },
     {
       "id": "southern-grass-skink",
-      "summary": "Skink recorded within 100 km; few local records. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "summary": "Small, agile, very cold-tolerant skink that basks around fallen timber. At the edge of the 100 km radius.",
       "when": {
-        "text": "Seasonal pattern from local records only. Only 2 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
+        "text": "Surface-active and very cold-tolerant; basks in cool, sunny conditions (Museums Victoria). Only 2 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
@@ -5641,19 +5658,36 @@
         "basis": "group"
       },
       "where": {
-        "text": "Recorded within 100 km of Wahroonga (iNaturalist).",
+        "text": "Forest, alpine areas, woodland, dry and wet forest and coastal areas, usually around fallen timber or in leaf litter (Museums Victoria).",
         "zones": [
-          "heath-rock",
-          "woodland-ridge"
+          "woodland-ridge",
+          "heath-rock"
         ]
       },
       "how": {
         "methods": [
           "dusk-scan"
         ],
-        "text": "Chance find only; no specific method yet."
+        "text": "Watch fallen timber and litter on cool, sunny days in the upper Blue Mountains."
       },
+      "identification": {
+        "features": "Small brownish skink with a narrow brown stripe along the back and white stripes on the sides (Museums Victoria).",
+        "size": "Up to 7 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Tussock Skink",
+            "howToTell": "Same genus; check a photo."
+          }
+        ]
+      },
+      "diet": "Invertebrates including insects (Museums Victoria).",
+      "conservation": "Not listed.",
       "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/13712",
+          "title": "Museums Victoria: Tussock Cool-skink (Southern Grass Skink)",
+          "checked": "2026-12-19"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=110927&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: southern-grass-skink",
@@ -6138,9 +6172,9 @@
     },
     {
       "id": "three-toed-earless-skink",
-      "summary": "Skink recorded once within 100 km. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "summary": "Small red-brown skink of woodland leaf litter, recorded once within 100 km.",
       "when": {
-        "text": "Seasonal pattern from local records only. Only 1 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
+        "text": "Hides in leaf litter (Museums Victoria). Only 1 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
@@ -6148,7 +6182,7 @@
         "basis": "group"
       },
       "where": {
-        "text": "Recorded within 100 km of Wahroonga (iNaturalist).",
+        "text": "Woodland and leaf litter (Museums Victoria).",
         "zones": [
           "woodland-ridge"
         ]
@@ -6157,9 +6191,26 @@
         "methods": [
           "dusk-scan"
         ],
-        "text": "Chance find only; no specific method yet."
+        "text": "Chance finds in woodland litter. Do not rake litter."
       },
+      "identification": {
+        "features": "Red-brown back with narrow black stripes, grey sides (Museums Victoria).",
+        "size": "Up to 6 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Three-toed Skink",
+            "howToTell": "Yellow-bellied Three-toed Skink is brown above and orange-yellow below."
+          }
+        ]
+      },
+      "diet": "Small invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
       "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/3266",
+          "title": "Museums Victoria: Three-toed Earless Skink",
+          "checked": "2026-12-19"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=38360&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: three-toed-earless-skink",
