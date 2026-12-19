@@ -6,9 +6,9 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
-export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8' };
-export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby' };
-const PICK_ORDER = ['short', 'main', 'long', 'flat'];
+export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8', habitat: '#d59cf0' };
+export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby', habitat: 'Herping route' };
+const PICK_ORDER = ['habitat', 'short', 'main', 'long', 'flat'];
 const ZONE_LABEL = {
   'wet-forest-gully': 'Wet forest, gully',
   'woodland-ridge': 'Woodland, ridge',
@@ -108,6 +108,33 @@ export function speciesByZone(spot, speciesById) {
       }))
     };
   });
+}
+
+const STOP_KIND = { crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', note: 'Note' };
+
+/**
+ * Night targets worth looking for at a stop: the spot's targets in zones of
+ * the stop's habitat, likely first. Creek stops also take frogs from any zone,
+ * since frogs call from the water wherever the zone line falls.
+ */
+export function stopTargets(spot, stop, speciesById, max = 4) {
+  if (stop.kind === 'note') return [];
+  const seen = new Map();
+  for (const z of spot.zones) {
+    for (const t of z.targets) {
+      if (t.group === 'dusk') continue;
+      const fits = z.habitat === stop.habitat || (stop.habitat === 'wetland-creek' && t.group === 'frogs');
+      if (!fits) continue;
+      const rank = LIKELY_ORDER[t.likelihood];
+      if (!seen.has(t.speciesId) || seen.get(t.speciesId) > rank) seen.set(t.speciesId, rank);
+    }
+  }
+  return [...seen.entries()].sort((a, b) => a[1] - b[1]).slice(0, max)
+    .map(([id]) => speciesById.get(id)?.commonName ?? id);
+}
+
+export function stopKindLabel(kind) {
+  return STOP_KIND[kind] || 'Stop';
 }
 
 /** One plain line on whether a night visit is legal, from the access record. */
@@ -210,11 +237,15 @@ export function renderSpotDetail(root, ctx) {
     if (stops.length) {
       const list = el('ol', { class: 'sd-stops' });
       for (const st of stops) {
-        list.append(el('li', { 'data-stop': String(st.n) },
-          el('span', { class: 'sd-pin' }, String(st.n)),
-          el('div', {}, el('div', { class: 'name' }, st.title), el('div', { class: 'meta' }, st.text))));
+        const look = stopTargets(spot, st, speciesById);
+        list.append(el('li', { 'data-stop': String(st.n), 'data-kind': st.kind || 'note' },
+          el('span', { class: `sd-pin k-${st.kind || 'note'}` }, String(st.n)),
+          el('div', {},
+            el('div', { class: 'name' }, st.title),
+            el('div', { class: 'meta' }, st.text),
+            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null)));
       }
-      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), list));
+      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), el('div', { class: 'meta' }, 'Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.'), list));
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },

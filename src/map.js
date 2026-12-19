@@ -354,7 +354,7 @@ export function mountMap(el, options = {}) {
       if (on) bounds.extend(line.getBounds());
       if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
     }
-    for (const st of sel?.stops || []) site.addLayer(L.marker(st.at, { icon: pinIcon(String(st.n), 'stop'), title: st.title, keyboard: false }));
+    for (const st of sel?.stops || []) site.addLayer(L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false }));
     site.addLayer(L.marker([spot.parking.lat, spot.parking.lng], { icon: pinIcon('P', 'park'), title: spot.parking.name, keyboard: false }));
     if (!opts.length) {
       site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: '#f2d27a', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));

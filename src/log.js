@@ -1,0 +1,381 @@
+// Log tab (layout C, live walk mode, built overnight 19 Dec 2026 from
+// mockups/log-intel/log-c.png; Lucas can swap to A or B in the morning).
+//
+// Start a walk at a spot and tap species as you find them; finish and the
+// walk saves with its blanks, a weather snapshot and the model's predictions
+// for calibration. Past walks can be added after the fact. Walks logged here
+// live on this phone (localStorage) next to the walks in data/walk-logs.json.
+
+import {
+  ACTIVE_KEY, LOGS_KEY, hoursBetween, logId, logsToCsv, nextHow, readStore,
+  spotTargets, toSchemaRecord, weatherLine, writeStore
+} from './log-core.js';
+import { fetchInputs, localDate, scoreSpotLive } from './scoring/live.js';
+import * as calib from './scoring/calibrate.js';
+
+const HOW_LABEL = { heard: 'heard', seen: 'seen' };
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v === null || v === undefined) continue;
+    node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+
+function nowTime() {
+  return new Date().toISOString();
+}
+
+function clock(iso) {
+  return new Date(iso).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).replace(' ', '').toLowerCase();
+}
+
+function longDate(date) {
+  return new Date(`${date}T12:00:00`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+function monthLabel(date) {
+  return new Date(`${date}T12:00:00`).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
+}
+
+function elapsed(startIso) {
+  const m = Math.max(0, Math.floor((Date.now() - Date.parse(startIso)) / 60000));
+  return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+}
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = el('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Mount the Log tab.
+ * @param {HTMLElement} root
+ * @param {object} data   Loaded datasets.
+ * @param {{getScorer?: () => object|null, storage?: Storage}} ctx
+ */
+export function renderLog(root, data, ctx = {}) {
+  const storage = ctx.storage || window.localStorage;
+  const getScorer = ctx.getScorer || (() => null);
+  const spots = new Map(data.spots.map((s) => [s.id, s]));
+  const species = new Map(data.species.map((s) => [s.id, s]));
+  const spotName = (id) => spots.get(id)?.name || id;
+  const speciesName = (id) => species.get(id)?.commonName || id;
+  const repoLogs = (data['walk-logs'] || []).map((l) => ({ ...l, origin: 'repo' }));
+  let timer = null;
+  let view = 'home'; // home | past
+  let lastSpotId = null;
+
+  const localLogs = () => readStore(storage, LOGS_KEY, []);
+  const saveLocal = (logs) => writeStore(storage, LOGS_KEY, logs);
+  const active = () => readStore(storage, ACTIVE_KEY, null);
+  const setActive = (w) => writeStore(storage, ACTIVE_KEY, w);
+
+  function allLogs() {
+    const local = localLogs().map((l) => ({ ...l, origin: 'phone' }));
+    return [...repoLogs, ...local].sort((a, b) => b.date.localeCompare(a.date) || (b.startedAt || '').localeCompare(a.startedAt || ''));
+  }
+
+  function stopTimer() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  // Species tiles: tap cycles not found, heard, seen. Seen tiles get a count.
+  function findsGrid(spotId, finds, onChange) {
+    const ids = spotTargets(spots.get(spotId)).map((t) => t.speciesId);
+    for (const id of Object.keys(finds)) if (!ids.includes(id)) ids.push(id);
+    const grid = el('div', { class: 'lg-grid', role: 'group', 'aria-label': 'Species found' });
+    for (const id of ids) {
+      const f = finds[id];
+      const tile = el('button', {
+        type: 'button', class: `lg-sp ${f ? `on ${f.how}` : ''}`, 'data-species': id, 'aria-pressed': String(!!f),
+        'aria-label': `${speciesName(id)}: ${f ? HOW_LABEL[f.how] : 'not found'}. Tap to change.`
+      },
+      el('span', { class: 'lg-sp-name' }, speciesName(id)),
+      el('span', { class: 'lg-sp-state' }, f ? `${HOW_LABEL[f.how]}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : 'tap: heard, seen'));
+      tile.addEventListener('click', () => {
+        const how = nextHow(f?.how);
+        if (how) finds[id] = { how, count: how === 'seen' ? 1 : undefined, at: f?.at || nowTime() };
+        else delete finds[id];
+        onChange();
+      });
+      const cell = el('div', { class: 'lg-cell' }, tile);
+      if (f?.how === 'seen') {
+        const plus = el('button', { type: 'button', class: 'lg-count', 'aria-label': `One more ${speciesName(id)}` }, '+1');
+        plus.addEventListener('click', () => { f.count = (f.count || 1) + 1; onChange(); });
+        cell.append(plus);
+      }
+      grid.append(cell);
+    }
+    return grid;
+  }
+
+  function addSpeciesField(finds, onChange) {
+    const listId = 'lg-species-list';
+    const input = el('input', { type: 'text', class: 'lg-input', list: listId, placeholder: 'Add another species', 'aria-label': 'Add another species', autocomplete: 'off' });
+    const opts = el('datalist', { id: listId }, ...[...species.values()].sort((a, b) => a.commonName.localeCompare(b.commonName)).map((s) => el('option', { value: s.commonName })));
+    const pick = () => {
+      const s = [...species.values()].find((x) => x.commonName.toLowerCase() === input.value.trim().toLowerCase());
+      if (s && !finds[s.id]) {
+        finds[s.id] = { how: 'seen', count: 1, at: nowTime() };
+        onChange();
+      }
+    };
+    input.addEventListener('change', pick);
+    return el('div', { class: 'lg-add' }, input, opts);
+  }
+
+  function spotPicker(selected) {
+    const select = el('select', { class: 'lg-input', 'aria-label': 'Spot' });
+    const sorted = [...spots.values()].sort((a, b) => a.name.localeCompare(b.name));
+    for (const s of sorted) select.append(el('option', { value: s.id, selected: s.id === selected }, s.name));
+    return select;
+  }
+
+  // Weather snapshot and model predictions, added after saving so a slow
+  // network never holds up the save.
+  async function enrich(id) {
+    const logs = localLogs();
+    const log = logs.find((l) => l.id === id);
+    const spot = spots.get(log?.spotId);
+    if (!log || !spot) return;
+    const scorer = getScorer();
+    const groupModels = scorer?.groupModels || new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
+    try {
+      const inputs = await fetchInputs({ lat: spot.location.lat, lng: spot.location.lng, date: log.date, groupModels });
+      const w = inputs && (inputs.frogs || inputs.snakes || Object.values(inputs).find(Boolean));
+      if (w) log.weather = w;
+    } catch (err) {
+      console.warn('[habitat-finder] log weather skipped', err);
+    }
+    if (scorer && typeof calib.targetsFromScore === 'function') {
+      try {
+        const row = log.date === scorer.date ? scorer.rows.get(spot.id) : null;
+        const score = row?.score || await scoreSpotLive({ spot, data, groupModels: scorer.groupModels, profiles: scorer.profiles, date: log.date, calibration: scorer.calibration });
+        log.targets = calib.targetsFromScore(score);
+        if (calib.MODEL_VERSION) log.modelVersion = calib.MODEL_VERSION;
+      } catch (err) {
+        console.warn('[habitat-finder] log targets skipped', err);
+      }
+    }
+    const fresh = localLogs();
+    const i = fresh.findIndex((l) => l.id === id);
+    if (i >= 0) {
+      fresh[i] = { ...fresh[i], weather: log.weather, targets: log.targets || fresh[i].targets, modelVersion: log.modelVersion || fresh[i].modelVersion };
+      saveLocal(fresh);
+      if (view === 'home' && !active()) draw();
+    }
+  }
+
+  function saveWalk({ spotId, date, hours, method, finds, otherFinds, notes, startedAt, endedAt }) {
+    const logs = localLogs();
+    const taken = new Set([...repoLogs, ...logs].map((l) => l.id));
+    const id = logId(date, spotId, taken);
+    logs.push({
+      id, date, spotId, hours, method,
+      found: Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}) })),
+      ...(otherFinds ? { otherFinds } : {}),
+      ...(notes ? { notes } : {}),
+      targets: [], modelVersion: 'pending', source: 'Logged in the Habitat Finder app',
+      ...(startedAt ? { startedAt } : {}), ...(endedAt ? { endedAt } : {})
+    });
+    if (!saveLocal(logs)) {
+      flash('Could not save on this phone. Storage may be full or blocked.', 'error');
+      return null;
+    }
+    enrich(id);
+    return id;
+  }
+
+  let flashMsg = null;
+  function flash(text, kind = 'ok') {
+    flashMsg = { text, kind };
+  }
+
+  // ---- Views ----
+
+  function liveView(walk) {
+    const finds = walk.finds;
+    const persist = () => { setActive(walk); draw(); };
+    const head = el('div', { class: 'lg-live-head' },
+      el('div', {}, el('div', { class: 'label' }, 'Walking'), el('h2', { class: 'lg-title' }, spotName(walk.spotId))),
+      el('div', { class: 'lg-clock', 'aria-label': 'Time walking' }, el('i', { class: 'lg-dot', 'aria-hidden': 'true' }), el('span', { id: 'lg-elapsed' }, elapsed(walk.startedAt))));
+    const note = el('textarea', { class: 'lg-input lg-note', rows: '2', placeholder: 'Quick note: other animals, conditions', 'aria-label': 'Quick note' });
+    note.value = walk.note || '';
+    note.addEventListener('input', () => { walk.note = note.value; setActive(walk); });
+    const finish = el('button', { type: 'button', class: 'btn pri' }, 'Finish walk');
+    finish.addEventListener('click', () => {
+      const endedAt = nowTime();
+      const id = saveWalk({
+        spotId: walk.spotId, date: walk.date, hours: hoursBetween(walk.startedAt, endedAt), method: walk.method,
+        finds, otherFinds: '', notes: walk.note || '', startedAt: walk.startedAt, endedAt
+      });
+      if (id) {
+        setActive(null);
+        const n = Object.keys(finds).length;
+        flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}. Adding the weather...` : 'Walk saved as a blank night. Blanks teach the scores too.');
+      }
+      draw({ top: true });
+    });
+    const cancel = el('button', { type: 'button', class: 'btn ghost' }, 'Discard walk');
+    cancel.addEventListener('click', () => {
+      if (cancel.dataset.confirm) { setActive(null); draw({ top: true }); return; }
+      cancel.dataset.confirm = '1';
+      cancel.textContent = 'Tap again to discard';
+      setTimeout(() => { if (cancel.isConnected) { delete cancel.dataset.confirm; cancel.textContent = 'Discard walk'; } }, 4000);
+    });
+    stopTimer();
+    timer = setInterval(() => {
+      const t = document.getElementById('lg-elapsed');
+      if (t) t.textContent = elapsed(walk.startedAt); else stopTimer();
+    }, 15000);
+    return [
+      head,
+      el('p', { class: 'meta lg-help' }, 'Tap a species when you find it: once for heard, twice for seen. Anything not tapped counts as a blank when you finish.'),
+      findsGrid(walk.spotId, finds, persist),
+      addSpeciesField(finds, persist),
+      el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
+      finish,
+      cancel
+    ];
+  }
+
+  function pastForm() {
+    const state = { finds: {} };
+    const spotSel = spotPicker(lastSpotId || data.spots[0]?.id);
+    const date = el('input', { type: 'date', class: 'lg-input', value: localDate(), max: localDate(), 'aria-label': 'Date' });
+    const hours = el('input', { type: 'number', class: 'lg-input', min: '0.25', max: '12', step: '0.25', value: '2', inputmode: 'decimal', 'aria-label': 'Hours' });
+    const method = el('select', { class: 'lg-input', 'aria-label': 'Method' }, el('option', { value: 'walk' }, 'Walk'), el('option', { value: 'cruise' }, 'Road cruise'));
+    const other = el('input', { type: 'text', class: 'lg-input', placeholder: 'Birds, mammals, anything else', 'aria-label': 'Other animals' });
+    const notes = el('textarea', { class: 'lg-input', rows: '3', placeholder: 'How it went', 'aria-label': 'Notes' });
+    const gridBox = el('div');
+    const redraw = () => gridBox.replaceChildren(findsGrid(spotSel.value, state.finds, redraw), addSpeciesField(state.finds, redraw));
+    spotSel.addEventListener('change', () => { state.finds = {}; redraw(); });
+    redraw();
+    const error = el('p', { class: 'lg-error', role: 'alert', hidden: true });
+    const save = el('button', { type: 'button', class: 'btn pri' }, 'Save walk');
+    save.addEventListener('click', () => {
+      const h = Number(hours.value);
+      if (!date.value || date.value > localDate()) { error.textContent = 'Pick a date that is today or earlier.'; error.hidden = false; return; }
+      if (!(h >= 0.25 && h <= 12)) { error.textContent = 'Hours must be between 0.25 and 12.'; error.hidden = false; return; }
+      for (const f of Object.values(state.finds)) delete f.at;
+      const id = saveWalk({ spotId: spotSel.value, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
+      if (id) { flash('Walk saved. Adding the weather for that night...'); view = 'home'; }
+      draw({ top: true });
+    });
+    const back = el('button', { type: 'button', class: 'btn ghost' }, 'Cancel');
+    back.addEventListener('click', () => { view = 'home'; draw({ top: true }); });
+    const field = (label, input) => el('label', { class: 'lg-field' }, el('span', { class: 'label' }, label), input);
+    return [
+      el('h2', {}, 'Add a past walk'),
+      el('div', { class: 'card tile' }, field('Spot', spotSel), el('div', { class: 'lg-row3' }, field('Date', date), field('Hours', hours), field('Method', method))),
+      el('div', { class: 'label lg-sec' }, 'What did you find?'),
+      el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
+      gridBox,
+      el('div', { class: 'card tile' }, field('Other animals', other), field('Notes', notes)),
+      error, save, back
+    ];
+  }
+
+  function walkCard(log) {
+    const chips = el('div', { class: 'lg-chips' });
+    for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesName(f.speciesId), el('small', {}, ` ${f.how}${f.count > 1 ? ` x${f.count}` : ''}`)));
+    const weather = log.weatherNote || weatherLine(log.weather);
+    const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}`, weather].filter(Boolean).join('. ');
+    const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
+      el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, spotName(log.spotId)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
+      el('div', { class: 'meta' }, meta || (log.origin === 'phone' ? 'Weather loading...' : '')),
+      log.found.length ? chips : el('div', { class: 'meta lg-blank' }, 'Blank night: nothing found.'),
+      log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
+      log.notes ? el('details', { class: 'lg-notes' }, el('summary', {}, 'Notes'), el('p', {}, log.notes)) : null);
+    if (log.origin === 'phone') {
+      const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${spotName(log.spotId)}` }, 'Delete');
+      del.addEventListener('click', () => {
+        if (!del.dataset.confirm) {
+          del.dataset.confirm = '1';
+          del.textContent = 'Tap again to delete';
+          setTimeout(() => { if (del.isConnected) { delete del.dataset.confirm; del.textContent = 'Delete'; } }, 4000);
+          return;
+        }
+        saveLocal(localLogs().filter((l) => l.id !== log.id));
+        draw();
+      });
+      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Saved on this phone'), del));
+    }
+    return card;
+  }
+
+  function home() {
+    const select = spotPicker(lastSpotId || ctx.suggestSpot?.() || data.spots[0]?.id);
+    select.addEventListener('change', () => { lastSpotId = select.value; });
+    const start = el('button', { type: 'button', class: 'btn pri' }, 'Start walk');
+    const method = el('div', { class: 'seg lg-method', role: 'group', 'aria-label': 'Method' });
+    for (const [v, label] of [['walk', 'Walk'], ['cruise', 'Road cruise']]) {
+      const b = el('button', { type: 'button', 'data-value': v, 'aria-pressed': String(v === 'walk') }, label);
+      b.addEventListener('click', () => method.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
+      method.append(b);
+    }
+    start.addEventListener('click', () => {
+      lastSpotId = select.value;
+      setActive({ spotId: select.value, date: localDate(), startedAt: nowTime(), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
+      flashMsg = null;
+      draw({ top: true });
+    });
+    const past = el('button', { type: 'button', class: 'linkish' }, 'or add a past walk');
+    past.addEventListener('click', () => { lastSpotId = select.value; view = 'past'; flashMsg = null; draw({ top: true }); });
+
+    const logs = allLogs();
+    const list = el('div', { class: 'lg-list' });
+    let month = '';
+    for (const log of logs) {
+      const m = monthLabel(log.date);
+      if (m !== month) { month = m; list.append(el('h3', { class: 'label lg-sec' }, m)); }
+      list.append(walkCard(log));
+    }
+    const csv = el('button', { type: 'button', class: 'chip' }, 'Export CSV');
+    csv.addEventListener('click', () => download(`habitat-finder-walks-${localDate()}.csv`, logsToCsv(allLogs(), {
+      spotName, speciesName, targetsFor: (log) => spotTargets(spots.get(log.spotId)).map((t) => t.speciesId)
+    }), 'text/csv'));
+    const json = el('button', { type: 'button', class: 'chip' }, 'Export for calibration');
+    json.addEventListener('click', () => {
+      const local = localLogs();
+      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map(toSchemaRecord) }, null, 2) + '\n', 'application/json');
+    });
+    const finds = logs.reduce((n, l) => n + l.found.length, 0);
+    const speciesSeen = new Set(logs.flatMap((l) => l.found.map((f) => f.speciesId))).size;
+    return [
+      el('div', { class: 'lg-top' }, el('h2', {}, 'Log'), el('span', { class: 'meta' }, `${logs.length} walk${logs.length === 1 ? '' : 's'}, ${speciesSeen} species, ${finds} finds`)),
+      flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
+      el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
+        el('div', { class: 'label' }, 'Start a walk'),
+        select, method, start, el('div', { class: 'lg-past-link' }, past)),
+      logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet. Start one at a spot, or add a past walk.'),
+      el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
+    ];
+  }
+
+  function draw({ top = false } = {}) {
+    const walk = active();
+    let parts;
+    if (walk && spots.has(walk.spotId)) parts = liveView(walk);
+    else if (view === 'past') { stopTimer(); parts = pastForm(); }
+    else { stopTimer(); parts = home(); }
+    root.replaceChildren(...parts.filter(Boolean));
+    if (top) {
+      const sheet = root.closest('.sheet');
+      if (sheet) sheet.scrollTop = 0;
+      root.querySelector('h2')?.focus?.({ preventScroll: true });
+    }
+  }
+
+  draw();
+  return { redraw: draw };
+}
