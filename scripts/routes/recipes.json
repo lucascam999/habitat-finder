@@ -938,6 +938,116 @@
      ]
     }
    ]
+  },
+  {
+   "spotId": "lovers-jump-creek-clissold",
+   "options": [
+    {
+     "id": "footbridge",
+     "label": "Creek to the footbridge",
+     "mode": "walk",
+     "pick": "main",
+     "source": "osm",
+     "summary": "Down the management trail from Clissold Rd and along Lovers Jump Creek to the metal footbridge, back the same way.",
+     "waypoints": [
+      [
+       151.1416,
+       -33.7082
+      ],
+      [
+       151.14265,
+       -33.70531
+      ],
+      [
+       151.14469,
+       -33.70147
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Metal footbridge",
+       "habitat": "wetland-creek",
+       "text": "Turn back here and return the same way."
+      }
+     ]
+    },
+    {
+     "id": "first-ford",
+     "label": "Down to the creek",
+     "mode": "walk",
+     "pick": "short",
+     "source": "osm",
+     "summary": "The management trail down to Lovers Jump Creek and back.",
+     "waypoints": [
+      [
+       151.1416,
+       -33.7082
+      ],
+      [
+       151.14265,
+       -33.70531
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "refuge-rock-trail-trevors-lane",
+   "options": [
+    {
+     "id": "refuge-trail",
+     "label": "Refuge Rock Trail",
+     "mode": "walk",
+     "pick": "main",
+     "source": "osm",
+     "summary": "Trevors Lane Trail and Refuge Rock Trail along the ridge, turning back before the rock platform.",
+     "waypoints": [
+      [
+       151.05789,
+       -33.70837
+      ],
+      [
+       151.0595,
+       -33.7092
+      ],
+      [
+       151.06218,
+       -33.70712
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Before Refuge Rock",
+       "habitat": "heath-rock",
+       "text": "Turn back here. Do not go out onto the rock platform or down to the arch at night: the cliffs are not all fenced."
+      }
+     ]
+    },
+    {
+     "id": "powerline-trail",
+     "label": "Trevors Lane Trail south",
+     "mode": "walk",
+     "pick": "long",
+     "source": "osm",
+     "summary": "Trevors Lane Trail south under the powerlines, back the same way.",
+     "waypoints": [
+      [
+       151.05789,
+       -33.70837
+      ],
+      [
+       151.0595,
+       -33.7092
+      ],
+      [
+       151.06025,
+       -33.71274
+      ]
+     ]
+    }
+   ]
   }
  ],
  "notMapped": {}
