@@ -333,11 +333,31 @@ export function mountMap(el, options = {}) {
   // tappable element (and tests can find it).
   const siteRenderer = L.svg({ padding: 0.5 });
   let siteOn = false;
+  const stopPins = new Map();
+  // Light up one numbered stop; pan to it unless it is already in view above the sheet.
+  function focusStop(n, pan = true) {
+    for (const [k, pin] of stopPins) {
+      pin.getElement()?.classList.toggle('hot', k === n);
+      pin.setZIndexOffset(k === n ? 1000 : 0);
+    }
+    const pin = stopPins.get(n);
+    if (!pin || !pan) return;
+    const size = map.getSize();
+    const p = map.latLngToContainerPoint(pin.getLatLng());
+    const visible = p.x > 20 && p.x < size.x - 20 && p.y > 80 && p.y < size.y * 0.5 - 10;
+    if (!visible) {
+      // Centre the stop in the strip of map above the half-height sheet.
+      const target = map.containerPointToLatLng([size.x / 2, size.y * 0.25 + 40]);
+      const centre = map.getCenter();
+      map.panTo([centre.lat + pin.getLatLng().lat - target.lat, centre.lng + pin.getLatLng().lng - target.lng]);
+    }
+  }
   function pinIcon(text, cls) {
     return L.divIcon({ className: `hf-pin ${cls}`, html: `<span>${text}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] });
   }
-  function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true) {
+  function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true, onStopTap = () => {}) {
     site.clearLayers();
+    stopPins.clear();
     const bounds = L.latLngBounds([[spot.location.lat, spot.location.lng], [spot.parking.lat, spot.parking.lng]]);
     const opts = route ? route.options : [];
     const sel = opts.find((o) => o.id === selectedId) || opts[0];
@@ -354,7 +374,12 @@ export function mountMap(el, options = {}) {
       if (on) bounds.extend(line.getBounds());
       if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
     }
-    for (const st of sel?.stops || []) site.addLayer(L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false }));
+    for (const st of sel?.stops || []) {
+      const pin = L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false, riseOnHover: true });
+      pin.on('click', (e) => { L.DomEvent.stopPropagation(e); focusStop(st.n, false); onStopTap(st.n); });
+      stopPins.set(st.n, pin);
+      site.addLayer(pin);
+    }
     site.addLayer(L.marker([spot.parking.lat, spot.parking.lng], { icon: pinIcon('P', 'park'), title: spot.parking.name, keyboard: false }));
     if (!opts.length) {
       site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: '#f2d27a', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));
@@ -376,6 +401,7 @@ export function mountMap(el, options = {}) {
   function clearSite() {
     if (!siteOn) return;
     site.clearLayers();
+    stopPins.clear();
     site.remove();
     markers.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
@@ -387,6 +413,7 @@ export function mountMap(el, options = {}) {
   return {
     showSite,
     clearSite,
+    focusStop,
     map,
     ready,
     setBasemap,

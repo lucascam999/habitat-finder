@@ -380,3 +380,9 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-pin.k-rock, .hf-pin.k-rock span { color: #e3c26b; border-color: #e3c26b; }
 .sd-pin.k-note, .hf-pin.k-note span { color: var(--text); border-color: var(--muted); }
 .sd-look { font-size: 0.78rem; color: var(--accent); margin-top: 3px; }
+/* Stop list and map pins point at each other: tap one, the other lights up. */
+.sd-stops li { cursor: pointer; border-radius: 10px; transition: background 0.2s; }
+.sd-stops li.hot { background: #ffffff10; box-shadow: inset 3px 0 0 var(--accent); }
+.hf-pin.hot span { transform: scale(1.3); box-shadow: 0 0 0 3px var(--accent), 0 2px 8px #000c; }
+.hf-pin span { transition: transform 0.15s; }
+.sd-stop-sum { font-weight: 600; margin: 2px 0 4px; }
