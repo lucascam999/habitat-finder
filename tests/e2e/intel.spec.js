@@ -58,3 +58,33 @@ test('a species link opens straight to its overview', async ({ page }) => {
   await page.getByRole('button', { name: 'Back to all species' }).click();
   await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
 });
+
+test('targets toggle from the overview, life list and filters', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.evaluate(() => { localStorage.removeItem('hf-targets'); localStorage.removeItem('hf.walkLogs.v1'); });
+  await openIntel(page);
+  const rows = page.locator('#tab-intel [data-species-id]');
+  // Default targets are Bandy-bandy and Golden-crowned Snake.
+  await page.locator('#tab-intel [data-filter="targets"]').click();
+  await expect(rows).toHaveCount(2);
+  await page.locator('#tab-intel [data-filter="targets"]').click();
+  // Walks in the data put Broad-tailed Gecko on the life list.
+  await page.locator('#tab-intel .in-lifecount').click();
+  await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
+  const lifeCount = await rows.count();
+  expect(lifeCount).toBeGreaterThan(0);
+  await page.locator('#tab-intel [data-filter="notfound"]').click();
+  await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toHaveCount(0);
+  await page.locator('#tab-intel [data-filter="notfound"]').click();
+  // Star a species from its overview and it shows up as a target everywhere.
+  await page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').click();
+  await expect(page.locator('#tab-intel .in-lifeline')).toContainText('first found');
+  await page.getByRole('button', { name: /Make it a target/ }).click();
+  await expect(page.locator('#tab-intel .in-target')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-targets')))).toContain('broad-tailed-gecko');
+  await page.getByRole('button', { name: 'Back to all species' }).click();
+  await page.locator('#tab-intel [data-filter="targets"]').click();
+  await expect(rows).toHaveCount(3);
+});

@@ -6,6 +6,9 @@
 // tap. Photos come from iNaturalist with their licence and observer shown;
 // without a network the app falls back to a coloured initial.
 
+import { LOGS_KEY, readStore } from './log-core.js';
+import { loadTargets, saveTargets } from './targets.js';
+
 const GROUPS = [['all', 'All'], ['frogs', 'Frogs'], ['snakes', 'Snakes'], ['geckos', 'Geckos'], ['dusk', 'Dusk']];
 const TAXON = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle' };
 const ACTIVITY = { nocturnal: 'nocturnal', crepuscular: 'dusk and dawn', diurnal: 'by day, dusk only' };
@@ -16,6 +19,31 @@ const METHOD = {
 const ZONE = { 'wet-forest-gully': 'Wet forest / gully', 'woodland-ridge': 'Woodland / ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland / creek' };
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// Extra filters, combined with AND. Lucas asked for group, active tonight
+// and "as many other relevant filters" (19 Dec 2026).
+const FILTERS = [
+  ['active', 'Active now'], ['targets', 'My targets'], ['life', 'On my life list'],
+  ['notfound', 'Not found yet'], ['spots', 'In my spots'], ['threatened', 'Threatened']
+];
+
+/**
+ * Life list from walk logs: every species found (heard or seen), with the
+ * first date it was found and whether it has ever been seen.
+ * @returns {Map<string, {first: string, spotId: string, seen: boolean, walks: number}>}
+ */
+export function lifeList(logs) {
+  const out = new Map();
+  const ordered = [...logs].sort((a, b) => a.date.localeCompare(b.date));
+  for (const log of ordered) {
+    for (const f of log.found || []) {
+      const cur = out.get(f.speciesId);
+      if (!cur) out.set(f.speciesId, { first: log.date, spotId: log.spotId, seen: f.how === 'seen', walks: 1 });
+      else { cur.walks += 1; if (f.how === 'seen') cur.seen = true; }
+    }
+  }
+  return out;
+}
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -99,11 +127,33 @@ export function renderIntel(root, data, ctx = {}) {
       spotsFor.get(t.speciesId).set(spot.id, spot);
     }
   }
-  const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false };
+  const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set() };
   let photosAsked = false;
+  const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
+
+  // Targets are shared with the map's target picker through ctx when mounted
+  // by main.js, so a star on either side shows on both.
+  const getTargets = () => new Set(ctx.getTargets ? ctx.getTargets() : loadTargets());
+  const setTargets = (ids) => (ctx.setTargets ? ctx.setTargets(ids) : saveTargets(ids));
+  let targets = getTargets();
+  const readLogs = () => [...(data['walk-logs'] || []), ...readStore(ctx.storage || globalThis.localStorage, LOGS_KEY, [])];
+  let life = lifeList(readLogs());
+
+  function toggleTarget(id) {
+    targets = getTargets();
+    if (targets.has(id)) targets.delete(id); else targets.add(id);
+    setTargets([...targets]);
+  }
 
   function matches(sp) {
     if (state.group !== 'all' && sp.group !== state.group) return false;
+    const f = state.filters;
+    if (f.has('active') && monthStrength(profiles.get(sp.id))[nowMonth] < 0.5) return false;
+    if (f.has('targets') && !targets.has(sp.id)) return false;
+    if (f.has('life') && !life.has(sp.id)) return false;
+    if (f.has('notfound') && life.has(sp.id)) return false;
+    if (f.has('spots') && !spotsFor.has(sp.id)) return false;
+    if (f.has('threatened') && !sp.threatened) return false;
     if (!state.q) return true;
     const q = state.q.toLowerCase();
     return sp.commonName.toLowerCase().includes(q) || sp.scientificName.toLowerCase().includes(q);
@@ -118,10 +168,15 @@ export function renderIntel(root, data, ctx = {}) {
   function row(sp) {
     const p = profiles.get(sp.id);
     const tags = [TAXON[sp.taxon] || sp.group, ACTIVITY[sp.activity]];
-    const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${sp.threatened ? ', threatened' : ''}. Open overview.` },
+    const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, sp.threatened ? 'threatened' : null].filter(Boolean);
+    const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${status.length ? `, ${status.join(', ')}` : ''}. Open overview.` },
       thumb(sp),
       el('span', { class: 'in-row-body' },
-        el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, sp.commonName), sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
+        el('span', { class: 'in-row-top' },
+          el('span', { class: 'name' }, sp.commonName),
+          targets.has(sp.id) ? el('span', { class: 'in-star', title: 'Target' }, '\u2605') : null,
+          life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
+          sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
         el('span', { class: 'meta' }, tags.join(' · ')),
         monthStrip(monthStrength(p), { current: nowMonth })));
     btn.addEventListener('click', () => open(sp.id));
@@ -133,7 +188,14 @@ export function renderIntel(root, data, ctx = {}) {
   function fillList() {
     const shown = sorted(all.filter(matches));
     countEl.textContent = `${shown.length} of ${all.length} species`;
-    listEl.replaceChildren(...(shown.length ? shown.map(row) : [el('li', { class: 'card empty muted' }, `No species match "${state.q}".`)]));
+    const why = state.q ? `No species match "${state.q}"` : 'No species match these filters';
+    const empty = el('li', { class: 'card empty muted' }, `${why}.`);
+    if (state.filters.size || state.group !== 'all') {
+      const clear = el('button', { type: 'button', class: 'linkish' }, 'Clear filters');
+      clear.addEventListener('click', () => { state.filters.clear(); state.group = 'all'; draw(); });
+      empty.append(' ', clear);
+    }
+    listEl.replaceChildren(...(shown.length ? shown.map(row) : [empty]));
     if (!photosAsked) {
       photosAsked = true;
       loadPhotos(all.map((s) => s.inatTaxonId)).then(() => {
@@ -168,14 +230,30 @@ export function renderIntel(root, data, ctx = {}) {
       });
       sort.append(b);
     }
+    const filters = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Filters' });
+    for (const [id, label] of FILTERS) {
+      const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, label);
+      b.addEventListener('click', () => {
+        if (state.filters.has(id)) state.filters.delete(id); else state.filters.add(id);
+        if (id === 'life') state.filters.delete('notfound');
+        if (id === 'notfound') state.filters.delete('life');
+        filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter))));
+        fillList();
+      });
+      filters.append(b);
+    }
+    const seenCount = [...life.values()].filter((l) => l.seen).length;
+    const lifeBtn = el('button', { type: 'button', class: 'in-lifecount', 'aria-label': `Life list: ${life.size} species found, ${seenCount} seen. Show them.` },
+      el('b', {}, String(life.size)), el('span', {}, 'life list'));
+    lifeBtn.addEventListener('click', () => { state.filters.add('life'); state.filters.delete('notfound'); draw(); });
     countEl = el('span', { class: 'meta', role: 'status' });
     listEl = el('ul', { class: 'in-list' });
     fillList();
     return [
-      el('div', { class: 'in-top' }, el('h2', {}, 'Intel'), countEl),
-      search, groups, el('div', { class: 'in-sort' }, sort),
+      el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
+      search, groups, filters, el('div', { class: 'in-sort' }, sort),
       listEl,
-      el('p', { class: 'meta in-foot' }, 'Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each overview.')
+      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen. Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each overview.')
     ];
   }
 
@@ -223,6 +301,13 @@ export function renderIntel(root, data, ctx = {}) {
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
     const sources = el('ul', { class: 'in-sources' }, ...(p.sources || sp.sources || []).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
+    const isTarget = targets.has(id);
+    const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, isTarget ? '\u2605 Target' : '\u2606 Make it a target');
+    targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
+    const found = life.get(id);
+    const lifeLine = el('p', { class: `in-lifeline${found ? ' on' : ''}` }, found
+      ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })} at ${spotName(found.spotId)}${found.seen ? '' : ' (heard only so far)'}. Found on ${found.walks} walk${found.walks === 1 ? '' : 's'}.`
+      : 'Not on your life list yet.');
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
     return [
       back,
@@ -230,6 +315,8 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-title' },
         el('h2', { tabindex: '-1' }, sp.commonName),
         el('div', { class: 'meta' }, el('i', {}, sp.scientificName), sp.threatened ? ' · Threatened' : '')),
+      el('div', { class: 'in-actions' }, targetBtn),
+      lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
       facts.childElementCount ? facts : null,
       months,
@@ -249,6 +336,8 @@ export function renderIntel(root, data, ctx = {}) {
   }
 
   function draw({ focus = false } = {}) {
+    targets = getTargets();
+    life = lifeList(readLogs());
     const sheet = root.closest('.sheet');
     if (state.open && byId.has(state.open)) {
       root.replaceChildren(...detailView(state.open).filter(Boolean));
@@ -282,5 +371,5 @@ export function renderIntel(root, data, ctx = {}) {
   const deep = location.hash.match(/^#species=([a-z0-9-]+)$/);
   if (deep && byId.has(deep[1])) state.open = deep[1];
   draw();
-  return { open, isOpen: () => !!state.open };
+  return { open, isOpen: () => !!state.open, refresh: () => draw() };
 }

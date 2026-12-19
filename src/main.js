@@ -39,6 +39,7 @@ function showTab(name) {
   if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
+  if (name === 'intel') intelApi?.refresh?.();
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
@@ -192,6 +193,7 @@ let currentFilter = DEFAULT_FILTER;
 let rankingText = 'ranked on habitat';
 let speciesById = new Map();
 let starred = loadTargets();
+let intelApi = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
 
@@ -482,7 +484,11 @@ const RENDERERS = {
     renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
   },
   intel(root, data) {
-    renderIntel(root, data, { openSpot: (id) => openSpot(id) });
+    intelApi = renderIntel(root, data, {
+      openSpot: (id) => openSpot(id),
+      getTargets: () => starred,
+      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); }
+    });
   }
 };
 
