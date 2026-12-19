@@ -174,7 +174,7 @@ test('map: New spots only hides spots already walked on this phone', async ({ pa
   await expect(box).toHaveAttribute('data-spot-count', '1');
 });
 
-test('map: spot cards sit over the map, tap one to open the spot @site', async ({ page }) => {
+test('map: spot cards sit over the map, tap one to open the spot', async ({ page }) => {
   await openMap(page, '?data=tests/fixtures/good');
   await expect(page.locator('#sheet')).toBeHidden();
   const card = page.locator('[data-card="test-gully-walk"]');
