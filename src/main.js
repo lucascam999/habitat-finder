@@ -1,6 +1,8 @@
 import { loadAll } from './load.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
+// Views without a tab button, opened from the header.
+const VIEWS = [...TABS, 'roadmap'];
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -10,11 +12,12 @@ function el(tag, attrs = {}, ...children) {
 }
 
 function showTab(name) {
-  for (const t of TABS) {
-    document.getElementById(`tab-${t}`).hidden = t !== name;
-    const btn = document.querySelector(`[data-tab="${t}"]`);
-    btn.setAttribute('aria-selected', String(t === name));
+  for (const v of VIEWS) {
+    document.getElementById(`tab-${v}`).hidden = v !== name;
+    const btn = document.querySelector(`[data-tab="${v}"]`);
+    if (btn) btn.setAttribute('aria-selected', String(v === name));
   }
+  document.getElementById('open-roadmap').setAttribute('aria-pressed', String(name === 'roadmap'));
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
@@ -27,6 +30,17 @@ const ZONES = [
 
 function emptyCard(text) {
   return el('div', { class: 'card empty muted' }, text);
+}
+
+const TASK_MARK = { done: 'Done', active: 'Now', next: 'Next', todo: '' };
+
+function taskList(tasks) {
+  const list = el('ul', { class: 'tasks' });
+  for (const t of tasks) {
+    const mark = TASK_MARK[t.status];
+    list.append(el('li', { class: t.status, 'data-status': t.status }, t.title, ...(mark ? [el('span', { class: 'tag' }, mark)] : [])));
+  }
+  return list;
 }
 
 const RENDERERS = {
@@ -52,6 +66,30 @@ const RENDERERS = {
     root.replaceChildren(
       el('h2', {}, 'Tonight'),
       data.spots.length ? list : emptyCard('No verified spots yet. Spots arrive in roadmap step 3.')
+    );
+  },
+  roadmap(root, data) {
+    const STATUS = { done: 'Done', active: 'In progress', next: 'Up next', todo: 'Not started' };
+    const list = el('ol', { class: 'timeline' });
+    for (const step of [...data.roadmap].sort((a, b) => a.step - b.step)) {
+      let summary = step.summary;
+      if (step.progress?.kind === 'spots-verified') {
+        summary += ` ${Math.min(data.spots.length, step.progress.target)} of ${step.progress.target} verified.`;
+      }
+      list.append(el('li', { class: `step ${step.status}`, 'data-step': String(step.step), 'data-status': step.status },
+        el('span', { class: 'dot', 'aria-hidden': 'true' }),
+        el('div', { class: 'name' }, `${step.step}. ${step.title}`),
+        el('div', { class: 'meta' }, `${STATUS[step.status]}. ${summary}`),
+        taskList(step.tasks || [])
+      ));
+    }
+    const tasks = data.roadmap.flatMap((r) => r.tasks || []);
+    const done = tasks.filter((t) => t.status === 'done').length;
+    root.replaceChildren(
+      el('h2', {}, 'Roadmap'),
+      el('p', { class: 'muted' }, `Start to finish. ${done} of ${tasks.length} tasks done.`),
+      el('div', { class: 'bar' }, el('i', { style: `width: ${tasks.length ? Math.round((100 * done) / tasks.length) : 0}%` })),
+      data.roadmap.length ? list : emptyCard('Roadmap could not be loaded.')
     );
   },
   log(root) {
@@ -84,9 +122,10 @@ async function start() {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
-  showTab('tonight');
+  document.getElementById('open-roadmap').addEventListener('click', () => showTab('roadmap'));
+  showTab(location.hash === '#roadmap' ? 'roadmap' : 'tonight');
 
-  let data = { species: [], access: [], subareas: [], spots: [] };
+  let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
     const result = await loadAll();
     data = result.data;
@@ -95,7 +134,7 @@ async function start() {
     renderIssues([{ dataset: 'app', path: '$', message: err.message }]);
   }
 
-  for (const name of TABS) {
+  for (const name of VIEWS) {
     const root = document.getElementById(`tab-${name}`);
     try {
       RENDERERS[name](root, data);

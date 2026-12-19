@@ -53,9 +53,14 @@ test('duplicate ids are rejected', () => {
   assert.match(issues[0].message, /duplicate id/);
 });
 
-test('every fixture folder has all four datasets', () => {
+test('every fixture folder has every dataset', () => {
   for (const dir of readdirSync(ROOT + 'tests/fixtures')) {
     const files = readdirSync(`${ROOT}tests/fixtures/${dir}`).sort();
-    assert.deepEqual(files, ['access.json', 'species.json', 'spots.json', 'subareas.json'], dir);
+    assert.deepEqual(files, ['access.json', 'roadmap.json', 'species.json', 'spots.json', 'subareas.json'], dir);
   }
+});
+
+test('roadmap steps are numbered 1 to n with no gaps', () => {
+  const { data } = checkAll(loadFiles('data'), schemas);
+  assert.deepEqual(data.roadmap.map((r) => r.step), data.roadmap.map((_, i) => i + 1));
 });

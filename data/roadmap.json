@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "roadmap": [
+    {
+      "id": "repo-and-tests",
+      "step": 1,
+      "title": "Repo and test harness",
+      "status": "done",
+      "updated": "2026-12-19",
+      "summary": "GitHub repo, schema checks, headless Chrome tests, live on GitHub Pages.",
+      "tasks": [
+        {
+          "title": "Create the GitHub repo",
+          "status": "done"
+        },
+        {
+          "title": "Data schemas with record-by-record checks",
+          "status": "done"
+        },
+        {
+          "title": "Headless Chrome tests that fail on console errors",
+          "status": "done"
+        },
+        {
+          "title": "Test every push, deploy main to GitHub Pages",
+          "status": "done"
+        },
+        {
+          "title": "Pick the whole-app look (Field Green)",
+          "status": "done"
+        },
+        {
+          "title": "Roadmap timeline page",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "scoring-engine",
+      "step": 2,
+      "title": "Scoring engine",
+      "status": "next",
+      "updated": "2026-12-19",
+      "summary": "The six fixes from the audit, with the working shown under every score. Mockups first.",
+      "tasks": [
+        {
+          "title": "Mock up how a score and its working look",
+          "status": "next"
+        },
+        {
+          "title": "Gust veto over the 8 to 11pm walk window",
+          "status": "todo"
+        },
+        {
+          "title": "Count season once, not twice",
+          "status": "todo"
+        },
+        {
+          "title": "Rain scored in amount bands",
+          "status": "todo"
+        },
+        {
+          "title": "Re-weight frogs from Thompson et al. 2022 (FrogID)",
+          "status": "todo"
+        },
+        {
+          "title": "Rebuild the nocturnal snake temperature band",
+          "status": "todo"
+        },
+        {
+          "title": "Moon at 9pm local, small negative only",
+          "status": "todo"
+        },
+        {
+          "title": "Confirm or drop the unverified lunar paper",
+          "status": "todo"
+        },
+        {
+          "title": "Spot Today = group activity x habitat potential",
+          "status": "todo"
+        },
+        {
+          "title": "Working panel under every score",
+          "status": "todo"
+        },
+        {
+          "title": "Tests for every scoring rule",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "verified-spots",
+      "step": 3,
+      "title": "Verified spots",
+      "status": "active",
+      "updated": "2026-12-19",
+      "summary": "First 10 near Wahroonga with full access records, then the best 20 to 30 subareas within 30 km.",
+      "progress": {
+        "kind": "spots-verified",
+        "target": 10
+      },
+      "tasks": [
+        {
+          "title": "Species list with night or day activity and sources",
+          "status": "todo"
+        },
+        {
+          "title": "Access records: hours, gates, legal walk-in or cruise, parking",
+          "status": "active"
+        },
+        {
+          "title": "First 10 spots near Wahroonga",
+          "status": "active"
+        },
+        {
+          "title": "Routed drive times from Wahroonga",
+          "status": "todo"
+        },
+        {
+          "title": "Recent iNaturalist evidence (last 90 days)",
+          "status": "todo"
+        },
+        {
+          "title": "Expand to the best 20 to 30 subareas within 30 km",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "habitat-map",
+      "step": 4,
+      "title": "Map with clipped habitat",
+      "status": "todo",
+      "summary": "Flat green public bushland, 4 muted habitat zones from zoom 13+, NPWS and council reserves.",
+      "tasks": [
+        {
+          "title": "Mock up map style options",
+          "status": "todo"
+        },
+        {
+          "title": "Dark, Topo and Satellite basemaps",
+          "status": "todo"
+        },
+        {
+          "title": "NPWS estate and council bushland layers",
+          "status": "todo"
+        },
+        {
+          "title": "True clipping away from houses and private land",
+          "status": "todo"
+        },
+        {
+          "title": "4 habitat zones from vegetation mapping",
+          "status": "todo"
+        },
+        {
+          "title": "Tap a zone to see its vegetation community",
+          "status": "todo"
+        },
+        {
+          "title": "Filters: All, Walks, Creeks, Cruise, Easy",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "main-tabs",
+      "step": 5,
+      "title": "Tonight, Spot detail, Log and Intel",
+      "status": "todo",
+      "summary": "The full tabs.",
+      "tasks": [
+        {
+          "title": "Tonight: ranked list with Best overall, Best habitat, Easy tonight",
+          "status": "todo"
+        },
+        {
+          "title": "Tonight: hourly 7 to 11pm strip, BOM disagreement flag",
+          "status": "todo"
+        },
+        {
+          "title": "Silent fire danger check",
+          "status": "todo"
+        },
+        {
+          "title": "Road cruising tab",
+          "status": "todo"
+        },
+        {
+          "title": "Spot detail: route mini-map, how to herp it, access, recent sightings, directions",
+          "status": "todo"
+        },
+        {
+          "title": "Log: walks, finds and blanks, weather snapshot, CSV export",
+          "status": "todo"
+        },
+        {
+          "title": "Intel: species ID cheat sheet, seasons and geology",
+          "status": "todo"
+        },
+        {
+          "title": "Install to phone home screen",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "great-night-alert",
+      "step": 6,
+      "title": "Great-night alert",
+      "status": "todo",
+      "summary": "A scheduled task that alerts at 8/10 or better.",
+      "tasks": [
+        {
+          "title": "Scheduled nightly check",
+          "status": "todo"
+        },
+        {
+          "title": "Alert when a night scores 8/10 or better",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "step": 7,
+      "title": "Later",
+      "status": "todo",
+      "summary": "Road cruising corridors, holiday mode beyond Sydney, birds.",
+      "tasks": [
+        {
+          "title": "Road cruising corridors",
+          "status": "todo"
+        },
+        {
+          "title": "Holiday mode anywhere in the world",
+          "status": "todo"
+        },
+        {
+          "title": "Rakali",
+          "status": "todo"
+        },
+        {
+          "title": "Birds (needs an eBird API key)",
+          "status": "todo"
+        }
+      ]
+    }
+  ]
+}
