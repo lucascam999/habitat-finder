@@ -10,12 +10,27 @@ export const DEFAULT_FILTER = Object.freeze({
   time: 'night', // night | dusk
   effort: 'any', // easy | any | hard
   top: 10, // 10 | 20
+  group: 'all', // all | snakes | frogs
   speciesId: null, // rank by one target species
   radiusKm: 30,
   origin: HOME
 });
 
 const NIGHT_GROUPS = new Set(['frogs', 'snakes', 'geckos']);
+const GROUP_TAXON = { snakes: 'snake', frogs: 'frog' };
+// speciesId -> taxon (frog, snake, lizard, turtle), from species.json.
+let taxa = new Map();
+
+/** Give the filter the species list, so Snakes or Frogs works at dusk too. */
+export function useSpecies(species = []) {
+  taxa = new Map(species.map((s) => [s.id, s.taxon]));
+}
+
+/** Does this target fit the time toggle and the Snakes / Frogs / All toggle? */
+export function targetFits(t, time, group = 'all') {
+  const timeOk = time === 'dusk' ? t.group === 'dusk' : NIGHT_GROUPS.has(t.group);
+  return timeOk && (!GROUP_TAXON[group] || taxa.get(t.speciesId) === GROUP_TAXON[group]);
+}
 // Judgement call until the scoring engine (roadmap step 2) supplies Today scores:
 // rank on habitat potential only, counting each target by its likelihood.
 const LIKELIHOOD_WEIGHT = { likely: 3, possible: 2, occasional: 1 };
@@ -25,8 +40,8 @@ export function matchesMode(spot, mode) {
   return mode === 'cruise' ? cruise : spot.methods.some((m) => m !== 'road-cruise');
 }
 
-export function matchesTime(spot, time) {
-  return spot.zones.some((z) => z.targets.some((t) => (time === 'dusk' ? t.group === 'dusk' : NIGHT_GROUPS.has(t.group))));
+export function matchesTime(spot, time, group = 'all') {
+  return spot.zones.some((z) => z.targets.some((t) => targetFits(t, time, group)));
 }
 
 export function matchesEffort(spot, effort) {
@@ -38,11 +53,11 @@ export function hasTarget(spot, speciesId) {
 }
 
 /** Habitat potential for the chosen time: sum of target likelihoods, best species once. */
-export function habitatScore(spot, time, speciesId = null) {
+export function habitatScore(spot, time, speciesId = null, group = 'all') {
   const best = new Map();
   for (const z of spot.zones) {
     for (const t of z.targets) {
-      const ok = speciesId ? t.speciesId === speciesId : time === 'dusk' ? t.group === 'dusk' : NIGHT_GROUPS.has(t.group);
+      const ok = speciesId ? t.speciesId === speciesId : targetFits(t, time, group);
       if (!ok) continue;
       best.set(t.speciesId, Math.max(best.get(t.speciesId) || 0, LIKELIHOOD_WEIGHT[t.likelihood] || 0));
     }
@@ -55,7 +70,7 @@ export function habitatScore(spot, time, speciesId = null) {
 /** Spots that pass the toggles and lie inside the radius, unranked. */
 export function candidates(spots, filter = DEFAULT_FILTER) {
   const f = { ...DEFAULT_FILTER, ...filter };
-  return spots.filter((s) => matchesMode(s, f.mode) && (f.speciesId || matchesTime(s, f.time)) &&
+  return spots.filter((s) => matchesMode(s, f.mode) && (f.speciesId || matchesTime(s, f.time, f.group)) &&
     matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && kmBetween(f.origin, s.location) <= f.radiusKm);
 }
 
@@ -64,7 +79,7 @@ export function candidates(spots, filter = DEFAULT_FILTER) {
  * the scoring engine's value; a value of 0 drops the spot (no chance tonight).
  * Returns [{ spot, rank, km, score }], best first.
  */
-export function pickSpots(spots, filter = DEFAULT_FILTER, scoreOf = (s, f) => habitatScore(s, f.time, f.speciesId)) {
+export function pickSpots(spots, filter = DEFAULT_FILTER, scoreOf = (s, f) => habitatScore(s, f.time, f.speciesId, f.group)) {
   const f = { ...DEFAULT_FILTER, ...filter };
   return candidates(spots, f)
     .map((s) => ({ spot: s, km: kmBetween(f.origin, s.location), score: scoreOf(s, f) }))

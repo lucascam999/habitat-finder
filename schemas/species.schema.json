@@ -6,13 +6,14 @@
   "$defs": {
     "record": {
       "type": "object",
-      "required": ["id", "commonName", "scientificName", "group", "activity", "threatened", "inatTaxonId", "sources"],
+      "required": ["id", "commonName", "scientificName", "group", "taxon", "activity", "threatened", "inatTaxonId", "sources"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "commonName": { "type": "string", "minLength": 1 },
         "scientificName": { "type": "string", "minLength": 1 },
         "group": { "$ref": "#/$defs/group" },
+        "taxon": { "enum": ["frog", "snake", "lizard", "turtle"], "description": "From the iNaturalist taxon ancestry (Anura, Serpentes, other Squamata, Testudines). Lets the map filter snakes or frogs at dusk too." },
         "activity": { "enum": ["nocturnal", "crepuscular", "diurnal"] },
         "threatened": { "type": "boolean" },
         "inatTaxonId": { "type": ["integer", "null"], "minimum": 1 },
