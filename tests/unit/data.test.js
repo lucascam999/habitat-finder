@@ -31,6 +31,11 @@ test('broken fixture: bad spots are dropped one by one, the good one survives', 
   assert.match(byId('test-bad-schema'), /unknown key "colour"/);
   assert.match(byId('test-bad-schema'), /must be one of "likely", "possible", "occasional"/);
   assert.match(byId('test-illegal-walkin'), /bans night walk-ins/);
+  assert.match(byId('test-wrong-tenure'), /tenure says "A private owner"/);
+  assert.match(byId('test-far-parking'), /parking is .* km from the spot location/);
+  assert.match(byId('test-cruise-off-road'), /road-cruise-only spot must have a public-road route/);
+  assert.match(byId('test-private-land'), /must be true/);
+  assert.match(byId('test-open-bush'), /walking-track/);
 });
 
 test('corrupt fixture: an unreadable file loses only its own records', () => {

@@ -90,6 +90,26 @@ export function checkCrossRules(data) {
     if (acc && !acc.nightWalkInLegal && !spot.methods.includes('road-cruise')) {
       problems.push(`access "${acc.id}" bans night walk-ins, so the spot must be a road cruise`);
     }
+    // Hard rule: spots sit on documented public land run by the same manager as the access record.
+    if (acc && spot.tenure.landManager !== acc.landManager) {
+      problems.push(`tenure says "${spot.tenure.landManager}" but access "${acc.id}" is run by "${acc.landManager}"`);
+    }
+    // A road cruise needs a public road route; a walk needs a track, trail or boardwalk.
+    const onRoad = spot.route.kind === 'public-road';
+    if (onRoad && !acc?.roadCruiseLegal) {
+      problems.push(`route is a public road but access "${spot.accessId}" does not allow road cruising`);
+    }
+    if (!onRoad && spot.methods.includes('road-cruise') && spot.methods.length === 1) {
+      problems.push('a road-cruise-only spot must have a public-road route');
+    }
+    // Parking must be close to the area point, so travel times and walk-ins stay honest.
+    const parkKm = kmBetween(spot.parking, spot.location);
+    if (parkKm > 2) {
+      problems.push(`parking is ${parkKm.toFixed(1)} km from the spot location (limit 2 km)`);
+    }
+    if (spot.sightings.last90Days > spot.sightings.allTime) {
+      problems.push('sightings: last 90 days cannot exceed the all-time count');
+    }
     for (const p of problems) issues.push({ dataset: 'spots', id: spot.id, path: '$', message: p });
     return problems.length === 0;
   });
@@ -112,4 +132,13 @@ export function checkAll(files, schemas) {
   }
   const cross = checkCrossRules(data);
   return { data: cross.data, issues: issues.concat(cross.issues) };
+}
+
+/** Straight-line distance in km between two {lat, lng} points (haversine). */
+export function kmBetween(a, b) {
+  const rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
