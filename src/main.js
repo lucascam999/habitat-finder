@@ -74,34 +74,46 @@ function taskList(tasks) {
 }
 
 let mapCtl = null;
-// Tonight: the map's picked spots with their live chances. Layout follows
-// Lucas's blend (19 Dec): percentages, the out-of-10 tile look, the "species
-// in 2 hours" line and the most likely species.
+// Tonight: the map's picked spots with their live chances. Lucas (19 Dec):
+// the quick view is just the name, the overall chance and each group's
+// chance. Tap a row to open the full overview as a drop-down; tap again to
+// close it. Inside: the score-first blend (species in 2 hours, group tiles,
+// most likely species, what is holding it back).
 let tonightRoot = null;
 let tonightData = null;
-const SCORE_LAYOUT = 'score-first'; // Lucas chose Blend 1, 19 Dec
+const TONIGHT_ROW = 'pills'; // Lucas chose pills, 19 Dec (or 'columns')
 
-function scorePanel(spot, view, hero) {
-  const head = el('div', { class: 'score-head' },
-    el('div', {}, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.difficulty.level}, ${spot.difficulty.distanceKm} km`)),
-    el('div', { class: 'score-pct' }, el('b', {}, `${view.pct}%`), el('span', { class: 'meta' }, `best ${view.bestPct}%`)));
-  const line = el('div', { class: 'score-line' }, `${view.headline}: `, el('em', {}, view.finds));
-  if (!hero) {
-    const two = view.species.slice(0, 2).map((s) => `${s.name} ${s.pct}%`).join(', ');
-    return [head, line, el('div', { class: 'meta' }, two || 'No night targets listed')];
+const SHORT = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Snakes', dusk: 'Dusk' };
+
+function quickRow(spot, view, km) {
+  const name = el('span', { class: 'name' }, spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
+  const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id}` }, el('small', {}, SHORT[g.id] || g.label), el('b', {}, `${g.pct}%`)));
+  const pct = el('b', { class: 'q-pct' }, `${view.pct}%`);
+  if (TONIGHT_ROW === 'columns') {
+    return el('summary', { class: 'q-row q-columns' }, name, el('span', { class: 'q-groups' }, ...groups), pct);
   }
+  return el('summary', { class: 'q-row q-pills' },
+    el('span', { class: 'q-top' }, name, pct),
+    el('span', { class: 'q-groups' }, ...groups));
+}
+
+function overview(spot, view) {
+  const meta = el('div', { class: 'meta' }, `${spot.difficulty.level}, ${spot.difficulty.distanceKm} km. Best night here ${view.bestPct}%.`);
+  const line = el('div', { class: 'score-line' }, `${view.headline}: `, el('em', {}, view.finds));
   const tiles = el('div', { class: 'score-tiles' });
   for (const g of view.groups) {
     tiles.append(el('div', { class: `score-tile g-${g.id}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), el('span', {}, `of ${g.bestPct}%`)));
   }
   const list = el('ul', { class: 'score-species' });
   for (const s of view.species) list.append(el('li', {}, el('span', {}, s.name, el('small', {}, s.kind)), el('b', {}, `${s.pct}%`)));
-  const chips = el('div', { class: 'chips' });
-  for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
-  const likely = [el('div', { class: 'label' }, 'Most likely tonight'), list];
-  const parts = SCORE_LAYOUT === 'score-first' ? [head, line, tiles, ...likely] : [head, line, ...likely, tiles];
-  if (view.holding.length) parts.push(el('div', { class: 'label' }, 'What is holding it back'), chips);
-  return parts;
+  const parts = [meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.species.length ? list : el('div', { class: 'meta' }, 'No night targets listed')];
+  if (view.holding.length) {
+    const chips = el('div', { class: 'chips' });
+    for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
+    parts.push(el('div', { class: 'label' }, 'What is holding it back'), chips);
+  }
+  parts.push(el('button', { type: 'button', class: 'q-open', 'data-spot-id': spot.id }, 'Open spot, routes and access'));
+  return el('div', { class: 'q-body' }, ...parts);
 }
 
 function drawTonight() {
@@ -110,19 +122,22 @@ function drawTonight() {
   if (!root || !data) return;
   const species = new Map(data.species.map((s) => [s.id, s]));
   const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
+  const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
+  const open = root.querySelector('details.q-item[open]')?.dataset.scoreId;
   const list = el('ul', { class: 'spot-list' });
   let scored = 0;
-  spots.forEach((spot, i) => {
+  for (const spot of spots) {
     const row = scorer?.rows.get(spot.id);
-    const item = el('li', { class: i === 0 ? 'card tile hero' : 'row', 'data-spot-id': spot.id });
     if (row) {
       scored++;
-      item.append(...scorePanel(spot, spotView(row.score, species), i === 0));
+      const view = spotView(row.score, species);
+      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, kmById.get(spot.id)), overview(spot, view));
+      if (open === spot.id) item.open = true;
+      list.append(el('li', { class: 'row' }, item));
     } else {
-      item.append(el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`));
+      list.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
     }
-    list.append(item);
-  });
+  }
   // Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
   const rest = data.spots.filter((s) => !shown.has(s.id));
@@ -130,7 +145,7 @@ function drawTonight() {
   const restList = el('ul', { class: 'spot-list' });
   for (const spot of rest) restList.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
   more.append(restList);
-  const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Chance of at least one night target in 2 hours. Potential, never a guarantee.';
+  const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Chance of at least one night target in 2 hours. Tap a spot for the details. Potential, never a guarantee.';
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
@@ -518,6 +533,11 @@ const RENDERERS = {
       const item = e.target.closest('[data-spot-id]');
       if (item && !e.target.closest('summary')) openSpot(item.dataset.spotId);
     });
+    // One drop-down at a time, so it reads as a temporary bubble.
+    root.addEventListener('toggle', (e) => {
+      if (!e.target.matches?.('details.q-item') || !e.target.open) return;
+      for (const d of root.querySelectorAll('details.q-item[open]')) if (d !== e.target) d.open = false;
+    }, true);
     tonightRoot = root;
     tonightData = data;
     drawTonight();

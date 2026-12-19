@@ -105,3 +105,23 @@ export function skill(trials, cal = null) {
 }
 
 const round3 = (x) => Math.round(x * 1000) / 1000;
+
+/** Model version stamped on logs whose targets came from this code. */
+export const MODEL_VERSION = 'v2-2026-12-19';
+
+/**
+ * The per-target predictions a walk log stores, from a scoreSpot or
+ * scoreSpotLive result. Exposure is season x weather (hours are applied
+ * later from the log's own hours), so calibration can relearn from them.
+ * @param {object} score  Result of scoreSpot / scoreSpotLive.
+ * @returns {{speciesId:string, group:string, presence:number, p2:number, exposure:number}[]}
+ */
+export function targetsFromScore(score) {
+  return Object.values(score.groups).flatMap((g) => g.species.map((s) => ({
+    speciesId: s.speciesId,
+    group: g.id,
+    presence: s.presence,
+    p2: s.p2,
+    exposure: Math.round(s.season * s.weather * 1000) / 1000
+  })));
+}

@@ -277,7 +277,6 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .score-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .score-pct { text-align: right; display: flex; flex-direction: column; }
 .score-pct b { font-size: 30px; font-weight: 750; color: var(--accent); line-height: 1; }
-.hero .score-pct b { font-size: 36px; }
 .score-line { margin: 8px 0 4px; font-size: 14px; }
 .score-line em { font-style: normal; color: var(--accent); font-weight: 650; }
 .score-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
@@ -290,7 +289,28 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .score-species small { display: block; color: var(--muted); font-size: 11px; }
 .score-species b { color: var(--accent); }
 .chip.lo { color: #e9a38f; border-color: #4a2f28; }
-.hero .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.q-item .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+/* Tonight quick rows (19 Dec): name, chance, group chances; tap to open. */
+.spot-list .row:has(> .q-item) { padding: 0; }
+.q-item > summary { list-style: none; cursor: pointer; padding: 10px 4px; }
+.q-item > summary::-webkit-details-marker { display: none; }
+.q-pct { font-size: 1.35rem; font-weight: 750; color: var(--accent); line-height: 1; }
+.q-groups { display: flex; gap: 6px; }
+.q-g { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.72rem; color: var(--muted); }
+.q-g b { font-size: 0.8rem; color: var(--text); font-weight: 650; }
+.q-g.g-frogs b { color: var(--accent); }
+.q-g.g-dusk b { color: var(--accent-2); }
+.q-pills .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.q-pills .q-groups { flex-wrap: wrap; margin-top: 6px; }
+.q-pills .q-g { background: var(--panel-2); border-radius: 999px; padding: 3px 8px; }
+.q-columns { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; }
+.q-columns .q-g { flex-direction: column; align-items: center; gap: 0; min-width: 34px; font-size: 0.62rem; }
+.q-item[open] { background: var(--panel-2); border-radius: 14px; margin: 4px 0; }
+.q-item[open] > summary { padding: 10px 10px 4px; }
+.q-item[open] .q-pills .q-g { background: var(--panel); }
+.q-body { padding: 0 10px 12px; }
+.q-body .score-tile { background: var(--panel); }
+.q-open { margin-top: 12px; width: 100%; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
 
 /* Spot detail (layout A with numbered stops, chosen 19 Dec 2026). The map
    shows the site above; the sheet sits at half height so both stay usable. */
@@ -366,6 +386,9 @@ body[data-view="spot"] .topbar { display: none; }
 }
 .zone-toast span { width: 100%; color: var(--muted); }
 .linkish { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.q-item[open] > summary .q-groups { display: none; }
+.q-body .label { margin-top: 12px; }
+.q-km { font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-left: 6px; white-space: nowrap; }
 /* Map note: short status over the map (location found, blocked, etc). */
 .map-note {
   position: fixed; z-index: 7; left: 50%; transform: translateX(-50%);
