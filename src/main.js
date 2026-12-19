@@ -1,4 +1,5 @@
 import { loadAll } from './load.js';
+import { mountMap, FILTERS, BASEMAPS } from './map.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
@@ -28,6 +29,7 @@ function toggleSheet() {
 
 function showTab(name) {
   setSheet(SHEET_STATE[name] || 'half');
+  document.body.dataset.view = name;
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
@@ -86,22 +88,66 @@ function taskList(tasks) {
   return list;
 }
 
+let mapCtl = null;
+
+// Fill the map tile with the tapped zone, or the default text when nothing is tapped.
+function showZone(info, data) {
+  const box = document.getElementById('map-info');
+  if (!box) return;
+  box.classList.toggle('zone', Boolean(info));
+  if (!info) {
+    box.replaceChildren(
+      el('div', { class: 'label' }, 'Verified spots'),
+      el('div', { class: 'stat' }, String(data.spots.length)),
+      el('div', { class: 'meta' }, 'Zoom in and tap a zone for its vegetation community.'));
+    return;
+  }
+  const near = mapCtl?.nearestSpot(info.latlng);
+  box.replaceChildren(
+    el('div', { class: 'label' }, 'Zone'),
+    el('div', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
+    el('div', { class: 'community' }, info.community),
+    el('div', { class: 'meta' }, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.'));
+}
+
 const RENDERERS = {
   map(root, data) {
     const legend = el('div', { class: 'legend' });
     for (const [key, label] of ZONES) {
       legend.append(el('span', {}, el('i', { style: `background: var(--zone-${key})` }), label));
     }
+    document.querySelector('.map-bases')?.remove();
+    const bases = el('div', { class: 'seg map-bases', role: 'group', 'aria-label': 'Basemap' });
+    for (const [key, b] of Object.entries(BASEMAPS)) {
+      const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
+      btn.addEventListener('click', () => {
+        bases.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+        mapCtl?.setBasemap(key);
+      });
+      bases.append(btn);
+    }
     root.replaceChildren(
       el('h2', { class: 'sr-only' }, 'Map'),
       el('div', { class: 'tiles' },
-        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Habitat zones'), legend),
-        el('div', { class: 'card tile', id: 'map-info' },
-          el('div', { class: 'label' }, 'Verified spots'),
-          el('div', { class: 'stat' }, String(data.spots.length)),
-          el('div', { class: 'meta' }, 'Tap a zone on the map for its vegetation community.'))
+        el('div', { class: 'card tile', id: 'map-info' }),
+        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Habitat zones'), legend)
       )
     );
+    document.body.append(bases);
+    showZone(null, data);
+
+    // Filter chips float under the top pill, shown only on the Map view.
+    document.querySelector('.map-chips')?.remove();
+    const chips = el('div', { class: 'map-chips', role: 'group', 'aria-label': 'Spot filter' });
+    for (const [key, f] of Object.entries(FILTERS)) {
+      const btn = el('button', { class: 'chip', type: 'button', 'data-filter': key, 'aria-pressed': String(key === 'all') }, f.label);
+      btn.addEventListener('click', () => {
+        chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+        mapCtl?.setFilter(key);
+      });
+      chips.append(btn);
+    }
+    document.body.append(chips);
   },
   tonight(root, data) {
     const rings = el('div', { class: 'rings' });
@@ -203,6 +249,19 @@ async function start() {
       root.replaceChildren(el('p', { class: 'error' }, `This tab failed to draw: ${err.message}`));
       console.warn(`[habitat-finder] tab ${name} failed`, err);
     }
+  }
+  try {
+    mapCtl = mountMap(document.getElementById('map'), {
+      spots: data.spots,
+      onZoneTap: (info) => {
+        if (info && document.body.dataset.view !== 'map') showTab('map');
+        if (info) setSheet('half');
+        showZone(info, data);
+      }
+    });
+    window.__hfMap = mapCtl;
+  } catch (err) {
+    console.warn('[habitat-finder] map failed', err);
   }
   document.body.dataset.ready = 'true';
 }
