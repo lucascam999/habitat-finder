@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 // Every test fails on any console error or uncaught page error.
 // Warnings are collected so tests can assert on them.
@@ -84,7 +85,9 @@ test('roadmap: opens from the header and shows every step from the data @site', 
   await expect(steps).toHaveCount(7);
   await expect(steps.first().locator('.tasks li[data-status="done"]').first()).toBeVisible();
   expect(await page.locator('#tab-roadmap .tasks li').count()).toBeGreaterThan(30);
-  await expect(page.locator('[data-step="3"]')).toContainText('0 of 10 verified');
+  // Count comes from the shipped data, so adding spots never breaks this test.
+  const shipped = JSON.parse(readFileSync(new URL('../../data/spots.json', import.meta.url), 'utf8')).spots.length;
+  await expect(page.locator('[data-step="3"]')).toContainText(`${Math.min(shipped, 10)} of 10 verified`);
   await page.getByRole('tab', { name: 'Tonight' }).click();
   await expect(page.locator('#tab-roadmap')).toBeHidden();
 });
