@@ -9,7 +9,9 @@
 import { LOGS_KEY, readStore } from './log-core.js';
 import { loadTargets, saveTargets } from './targets.js';
 
-const GROUPS = [['all', 'All'], ['frogs', 'Frogs'], ['snakes', 'Snakes'], ['geckos', 'Geckos'], ['dusk', 'Dusk']];
+// Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
+// night or dusk tag on each species instead of a separate Dusk tab.
+const GROUPS = [['all', 'All'], ['frog', 'Frogs'], ['snake', 'Snakes'], ['lizard', 'Lizards'], ['turtle', 'Turtles']];
 const TAXON = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle' };
 const ACTIVITY = { nocturnal: 'nocturnal', crepuscular: 'dusk and dawn', diurnal: 'by day, dusk only' };
 const METHOD = {
@@ -117,7 +119,8 @@ function thumb(sp) {
  */
 export function renderIntel(root, data, ctx = {}) {
   const profiles = new Map((data['species-profiles'] || []).map((p) => [p.id, p]));
-  const all = [...data.species].sort((a, b) => a.commonName.localeCompare(b.commonName));
+  // Escaped or released pets are hidden (Lucas, 19 Dec): no wild population here.
+  const all = data.species.filter((sp) => !sp.escapee).sort((a, b) => a.commonName.localeCompare(b.commonName));
   const byId = new Map(all.map((s) => [s.id, s]));
   const nowMonth = ctx.month ?? new Date().getMonth();
   const spotsFor = new Map();
@@ -150,7 +153,7 @@ export function renderIntel(root, data, ctx = {}) {
   }
 
   function matches(sp) {
-    if (state.group !== 'all' && sp.group !== state.group) return false;
+    if (state.group !== 'all' && sp.taxon !== state.group) return false;
     const f = state.filters;
     if (f.has('active') && monthStrength(profiles.get(sp.id))[nowMonth] < 0.5) return false;
     if (f.has('targets') && !targets.has(sp.id)) return false;
@@ -172,6 +175,9 @@ export function renderIntel(root, data, ctx = {}) {
   function row(sp) {
     const p = profiles.get(sp.id);
     const tags = [TAXON[sp.taxon] || sp.group, ACTIVITY[sp.activity]];
+    const when = sp.group === 'dusk' ? 'dusk' : 'night';
+    const notTarget = (p?.how?.methods || []).includes('not-a-field-target');
+    if (notTarget) tags.push('not a target');
     const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, sp.threatened ? 'threatened' : null].filter(Boolean);
     const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${status.length ? `, ${status.join(', ')}` : ''}. Open overview.` },
       thumb(sp),
@@ -181,7 +187,10 @@ export function renderIntel(root, data, ctx = {}) {
           targets.has(sp.id) ? el('span', { class: 'in-star', title: 'Target' }, '\u2605') : null,
           life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
           sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
-        el('span', { class: 'meta' }, tags.join(' · ')),
+        el('span', { class: 'in-row-tags' },
+          el('span', { class: `in-when ${when}` }, when === 'dusk' ? 'Dusk' : 'Night'),
+          notTarget ? el('span', { class: 'in-when nt' }, 'Not a target') : null,
+          el('span', { class: 'meta' }, tags.slice(0, 2).join(' · '))),
         monthStrip(monthStrength(p), { current: nowMonth })));
     btn.addEventListener('click', () => open(sp.id));
     return el('li', {}, btn);

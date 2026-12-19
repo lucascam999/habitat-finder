@@ -83,3 +83,10 @@
 .in-target { flex: 1; }
 .in-lifeline { margin: 6px 0 12px; font-size: 0.86rem; color: var(--muted, #9aa89f); }
 .in-lifeline.on { color: var(--accent); }
+
+/* Night or dusk tag on each species (browse by animal type, 19 Dec) */
+.in-row-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.in-when { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.02em; border-radius: 999px; padding: 1px 7px; border: 1px solid currentColor; }
+.in-when.night { color: var(--accent); }
+.in-when.dusk { color: var(--accent-2); }
+.in-when.nt { color: var(--muted); }

@@ -37,6 +37,9 @@ test('lists every species with search and group filters', async ({ page }) => {
   const snakes = await rows.count();
   expect(snakes).toBeGreaterThan(5);
   expect(snakes).toBeLessThan(total);
+  // All snakes together, each tagged night or dusk.
+  await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"] .in-when.night')).toHaveText('Night');
+  await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Dusk');
 });
 
 test('tap opens the full overview, back returns to the list', async ({ page }) => {
@@ -90,4 +93,12 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await page.getByRole('button', { name: 'Back to all species' }).click();
   await page.locator('#tab-intel [data-filter="targets"]').click();
   await expect(rows).toHaveCount(3);
+});
+
+test('escaped pets are not listed', async ({ page }) => {
+  await openIntel(page);
+  await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"]')).toHaveCount(1);
+  for (const id of ['spotted-python', 'red-cornsnake', 'california-kingsnake']) {
+    await expect(page.locator(`#tab-intel [data-species-id="${id}"]`)).toHaveCount(0);
+  }
 });
