@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
   page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
-  await page.route(/basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   // Live scoring sources: empty answers, so tests never need the network.
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
@@ -27,7 +27,7 @@ async function openMap(page, query = '') {
   await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
 }
 
-test('map: flat bushland zoomed out, zones from zoom 13, tap a zone @site', async ({ page }) => {
+test('map: zone-coloured overview zoomed out, full zones from zoom 13, tap a zone @site', async ({ page }) => {
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
@@ -75,6 +75,14 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.locator('[data-toggle="effort"] [data-value="any"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('#map-info')).toContainText('road cruise, night, any difficulty');
+  // Snakes only: the made-up cruise has a frog at night and a snake at dusk only.
+  await page.locator('[data-toggle="group"] [data-value="snakes"]').click();
+  await expect(box).toHaveAttribute('data-spot-count', '0');
+  await page.locator('[data-toggle="time"] [data-value="dusk"]').click();
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(page.locator('#map-info')).toContainText('snakes, road cruise, dusk');
+  await page.locator('[data-toggle="group"] [data-value="all"]').click();
+  await page.locator('[data-toggle="time"] [data-value="night"]').click();
 
   // Radius from the start panel, then the ring handle shows it.
   await page.locator('#place-btn').click();
@@ -84,6 +92,36 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
 
   await page.locator('[data-basemap="satellite"]').click();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
+});
+
+test('map: target chip ranks spots for one species, diurnal ones at dusk only', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  const chip = page.locator('#target-chip');
+  await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  await chip.click();
+  const panel = page.locator('#target-panel');
+  await expect(panel).toBeVisible();
+  await panel.getByRole('searchbox').fill('day snake');
+  await expect(panel.locator('[data-species]')).toHaveCount(1);
+  await panel.locator('[data-species="test-day-snake"]').click();
+  await expect(panel).toBeHidden();
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  await expect(chip).toContainText('Test Day Snake');
+  // A diurnal species is a dusk target only: the time toggle follows it.
+  await expect(page.locator('[data-toggle="time"] [data-value="dusk"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#map-info')).toContainText('Test Day Snake at dusk');
+  await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '1');
+
+  // Star a target, then clear the chip.
+  await chip.click();
+  await panel.locator('li', { has: page.locator('[data-species="test-night-frog"]') }).locator('.star').click();
+  await expect(panel.locator('.mine [data-species="test-night-frog"]')).toBeVisible();
+  await panel.locator('[data-species="test-night-frog"]').click();
+  await expect(page.locator('[data-toggle="time"] [data-value="night"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#map-info')).toContainText('Test Night Frog tonight');
+  await page.locator('[data-target-clear]').click();
+  await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#map-info')).toContainText('Top 10: walk, night');
 });
 
 test('map: search a place to start from', async ({ page }) => {

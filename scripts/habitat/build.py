@@ -11,7 +11,7 @@ cells it leaves out (Berowra Valley, north of the Hawkesbury).
    residential or private zone, each grown by 15 m, so no polygon touches them.
 3. Habitat zones = mapped native vegetation clipped to that public land with
    true polygon intersection, sorted into the 4 zones by data/habitat-zones.json.
-4. Cut into web map tiles at zoom 12, plus one flat bushland overview.
+4. Cut into web map tiles at zoom 12, plus a lighter overview in the same 4 zone colours.
 Requires shapely 2.
 """
 import glob, json, math, os, sys
@@ -147,7 +147,7 @@ x0, y0 = tile_of(minx, maxy)
 x1, y1 = tile_of(maxx, miny)
 
 communities, comm_index = [], {}
-tiles, overview = [], []
+tiles, overview, public_parts = [], [], []
 os.makedirs(os.path.join(OUT, 'zones'), exist_ok=True)
 for old in glob.glob(os.path.join(OUT, 'zones', '*.json')):
     os.remove(old)
@@ -166,6 +166,7 @@ for tx in range(x0, x1 + 1):
         if public.is_empty:
             continue
         shapely.prepare(public)
+        public_parts.append(public)
         parts = {}
         for i in veg_tree.query(tb):
             g, z, name = veg[i]
@@ -186,7 +187,7 @@ for tx in range(x0, x1 + 1):
             for piece in shapely.get_parts(merged):
                 if piece.area < MIN_AREA_M2:
                     continue
-                overview.append(piece)
+                overview.append((z, piece))
                 gj = mapping(shapely.set_precision(transform(to_deg, piece), 1e-5))
                 feats.append({'type': 'Feature', 'properties': {'z': z, 'c': c}, 'geometry': gj})
         if feats:
@@ -197,12 +198,21 @@ for tx in range(x0, x1 + 1):
             print('tile', key, len(feats), flush=True)
 
 print('overview', flush=True)
-bush = unary_union([g.buffer(4, quad_segs=2) for g in overview]).buffer(-4, quad_segs=2).simplify(12)
-bush = polys(bush)
+public_all = unary_union(public_parts)
+shapely.prepare(public_all)
+# Lucas (19 Dec 2026): habitat shows in the zone colours at every zoom, never flat green.
+over_feats = []
+for z in sorted({z for z, _ in overview}):
+    shape = unary_union([g.buffer(4, quad_segs=2) for zz, g in overview if zz == z]).buffer(-4, quad_segs=2).simplify(12)
+    # Clip back to public land (simplifying must never push an edge onto private land), then
+    # tidy by 5 m, which stays well inside the 15 m keep-away.
+    shape = polys(shape.intersection(public_all).simplify(5))
+    if shape.is_empty:
+        continue
+    over_feats.append({'type': 'Feature', 'properties': {'z': z},
+                       'geometry': mapping(shapely.set_precision(transform(to_deg, shape), 1e-4))})
 with open(os.path.join(OUT, 'bushland.json'), 'w') as f:
-    json.dump({'type': 'FeatureCollection', 'features': [
-        {'type': 'Feature', 'properties': {}, 'geometry': mapping(shapely.set_precision(transform(to_deg, bush), 1e-4))}]},
-        f, separators=(',', ':'))
+    json.dump({'type': 'FeatureCollection', 'features': over_feats}, f, separators=(',', ':'))
 
 today = date.today().isoformat()
 index = {
