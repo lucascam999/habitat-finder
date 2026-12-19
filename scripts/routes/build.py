@@ -487,7 +487,9 @@ def main():
                 # public land check for walking stretches
                 off = 0.0
                 busy = sum(e['len'] for e in parts if e['props'].get('functionhierarchy') in (2, 3, 4, 5))
-                if o['mode'] == 'walk' and busy > 300:
+                # roadWalk: a recipe may walk a park road that is shut to cars at
+                # night (Lucas, 19 Dec: West Head Rd after the gate locks).
+                if o['mode'] == 'walk' and busy > 300 and not o.get('roadWalk'):
                     raise SystemExit(f"{r['spotId']}/{o['id']}: {busy:.0f} m of the walk is along a main road")
                 if o['mode'] == 'walk':
                     # Runs of consecutive track pieces off public bushland. A run

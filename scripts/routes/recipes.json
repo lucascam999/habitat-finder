@@ -1145,6 +1145,103 @@
      "cutAtM": 1200
     }
    ]
+  },
+  {
+   "spotId": "america-bay-track-dusk",
+   "options": [
+    {
+     "id": "creek",
+     "label": "Down to the creek",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "America Bay track from West Head Rd to the creek above the falls, back the same way.",
+     "waypoints": [
+      [
+       151.27234,
+       -33.60094
+      ],
+      [
+       151.26367,
+       -33.59772
+      ]
+     ],
+     "cutAtM": 700,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "wet-forest-gully",
+       "text": "Turn back here so the car is out through the gate by 8:15pm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "willunga-trig-dusk",
+   "options": [
+    {
+     "id": "trig",
+     "label": "To the trig",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Willunga Trig track across the heath to the trig, back the same way.",
+     "waypoints": [
+      [
+       151.26292,
+       -33.61714
+      ],
+      [
+       151.26422,
+       -33.61843
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Willunga Trig",
+       "habitat": "heath-rock",
+       "text": "Turn back here. Car out through the gate by 8:15pm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "west-head-rd-night-walk",
+   "options": [
+    {
+     "id": "road",
+     "label": "Up West Head Rd",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Duckholes up West Head Rd into the sandstone heath, after the gate locks, back the same way.",
+     "waypoints": [
+      [
+       151.2538,
+       -33.66334
+      ],
+      [
+       151.2591,
+       -33.65372
+      ],
+      [
+       151.26186,
+       -33.64326
+      ]
+     ],
+     "cutAtM": 2500,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "heath-rock",
+       "text": "Turn back here and walk the heath stretch again on the way down."
+      }
+     ],
+     "roadWalk": true
+    }
+   ]
   }
  ],
  "notMapped": {}
