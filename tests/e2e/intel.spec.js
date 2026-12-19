@@ -64,7 +64,12 @@ test('a species link opens straight to its overview', async ({ page }) => {
 
 test('targets toggle from the overview, life list and filters', async ({ page }) => {
   await page.goto('/index.html');
-  await page.evaluate(() => { localStorage.removeItem('hf-targets'); localStorage.removeItem('hf.walkLogs.v1'); });
+  // One phone walk with a heard-only find (made up for the test).
+  await page.evaluate(() => {
+    localStorage.removeItem('hf-targets');
+    localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: '2026-12-01-darri-track', date: '2026-12-01', spotId: 'darri-track', hours: 1, method: 'walk', found: [{ speciesId: 'giant-burrowing-frog', how: 'heard' }], targets: [] }]));
+  });
+  await page.reload();
   await openIntel(page);
   const rows = page.locator('#tab-intel [data-species-id]');
   // Default targets are Bandy-bandy and Golden-crowned Snake.
@@ -82,7 +87,7 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toHaveCount(0);
   // Heard-only species still count as not seen.
-  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]')).toHaveCount(1);
+  await expect(page.locator('#tab-intel [data-species-id="giant-burrowing-frog"]')).toHaveCount(1);
   await page.locator('#tab-intel [data-filter="notseen"]').click();
   // Star a species from its overview and it shows up as a target everywhere.
   await page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').click();

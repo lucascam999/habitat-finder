@@ -27,8 +27,10 @@ async function openLog(page) {
 
 test('log shows the walks already in the data', async ({ page }) => {
   await openLog(page);
-  await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(3);
+  await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(4);
   await expect(page.locator('#tab-log [data-log-id="2026-11-27-darri-track"]')).toContainText('Broad-tailed Gecko');
+  // A walk away from any spot shows its own place name.
+  await expect(page.locator('#tab-log [data-log-id="2026-11-14-acron-oval-garigal"]')).toContainText('Acron Oval');
 });
 
 test('live walk: tap species, survives a reload, finish saves it', async ({ page }) => {
@@ -48,7 +50,7 @@ test('live walk: tap species, survives a reload, finish saves it', async ({ page
   await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('seen x2');
   await page.getByRole('button', { name: 'Finish walk' }).click();
   await expect(page.locator('#tab-log .lg-flash')).toContainText('1 find');
-  await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(4);
+  await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(5);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));
   expect(stored[0].found).toEqual([expect.objectContaining({ speciesId: 'red-crowned-toadlet', how: 'seen', count: 2 })]);
 });
@@ -75,7 +77,7 @@ test('CSV export downloads every walk', async ({ page }) => {
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export CSV' }).click()]);
   const text = await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString());
   expect(text.split('\n')[0]).toContain('date,spot,method');
-  expect(text.trim().split('\n')).toHaveLength(4);
+  expect(text.trim().split('\n')).toHaveLength(5);
 });
 
 test('live walk records a GPS track and a photo, both kept on the saved walk', async ({ page, context }) => {
