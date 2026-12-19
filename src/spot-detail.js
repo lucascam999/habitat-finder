@@ -215,6 +215,26 @@ function logButton(onLog) {
   return b;
 }
 
+/**
+ * Potential species with tonight's chance and a bar relative to the most
+ * likely one (Lucas, 20 Dec: "a list of the potential species ... and their
+ * relative likelihood"). Shows `first` rows, the rest behind a tap.
+ * @param {object[]} items  spotView().allSpecies
+ */
+export function speciesChanceList(items, first = 6) {
+  const max = Math.max(...items.map((s) => s.chance), 0.01);
+  const row = (s) => el('li', { class: `sc-row g-${s.group}` },
+    el('div', { class: 'sc-top' },
+      el('span', { class: 'sc-name' }, s.name),
+      el('b', {}, `${s.pct}%`)),
+    el('div', { class: 'sc-bar' }, el('i', { style: `width: ${Math.max(2, Math.round((s.chance / max) * 100))}%` })),
+    el('small', {}, [s.kind, s.likelihood, s.recent ? 'recorded nearby lately' : null, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', ')));
+  const list = el('ul', { class: 'sc-list' }, ...items.slice(0, first).map(row));
+  if (items.length <= first) return list;
+  const rest = el('details', { class: 'sc-more' }, el('summary', {}, `All ${items.length} potential species`), el('ul', { class: 'sc-list' }, ...items.slice(first).map(row)));
+  return el('div', {}, list, rest);
+}
+
 export function renderSpotDetail(root, ctx) {
   const { spot, route, access, speciesById, scoreView } = ctx;
   const options = orderedOptions(route);
@@ -225,7 +245,8 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'sd-title' },
       el('h2', {}, spot.name),
       el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)),
-    scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'tonight')) : null);
+    ctx.site ? el('div', { class: 'sd-score' }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, 'out of 10 tonight'))
+      : scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'tonight')) : null);
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
 
   const parts = [head];
@@ -291,6 +312,14 @@ export function renderSpotDetail(root, ctx) {
   const how = el('ol', { class: 'sd-how' });
   for (const step of spot.howTo) how.append(el('li', {}, step));
   parts.push(el('details', { class: 'card sd-section', open: '' }, el('summary', { class: 'label' }, 'How to herp it'), how));
+
+  // Most likely tonight: every potential species with its chance.
+  if (scoreView?.allSpecies?.length) {
+    parts.push(el('div', { class: 'card sd-section sd-likely' },
+      el('div', { class: 'label' }, 'Most likely tonight'),
+      el('div', { class: 'meta' }, 'Chance of finding each in 2 hours tonight. Bars are relative to the most likely. Potential, never a guarantee.'),
+      speciesChanceList(scoreView.allSpecies)));
+  }
 
   // Species by zone.
   const zones = el('div', { class: 'sd-zones' });

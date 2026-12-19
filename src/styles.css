@@ -421,3 +421,16 @@ body[data-view="spot"] .topbar { display: none; }
 .seg button { min-height: 34px; }
 .hf-rank { position: relative; }
 .hf-rank::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+/* Potential species with tonight's chance and a relative bar (20 Dec). */
+.sc-list { list-style: none; margin: 0; padding: 0; }
+.sc-row { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.sc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.88rem; }
+.sc-top b { color: var(--accent); }
+.sc-row.g-dusk .sc-top b { color: var(--accent-2); }
+.sc-bar { height: 5px; border-radius: 3px; background: var(--line); margin: 5px 0 3px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.sc-row.g-snakes .sc-bar i { background: #e9a38f; }
+.sc-row.g-geckos .sc-bar i { background: #b9c7a5; }
+.sc-row.g-dusk .sc-bar i { background: var(--accent-2); }
+.sc-row small { display: block; color: var(--muted); font-size: 0.72rem; line-height: 1.3; }
+.sc-more > summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; padding: 8px 0 2px; }

@@ -6,7 +6,7 @@ import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
-import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS } from './spot-detail.js';
+import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList } from './spot-detail.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 
@@ -117,9 +117,7 @@ function overview(spot, view, site, km, species) {
   for (const g of view.groups) {
     tiles.append(el('div', { class: `score-tile g-${g.id}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), el('span', {}, `of ${g.bestPct}%`)));
   }
-  const list = el('ul', { class: 'score-species' });
-  for (const s of view.species) list.append(el('li', {}, el('span', {}, s.name, el('small', {}, s.kind)), el('b', {}, `${s.pct}%`)));
-  const parts = [siteWorking(site, km), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.species.length ? list : el('div', { class: 'meta' }, 'No night targets listed')];
+  const parts = [siteWorking(site, km), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
   if (view.holding.length) {
     const chips = el('div', { class: 'chips' });
     for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
@@ -239,6 +237,7 @@ function openSpot(id, optionId, fit = true) {
     access: appData.access.find((a) => a.id === spot.accessId),
     speciesById: species,
     scoreView: view,
+    site: row ? scorer.site(id, picked.find((p) => p.spot.id === id)?.km ?? null) : null,
     selected,
     noRouteReason: route?.notMapped,
     onSelect: (opt) => openSpot(id, opt),
