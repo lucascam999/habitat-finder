@@ -9,166 +9,166 @@
   "method": "Binomial GLM per group and per weather input: logit(share of night records) = season (2 harmonics) + year + weather bins. One weather input at a time, then all together.",
   "groups": {
     "frogs": {
-      "records": 3102,
+      "records": 3672,
       "single": {
         "tempWindow": [
           {
             "bin": "< 10",
             "evenings": 104,
-            "multiplier": 0.17,
-            "low": 0.17,
-            "high": 0.17
+            "multiplier": 0.19,
+            "low": 0.19,
+            "high": 0.19
           },
           {
             "bin": "10 to 12",
             "evenings": 254,
-            "multiplier": 0.32,
-            "low": 0.16,
-            "high": 0.65
+            "multiplier": 0.37,
+            "low": 0.2,
+            "high": 0.7
           },
           {
             "bin": "12 to 14",
             "evenings": 315,
-            "multiplier": 0.54,
-            "low": 0.27,
-            "high": 1.06
+            "multiplier": 0.53,
+            "low": 0.28,
+            "high": 0.99
           },
           {
             "bin": "14 to 16",
             "evenings": 369,
-            "multiplier": 0.74,
-            "low": 0.37,
-            "high": 1.46
+            "multiplier": 0.75,
+            "low": 0.4,
+            "high": 1.38
           },
           {
             "bin": "16 to 18",
             "evenings": 414,
-            "multiplier": 0.85,
-            "low": 0.43,
-            "high": 1.7
+            "multiplier": 0.86,
+            "low": 0.46,
+            "high": 1.61
           },
           {
             "bin": "18 to 20",
             "evenings": 467,
-            "multiplier": 0.9,
-            "low": 0.45,
-            "high": 1.78
+            "multiplier": 0.89,
+            "low": 0.48,
+            "high": 1.67
           },
           {
             "bin": "20 to 22",
             "evenings": 439,
-            "multiplier": 0.84,
-            "low": 0.42,
-            "high": 1.68
+            "multiplier": 0.83,
+            "low": 0.44,
+            "high": 1.55
           },
           {
             "bin": "22 to 24",
             "evenings": 223,
             "multiplier": 0.8,
-            "low": 0.4,
-            "high": 1.61
+            "low": 0.43,
+            "high": 1.51
           },
           {
             "bin": ">= 24",
             "evenings": 139,
             "multiplier": 1,
-            "low": 0.5,
-            "high": 2.01
+            "low": 0.53,
+            "high": 1.88
           }
         ],
         "meanMin10": [
           {
             "bin": "< 8",
             "evenings": 300,
-            "multiplier": 0.34,
-            "low": 0.34,
-            "high": 0.34
+            "multiplier": 0.38,
+            "low": 0.38,
+            "high": 0.38
           },
           {
             "bin": "8 to 10",
             "evenings": 346,
-            "multiplier": 1,
+            "multiplier": 0.96,
             "low": 0.7,
-            "high": 1.43
+            "high": 1.33
           },
           {
             "bin": "10 to 12",
             "evenings": 352,
             "multiplier": 1,
-            "low": 0.68,
-            "high": 1.46
+            "low": 0.71,
+            "high": 1.41
           },
           {
             "bin": "12 to 14",
             "evenings": 449,
-            "multiplier": 0.91,
-            "low": 0.61,
-            "high": 1.36
+            "multiplier": 0.87,
+            "low": 0.6,
+            "high": 1.25
           },
           {
             "bin": "14 to 16",
             "evenings": 351,
-            "multiplier": 0.87,
+            "multiplier": 0.83,
             "low": 0.57,
-            "high": 1.32
+            "high": 1.22
           },
           {
             "bin": "16 to 18",
             "evenings": 557,
-            "multiplier": 0.89,
-            "low": 0.57,
-            "high": 1.37
+            "multiplier": 0.81,
+            "low": 0.54,
+            "high": 1.2
           },
           {
             "bin": ">= 18",
             "evenings": 369,
-            "multiplier": 0.86,
-            "low": 0.55,
-            "high": 1.35
+            "multiplier": 0.85,
+            "low": 0.57,
+            "high": 1.28
           }
         ],
         "rain72": [
           {
             "bin": "< 0.2",
             "evenings": 522,
-            "multiplier": 0.6,
-            "low": 0.6,
-            "high": 0.6
+            "multiplier": 0.55,
+            "low": 0.55,
+            "high": 0.55
           },
           {
             "bin": "0.2 to 2",
             "evenings": 679,
-            "multiplier": 0.56,
-            "low": 0.49,
-            "high": 0.63
+            "multiplier": 0.53,
+            "low": 0.47,
+            "high": 0.6
           },
           {
             "bin": "2 to 5",
             "evenings": 506,
-            "multiplier": 0.74,
-            "low": 0.65,
-            "high": 0.84
+            "multiplier": 0.69,
+            "low": 0.62,
+            "high": 0.78
           },
           {
             "bin": "5 to 10",
             "evenings": 373,
-            "multiplier": 0.72,
-            "low": 0.63,
-            "high": 0.83
+            "multiplier": 0.65,
+            "low": 0.58,
+            "high": 0.74
           },
           {
             "bin": "10 to 25",
             "evenings": 419,
-            "multiplier": 0.73,
-            "low": 0.64,
-            "high": 0.83
+            "multiplier": 0.67,
+            "low": 0.6,
+            "high": 0.76
           },
           {
             "bin": ">= 25",
             "evenings": 225,
             "multiplier": 1,
-            "low": 0.86,
-            "high": 1.17
+            "low": 0.87,
+            "high": 1.15
           }
         ],
         "rainDuring": [
@@ -183,66 +183,66 @@
             "bin": "0.2 to 1",
             "evenings": 245,
             "multiplier": 1,
-            "low": 0.89,
-            "high": 1.12
+            "low": 0.9,
+            "high": 1.11
           },
           {
             "bin": "1 to 3",
             "evenings": 101,
-            "multiplier": 0.66,
-            "low": 0.55,
-            "high": 0.8
+            "multiplier": 0.68,
+            "low": 0.58,
+            "high": 0.81
           },
           {
             "bin": ">= 3",
             "evenings": 21,
-            "multiplier": 1.5,
-            "low": 1.11,
-            "high": 2.02
+            "multiplier": 1.57,
+            "low": 1.2,
+            "high": 2.06
           }
         ],
         "rhWindow": [
           {
             "bin": "< 50",
             "evenings": 158,
-            "multiplier": 0.74,
-            "low": 0.74,
-            "high": 0.74
+            "multiplier": 0.71,
+            "low": 0.71,
+            "high": 0.71
           },
           {
             "bin": "50 to 60",
             "evenings": 164,
-            "multiplier": 0.76,
-            "low": 0.62,
-            "high": 0.94
+            "multiplier": 0.72,
+            "low": 0.6,
+            "high": 0.88
           },
           {
             "bin": "60 to 70",
             "evenings": 298,
-            "multiplier": 0.66,
-            "low": 0.55,
-            "high": 0.79
+            "multiplier": 0.61,
+            "low": 0.52,
+            "high": 0.73
           },
           {
             "bin": "70 to 80",
             "evenings": 645,
-            "multiplier": 0.83,
-            "low": 0.71,
-            "high": 0.98
+            "multiplier": 0.78,
+            "low": 0.68,
+            "high": 0.91
           },
           {
             "bin": "80 to 90",
             "evenings": 916,
-            "multiplier": 0.8,
-            "low": 0.69,
-            "high": 0.94
+            "multiplier": 0.77,
+            "low": 0.67,
+            "high": 0.89
           },
           {
             "bin": ">= 90",
             "evenings": 543,
             "multiplier": 1,
-            "low": 0.85,
-            "high": 1.18
+            "low": 0.86,
+            "high": 1.16
           }
         ],
         "windMax": [
@@ -256,37 +256,37 @@
           {
             "bin": "5 to 10",
             "evenings": 941,
-            "multiplier": 0.94,
-            "low": 0.78,
-            "high": 1.13
+            "multiplier": 0.97,
+            "low": 0.81,
+            "high": 1.15
           },
           {
             "bin": "10 to 15",
             "evenings": 1017,
-            "multiplier": 0.8,
-            "low": 0.66,
-            "high": 0.96
+            "multiplier": 0.82,
+            "low": 0.69,
+            "high": 0.98
           },
           {
             "bin": "15 to 20",
             "evenings": 516,
-            "multiplier": 0.93,
+            "multiplier": 0.92,
             "low": 0.76,
-            "high": 1.13
+            "high": 1.1
           },
           {
             "bin": "20 to 25",
             "evenings": 127,
-            "multiplier": 0.83,
-            "low": 0.64,
-            "high": 1.07
+            "multiplier": 0.76,
+            "low": 0.6,
+            "high": 0.97
           },
           {
             "bin": ">= 25",
             "evenings": 29,
-            "multiplier": 1.18,
-            "low": 0.82,
-            "high": 1.7
+            "multiplier": 1.2,
+            "low": 0.86,
+            "high": 1.69
           }
         ],
         "gustMax": [
@@ -300,30 +300,30 @@
           {
             "bin": "15 to 25",
             "evenings": 862,
-            "multiplier": 0.93,
+            "multiplier": 0.92,
             "low": 0.82,
-            "high": 1.05
+            "high": 1.03
           },
           {
             "bin": "25 to 35",
             "evenings": 950,
-            "multiplier": 0.84,
-            "low": 0.74,
-            "high": 0.95
+            "multiplier": 0.81,
+            "low": 0.72,
+            "high": 0.92
           },
           {
             "bin": "35 to 45",
             "evenings": 362,
-            "multiplier": 1,
-            "low": 0.86,
-            "high": 1.16
+            "multiplier": 0.95,
+            "low": 0.83,
+            "high": 1.1
           },
           {
             "bin": ">= 45",
             "evenings": 127,
-            "multiplier": 0.79,
-            "low": 0.64,
-            "high": 0.97
+            "multiplier": 0.72,
+            "low": 0.59,
+            "high": 0.88
           }
         ],
         "moonlight": [
@@ -337,22 +337,22 @@
           {
             "bin": "0.1 to 0.3",
             "evenings": 291,
-            "multiplier": 0.83,
-            "low": 0.73,
-            "high": 0.94
+            "multiplier": 0.88,
+            "low": 0.78,
+            "high": 0.98
           },
           {
             "bin": "0.3 to 0.6",
             "evenings": 326,
-            "multiplier": 0.95,
-            "low": 0.84,
-            "high": 1.07
+            "multiplier": 0.93,
+            "low": 0.83,
+            "high": 1.04
           },
           {
             "bin": ">= 0.6",
             "evenings": 323,
-            "multiplier": 0.87,
-            "low": 0.77,
+            "multiplier": 0.88,
+            "low": 0.79,
             "high": 0.99
           }
         ]
@@ -369,108 +369,108 @@
           {
             "bin": "10 to 12",
             "evenings": 254,
-            "multiplier": 0.2,
-            "low": 0.12,
-            "high": 0.34
+            "multiplier": 0.23,
+            "low": 0.14,
+            "high": 0.37
           },
           {
             "bin": "12 to 14",
             "evenings": 315,
-            "multiplier": 0.29,
-            "low": 0.18,
-            "high": 0.47
+            "multiplier": 0.28,
+            "low": 0.17,
+            "high": 0.45
           },
           {
             "bin": "14 to 16",
             "evenings": 369,
-            "multiplier": 0.43,
+            "multiplier": 0.42,
             "low": 0.26,
-            "high": 0.7
+            "high": 0.67
           },
           {
             "bin": "16 to 18",
             "evenings": 414,
-            "multiplier": 0.55,
-            "low": 0.33,
-            "high": 0.9
+            "multiplier": 0.54,
+            "low": 0.34,
+            "high": 0.87
           },
           {
             "bin": "18 to 20",
             "evenings": 467,
-            "multiplier": 0.6,
+            "multiplier": 0.59,
             "low": 0.36,
-            "high": 0.99
+            "high": 0.94
           },
           {
             "bin": "20 to 22",
             "evenings": 439,
-            "multiplier": 0.6,
+            "multiplier": 0.59,
             "low": 0.36,
-            "high": 0.99
+            "high": 0.95
           },
           {
             "bin": "22 to 24",
             "evenings": 223,
-            "multiplier": 0.65,
+            "multiplier": 0.64,
             "low": 0.39,
-            "high": 1.08
+            "high": 1.04
           },
           {
             "bin": ">= 24",
             "evenings": 139,
             "multiplier": 1,
-            "low": 0.59,
-            "high": 1.68
+            "low": 0.61,
+            "high": 1.64
           }
         ],
         "meanMin10": [
           {
             "bin": "< 8",
             "evenings": 300,
-            "multiplier": 0.43,
-            "low": 0.43,
-            "high": 0.43
+            "multiplier": 0.48,
+            "low": 0.48,
+            "high": 0.48
           },
           {
             "bin": "8 to 10",
             "evenings": 346,
             "multiplier": 1,
-            "low": 0.71,
-            "high": 1.4
+            "low": 0.73,
+            "high": 1.36
           },
           {
             "bin": "10 to 12",
             "evenings": 352,
-            "multiplier": 0.81,
-            "low": 0.56,
-            "high": 1.16
+            "multiplier": 0.85,
+            "low": 0.61,
+            "high": 1.19
           },
           {
             "bin": "12 to 14",
             "evenings": 449,
             "multiplier": 0.68,
-            "low": 0.46,
-            "high": 1
+            "low": 0.48,
+            "high": 0.98
           },
           {
             "bin": "14 to 16",
             "evenings": 351,
             "multiplier": 0.66,
-            "low": 0.44,
-            "high": 0.99
+            "low": 0.46,
+            "high": 0.97
           },
           {
             "bin": "16 to 18",
             "evenings": 557,
-            "multiplier": 0.58,
+            "multiplier": 0.56,
             "low": 0.38,
-            "high": 0.88
+            "high": 0.82
           },
           {
             "bin": ">= 18",
             "evenings": 369,
-            "multiplier": 0.53,
-            "low": 0.34,
+            "multiplier": 0.55,
+            "low": 0.37,
             "high": 0.82
           }
         ],
@@ -478,132 +478,132 @@
           {
             "bin": "< 0.2",
             "evenings": 522,
-            "multiplier": 0.57,
-            "low": 0.57,
-            "high": 0.57
+            "multiplier": 0.54,
+            "low": 0.54,
+            "high": 0.54
           },
           {
             "bin": "0.2 to 2",
             "evenings": 679,
-            "multiplier": 0.53,
-            "low": 0.46,
-            "high": 0.61
+            "multiplier": 0.51,
+            "low": 0.45,
+            "high": 0.58
           },
           {
             "bin": "2 to 5",
             "evenings": 506,
-            "multiplier": 0.74,
-            "low": 0.65,
-            "high": 0.85
+            "multiplier": 0.7,
+            "low": 0.62,
+            "high": 0.79
           },
           {
             "bin": "5 to 10",
             "evenings": 373,
-            "multiplier": 0.74,
-            "low": 0.64,
-            "high": 0.86
+            "multiplier": 0.67,
+            "low": 0.59,
+            "high": 0.77
           },
           {
             "bin": "10 to 25",
             "evenings": 419,
-            "multiplier": 0.75,
-            "low": 0.65,
-            "high": 0.87
+            "multiplier": 0.69,
+            "low": 0.6,
+            "high": 0.79
           },
           {
             "bin": ">= 25",
             "evenings": 225,
             "multiplier": 1,
-            "low": 0.84,
-            "high": 1.18
+            "low": 0.86,
+            "high": 1.17
           }
         ],
         "rhWindow": [
           {
             "bin": "< 50",
             "evenings": 158,
-            "multiplier": 0.62,
-            "low": 0.62,
-            "high": 0.62
+            "multiplier": 0.58,
+            "low": 0.58,
+            "high": 0.58
           },
           {
             "bin": "50 to 60",
             "evenings": 164,
-            "multiplier": 0.76,
-            "low": 0.61,
-            "high": 0.95
+            "multiplier": 0.71,
+            "low": 0.58,
+            "high": 0.87
           },
           {
             "bin": "60 to 70",
             "evenings": 298,
-            "multiplier": 0.7,
-            "low": 0.57,
-            "high": 0.85
+            "multiplier": 0.64,
+            "low": 0.53,
+            "high": 0.77
           },
           {
             "bin": "70 to 80",
             "evenings": 645,
-            "multiplier": 0.95,
-            "low": 0.79,
-            "high": 1.14
+            "multiplier": 0.88,
+            "low": 0.74,
+            "high": 1.05
           },
           {
             "bin": "80 to 90",
             "evenings": 916,
-            "multiplier": 0.87,
-            "low": 0.73,
-            "high": 1.05
+            "multiplier": 0.83,
+            "low": 0.7,
+            "high": 0.98
           },
           {
             "bin": ">= 90",
             "evenings": 543,
             "multiplier": 1,
-            "low": 0.82,
-            "high": 1.22
+            "low": 0.83,
+            "high": 1.2
           }
         ],
         "windMax": [
           {
             "bin": "< 5",
             "evenings": 94,
-            "multiplier": 1,
-            "low": 1,
-            "high": 1
+            "multiplier": 0.96,
+            "low": 0.96,
+            "high": 0.96
           },
           {
             "bin": "5 to 10",
             "evenings": 941,
-            "multiplier": 0.99,
-            "low": 0.82,
+            "multiplier": 1,
+            "low": 0.84,
             "high": 1.19
           },
           {
             "bin": "10 to 15",
             "evenings": 1017,
-            "multiplier": 0.86,
-            "low": 0.71,
-            "high": 1.04
+            "multiplier": 0.88,
+            "low": 0.74,
+            "high": 1.05
           },
           {
             "bin": "15 to 20",
             "evenings": 516,
-            "multiplier": 1,
-            "low": 0.81,
-            "high": 1.22
+            "multiplier": 0.99,
+            "low": 0.82,
+            "high": 1.19
           },
           {
             "bin": "20 to 25",
             "evenings": 127,
-            "multiplier": 0.83,
-            "low": 0.64,
-            "high": 1.08
+            "multiplier": 0.77,
+            "low": 0.6,
+            "high": 0.98
           },
           {
             "bin": ">= 25",
             "evenings": 29,
-            "multiplier": 1.16,
-            "low": 0.8,
-            "high": 1.69
+            "multiplier": 1.17,
+            "low": 0.83,
+            "high": 1.66
           }
         ],
         "moonlight": [
@@ -617,29 +617,29 @@
           {
             "bin": "0.1 to 0.3",
             "evenings": 291,
-            "multiplier": 0.81,
-            "low": 0.71,
-            "high": 0.92
+            "multiplier": 0.86,
+            "low": 0.76,
+            "high": 0.96
           },
           {
             "bin": "0.3 to 0.6",
             "evenings": 326,
-            "multiplier": 0.95,
-            "low": 0.84,
-            "high": 1.07
+            "multiplier": 0.93,
+            "low": 0.83,
+            "high": 1.04
           },
           {
             "bin": ">= 0.6",
             "evenings": 323,
-            "multiplier": 0.93,
-            "low": 0.82,
-            "high": 1.05
+            "multiplier": 0.94,
+            "low": 0.84,
+            "high": 1.06
           }
         ]
       }
     },
     "snakes": {
-      "records": 489,
+      "records": 599,
       "single": {
         "tempWindow": [
           {
@@ -652,109 +652,109 @@
           {
             "bin": "10 to 12",
             "evenings": 254,
-            "multiplier": 0.03,
+            "multiplier": 0.02,
             "low": 0,
-            "high": 119.86
+            "high": 88.62
           },
           {
             "bin": "12 to 14",
             "evenings": 315,
             "multiplier": 0.04,
             "low": 0,
-            "high": 174.44
+            "high": 145.75
           },
           {
             "bin": "14 to 16",
             "evenings": 369,
-            "multiplier": 0.08,
+            "multiplier": 0.06,
             "low": 0,
-            "high": 333.18
+            "high": 242.88
           },
           {
             "bin": "16 to 18",
             "evenings": 414,
-            "multiplier": 0.17,
+            "multiplier": 0.13,
             "low": 0,
-            "high": 704.58
+            "high": 525.23
           },
           {
             "bin": "18 to 20",
             "evenings": 467,
-            "multiplier": 0.25,
+            "multiplier": 0.21,
             "low": 0,
-            "high": 1031.38
+            "high": 865.42
           },
           {
             "bin": "20 to 22",
             "evenings": 439,
-            "multiplier": 0.42,
+            "multiplier": 0.38,
             "low": 0,
-            "high": 1761.7
+            "high": 1530.75
           },
           {
             "bin": "22 to 24",
             "evenings": 223,
-            "multiplier": 0.71,
+            "multiplier": 0.62,
             "low": 0,
-            "high": 2978.42
+            "high": 2488.07
           },
           {
             "bin": ">= 24",
             "evenings": 139,
             "multiplier": 1,
             "low": 0,
-            "high": 4177.32
+            "high": 4041.04
           }
         ],
         "meanMin10": [
           {
             "bin": "< 8",
             "evenings": 300,
-            "multiplier": 0.59,
-            "low": 0.59,
-            "high": 0.59
+            "multiplier": 0.62,
+            "low": 0.62,
+            "high": 0.62
           },
           {
             "bin": "8 to 10",
             "evenings": 346,
-            "multiplier": 0.49,
-            "low": 0.15,
-            "high": 1.62
+            "multiplier": 0.58,
+            "low": 0.18,
+            "high": 1.84
           },
           {
             "bin": "10 to 12",
             "evenings": 352,
-            "multiplier": 0.66,
-            "low": 0.2,
-            "high": 2.18
+            "multiplier": 0.77,
+            "low": 0.24,
+            "high": 2.45
           },
           {
             "bin": "12 to 14",
             "evenings": 449,
-            "multiplier": 0.87,
-            "low": 0.25,
-            "high": 3.02
+            "multiplier": 0.91,
+            "low": 0.27,
+            "high": 3.04
           },
           {
             "bin": "14 to 16",
             "evenings": 351,
-            "multiplier": 0.78,
-            "low": 0.21,
-            "high": 2.9
+            "multiplier": 0.77,
+            "low": 0.22,
+            "high": 2.7
           },
           {
             "bin": "16 to 18",
             "evenings": 557,
-            "multiplier": 0.73,
-            "low": 0.19,
-            "high": 2.8
+            "multiplier": 0.74,
+            "low": 0.21,
+            "high": 2.67
           },
           {
             "bin": ">= 18",
             "evenings": 369,
             "multiplier": 1,
-            "low": 0.26,
-            "high": 3.87
+            "low": 0.28,
+            "high": 3.64
           }
         ],
         "rain72": [
@@ -768,37 +768,37 @@
           {
             "bin": "0.2 to 2",
             "evenings": 679,
-            "multiplier": 0.62,
-            "low": 0.48,
-            "high": 0.82
+            "multiplier": 0.66,
+            "low": 0.51,
+            "high": 0.83
           },
           {
             "bin": "2 to 5",
             "evenings": 506,
             "multiplier": 0.55,
-            "low": 0.41,
-            "high": 0.73
+            "low": 0.42,
+            "high": 0.71
           },
           {
             "bin": "5 to 10",
             "evenings": 373,
-            "multiplier": 0.58,
-            "low": 0.42,
-            "high": 0.79
-          },
-          {
-            "bin": "10 to 25",
-            "evenings": 419,
             "multiplier": 0.5,
             "low": 0.37,
             "high": 0.67
           },
           {
+            "bin": "10 to 25",
+            "evenings": 419,
+            "multiplier": 0.5,
+            "low": 0.39,
+            "high": 0.66
+          },
+          {
             "bin": ">= 25",
             "evenings": 225,
-            "multiplier": 0.42,
-            "low": 0.27,
-            "high": 0.66
+            "multiplier": 0.37,
+            "low": 0.24,
+            "high": 0.56
           }
         ],
         "rainDuring": [
@@ -812,23 +812,23 @@
           {
             "bin": "0.2 to 1",
             "evenings": 245,
-            "multiplier": 0.64,
-            "low": 0.42,
-            "high": 0.96
+            "multiplier": 0.65,
+            "low": 0.45,
+            "high": 0.94
           },
           {
             "bin": "1 to 3",
             "evenings": 101,
-            "multiplier": 0.25,
-            "low": 0.1,
-            "high": 0.61
+            "multiplier": 0.24,
+            "low": 0.11,
+            "high": 0.55
           },
           {
             "bin": ">= 3",
             "evenings": 21,
-            "multiplier": 0.32,
-            "low": 0.05,
-            "high": 2.29
+            "multiplier": 0.26,
+            "low": 0.04,
+            "high": 1.84
           }
         ],
         "rhWindow": [
@@ -842,118 +842,118 @@
           {
             "bin": "50 to 60",
             "evenings": 164,
-            "multiplier": 0.36,
-            "low": 0.21,
-            "high": 0.62
+            "multiplier": 0.32,
+            "low": 0.2,
+            "high": 0.52
           },
           {
             "bin": "60 to 70",
             "evenings": 298,
-            "multiplier": 0.53,
-            "low": 0.37,
-            "high": 0.76
+            "multiplier": 0.49,
+            "low": 0.36,
+            "high": 0.68
           },
           {
             "bin": "70 to 80",
             "evenings": 645,
-            "multiplier": 0.36,
-            "low": 0.26,
-            "high": 0.5
+            "multiplier": 0.32,
+            "low": 0.24,
+            "high": 0.43
           },
           {
             "bin": "80 to 90",
             "evenings": 916,
-            "multiplier": 0.37,
-            "low": 0.27,
-            "high": 0.51
+            "multiplier": 0.34,
+            "low": 0.26,
+            "high": 0.44
           },
           {
             "bin": ">= 90",
             "evenings": 543,
-            "multiplier": 0.27,
-            "low": 0.19,
-            "high": 0.4
+            "multiplier": 0.24,
+            "low": 0.17,
+            "high": 0.33
           }
         ],
         "windMax": [
           {
             "bin": "< 5",
             "evenings": 94,
-            "multiplier": 0.44,
-            "low": 0.44,
-            "high": 0.44
+            "multiplier": 0.39,
+            "low": 0.39,
+            "high": 0.39
           },
           {
             "bin": "5 to 10",
             "evenings": 941,
-            "multiplier": 0.49,
-            "low": 0.28,
-            "high": 0.85
+            "multiplier": 0.54,
+            "low": 0.31,
+            "high": 0.94
           },
           {
             "bin": "10 to 15",
             "evenings": 1017,
-            "multiplier": 0.72,
-            "low": 0.42,
-            "high": 1.26
+            "multiplier": 0.76,
+            "low": 0.44,
+            "high": 1.32
           },
           {
             "bin": "15 to 20",
             "evenings": 516,
             "multiplier": 1,
             "low": 0.57,
-            "high": 1.75
+            "high": 1.74
           },
           {
             "bin": "20 to 25",
             "evenings": 127,
-            "multiplier": 0.54,
-            "low": 0.26,
-            "high": 1.16
+            "multiplier": 0.55,
+            "low": 0.27,
+            "high": 1.12
           },
           {
             "bin": ">= 25",
             "evenings": 29,
-            "multiplier": 1.92,
-            "low": 0.88,
-            "high": 4.19
+            "multiplier": 2.39,
+            "low": 1.18,
+            "high": 4.87
           }
         ],
         "gustMax": [
           {
             "bin": "< 15",
             "evenings": 423,
-            "multiplier": 0.48,
-            "low": 0.48,
-            "high": 0.48
+            "multiplier": 0.44,
+            "low": 0.44,
+            "high": 0.44
           },
           {
             "bin": "15 to 25",
             "evenings": 862,
-            "multiplier": 0.49,
-            "low": 0.35,
-            "high": 0.7
+            "multiplier": 0.51,
+            "low": 0.37,
+            "high": 0.71
           },
           {
             "bin": "25 to 35",
             "evenings": 950,
-            "multiplier": 0.76,
-            "low": 0.54,
-            "high": 1.08
+            "multiplier": 0.71,
+            "low": 0.51,
+            "high": 0.98
           },
           {
             "bin": "35 to 45",
             "evenings": 362,
             "multiplier": 1,
-            "low": 0.68,
-            "high": 1.47
+            "low": 0.7,
+            "high": 1.43
           },
           {
             "bin": ">= 45",
             "evenings": 127,
-            "multiplier": 0.79,
-            "low": 0.47,
-            "high": 1.31
+            "multiplier": 0.78,
+            "low": 0.49,
+            "high": 1.24
           }
         ],
         "moonlight": [
@@ -967,424 +967,141 @@
           {
             "bin": "0.1 to 0.3",
             "evenings": 291,
-            "multiplier": 0.8,
-            "low": 0.59,
-            "high": 1.09
-          },
-          {
-            "bin": "0.3 to 0.6",
-            "evenings": 326,
-            "multiplier": 0.61,
-            "low": 0.43,
-            "high": 0.87
-          },
-          {
-            "bin": ">= 0.6",
-            "evenings": 323,
-            "multiplier": 1,
-            "low": 0.76,
-            "high": 1.32
-          }
-        ]
-      },
-      "joint": {
-        "tempWindow": [
-          {
-            "bin": "< 10",
-            "evenings": 104,
-            "multiplier": 0.21,
-            "low": 0.21,
-            "high": 0.21
-          },
-          {
-            "bin": "10 to 12",
-            "evenings": 254,
-            "multiplier": 0.06,
-            "low": 0.02,
-            "high": 0.22
-          },
-          {
-            "bin": "12 to 14",
-            "evenings": 315,
-            "multiplier": 0.07,
-            "low": 0.02,
-            "high": 0.2
-          },
-          {
-            "bin": "14 to 16",
-            "evenings": 369,
-            "multiplier": 0.1,
-            "low": 0.04,
-            "high": 0.25
-          },
-          {
-            "bin": "16 to 18",
-            "evenings": 414,
-            "multiplier": 0.2,
-            "low": 0.08,
-            "high": 0.48
-          },
-          {
-            "bin": "18 to 20",
-            "evenings": 467,
-            "multiplier": 0.27,
-            "low": 0.11,
-            "high": 0.64
-          },
-          {
-            "bin": "20 to 22",
-            "evenings": 439,
-            "multiplier": 0.47,
-            "low": 0.2,
-            "high": 1.11
-          },
-          {
-            "bin": "22 to 24",
-            "evenings": 223,
-            "multiplier": 0.74,
-            "low": 0.31,
-            "high": 1.78
-          },
-          {
-            "bin": ">= 24",
-            "evenings": 139,
-            "multiplier": 1,
-            "low": 0.41,
-            "high": 2.45
-          }
-        ],
-        "meanMin10": [
-          {
-            "bin": "< 8",
-            "evenings": 300,
-            "multiplier": 1,
-            "low": 1,
-            "high": 1
-          },
-          {
-            "bin": "8 to 10",
-            "evenings": 346,
-            "multiplier": 0.46,
-            "low": 0.18,
-            "high": 1.17
-          },
-          {
-            "bin": "10 to 12",
-            "evenings": 352,
-            "multiplier": 0.84,
-            "low": 0.36,
-            "high": 1.95
-          },
-          {
-            "bin": "12 to 14",
-            "evenings": 449,
-            "multiplier": 0.97,
-            "low": 0.41,
-            "high": 2.27
-          },
-          {
-            "bin": "14 to 16",
-            "evenings": 351,
-            "multiplier": 0.74,
-            "low": 0.3,
-            "high": 1.79
-          },
-          {
-            "bin": "16 to 18",
-            "evenings": 557,
-            "multiplier": 0.47,
-            "low": 0.19,
-            "high": 1.17
-          },
-          {
-            "bin": ">= 18",
-            "evenings": 369,
-            "multiplier": 0.58,
-            "low": 0.23,
-            "high": 1.47
-          }
-        ],
-        "rain72": [
-          {
-            "bin": "< 0.2",
-            "evenings": 522,
-            "multiplier": 1,
-            "low": 1,
-            "high": 1
-          },
-          {
-            "bin": "0.2 to 2",
-            "evenings": 679,
-            "multiplier": 0.69,
-            "low": 0.52,
-            "high": 0.92
-          },
-          {
-            "bin": "2 to 5",
-            "evenings": 506,
-            "multiplier": 0.69,
-            "low": 0.51,
-            "high": 0.94
-          },
-          {
-            "bin": "5 to 10",
-            "evenings": 373,
-            "multiplier": 0.83,
-            "low": 0.59,
-            "high": 1.15
-          },
-          {
-            "bin": "10 to 25",
-            "evenings": 419,
-            "multiplier": 0.84,
-            "low": 0.61,
-            "high": 1.17
-          },
-          {
-            "bin": ">= 25",
-            "evenings": 225,
-            "multiplier": 0.81,
-            "low": 0.51,
-            "high": 1.28
-          }
-        ],
-        "rhWindow": [
-          {
-            "bin": "< 50",
-            "evenings": 158,
-            "multiplier": 1,
-            "low": 1,
-            "high": 1
-          },
-          {
-            "bin": "50 to 60",
-            "evenings": 164,
-            "multiplier": 0.62,
-            "low": 0.36,
-            "high": 1.07
-          },
-          {
-            "bin": "60 to 70",
-            "evenings": 298,
-            "multiplier": 1,
-            "low": 0.68,
-            "high": 1.47
-          },
-          {
-            "bin": "70 to 80",
-            "evenings": 645,
-            "multiplier": 0.89,
-            "low": 0.6,
-            "high": 1.32
-          },
-          {
-            "bin": "80 to 90",
-            "evenings": 916,
-            "multiplier": 0.94,
-            "low": 0.63,
-            "high": 1.39
-          },
-          {
-            "bin": ">= 90",
-            "evenings": 543,
-            "multiplier": 0.73,
-            "low": 0.46,
-            "high": 1.16
-          }
-        ],
-        "windMax": [
-          {
-            "bin": "< 5",
-            "evenings": 94,
-            "multiplier": 0.88,
-            "low": 0.88,
-            "high": 0.88
-          },
-          {
-            "bin": "5 to 10",
-            "evenings": 941,
-            "multiplier": 0.74,
-            "low": 0.45,
-            "high": 1.21
-          },
-          {
-            "bin": "10 to 15",
-            "evenings": 1017,
             "multiplier": 0.77,
-            "low": 0.47,
-            "high": 1.25
-          },
-          {
-            "bin": "15 to 20",
-            "evenings": 516,
-            "multiplier": 1,
-            "low": 0.6,
-            "high": 1.66
-          },
-          {
-            "bin": "20 to 25",
-            "evenings": 127,
-            "multiplier": 0.6,
-            "low": 0.3,
-            "high": 1.21
-          },
-          {
-            "bin": ">= 25",
-            "evenings": 29,
-            "multiplier": 1.34,
-            "low": 0.64,
-            "high": 2.83
-          }
-        ],
-        "moonlight": [
-          {
-            "bin": "< 0.1",
-            "evenings": 1784,
-            "multiplier": 0.97,
-            "low": 0.97,
-            "high": 0.97
-          },
-          {
-            "bin": "0.1 to 0.3",
-            "evenings": 291,
-            "multiplier": 0.87,
-            "low": 0.64,
-            "high": 1.2
+            "low": 0.58,
+            "high": 1.02
           },
           {
             "bin": "0.3 to 0.6",
             "evenings": 326,
-            "multiplier": 0.59,
-            "low": 0.42,
+            "multiplier": 0.62,
+            "low": 0.45,
             "high": 0.85
           },
           {
             "bin": ">= 0.6",
             "evenings": 323,
             "multiplier": 1,
-            "low": 0.75,
-            "high": 1.33
+            "low": 0.78,
+            "high": 1.29
           }
         ]
-      }
-    },
-    "geckos": {
-      "records": 654,
-      "single": {
+      },
+      "joint": {
         "tempWindow": [
           {
             "bin": "< 10",
             "evenings": 104,
-            "multiplier": 0.06,
-            "low": 0.06,
-            "high": 0.06
+            "multiplier": 0.16,
+            "low": 0.16,
+            "high": 0.16
           },
           {
             "bin": "10 to 12",
             "evenings": 254,
-            "multiplier": 0.16,
-            "low": 0.02,
-            "high": 1.21
+            "multiplier": 0.04,
+            "low": 0.01,
+            "high": 0.15
           },
           {
             "bin": "12 to 14",
             "evenings": 315,
-            "multiplier": 0.24,
-            "low": 0.03,
-            "high": 1.77
+            "multiplier": 0.05,
+            "low": 0.02,
+            "high": 0.15
           },
           {
             "bin": "14 to 16",
             "evenings": 369,
-            "multiplier": 0.42,
-            "low": 0.06,
-            "high": 3.03
+            "multiplier": 0.07,
+            "low": 0.03,
+            "high": 0.16
           },
           {
             "bin": "16 to 18",
             "evenings": 414,
-            "multiplier": 0.55,
-            "low": 0.08,
-            "high": 4.02
+            "multiplier": 0.14,
+            "low": 0.06,
+            "high": 0.32
           },
           {
             "bin": "18 to 20",
             "evenings": 467,
-            "multiplier": 0.56,
-            "low": 0.08,
-            "high": 4.08
+            "multiplier": 0.22,
+            "low": 0.09,
+            "high": 0.51
           },
           {
             "bin": "20 to 22",
             "evenings": 439,
-            "multiplier": 0.66,
-            "low": 0.09,
-            "high": 4.86
+            "multiplier": 0.41,
+            "low": 0.17,
+            "high": 0.94
           },
           {
             "bin": "22 to 24",
             "evenings": 223,
-            "multiplier": 0.84,
-            "low": 0.11,
-            "high": 6.18
+            "multiplier": 0.62,
+            "low": 0.27,
+            "high": 1.46
           },
           {
             "bin": ">= 24",
             "evenings": 139,
             "multiplier": 1,
-            "low": 0.14,
-            "high": 7.38
+            "low": 0.42,
+            "high": 2.4
           }
         ],
         "meanMin10": [
           {
             "bin": "< 8",
             "evenings": 300,
-            "multiplier": 0.51,
-            "low": 0.51,
-            "high": 0.51
+            "multiplier": 1,
+            "low": 1,
+            "high": 1
           },
           {
             "bin": "8 to 10",
             "evenings": 346,
-            "multiplier": 1,
-            "low": 0.47,
-            "high": 2.11
+            "multiplier": 0.52,
+            "low": 0.21,
+            "high": 1.27
           },
           {
             "bin": "10 to 12",
             "evenings": 352,
-            "multiplier": 0.67,
-            "low": 0.29,
-            "high": 1.51
+            "multiplier": 0.96,
+            "low": 0.42,
+            "high": 2.18
           },
           {
             "bin": "12 to 14",
             "evenings": 449,
-            "multiplier": 0.68,
-            "low": 0.29,
-            "high": 1.61
+            "multiplier": 0.93,
+            "low": 0.4,
+            "high": 2.14
           },
           {
             "bin": "14 to 16",
             "evenings": 351,
-            "multiplier": 0.45,
-            "low": 0.18,
-            "high": 1.12
+            "multiplier": 0.65,
+            "low": 0.27,
+            "high": 1.55
           },
           {
             "bin": "16 to 18",
             "evenings": 557,
-            "multiplier": 0.49,
-            "low": 0.19,
-            "high": 1.24
+            "multiplier": 0.41,
+            "low": 0.17,
+            "high": 0.99
           },
           {
             "bin": ">= 18",
             "evenings": 369,
-            "multiplier": 0.62,
-            "low": 0.24,
-            "high": 1.61
+            "multiplier": 0.48,
+            "low": 0.19,
+            "high": 1.2
           }
         ],
         "rain72": [
@@ -1398,67 +1115,350 @@
           {
             "bin": "0.2 to 2",
             "evenings": 679,
-            "multiplier": 0.79,
-            "low": 0.62,
-            "high": 1.02
+            "multiplier": 0.77,
+            "low": 0.6,
+            "high": 1
           },
           {
             "bin": "2 to 5",
             "evenings": 506,
-            "multiplier": 0.82,
-            "low": 0.63,
-            "high": 1.06
+            "multiplier": 0.72,
+            "low": 0.55,
+            "high": 0.95
           },
           {
             "bin": "5 to 10",
             "evenings": 373,
-            "multiplier": 0.75,
+            "multiplier": 0.77,
             "low": 0.56,
-            "high": 1
+            "high": 1.05
           },
           {
             "bin": "10 to 25",
             "evenings": 419,
-            "multiplier": 0.78,
-            "low": 0.6,
-            "high": 1.02
+            "multiplier": 0.93,
+            "low": 0.69,
+            "high": 1.26
           },
           {
             "bin": ">= 25",
             "evenings": 225,
-            "multiplier": 0.89,
-            "low": 0.63,
-            "high": 1.25
+            "multiplier": 0.78,
+            "low": 0.5,
+            "high": 1.2
+          }
+        ],
+        "rhWindow": [
+          {
+            "bin": "< 50",
+            "evenings": 158,
+            "multiplier": 0.94,
+            "low": 0.94,
+            "high": 0.94
+          },
+          {
+            "bin": "50 to 60",
+            "evenings": 164,
+            "multiplier": 0.57,
+            "low": 0.35,
+            "high": 0.93
+          },
+          {
+            "bin": "60 to 70",
+            "evenings": 298,
+            "multiplier": 1,
+            "low": 0.71,
+            "high": 1.41
+          },
+          {
+            "bin": "70 to 80",
+            "evenings": 645,
+            "multiplier": 0.86,
+            "low": 0.61,
+            "high": 1.22
+          },
+          {
+            "bin": "80 to 90",
+            "evenings": 916,
+            "multiplier": 0.9,
+            "low": 0.64,
+            "high": 1.29
+          },
+          {
+            "bin": ">= 90",
+            "evenings": 543,
+            "multiplier": 0.69,
+            "low": 0.45,
+            "high": 1.05
+          }
+        ],
+        "windMax": [
+          {
+            "bin": "< 5",
+            "evenings": 94,
+            "multiplier": 0.87,
+            "low": 0.87,
+            "high": 0.87
+          },
+          {
+            "bin": "5 to 10",
+            "evenings": 941,
+            "multiplier": 0.88,
+            "low": 0.55,
+            "high": 1.43
+          },
+          {
+            "bin": "10 to 15",
+            "evenings": 1017,
+            "multiplier": 0.81,
+            "low": 0.5,
+            "high": 1.32
+          },
+          {
+            "bin": "15 to 20",
+            "evenings": 516,
+            "multiplier": 1,
+            "low": 0.61,
+            "high": 1.65
+          },
+          {
+            "bin": "20 to 25",
+            "evenings": 127,
+            "multiplier": 0.61,
+            "low": 0.31,
+            "high": 1.17
+          },
+          {
+            "bin": ">= 25",
+            "evenings": 29,
+            "multiplier": 1.55,
+            "low": 0.79,
+            "high": 3.03
+          }
+        ],
+        "moonlight": [
+          {
+            "bin": "< 0.1",
+            "evenings": 1784,
+            "multiplier": 0.95,
+            "low": 0.95,
+            "high": 0.95
+          },
+          {
+            "bin": "0.1 to 0.3",
+            "evenings": 291,
+            "multiplier": 0.82,
+            "low": 0.62,
+            "high": 1.1
+          },
+          {
+            "bin": "0.3 to 0.6",
+            "evenings": 326,
+            "multiplier": 0.6,
+            "low": 0.44,
+            "high": 0.83
+          },
+          {
+            "bin": ">= 0.6",
+            "evenings": 323,
+            "multiplier": 1,
+            "low": 0.77,
+            "high": 1.3
+          }
+        ]
+      }
+    },
+    "geckos": {
+      "records": 999,
+      "single": {
+        "tempWindow": [
+          {
+            "bin": "< 10",
+            "evenings": 104,
+            "multiplier": 0.03,
+            "low": 0.03,
+            "high": 0.03
+          },
+          {
+            "bin": "10 to 12",
+            "evenings": 254,
+            "multiplier": 0.11,
+            "low": 0.01,
+            "high": 0.79
+          },
+          {
+            "bin": "12 to 14",
+            "evenings": 315,
+            "multiplier": 0.14,
+            "low": 0.02,
+            "high": 0.98
+          },
+          {
+            "bin": "14 to 16",
+            "evenings": 369,
+            "multiplier": 0.22,
+            "low": 0.03,
+            "high": 1.59
+          },
+          {
+            "bin": "16 to 18",
+            "evenings": 414,
+            "multiplier": 0.33,
+            "low": 0.05,
+            "high": 2.38
+          },
+          {
+            "bin": "18 to 20",
+            "evenings": 467,
+            "multiplier": 0.41,
+            "low": 0.06,
+            "high": 2.93
+          },
+          {
+            "bin": "20 to 22",
+            "evenings": 439,
+            "multiplier": 0.45,
+            "low": 0.06,
+            "high": 3.27
+          },
+          {
+            "bin": "22 to 24",
+            "evenings": 223,
+            "multiplier": 0.65,
+            "low": 0.09,
+            "high": 4.72
+          },
+          {
+            "bin": ">= 24",
+            "evenings": 139,
+            "multiplier": 1,
+            "low": 0.14,
+            "high": 7.21
+          }
+        ],
+        "meanMin10": [
+          {
+            "bin": "< 8",
+            "evenings": 300,
+            "multiplier": 0.49,
+            "low": 0.49,
+            "high": 0.49
+          },
+          {
+            "bin": "8 to 10",
+            "evenings": 346,
+            "multiplier": 1,
+            "low": 0.51,
+            "high": 1.96
+          },
+          {
+            "bin": "10 to 12",
+            "evenings": 352,
+            "multiplier": 0.76,
+            "low": 0.37,
+            "high": 1.57
+          },
+          {
+            "bin": "12 to 14",
+            "evenings": 449,
+            "multiplier": 0.79,
+            "low": 0.37,
+            "high": 1.71
+          },
+          {
+            "bin": "14 to 16",
+            "evenings": 351,
+            "multiplier": 0.72,
+            "low": 0.32,
+            "high": 1.6
+          },
+          {
+            "bin": "16 to 18",
+            "evenings": 557,
+            "multiplier": 0.73,
+            "low": 0.32,
+            "high": 1.67
+          },
+          {
+            "bin": ">= 18",
+            "evenings": 369,
+            "multiplier": 0.92,
+            "low": 0.4,
+            "high": 2.13
+          }
+        ],
+        "rain72": [
+          {
+            "bin": "< 0.2",
+            "evenings": 522,
+            "multiplier": 1,
+            "low": 1,
+            "high": 1
+          },
+          {
+            "bin": "0.2 to 2",
+            "evenings": 679,
+            "multiplier": 0.82,
+            "low": 0.68,
+            "high": 1
+          },
+          {
+            "bin": "2 to 5",
+            "evenings": 506,
+            "multiplier": 0.72,
+            "low": 0.59,
+            "high": 0.89
+          },
+          {
+            "bin": "5 to 10",
+            "evenings": 373,
+            "multiplier": 0.67,
+            "low": 0.53,
+            "high": 0.84
+          },
+          {
+            "bin": "10 to 25",
+            "evenings": 419,
+            "multiplier": 0.64,
+            "low": 0.51,
+            "high": 0.79
+          },
+          {
+            "bin": ">= 25",
+            "evenings": 225,
+            "multiplier": 0.64,
+            "low": 0.48,
+            "high": 0.86
           }
         ],
         "rainDuring": [
           {
             "bin": "< 0.2",
             "evenings": 2357,
-            "multiplier": 0.93,
-            "low": 0.93,
-            "high": 0.93
+            "multiplier": 1,
+            "low": 1,
+            "high": 1
           },
           {
             "bin": "0.2 to 1",
             "evenings": 245,
-            "multiplier": 1,
-            "low": 0.74,
-            "high": 1.35
+            "multiplier": 0.96,
+            "low": 0.75,
+            "high": 1.24
           },
           {
             "bin": "1 to 3",
             "evenings": 101,
-            "multiplier": 0.67,
-            "low": 0.41,
-            "high": 1.09
+            "multiplier": 0.69,
+            "low": 0.47,
+            "high": 1.02
           },
           {
             "bin": ">= 3",
             "evenings": 21,
-            "multiplier": 0.9,
-            "low": 0.34,
-            "high": 2.43
+            "multiplier": 0.81,
+            "low": 0.33,
+            "high": 1.96
           }
         ],
         "rhWindow": [
@@ -1472,118 +1472,118 @@
           {
             "bin": "50 to 60",
             "evenings": 164,
-            "multiplier": 0.83,
-            "low": 0.54,
-            "high": 1.28
+            "multiplier": 0.67,
+            "low": 0.48,
+            "high": 0.93
           },
           {
             "bin": "60 to 70",
             "evenings": 298,
-            "multiplier": 0.57,
-            "low": 0.38,
-            "high": 0.84
+            "multiplier": 0.49,
+            "low": 0.37,
+            "high": 0.65
           },
           {
             "bin": "70 to 80",
             "evenings": 645,
-            "multiplier": 0.87,
-            "low": 0.63,
-            "high": 1.19
+            "multiplier": 0.55,
+            "low": 0.43,
+            "high": 0.7
           },
           {
             "bin": "80 to 90",
             "evenings": 916,
-            "multiplier": 0.76,
-            "low": 0.55,
-            "high": 1.03
+            "multiplier": 0.51,
+            "low": 0.41,
+            "high": 0.64
           },
           {
             "bin": ">= 90",
             "evenings": 543,
-            "multiplier": 0.82,
-            "low": 0.59,
-            "high": 1.15
+            "multiplier": 0.53,
+            "low": 0.41,
+            "high": 0.69
           }
         ],
         "windMax": [
           {
             "bin": "< 5",
             "evenings": 94,
-            "multiplier": 0.86,
-            "low": 0.86,
-            "high": 0.86
+            "multiplier": 0.76,
+            "low": 0.76,
+            "high": 0.76
           },
           {
             "bin": "5 to 10",
             "evenings": 941,
-            "multiplier": 1,
-            "low": 0.64,
-            "high": 1.56
+            "multiplier": 0.91,
+            "low": 0.62,
+            "high": 1.33
           },
           {
             "bin": "10 to 15",
             "evenings": 1017,
-            "multiplier": 0.96,
-            "low": 0.62,
-            "high": 1.5
+            "multiplier": 0.95,
+            "low": 0.65,
+            "high": 1.39
           },
           {
             "bin": "15 to 20",
             "evenings": 516,
-            "multiplier": 0.95,
-            "low": 0.6,
-            "high": 1.52
+            "multiplier": 1,
+            "low": 0.68,
+            "high": 1.48
           },
           {
             "bin": "20 to 25",
             "evenings": 127,
-            "multiplier": 0.98,
-            "low": 0.55,
-            "high": 1.75
+            "multiplier": 0.87,
+            "low": 0.54,
+            "high": 1.42
           },
           {
             "bin": ">= 25",
             "evenings": 29,
-            "multiplier": 1.31,
-            "low": 0.58,
-            "high": 2.97
+            "multiplier": 1.59,
+            "low": 0.85,
+            "high": 2.99
           }
         ],
         "gustMax": [
           {
             "bin": "< 15",
             "evenings": 423,
-            "multiplier": 0.86,
-            "low": 0.86,
-            "high": 0.86
+            "multiplier": 0.81,
+            "low": 0.81,
+            "high": 0.81
           },
           {
             "bin": "15 to 25",
             "evenings": 862,
-            "multiplier": 1,
-            "low": 0.75,
-            "high": 1.33
+            "multiplier": 0.9,
+            "low": 0.71,
+            "high": 1.15
           },
           {
             "bin": "25 to 35",
             "evenings": 950,
-            "multiplier": 0.95,
-            "low": 0.71,
-            "high": 1.28
+            "multiplier": 0.89,
+            "low": 0.7,
+            "high": 1.14
           },
           {
             "bin": "35 to 45",
             "evenings": 362,
-            "multiplier": 0.93,
-            "low": 0.66,
+            "multiplier": 1,
+            "low": 0.76,
             "high": 1.32
           },
           {
             "bin": ">= 45",
             "evenings": 127,
-            "multiplier": 0.84,
-            "low": 0.53,
-            "high": 1.34
+            "multiplier": 0.9,
+            "low": 0.62,
+            "high": 1.29
           }
         ],
         "moonlight": [
@@ -1597,23 +1597,23 @@
           {
             "bin": "0.1 to 0.3",
             "evenings": 291,
-            "multiplier": 0.88,
-            "low": 0.67,
-            "high": 1.14
+            "multiplier": 0.76,
+            "low": 0.6,
+            "high": 0.95
           },
           {
             "bin": "0.3 to 0.6",
             "evenings": 326,
-            "multiplier": 1,
+            "multiplier": 0.96,
             "low": 0.78,
-            "high": 1.29
+            "high": 1.19
           },
           {
             "bin": ">= 0.6",
             "evenings": 323,
-            "multiplier": 0.82,
-            "low": 0.62,
-            "high": 1.08
+            "multiplier": 1,
+            "low": 0.81,
+            "high": 1.23
           }
         ]
       },
@@ -1622,65 +1622,65 @@
           {
             "bin": "< 10",
             "evenings": 104,
-            "multiplier": 0.26,
-            "low": 0.26,
-            "high": 0.26
+            "multiplier": 0.16,
+            "low": 0.16,
+            "high": 0.16
           },
           {
             "bin": "10 to 12",
             "evenings": 254,
-            "multiplier": 0.13,
+            "multiplier": 0.11,
             "low": 0.05,
-            "high": 0.31
+            "high": 0.23
           },
           {
             "bin": "12 to 14",
             "evenings": 315,
-            "multiplier": 0.17,
-            "low": 0.08,
-            "high": 0.37
+            "multiplier": 0.12,
+            "low": 0.06,
+            "high": 0.25
           },
           {
             "bin": "14 to 16",
             "evenings": 369,
-            "multiplier": 0.3,
-            "low": 0.14,
-            "high": 0.62
+            "multiplier": 0.19,
+            "low": 0.1,
+            "high": 0.39
           },
           {
             "bin": "16 to 18",
             "evenings": 414,
-            "multiplier": 0.41,
-            "low": 0.2,
-            "high": 0.86
+            "multiplier": 0.28,
+            "low": 0.14,
+            "high": 0.57
           },
           {
             "bin": "18 to 20",
             "evenings": 467,
-            "multiplier": 0.44,
-            "low": 0.21,
-            "high": 0.92
+            "multiplier": 0.36,
+            "low": 0.18,
+            "high": 0.72
           },
           {
             "bin": "20 to 22",
             "evenings": 439,
-            "multiplier": 0.54,
-            "low": 0.26,
-            "high": 1.12
+            "multiplier": 0.41,
+            "low": 0.2,
+            "high": 0.82
           },
           {
             "bin": "22 to 24",
             "evenings": 223,
-            "multiplier": 0.72,
-            "low": 0.34,
-            "high": 1.52
+            "multiplier": 0.59,
+            "low": 0.29,
+            "high": 1.2
           },
           {
             "bin": ">= 24",
             "evenings": 139,
             "multiplier": 1,
-            "low": 0.46,
-            "high": 2.19
+            "low": 0.48,
+            "high": 2.08
           }
         ],
         "meanMin10": [
@@ -1695,205 +1695,205 @@
             "bin": "8 to 10",
             "evenings": 346,
             "multiplier": 1,
-            "low": 0.53,
-            "high": 1.87
+            "low": 0.56,
+            "high": 1.78
           },
           {
             "bin": "10 to 12",
             "evenings": 352,
+            "multiplier": 0.75,
+            "low": 0.41,
+            "high": 1.38
+          },
+          {
+            "bin": "12 to 14",
+            "evenings": 449,
+            "multiplier": 0.73,
+            "low": 0.39,
+            "high": 1.39
+          },
+          {
+            "bin": "14 to 16",
+            "evenings": 351,
             "multiplier": 0.61,
             "low": 0.31,
             "high": 1.19
           },
           {
-            "bin": "12 to 14",
-            "evenings": 449,
-            "multiplier": 0.6,
-            "low": 0.3,
-            "high": 1.21
-          },
-          {
-            "bin": "14 to 16",
-            "evenings": 351,
-            "multiplier": 0.39,
-            "low": 0.19,
-            "high": 0.82
-          },
-          {
             "bin": "16 to 18",
             "evenings": 557,
-            "multiplier": 0.36,
-            "low": 0.17,
-            "high": 0.77
+            "multiplier": 0.5,
+            "low": 0.25,
+            "high": 0.99
           },
           {
             "bin": ">= 18",
             "evenings": 369,
-            "multiplier": 0.43,
-            "low": 0.19,
-            "high": 0.93
+            "multiplier": 0.57,
+            "low": 0.28,
+            "high": 1.15
           }
         ],
         "rain72": [
           {
             "bin": "< 0.2",
             "evenings": 522,
-            "multiplier": 0.9,
-            "low": 0.9,
-            "high": 0.9
+            "multiplier": 1,
+            "low": 1,
+            "high": 1
           },
           {
             "bin": "0.2 to 2",
             "evenings": 679,
-            "multiplier": 0.76,
-            "low": 0.58,
-            "high": 0.98
+            "multiplier": 0.92,
+            "low": 0.75,
+            "high": 1.12
           },
           {
             "bin": "2 to 5",
             "evenings": 506,
-            "multiplier": 0.79,
-            "low": 0.6,
-            "high": 1.04
+            "multiplier": 0.87,
+            "low": 0.7,
+            "high": 1.09
           },
           {
             "bin": "5 to 10",
             "evenings": 373,
-            "multiplier": 0.8,
-            "low": 0.59,
-            "high": 1.08
+            "multiplier": 0.87,
+            "low": 0.68,
+            "high": 1.11
           },
           {
             "bin": "10 to 25",
             "evenings": 419,
-            "multiplier": 0.82,
-            "low": 0.62,
-            "high": 1.1
+            "multiplier": 0.86,
+            "low": 0.68,
+            "high": 1.09
           },
           {
             "bin": ">= 25",
             "evenings": 225,
-            "multiplier": 1,
-            "low": 0.69,
-            "high": 1.44
+            "multiplier": 0.91,
+            "low": 0.67,
+            "high": 1.25
           }
         ],
         "rhWindow": [
           {
             "bin": "< 50",
             "evenings": 158,
-            "multiplier": 0.67,
-            "low": 0.67,
-            "high": 0.67
+            "multiplier": 0.86,
+            "low": 0.86,
+            "high": 0.86
           },
           {
             "bin": "50 to 60",
             "evenings": 164,
-            "multiplier": 0.82,
-            "low": 0.53,
-            "high": 1.28
+            "multiplier": 0.93,
+            "low": 0.66,
+            "high": 1.31
           },
           {
             "bin": "60 to 70",
             "evenings": 298,
-            "multiplier": 0.58,
-            "low": 0.39,
-            "high": 0.87
+            "multiplier": 0.71,
+            "low": 0.52,
+            "high": 0.96
           },
           {
             "bin": "70 to 80",
             "evenings": 645,
             "multiplier": 1,
-            "low": 0.69,
-            "high": 1.44
+            "low": 0.75,
+            "high": 1.33
           },
           {
             "bin": "80 to 90",
             "evenings": 916,
-            "multiplier": 0.84,
-            "low": 0.58,
-            "high": 1.22
+            "multiplier": 0.92,
+            "low": 0.69,
+            "high": 1.23
           },
           {
             "bin": ">= 90",
             "evenings": 543,
-            "multiplier": 0.89,
-            "low": 0.6,
-            "high": 1.33
+            "multiplier": 0.99,
+            "low": 0.72,
+            "high": 1.37
           }
         ],
         "windMax": [
           {
             "bin": "< 5",
             "evenings": 94,
-            "multiplier": 0.99,
-            "low": 0.99,
-            "high": 0.99
+            "multiplier": 0.94,
+            "low": 0.94,
+            "high": 0.94
           },
           {
             "bin": "5 to 10",
             "evenings": 941,
             "multiplier": 1,
-            "low": 0.67,
-            "high": 1.5
+            "low": 0.7,
+            "high": 1.43
           },
           {
             "bin": "10 to 15",
             "evenings": 1017,
-            "multiplier": 0.85,
-            "low": 0.56,
-            "high": 1.28
+            "multiplier": 0.82,
+            "low": 0.57,
+            "high": 1.19
           },
           {
             "bin": "15 to 20",
             "evenings": 516,
-            "multiplier": 0.81,
-            "low": 0.52,
-            "high": 1.26
+            "multiplier": 0.82,
+            "low": 0.56,
+            "high": 1.21
           },
           {
             "bin": "20 to 25",
             "evenings": 127,
-            "multiplier": 0.84,
+            "multiplier": 0.77,
             "low": 0.48,
-            "high": 1.46
+            "high": 1.23
           },
           {
             "bin": ">= 25",
             "evenings": 29,
-            "multiplier": 0.92,
-            "low": 0.42,
-            "high": 2.02
+            "multiplier": 0.95,
+            "low": 0.51,
+            "high": 1.78
           }
         ],
         "moonlight": [
           {
             "bin": "< 0.1",
             "evenings": 1784,
-            "multiplier": 0.96,
-            "low": 0.96,
-            "high": 0.96
+            "multiplier": 0.95,
+            "low": 0.95,
+            "high": 0.95
           },
           {
             "bin": "0.1 to 0.3",
             "evenings": 291,
-            "multiplier": 0.87,
-            "low": 0.67,
-            "high": 1.13
+            "multiplier": 0.76,
+            "low": 0.6,
+            "high": 0.95
           },
           {
             "bin": "0.3 to 0.6",
             "evenings": 326,
-            "multiplier": 1,
+            "multiplier": 0.96,
             "low": 0.78,
-            "high": 1.29
+            "high": 1.19
           },
           {
             "bin": ">= 0.6",
             "evenings": 323,
-            "multiplier": 0.81,
-            "low": 0.62,
-            "high": 1.07
+            "multiplier": 1,
+            "low": 0.81,
+            "high": 1.23
           }
         ]
       }

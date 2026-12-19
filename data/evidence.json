@@ -1323,13 +1323,13 @@
     },
     {
       "id": "inat-sydney-weather-fit",
-      "citation": "Habitat Finder analysis (scripts/fit-weather.mjs): 2,724 Sydney evenings 2016 to 2026 with iNaturalist night records (3,102 frog, 489 nocturnal snake, 654 gecko records timed 7pm to midnight), matched to Open-Meteo historical weather at 33.75 S 151.1 E. Binomial model of each group's share of all night records, with a 2-harmonic season curve and a year trend, so each effect is within season. Results in docs/research/weather-fit.json.",
+      "citation": "Habitat Finder analysis (scripts/fit-weather.mjs): 2,724 Sydney evenings 2016 to 2026 with iNaturalist night records (3,672 frog, 599 nocturnal snake, 999 gecko records timed 7pm to midnight, 137 species), matched to Open-Meteo historical weather at 33.75 S 151.1 E. Binomial model of each group's share of all night records, with a 2-harmonic season curve and a year trend, so each effect is within season. Results in docs/research/weather-fit.json.",
       "kind": "reference",
       "status": "full-text",
       "region": "Greater Sydney",
       "findings": [
         {
-          "text": "Evening temperature was the strongest weather effect for all three night groups, within season. Relative to nights of 24 C or more: snakes 0.07 at 12 to 14 C, 0.27 at 18 to 20 C, 0.47 at 20 to 22 C, 0.74 at 22 to 24 C; geckos 0.17, 0.44, 0.54, 0.72; frogs 0.29, 0.6, 0.6, 0.65.",
+          "text": "Evening temperature was the strongest weather effect for all three night groups, within season. Relative to nights of 24 C or more: snakes 0.05 at 12 to 14 C, 0.22 at 18 to 20 C, 0.41 at 20 to 22 C, 0.62 at 22 to 24 C; geckos 0.12, 0.36, 0.41, 0.59; frogs 0.28, 0.59, 0.59, 0.64.",
           "groups": [
             "frogs",
             "snakes",
@@ -1340,7 +1340,7 @@
           ]
         },
         {
-          "text": "Frogs: 25 mm or more of rain in the previous 72 hours gave the most records; under 2 mm about 0.55 of that. Humid nights (70% or more) about 0.9 to 1, drier nights 0.6 to 0.75. Light rain during the evening did not reduce frog records.",
+          "text": "Frogs: 25 mm or more of rain in the previous 72 hours gave the most records; under 2 mm about 0.55 of that. Humid nights (70% or more) about 0.83 to 1, drier nights 0.58 to 0.71. Light rain during the evening did not reduce frog records.",
           "groups": [
             "frogs"
           ],
@@ -1350,7 +1350,7 @@
           ]
         },
         {
-          "text": "Nocturnal snakes: no gain after rain once temperature and season were counted (dry 72 hours was best, wetter 0.7 to 0.84), and rain during the evening cut records sharply (1 to 3 mm an hour about 0.25 alone). Humidity had no clear effect.",
+          "text": "Nocturnal snakes: no gain after rain once temperature and season were counted (dry 72 hours was best, wetter 0.72 to 0.93), and rain during the evening cut records sharply (1 to 3 mm an hour about 0.25 alone). Humidity had no clear effect.",
           "groups": [
             "snakes"
           ],
@@ -1360,7 +1360,7 @@
           ]
         },
         {
-          "text": "10-day mean minimum added nothing once evening temperature and season were in the model (it was flat or slightly negative). Moonlight: brighter, clearer nights 0.8 to 0.95 of dark nights for all three groups. Wind: small effects, geckos 0.8 to 0.85 above 15 km/h.",
+          "text": "10-day mean minimum added nothing once evening temperature and season were in the model (it was flat or slightly negative). Moonlight: mixed and small, 0.6 to 1 of dark nights depending on group and brightness, never a clear trend. Wind: small effects, geckos 0.8 to 0.85 above 15 km/h.",
           "groups": [
             "frogs",
             "snakes",

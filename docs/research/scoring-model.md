@@ -55,13 +55,13 @@ The same method by local hour gives each species' best hours. Effort-corrected S
 
 ## Weather curves
 
-Each group has piecewise curves from an input to a multiplier, with the evidence and reasoning stored beside it in `data/scoring-model.json`. The curves were first drawn from the literature, then checked against ten years of Sydney data: `scripts/fit-weather.mjs` matched 2,724 evenings of iNaturalist night records (3,102 frog, 489 nocturnal snake, 654 gecko) to Open-Meteo historical weather, with season and observer effort held constant ([`weather-fit.json`](weather-fit.json)). Where the Sydney data clearly disagreed with a borrowed rule, the data won and the conflict is written into the factor's note.
+Each group has piecewise curves from an input to a multiplier, with the evidence and reasoning stored beside it in `data/scoring-model.json`. The curves were first drawn from the literature, then checked against ten years of Sydney data: `scripts/fit-weather.mjs` matched 2,724 evenings of iNaturalist night records (3,672 frog, 599 nocturnal snake, 999 gecko, across 137 species) to Open-Meteo historical weather, with season and observer effort held constant ([`weather-fit.json`](weather-fit.json)). Where the Sydney data clearly disagreed with a borrowed rule, the data won and the conflict is written into the factor's note.
 
 | Group | Inputs | What the Sydney data changed |
 |---|---|---|
-| Frogs | Evening temperature, 72 h rain, humidity, 10-day warmth, heavy rain during the walk, wind, moon | 72 h rain matters more than the old cap (dry spell 0.55 of a soaking); humid nights clearly better; 10-day warmth added nothing beyond tonight's temperature, so it only flags real cold spells; light rain during the walk did not hurt |
-| Nocturnal snakes | Evening temperature, rain during the search, moon | Temperature keeps paying up to 24 C (0.27 at 18 to 20 C, 0.74 at 22 to 24 C), so 18 C is a floor, not the sweet spot. No gain after rain and no humidity effect once temperature is counted, so both were dropped despite the NSW guide (conflict noted). Rain during the evening cuts records hard |
-| Geckos | Evening temperature, wind, humidity, moon | Same steady rise with temperature to 24 C; humidity effect not seen in Sydney, kept small; bright moon about 0.8, matching Lardner et al. |
+| Frogs | Evening temperature, 72 h rain, humidity, 10-day warmth, heavy rain during the walk, wind, moon | 72 h rain matters more than the old cap (dry spell about 0.5 of a soaking); humid nights clearly better; 10-day warmth added nothing beyond tonight's temperature, so it only flags real cold spells; light rain during the walk did not hurt |
+| Nocturnal snakes | Evening temperature, rain during the search, moon | Temperature keeps paying up to 24 C (0.22 at 18 to 20 C, 0.62 at 22 to 24 C), so 18 C is a floor, not the sweet spot. No gain after rain and no humidity effect once temperature is counted, so both were dropped despite the NSW guide (conflict noted). Rain during the evening cuts records hard |
+| Geckos | Evening temperature, wind, humidity, moon | Same steady rise with temperature to 24 C; humidity effect not seen in Sydney, kept small; moon kept at 20% at most from Lardner et al. (Sydney data mixed) |
 | Dusk | Late afternoon temperature, daytime cloud, rain at dusk | Not yet fitted (needs daytime effort); literature only |
 
 How this answers the six audit fixes:
@@ -87,7 +87,7 @@ Humidity is never a gate, and pressure is not used.
 - iNaturalist records show where and when people look and what they bother to log. Effort correction removes a lot of that, not all.
 - Species with few Sydney records (Tyler's Tree Frog, Small-eyed Snake, Broad-headed Snake) lean on their group curves.
 - Independence between species within a group is an assumption.
-- Three walk logs cannot calibrate much yet. Fitted on them anyway, the model under-predicted heard frogs (about 2.6 times too low) and was about right for snakes, geckos and dusk species; Brier score 0.187 before, 0.136 after. The multipliers move as logs come in.
+- Three walk logs cannot calibrate much yet. Fitted on them anyway, the model under-predicted heard frogs (about 2.7 times too low) and was about right for snakes and dusk species; Brier score 0.118 before, 0.085 after, over 61 species-walk pairs. The multipliers move as logs come in.
 
 ## First check against Lucas's walks
 
@@ -95,8 +95,8 @@ Scored with the weather of each night (walk length assumed where not logged):
 
 | Walk | Old score | New: any night target | Frogs | Snakes | Geckos | Found |
 |---|---|---|---|---|---|---|
-| Darri Track, 27 Nov | 7.7 | 69% | 67% | 1% | 6% | 3 frogs heard (Red-crowned Toadlets many), Broad-tailed Gecko |
-| Duckhole, 10 Dec | 8.4 | 43% | 39% | none listed | none listed | Water Dragon at dusk, 1 frog unidentified |
-| STEP Track, 17 Dec | 9.1 | 78% | 74% | 4% | 10% | 4 frogs heard, no snakes or geckos |
+| Darri Track, 27 Nov | 7.7 | 69% | 65% | 1% | 8% | 3 frogs heard (Red-crowned Toadlets many), Broad-tailed Gecko |
+| Duckhole, 10 Dec | 8.4 | 42% | 37% | 4% | 5% | Water Dragon at dusk (dusk chance 48%), 1 frog unidentified |
+| STEP Track, 17 Dec | 9.1 | 75% | 70% | 6% | 10% | 4 frogs heard, no snakes or geckos |
 
-The STEP night that felt dead scored 9.1 under the old model. The new one calls it a frog night with a 4% snake chance and 10% gecko chance, which is what happened.
+The STEP night that felt dead scored 9.1 under the old model. The new one calls it a frog night with a 6% snake chance and 10% gecko chance, which is what happened.
