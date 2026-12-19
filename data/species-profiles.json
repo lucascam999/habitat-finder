@@ -2,6 +2,65 @@
   "schemaVersion": 1,
   "profiles": [
     {
+      "id": "asian-house-gecko",
+      "summary": "Introduced gecko with a loud 'chuck-chuck-chuck' call, hunting insects at lights on buildings.",
+      "when": {
+        "text": "Hunts insects drawn to lights at night; pale at night, darker by day (Queensland Museum). Local records (iNaturalist, 58 research-grade within 50 km) peak in Jan, Mar, Nov, Dec; 41% of 58 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          3,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW guidance for related geckos says avoid nights below 16 to 18 C or below 60% humidity; activity peaks on warm, humid nights (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Houses and buildings; has also invaded bushland in Queensland (Queensland Museum).",
+        "microhabitat": "Lit walls.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Not a target. Report bushland records to iNaturalist."
+      },
+      "identification": {
+        "features": "Pale pinkish-brown to dark grey; spines along the back and tail edges; all toes clawed; wavy pupil edges; loud 'chuck' call (Queensland Museum).",
+        "size": "About 11 cm total",
+        "lookAlikes": [
+          {
+            "name": "Robust Velvet Gecko",
+            "howToTell": "Velvet has ladder-like blotches and a thick tail and is quiet (Queensland Museum)."
+          }
+        ]
+      },
+      "diet": "Insects.",
+      "conservation": "Introduced from South-East Asia; Australia's most successful invasive reptile (Queensland Museum).",
+      "sources": [
+        {
+          "url": "https://collections.qm.qld.gov.au/topics/368/asian-house-gecko",
+          "title": "Queensland Museum: Asian House Gecko",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://blog.qm.qld.gov.au/2020/04/14/what-species-of-geckos-can-you",
+          "title": "Queensland Museum blog: What species of geckos can you find around your home?",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=51940&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: asian-house-gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "bandy-bandy",
       "summary": "Black and white ringed burrowing snake that surfaces at night to hunt blind snakes. Lucas's big road-cruising target.",
       "when": {
@@ -61,6 +120,178 @@
       ]
     },
     {
+      "id": "bar-sided-skink",
+      "summary": "Medium-sized forest skink with dark bars on the sides, often on logs and rocks near creeks.",
+      "when": {
+        "text": "Local records peak in summer; 9% of timed records are at night. Local records (iNaturalist, 548 research-grade within 50 km) peak in Jan, Mar, Nov, Dec; 9% of 395 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          3,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "NSW and Queensland (Reptile Database, cited via Wikipedia). No species-level field account was reachable here (the standard reference, Wilson & Swan's field guide, is not online). Details below lean on local iNaturalist records and say so.",
+        "microhabitat": "Logs, trunks and rocks in moist forest and gullies, by local records.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "spotlight-walk"
+        ],
+        "text": "Scan logs and rocks along gully tracks late in the day; it is also seen on warm evenings."
+      },
+      "identification": {
+        "features": "Dark bars along the sides (common name).",
+        "lookAlikes": [
+          {
+            "name": "Eastern Water Skink",
+            "howToTell": "Water skinks are larger, speckled rather than barred, and stay close to water."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Concinnia_tenuis",
+          "title": "Wikipedia: Concinnia tenuis (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=538970&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: bar-sided-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "black-rock-skink",
+      "summary": "Large, very dark rock skink living in family groups. Only 2 records within 30 km; more common inland.",
+      "when": {
+        "text": "Diurnal (Museums Victoria). Local records (iNaturalist, 2 research-grade within 50 km) peak in Mar, Nov; 0% of 2 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky and timbered areas such as forest and woodland, from central NSW to the Grampians (Museums Victoria).",
+        "microhabitat": "Rock crevices.",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan rock crevices on sunny days with binoculars. Occasional in Sydney."
+      },
+      "identification": {
+        "features": "Large, chunky, very dark with paler broken dashes, orange-toned belly and whitish throat (Museums Victoria).",
+        "size": "Up to 14 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Cunningham's Skink",
+            "howToTell": "Cunningham's has a strongly spiny, keeled tail."
+          }
+        ]
+      },
+      "diet": "Invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/14985",
+          "title": "Museums Victoria: Black Rock Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=38603&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: black-rock-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "blackish-blind-snake",
+      "summary": "Pink-grey, worm-like burrowing snake living in ant and termite tunnels. The Bandy-bandy's main prey, so where it lives, bandies can follow.",
+      "when": {
+        "text": "No activity time found in the Australian Museum or cited sources. Local records peak in summer. Local records (iNaturalist, 163 research-grade within 50 km) peak in Jan, Nov, Dec; 36% of 159 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW survey guidance for related nocturnal elapids wants air above 18 C, ideally 1 to 2 days after rain on a humid night (evidence: nsw-reptile-survey-guide-2022). Season dominates over nightly weather (brown-shine-2002).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Wherever ants and termites are plentiful, using their underground tunnels (Australian Museum).",
+        "microhabitat": "Surface at night on warm, wet nights; often found crossing roads or paths.",
+        "zones": [
+          "woodland-ridge",
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Watch roads and tracks closely on warm nights, especially after rain. Easily mistaken for an earthworm. Do not dig or flip rocks."
+      },
+      "identification": {
+        "features": "Small, worm-like; pink or grey; smooth scales with no broad belly scales; eyes are small dark spots under head scales; very short tail ending in a conical spine (Australian Museum).",
+        "size": "Up to 75 cm",
+        "lookAlikes": [
+          {
+            "name": "Earthworm",
+            "howToTell": "A blind snake has scales, a forked tongue and eye spots."
+          }
+        ]
+      },
+      "diet": "Ants and termites, and their eggs and larvae (Australian Museum). Follows ant trails by scent (Webb & Shine 1992, cited via Wikipedia).",
+      "conservation": "Not listed. Harmless.",
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/blind-snake/",
+          "title": "Australian Museum: Blind Snake",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Anilios_nigrescens",
+          "title": "Wikipedia: Blackish blind snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
+          "title": "Greenlees, Webb & Shine 2005",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=539291&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: blackish-blind-snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "broad-headed-snake",
       "summary": "Endangered sandstone specialist: under rock slabs on cliff edges in cooler months, up in tree hollows near escarpments in summer. Hunts velvet geckos at night.",
       "when": {
@@ -114,6 +345,67 @@
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=35234&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: broad-headed-snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "broad-palmed-rocket-frog",
+      "summary": "Pointy-nosed rocket frog of open woodland and farm dams, with yellow-mottled thighs.",
+      "when": {
+        "text": "Breeds spring to autumn (FrogID). Local records (iNaturalist, 68 research-grade within 50 km) peak in Jan, Mar, Apr, Oct, Nov, Dec; 49% of 67 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          3,
+          4,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: calling follows season most, then warmth over the past 10 days, then recent rain; rain in the previous 72 hours raised calling in 8 of 9 NSW pond frogs; avoid cold, windy, dry nights and heavy rain (evidence: thompson-2022-frogid, lemckert-penman-mahony-2013, nsw-frog-survey-guide-2020).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open woodland and farmland; eggs sink to the bottom of ponds and dams (FrogID).",
+        "microhabitat": "Grassy dam and pond edges.",
+        "zones": [
+          "woodland-ridge",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at dams in open country on warm nights, then spotlight the grassy margins."
+      },
+      "identification": {
+        "features": "Brown or grey back, dark stripe from the snout widening along the side, yellow backs of thighs and groin with brown or black mottling, pointed snout, toes nearly fully webbed (FrogID).",
+        "size": "Up to 4.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Wallum Rocket Frog",
+            "howToTell": "Wallum lacks yellow on the thighs and groin (FrogID)."
+          },
+          {
+            "name": "Stony-creek frogs",
+            "howToTell": "Broad-palmed has a pointier snout and a more elongated body (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN Least Concern.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-latopalmata",
+          "title": "FrogID: Broad-palmed Rocket Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=23654&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: broad-palmed-rocket-frog",
           "checked": "2026-12-19"
         }
       ]
@@ -232,6 +524,176 @@
       ]
     },
     {
+      "id": "burtons-legless-lizard",
+      "summary": "Long-snouted legless lizard that ambushes skinks. Feeds mainly by day but moves mostly at night, so it turns up on warm evening walks and roads.",
+      "when": {
+        "text": "Active both at night and during the day (Museums Victoria). Feeds mainly by day but moves mostly at night (Wall & Shine 2013, cited via Wikipedia). Local records (iNaturalist, 83 research-grade within 50 km) peak in Feb, Mar, May, Oct, Nov, Dec; 37% of 81 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          2,
+          3,
+          5,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Many habitats from desert sand to sclerophyll forest and woodland (Museums Victoria); leaf litter, grass and old burrows (Cogger 2000; Wall & Shine 2013, cited via Wikipedia).",
+        "microhabitat": "Leaf litter and grass at track edges; roads on warm evenings.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Scan track edges late in the day and keep watching after dark on warm nights; check legless 'snakes' on roads for a pointed snout."
+      },
+      "identification": {
+        "features": "Long, pointed, wedge-shaped head, usually darker than the body; two narrow white stripes from the nose along the sides; colour cream, grey, brown or dark red (Museums Victoria). Visible ear holes and a fleshy, unforked tongue (Wall & Shine, via Wikipedia).",
+        "size": "Up to 29 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Snakes",
+            "howToTell": "Pointed snout, ear holes, long tail and fleshy tongue."
+          }
+        ]
+      },
+      "diet": "Almost only lizards, mainly skinks, swallowed head first (Museums Victoria; Cogger 2000 via Wikipedia).",
+      "conservation": "Not listed. Harmless.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/api/search?recordtype=species&query=Lialis+burtonis",
+          "title": "Museums Victoria species record: Burton's Legless Lizard",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Burton%27s_legless_lizard",
+          "title": "Wikipedia: Burton's legless lizard (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=36978&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: burtons-legless-lizard",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "cane-toad",
+      "summary": "Invasive toad from the Americas. A few Sydney records, almost certainly hitchhikers; FrogID reports it on the NSW mid north coast and south of it.",
+      "when": {
+        "text": "Breeds year round (FrogID). Only 4 local records. Local records (iNaturalist, 4 research-grade within 50 km) peak in May; 0% of 4 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          5
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: calling follows season most, then warmth over the past 10 days, then recent rain; rain in the previous 72 hours raised calling in 8 of 9 NSW pond frogs; avoid cold, windy, dry nights and heavy rain (evidence: thompson-2022-frogid, lemckert-penman-mahony-2013, nsw-frog-survey-guide-2020).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Nearly every habitat, including suburbs, mostly in open areas (FrogID).",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Not a target. If you see one, photograph it and report it to FrogID or NSW authorities; do not confuse young toads with native frogs."
+      },
+      "identification": {
+        "features": "Dry warty skin, large parotoid glands behind the head, light brown or yellow-brown with darker patches; young toads grey with yellow or red spots (FrogID).",
+        "size": "Up to 15 cm",
+        "lookAlikes": [
+          {
+            "name": "Smooth Toadlet and froglets",
+            "howToTell": "Young toads lack the coloured groin and thigh markings of toadlets and froglets (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Invasive pest (FrogID). Toxic to pets and wildlife.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/rhinella-marina",
+          "title": "FrogID: Cane Toad",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=553515&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: cane-toad",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "coastal-banjo-frog",
+      "summary": "The banjo frog of coastal Sydney: a 'bonk' from dams and creek pools after rain. Split from the Eastern Banjo Frog.",
+      "when": {
+        "text": "Breeds spring to late summer after rain (FrogID). Local records (iNaturalist, 14 research-grade within 50 km) peak in Dec; 100% of 13 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds after rain from spring to late summer (FrogID).",
+        "basis": "species",
+        "rain": "After rain."
+      },
+      "where": {
+        "text": "Ponds, dams, swamps, roadside ditches and creek pools in the Sydney Basin and NSW north coast (FrogID).",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for the banjo twang at dams and ditches after rain; the frog often calls hidden at the water's edge."
+      },
+      "call": "Banjo-like twang (FATS, for banjo frogs before the split).",
+      "identification": {
+        "features": "Brown back with stripes, blotches or mottling, light sides with darker spots, plain cream belly, gold iris, only a trace of toe webbing (FrogID).",
+        "size": "Up to 6.3 cm",
+        "lookAlikes": [
+          {
+            "name": "Eastern Banjo Frog",
+            "howToTell": "Eastern Banjo has moderate to well-developed hind-foot webbing (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN not evaluated.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-superciliaris",
+          "title": "FrogID: Coastal Banjo Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.fats.org.au/images/Publications/frogs-of-sydney.pdf",
+          "title": "FATS (Anstis): Frogs of Sydney poster",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1545222&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: coastal-banjo-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "common-eastern-froglet",
       "callingRecordsByMonth": {
         "counts": [
@@ -324,6 +786,59 @@
       "conservation": "Least Concern."
     },
     {
+      "id": "common-scaly-foot",
+      "summary": "Large legless lizard with rough keeled scales and broken stripes. Often taken for a snake; it has a fleshy tongue and tiny hind flaps.",
+      "when": {
+        "text": "Usually most active after dawn or before dusk (Museums Victoria); 31% of local timed records are after dark, so warm evenings count too. Local records (iNaturalist, 216 research-grade within 50 km) peak in Nov; 31% of 212 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sclerophyll forest to coastal heath, usually under timber or in leaf litter (Museums Victoria).",
+        "microhabitat": "Track edges and leaf litter in heath and dry forest.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "road-cruise"
+        ],
+        "text": "Scan track edges and quiet roads in the last hour of light and into warm evenings in late spring and summer."
+      },
+      "identification": {
+        "features": "Keeled, rough-looking scales; grey or brown, usually with interrupted dark stripes along the back (Museums Victoria).",
+        "size": "Up to 24 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Snakes",
+            "howToTell": "Legless lizards have a long tail, a broad fleshy tongue, ear holes and tiny hind-limb flaps."
+          }
+        ]
+      },
+      "diet": "Mainly invertebrates, occasionally other skinks (Museums Victoria).",
+      "conservation": "Not listed. Harmless.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8392",
+          "title": "Museums Victoria: Common Scaly-foot",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=36963&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: common-scaly-foot",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "common-tree-snake",
       "summary": "Slender, harmless, large-eyed tree snake hunting frogs near water by day.",
       "when": {
@@ -370,6 +885,231 @@
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=26638&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: common-tree-snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "copper-tailed-skink",
+      "summary": "Fast, boldly striped skink with copper limbs, darting between sandstone slabs on sunny heath.",
+      "when": {
+        "text": "Diurnal (Museums Victoria). Local records (iNaturalist, 577 research-grade within 50 km) peak in Jan, Feb, Mar, Apr, Oct, Nov, Dec; 3% of 395 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Woodlands and heaths in coastal areas and ranges, especially rocky outcrops; burrows under rock slabs on sandy soil (Museums Victoria).",
+        "microhabitat": "Sunny sandstone slabs on heath and ridge tops.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan sunny sandstone platforms in the warm part of the day. Do not lift slabs."
+      },
+      "identification": {
+        "features": "Black back stripe, black and white or yellowish side stripes, white stripe from the lip over the ear to the tail, copper or reddish limbs striped black (Museums Victoria).",
+        "size": "Up to 8 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Larger and stockier with a different stripe pattern."
+          }
+        ]
+      },
+      "diet": "Small invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/15230",
+          "title": "Museums Victoria: Copper-tailed Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=98781&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: copper-tailed-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "cunninghams-skink",
+      "summary": "Large spiny-tailed skink living in family groups on rock outcrops; bolts into crevices and puffs up when disturbed.",
+      "when": {
+        "text": "Diurnal (Australian Museum). Local records (iNaturalist, 525 research-grade within 50 km) peak in Jan, Feb, Mar, Oct, Nov, Dec; 4% of 399 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forests and open woodlands with rock outcrops; groups bask on rocks and shelter in rock ledges (Australian Museum).",
+        "microhabitat": "Sunny sandstone outcrops and ledges.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "rock-wall"
+        ],
+        "text": "Scan sunny outcrops from a distance with binoculars in the warm part of the day. Never pull animals from crevices."
+      },
+      "identification": {
+        "features": "Long tail with keeled, spiny scales from the neck to the tip; short legs; dark brown, reddish or jet black, often with scattered paler scales (Australian Museum).",
+        "size": "About 25 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Black Rock Skink",
+            "howToTell": "Black Rock Skink is very dark with paler broken dashes and an orange belly, and lacks the strongly spiny tail (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Omnivore: insects, snails, slugs, fruit and leaves (Australian Museum).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/cunninghams-skink/",
+          "title": "Australian Museum: Cunningham's Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=38632&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: cunninghams-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dainty-tree-frog",
+      "summary": "Small lime-green tree frog with yellow sides and an orange eye, calling after heavy summer rain.",
+      "when": {
+        "text": "Breeds in spring to summer after heavy rain; calling peaks January and February (FrogID). Local records (iNaturalist, 35 research-grade within 50 km) peak in Jan; 36% of 33 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1
+        ]
+      },
+      "triggers": {
+        "text": "Breeds after heavy rain (FrogID). No temperature threshold found; group evidence applies.",
+        "basis": "species",
+        "rain": "Heavy rain."
+      },
+      "where": {
+        "text": "Wet and dry sclerophyll forest, woodland, rainforest and suburbs (FrogID).",
+        "microhabitat": "Leaves and reeds around ponds and flooded areas.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Go on the first warm nights after a heavy summer downpour and spotlight foliage around temporary ponds."
+      },
+      "identification": {
+        "features": "Lime or olive-green back, bright yellow sides and belly, pale stripe from the nostril past the eye, orange iris, purple or reddish backs of thighs (FrogID).",
+        "size": "Up to 4.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Red-eyed Tree Frog",
+            "howToTell": "Red-eyed is bigger, has a red iris and no stripe past the eye (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-gracilenta",
+          "title": "FrogID: Dainty Tree Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1632446&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: dainty-tree-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dark-flecked-garden-skink",
+      "summary": "The little brown skink of every Sydney garden and track edge, foraging in leaf litter.",
+      "when": {
+        "text": "Local records peak in March, April and November; 5% of timed records are at night. Museums Victoria does not state activity time. Local records (iNaturalist, 1032 research-grade within 50 km) peak in Mar, Apr, Nov; 5% of 396 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          4,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest edges, coastal heath and woodland; common in suburban gardens (Museums Victoria).",
+        "microhabitat": "Leaf litter and track edges.",
+        "zones": [
+          "woodland-ridge",
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch leaf litter at track edges in warm weather. Too common to need a plan."
+      },
+      "identification": {
+        "features": "Small grey-brown or bronze skink, sometimes a back stripe and a dark brown side stripe from neck to tail, grey throat striations (Museums Victoria).",
+        "size": "Up to 6 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Pale-flecked Garden Sunskink",
+            "howToTell": "Pale-flecked has more distinct dark stripes and a speckled look (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Small invertebrates, mainly insects (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/12406",
+          "title": "Museums Victoria: Dark-flecked Garden Sunskink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=38293&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: dark-flecked-garden-skink",
           "checked": "2026-12-19"
         }
       ]
@@ -438,6 +1178,61 @@
       ]
     },
     {
+      "id": "dwarf-crowned-snake",
+      "summary": "Tiny dark grey crowned snake with a yellow collar. Sydney is at or beyond its southern limit.",
+      "when": {
+        "text": "Terrestrial and nocturnal (IUCN 2018, cited via Wikipedia). Local records (iNaturalist, 14 research-grade within 50 km) peak in Apr; 29% of 14 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          4
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW survey guidance for related nocturnal elapids wants air above 18 C, ideally 1 to 2 days after rain on a humid night (evidence: nsw-reptile-survey-guide-2022). Season dominates over nightly weather (brown-shine-2002).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "NSW Central Coast to south-east Queensland (Australian Museum, cited via Wikipedia). iNaturalist has 14 research-grade records within 50 km of Wahroonga.",
+        "microhabitat": "Moist forest leaf litter.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Slow headlamp walks in moist gullies on warm nights, mainly toward the Central Coast. Do not turn logs or rocks."
+      },
+      "identification": {
+        "features": "Dark grey above with a yellow collar on the nape; yellow below with black scale edges (Wilson & Swan 2023, via Wikipedia). Raises its forebody like a cobra when threatened.",
+        "size": "Up to about 35 cm",
+        "lookAlikes": [
+          {
+            "name": "Golden-crowned Snake",
+            "howToTell": "Larger, brown to grey with a yellowish crown on the head and a pink belly (Australian Museum)."
+          }
+        ]
+      },
+      "conservation": "Not listed. Venomous but small.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Cacophis_krefftii",
+          "title": "Wikipedia: Southern dwarf crowned snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
+          "title": "Australian Museum: Golden-crowned Snake",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=35047&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: dwarf-crowned-snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "eastern-banjo-frog",
       "summary": "Large burrowing frog with the classic 'bonk' banjo call. Coastal NSW populations are now treated as a separate species, the Coastal Banjo Frog.",
       "when": {
@@ -489,6 +1284,113 @@
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=22038&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-banjo-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "summary": "Big spiny dragon that perches on logs and posts in open forest, flaring its beard when threatened.",
+      "when": {
+        "text": "Active by day, basking on logs or fence posts and sheltering in burrows when inactive (Museums Victoria). Local records peak September to November. Local records (iNaturalist, 302 research-grade within 50 km) peak in Sep, Oct, Nov; 3% of 299 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open sclerophyll woodland or forest with perches such as logs and fallen branches (Museums Victoria).",
+        "microhabitat": "Logs, stumps and posts in the sun.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan logs, stumps and posts along open woodland tracks on warm spring days."
+      },
+      "identification": {
+        "features": "Spines on the sides scattered, not in rows; spiny beard under the throat; shows a pink mouth when threatened (Museums Victoria).",
+        "size": "Up to 25 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Central Bearded Dragon",
+            "howToTell": "Central has spines in orderly rows along the sides (Museums Victoria); usually a released pet in Sydney."
+          }
+        ]
+      },
+      "diet": "Mainly insects and other invertebrates (Museums Victoria).",
+      "conservation": "Not listed in NSW (Vulnerable in Victoria, per Museums Victoria).",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/api/search?recordtype=species&query=Pogona+barbata",
+          "title": "Museums Victoria species record: Bearded Dragon",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=31419&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-bearded-dragon",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "summary": "Big, slow, banded skink of gardens and bush edges. Basks early, forages in the warm part of the day, shelters at night.",
+      "when": {
+        "text": "Diurnal: emerges early to bask, forages in warmer parts of the day and shelters at night (Australian Museum). Mates September to November; young born December to April (Australian Museum). Local records (iNaturalist, 2266 research-grade within 50 km) peak in Sep, Oct, Nov; 2% of 396 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open country with ground cover such as tussock grass or leaf litter; coastal Sydney and the lower Blue Mountains (Australian Museum).",
+        "microhabitat": "Track edges, grassy clearings and leaf litter near cover.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan sunny track edges and clearings on warm mornings and late afternoons. Not a night target."
+      },
+      "identification": {
+        "features": "Silvery-grey with broad dark brown or black bands across the back and tail; coastal animals often have a black stripe from eye to ear (Australian Museum).",
+        "size": "Up to about 60 cm total",
+        "lookAlikes": [
+          {
+            "name": "Blotched Blue-tongue",
+            "howToTell": "Dark brown to black with pink, cream or yellow blotches, not bands (Australian Museum)."
+          }
+        ]
+      },
+      "diet": "Plants and slow-moving animals such as snails and beetles (Australian Museum).",
+      "conservation": "Not listed. Hisses and may bite if handled; leave it be.",
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+          "title": "Australian Museum: Eastern Blue-tongue Lizard",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37456&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-blue-tongue",
           "checked": "2026-12-19"
         }
       ]
@@ -616,6 +1518,228 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern."
+    },
+    {
+      "id": "eastern-short-necked-turtle",
+      "summary": "River turtle of Sydney's creeks and ponds, often basking on logs. Native to coastal NSW rivers down to the Sydney region.",
+      "when": {
+        "text": "Often seen basking on logs (NSW Environment). Nests October to early January in riverbanks (SPRAT, cited via Wikipedia). Local records (iNaturalist, 602 research-grade within 50 km) peak in Jan, Mar, Oct, Nov, Dec; 8% of 393 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          3,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Coastal NSW rivers from the Queensland border to the Sydney region (NSW Environment); almost entirely aquatic (Hutchinson 2018, via Wikipedia).",
+        "microhabitat": "Logs and banks in slow pools, weirs and ponds.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan logs and banks of quiet pools in sun with binoculars before you get close; turtles slip into the water when disturbed."
+      },
+      "identification": {
+        "features": "Short neck; lower shell 'cut away' to free the legs for swimming (Hutchinson 2018, via Wikipedia).",
+        "lookAlikes": [
+          {
+            "name": "Eastern Snake-necked Turtle",
+            "howToTell": "Snake-necked has a neck about as long as the shell."
+          },
+          {
+            "name": "Red-eared Slider",
+            "howToTell": "Introduced pet turtle with a red patch behind the eye (NSW Environment)."
+          }
+        ]
+      },
+      "diet": "Omnivore (NSW Environment): small crustaceans, aquatic insects and algae (SPRAT, via Wikipedia).",
+      "conservation": "Not listed in NSW.",
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/reptiles/freshwater-turtles",
+          "title": "NSW Environment: Freshwater turtles",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Emydura_macquarii",
+          "title": "Wikipedia: Emydura macquarii (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=99882&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-short-necked-turtle",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "summary": "Long-necked freshwater turtle of swamps and dams, often found wandering overland far from water.",
+      "when": {
+        "text": "Nests in spring or early summer (Museums Victoria); local records peak October and November. Activity time is not stated in the sources read; 12% of local timed records are at night. Local records (iNaturalist, 650 research-grade within 50 km) peak in Oct, Nov; 12% of 398 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Often found wandering far from water (Museums Victoria). Overland movement after rain is widely reported but no source read here states the trigger, so rain is not used.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Freshwater swamps, billabongs, lagoons and slow-flowing rivers and creeks (Museums Victoria).",
+        "microhabitat": "Dams and swamps; roads near wetlands in spring.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "road-cruise"
+        ],
+        "text": "Scan dams and still water for heads at the surface, and watch roads near wetlands in spring. If one is on a road, move it across in the direction it was heading only if safe."
+      },
+      "identification": {
+        "features": "Long slender neck, small head, black to brown upper shell with yellow patches, white to cream underside with black lines (Museums Victoria).",
+        "size": "Shell up to 25 cm",
+        "lookAlikes": [
+          {
+            "name": "Short-necked turtles",
+            "howToTell": "Their neck is much shorter than the shell."
+          }
+        ]
+      },
+      "diet": "Frogs, invertebrates, aquatic plants and algae (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8818",
+          "title": "Museums Victoria: Eastern Snake-necked Turtle",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=39598&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-snake-necked-turtle",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-stone-gecko",
+      "summary": "Small grey-brown ground gecko with a zigzag stripe down the back, out on warm nights in dry forest and heath.",
+      "when": {
+        "text": "Activity time is not stated by Museums Victoria; 62% of local timed records are at night. Local records (iNaturalist, 91 research-grade within 50 km) peak in Nov, Dec; 62% of 90 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW guidance for related geckos says avoid nights below 16 to 18 C or below 60% humidity; activity peaks on warm, humid nights (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forests and shrublands, including woodland and dry forest; shelters under rocks and debris and in burrows (Museums Victoria).",
+        "microhabitat": "Bare ground and rock on ridge tracks.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Headlamp walks on dry ridge tracks on warm nights, scanning the ground for eyeshine. Do not lift rocks or debris."
+      },
+      "identification": {
+        "features": "Grey or brown above with a zigzag or straight line down the back, paler below; short thick tail (Museums Victoria).",
+        "size": "Up to 5 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Thick-tailed Barking Gecko",
+            "howToTell": "Much larger, with a black carrot-shaped tail banded white (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Mainly insects and other invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8378",
+          "title": "Museums Victoria: Eastern Stone Gecko",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=33189&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-stone-gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "eastern-stony-creek-frog",
+      "summary": "Stream frog of wet forest creeks; breeding males turn bright yellow. Sydney is its southern edge, where it meets Lesueur's.",
+      "when": {
+        "text": "Breeds spring to summer (FrogID). Local records (iNaturalist, 38 research-grade within 50 km) peak in Oct, Dec; 84% of 38 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          10,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: calling follows season most, then warmth over the past 10 days, then recent rain; rain in the previous 72 hours raised calling in 8 of 9 NSW pond frogs; avoid cold, windy, dry nights and heavy rain (evidence: thompson-2022-frogid, lemckert-penman-mahony-2013, nsw-frog-survey-guide-2020).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Streams and creeks in rainforest and wet sclerophyll forest, from near Sydney north (FrogID).",
+        "microhabitat": "Rocks and gravel bars in shallow stream pools.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "creek-search",
+          "spotlight-walk"
+        ],
+        "text": "Walk creek lines on warm spring and summer nights and spotlight rocks at the waterline."
+      },
+      "identification": {
+        "features": "Brown or reddish-brown back, black stripe from snout toward the arm, thighs and groin yellow, pale blue or white with black spots; breeding males may be bright yellow (FrogID).",
+        "size": "Up to 7 cm",
+        "lookAlikes": [
+          {
+            "name": "Lesueur's Stony-creek Frog",
+            "howToTell": "Generally needs DNA to separate; ranges may overlap near Sydney (FrogID). Log as stony-creek frog unless sure."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN Least Concern.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-wilcoxii",
+          "title": "FrogID: Eastern Stony Creek Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1633178&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: eastern-stony-creek-frog",
+          "checked": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "eastern-water-skink",
@@ -905,6 +2029,122 @@
       ]
     },
     {
+      "id": "green-tree-frog",
+      "summary": "Big, placid green tree frog that loves drains, tanks and bathrooms as much as swamps. Loud, deep 'crawk' in warm wet weather.",
+      "when": {
+        "text": "Breeds in spring and summer; calling peaks November to February (FrogID). Local records (iNaturalist, 255 research-grade within 50 km) peak in Jan, Feb, Apr, Nov, Dec; 62% of 250 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          4,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Eggs are laid in flooded ditches and temporary ponds (FrogID), so calling and movement follow summer rain. No temperature threshold found on the species; group evidence applies (thompson-2022-frogid).",
+        "basis": "species",
+        "rain": "Summer rain that floods ditches and temporary ponds."
+      },
+      "where": {
+        "text": "Swamps and woodlands; often in man-made structures such as bathrooms and drainpipes (FrogID).",
+        "microhabitat": "Drains, tanks, tree hollows and vegetation around temporary ponds.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen on warm wet nights near flooded ditches and dams, then check vegetation, posts and drains with a torch. In Sydney it is uncommon away from the north-west fringe, so treat any find as a bonus."
+      },
+      "identification": {
+        "features": "Green back, sometimes with small white spots, white belly, gold iris with horizontal pupil, fingers and toes webbed with large discs (FrogID).",
+        "size": "Up to 11 cm",
+        "lookAlikes": [
+          {
+            "name": "Red-eyed Tree Frog",
+            "howToTell": "Red-eyed has a red iris, not gold (FrogID)."
+          },
+          {
+            "name": "Dainty Tree Frog",
+            "howToTell": "Dainty is much smaller (up to 4.5 cm) with a pale stripe from the nostril past the eye (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-caerulea",
+          "title": "FrogID: Australian Green Tree Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1633145&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: green-tree-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "gully-shadeskink",
+      "summary": "Small skink of cool, shaded gullies, often on sunny rocks inside the gully.",
+      "when": {
+        "text": "Local records peak November to April; 10% of timed records are at night. Local records (iNaturalist, 389 research-grade within 50 km) peak in Jan, Feb, Mar, Apr, Nov, Dec; 10% of 378 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Cool, shaded gullies (Wikipedia, uncited); often on sunny rocky outcrops within gullies (Wikipedia, uncited). Queensland and NSW. No species-level field account was reachable here (the standard reference, Wilson & Swan's field guide, is not online). Details below lean on local iNaturalist records and say so.",
+        "microhabitat": "Rocks and litter in shaded gullies.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan sunlit rocks and litter on gully tracks."
+      },
+      "identification": {
+        "features": "Small; check against the Weasel Shadeskink on a photo.",
+        "lookAlikes": [
+          {
+            "name": "Weasel Shadeskink",
+            "howToTell": "Weasel has russet stripes from the hind legs meeting at the tail tip (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Small insects (Wikipedia, uncited).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Saproscincus_spectabilis",
+          "title": "Wikipedia: Saproscincus spectabilis (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37717&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: gully-shadeskink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "haswells-froglet",
       "callingRecordsByMonth": {
         "counts": [
@@ -1027,6 +2267,117 @@
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=39441&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: heath-monitor",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "indo-pacific-house-gecko",
+      "summary": "All-female house gecko with spiny tail edges, established on buildings in parts of Sydney.",
+      "when": {
+        "text": "40% of local timed records are at night; most others are of animals on walls by day. Local records (iNaturalist, 308 research-grade within 50 km) peak in Jan, Mar, Apr, Nov, Dec; 40% of 306 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          3,
+          4,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW guidance for related geckos says avoid nights below 16 to 18 C or below 60% humidity; activity peaks on warm, humid nights (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Wikipedia (uncited) says it is well established in Sydney and the Fraser Coast. Treated here as introduced to Sydney, a judgement call.",
+        "microhabitat": "Buildings and lit walls.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Not a target. Report bushland records to iNaturalist."
+      },
+      "identification": {
+        "features": "Grey or brown by day, pale and translucent at night; rows of large spiny scales along the tail edges (Wikipedia, uncited).",
+        "size": "About 10 to 13 cm",
+        "lookAlikes": [
+          {
+            "name": "Asian House Gecko",
+            "howToTell": "Very similar; check a photo."
+          }
+        ]
+      },
+      "conservation": "All individuals are female and reproduce without males (Kluge & Eckardt 1969, via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hemidactylus_garnotii",
+          "title": "Wikipedia: Hemidactylus garnotii (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=34502&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: indo-pacific-house-gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "jacky-dragon",
+      "summary": "Grey-brown dragon with a zigzag back pattern and a yellow mouth, basking on logs and rocks in dry forest.",
+      "when": {
+        "text": "Diurnal (Museums Victoria). Local records (iNaturalist, 959 research-grade within 50 km) peak in Jan, Feb, Mar, Sep, Oct, Nov; 3% of 396 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sclerophyll forests and coastal woodlands, usually where some native vegetation remains (Museums Victoria).",
+        "microhabitat": "Logs, fallen branches and rocks in the sun.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan logs and rocks along sunny ridge tracks; it dashes into litter when startled."
+      },
+      "identification": {
+        "features": "Grey to dark brown with darker triangular patches forming a zigzag; orange-yellow mouth lining; small crest on the neck (Museums Victoria).",
+        "size": "Up to 12 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Mountain Dragon",
+            "howToTell": "Mountain Dragon is smaller with rows of spiny scales and lives on rocky sandstone heath."
+          }
+        ]
+      },
+      "diet": "Small arthropods (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8368",
+          "title": "Museums Victoria: Jacky Lizard",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=31631&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: jacky-dragon",
           "checked": "2026-12-19"
         }
       ]
@@ -1286,6 +2637,60 @@
       ]
     },
     {
+      "id": "marbled-gecko",
+      "summary": "Flat, pad-toed gecko that hides under bark by day and hunts insects at night, often near outside lights.",
+      "when": {
+        "text": "Hides under bark, logs or timber by day and hunts at night (Museums Victoria). Mates late summer to early autumn. Local records (iNaturalist, 14 research-grade within 50 km) peak in Jan, Mar, Oct, Nov; 21% of 14 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          3,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW guidance for related geckos says avoid nights below 16 to 18 C or below 60% humidity; activity peaks on warm, humid nights (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Woodpiles, fallen timber, logs, trees and urban areas (Museums Victoria).",
+        "microhabitat": "Tree trunks, walls and lit buildings at night.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Check tree trunks and lit walls on warm nights. Few Sydney records, so treat as occasional."
+      },
+      "identification": {
+        "features": "Flattened body, large toe pads, brown, black and orange, often orange specks on the tail (Museums Victoria).",
+        "size": "Up to 7 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "House geckos",
+            "howToTell": "Introduced house geckos have pale, translucent skin and are tied to buildings."
+          }
+        ]
+      },
+      "diet": "Insects (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8377",
+          "title": "Museums Victoria: Southern Marbled Gecko",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=33449&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: marbled-gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "marsh-snake",
       "summary": "Small olive-black frog-eating snake of damp ground, seen day and night. Two pale face stripes give it away.",
       "when": {
@@ -1337,6 +2742,171 @@
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=35245&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: marsh-snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "mountain-dragon",
+      "summary": "Small spiny dragon basking on the ground in sandstone heath and dry forest.",
+      "when": {
+        "text": "Local records peak October to February; breeds in summer, laying 2 to 9 eggs in a burrow (Museums Victoria). Local records (iNaturalist, 138 research-grade within 50 km) peak in Jan, Feb, Oct, Nov, Dec; 7% of 136 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sclerophyll forest and coastal heath (Museums Victoria).",
+        "microhabitat": "Bare soil and leaf litter on heath tracks.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk heath tracks on warm, sunny days and watch the ground ahead; it runs into vegetation."
+      },
+      "identification": {
+        "features": "Grey to dark brown with darker triangular patches in a zigzag; pink mouth lining; small neck crest; enlarged spiny scales beside the tail (Museums Victoria).",
+        "size": "Up to 9 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Jacky Dragon",
+            "howToTell": "Jacky is bigger, with an orange-yellow mouth lining (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Many kinds of insects (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8376",
+          "title": "Museums Victoria: Mountain Dragon",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=31392&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: mountain-dragon",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ornate-burrowing-frog",
+      "summary": "Small burrowing frog that surfaces to breed in temporary pools after heavy summer rain.",
+      "when": {
+        "text": "Breeds in summer after heavy rain (FrogID). Local records (iNaturalist, 40 research-grade within 50 km) peak in Mar, Apr, Oct; 70% of 40 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          4,
+          10
+        ]
+      },
+      "triggers": {
+        "text": "Breeds after heavy rain in summer, laying in temporary pools, ditches and flooded grassland (FrogID). A burrower, so it is mostly found on the first warm nights after a big downpour.",
+        "basis": "species",
+        "rain": "Heavy summer rain."
+      },
+      "where": {
+        "text": "FrogID lists arid areas and grassland; eggs in temporary pools, ditches and flooded grassland.",
+        "microhabitat": "Flooded grassy ground and roadside ditches.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Go out the night after heavy summer rain and listen at flooded ditches and grassy pools; road cruising can find frogs moving."
+      },
+      "identification": {
+        "features": "Dull yellow, grey, brown or reddish back with darker patches, often a wide dull yellow mid-back stripe, brown bars on the upper lip and legs, near-round pupil, no toe discs (FrogID).",
+        "size": "Up to 4.5 cm",
+        "lookAlikes": []
+      },
+      "conservation": "Not listed; IUCN Least Concern. Few Sydney records, so treat as occasional.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/platyplectrum-ornatum",
+          "title": "FrogID: Ornate Burrowing Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=66479&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: ornate-burrowing-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "summary": "Common small striped skink of forest, heath and gardens, basking and foraging in litter.",
+      "when": {
+        "text": "Diurnal (Museums Victoria). Local records (iNaturalist, 513 research-grade within 50 km) peak in Mar, Apr, Sep, Oct, Nov, Dec; 4% of 398 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Wet and dry sclerophyll forest, coastal and mountain heath, and suburban gardens (Museums Victoria).",
+        "microhabitat": "Leaf litter and rock piles.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch sunny leaf litter and rock piles along tracks."
+      },
+      "identification": {
+        "features": "Grey-brown or olive-brown with dark brown stripes along the back and sides, speckled, silvery belly (Museums Victoria).",
+        "size": "Up to 6 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Dark-flecked Garden Sunskink",
+            "howToTell": "Dark-flecked is plainer, often with one dark side stripe (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Small invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/12372",
+          "title": "Museums Victoria: Pale-flecked Garden Sunskink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=38291&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: pale-flecked-garden-skink",
           "checked": "2026-12-19"
         }
       ]
@@ -1566,6 +3136,276 @@
       "conservation": "Vulnerable in NSW; IUCN Near Threatened (FrogID). Area-level locations only. Do not disturb leaf litter or rocks."
     },
     {
+      "id": "red-eyed-tree-frog",
+      "summary": "Bright green tree frog with a red eye and purple thighs, at the southern end of its range near Sydney.",
+      "when": {
+        "text": "Breeds in spring and summer after heavy rain (FrogID). Local records (iNaturalist, 35 research-grade within 50 km) peak in Jan, Feb, Oct, Nov; 71% of 35 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Breeds after heavy rain (FrogID).",
+        "basis": "species",
+        "rain": "Heavy rain."
+      },
+      "where": {
+        "text": "Rainforest, wet sclerophyll forest and nearby farmland, from Mackay to Gosford (FrogID). Sydney records are at or beyond the stated southern limit.",
+        "microhabitat": "Vegetation at pool edges.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "After heavy rain, listen and spotlight around pools in wet forest, mainly toward the Central Coast."
+      },
+      "identification": {
+        "features": "Bright green back, yellow belly, orange or red iris, purple backs of thighs, yellow hands and feet (FrogID).",
+        "size": "Up to 6.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Australian Green Tree Frog",
+            "howToTell": "Gold iris, not red (FrogID)."
+          },
+          {
+            "name": "Dainty Tree Frog",
+            "howToTell": "Smaller, with a pale stripe from the snout past the eye (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN Least Concern.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-chloris",
+          "title": "FrogID: Red-eyed Tree Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1632443&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: red-eyed-tree-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "red-naped-snake",
+      "summary": "Small, glossy night snake with a black head and an orange-red nape band, hunting skinks in dry forest.",
+      "when": {
+        "text": "Nocturnal (Michael & Lindenmayer 2010, cited via Wikipedia). Only 33 local records within 50 km. Local records (iNaturalist, 33 research-grade within 50 km) peak in Jun, Jul; 34% of 29 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          6,
+          7
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW survey guidance for related nocturnal elapids wants air above 18 C, ideally 1 to 2 days after rain on a humid night (evidence: nsw-reptile-survey-guide-2022). Season dominates over nightly weather (brown-shine-2002).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry woodland, forest, heath and grassland; avoids wet areas such as rainforest; shelters under rocks, logs and termite mounds (Cogger 2014 and others, cited via Wikipedia).",
+        "microhabitat": "Ridge tracks and roads through dry forest on warm nights.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Headlamp walks and slow road cruising through dry ridge forest on warm nights. Do not turn rocks."
+      },
+      "identification": {
+        "features": "Shiny black head and neck, red-brown body with dark-edged scales giving a netted look, orange or red patch on the nape (Cronin 2001; Swan 1990, via Wikipedia).",
+        "size": "Up to about 40 cm",
+        "lookAlikes": [
+          {
+            "name": "Juvenile Eastern Brown Snake",
+            "howToTell": "Brown snakes are active by day (Michael & Lindenmayer 2010, via Wikipedia); check the red nape and netted scales on a photo."
+          }
+        ]
+      },
+      "diet": "Small skinks (Cronin 2001; Cogger 2014, via Wikipedia).",
+      "conservation": "Not listed. Venomous but considered harmless; may bite if provoked.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Furina_diadema",
+          "title": "Wikipedia: Red-naped snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=35249&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: red-naped-snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "red-throated-skink",
+      "summary": "Small three-lined skink, sometimes with a bright red throat, of cooler forest and heath.",
+      "when": {
+        "text": "Local records cluster in late winter and early spring (August and September); 99% of timed records are by day. Local records (iNaturalist, 72 research-grade within 50 km) peak in Aug, Sep; 1% of 70 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          8,
+          9
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "No species-level field account was reachable here (the standard reference, Wilson & Swan's field guide, is not online). Details below lean on local iNaturalist records and say so. NatureMapr notes it is likely widespread in the Canberra region.",
+        "microhabitat": "Leaf litter and low cover.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch sunny litter along ridge tracks on mild days in late winter and spring."
+      },
+      "identification": {
+        "features": "Three-lined pattern and sometimes a bright red throat (NatureMapr).",
+        "size": "About 8 cm snout to vent (NatureMapr)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Three-lined Skink",
+            "howToTell": "A wide black side stripe and orange-red throat (Museums Victoria); check a photo."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://sydney.naturemapr.org/species/279",
+          "title": "NatureMapr: Red-throated Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=966817&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: red-throated-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "robust-ctenotus",
+      "summary": "Large striped and spotted ground skink of open, sunny country. Few Sydney records.",
+      "when": {
+        "text": "Ctenotus skinks move quickly during the day (Museums Victoria, genus account). Only 19 local records. Local records (iNaturalist, 19 research-grade within 50 km) peak in Jul, Oct, Dec; 16% of 19 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          7,
+          10,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Ctenotus live in wet and dry sclerophyll forest, rocky areas and grassland (Museums Victoria, genus account).",
+        "microhabitat": "Open sunny ground at the edge of vegetation.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan open sunny edges on hot days."
+      },
+      "identification": {
+        "features": "Brown with stripes and spots along the side; comb-like scales in front of the ear (Museums Victoria, genus account).",
+        "size": "Up to 12 cm snout to vent (genus)",
+        "lookAlikes": [
+          {
+            "name": "Copper-tailed Ctenotus",
+            "howToTell": "Copper-tailed is smaller with copper limbs and a white lip stripe (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Insects and small invertebrates (Museums Victoria, genus account).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8393",
+          "title": "Museums Victoria: Ctenotus Skink (genus)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37054&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: robust-ctenotus",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "robust-velvet-gecko",
+      "summary": "Large native gecko with ladder-like pale blotches and a thick fleshy tail, living in trees and hollows. Quiet, unlike house geckos.",
+      "when": {
+        "text": "Patrols walls at night around houses (Queensland Museum). Only 1 research-grade record within 50 km; Sydney is at the southern end of its range. Local records (iNaturalist, 1 research-grade within 50 km) peak in Dec; 100% of 1 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW guidance for related geckos says avoid nights below 16 to 18 C or below 60% humidity; activity peaks on warm, humid nights (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Mainly in trees and tree hollows in bushland (Queensland Museum).",
+        "microhabitat": "Trunks, hollows and walls at night.",
+        "zones": [
+          "woodland-ridge",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Spotlight tree trunks on warm nights; look for eyeshine high on trunks."
+      },
+      "identification": {
+        "features": "Squarish, ladder-like pale blotches on the back and a thick fleshy tail; rarely heard (Queensland Museum).",
+        "lookAlikes": [
+          {
+            "name": "Asian House Gecko",
+            "howToTell": "House geckos have tail spines, wavy pupil edges and a loud 'chuck' call (Queensland Museum)."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://blog.qm.qld.gov.au/2020/04/14/what-species-of-geckos-can-you",
+          "title": "Queensland Museum blog: What species of geckos can you find around your home?",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1545917&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: robust-velvet-gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "screaming-tree-frog",
       "callingRecordsByMonth": {
         "counts": [
@@ -1651,6 +3491,62 @@
         ]
       },
       "conservation": "Least Concern."
+    },
+    {
+      "id": "sheoak-skink",
+      "summary": "Secretive, snake-like skink with tiny legs, sheltering in low dense vegetation. Rarely seen in Sydney.",
+      "when": {
+        "text": "Only 7 local records. Related Tasmanian She-oak Skinks are active at body temperatures from about 27 C (Tasmanian Government). Local records (iNaturalist, 7 research-grade within 50 km) peak in Aug, Oct; 0% of 7 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          8,
+          10
+        ]
+      },
+      "triggers": {
+        "text": "The related Tasmanian She-oak Skink starts activity at a body temperature of 27.1 C and averages 32.6 C while active (Tasmanian Government). Warm, sunny days.",
+        "basis": "related-species"
+      },
+      "where": {
+        "text": "Eastern Australia from the New England region to Gippsland (Wikipedia, citing the Reptile Database). Related species shelter in low dense vegetation (Tasmanian Government).",
+        "microhabitat": "Dense low heath and grass.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Chance finds crossing tracks in dense heath on warm days."
+      },
+      "identification": {
+        "features": "Snake-like with short legs, long tapering tail, head barely distinct from the neck; pale to dark brown; juveniles banded (Tasmanian Government, for the related species).",
+        "lookAlikes": [
+          {
+            "name": "Legless lizards and snakes",
+            "howToTell": "Has four tiny legs."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mainland_she-oak_skink",
+          "title": "Wikipedia: Mainland she-oak skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://nre.tas.gov.au/wildlife-management/fauna-of-tasmania/reptiles-and-frogs/tasmanian-lizards/she-oak-skink",
+          "title": "Tasmanian Government: She-oak Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37011&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: sheoak-skink",
+          "checked": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "small-eyed-snake",
@@ -1785,6 +3681,182 @@
       "conservation": "Least Concern."
     },
     {
+      "id": "snake-eyed-skink",
+      "summary": "Small flat grey skink with a white side stripe, running up walls, fences and tree trunks. Active all year in Sydney.",
+      "when": {
+        "text": "The temperate study population was active year round; gravid females September to December (Pike 2020). 97% of local timed records are by day. Local records (iNaturalist, 1785 research-grade within 50 km) peak in Mar, Apr, Sep, Oct; 3% of 400 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          4,
+          9,
+          10
+        ]
+      },
+      "triggers": {
+        "text": "Shelters under small sun-warmed rocks, which were up to 3 C warmer by day than unused rocks (Pike 2020). Sunny days count most.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Urban areas, forests, woodlands and grasslands; more common in towns than bushland (Australian Museum). Trees, fences, walls and rock outcrops (Pike 2020).",
+        "microhabitat": "Vertical surfaces: trunks, walls, fences, rock faces.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan sunny trunks, walls and fences. Very common."
+      },
+      "identification": {
+        "features": "Distinct white stripe from the eye to the base of the tail; flat body (Australian Museum).",
+        "size": "Up to 8 cm",
+        "lookAlikes": [
+          {
+            "name": "Garden sunskinks",
+            "howToTell": "Garden skinks live in litter on the ground, not on vertical surfaces."
+          }
+        ]
+      },
+      "diet": "Small invertebrates such as small insects (Australian Museum).",
+      "conservation": "Not listed. The Australian Museum calls it the Fence Skink.",
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/fence-skink/",
+          "title": "Australian Museum: Fence Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://publish.csiro.au/zo/ZO19047",
+          "title": "Pike 2020: Life history and ecology of the elegant snake-eyed skink, Australian Journal of Zoology 67(1)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=98718&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: snake-eyed-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "southern-death-adder",
+      "summary": "Short, thick ambush snake that lies buried in leaf litter and lures prey with its tail. Sydney's only death adder. Rare and dangerous.",
+      "when": {
+        "text": "Typically nocturnal sit-and-wait ambusher (AVRU). Queensland survey guidance: detected particularly at night in the September to March breeding period, best on warm, humid nights. Local records (iNaturalist, 143 research-grade within 50 km) peak in Oct; 36% of 137 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          10
+        ]
+      },
+      "triggers": {
+        "text": "Queensland Government survey guidance says activity is higher September to March and surveys work best on warm, humid nights (species-level, Queensland populations).",
+        "basis": "species",
+        "humidity": "Warm, humid nights."
+      },
+      "where": {
+        "text": "Forests, woodlands, grasslands and heath (Australian Museum); spends most of its time hidden under leaf litter (Queensland Government).",
+        "microhabitat": "Leaf litter at track edges; occasionally on roads at night.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Mostly found by slow road cruising or careful headlamp walks on warm, humid summer nights. Watch every step: it does not flee. Never approach or handle."
+      },
+      "identification": {
+        "features": "Triangular head, short stout body, thin tail with a yellowish grub-like tip (Australian Museum); irregular bands and barred lips (Queensland Government).",
+        "size": "40 to 70 cm, occasionally 1 m (AVRU)",
+        "lookAlikes": []
+      },
+      "diet": "Lizards, small mammals and birds in the south-east, possibly frogs (AVRU); frogs, lizards and birds (Australian Museum).",
+      "conservation": "No NSW threatened listing found in the sources read. Highly dangerous: before antivenom about 60% of bites were fatal (Australian Museum). Area-level locations only.",
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/common-death-adder/",
+          "title": "Australian Museum: Common Death Adder",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://biomedicalsciences.unimelb.edu.au/departments/pharmacology/engage/avru/discover/snakes/death-adders",
+          "title": "University of Melbourne AVRU: Australo-Papuan death adders",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://qld.gov.au/environment/assets/documents/plants-animals/biodiversity/common-deathadder.pdf",
+          "title": "Queensland Government: common death adder survey guideline",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=35060&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: southern-death-adder",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "spotted-marsh-frog",
+      "summary": "Spotted ground frog of grassy ponds and drains with a machine-gun 'uk-uk-uk' call. Also breeds in winter after heavy rain.",
+      "when": {
+        "text": "Breeds spring to autumn, and in winter after heavy rain (FrogID). Local records (iNaturalist, 36 research-grade within 50 km) peak in Jan, Apr, Sep, Oct; 36% of 36 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          4,
+          9,
+          10
+        ]
+      },
+      "triggers": {
+        "text": "Breeds spring to autumn, and in winter after heavy rain (FrogID), so a heavy winter downpour can trigger calling when most frogs are quiet.",
+        "basis": "species",
+        "rain": "Heavy rain, including in winter."
+      },
+      "where": {
+        "text": "Water bodies with grassy surroundings, including suburban and disturbed areas (FrogID).",
+        "microhabitat": "Grassy pond, dam and drain edges; foamy egg mass on the water.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at grassy ponds and drains after rain, then spotlight the edge."
+      },
+      "call": "Northern populations give 3 to 4 rapid, high 'uk-uk-uk' notes; southern Victorian and Tasmanian populations a short click (FrogID).",
+      "identification": {
+        "features": "Grey-brown or olive with darker patches, often a pale cream or red mid-back stripe, cream stripe from under the eye to the arm, white belly, no toe discs (FrogID).",
+        "size": "Up to 5 cm",
+        "lookAlikes": [
+          {
+            "name": "Striped Marsh Frog",
+            "howToTell": "Striped Marsh has several lengthwise stripes, not spots (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN Least Concern.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-tasmaniensis",
+          "title": "FrogID: Spotted Marsh Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=22036&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: spotted-marsh-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "striped-marsh-frog",
       "callingRecordsByMonth": {
         "counts": [
@@ -1870,6 +3942,118 @@
         ]
       },
       "conservation": "Least Concern."
+    },
+    {
+      "id": "thick-tailed-gecko",
+      "summary": "Purple-brown gecko with white spots and a fat, carrot-shaped tail that barks when threatened. Shelters in groups by day.",
+      "when": {
+        "text": "Nocturnal (Museums Victoria). Local records (iNaturalist, 104 research-grade within 50 km) peak in Jan, Feb, Mar, Oct, Nov, Dec; 82% of 104 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW guidance for related geckos says avoid nights below 16 to 18 C or below 60% humidity; activity peaks on warm, humid nights (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry sclerophyll forest, rocky areas and shrublands (Museums Victoria).",
+        "microhabitat": "Open rock, leaf litter and track edges on sandstone ridges at night.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Slow headlamp walks on sandstone ridge tracks on warm nights, scanning rock and bare ground. Look for eyeshine. Do not turn rocks."
+      },
+      "identification": {
+        "features": "Purple to brown with small white spots; black, flat, carrot-shaped tail with white cross-stripes (Museums Victoria).",
+        "size": "Up to 10 cm snout to vent",
+        "lookAlikes": []
+      },
+      "diet": "Insects and other invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8382",
+          "title": "Museums Victoria: Thick-tailed Barking Gecko",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=33535&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: thick-tailed-gecko",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "three-toed-skink",
+      "summary": "Small burrowing skink with tiny three-toed legs, brown above and orange-yellow below. Lives under logs and in loose soil.",
+      "when": {
+        "text": "Burrowing (Wikipedia). Wikipedia says it is active at night but cites no source; 90% of local timed records are by day, mostly animals found under cover. Local records (iNaturalist, 185 research-grade within 50 km) peak in Apr, May, Jun, Aug, Sep, Oct, Nov, Dec; 10% of 177 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Common in NSW and Queensland (Wikipedia). No species-level field account was reachable here (the standard reference, Wilson & Swan's field guide, is not online). Details below lean on local iNaturalist records and say so.",
+        "microhabitat": "Loose soil and litter under logs, mostly in moist forest.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "spotlight-walk"
+        ],
+        "text": "Look for it moving on the surface on humid evenings and after rain. Do not lift logs or rake litter."
+      },
+      "identification": {
+        "features": "Brown back and orange belly; small limbs (Wikipedia, uncited).",
+        "size": "About 18 cm total (Wikipedia, uncited)",
+        "lookAlikes": [
+          {
+            "name": "Blind snakes",
+            "howToTell": "The skink has tiny legs and visible eyes."
+          }
+        ]
+      },
+      "diet": "Insects (Wikipedia, uncited).",
+      "conservation": "Not listed. Lowland populations lay eggs; mountain populations give birth (Linville et al. 2010, via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Saiphos",
+          "title": "Wikipedia: Saiphos equalis (used only for statements it cites to a named source)",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37725&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: three-toed-skink",
+          "checked": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "tiger-snake",
@@ -1974,6 +4158,120 @@
       ]
     },
     {
+      "id": "verreauxs-tree-frog",
+      "summary": "Small brown tree frog with orange thighs and black-spotted groin. Can breed in any month.",
+      "when": {
+        "text": "Breeds year round (FrogID); FATS calls it the Whistling Tree Frog. Local records (iNaturalist, 75 research-grade within 50 km) peak in Mar, Apr, Aug; 63% of 75 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          4,
+          8
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: calling follows season most, then warmth over the past 10 days, then recent rain; rain in the previous 72 hours raised calling in 8 of 9 NSW pond frogs; avoid cold, windy, dry nights and heavy rain (evidence: thompson-2022-frogid, lemckert-penman-mahony-2013, nsw-frog-survey-guide-2020).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open woodland, grassland, heathland and disturbed habitat; eggs on submerged plants in ponds and dams (FrogID).",
+        "microhabitat": "Low vegetation around ponds and dams.",
+        "zones": [
+          "wetland-creek",
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at dams and ponds, including in cooler months, then spotlight low plants at the edge."
+      },
+      "identification": {
+        "features": "Brown or green back with two wide brown stripes, dark stripe from snout to arm, cream patch under the eye, orange thighs and yellow groin with black spots (FrogID).",
+        "size": "Up to 3.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Brown Tree Frog (Litoria ewingii)",
+            "howToTell": "Lacks black spots in the groin (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN Least Concern.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-verreauxii",
+          "title": "FrogID: Verreaux's Tree Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.fats.org.au/images/Publications/frogs-of-sydney.pdf",
+          "title": "FATS (Anstis): Frogs of Sydney poster",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1633169&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: verreauxs-tree-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "wallum-rocket-frog",
+      "summary": "Brown striped rocket frog of coastal heath swamps, calling after spring and summer rain.",
+      "when": {
+        "text": "Breeds in spring to summer after rain; calling peaks October to December, not heard April to July (FrogID). Local records (iNaturalist, 78 research-grade within 50 km) peak in Nov, Dec; 88% of 78 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds after rain in spring and summer (FrogID). No temperature threshold found; group evidence applies.",
+        "basis": "species",
+        "rain": "After rain."
+      },
+      "where": {
+        "text": "Wallum and heathland swamps, streams, ponds and ditches (FrogID).",
+        "microhabitat": "Shallow water and sedges in heath swamps.",
+        "zones": [
+          "heath-rock",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at heath swamps and roadside ditches on warm nights after rain, then spotlight the sedge edges."
+      },
+      "identification": {
+        "features": "Brown or grey back with darker patches, dark stripe from snout to arm breaking into patches, white patches on the lower lip, brown backs of thighs with large cream spots, fingers unwebbed (FrogID).",
+        "size": "Up to 4 cm",
+        "lookAlikes": [
+          {
+            "name": "Broad-palmed Rocket Frog",
+            "howToTell": "Broad-palmed has yellow on the thighs and groin; Wallum lacks it (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed federally; IUCN Least Concern. FrogID lists urban development as a threat. iNaturalist names this taxon Wallum Rocket Frog; FrogID uses Freycinet's Frog.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-freycineti",
+          "title": "FrogID: Freycinet's Frog",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=23564&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: wallum-rocket-frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "water-dragon",
       "summary": "The big creek dragon: basks by flowing water by day and sleeps on branches over the water at night.",
       "when": {
@@ -2020,6 +4318,170 @@
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=146186&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: water-dragon",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "weasel-skink",
+      "summary": "Shade-loving litter skink with a russet tail stripe. One of the few skinks out at dusk on warm nights.",
+      "when": {
+        "text": "Usually seen in leaf litter by day or at dusk on warm nights (Museums Victoria). Warms itself by contact with surfaces rather than basking. Local records (iNaturalist, 507 research-grade within 50 km) peak in Oct, Nov, Dec; 17% of 391 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Leaf litter from coastal heath to wet and dry sclerophyll forest; common in gardens (Museums Victoria).",
+        "microhabitat": "Moist, shaded leaf litter and timber piles.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "spotlight-walk"
+        ],
+        "text": "Watch shaded litter at dusk on warm evenings, including the first part of a night walk."
+      },
+      "identification": {
+        "features": "Golden-brown back with pale flecks; russet stripes from the hind legs meeting at the tail tip; white to lemon belly (Museums Victoria).",
+        "size": "Up to 7 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Gully Shadeskink",
+            "howToTell": "Gully Shadeskink lives in cool, rocky gullies; check tail and side pattern on a photo."
+          }
+        ]
+      },
+      "diet": "Insects (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/15229",
+          "title": "Museums Victoria: Weasel Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37721&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: weasel-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "whites-skink",
+      "summary": "Burrowing rock skink living in pairs and families under slabs on open woodland and heath outcrops.",
+      "when": {
+        "text": "Diurnal and fast-moving; basks on rocks (Museums Victoria, for White's Skink before the split). Local records (iNaturalist, 221 research-grade within 50 km) peak in Mar, Apr, Oct; 9% of 218 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          3,
+          4,
+          10
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky spots near outcrops in open woodland, dry forest and coastal heath; shelters under slabs or logs (Museums Victoria).",
+        "microhabitat": "Burrows under sandstone slabs.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan sunny sandstone outcrops from a distance; it bolts under slabs. Never lift slabs."
+      },
+      "identification": {
+        "features": "Grey-brown with a red-brown flush toward the tail; some have two black back stripes with pale spots; pale black-edged spots on the sides; pale streak from mouth to ear (Museums Victoria).",
+        "size": "Up to 11 cm snout to vent",
+        "lookAlikes": []
+      },
+      "diet": "Invertebrates (Museums Victoria).",
+      "conservation": "Not listed. iNaturalist now files Sydney animals as Liopholis compressicauda after a recent split of White's Skink.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/10627",
+          "title": "Museums Victoria: White's Skink",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1677839&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: whites-skink",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "yellow-faced-whipsnake",
+      "summary": "Slender, fast day-active snake with a reddish head and a dark comma under each eye. Hunts small skinks in the sun.",
+      "when": {
+        "text": "Active during the day (Australian Museum); sometimes gathers under rocks in winter. Local records (iNaturalist, 293 research-grade within 50 km) peak in Feb, Mar, Apr, May, Jul, Aug, Sep, Oct, Nov; 7% of 283 timed records were made between 7pm and 5am.",
+        "peakMonths": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Wide range of habitats from the coast to the arid interior, except swamps and rainforest (Australian Museum).",
+        "microhabitat": "Sunny rocky ridges and open heath where skinks bask.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Usually glimpsed fleeing across a sunny track. Watch the ground ahead on warm afternoons. Not a night target."
+      },
+      "identification": {
+        "features": "Pale grey to brown, reddish head, dark comma-shaped streak from the eye to the corner of the mouth, slender build (Australian Museum).",
+        "size": "About 80 cm, up to 1 m",
+        "lookAlikes": [
+          {
+            "name": "Eastern Brown Snake",
+            "howToTell": "The whipsnake has the dark comma under the eye and is smaller and more slender (Australian Museum)."
+          }
+        ]
+      },
+      "diet": "Mainly small day-active lizards, plus frogs and lizard eggs (Australian Museum).",
+      "conservation": "Not listed. Venomous; a bite can be very painful. Look, don't handle.",
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/yellow-faced-whip-snake/",
+          "title": "Australian Museum: Yellow-faced Whip Snake",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=35034&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
+          "title": "iNaturalist research-grade records within 50 km of Wahroonga: yellow-faced-whipsnake",
           "checked": "2026-12-19"
         }
       ]
