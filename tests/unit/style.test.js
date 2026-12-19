@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { ROOT } from './helpers.js';
 
-const SKIP = new Set(['node_modules', '.git', 'test-results', 'playwright-report']);
+const SKIP = new Set(['node_modules', '.git', 'test-results', 'playwright-report', 'vendor']);
 const EXT = /\.(js|mjs|json|html|css|md|ya?ml)$/;
 
 function* walk(dir) {
