@@ -242,3 +242,22 @@ test('activity profiles cover every species and stay between 0 and 1', () => {
   for (const s of data.species) assert.ok(ids.has(s.id), `no activity profile for ${s.id}`);
   for (const p of data['activity-profiles']) assert.equal(Math.max(...p.season), 1, `${p.id} season must peak at 1`);
 });
+
+test('spot view: percent never shows 0 or 100 for a real chance, headline and finds line read right', async () => {
+  const { spotView, pct } = await import('../../src/scoring/view.js');
+  assert.equal(pct(0.004), 1);
+  assert.equal(pct(0.999), 99);
+  assert.equal(pct(0), 0);
+  const s = spot('test-a');
+  const names = new Map([['frog-a', { commonName: 'Test Frog' }]]);
+  const good = spotView(scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(perfect), date: '2026-01-20' }), names);
+  assert.match(good.headline, /night/);
+  assert.match(good.finds, /species in 2 hours/);
+  assert.equal(good.species[0].name, 'Test Frog');
+  assert.ok(!good.species.some((x) => x.id === 'lizard-a'), 'dusk species stay out of the night list');
+  assert.ok(good.pct <= good.bestPct);
+  const storm = spotView(scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups({ ...perfect, gustMax: 60 }), date: '2026-01-20' }), names);
+  assert.match(storm.headline, /^Not tonight: gusts over 40/);
+  const chilly = spotView(scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(cold), date: '2026-01-20' }), names);
+  assert.ok(chilly.holding.length > 0 && chilly.holding.every((h) => / x0\./.test(h.text)));
+});
