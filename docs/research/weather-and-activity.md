@@ -43,3 +43,10 @@ Ranking from Thompson et al. 2022, mapped to points as a **judgement call**: Sea
 - Full texts of Thompson 2022 and Llewelyn 2005 (Wiley and CSIRO pages blocked from here).
 - A Sydney or temperate study of snakes on roads at night, for the Bandy-bandy cruising score.
 - Per-species calling months for Sydney frogs from Lemckert & Mahony 2008 and FrogID.
+
+## Species activity calls (decided from the evidence)
+
+Lucas's rule: these calls are made from the evidence, with the conflict written down.
+
+- **Marsh Snake: nocturnal, so a night-snake target.** The one peer-reviewed study found it active mostly at night ([Llewelyn, Shine & Webb 2005](https://doi.org/10.1071/ZO04037)), and [UOW's Snakes of the Illawarra](https://www.uow.edu.au/the-stand/2025/snakes-of-the-illawarra.php) describes it the same way, often crossing roads at night. No source found calls it diurnal.
+- **Diamond Python: keep as a night target, likelihood occasional.** Why the sources disagree: radio-tracking near Sydney found pythons mostly move and bask by day ([Slip & Shine 1988](https://doi.org/10.1071/WR9880515)), but they are ambush hunters that sit still for long periods, and carpet pythons almost always catch prey at night ([Fearn et al. 2001](https://doi.org/10.1071/WR00106)). The [Australian Museum](https://australian.museum/learn/animals/reptiles/diamond-python/) calls them nocturnal and [UOW](https://www.uow.edu.au/the-stand/2025/snakes-of-the-illawarra.php) says day or night. So at night you find them sitting in ambush in trees or on warm roads, rarely on the move. That fits "occasional", not "likely".

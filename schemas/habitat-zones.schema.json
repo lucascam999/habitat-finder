@@ -1,0 +1,49 @@
+{
+  "$id": "habitat-zones",
+  "title": "Habitat zone",
+  "description": "One of the 4 map habitat zones, the vegetation map units that fall in it, and the potential of each animal group there. Potential is never a guarantee. evidence lists ids in data/evidence.json.",
+  "file": { "key": "zones" },
+  "$defs": {
+    "potential": {
+      "type": "object",
+      "required": ["likelihood", "why", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "likelihood": { "enum": ["likely", "possible", "occasional"] },
+        "why": { "type": "string", "minLength": 1 },
+        "judgementCall": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "formations", "mapUnits", "potential", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "formations": {
+          "description": "NSW vegetation formations (StateForm field) that fall in this zone unless a map unit is listed elsewhere.",
+          "type": "array", "items": { "type": "string", "minLength": 1 }
+        },
+        "mapUnits": {
+          "description": "Sydney Metro vegetation map unit codes (MapUnitCod field) placed in this zone, overriding their formation.",
+          "type": "array", "items": { "type": "string", "minLength": 1 }
+        },
+        "potential": {
+          "type": "object",
+          "required": ["frogs", "snakes", "geckos", "dusk"],
+          "additionalProperties": false,
+          "properties": {
+            "frogs": { "$ref": "#/$defs/potential" },
+            "snakes": { "$ref": "#/$defs/potential" },
+            "geckos": { "$ref": "#/$defs/potential" },
+            "dusk": { "$ref": "#/$defs/potential" }
+          }
+        },
+        "notes": { "type": "string" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

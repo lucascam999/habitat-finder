@@ -56,7 +56,7 @@ test('duplicate ids are rejected', () => {
 test('every fixture folder has every dataset', () => {
   for (const dir of readdirSync(ROOT + 'tests/fixtures')) {
     const files = readdirSync(`${ROOT}tests/fixtures/${dir}`).sort();
-    assert.deepEqual(files, ['access.json', 'evidence.json', 'roadmap.json', 'species.json', 'spots.json', 'subareas.json'], dir);
+    assert.deepEqual(files, ['access.json', 'evidence.json', 'habitat-zones.json', 'roadmap.json', 'species.json', 'spots.json', 'subareas.json'], dir);
   }
 });
 
