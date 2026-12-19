@@ -1211,10 +1211,53 @@
    "spotId": "west-head-rd-night-walk",
    "options": [
     {
+     "id": "five",
+     "label": "Out 5 km",
+     "mode": "walk",
+     "pick": "main",
+     "roadWalk": true,
+     "summary": "West Head Rd from Duckholes 5 km north through the heath, back the same way.",
+     "waypoints": [
+      [
+       151.2538,
+       -33.66334
+      ],
+      [
+       151.2591,
+       -33.65372
+      ],
+      [
+       151.26186,
+       -33.64326
+      ],
+      [
+       151.25818,
+       -33.64107
+      ],
+      [
+       151.25532,
+       -33.63052
+      ],
+      [
+       151.26082,
+       -33.62581
+      ]
+     ],
+     "cutAtM": 5000,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "heath-rock",
+       "text": "Turn back here, or carry on toward the Head on a good night."
+      }
+     ]
+    },
+    {
      "id": "road",
      "label": "Up West Head Rd",
      "mode": "walk",
-     "pick": "main",
+     "pick": "short",
      "summary": "From Duckholes up West Head Rd into the sandstone heath, after the gate locks, back the same way.",
      "waypoints": [
       [
@@ -1240,6 +1283,67 @@
       }
      ],
      "roadWalk": true
+    },
+    {
+     "id": "willunga",
+     "label": "Out to Willunga Trig",
+     "mode": "walk",
+     "pick": "long",
+     "roadWalk": true,
+     "summary": "The long walk: West Head Rd from Duckholes to the Willunga Trig track, back the same way.",
+     "waypoints": [
+      [
+       151.2538,
+       -33.66334
+      ],
+      [
+       151.2591,
+       -33.65372
+      ],
+      [
+       151.26186,
+       -33.64326
+      ],
+      [
+       151.25818,
+       -33.64107
+      ],
+      [
+       151.25532,
+       -33.63052
+      ],
+      [
+       151.26082,
+       -33.62581
+      ],
+      [
+       151.26418,
+       -33.61868
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "west-head-rd-basking-cruise",
+   "options": [
+    {
+     "id": "road",
+     "label": "West Head Rd",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "From the Duckholes north along West Head Rd through the heath, back out before the gate locks.",
+     "waypoints": [
+      [
+       151.2538,
+       -33.6633
+      ],
+      [
+       151.2619,
+       -33.6433
+      ]
+     ],
+     "return": "same-way"
     }
    ]
   }
