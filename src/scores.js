@@ -20,7 +20,7 @@ function sharedFetch(fetcher) {
 
 /**
  * @param {object} data   Loaded datasets (needs scoring-model, activity-profiles, walk-logs, species).
- * @param {object} [opts] { fetcher, date, starred: () => string[] }
+ * @param {object} [opts] { fetcher, date }
  */
 export function createScorer(data, opts = {}) {
   const date = opts.date || localDate();
@@ -35,13 +35,12 @@ export function createScorer(data, opts = {}) {
   }
   const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
   const speciesById = new Map((data.species || []).map((s) => [s.id, s]));
-  const starredNow = opts.starred || (() => []);
 
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
   function site(spotId, km = null) {
     const row = rows.get(spotId);
     if (!row) return null;
-    return siteScore(row.score, { spot: row.spot, speciesById, starred: starredNow(), km });
+    return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
   }
   const rows = new Map(); // spot id -> { spot, score }
   const pending = new Map(); // spot id -> promise

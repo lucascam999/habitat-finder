@@ -85,10 +85,19 @@ const TONIGHT_ROW = 'pills'; // Lucas chose pills, 19 Dec (or 'columns')
 
 const SHORT = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Snakes', dusk: 'Dusk' };
 
-function quickRow(spot, view, km, site) {
+// With a target species picked, the headline is that species' own chance
+// tonight (Lucas, 20 Dec), not the site score.
+function targetChance(score, id) {
+  const ps = Object.values(score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === id).map((s) => s.today);
+  return 1 - ps.reduce((m, p) => m * (1 - p), 1);
+}
+
+function quickRow(spot, view, km, site, target) {
   const name = el('span', { class: 'name' }, spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
   const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id}` }, el('small', {}, SHORT[g.id] || g.label), el('b', {}, `${g.pct}%`)));
-  const pct = el('b', { class: 'q-pct', title: 'Site score out of 10' }, site.ten.toFixed(1), el('small', {}, '/10'));
+  const pct = target
+    ? el('b', { class: 'q-pct', title: `Chance of ${target.name} in 2 hours tonight` }, `${Math.round(target.chance * 100)}%`, el('small', {}, ` ${target.name}`))
+    : el('b', { class: 'q-pct', title: 'Site score out of 10' }, site.ten.toFixed(1), el('small', {}, '/10'));
   if (TONIGHT_ROW === 'columns') {
     return el('summary', { class: 'q-row q-columns' }, name, el('span', { class: 'q-groups' }, ...groups), pct);
   }
@@ -97,14 +106,15 @@ function quickRow(spot, view, km, site) {
     el('span', { class: 'q-groups' }, ...groups));
 }
 
-function siteWorking(site, km) {
+function siteWorking(site, km, species) {
   const pc = (x) => `${Math.round(x * 100)}%`;
   const mins = Math.round(site.drive * 30);
-  const snake = site.groups.find((g) => g.id === 'snakes');
-  const target = site.groups.find((g) => g.id === 'targets');
+  const nameOf = (id) => species.get(id)?.commonName || id;
+  const top = site.top.filter((t) => t.adds >= 0.01).map((t) => `${nameOf(t.speciesId)} (${Math.round(t.today * 100)}%)`);
   const bits = [
-    `Tonight ${pc(site.parts.tonight)} of a great night (snakes count most: ${pc(snake.today)} tonight, your targets ${pc(target.today)}).`,
-    `Place ${pc(site.parts.place)} of the best spot we know, from habitat and past records${site.recent ? `, ${site.recent} species recorded nearby in the last 90 days` : ''}.`,
+    'Rare species, many species and snakes count most; common frogs count little.',
+    top.length ? `Tonight ${pc(site.parts.tonight)}, most from ${top.join(', ')}.` : `Tonight ${pc(site.parts.tonight)}.`,
+    `Place ${pc(site.parts.place)} on a perfect night, from habitat and past records${site.recent ? `, ${site.recent} species recorded nearby in the last 90 days` : ''}.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`
   ];
   return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10. `), bits.join(' '));
@@ -117,7 +127,7 @@ function overview(spot, view, site, km, species) {
   for (const g of view.groups) {
     tiles.append(el('div', { class: `score-tile g-${g.id}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), el('span', {}, `of ${g.bestPct}%`)));
   }
-  const parts = [siteWorking(site, km), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
+  const parts = [siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
   if (view.holding.length) {
     const chips = el('div', { class: 'chips' });
     for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
@@ -156,7 +166,7 @@ function sortValue(key, r) {
     case 'any': return r.score.today;
     case 'expected': return r.score.expected;
     case 'best': return r.score.bestDay;
-    default: return r.site.value;
+    default: return currentFilter.speciesId ? targetChance(r.score, currentFilter.speciesId) : r.site.value;
   }
 }
 
@@ -180,7 +190,7 @@ function drawTonight() {
     const { spot, km } = r;
     if (r.score) {
       const view = spotView(r.score, species);
-      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, km, r.site), overview(spot, view, r.site, km, species));
+      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, km, r.site, currentFilter.speciesId ? { name: species.get(currentFilter.speciesId)?.commonName || currentFilter.speciesId, chance: targetChance(r.score, currentFilter.speciesId) } : null), overview(spot, view, r.site, km, species));
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {
@@ -695,7 +705,7 @@ async function start() {
     }
   }
   try {
-    if (dataDir() === 'data') scorer = createScorer(data, { starred: () => starred });
+    if (dataDir() === 'data') scorer = createScorer(data);
     mapCtl = mountMap(document.getElementById('map'), {
       spots: data.spots,
       scorer,
