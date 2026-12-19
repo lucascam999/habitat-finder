@@ -103,7 +103,8 @@ export function tilesFor(bounds, z = TILE_ZOOM) {
  * Mount the map into `el`.
  * options: spots (verified spot records), habitatDir (default data/habitat),
  * onZoneTap(info | null), onSpotTap(spot), onPicked(list, filter),
- * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js),
+ * unverified (candidate records that passed automated checks only; shown as
+ * faint dots from zoom 13, never ranked), onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js),
  * scorer (from createScorer in scores.js; without it spots rank on habitat).
  * Returns a small controller.
  */
@@ -111,6 +112,7 @@ export function mountMap(el, options = {}) {
   addLeafletCss();
   const {
     spots = [],
+    unverified = [],
     habitatDir = 'data/habitat',
     onZoneTap = () => {},
     onSpotTap = () => {},
@@ -202,9 +204,24 @@ export function mountMap(el, options = {}) {
     pruneTiles();
   }
 
+  // Unverified candidates: automated checks only (public land, open at night,
+  // sightings). Faint dots from zoom 13 so the map never shows hundreds of pins.
+  const unverifiedLayer = L.layerGroup();
+  for (const c of unverified) {
+    const dot = L.circleMarker([c.location.lat, c.location.lng], {
+      radius: 5, color: cssVar('--accent2', '#e3c26b'), weight: 1.5, dashArray: '2 2', fillOpacity: 0.1
+    });
+    dot.bindTooltip(`Unverified: ${c.name}`, { direction: 'top', className: 'hf-unverified-tip' });
+    dot.on('click', (e) => { L.DomEvent.stopPropagation(e); dot.openTooltip(); });
+    unverifiedLayer.addLayer(dot);
+  }
+  el.dataset.unverifiedCount = String(unverified.length);
+
   function updateLayers() {
     const zoomedIn = map.getZoom() >= ZONE_MIN_ZOOM;
     el.dataset.zoneMode = zoomedIn ? 'zones' : 'bushland';
+    if (zoomedIn) unverifiedLayer.addTo(map); else unverifiedLayer.remove();
+    el.dataset.unverifiedShown = String(zoomedIn);
     if (zoomedIn) {
       bushland.remove();
       zones.addTo(map);

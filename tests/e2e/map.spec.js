@@ -215,3 +215,10 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await first.locator('.q-open').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
 });
+
+test('map: unverified candidates load but stay hidden until zoomed in', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  const map = page.locator('#map');
+  await expect(map).toHaveAttribute('data-unverified-count', '1');
+  await expect(map).toHaveAttribute('data-unverified-shown', 'false');
+});

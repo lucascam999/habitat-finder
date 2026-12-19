@@ -1,0 +1,964 @@
+{
+ "schemaVersion": 1,
+ "candidates": [
+  {
+   "id": "fishponds-and-steele-bridge-and-tunks-ridge-berowra-valley",
+   "name": "Fishponds and Steele Bridge and Tunks Ridge, Berowra Valley NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.678,
+    "lng": 151.088,
+    "precision": "area"
+   },
+   "distanceKm": 5.2,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Berowra Valley National Park",
+    "accessId": "berowra-valley-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Berowra Valley National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 33,
+    "last90Days": 3,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.678&lng=151.088&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Berowra Valley National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "mowbray-park-tidal-river-and-swaines-creek-mouth-lane-cove",
+   "name": "Mowbray Park, tidal river and Swaines Creek mouth, Lane Cove River",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.803,
+    "lng": 151.153,
+    "precision": "area"
+   },
+   "distanceKm": 9.9,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 108,
+    "last90Days": 15,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.803&lng=151.153&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "kierans-creek-and-bibbenluke-track-to-cowan-creek-ku-ring",
+   "name": "Kierans Creek and Bibbenluke Track to Cowan Creek, Ku-ring-gai Chase NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.648,
+    "lng": 151.198,
+    "precision": "area"
+   },
+   "distanceKm": 10.8,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Ku-ring-gai Chase National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 14,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.648&lng=151.198&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Ku-ring-gai Chase National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "smiths-creek-booligal-rd-trail-and-nerang-track-ku-ring-gai",
+   "name": "Smiths Creek, Booligal Rd trail and Nerang Track, Ku-ring-gai Chase NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.648,
+    "lng": 151.207,
+    "precision": "area"
+   },
+   "distanceKm": 11.4,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Ku-ring-gai Chase National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 14,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.648&lng=151.207&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Ku-ring-gai Chase National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "duffys-wharf-track-and-slades-trail-ku-ring-gai-chase-np",
+   "name": "Duffys Wharf Track and Slades Trail, Ku-ring-gai Chase NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.643,
+    "lng": 151.2,
+    "precision": "area"
+   },
+   "distanceKm": 11.4,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Ku-ring-gai Chase National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 12,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.643&lng=151.2&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Ku-ring-gai Chase National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "berowra-creek-lower-reach-naa-badu-to-berowra-waters-ferry",
+   "name": "Berowra Creek Lower Reach, Naa Badu to Berowra Waters Ferry, Berowra Valley NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.612,
+    "lng": 151.121,
+    "precision": "area"
+   },
+   "distanceKm": 11.8,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Berowra Valley National Park",
+    "accessId": "berowra-valley-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Berowra Valley National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 42,
+    "last90Days": 4,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.612&lng=151.121&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Berowra Valley National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "long-trail-cowan-trail-peach-trees-lookout-ku-ring-gai",
+   "name": "Long Trail / Cowan Trail / Peach Trees Lookout, Ku-ring-gai Chase NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.64,
+    "lng": 151.215,
+    "precision": "area"
+   },
+   "distanceKm": 12.6,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Ku-ring-gai Chase National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 31,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.64&lng=151.215&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Ku-ring-gai Chase National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "tambourine-creek-warraroon-reserve-to-tambourine-bay-lane",
+   "name": "Tambourine Creek, Warraroon Reserve to Tambourine Bay, Lane Cove",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.822,
+    "lng": 151.175,
+    "precision": "area"
+   },
+   "distanceKm": 12.6,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 60,
+    "last90Days": 4,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.822&lng=151.175&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "tannery-creek-tennyson-park-to-burns-bay-gladesville",
+   "name": "Tannery Creek, Tennyson Park to Burns Bay, Gladesville",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.824,
+    "lng": 151.168,
+    "precision": "area"
+   },
+   "distanceKm": 12.6,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 29,
+    "last90Days": 4,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.824&lng=151.168&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "gore-creek-lane-cove-bushland-park-and-gore-creek-reserve",
+   "name": "Gore Creek, Lane Cove Bushland Park and Gore Creek Reserve, Greenwich",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.823,
+    "lng": 151.179,
+    "precision": "area"
+   },
+   "distanceKm": 12.9,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 50,
+    "last90Days": 6,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.823&lng=151.179&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "cottage-point-coal-and-candle-creek-mouth-ku-ring-gai-chase",
+   "name": "Cottage Point, Coal and Candle Creek mouth, Ku-ring-gai Chase NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.62,
+    "lng": 151.203,
+    "precision": "area"
+   },
+   "distanceKm": 13.6,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Ku-ring-gai Chase National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 11,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.6195&lng=151.2033&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Ku-ring-gai Chase National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "mccarrs-creek-mouth-and-mccarrs-creek-bushland-reserve",
+   "name": "McCarrs Creek mouth and McCarrs Creek Bushland Reserve (Church Point side)",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.657,
+    "lng": 151.272,
+    "precision": "area"
+   },
+   "distanceKm": 15.9,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 35,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.6575&lng=151.2722&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "dee-why-lagoon-wildlife-refuge-dee-why",
+   "name": "Dee Why Lagoon Wildlife Refuge, Dee Why",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.75,
+    "lng": 151.298,
+    "precision": "area"
+   },
+   "distanceKm": 17.1,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 61,
+    "last90Days": 5,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.74956&lng=151.29807&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "brooklyn-dam-and-spillway-gully-ku-ring-gai-chase-np",
+   "name": "Brooklyn Dam and Spillway Gully, Ku-ring-gai Chase NP",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.554,
+    "lng": 151.207,
+    "precision": "area"
+   },
+   "distanceKm": 20.0,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: point is in Ku-ring-gai Chase National Park, which has no night closure in data/access.json",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 19,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.5545&lng=151.2074&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "In Ku-ring-gai Chase National Park (NPWS Estate layer)",
+    "Park is open at night per its access record",
+    "Not beyond a night gate",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "crown-of-newport-attunga-porter-kanimbla-gully-chain-crown",
+   "name": "Crown of Newport, Attunga, Porter, Kanimbla gully chain (\"Crown to the Sea\"), Newport",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.648,
+    "lng": 151.317,
+    "precision": "area"
+   },
+   "distanceKm": 20.1,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 66,
+    "last90Days": 6,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.6476&lng=151.317&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "angophora-reserve-avalon-beach-clareville",
+   "name": "Angophora Reserve, Avalon Beach / Clareville",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.639,
+    "lng": 151.315,
+    "precision": "area"
+   },
+   "distanceKm": 20.4,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 69,
+    "last90Days": 6,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.6385&lng=151.3155&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "south-bilgola-headland-boardwalk-and-eric-green-reserve",
+   "name": "South Bilgola Headland boardwalk and Eric Green Reserve (Newport to Bilgola)",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.65,
+    "lng": 151.324,
+    "precision": "area"
+   },
+   "distanceKm": 20.6,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 54,
+    "last90Days": 4,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.6502&lng=151.3243&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "bangalley-headland-reserve-incl-careel-headland-reserve",
+   "name": "Bangalley Headland Reserve (incl. Careel Headland Reserve), Avalon Beach",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.623,
+    "lng": 151.34,
+    "precision": "area"
+   },
+   "distanceKm": 23.2,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 24,
+    "last90Days": 3,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.6231&lng=151.3402&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "cattai-road-bridge-reserve-lower-cattai-creek-cattai",
+   "name": "Cattai Road Bridge Reserve, lower Cattai Creek, Cattai (council reserve)",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.558,
+    "lng": 150.908,
+    "precision": "area"
+   },
+   "distanceKm": 26.3,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 7,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.558&lng=150.9078&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "plumpton-park-wetland-and-woodland-loop-plumpton",
+   "name": "Plumpton Park, wetland and woodland loop, Plumpton",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.753,
+    "lng": 150.834,
+    "precision": "area"
+   },
+   "distanceKm": 26.5,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 11,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.752826&lng=150.833613&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "lime-kiln-bay-boggywell-creek-lower-gannons-park-heinrich",
+   "name": "Lime Kiln Bay / Boggywell Creek / Lower Gannons Park / Heinrich Reserve, the mangrove-freshwater link",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.977,
+    "lng": 151.059,
+    "precision": "area"
+   },
+   "distanceKm": 29.0,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 165,
+    "last90Days": 18,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.976695&lng=151.059432&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "woy-woy-creek-upper-tunnel-fire-trail-quarry-dams-woy-woy",
+   "name": "Woy Woy Creek upper, Tunnel Fire Trail quarry dams, Woy Woy Bay",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.5,
+    "lng": 151.295,
+    "precision": "area"
+   },
+   "distanceKm": 29.3,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 21,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.5&lng=151.295&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "oatley-park-headland-track-and-jewfish-bay-foreshore",
+   "name": "Oatley Park, Headland Track and Jewfish Bay foreshore",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.98,
+    "lng": 151.062,
+    "precision": "area"
+   },
+   "distanceKm": 29.4,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Habitat Finder public bushland layer (house lots removed): point is within 100 m of mapped public bushland, outside the NPWS estate",
+     "checked": "2026-12-19"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 179,
+    "last90Days": 18,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.980106&lng=151.061554&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-19"
+    }
+   },
+   "checks": [
+    "Outside the NPWS estate, so not in a park with set hours (NPWS Estate layer)",
+    "Within 100 m of mapped public bushland, not a house lot",
+    "Land manager, track, hours and parking not yet checked",
+    "Not covered by a verified spot (over 600 m away)"
+   ],
+   "origin": {
+    "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+    "title": "Earlier Muse candidate list (spots-and-subareas.json in project files): candidate only, checked against public data here",
+    "checked": "2026-12-19"
+   },
+   "checked": "2026-12-19"
+  }
+ ]
+}
