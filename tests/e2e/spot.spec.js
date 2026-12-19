@@ -42,6 +42,13 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await expect(page.locator('#map .hf-pin.stop')).toHaveCount(1);
   // Pins and ring step aside while a site is open.
   await expect(page.locator('#map [data-map-spot]')).toHaveCount(0);
+  // A stop in the list lights up its pin on the map, and a pin lights up its stop.
+  await detail.locator('.sd-stops li').first().click();
+  await expect(detail.locator('.sd-stops li').first()).toHaveClass(/hot/);
+  await expect(page.locator('#map .hf-pin.stop.hot')).toHaveCount(1);
+  await detail.locator('.sd-stops li').first().evaluate((li) => li.classList.remove('hot'));
+  await page.locator('#map .hf-pin.stop').first().click();
+  await expect(detail.locator('.sd-stops li').first()).toHaveClass(/hot/);
 
   await detail.locator('[data-route="short"]').click();
   await expect(detail.locator('[data-route="short"]')).toHaveAttribute('aria-pressed', 'true');

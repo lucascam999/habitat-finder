@@ -133,6 +133,27 @@ export function stopTargets(spot, stop, speciesById, max = 4) {
     .map(([id]) => speciesById.get(id)?.commonName ?? id);
 }
 
+/** Highlight one stop in the list (from a list tap or a map pin tap). */
+export function markStop(root, n, scroll = false) {
+  let hit = null;
+  for (const li of root.querySelectorAll('.sd-stops li')) {
+    const on = li.dataset.stop === String(n);
+    li.classList.toggle('hot', on);
+    if (on) hit = li;
+  }
+  if (hit && scroll) hit.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return hit;
+}
+
+const STOP_COUNT = { crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'] };
+
+/** "2 creek crossings, 3 rock walls": what the route's stops add up to. Notes are left out. */
+export function stopSummary(stops) {
+  const n = new Map();
+  for (const st of stops || []) if (STOP_COUNT[st.kind]) n.set(st.kind, (n.get(st.kind) || 0) + 1);
+  return Object.keys(STOP_COUNT).filter((k) => n.has(k)).map((k) => `${n.get(k)} ${STOP_COUNT[k][n.get(k) === 1 ? 0 : 1]}`).join(', ');
+}
+
 export function stopKindLabel(kind) {
   return STOP_KIND[kind] || 'Stop';
 }
@@ -236,16 +257,22 @@ export function renderSpotDetail(root, ctx) {
     const stops = o.stops || [];
     if (stops.length) {
       const list = el('ol', { class: 'sd-stops' });
+      const said = new Map(); // text already shown, so repeat stops stay short
       for (const st of stops) {
         const look = stopTargets(spot, st, speciesById);
-        list.append(el('li', { 'data-stop': String(st.n), 'data-kind': st.kind || 'note' },
+        const li = el('li', { 'data-stop': String(st.n), 'data-kind': st.kind || 'note', tabindex: '0', role: 'button', 'aria-label': `Show stop ${st.n} on the map: ${st.title}` },
           el('span', { class: `sd-pin k-${st.kind || 'note'}` }, String(st.n)),
           el('div', {},
             el('div', { class: 'name' }, st.title),
-            el('div', { class: 'meta' }, st.text),
-            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null)));
+            el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
+            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null));
+        if (!said.has(st.text)) said.set(st.text, st.n);
+        const pick = () => { markStop(root, st.n); ctx.onStopTap?.(st.n); };
+        li.addEventListener('click', pick);
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        list.append(li);
       }
-      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), el('div', { class: 'meta' }, 'Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.'), list));
+      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, 'Tap a stop to find it on the map. Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.'), list));
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },

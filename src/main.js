@@ -5,7 +5,7 @@ import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies } from './spot-filter.js
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
-import { renderSpotDetail, defaultOption, ROUTE_COLOURS } from './spot-detail.js';
+import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS } from './spot-detail.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 
@@ -164,12 +164,13 @@ function openSpot(id, optionId, fit = true) {
     selected,
     noRouteReason: route?.notMapped,
     onSelect: (opt) => openSpot(id, opt),
+    onStopTap: (n) => mapCtl?.focusStop(n),
     onClose: () => closeSpot()
   });
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
-  mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit);
+  mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
 }
 
