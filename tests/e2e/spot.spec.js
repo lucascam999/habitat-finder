@@ -68,8 +68,17 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await ready(page, '#spot=darri-track');
   const detail = page.locator('#tab-spot');
   await expect(detail.locator('h2')).toHaveText(/Darri Track/);
-  await expect(detail.locator('.sd-chips button')).toHaveCount(4);
-  await expect(detail.locator('.sd-stops li')).toHaveCount(3);
+  // Herping route, short, main, long and the flatter one nearby.
+  await expect(detail.locator('.sd-chips button')).toHaveCount(5);
+  await expect(detail.locator('[data-route="creek"]')).toHaveAttribute('aria-pressed', 'true');
+  // Every stop has a kind, and creek and rock stops say what to look for.
+  const stops = detail.locator('.sd-stops li');
+  expect(await stops.count()).toBeGreaterThan(2);
+  await expect(detail.locator('.sd-stops li[data-kind="crossing"]').first()).toContainText('Look for:');
+  await expect(detail.locator('.sd-stops li[data-kind="rock"]').first()).toBeVisible();
+  await expect(page.locator('#map .hf-pin.stop')).toHaveCount(await stops.count());
   await expect(detail.locator('.profile polyline')).toHaveCount(1);
-  await expect(page.locator('#map .hf-route')).toHaveCount(4);
+  await expect(page.locator('#map .hf-route')).toHaveCount(5);
+  await detail.locator('[data-route="best-habitat"]').click();
+  await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'best-habitat');
 });

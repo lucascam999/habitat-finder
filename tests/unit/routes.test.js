@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
-import { orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine } from '../../src/spot-detail.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -57,35 +57,36 @@ test('stops sit on the route and use a habitat zone', () => {
 const route = {
   id: 'x',
   options: [
+    { id: 'h', pick: 'habitat', mode: 'walk', lengthKm: 3.2, climbM: 65, steepestPct: 16, level: 'moderate', return: 'same-way', habitatMix: {}, profile: [] },
     { id: 'f', pick: 'flat', mode: 'walk', lengthKm: 2.5, climbM: 61, steepestPct: 17, level: 'moderate', return: 'same-way', habitatMix: { 'woodland-ridge': 72, 'wet-forest-gully': 26, none: 2 }, profile: [[0, 100], [500, 120]] },
     { id: 'm', pick: 'main', mode: 'walk', lengthKm: 3, climbM: 52, steepestPct: 16, level: 'moderate', return: 'same-way', habitatMix: {}, profile: [] },
     { id: 's', pick: 'short', mode: 'walk', lengthKm: 1, climbM: 12, steepestPct: 8, level: 'easy', return: 'same-way', habitatMix: {}, profile: [] }
   ]
 };
 
-test('options come short, main, long, flatter, and main opens first', () => {
-  assert.deepEqual(orderedOptions(route).map((o) => o.id), ['s', 'm', 'f']);
+test('options come herping route, short, main, long, flatter, and main opens first', () => {
+  assert.deepEqual(orderedOptions(route).map((o) => o.id), ['h', 's', 'm', 'f']);
   assert.equal(defaultOption(route).id, 'm');
   assert.equal(defaultOption(null), null);
 });
 
 test('route stats: walk shows grade and search pace, cruise shows steepest', () => {
-  assert.deepEqual(routeStats(route.options[1]).map((s) => s.value), ['3 km', '52 m', 'moderate', '~2.5 h']);
+  assert.deepEqual(routeStats(route.options[2]).map((s) => s.value), ['3 km', '52 m', 'moderate', '~2.5 h']);
   const cruise = routeStats({ mode: 'cruise', lengthKm: 10.9, climbM: 243, steepestPct: 29, return: 'one-way' });
   assert.deepEqual(cruise.map((s) => s.label), ['one way', 'climb', 'slowly', 'steepest']);
 });
 
 test('habitat line drops slivers and sorts biggest first', () => {
-  assert.deepEqual(habitatLine(route.options[0]).map((h) => h.zone), ['woodland-ridge', 'wet-forest-gully']);
+  assert.deepEqual(habitatLine(route.options[1]).map((h) => h.zone), ['woodland-ridge', 'wet-forest-gully']);
 });
 
 test('profile mirrors an out-and-back route and fits the box', () => {
-  const p = profilePoints(route.options[0], 100, 50);
+  const p = profilePoints(route.options[1], 100, 50);
   assert.equal(p.xy.length, 3);
   assert.equal(p.xy[2][0], 100);
   assert.equal(p.min, 100);
   assert.equal(p.max, 120);
-  assert.equal(profilePoints(route.options[1], 100, 50), null);
+  assert.equal(profilePoints(route.options[2], 100, 50), null);
 });
 
 test('directions link only carries the parking point', () => {
@@ -110,4 +111,22 @@ test('access line follows the access record', () => {
   assert.match(accessLine(walk, { closure: 'whole-park', nightWalkInLegal: false }), /no walk-ins/);
   const cruise = { methods: ['road-cruise'], route: { kind: 'public-road' } };
   assert.match(accessLine(cruise, { roadCruiseLegal: true }), /Road cruising legal/);
+});
+
+test('every walking route of 1 km or more has stops', () => {
+  for (const r of data.routes) {
+    for (const o of r.options) {
+      if (o.mode === 'walk' && o.lengthKm >= 1) assert.ok((o.stops || []).length > 0, `${r.id}/${o.id} has no stops`);
+    }
+  }
+});
+
+test('stop targets: creek stops take frogs from any zone, rock stops their own zone, no dusk species', () => {
+  const spot = { zones: [
+    { name: 'Gully', habitat: 'wet-forest-gully', targets: [{ speciesId: 'frog1', group: 'frogs', likelihood: 'possible' }, { speciesId: 'rbbs', group: 'dusk', likelihood: 'likely' }] },
+    { name: 'Rock', habitat: 'heath-rock', targets: [{ speciesId: 'gecko1', group: 'geckos', likelihood: 'likely' }] }] };
+  const names = new Map([['frog1', { commonName: 'Frog One' }], ['gecko1', { commonName: 'Gecko One' }]]);
+  assert.deepEqual(stopTargets(spot, { kind: 'crossing', habitat: 'wetland-creek' }, names), ['Frog One']);
+  assert.deepEqual(stopTargets(spot, { kind: 'rock', habitat: 'heath-rock' }, names), ['Gecko One']);
+  assert.deepEqual(stopTargets(spot, { kind: 'note', habitat: 'heath-rock' }, names), []);
 });
