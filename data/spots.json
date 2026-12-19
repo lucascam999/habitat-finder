@@ -740,6 +740,127 @@
           }
         ]
       }
+    },
+    {
+      "id": "west-head-rd-dusk-cruise",
+      "name": "West Head Rd dusk cruise (inside the gate, out before it locks)",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.652,
+        "lng": 151.26,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Duckholes picnic area car park (start and finish)",
+        "lat": -33.6636,
+        "lng": 151.2541,
+        "note": "Outside the West Head gate. Stop inside the gate only at signed car parks, never on the road edge."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "public-road",
+        "name": "West Head Rd, Ku-ring-gai Chase NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase visitor info (West Head gates 8:30pm to 6am daylight saving, 6pm to 6am otherwise)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 356,
+        "last90Days": 11,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and road cuttings along West Head Rd",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 5,
+        "ascentM": null,
+        "surface": "Sealed road, driven slowly; about 2.4 km straight line from Duckholes to the north end of the record cluster, so about 5 km there and back by road (estimate)"
+      },
+      "howTo": [
+        "Daylight saving only: enter the West Head gate after sunset and be back out before it locks at 8:30pm. In standard time the gate locks at 6pm, so this cruise does not work then.",
+        "Pay the $12 vehicle entry in the Park'nPay app before you go in.",
+        "Drive slowly with fitted driving lamps through the sandstone heath and cuttings north of Duckholes. Most of the park's 29 Bandy-bandy records on iNaturalist sit on this stretch.",
+        "Do not use a hand-held spotlight while moving. Stop only in signed car parks, then look on foot with a headlamp at the car park edge.",
+        "Never walk along West Head Rd at night. For a walk afterwards, park at Duckholes outside the gate."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm in daylight saving: a car left inside is locked in",
+        "Fast traffic and no safe verge on West Head Rd",
+        "Wildlife and cyclists on the road at dusk"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase visitor info (West Head gates 8:30pm to 6am daylight saving, 6pm to 6am otherwise)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?taxon_id=35073&nelat=-33.64&nelng=151.30&swlat=-33.73&swlng=151.12&quality_grade=research",
+            "title": "iNaturalist: research-grade Bandy-bandy records, Ku-ring-gai Chase (29, most on West Head Rd)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
     }
   ]
 }
