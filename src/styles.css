@@ -225,3 +225,22 @@ body[data-view="map"] .map-chips { display: flex; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
 .hf-name { display: none; }
 .map-canvas[data-zone-mode="zones"] .hf-name { display: inline; }
+
+/* Spot score panel (Tonight): Lucas's blend of 19 Dec. */
+.score-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.score-pct { text-align: right; display: flex; flex-direction: column; }
+.score-pct b { font-size: 30px; font-weight: 750; color: var(--accent); line-height: 1; }
+.hero .score-pct b { font-size: 36px; }
+.score-line { margin: 8px 0 4px; font-size: 14px; }
+.score-line em { font-style: normal; color: var(--accent); font-weight: 650; }
+.score-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.score-tile { background: var(--panel-2); border-radius: 10px; padding: 7px 4px; text-align: center; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; }
+.score-tile b { font-size: 17px; color: var(--text); margin: 2px 0; }
+.score-tile.g-frogs b { color: var(--accent); }
+.score-tile.g-dusk b { color: var(--accent-2); }
+.score-species { list-style: none; margin: 0; padding: 0; }
+.score-species li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.score-species small { display: block; color: var(--muted); font-size: 11px; }
+.score-species b { color: var(--accent); }
+.chip.lo { color: #e9a38f; border-color: #4a2f28; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: 5px; }

@@ -3,6 +3,7 @@ import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS } from './map.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER } from './spot-filter.js';
 import { searchPlaces } from './geocode.js';
+import { spotView } from './scoring/view.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
@@ -54,32 +55,6 @@ function emptyCard(text) {
   return el('div', { class: 'card empty muted' }, text);
 }
 
-const GROUPS = [['frogs', 'Frogs'], ['snakes', 'Snakes'], ['geckos', 'Geckos'], ['dusk', 'Dusk']];
-
-/** Ring gauge. value is 0 to 10, or null before scores exist. */
-function ring(label, value) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const r = 18;
-  const c = 2 * Math.PI * r;
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 46 46');
-  svg.setAttribute('aria-hidden', 'true');
-  const track = document.createElementNS(NS, 'circle');
-  Object.entries({ cx: 23, cy: 23, r, class: 'track' }).forEach(([k, v]) => track.setAttribute(k, v));
-  svg.append(track);
-  if (value !== null) {
-    const arc = document.createElementNS(NS, 'circle');
-    Object.entries({ cx: 23, cy: 23, r, class: 'arc', 'stroke-dasharray': `${(value / 10) * c} ${c}` })
-      .forEach(([k, v]) => arc.setAttribute(k, v));
-    svg.append(arc);
-  }
-  const text = document.createElementNS(NS, 'text');
-  Object.entries({ x: 23, y: 27, 'text-anchor': 'middle' }).forEach(([k, v]) => text.setAttribute(k, v));
-  text.textContent = value === null ? '?' : value.toFixed(1);
-  svg.append(text);
-  return el('div', { class: 'ring' }, svg, label);
-}
-
 const TASK_MARK = { done: 'Done', active: 'Now', next: 'Next', todo: '' };
 
 function taskList(tasks) {
@@ -92,6 +67,71 @@ function taskList(tasks) {
 }
 
 let mapCtl = null;
+// Tonight: the map's picked spots with their live chances. Layout follows
+// Lucas's blend (19 Dec): percentages, the out-of-10 tile look, the "species
+// in 2 hours" line and the most likely species.
+let tonightRoot = null;
+let tonightData = null;
+const SCORE_LAYOUT = 'score-first'; // Lucas chose Blend 1, 19 Dec
+
+function scorePanel(spot, view, hero) {
+  const head = el('div', { class: 'score-head' },
+    el('div', {}, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.difficulty.level}, ${spot.difficulty.distanceKm} km`)),
+    el('div', { class: 'score-pct' }, el('b', {}, `${view.pct}%`), el('span', { class: 'meta' }, `best ${view.bestPct}%`)));
+  const line = el('div', { class: 'score-line' }, `${view.headline}: `, el('em', {}, view.finds));
+  if (!hero) {
+    const two = view.species.slice(0, 2).map((s) => `${s.name} ${s.pct}%`).join(', ');
+    return [head, line, el('div', { class: 'meta' }, two || 'No night targets listed')];
+  }
+  const tiles = el('div', { class: 'score-tiles' });
+  for (const g of view.groups) {
+    tiles.append(el('div', { class: `score-tile g-${g.id}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), el('span', {}, `of ${g.bestPct}%`)));
+  }
+  const list = el('ul', { class: 'score-species' });
+  for (const s of view.species) list.append(el('li', {}, el('span', {}, s.name, el('small', {}, s.kind)), el('b', {}, `${s.pct}%`)));
+  const chips = el('div', { class: 'chips' });
+  for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
+  const likely = [el('div', { class: 'label' }, 'Most likely tonight'), list];
+  const parts = SCORE_LAYOUT === 'score-first' ? [head, line, tiles, ...likely] : [head, line, ...likely, tiles];
+  if (view.holding.length) parts.push(el('div', { class: 'label' }, 'What is holding it back'), chips);
+  return parts;
+}
+
+function drawTonight() {
+  const root = tonightRoot;
+  const data = tonightData;
+  if (!root || !data) return;
+  const species = new Map(data.species.map((s) => [s.id, s]));
+  const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
+  const list = el('ul', { class: 'spot-list' });
+  let scored = 0;
+  spots.forEach((spot, i) => {
+    const row = scorer?.rows.get(spot.id);
+    const item = el('li', { class: i === 0 ? 'card tile hero' : 'row', 'data-spot-id': spot.id });
+    if (row) {
+      scored++;
+      item.append(...scorePanel(spot, spotView(row.score, species), i === 0));
+    } else {
+      item.append(el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`));
+    }
+    list.append(item);
+  });
+  // Everything else stays behind show-all (project rule: best 20 to 30 by default).
+  const shown = new Set(spots.map((s) => s.id));
+  const rest = data.spots.filter((s) => !shown.has(s.id));
+  const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${data.spots.length} spots`));
+  const restList = el('ul', { class: 'spot-list' });
+  for (const spot of rest) restList.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
+  more.append(restList);
+  const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Chance of at least one night target in 2 hours. Potential, never a guarantee.';
+  root.replaceChildren(
+    el('h2', {}, 'Tonight'),
+    el('div', { class: 'meta' }, note),
+    spots.length ? list : emptyCard('No verified spots match the map filters.'),
+    ...(rest.length ? [more] : [])
+  );
+}
+
 let picked = [];
 let currentFilter = DEFAULT_FILTER;
 let rankingText = 'ranked on habitat';
@@ -230,25 +270,9 @@ const RENDERERS = {
     startPanel();
   },
   tonight(root, data) {
-    const rings = el('div', { class: 'rings' });
-    for (const [, label] of GROUPS) rings.append(ring(label, null));
-    const groupTile = el('div', { class: 'card tile' },
-      el('div', { class: 'label' }, 'Group activity'),
-      rings,
-      el('div', { class: 'meta' }, 'Scores arrive with the scoring engine (roadmap step 2).')
-    );
-    const list = el('ul', { class: 'spot-list' });
-    data.spots.forEach((spot, i) => {
-      list.append(el('li', { class: i === 0 ? 'card tile hero' : 'row', 'data-spot-id': spot.id },
-        el('div', { class: 'name' }, spot.name),
-        el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)
-      ));
-    });
-    root.replaceChildren(
-      el('h2', {}, 'Tonight'),
-      groupTile,
-      data.spots.length ? list : emptyCard('No verified spots yet. Spots arrive in roadmap step 3.')
-    );
+    tonightRoot = root;
+    tonightData = data;
+    drawTonight();
   },
   roadmap(root, data) {
     const STATUS = { done: 'Done', active: 'In progress', next: 'Up next', todo: 'Not started' };
@@ -348,6 +372,7 @@ async function start() {
         if (place) place.textContent = placeLabel(f);
         document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.radius) === f.radiusKm)));
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
+        drawTonight();
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
