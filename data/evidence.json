@@ -1,0 +1,984 @@
+{
+  "schemaVersion": 1,
+  "evidence": [
+    {
+      "id": "thompson-2022-frogid",
+      "citation": "Thompson, M.M., Rowley, J.J.L., Poore, A.G.B. & Callaghan, C.T. (2022). Citizen science reveals meteorological determinants of frog calling at a continental scale. Diversity and Distributions 28(11), 2375-2387.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Australia-wide, 100 species, about 150,000 FrogID records over 3 years",
+      "findings": [
+        {
+          "text": "Day of year was the strongest predictor of calling in 67 of 100 species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season"
+          ]
+        },
+        {
+          "text": "Temperature had a moderate relationship with calling; rainfall had a weak one.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "warmth",
+            "rain"
+          ]
+        },
+        {
+          "text": "Weather over the previous 10 days was more influential than same-day weather, both across all data and within known breeding seasons.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "warmth",
+            "rain"
+          ]
+        },
+        {
+          "text": "Species did not fall into distinct groups by which weather drove their calling, so one weight set for all frogs is defensible, with species seasons doing the rest.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season"
+          ]
+        }
+      ],
+      "caveats": "Measures calling (detection by ear), not total activity. Records are pooled into 10 km grid cells across the continent. The variable importance numbers in the old model (10-day rain 0.651, 3-day 0.238) could not be checked against the full text and should not be used until they are.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1111/ddi.13634",
+          "title": "Thompson et al. 2022, Diversity and Distributions",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/news/blog/its-a-date/",
+          "title": "Australian Museum: It's a date",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lemckert-penman-mahony-2013",
+      "citation": "Lemckert, F., Penman, T. & Mahony, M.J. (2013). Relationship of calling intensity to micrometeorology in pond breeding frogs from central eastern New South Wales. Proceedings of the International Academy of Ecology and Environmental Sciences 3(2), 170-180.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "93 ponds, coastal NSW, 9 species",
+      "findings": [
+        {
+          "text": "Rain in the previous 72 hours was positive for calling in 8 of 9 species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Rain in the previous 24 hours was positive in 6 species and negative in 2.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Temperature was positive in 3 species and negative in 3; humidity positive in 5 and negative in 3. Responses differ by species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "humidity"
+          ]
+        }
+      ],
+      "caveats": "Pond breeders only, so stream and soak frogs such as Red-crowned Toadlet are not covered. The old model said 7 to 8 of 9; the abstract says 8 of 9.",
+      "sources": [
+        {
+          "url": "https://ro.uow.edu.au/articles/journal_contribution/Relationship_of_calling_intensity_to_micrometeorology_in_pond_breeding_frogs_from_central_eastern_New_South_Wales/27712863/1",
+          "title": "Lemckert, Penman & Mahony 2013",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "lemckert-mahony-2008",
+      "citation": "Lemckert, F. & Mahony, M. (2008). Core calling periods of the frogs of temperate New South Wales, Australia. Herpetological Conservation and Biology 3(1), 71-76.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Mesic eastern NSW, 17,461 calling records, 67 species",
+      "findings": [
+        {
+          "text": "43 species have defined core calling periods holding over 90% of calling records, centred on spring and summer. Two species call essentially year round.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season"
+          ]
+        },
+        {
+          "text": "Higher latitude usually, but not always, slightly shortens a species' core calling period.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season"
+          ]
+        }
+      ],
+      "caveats": "Per-species months are in the full paper and belong in each species record for the Intel tab.",
+      "sources": [
+        {
+          "url": "https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf",
+          "title": "Lemckert & Mahony 2008",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "nsw-frog-survey-guide-2020",
+      "citation": "NSW Department of Planning, Industry and Environment (2020). NSW Survey Guide for Threatened Frogs: a guide for the survey of threatened frogs and their habitats for the Biodiversity Assessment Method.",
+      "kind": "guideline",
+      "status": "full-text",
+      "region": "New South Wales",
+      "findings": [
+        {
+          "text": "Surveys during dry, windy or cold conditions, when frogs reduce activity, should be avoided. Wind both desiccates frogs and disperses calls. No number is given for wind or temperature (s2.5).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "wind",
+            "temp",
+            "rain"
+          ]
+        },
+        {
+          "text": "Heavy rain causes problems for standard survey methods: it mutes calls and reduces eyeshine (s2.5).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Surveys should be within the first two to three hours after sunset unless a species says otherwise (s3).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Red-crowned Toadlet: surveys year round; calling can occur by day, especially in cooler months; playback works after enough recent rain; do not survey if three significant rain events have occurred in the previous two months (s3.27).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "rain"
+          ]
+        },
+        {
+          "text": "Giant Burrowing Frog surveys September to May, within a week of heavy rain. Green and Golden Bell Frog November to March. Littlejohn's Tree Frog July to November. Stuttering Frog September to March.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "rain"
+          ]
+        },
+        {
+          "text": "Moon phase and pressure are recorded but the guide does not say they change survey timing (s2.11.1).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "sky",
+            "pressure"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW Survey Guide for Threatened Frogs (2020)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "melbourne-water-frog-census",
+      "citation": "Melbourne Water. Frog Census handbook for schools.",
+      "kind": "guideline",
+      "status": "full-text",
+      "region": "Victoria (Melbourne)",
+      "findings": [
+        {
+          "text": "Avoid heavy rain and breezes stronger than 20 km/h. Best just after or before rain.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "wind",
+            "rain"
+          ]
+        },
+        {
+          "text": "For the November season, avoid temperatures below 12 C. Start at least 30 minutes after sunset on warm, still nights.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "activity-time"
+          ]
+        }
+      ],
+      "caveats": "Victorian citizen-science guidance, borrowed. No NSW source gives a wind number.",
+      "sources": [
+        {
+          "url": "https://www.melbournewater.com.au/sites/default/files/2017-10/Frog-Census-handbook-for-schools_0.pdf",
+          "title": "Melbourne Water Frog Census handbook",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "llewelyn-shine-webb-2005",
+      "citation": "Llewelyn, J.A., Shine, R. & Webb, J.K. (2005). Thermal regimes and diel activity patterns of four species of small elapid snakes from south-eastern Australia. Australian Journal of Zoology 53(1), 1-8.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "South-eastern Australia",
+      "findings": [
+        {
+          "text": "Golden-crowned Snake, Small-eyed Snake and Marsh Snake were active mostly at night and selected low body temperatures of 18.1 to 23.4 C in a laboratory thermal gradient.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Marsh Snake (Hemiaspis signata) was mostly nocturnal in this study, while the whip snake Demansia psammophis was diurnal.",
+          "groups": [
+            "snakes",
+            "dusk"
+          ],
+          "factors": [
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Snakes chose higher body temperatures at night than by day.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp"
+          ]
+        }
+      ],
+      "caveats": "Selected body temperatures in a lab gradient, not field air temperatures. A snake can be active in air cooler than its selected body temperature, so this is not an air-temperature band.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/ZO04037",
+          "title": "Llewelyn, Shine & Webb 2005",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "nsw-reptile-survey-guide-2022",
+      "citation": "NSW Department of Planning and Environment (2022). Threatened reptiles: Biodiversity Assessment Method survey guide.",
+      "kind": "guideline",
+      "status": "full-text",
+      "region": "New South Wales",
+      "findings": [
+        {
+          "text": "Reptile surveys are not recommended in the colder winter months, when reptiles shelter and are hard to detect.",
+          "groups": [
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "season"
+          ]
+        },
+        {
+          "text": "Pale-headed Snake (Hoplocephalus bitorquatus): spotlight from 30 minutes after sunset with air above 18 C, where possible 1 to 2 days after rain and on humid nights above 70%. Dunmall's Snake: air above 18 C.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp",
+            "rain",
+            "humidity",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Stephens' Banded Snake: road survey by driving at 5 km/h watching the road, a passenger may spotlight. Roads crossing a site may count as transects.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        },
+        {
+          "text": "Broad-headed Snake: spotlighting December to February around large hollow trees near sandstone outcrops; habitat searches in dry weather only, not on hot days.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "season",
+            "habitat"
+          ]
+        },
+        {
+          "text": "Geckos: Border Thick-tailed Gecko avoid cold below 16 C or dry below 60% humidity, peaks on warm humid nights. Lucasium stenodactylum above 18 C and 60% humidity. Amalosia rhombifer sunset to 3 hours after, warm humid nights.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "humidity",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Moon phase is not mentioned.",
+          "groups": [
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Species thresholds for threatened species, several outside Sydney. Used as the best authoritative anchor for related Sydney species, which is a judgement call.",
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
+          "title": "Threatened reptiles BAM survey guide (2022)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "brown-shine-2002",
+      "citation": "Brown, G.P. & Shine, R. (2002). Influence of weather conditions on activity of tropical snakes. Austral Ecology 27(6), 596-605.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Adelaide River floodplain, NT, 349 nights",
+      "findings": [
+        {
+          "text": "Season dominated. After season, standard weather variables were surprisingly poor predictors of snake numbers, and different species responded to different variables (moonlight for water pythons, temperature for keelbacks).",
+          "groups": [
+            "snakes",
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "temp",
+            "sky"
+          ]
+        },
+        {
+          "text": "Atmospheric pressure was tested; the abstract reports no effect.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "pressure"
+          ]
+        },
+        {
+          "text": "Frog activity was related to humidity, rainfall, temperature and moonlight.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "humidity",
+            "rain",
+            "temp",
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Tropical wet-dry climate, not Sydney.",
+      "sources": [
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/influence-of-weather-conditions-on-activity-of-tropical-snakes/",
+          "title": "Brown & Shine 2002",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "mcdonald-2012-road-snakes",
+      "citation": "McDonald, P.J. (2012). Snakes on roads: an arid Australian perspective. Journal of Arid Environments 79, 116-119.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "MacDonnell Ranges, NT, 11,858 km of road cruising, 375 snakes",
+      "findings": [
+        {
+          "text": "Rainfall was the strongest predictor of snakes on roads; temperature mattered mainly in winter, when cold limited activity.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "rain",
+            "temp"
+          ]
+        }
+      ],
+      "caveats": "Arid zone. Useful as the only road-cruise weather study found so far.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/j.jaridenv.2011.11.028",
+          "title": "McDonald 2012",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "butler-malone-clemann-2005",
+      "citation": "Butler, H., Malone, B. & Clemann, N. (2005). Activity patterns and habitat preferences of translocated and resident tiger snakes (Notechis scutatus) in a suburban landscape. Wildlife Research 32, 157-163.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Suburban Melbourne",
+      "findings": [
+        {
+          "text": "Tiger snakes were more active on days with less cloud and warmer maximum temperature. Humidity, wind speed and rainfall had no significant effect.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "basking",
+            "humidity",
+            "wind",
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "Daytime activity of a diurnal snake. Says nothing about wind for night frog listening or nocturnal snakes.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR04027",
+          "title": "Butler, Malone & Clemann 2005",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "slip-shine-1988-telemetry",
+      "citation": "Slip, D.J. & Shine, R. (1988). Habitat use, movements and activity patterns of free-ranging Diamond Pythons, Morelia spilota spilota: a radiotelemetric study. Australian Wildlife Research 15(5), 515-531.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Near Sydney, 15 pythons, 4 to 32 months",
+      "findings": [
+        {
+          "text": "Diamond Pythons were mainly diurnal and terrestrial, mostly sedentary in summer and autumn, with males moving long distances in the spring mating season.",
+          "groups": [
+            "snakes",
+            "dusk"
+          ],
+          "factors": [
+            "activity-time",
+            "season"
+          ]
+        },
+        {
+          "text": "They used vegetation cover and disturbed areas near houses in summer and autumn, and sandstone crevices in winter.",
+          "groups": [
+            "snakes",
+            "dusk"
+          ],
+          "factors": [
+            "habitat",
+            "season"
+          ]
+        }
+      ],
+      "caveats": "Conflicts with the Australian Museum, which calls the species nocturnal. Its night versus dusk group needs a decision.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR9880515",
+          "title": "Slip & Shine 1988, Australian Wildlife Research",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "slip-shine-1988-feeding",
+      "citation": "Slip, D.J. & Shine, R. (1988). Thermophilic response to feeding of the Diamond Python, Morelia s. spilota. Comparative Biochemistry and Physiology A 89(4), 645-650.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Laboratory, 18 pythons",
+      "findings": [
+        {
+          "text": "Unfed pythons selected 26 to 33 C; feeding raised selected temperature by 2 to 5 C. Lab choices matched maximum field basking temperatures.",
+          "groups": [
+            "snakes",
+            "dusk"
+          ],
+          "factors": [
+            "basking"
+          ]
+        }
+      ],
+      "caveats": "The old model's claim that pythons hold 28 to 30 C after a sunny day and 2 to 3 C less after a cloudy one was not found in either 1988 abstract. Treat as unverified.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0300-9629(88)90847-X",
+          "title": "Slip & Shine 1988, Comp. Biochem. Physiol.",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "australian-museum-diamond-python",
+      "citation": "Australian Museum. Diamond Python, Morelia spilota spilota.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Sydney",
+      "findings": [
+        {
+          "text": "Describes the species as nocturnal and slow-moving, sometimes seen basking in trees by day, in large bushland areas and national parks of Sydney.",
+          "groups": [
+            "snakes",
+            "dusk"
+          ],
+          "factors": [
+            "activity-time",
+            "habitat"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/diamond-python/",
+          "title": "Australian Museum: Diamond Python",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "cheng-2026-moonlight",
+      "citation": "Cheng, Y., Prugh, L.R., Jiang, Z., Zhao, Y., Chen, Q., Li, Y., Liao, J. & Li, Z. (2026). Fear and opportunity in moonlight: the dynamic effects of lunar illumination on the behaviour of terrestrial vertebrate species. Global Ecology and Biogeography 35(11), e70354.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Global meta-analysis, 231 studies, 950 observations, 1974 to 2024",
+      "findings": [
+        {
+          "text": "Amphibians and reptiles showed no significant overall change in activity with moonlight. Birds became more active and mammals less.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "sky"
+          ]
+        },
+        {
+          "text": "Habitat openness, sensory mode, reproduction and migration explained some of the variation, so a small context-dependent moon effect is possible but not a reliable penalty.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Confirmed to exist (it was marked unverified in the brief). Supports keeping moon as a small negative modifier at most.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1111/geb.70354",
+          "title": "Cheng et al. 2026, Global Ecology and Biogeography",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "doughty-shine-1995-leaftail",
+      "citation": "Doughty, P. & Shine, R. (1995). Life in two dimensions: natural history of the southern leaf-tailed gecko, Phyllurus platurus. Herpetologica 51(2), 193-201.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Sydney Basin, 176 museum specimens",
+      "findings": [
+        {
+          "text": "Nocturnal; females ovulate in spring and lay in summer, sometimes more than one clutch a year; geckos of all sizes keep feeding in every season.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "season",
+            "activity-time"
+          ]
+        }
+      ],
+      "caveats": "No temperature or weather findings in the abstract.",
+      "sources": [
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/life-in-two-dimensions-natural-history-of-the-southern-leaf-taile/",
+          "title": "Doughty & Shine 1995",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "mo-2014-leaftail-habitat",
+      "citation": "Mo, M. (2014). Habitat selection of the Broad-tailed Gecko Phyllurus platurus in an urban Sydney bushland remnant. Australian Zoologist 37, 95-101.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "St George district, Sydney",
+      "findings": [
+        {
+          "text": "Open rock walls and the undersides of overhangs were used most, usually no more than about 2.5 m above the ground. Persists across Sydney including the CBD and older suburbs.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.7882/AZ.2014.002",
+          "title": "Mo 2014, Australian Zoologist",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "green-1973-leaftail",
+      "citation": "Green, D. (1973). Observations on the Southern Leaf-tailed Gecko Phyllurus platurus (Shaw). Herpetofauna 6(2), 21-24.",
+      "kind": "paper",
+      "status": "unverified",
+      "region": "Sydney",
+      "findings": [
+        {
+          "text": "The old model says leaf-tails emerge above about 17 C. The paper exists but its text could not be read, so the threshold is unverified.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.5962/p.433776",
+          "title": "Green 1973, Herpetofauna",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "fearn-2001-carpet-pythons",
+      "citation": "Fearn, S., Robinson, B., Sambono, J. & Shine, R. (2001). Pythons in the pergola: the ecology of 'nuisance' carpet pythons (Morelia spilota) from suburban habitats in south-eastern Queensland. Wildlife Research 28(6), 573-579.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Brisbane and Ipswich, 258 pythons over 6 years",
+      "findings": [
+        {
+          "text": "Carpet pythons were active and fed in every month (abstract). The full text adds that reports from the people who found them suggest that in almost every case the python caught its prey at night.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "activity-time",
+            "season"
+          ]
+        }
+      ],
+      "caveats": "Queensland subspecies (M. s. mcdowelli), suburban, prey captures reported by the public.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR00106",
+          "title": "Fearn et al. 2001, Wildlife Research",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://www.researchgate.net/publication/263019033_Pythons_in_the_pergola_The_ecology_of_'nuisance'_carpet_pythons_Morelia_spilota_from_suburban_habitats_in_south-eastern_Queensland",
+          "title": "Fearn et al. 2001 full text (ResearchGate)",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "uow-snakes-of-illawarra-2025",
+      "citation": "University of Wollongong, The Stand (2025). Snakes of the Illawarra.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Illawarra, NSW",
+      "findings": [
+        {
+          "text": "Marsh Snake: nocturnal, shy, usually close to damp habitats, seen crossing roads and paths when driving at night in bushy areas.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "activity-time",
+            "habitat"
+          ]
+        },
+        {
+          "text": "Diamond Python: can be seen by day or night in trees, sheds or roofs, and is listed among species seen on warm nights.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "activity-time"
+          ]
+        }
+      ],
+      "caveats": "University news article, not peer reviewed.",
+      "sources": [
+        {
+          "url": "https://www.uow.edu.au/the-stand/2025/snakes-of-the-illawarra.php",
+          "title": "UOW: Snakes of the Illawarra",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "australian-museum-golden-crowned-snake",
+      "citation": "Australian Museum. Golden-crowned Snake, Cacophis squamulosus.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Sydney",
+      "findings": [
+        {
+          "text": "Small, nocturnal, terrestrial and very secretive. Lives in deep forest and sandstone areas, sheltering by day under stones, logs and leaf litter. Takes sleeping lizards from their night retreats by scent; may also eat frogs and blind snakes.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "activity-time",
+            "habitat"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
+          "title": "Australian Museum: Golden-crowned Snake",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "bionet-red-crowned-toadlet",
+      "citation": "NSW BioNet Threatened Biodiversity Profile: Red-crowned Toadlet, Pseudophryne australis.",
+      "kind": "guideline",
+      "status": "full-text",
+      "region": "Sydney Basin",
+      "findings": [
+        {
+          "text": "Open forest, mostly on Hawkesbury and Narrabeen sandstones, in periodically wet drainage lines below sandstone ridges. Breeds in dense vegetation and debris beside ephemeral creeks and gutters; not recorded breeding in even mildly polluted water or pH outside 5.5 to 6.5.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        },
+        {
+          "text": "Outside breeding it shelters under rocks and logs on sandstone ridges, in small colonies along ridges near refuges and breeding sites.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10692",
+          "title": "BioNet profile: Red-crowned Toadlet",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "bionet-giant-burrowing-frog",
+      "citation": "NSW BioNet Threatened Biodiversity Profile: Giant Burrowing Frog, Heleioporus australiacus.",
+      "kind": "guideline",
+      "status": "full-text",
+      "region": "NSW, northern population on Sydney Basin sandstone",
+      "findings": [
+        {
+          "text": "Heath, woodland and open dry sclerophyll forest on any soil except clay. Breeds in soaks or pools in first and second order streams, including hanging swamp seepage lines.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        },
+        {
+          "text": "Spends over 95% of its time burrowed in non-breeding habitat up to 300 m from breeding sites. Adults move to breeding sites just before or after heavy rain and stay up to 10 days.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "habitat",
+            "rain"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10398",
+          "title": "BioNet profile: Giant Burrowing Frog",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "croak-2012-rock-habitat",
+      "citation": "Croak, B.M., Pike, D.A., Webb, J.K. & Shine, R. (2012). Habitat selection in a rocky landscape: experimentally decoupling the influence of retreat site attributes from that of landscape features. PLoS ONE 7(6), e37982.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Sandstone plateaux south-west of Sydney",
+      "findings": [
+        {
+          "text": "Velvet Geckos colonised 83% of artificial rocks; they chose rocks on larger outcrops, nearer cliff edges and natural rocks, away from leaf litter, and reused sunnier rocks more.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        },
+        {
+          "text": "Broad-headed Snakes chose rocks close to west-facing cliff edges. Small-eyed Snakes chose rocks near cliffs and leaf litter.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0037982",
+          "title": "Croak et al. 2012, PLoS ONE",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "greenlees-2005-bandy-bandy",
+      "citation": "Greenlees, M.J., Webb, J.K. & Shine, R. (2005). Led by the blind: Bandy-bandy snakes Vermicella annulata (Elapidae) follow blindsnake chemical trails. Copeia 2005(1), 184-187.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "South-eastern Australia",
+      "findings": [
+        {
+          "text": "Bandy-bandys are nocturnal, actively foraging snake-eaters that follow the scent trails of the Blackish Blindsnake but ignore the trails of skinks and Golden-crowned Snakes.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "activity-time",
+            "habitat"
+          ]
+        }
+      ],
+      "caveats": "Says nothing on habitat type. The often repeated claim that Bandy-bandys emerge after rain on warm humid nights traces to Cogger (2019), Reptiles and Amphibians of Australia, which could not be read here.",
+      "sources": [
+        {
+          "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
+          "title": "Greenlees, Webb & Shine 2005",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "white-burgin-2004-urban-reserves",
+      "citation": "White, A.W. & Burgin, S. (2004). Current status and future prospects of reptiles and frogs in Sydney's urban-impacted bushland reserves. In Urban Wildlife: More Than Meets the Eye. Royal Zoological Society of NSW.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Five Sydney bushland reserves over 35 ha",
+      "findings": [
+        {
+          "text": "Reptile and frog species declined in every urban reserve since urbanisation. Goannas were locally extinct, tree frogs and geckos depleted, ground frogs and skinks about halved. A peri-urban reserve lost no tree frogs or goannas.",
+          "groups": [
+            "frogs",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        }
+      ],
+      "caveats": "Supports ranking large, less urban reserves higher for habitat. It does not justify hiding urban spots.",
+      "sources": [
+        {
+          "url": "https://researchers.westernsydney.edu.au/en/publications/current-status-and-future-prospects-of-reptiles-and-frogs-in-sydn/",
+          "title": "White & Burgin 2004",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "sydney-metro-vegetation-2016",
+      "citation": "NSW Office of Environment and Heritage (2016). The Native Vegetation of the Sydney Metropolitan Area, Version 3.1. VIS_ID 4489. CC BY.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Sydney Metropolitan Area, including Ku-ring-gai Chase and Royal NPs",
+      "findings": [
+        {
+          "text": "Polygon map of vegetation map units with formation, structure, substrate and landscape niche, from about 2,200 floristic sites. Includes a Rock unit and cleared, urban and weed classes. Queryable as GeoJSON from the NSW ArcGIS service.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "habitat"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://data.nsw.gov.au/data/dataset/the-native-vegetation-of-the-sydney-metropolitan-area-oeh-2016-vis-id-4489",
+          "title": "Sydney Metro vegetation v3.1 dataset",
+          "checked": "2026-12-19"
+        },
+        {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2",
+          "title": "ArcGIS layer: Plant Community Type",
+          "checked": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

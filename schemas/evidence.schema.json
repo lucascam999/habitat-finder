@@ -1,0 +1,40 @@
+{
+  "$id": "evidence",
+  "title": "Evidence",
+  "description": "One paper, survey guideline or reference checked for the scoring model and Intel tab. Each finding names the groups and factors it bears on, so every scoring weight can trace to a record here. status says how far the claim was checked.",
+  "file": { "key": "evidence" },
+  "$defs": {
+    "factor": { "enum": ["temp", "basking", "warmth", "rain", "humidity", "wind", "sky", "season", "pressure", "activity-time", "habitat"] },
+    "record": {
+      "type": "object",
+      "required": ["id", "citation", "kind", "status", "findings", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "citation": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["paper", "guideline", "reference"] },
+        "status": {
+          "description": "full-text: read in full. abstract: abstract or official summary only. unverified: exists but the claim used could not be checked. not-found: could not be found.",
+          "enum": ["full-text", "abstract", "unverified", "not-found"]
+        },
+        "region": { "type": "string", "minLength": 1 },
+        "findings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text", "groups", "factors"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "groups": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/group" } },
+              "factors": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/factor" } }
+            }
+          }
+        },
+        "caveats": { "type": "string" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

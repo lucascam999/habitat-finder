@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "zones": [
+    {
+      "id": "test-zone",
+      "name": "Test zone",
+      "formations": [
+        "Test Formation"
+      ],
+      "mapUnits": [],
+      "potential": {
+        "frogs": {
+          "likelihood": "possible",
+          "why": "Test.",
+          "evidence": []
+        },
+        "snakes": {
+          "likelihood": "possible",
+          "why": "Test.",
+          "evidence": []
+        },
+        "geckos": {
+          "likelihood": "possible",
+          "why": "Test.",
+          "evidence": []
+        },
+        "dusk": {
+          "likelihood": "possible",
+          "why": "Test.",
+          "evidence": []
+        }
+      },
+      "sources": [
+        {
+          "url": "https://example.org/test-zone",
+          "title": "Test zone",
+          "checked": "2026-01-01"
+        }
+      ]
+    }
+  ]
+}

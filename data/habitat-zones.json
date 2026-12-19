@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "zones": [
+    {
+      "id": "wet-forest-gully",
+      "name": "Wet forest and gully",
+      "formations": [
+        "Rainforests",
+        "Wet Sclerophyll Forests"
+      ],
+      "mapUnits": [
+        "S_DSF08",
+        "S_DSF09",
+        "S_DSF17"
+      ],
+      "potential": {
+        "frogs": {
+          "likelihood": "likely",
+          "why": "Red-crowned Toadlets breed in wet drainage lines below sandstone ridges; Giant Burrowing Frogs breed in soaks in first and second order streams.",
+          "judgementCall": true,
+          "evidence": [
+            "bionet-red-crowned-toadlet",
+            "bionet-giant-burrowing-frog"
+          ]
+        },
+        "snakes": {
+          "likelihood": "likely",
+          "why": "Golden-crowned Snakes live in deep forest and sandstone areas and hunt sleeping lizards; Small-eyed Snakes pick cover near cliffs and leaf litter.",
+          "judgementCall": true,
+          "evidence": [
+            "australian-museum-golden-crowned-snake",
+            "croak-2012-rock-habitat"
+          ]
+        },
+        "geckos": {
+          "likelihood": "possible",
+          "why": "Leaf-tailed geckos use open rock walls and overhang undersides, which line many sandstone gullies. The zone itself does not show rock.",
+          "judgementCall": true,
+          "evidence": [
+            "mo-2014-leaftail-habitat"
+          ]
+        },
+        "dusk": {
+          "likelihood": "possible",
+          "why": "Shaded creeks hold water skinks and dragons at dusk, but the canopy limits basking.",
+          "judgementCall": true,
+          "evidence": []
+        }
+      },
+      "notes": "Gully and riparian sandstone forests (S_DSF08, 09, 17) are dry sclerophyll on paper but moist gullies in the field, so they sit here.",
+      "sources": [
+        {
+          "url": "https://data.nsw.gov.au/data/dataset/the-native-vegetation-of-the-sydney-metropolitan-area-oeh-2016-vis-id-4489",
+          "title": "Sydney Metro vegetation v3.1 dataset",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "woodland-ridge",
+      "name": "Woodland and ridge",
+      "formations": [
+        "Dry Sclerophyll Forests",
+        "Grassy Woodlands"
+      ],
+      "mapUnits": [],
+      "potential": {
+        "frogs": {
+          "likelihood": "possible",
+          "why": "Red-crowned Toadlets shelter under rocks and logs on sandstone ridges outside breeding; Giant Burrowing Frogs burrow up to 300 m from breeding sites in woodland.",
+          "judgementCall": true,
+          "evidence": [
+            "bionet-red-crowned-toadlet",
+            "bionet-giant-burrowing-frog"
+          ]
+        },
+        "snakes": {
+          "likelihood": "likely",
+          "why": "Broad-headed and Small-eyed Snakes use rock near cliff edges on sandstone ridges; Diamond Pythons use vegetation cover in summer and sandstone crevices in winter.",
+          "judgementCall": true,
+          "evidence": [
+            "croak-2012-rock-habitat",
+            "slip-shine-1988-telemetry",
+            "nsw-reptile-survey-guide-2022"
+          ]
+        },
+        "geckos": {
+          "likelihood": "likely",
+          "why": "Velvet Geckos favour rock on large outcrops near cliff edges, common on exposed sandstone ridges.",
+          "judgementCall": true,
+          "evidence": [
+            "croak-2012-rock-habitat"
+          ]
+        },
+        "dusk": {
+          "likelihood": "possible",
+          "why": "Open woodland lets diurnal snakes and monitors bask late; tiger snake activity rose with sun and warm maximums.",
+          "judgementCall": true,
+          "evidence": [
+            "butler-malone-clemann-2005"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "url": "https://data.nsw.gov.au/data/dataset/the-native-vegetation-of-the-sydney-metropolitan-area-oeh-2016-vis-id-4489",
+          "title": "Sydney Metro vegetation v3.1 dataset",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "heath-rock",
+      "name": "Heath and rock",
+      "formations": [
+        "Heathlands",
+        "Grasslands"
+      ],
+      "mapUnits": [
+        "Rock"
+      ],
+      "potential": {
+        "frogs": {
+          "likelihood": "possible",
+          "why": "Giant Burrowing Frogs use heath; frogs need water nearby, which open rock plates lack outside rain.",
+          "judgementCall": true,
+          "evidence": [
+            "bionet-giant-burrowing-frog"
+          ]
+        },
+        "snakes": {
+          "likelihood": "possible",
+          "why": "Rock outcrops suit Broad-headed Snakes near cliffs, but exposed heath is cooler at night and has less prey cover.",
+          "judgementCall": true,
+          "evidence": [
+            "croak-2012-rock-habitat"
+          ]
+        },
+        "geckos": {
+          "likelihood": "likely",
+          "why": "Rock walls, overhangs and outcrops are core gecko habitat.",
+          "judgementCall": true,
+          "evidence": [
+            "mo-2014-leaftail-habitat",
+            "croak-2012-rock-habitat"
+          ]
+        },
+        "dusk": {
+          "likelihood": "possible",
+          "why": "Open rock warms quickly, giving late basking spots.",
+          "judgementCall": true,
+          "evidence": []
+        }
+      },
+      "notes": "Headland grasslands are grouped here because they share exposed, rocky ground. Beach Spinifex Grassland (S_GL01) is excluded.",
+      "sources": [
+        {
+          "url": "https://data.nsw.gov.au/data/dataset/the-native-vegetation-of-the-sydney-metropolitan-area-oeh-2016-vis-id-4489",
+          "title": "Sydney Metro vegetation v3.1 dataset",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "wetland-creek",
+      "name": "Wetland and creek",
+      "formations": [
+        "Forested Wetlands",
+        "Freshwater Wetlands"
+      ],
+      "mapUnits": [
+        "Water",
+        "Art_WL"
+      ],
+      "potential": {
+        "frogs": {
+          "likelihood": "likely",
+          "why": "Standing and slow water is where most pond frogs breed and call; recent rain raises calling in 8 of 9 pond species.",
+          "judgementCall": true,
+          "evidence": [
+            "lemckert-penman-mahony-2013",
+            "nsw-frog-survey-guide-2020"
+          ]
+        },
+        "snakes": {
+          "likelihood": "possible",
+          "why": "Marsh Snakes stay close to damp habitat and hunt frogs at night.",
+          "judgementCall": true,
+          "evidence": [
+            "uow-snakes-of-illawarra-2025",
+            "llewelyn-shine-webb-2005"
+          ]
+        },
+        "geckos": {
+          "likelihood": "occasional",
+          "why": "Little rock or bark refuge in most wetlands.",
+          "judgementCall": true,
+          "evidence": []
+        },
+        "dusk": {
+          "likelihood": "likely",
+          "why": "Creeks and swamps hold water dragons, water skinks and frog-eating diurnal snakes into dusk.",
+          "judgementCall": true,
+          "evidence": []
+        }
+      },
+      "notes": "Saline wetlands (mangrove, saltmarsh, seagrass) are left out on purpose: salt water is poor frog habitat and none of the sources here place night targets there. The Water unit counts only for water bodies under 2 ha (ponds, dams, soaks); large open water and estuaries are not habitat, frogs use the edges, which the fringing vegetation units already cover. Upland heath swamps (S_FrW01, S_FrW02) fall here as Freshwater Wetlands, which suits Giant Burrowing Frog breeding seeps.",
+      "sources": [
+        {
+          "url": "https://data.nsw.gov.au/data/dataset/the-native-vegetation-of-the-sydney-metropolitan-area-oeh-2016-vis-id-4489",
+          "title": "Sydney Metro vegetation v3.1 dataset",
+          "checked": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}
