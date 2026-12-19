@@ -1,0 +1,29 @@
+{
+  "$id": "species-profiles",
+  "title": "Species profile",
+  "description": "Sourced natural history for one species in data/species.json (id matches). Feeds per-species season scoring and the Intel tab. Grows field by field, schema first.",
+  "file": { "key": "profiles" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "callingRecordsByMonth": {
+          "description": "Frogs only. Count of calling records in each month, January first, as printed in the source. Raw counts, not a probability.",
+          "type": "object",
+          "required": ["counts", "region", "evidence"],
+          "additionalProperties": false,
+          "properties": {
+            "counts": { "type": "array", "minItems": 12, "maxItems": 12, "items": { "type": "integer", "minimum": 0 } },
+            "region": { "type": "string", "minLength": 1 },
+            "evidence": { "$ref": "#/$defs/id" }
+          }
+        },
+        "notes": { "type": "string" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

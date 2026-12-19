@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "test-frog",
+      "callingRecordsByMonth": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "region": "Test",
+        "evidence": "test-paper"
+      },
+      "sources": [
+        {
+          "url": "https://example.org/test-profile",
+          "title": "Test profile",
+          "checked": "2026-01-01"
+        }
+      ]
+    }
+  ]
+}

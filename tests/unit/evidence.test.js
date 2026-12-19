@@ -32,3 +32,10 @@ test('each formation and map unit sits in one zone only', () => {
 test('there are exactly the 4 map zones', () => {
   assert.equal(data['habitat-zones'].length, 4);
 });
+
+test('species profiles cite evidence that exists', () => {
+  const ids = new Set(data.evidence.map((e) => e.id));
+  for (const p of data['species-profiles']) {
+    if (p.callingRecordsByMonth) assert.ok(ids.has(p.callingRecordsByMonth.evidence), `${p.id}: unknown evidence`);
+  }
+});
