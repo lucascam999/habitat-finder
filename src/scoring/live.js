@@ -46,11 +46,15 @@ function pastDaysFor(date, timezone) {
   return Math.min(92, Math.max(10, back + 11));
 }
 
-/** Score one spot live. */
-export async function scoreSpotLive({ spot, data, groupModels, profiles, date, hours, calibration, fetcher = fetch }) {
+/**
+ * Score one spot live. `recordsDate` sets the 90-day window for local records
+ * (defaults to `date`); the Planner keeps it at today so a week of nights
+ * reuses one set of record lookups.
+ */
+export async function scoreSpotLive({ spot, data, groupModels, profiles, date, recordsDate = date, hours, calibration, fetcher = fetch }) {
   const [inputs, ...loc] = await Promise.all([
     fetchInputs({ lat: spot.location.lat, lng: spot.location.lng, date, groupModels, fetcher }),
-    ...Object.values(localUrls(spot, since90(date))).map((u) => json(u, fetcher))
+    ...Object.values(localUrls(spot, since90(recordsDate))).map((u) => json(u, fetcher))
   ]);
   const [allTime, recent, total] = loc;
   const { local, herpTotal } = parseLocal({ allTime, recent, total }, data.species);

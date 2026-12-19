@@ -9,8 +9,9 @@ import { spotView } from './scoring/view.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList } from './spot-detail.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
+import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
 
-const TABS = ['map', 'tonight', 'log', 'intel'];
+const TABS = ['map', 'tonight', 'plan', 'log', 'intel'];
 // Views without a tab button, opened from the header.
 const VIEWS = [...TABS, 'spot'];
 
@@ -22,7 +23,7 @@ function el(tag, attrs = {}, ...children) {
 }
 
 // How far the sheet is pulled up for each view. The grab handle toggles it.
-const SHEET_STATE = { map: 'peek', tonight: 'half', log: 'full', intel: 'full', spot: 'site' };
+const SHEET_STATE = { map: 'peek', tonight: 'half', plan: 'full', log: 'full', intel: 'full', spot: 'site' };
 
 function setSheet(state) {
   const sheet = document.getElementById('sheet');
@@ -41,6 +42,7 @@ function showTab(name) {
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
   if (name === 'intel') intelApi?.refresh?.();
+  if (name === 'plan') drawPlanner();
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
@@ -211,6 +213,111 @@ function drawTonight() {
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
     ...(rest.length ? [more] : [])
   );
+}
+
+// Planner (Lucas, 20 Dec): the next 7 nights. Layout "strip with best
+// outings": a day strip on top (tap a day for its spots), the best nights
+// ranked underneath. Chase everything, a group, or one species.
+let plannerRoot = null;
+let plannerData = null;
+let planMetric = 'all';
+let planDay = null;
+let planToken = 0;
+
+const PLAN_CHIPS = [['all', 'Everything'], ['snakes', 'Snakes'], ['frogs', 'Frogs'], ['geckos', 'Geckos'], ['dusk', 'Dusk']];
+
+function planSpecies(data, spots) {
+  const ids = new Set(spots.flatMap((s) => s.zones.flatMap((z) => z.targets || []).map((t) => t.speciesId)));
+  return data.species.filter((s) => ids.has(s.id)).sort((a, b) => a.commonName.localeCompare(b.commonName));
+}
+
+async function drawPlanner() {
+  const root = plannerRoot;
+  const data = plannerData;
+  if (!root || !data) return;
+  const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
+  const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for the ${spots.length} spots on your map. Potential, never a guarantee.`)];
+  if (!scorer) {
+    root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
+    return;
+  }
+  const token = ++planToken;
+  const dates = scorer.nextDates(7);
+  const have = spots.every((s) => dates.every((d) => scorer.weekRows.has(`${s.id}|${d}`)));
+  if (!have) {
+    root.replaceChildren(...head, el('div', { class: 'meta', 'data-planner-loading': '' }, 'Scoring the week ahead...'));
+    await scorer.scoreWeek(spots, dates);
+    if (token !== planToken) return;
+  }
+  const rows = spots.flatMap((s) => dates.map((d) => scorer.weekRows.get(`${s.id}|${d}`)).filter(Boolean));
+  const siteFor = (row) => scorer.siteFor(row, kmById.get(row.spot.id) ?? null);
+  const days = planDays(rows, dates, planMetric, siteFor);
+  if (!planDay || !dates.includes(planDay)) planDay = bestOutings(days, 1)[0]?.date || dates[0];
+  const species = new Map(data.species.map((x) => [x.id, x]));
+  const nameOf = (id) => species.get(id)?.commonName || id;
+
+  // What to chase: chips plus a species menu.
+  const chips = el('div', { class: 'plan-chips' });
+  for (const [id, label] of PLAN_CHIPS) {
+    const b = el('button', { type: 'button', 'aria-pressed': String(planMetric === id), 'data-metric': id }, label);
+    b.addEventListener('click', () => { planMetric = id; drawPlanner(); });
+    chips.append(b);
+  }
+  const pick = el('select', { class: 'q-sort plan-species', 'aria-label': 'Best time for a species' },
+    el('option', { value: '' }, 'A species...'),
+    ...planSpecies(data, spots).map((x) => el('option', { value: x.id }, x.commonName)));
+  pick.value = PLAN_CHIPS.some(([id]) => id === planMetric) ? '' : planMetric;
+  pick.addEventListener('change', () => { planMetric = pick.value || 'all'; drawPlanner(); });
+  chips.append(pick);
+
+  // Day strip.
+  const strip = el('div', { class: 'plan-strip', role: 'list' });
+  for (const d of days) {
+    const w = scorer.weatherByDate.get(d.date);
+    const lab = dayLabel(d.date, scorer.date);
+    const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}${!d.best ? ' lo' : ''}`, 'data-date': d.date, role: 'listitem' },
+      el('b', {}, lab.day), el('span', {}, lab.num),
+      el('span', { class: 't' }, w?.tempWindow != null ? `${Math.round(w.tempWindow)}\u00b0` : ''),
+      el('span', { class: 'r' }, !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
+      el('span', { class: 'sc' }, d.best ? d.best.label : '0'));
+    b.addEventListener('click', () => { planDay = d.date; drawPlanner(); });
+    strip.append(b);
+  }
+
+  // The chosen day.
+  const day = days.find((d) => d.date === planDay);
+  const dl = dayLabel(planDay, scorer.date);
+  const list = el('ul', { class: 'spot-list plan-spots' });
+  for (const x of day.ranked.slice(0, 5)) {
+    const g = x.row.score.groups;
+    const pc = (id) => `${Math.round((g[id]?.today ?? 0) * 100)}%`;
+    list.append(el('li', { class: 'row', 'data-spot-id': x.row.spot.id },
+      el('div', { class: 'q-top' }, el('span', { class: 'name' }, x.row.spot.name, kmById.has(x.row.spot.id) ? el('small', { class: 'q-km' }, `${kmById.get(x.row.spot.id)} km`) : null), el('b', { class: 'q-pct' }, x.label)),
+      el('div', { class: 'meta' }, `Snakes ${pc('snakes')}, frogs ${pc('frogs')}, geckos ${pc('geckos')}, dusk ${pc('dusk')}`)));
+  }
+  const dayCard = el('div', { class: 'card plan-daycard' },
+    el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`), el('span', { class: 'meta' }, weatherLine(scorer.weatherByDate.get(planDay)))),
+    el('div', { class: 'label' }, `Best spots, ${windowText(planMetric)}`),
+    day.ranked.length ? list : el('div', { class: 'meta' }, 'No chance at these spots that night.'));
+
+  // Best outings this week.
+  const outs = el('div', { class: 'plan-outings' });
+  for (const d of bestOutings(days, 3)) {
+    const r = d.best.row;
+    const v = spotView(r.score, species);
+    const lab = dayLabel(d.date, scorer.date);
+    const top = v.allSpecies.filter((x) => x.chance >= 0.05).slice(0, 3);
+    outs.append(el('div', { class: `plan-out${planMetric === 'snakes' || (r.score.groups.snakes?.today ?? 0) >= 0.15 ? ' s' : ''}`, 'data-spot-id': r.spot.id },
+      el('div', {}, el('b', {}, d.best.label), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${windowText(planMetric)}`),
+      el('div', { class: 'name' }, r.spot.name),
+      el('div', { class: 'meta' }, `${weatherLine(scorer.weatherByDate.get(d.date))}. ${v.headline}: ${v.finds}.`),
+      el('div', {}, ...top.map((x) => el('span', { class: 'tag' }, `${x.name} ${x.pct}%`)))));
+  }
+  const metricName = PLAN_CHIPS.find(([id]) => id === planMetric)?.[1] || nameOf(planMetric);
+  root.replaceChildren(...head, chips, strip, dayCard,
+    el('div', { class: 'label' }, `Best nights this week: ${metricName}`),
+    outs.childElementCount ? outs : el('div', { class: 'meta' }, 'No good night in the forecast for this.'));
 }
 
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
@@ -598,6 +705,14 @@ function zoneToast(info) {
 }
 
 const RENDERERS = {
+  plan(root, data) {
+    root.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-spot-id]');
+      if (item) openSpot(item.dataset.spotId);
+    });
+    plannerRoot = root;
+    plannerData = data;
+  },
   map(root, data) {
     const legend = el('div', { class: 'legend' });
     for (const [key, label] of ZONES) {
@@ -791,6 +906,7 @@ async function start() {
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
         drawTonight();
+        if (document.body.dataset.view === 'plan') drawPlanner();
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });

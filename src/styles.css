@@ -465,3 +465,24 @@ body[data-view="map"] .map-fab { display: block; }
 .sc-more > summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; padding: 8px 0 2px; }
 /* Unranked pins for spots outside the top 10/20, shown only when zoomed in. */
 .hf-spot-extra .hf-rank { width: 18px; height: 18px; min-width: 18px; font-size: 0; opacity: 0.85; }
+/* Planner (20 Dec): day strip with the best outings underneath. */
+.plan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; align-items: center; }
+.plan-chips button { font: inherit; font-size: 0.78rem; padding: 6px 11px; border-radius: 999px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+.plan-chips button[aria-pressed="true"] { background: #2f4a33; color: #bfe8c0; border-color: #3f6b44; }
+.plan-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.plan-day { flex: none; width: 64px; font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 0.7rem; cursor: pointer; }
+.plan-day b { color: var(--text); font-size: 0.78rem; }
+.plan-day .t { color: var(--text); font-size: 0.8rem; margin-top: 3px; }
+.plan-day .sc { font-size: 1.15rem; font-weight: 750; color: var(--accent); margin-top: 2px; }
+.plan-day.on { border-color: var(--accent); background: #1d2b21; }
+.plan-day.lo .sc { color: var(--muted); }
+.plan-daycard { margin-top: 10px; }
+.plan-spots .row { cursor: pointer; }
+.plan-out { background: var(--panel); border-radius: 14px; padding: 10px 12px; margin-top: 8px; border-left: 3px solid var(--accent); cursor: pointer; }
+.plan-out.s { border-left-color: #e9a38f; }
+.plan-out > div:first-child b { font-size: 1.3rem; color: var(--accent); }
+.plan-out.s > div:first-child b { color: #e9a38f; }
+.plan-out .name { margin-top: 2px; font-weight: 600; }
+.plan-out .tag { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); margin: 5px 4px 0 0; }
+.plan-daycard .q-top, .plan-spots .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.plan-daycard > .q-top .meta { text-align: right; }
