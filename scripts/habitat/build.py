@@ -31,7 +31,8 @@ PRIVATE_PREFIXES = ('R', 'E', 'MU', 'B', 'IN', 'RU', 'C3', 'C4', 'SP1', 'SP3', '
 PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
 SMALL_WATER_HA = 2
 SIMPLIFY_M = 4  # vertex spacing tolerance, well under the 15 m keep-away buffer
-MIN_AREA_M2 = 150  # drop specks too small to see or walk  # open water counts only as ponds and dams, not estuaries
+MIN_AREA_M2 = 150
+OVERVIEW_MIN_M2 = 2000  # about two screen pixels at zoom 12  # drop specks too small to see or walk  # open water counts only as ponds and dams, not estuaries
 
 # Local metre grid around Sydney (equirectangular), accurate to well under 1%.
 LAT0 = math.radians(-33.75)
@@ -198,15 +199,18 @@ for tx in range(x0, x1 + 1):
             print('tile', key, len(feats), flush=True)
 
 print('overview', flush=True)
-public_all = unary_union(public_parts)
-shapely.prepare(public_all)
+# The overview is for zoom 12 and out, where a pixel is about 30 m. Keep it light:
+# clip to public land shrunk by 20 m and tidied by at most 15 m, so no edge can
+# reach private land (it stays at least 5 m inside public land), and drop
+# pieces too small to see.
+public_inner = polys(unary_union(public_parts).buffer(-20, quad_segs=2).simplify(15))
+shapely.prepare(public_inner)
 # Lucas (19 Dec 2026): habitat shows in the zone colours at every zoom, never flat green.
 over_feats = []
 for z in sorted({z for z, _ in overview}):
-    shape = unary_union([g.buffer(4, quad_segs=2) for zz, g in overview if zz == z]).buffer(-4, quad_segs=2).simplify(12)
-    # Clip back to public land (simplifying must never push an edge onto private land), then
-    # tidy by 5 m, which stays well inside the 15 m keep-away.
-    shape = polys(shape.intersection(public_all).simplify(5))
+    shape = unary_union([g.buffer(6, quad_segs=2) for zz, g in overview if zz == z]).buffer(-6, quad_segs=2).simplify(20)
+    shape = polys(shape.intersection(public_inner))
+    shape = polys(shapely.MultiPolygon([g for g in shapely.get_parts(shape) if g.area >= OVERVIEW_MIN_M2]) if not shape.is_empty else shape)
     if shape.is_empty:
         continue
     over_feats.append({'type': 'Feature', 'properties': {'z': z},
