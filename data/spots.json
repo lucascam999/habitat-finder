@@ -5119,10 +5119,10 @@
     },
     {
       "id": "west-head-rd-night-walk",
-      "name": "West Head Rd night walk from Duckholes",
+      "name": "West Head Rd night walk (after the gate shuts)",
       "subareaId": "mccarrs-creek-west-head",
       "location": {
-        "lat": -33.652,
+        "lat": -33.648,
         "lng": 151.26,
         "precision": "area"
       },
@@ -5158,38 +5158,109 @@
       },
       "sightings": {
         "source": {
-          "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2 km of West Head Rd (Bandy-bandy 22, Southern Death Adder 21, Giant Burrowing Frog 51)",
           "checked": "2026-12-19"
         },
-        "radiusKm": 1.5,
-        "allTime": 356,
+        "radiusKm": 2.0,
+        "allTime": 384,
         "last90Days": 11,
         "checked": "2026-12-19"
       },
       "zones": [
         {
-          "name": "Sandstone heath and road cuttings north of Duckholes",
+          "name": "Sandstone heath, road cuttings and verges",
           "habitat": "heath-rock",
           "targets": [
             {
               "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "brown-tree-snake",
               "group": "snakes",
               "likelihood": "possible"
             },
             {
               "speciesId": "broad-tailed-gecko",
               "group": "geckos",
-              "likelihood": "occasional"
+              "likelihood": "possible"
             },
             {
-              "speciesId": "southern-death-adder",
-              "group": "snakes",
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
               "likelihood": "occasional"
             },
             {
               "speciesId": "common-scaly-foot",
               "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Heath soaks, swales and roadside drains",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
               "likelihood": "occasional"
             }
           ]
@@ -5201,7 +5272,7 @@
             {
               "speciesId": "diamond-python",
               "group": "snakes",
-              "likelihood": "occasional"
+              "likelihood": "possible"
             }
           ]
         }
@@ -5210,14 +5281,14 @@
         "level": "moderate",
         "distanceKm": 5,
         "ascentM": 150,
-        "surface": "Sealed park road, walked on foot after the vehicle gate locks; narrow shoulder in places"
+        "surface": "Sealed park road walked on foot after the vehicle gate shuts; longer out-and-backs toward the Head are optional"
       },
       "howTo": [
-        "Park at Duckholes, outside the gate. Start walking only after the gate locks (8:30pm in daylight saving, 6pm otherwise) and the last cars have left, so the road is almost empty.",
-        "Wear a headlamp and something reflective or hi-vis. Walk on the right, facing any traffic, and step fully off the road for any vehicle: rangers and residents' cars can still come through.",
-        "Walk slowly north into the sandstone heath and cuttings, sweeping the road surface and verges. This is the stretch where most of the park's Bandy-bandy records sit. Look, never touch or lift, and move any snake on the road only by waiting for it to cross.",
-        "Turn back after about 2.5 km and return the same way. Never walk McCarrs Creek Rd: it has no verge and an 80 km/h limit.",
-        "Lucas's tip: you can also reach West Head Rd from the north end of the Centre Trail."
+        "This is the classic Sydney herping walk: herpers walk the long road after the gate shuts because there is no traffic (Lucas). Park at Duckholes, outside the gate.",
+        "Start once the gate is locked (8:30pm in daylight saving, 6pm otherwise) and the last cars are out. Headlamp plus something reflective; walk on the right and step fully off for any vehicle, as rangers and residents can still drive through.",
+        "Walk slowly and sweep the road surface, verges and cuttings. Bandy-bandies and Death Adders cross or sit on the warm road on humid nights: Lucas's mate found both here recently. Listen at the heath soaks for frogs; threatened frogs are listen only, at area level.",
+        "Look, never touch or lift. Let snakes cross by themselves.",
+        "Turn back at 2.5 km, or go 5 km or further toward the Head on good nights. It is all the same road back to Duckholes. Never walk McCarrs Creek Rd."
       ],
       "hazards": [
         "Walking on a road: hi-vis, headlamp, face traffic, step off for every vehicle",
@@ -5229,7 +5300,7 @@
         "sources": [
           {
             "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
-            "title": "Lucas (19 Dec 2026, local knowledge): you can walk up West Head Rd from near the Centre Trail; it is not far",
+            "title": "Lucas (19 Dec 2026): West Head Rd is one of the best-known herping spots in Sydney; herpers walk the long road after the gate shuts because there is no traffic; his mate found a Bandy-bandy and a Death Adder there recently (anecdotal, no exact site)",
             "checked": "2026-12-19"
           },
           {
@@ -5253,8 +5324,153 @@
             "checked": "2026-12-19"
           },
           {
-            "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-            "title": "iNaturalist: research-grade herp records within 1.5 km of West Head Rd north of Duckholes",
+            "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2 km of West Head Rd (Bandy-bandy 22, Southern Death Adder 21, Giant Burrowing Frog 51)",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "west-head-rd-basking-cruise",
+      "name": "West Head Rd basking cruise (daytime and late afternoon)",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.652,
+        "lng": 151.26,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Duckholes picnic area car park (start and finish)",
+        "lat": -33.6636,
+        "lng": 151.2541,
+        "note": "Outside the West Head gate. Stop inside the gate only at signed car parks, never on the road edge."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "public-road",
+        "name": "West Head Rd, Ku-ring-gai Chase NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase visitor info (West Head gates 8:30pm to 6am daylight saving, 6pm to 6am otherwise)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.652&lng=151.26&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1.5 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.5,
+        "allTime": 356,
+        "last90Days": 11,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sunny road edges, cuttings and heath verges",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 5,
+        "ascentM": null,
+        "surface": "Sealed road, driven slowly; about 2.4 km straight line from Duckholes to the north end of the record cluster, so about 5 km there and back by road (estimate)"
+      },
+      "howTo": [
+        "Gate is open 6am to 8:30pm in daylight saving (6pm otherwise), so this works any day. Pay the $12 vehicle entry in the Park'nPay app.",
+        "Best on warm, sunny days, especially after a cool night or a run of cloudy days, and on spring and autumn afternoons when snakes and goannas bask on the warm road edges and cuttings (Lucas: the road is peak for basking reptiles).",
+        "Drive slowly and stop only in signed car parks or pull-ins. Look from the car or the roadside edge. Never handle anything, and give Red-bellied Blacks and Tiger Snakes space.",
+        "Diurnal species: this is a daytime and dusk outing, not a night target. Be out through the gate before it locks."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm in daylight saving: a car left inside is locked in",
+        "Fast traffic and no safe verge on West Head Rd",
+        "Wildlife and cyclists on the road at dusk"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+            "title": "Lucas (19 Dec 2026): West Head Rd is one of the best-known herping spots in Sydney; herpers walk the long road after the gate shuts because there is no traffic; his mate found a Bandy-bandy and a Death Adder there recently (anecdotal, no exact site)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase visitor info (West Head gates 8:30pm to 6am daylight saving, 6pm to 6am otherwise)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?taxon_id=35073&nelat=-33.64&nelng=151.30&swlat=-33.73&swlng=151.12&quality_grade=research",
+            "title": "iNaturalist: research-grade Bandy-bandy records, Ku-ring-gai Chase (29, most on West Head Rd)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
             "checked": "2026-12-19"
           }
         ]
