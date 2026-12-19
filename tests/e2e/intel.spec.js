@@ -68,16 +68,19 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await page.locator('#tab-intel [data-filter="targets"]').click();
   await expect(rows).toHaveCount(2);
   await page.locator('#tab-intel [data-filter="targets"]').click();
-  // Walks in the data put Broad-tailed Gecko on the life list.
+  // Walks in the data put Broad-tailed Gecko on the life list; the count opens the full list.
   await page.locator('#tab-intel .in-lifecount').click();
-  await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tab-intel h2')).toHaveText('Life list');
   await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
-  const lifeCount = await rows.count();
-  expect(lifeCount).toBeGreaterThan(0);
-  await page.locator('#tab-intel [data-filter="notfound"]').click();
+  await page.getByRole('button', { name: 'Back to all species' }).click();
+  await page.locator('#tab-intel [data-filter="life"]').click();
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
+  await page.locator('#tab-intel [data-filter="notseen"]').click();
   await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toHaveCount(0);
-  await page.locator('#tab-intel [data-filter="notfound"]').click();
+  // Heard-only species still count as not seen.
+  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]')).toHaveCount(1);
+  await page.locator('#tab-intel [data-filter="notseen"]').click();
   // Star a species from its overview and it shows up as a target everywhere.
   await page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').click();
   await expect(page.locator('#tab-intel .in-lifeline')).toContainText('first found');
