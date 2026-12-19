@@ -66,7 +66,12 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   // Walk + night: only the made-up gully walk.
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeVisible();
+  // Filters live in one sheet behind the summary pill.
+  await expect(page.locator('#filter-btn')).toContainText('Walk · Night · All · Any');
+  await page.locator('#filter-btn').click();
+  await expect(page.locator('#filter-panel')).toBeVisible();
   await page.locator('[data-toggle="mode"] [data-value="cruise"]').click();
+  await expect(page.locator('#filter-btn')).toContainText('Cruise · Night');
   await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await page.locator('[data-toggle="effort"] [data-value="hard"]').click();
@@ -90,6 +95,8 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 50 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
 
+  await page.locator('#layers-btn').click();
+  await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
   await page.locator('[data-basemap="satellite"]').click();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
 });
@@ -157,12 +164,24 @@ test('map: New spots only hides spots already walked on this phone', async ({ pa
   await openMap(page, '?data=tests/fixtures/good');
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-spot-count', '1');
+  await page.locator('#filter-btn').click();
   await page.locator('#new-only').click();
   await expect(page.locator('#new-only')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-filter-done]')).toHaveText('No spots match: close');
   await expect(box).toHaveAttribute('data-spot-count', '0');
   await expect(page.locator('#map-info')).toContainText('you have walked them all');
   await page.locator('#new-only').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
+});
+
+test('map: spot cards sit over the map, tap one to open the spot @site', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  await expect(page.locator('#sheet')).toBeHidden();
+  const card = page.locator('[data-card="test-gully-walk"]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Test Gully Walk');
+  await card.click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
 });
 
 test('map: search a place to start from', async ({ page }) => {
