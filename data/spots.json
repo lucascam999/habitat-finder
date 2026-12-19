@@ -1354,6 +1354,354 @@
           }
         ]
       }
+    },
+    {
+      "id": "warrimoo-track-st-ives-chase",
+      "name": "Warrimoo Track, St Ives Chase ridge to Cowan Creek",
+      "subareaId": "cowan-creek-headwaters",
+      "location": {
+        "lat": -33.6965,
+        "lng": 151.1675,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Timbarra Rd, St Ives Chase (street, at the Warrimoo Track start)",
+        "lat": -33.7007,
+        "lng": 151.1658,
+        "note": "Wild Walks lists free parking at the start. It is a residential street: park legally, keep noise down and check signs."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Warrimoo Track (fire trail section to the lookout, then walking track to Cowan Creek)",
+        "source": {
+          "url": "https://maps.bushwalk.com/j/5TUI2O",
+          "title": "Wild Walks: Warrimoo Track to Bobbin Head (start at Timbarra Rd and Warrimoo Track, -33.7007, 151.1658; free parking at the start; Class 3; not all cliffs fenced)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the fire trail and lookout fall inside Ku-ring-gai Chase NP; the boundary is about 10 m from the Timbarra Rd start",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6965&lng=151.1675&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1 km",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 72,
+        "last90Days": 5,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Ridge fire trail and sandstone lookout",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Upper Cowan Creek below the lookout",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Gentle fire trail to a lookout (about 1 km each way); past that a narrow, steep bush track to the creek"
+      },
+      "howTo": [
+        "Park on Timbarra Rd, St Ives Chase, and enter at the Warrimoo Track sign. You are in Ku-ring-gai Chase NP from the first few metres, which is open at night.",
+        "Walk the fire trail slowly to the lookout and back. Scan rock outcrops and the trail edge by headlamp for geckos and snakes crossing.",
+        "Only go down the steep track to Cowan Creek at night if you have walked it in daylight first. At the creek, listen for frogs rather than searching soaks.",
+        "Check the tide before going along the creek: a sandstone overhang squeezes the track and parts go under water at high tide.",
+        "Giant Burrowing Frog is threatened: keep any record at reserve level and never share the exact site."
+      ],
+      "hazards": [
+        "Steep, narrow descent from the lookout to Cowan Creek",
+        "Not all cliffs are fenced (Wild Walks)",
+        "Creekside track partly under water at high tide",
+        "1080 fox baiting is run in Ku-ring-gai Chase NP at times: keep dogs out"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://maps.bushwalk.com/j/5TUI2O",
+            "title": "Wild Walks: Warrimoo Track to Bobbin Head (start at Timbarra Rd and Warrimoo Track, -33.7007, 151.1658; free parking at the start; Class 3; not all cliffs fenced)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://hikingtheworld.blog/2019/09/14/st-ives-to-mt-ku-ring-gai-via-warrimoo-track/",
+            "title": "Hiking the World: St Ives to Mt Kuring-gai via Warrimoo Track (fire trail about 1 km to a lookout, then a narrow track drops steeply to Cowan Creek; a sandstone overhang squeezes the track at high tide)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the fire trail and lookout fall inside Ku-ring-gai Chase NP; the boundary is about 10 m from the Timbarra Rd start",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6965&lng=151.1675&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1 km",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase NP visitor info (always open; only some gates close)",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bobbin-head-roads-night-cruise",
+      "name": "Bobbin Head Rd and Ku-ring-gai Chase Rd night cruise",
+      "subareaId": "bobbin-head-cowan-creek",
+      "location": {
+        "lat": -33.6712,
+        "lng": 151.1463,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bobbin Head (signed car parks at the bottom of both roads)",
+        "lat": -33.6592,
+        "lng": 151.1596,
+        "note": "Turn around or stop only in signed car parks. NPWS gives no night gate time for Bobbin Head parking, unlike the Sphinx car park (7pm): check signs on arrival and never stop anywhere gated."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "public-road",
+        "name": "Bobbin Head Rd (from North Turramurra) and Ku-ring-gai Chase Rd (from Mt Colah), through Ku-ring-gai Chase NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase visitor info (park always open; entry by Bobbin Head Rd at North Turramurra and Ku-ring-gai Chase Rd off the Pacific Motorway; only the West Head and Sphinx car park gates close; $12 per vehicle per day)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: both roads run through Ku-ring-gai Chase National Park between the North Turramurra and Mt Colah park boundaries",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6712&lng=151.1463&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3 km (includes the busy Bobbin Head picnic area, so totals carry observer bias)",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 3,
+        "allTime": 1070,
+        "last90Days": 99,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Ridge-top road sections through sandstone woodland and heath",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Descents into the Cockle Creek and Cowan Creek gullies",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 10,
+        "ascentM": null,
+        "surface": "Sealed, winding park roads; about 10 km from North Turramurra down to Bobbin Head and up to Mt Colah, measured roughly off OpenStreetMap (estimate)"
+      },
+      "howTo": [
+        "Pay the $12 vehicle entry in the Park'nPay app before you go in. The park and both roads stay open at night; only the West Head and Sphinx car park gates close.",
+        "Enter from Bobbin Head Rd at North Turramurra, drive down to Bobbin Head and out up Ku-ring-gai Chase Rd to Mt Colah (or the reverse), slowly, with fitted driving lamps.",
+        "Watch the road surface and edges on warm nights, best after rain, for snakes and frogs crossing. Giant Burrowing Frogs move on wet nights: a crossing record stays at park level, never a precise site.",
+        "Do not use a hand-held spotlight while moving. Stop only in signed car parks, then look on foot with a headlamp at the car park edge.",
+        "Do not walk along either road at night: they are narrow and winding with no safe verge."
+      ],
+      "hazards": [
+        "Narrow, winding roads with steep drops and no safe verge",
+        "Wildlife and cyclists on the road at dusk",
+        "Do not stop on the road itself to look at an animal: pull into a signed car park"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase visitor info (park always open; entry by Bobbin Head Rd at North Turramurra and Ku-ring-gai Chase Rd off the Pacific Motorway; only the West Head and Sphinx car park gates close; $12 per vehicle per day)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: both roads run through Ku-ring-gai Chase National Park between the North Turramurra and Mt Colah park boundaries",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6712&lng=151.1463&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3 km (includes the busy Bobbin Head picnic area, so totals carry observer bias)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=14/-33.6712/151.1463",
+            "title": "OpenStreetMap: road alignment of Bobbin Head Rd and Ku-ring-gai Chase Rd",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
     }
   ]
 }
