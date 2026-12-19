@@ -72,7 +72,7 @@ let mapCtl = null;
 // in 2 hours" line and the most likely species.
 let tonightRoot = null;
 let tonightData = null;
-const SCORE_LAYOUT = 'species-first'; // or 'score-first'
+const SCORE_LAYOUT = 'score-first'; // Lucas chose Blend 1, 19 Dec
 
 function scorePanel(spot, view, hero) {
   const head = el('div', { class: 'score-head' },
