@@ -7,6 +7,7 @@ import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './ta
 import { spotView } from './scoring/view.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS } from './spot-detail.js';
 import { renderLog } from './log.js';
+import { renderIntel } from './intel.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
@@ -481,10 +482,7 @@ const RENDERERS = {
     renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
   },
   intel(root, data) {
-    root.replaceChildren(
-      el('h2', {}, 'Intel'),
-      emptyCard(`${data.species.length} species loaded. The ID cheat sheet arrives in roadmap step 5.`)
-    );
+    renderIntel(root, data, { openSpot: (id) => openSpot(id) });
   }
 };
 
@@ -517,7 +515,7 @@ async function start() {
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
   });
-  showTab(location.hash === '#roadmap' ? 'roadmap' : 'tonight');
+  showTab(location.hash === '#roadmap' ? 'roadmap' : location.hash.startsWith('#species=') ? 'intel' : 'tonight');
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
