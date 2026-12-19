@@ -1,0 +1,689 @@
+{
+ "note": "Waypoints are [lng, lat]. The builder routes between them along mapped tracks only. cutAtM turns back part way. stops.atM is metres from the start.",
+ "routes": [
+  {
+   "spotId": "darri-track",
+   "options": [
+    {
+     "id": "creek",
+     "label": "Down to Cowan Creek",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Darri Track down through the gully to the Cowan Creek pools and back the same way.",
+     "waypoints": [
+      [
+       151.1501,
+       -33.7193
+      ],
+      [
+       151.1553,
+       -33.708
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.25,
+       "title": "Sandstone steps and walls",
+       "habitat": "heath-rock",
+       "text": "Scan wall faces, overhang edges and the stone steps by headlamp for Broad-tailed Geckos. Look, never touch or lift."
+      },
+      {
+       "atFrac": 0.6,
+       "title": "Coachwood gully",
+       "habitat": "wet-forest-gully",
+       "text": "Walk slowly and watch the track edge and leaf litter for small elapids on warm, humid nights."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Cowan Creek pools",
+       "habitat": "wetland-creek",
+       "text": "Stand still a few minutes and listen before using a torch. Red-crowned Toadlets: listen only, never search the soak."
+      }
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top section",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The gentle upper part of Darri Track to the first side-track junction, then back.",
+     "waypoints": [
+      [
+       151.1501,
+       -33.7193
+      ],
+      [
+       151.1532,
+       -33.7163
+      ]
+     ]
+    },
+    {
+     "id": "upstream",
+     "label": "Creek and upstream",
+     "mode": "walk",
+     "pick": "long",
+     "summary": "Down to Cowan Creek, then along the creek track toward the Warrimoo Track junction, back the same way.",
+     "waypoints": [
+      [
+       151.1501,
+       -33.7193
+      ],
+      [
+       151.1553,
+       -33.708
+      ],
+      [
+       151.1611,
+       -33.6998
+      ]
+     ]
+    },
+    {
+     "id": "warrimoo-fire-trail",
+     "label": "Warrimoo fire trail",
+     "mode": "walk",
+     "pick": "flat",
+     "nearbySpotId": "warrimoo-track-st-ives-chase",
+     "summary": "A gentler ridge fire trail 2 km away by road, through woodland and rock outcrops.",
+     "waypoints": [
+      [
+       151.1655,
+       -33.7006
+      ],
+      [
+       151.1681,
+       -33.6902
+      ]
+     ],
+     "parking": {
+      "name": "Timbarra Rd, St Ives Chase",
+      "lat": -33.7007,
+      "lng": 151.1658
+     }
+    }
+   ]
+  },
+  {
+   "spotId": "blue-gum-walk",
+   "options": [
+    {
+     "id": "gully",
+     "label": "Blue Gum Walk",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Blue Gum Walk from Rosemead Rd down into the blue gum forest along Waitara Creek, back the same way.",
+     "waypoints": [
+      [
+       151.0868,
+       -33.7005
+      ],
+      [
+       151.0933,
+       -33.7015
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.35,
+       "title": "Steep descent",
+       "habitat": "heath-rock",
+       "text": "Take the loose steps slowly. Scan rock faces beside the track for geckos on the way down."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Blue gum forest and Waitara Creek",
+       "habitat": "wet-forest-gully",
+       "text": "Work the gully floor slowly for Golden-crowned and Small-eyed Snakes along track edges. Stop at each pool to listen."
+      }
+     ]
+    },
+    {
+     "id": "first-descent",
+     "label": "First descent",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The first part of the Blue Gum Walk into the gully, turning back before the long climb.",
+     "waypoints": [
+      [
+       151.0868,
+       -33.7005
+      ],
+      [
+       151.0933,
+       -33.7015
+      ]
+     ],
+     "cutAtM": 450
+    },
+    {
+     "id": "rosemead-trail",
+     "label": "Rosemead fire trail",
+     "mode": "walk",
+     "pick": "flat",
+     "summary": "Rosemead Trail heads north along the ridge from the same start. Flatter, drier woodland and rock.",
+     "waypoints": [
+      [
+       151.0853,
+       -33.7005
+      ],
+      [
+       151.0841,
+       -33.6949
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "fishponds-berowra-creek",
+   "options": [
+    {
+     "id": "fishponds",
+     "label": "To Fishponds",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Rosemead Rd down to the Great North Walk and the side track to the Fishponds, back the same way.",
+     "waypoints": [
+      [
+       151.0868,
+       -33.7005
+      ],
+      [
+       151.0841,
+       -33.6926
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.4,
+       "title": "Ridge and rock",
+       "habitat": "heath-rock",
+       "text": "Scan outcrops beside the trail by headlamp on the way down."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Fishponds pool",
+       "habitat": "wetland-creek",
+       "text": "Listen at the pool edge first. Do not cross the stepping stones at night or when the creek is up."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "step-track-bradley-reserve",
+   "options": [
+    {
+     "id": "council-section",
+     "label": "Council section",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "STEP Track from Canoon Rd into Bradley Reserve, turning back before Lane Cove NP.",
+     "waypoints": [
+      [
+       151.1022,
+       -33.7495
+      ],
+      [
+       151.1004,
+       -33.753
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.35,
+       "title": "Ridge outcrops and hanging swamp",
+       "habitat": "heath-rock",
+       "text": "Scan sandstone outcrops and swamp edges for Broad-tailed Geckos and small snakes. Never turn rocks."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Turn back here",
+       "habitat": "wet-forest-gully",
+       "text": "Turn back before the river flat: the river corridor is Lane Cove NP, closed at night."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "gibberagong-track-bobbin-head",
+   "options": [
+    {
+     "id": "two-km",
+     "label": "Boardwalk and creek",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Mangrove boardwalk, then about 2 km up Cockle Creek on the Gibberagong Track, back the same way.",
+     "waypoints": [
+      [
+       151.1596,
+       -33.6592
+      ],
+      [
+       151.1561,
+       -33.6669
+      ],
+      [
+       151.1383,
+       -33.6832
+      ]
+     ],
+     "cutAtM": 2000,
+     "stops": [
+      {
+       "atFrac": 0.35,
+       "title": "Mangrove boardwalk",
+       "habitat": "wetland-creek",
+       "text": "Stop and listen: Eastern Dwarf Tree Frogs are the most recorded frog here."
+      },
+      {
+       "atFrac": 0.75,
+       "title": "Sandstone outcrops",
+       "habitat": "heath-rock",
+       "text": "Scan outcrops beside the track for Broad-tailed Geckos and watch the track for snakes on warm nights."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Turn back point",
+       "habitat": "wet-forest-gully",
+       "text": "About 2 km in. Turn back here for a 4 km night walk."
+      }
+     ]
+    },
+    {
+     "id": "boardwalk",
+     "label": "Boardwalk only",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The flat mangrove boardwalk from Bobbin Head and back. Good for frogs calling from the edges.",
+     "waypoints": [
+      [
+       151.1596,
+       -33.6592
+      ],
+      [
+       151.1561,
+       -33.6669
+      ]
+     ],
+     "cutAtM": 900
+    },
+    {
+     "id": "full",
+     "label": "Full Gibberagong Track",
+     "mode": "walk",
+     "pick": "long",
+     "summary": "The whole track up Cockle Creek, a long night walk.",
+     "waypoints": [
+      [
+       151.1596,
+       -33.6592
+      ],
+      [
+       151.1561,
+       -33.6669
+      ],
+      [
+       151.1383,
+       -33.6832
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "warrimoo-track-st-ives-chase",
+   "options": [
+    {
+     "id": "lookout",
+     "label": "Fire trail to the lookout",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Warrimoo fire trail from Timbarra Rd along the ridge, back the same way.",
+     "waypoints": [
+      [
+       151.1655,
+       -33.7006
+      ],
+      [
+       151.1681,
+       -33.6902
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.4,
+       "title": "Fire trail edges",
+       "habitat": "woodland-ridge",
+       "text": "Walk slowly and watch the trail edge for snakes crossing on warm nights."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Rock outcrops near the lookout",
+       "habitat": "heath-rock",
+       "text": "Scan rock outcrops by headlamp for geckos. Turn back here unless you know the steep track below."
+      }
+     ]
+    },
+    {
+     "id": "to-creek",
+     "label": "On to Cowan Creek",
+     "mode": "walk",
+     "pick": "long",
+     "summary": "Past the fire trail the Warrimoo Track drops steeply to Cowan Creek. Walk it in daylight first.",
+     "waypoints": [
+      [
+       151.1655,
+       -33.7006
+      ],
+      [
+       151.1681,
+       -33.6902
+      ],
+      [
+       151.1625,
+       -33.6626
+      ]
+     ],
+     "cutAtM": 3200
+    },
+    {
+     "id": "first-km",
+     "label": "First kilometre",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The first kilometre of fire trail, the flattest stretch.",
+     "waypoints": [
+      [
+       151.1655,
+       -33.7006
+      ],
+      [
+       151.1681,
+       -33.6902
+      ]
+     ],
+     "cutAtM": 1000
+    }
+   ]
+  },
+  {
+   "spotId": "mt-kuring-gai-track-harwood-ave",
+   "options": [
+    {
+     "id": "to-creek",
+     "label": "Down to Cowan Creek",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Mount Ku-ring-gai Track from Harwood Ave along the ridge and down to Cowan Creek, back the same way.",
+     "waypoints": [
+      [
+       151.1413,
+       -33.6544
+      ],
+      [
+       151.1488,
+       -33.6488
+      ],
+      [
+       151.1613,
+       -33.6472
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.35,
+       "title": "Ridge rock faces",
+       "habitat": "heath-rock",
+       "text": "Scan rock faces, step edges and overhangs by headlamp for geckos."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Cowan Creek",
+       "habitat": "wetland-creek",
+       "text": "Listen for frogs, then turn back. The Berowra Track south to Apple Tree Bay has a rockfall closure: check the NPWS alert."
+      }
+     ]
+    },
+    {
+     "id": "ridge",
+     "label": "Ridge section",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The ridge part of the track, turning back before the descent.",
+     "waypoints": [
+      [
+       151.1413,
+       -33.6544
+      ],
+      [
+       151.1488,
+       -33.6488
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "lyrebird-gully-mt-kuring-gai",
+   "options": [
+    {
+     "id": "gully",
+     "label": "Lyrebird Gully",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down from beside the highway into Lyrebird Gully to the pools, back the same way.",
+     "waypoints": [
+      [
+       151.1336,
+       -33.6552
+      ],
+      [
+       151.1329,
+       -33.6508
+      ],
+      [
+       151.1201,
+       -33.6278
+      ]
+     ],
+     "cutAtM": 1900,
+     "allowOffBushland": "The mapped track start runs about 130 m beside the Pacific Hwy road reserve (public), outside the bushland layer, before entering Berowra Valley NP.",
+     "stops": [
+      {
+       "atFrac": 0.45,
+       "title": "Sandstone walls",
+       "habitat": "heath-rock",
+       "text": "Scan walls and overhangs for Broad-tailed Geckos, without touching or lifting anything."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Lyrebird Gully pools",
+       "habitat": "wetland-creek",
+       "text": "Stop at each pool and crossing to listen. Peron's Tree Frog has the most records here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "berowra-track-waratah-bay",
+   "options": [
+    {
+     "id": "bay",
+     "label": "Down to Waratah Bay",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Berowra Track from the station down Waratah Gully to the bay, back the same way.",
+     "waypoints": [
+      [
+       151.1537,
+       -33.6235
+      ],
+      [
+       151.1613,
+       -33.6472
+      ]
+     ],
+     "cutAtM": 1600,
+     "stops": [
+      {
+       "atFrac": 0.4,
+       "title": "Rock steps and outcrops",
+       "habitat": "heath-rock",
+       "text": "Work the rock steps and outcrops by headlamp for Broad-tailed Geckos."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Waratah Creek and the bay",
+       "habitat": "wetland-creek",
+       "text": "Listen for frogs along the creek, then turn back. Save energy for the climb out."
+      }
+     ]
+    },
+    {
+     "id": "upper",
+     "label": "Upper gully",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The first part of the descent, turning back before the steepest steps.",
+     "waypoints": [
+      [
+       151.1537,
+       -33.6235
+      ],
+      [
+       151.1613,
+       -33.6472
+      ]
+     ],
+     "cutAtM": 700
+    }
+   ]
+  },
+  {
+   "spotId": "bobbin-head-roads-night-cruise",
+   "options": [
+    {
+     "id": "through",
+     "label": "Bobbin Head Rd to Ku-ring-gai Chase Rd",
+     "mode": "cruise",
+     "pick": "main",
+     "return": "one-way",
+     "summary": "From North Turramurra down Bobbin Head Rd to Bobbin Head, then up Ku-ring-gai Chase Rd to Mt Colah.",
+     "waypoints": [
+      [
+       151.1487,
+       -33.6981
+      ],
+      [
+       151.1599,
+       -33.6608
+      ],
+      [
+       151.1267,
+       -33.6781
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "mccarrs-creek-rd-night-cruise",
+   "options": [
+    {
+     "id": "road",
+     "label": "McCarrs Creek Rd",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Terrey Hills to the Duckholes and back.",
+     "waypoints": [
+      [
+       151.2328,
+       -33.6784
+      ],
+      [
+       151.2538,
+       -33.6633
+      ]
+     ],
+     "return": "same-way"
+    }
+   ]
+  },
+  {
+   "spotId": "west-head-rd-dusk-cruise",
+   "options": [
+    {
+     "id": "road",
+     "label": "West Head Rd",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "From the Duckholes north along West Head Rd through the heath, back out before the gate locks.",
+     "waypoints": [
+      [
+       151.2538,
+       -33.6633
+      ],
+      [
+       151.2619,
+       -33.6433
+      ]
+     ],
+     "return": "same-way"
+    }
+   ]
+  },
+  {
+   "spotId": "larool-creek-wareemba",
+   "options": [
+    {
+     "id": "creek",
+     "label": "Along Larool Creek",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Wareemba Ave down to Larool Creek and along it about 1 km, back the same way.",
+     "waypoints": [
+      [
+       151.0806,
+       -33.7098
+      ],
+      [
+       151.0787,
+       -33.7074
+      ],
+      [
+       151.0808,
+       -33.7055
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 0.4,
+       "title": "Causeway",
+       "habitat": "wetland-creek",
+       "text": "Listen at the causeway and pools first: Leaf Green Tree Frogs are the most recorded frog here."
+      },
+      {
+       "atFrac": 1.0,
+       "title": "Turn back point",
+       "habitat": "wet-forest-gully",
+       "text": "About 1 km along the creek. Come back the same way, staying on the track."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notMapped": {
+  "duckhole-mccarrs-creek": "Only informal paths lead from the picnic area to the pools; none are mapped.",
+  "warriewood-wetlands": "The boardwalk is not in the NSW track data near the Katoa Reserve entry.",
+  "irrawong-reserve-mullet-creek": "The Irrawong Walk is not in the NSW track data; the nearest mapped paths are street footpaths.",
+  "gore-cove-track-berry-creek": "The Gore Cove Track is not in the NSW track data; the nearest mapped paths are street footpaths.",
+  "terrys-creek-epping": "The Terrys Creek Track is not in the NSW track data; the nearest mapped paths are street footpaths.",
+  "little-digger-track-moores-creek": "The Little Digger Track is not in the NSW track data; the nearest mapped paths are street footpaths.",
+  "blue-gum-creek-chatswood-west": "The Blue Gum Creek track is not in the NSW track data; the nearest mapped paths are street footpaths."
+ }
+}

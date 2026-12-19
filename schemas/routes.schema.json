@@ -1,0 +1,227 @@
+{
+  "$id": "routes",
+  "title": "Spot routes",
+  "description": "Route options for one spot, built by scripts/routes/build.py from mapped public tracks and roads (NSW Spatial Services and OpenStreetMap). Every path follows mapped track or road geometry; nothing is drawn across open bush.",
+  "file": {
+    "key": "routes"
+  },
+  "$defs": {
+    "latlng": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "stop": {
+      "type": "object",
+      "required": [
+        "n",
+        "title",
+        "at",
+        "habitat",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "$ref": "#/$defs/latlng"
+        },
+        "habitat": {
+          "enum": [
+            "wet-forest-gully",
+            "woodland-ridge",
+            "heath-rock",
+            "wetland-creek"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "mode",
+        "pick",
+        "summary",
+        "return",
+        "lengthKm",
+        "climbM",
+        "steepestPct",
+        "level",
+        "surface",
+        "habitatMix",
+        "path",
+        "profile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "walk",
+            "cruise"
+          ]
+        },
+        "pick": {
+          "enum": [
+            "main",
+            "short",
+            "long",
+            "flat"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "return": {
+          "enum": [
+            "same-way",
+            "loop",
+            "one-way"
+          ]
+        },
+        "lengthKm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "climbM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "steepestPct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "heightRangeM": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          }
+        },
+        "level": {
+          "enum": [
+            "easy",
+            "moderate",
+            "hard"
+          ]
+        },
+        "surface": {
+          "type": "object"
+        },
+        "habitatMix": {
+          "type": "object"
+        },
+        "mappedNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/latlng"
+          }
+        },
+        "profile": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/latlng"
+          }
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stop"
+          }
+        },
+        "parking": {
+          "type": "object",
+          "required": [
+            "name",
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lat": {
+              "$ref": "#/$defs/lat"
+            },
+            "lng": {
+              "$ref": "#/$defs/lng"
+            }
+          }
+        },
+        "nearbySpotId": {
+          "$ref": "#/$defs/id"
+        },
+        "parks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "National parks the route passes through, checked against their night access records."
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "options",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "The spot id these routes belong to."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        },
+        "notMapped": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why the spot has no drawn route yet. Required when options is empty."
+        }
+      }
+    }
+  }
+}
