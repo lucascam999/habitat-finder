@@ -4515,6 +4515,317 @@
           }
         ]
       }
+    },
+    {
+      "id": "centre-trail-terrey-hills",
+      "name": "Centre Trail ridge (Terrey Hills entry, Ku-ring-gai Chase)",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.659,
+        "lng": 151.243,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Liberator General San Martin Drive at McCarrs Creek Rd, near the tollbooth",
+        "lat": -33.6662,
+        "lng": 151.2303,
+        "note": "NPWS names this as Centre Trail parking. Outside the West Head gate, so usable all night. Park entry fee may apply ($12 per vehicle per day)."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Centre Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/centre-trail/visitor-info",
+          "title": "NPWS: Centre Trail visitor info (from McCarrs Creek Rd, Terrey Hills; park near the tollbooth at the start of Liberator General San Martin Drive or near its corner with McCarrs Creek Rd; trail starts on the right about 30 m along the drive)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Centre Trail is in Ku-ring-gai Chase NP; both ends meet Liberator General San Martin Drive (NSW Transport Theme), outside the West Head gate",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.659&lng=151.243&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1.0,
+        "allTime": 31,
+        "last90Days": 3,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge heath along the trail",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 4,
+        "ascentM": null,
+        "surface": "Wide fire trail along a sandstone ridge (NPWS: 3.5 km one way, easy)"
+      },
+      "howTo": [
+        "Park near the tollbooth at the start of Liberator General San Martin Drive, off McCarrs Creek Rd at Terrey Hills.",
+        "Walk about 30 m along the drive to the trail on the right, keeping well off the road edge.",
+        "Walk the ridge slowly with a headlamp on warm, humid nights. This is the same sandstone heath as the West Head Rd Bandy-bandy stretch, but reachable on foot all night because it is outside the West Head gate. Few people search here, so low record counts mean few observers, not few animals.",
+        "Turn back after about 2 km, or go on to the far end, and return the same way. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Short walk along the edge of Liberator General San Martin Drive to reach the trail: wear a light and step well off the road",
+        "Exposed ridge: no shade or water; mountain bikes use the trail by day",
+        "Park may close in poor weather or high fire danger (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/centre-trail/visitor-info",
+            "title": "NPWS: Centre Trail visitor info (from McCarrs Creek Rd, Terrey Hills; park near the tollbooth at the start of Liberator General San Martin Drive or near its corner with McCarrs Creek Rd; trail starts on the right about 30 m along the drive)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/centre-trail",
+            "title": "NPWS: Centre Trail (ridge trail off McCarrs Creek Rd near Terrey Hills, 3.5 km one way, easy walk, views over Coal and Candle Creek)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Centre Trail is in Ku-ring-gai Chase NP; both ends meet Liberator General San Martin Drive (NSW Transport Theme), outside the West Head gate",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.659&lng=151.243&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiltern-trail-ingleside",
+      "name": "Chiltern Trail to McCarrs Creek (Ingleside)",
+      "subareaId": "mccarrs-creek-west-head",
+      "location": {
+        "lat": -33.664,
+        "lng": 151.262,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Chiltern Rd near its end, Ingleside (street)",
+        "lat": -33.6672,
+        "lng": 151.2665,
+        "note": "Roadside on Chiltern Rd. Semi-rural street: park legally, off private driveways, never across the trail gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Chiltern Trail",
+        "source": {
+          "url": "https://hikingtheworld.blog/2020/06/05/secrets-of-the-chiltern-trail-ku-ring-gai-np/",
+          "title": "Hiking the World: Secrets of the Chiltern Trail (fire trail from the end of Chiltern Rd, Ingleside, down to a locked gate at McCarrs Creek Rd opposite Lower Gledhill Falls; roadside parking near the end of Chiltern Rd; wide fire trail with a few steep rocky sections; 6.6 km return)",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the Chiltern Trail is in Ku-ring-gai Chase NP after the first stretch from the end of Chiltern Rd (a public road, NSW Transport Theme); the park is always open",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.664&lng=151.262&radius=0.9&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 900 m",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 0.9,
+        "allTime": 114,
+        "last90Days": 7,
+        "checked": "2026-12-19"
+      },
+      "zones": [
+        {
+          "name": "Sandstone outcrops and heath on the upper trail",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Lower slopes above McCarrs Creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 6.6,
+        "ascentM": 150,
+        "surface": "Wide fire trail with a few steep, rocky sections (Hiking the World: 6.6 km return, about 150 m climb)"
+      },
+      "howTo": [
+        "Park on Chiltern Rd near its end and walk in on the Chiltern Trail fire trail.",
+        "Work the sandstone outcrops beside the upper trail slowly by headlamp for snakes and geckos. Look, never touch or lift.",
+        "Lower down, stop and listen for frogs before using a torch. Threatened frogs here are listen only, at area level.",
+        "Turn back before the locked gate at McCarrs Creek Rd. Never walk out onto McCarrs Creek Rd: it has no verge and an 80 km/h limit. Stay on the fire trail at night: the side trips to the outcrops and Crystal Creek are off-track scrub."
+      ],
+      "hazards": [
+        "Never step onto McCarrs Creek Rd at the bottom gate: no verge, fast traffic",
+        "Steep, rocky fire trail sections and a 150 m climb back out",
+        "Off-track side trips are thick scrub with rock clambers: stay on the fire trail at night"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://hikingtheworld.blog/2020/06/05/secrets-of-the-chiltern-trail-ku-ring-gai-np/",
+            "title": "Hiking the World: Secrets of the Chiltern Trail (fire trail from the end of Chiltern Rd, Ingleside, down to a locked gate at McCarrs Creek Rd opposite Lower Gledhill Falls; roadside parking near the end of Chiltern Rd; wide fire trail with a few steep rocky sections; 6.6 km return)",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the Chiltern Trail is in Ku-ring-gai Chase NP after the first stretch from the end of Chiltern Rd (a public road, NSW Transport Theme); the park is always open",
+            "checked": "2026-12-19"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.664&lng=151.262&radius=0.9&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 900 m",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
     }
   ]
 }
