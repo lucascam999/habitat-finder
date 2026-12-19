@@ -7,6 +7,7 @@
 // without a network the app falls back to a coloured initial.
 
 import { LOGS_KEY, readStore } from './log-core.js';
+import { cachedInatLife, inatLifeRows, refreshInatLife } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
@@ -30,18 +31,32 @@ const FILTERS = [
 ];
 
 /**
- * Life list from walk logs: every species found (heard or seen), with the
- * first date it was found and whether it has ever been seen.
- * @returns {Map<string, {first: string, spotId: string, seen: boolean, walks: number}>}
+ * Life list from walk logs and iNaturalist: every species found (heard or
+ * seen), with the first date and whether it has ever been seen. iNat
+ * observations count as seen. Species outside our list are kept as extras
+ * (key inat-<taxon id>) so the count matches iNaturalist.
+ * @param {object[]} logs  walk logs
+ * @param {object[]} inatRows  from inatLifeRows()
  */
-export function lifeList(logs) {
+export function lifeList(logs, inatRows = []) {
   const out = new Map();
   const ordered = [...logs].sort((a, b) => a.date.localeCompare(b.date));
   for (const log of ordered) {
     for (const f of log.found || []) {
       const cur = out.get(f.speciesId);
-      if (!cur) out.set(f.speciesId, { first: log.date, spotId: log.spotId, seen: f.how === 'seen', walks: 1 });
+      if (!cur) out.set(f.speciesId, { first: log.date, spotId: log.spotId, placeName: log.place?.name, seen: f.how === 'seen', walks: 1, inat: 0, firstFrom: 'walk' });
       else { cur.walks += 1; if (f.how === 'seen') cur.seen = true; }
+    }
+  }
+  for (const r of inatRows) {
+    const key = r.id || `inat-${r.taxonId}`;
+    const cur = out.get(key);
+    if (cur) {
+      cur.inat = r.count;
+      cur.seen = true;
+      if (r.first < cur.first) { cur.first = r.first; cur.firstFrom = 'inat'; }
+    } else {
+      out.set(key, { first: r.first, seen: true, walks: 0, inat: r.count, firstFrom: 'inat', extra: !r.id, taxonId: r.taxonId, name: r.name, commonName: r.commonName });
     }
   }
   return out;
@@ -103,10 +118,17 @@ async function loadPhotos(ids, fetcher = fetch) {
   }
 }
 
+// Offline or blocked photo: fall back to the coloured initial.
+function thumbImg(src, letter) {
+  const img = el('img', { src, alt: '', loading: 'lazy', decoding: 'async' });
+  img.addEventListener('error', () => { const box = img.parentElement; if (box) box.textContent = letter; });
+  return img;
+}
+
 function thumb(sp) {
   const photo = photoCache.get(sp.inatTaxonId);
   const box = el('span', { class: `in-thumb g-${sp.group}`, 'aria-hidden': 'true', 'data-taxon': sp.inatTaxonId || '' });
-  if (photo) box.append(el('img', { src: photo.square, alt: '', loading: 'lazy', decoding: 'async' }));
+  if (photo) box.append(thumbImg(photo.square, sp.commonName[0]));
   else box.textContent = sp.commonName[0];
   return box;
 }
@@ -144,7 +166,17 @@ export function renderIntel(root, data, ctx = {}) {
     const ids = new Set(local.map((l) => l.id)); // phone edits replace repo walks
     return [...(data['walk-logs'] || []).filter((l) => !ids.has(l.id)), ...local];
   };
-  let life = lifeList(readLogs());
+  const byTaxon = new Map(data.species.filter((sp) => sp.inatTaxonId).map((sp) => [sp.inatTaxonId, sp.id]));
+  const store = ctx.storage || globalThis.localStorage;
+  const inatRows = () => inatLifeRows(cachedInatLife(store)?.observations, byTaxon);
+  let life = lifeList(readLogs(), inatRows());
+  // Refresh from iNaturalist in the background; redraw if anything changed.
+  refreshInatLife({ store }).then((c) => {
+    if (c && JSON.stringify(inatLifeRows(c.observations, byTaxon)) !== JSON.stringify(inatRows.last)) draw();
+  });
+  inatRows.last = inatRows();
+  const lifeWhere = (l) => (l.firstFrom === 'inat' ? 'iNaturalist' : l.placeName || spotName(l.spotId));
+  const lifeCounts = (l) => [l.walks ? `${l.walks} walk${l.walks === 1 ? '' : 's'}` : null, l.inat ? `${l.inat} iNaturalist observation${l.inat === 1 ? '' : 's'}` : null].filter(Boolean).join(', ');
 
   function toggleTarget(id) {
     targets = getTargets();
@@ -187,6 +219,7 @@ export function renderIntel(root, data, ctx = {}) {
           targets.has(sp.id) ? el('span', { class: 'in-star', title: 'Target' }, '\u2605') : null,
           life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
           sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
+        el('span', { class: 'meta in-sci' }, sp.scientificName),
         el('span', { class: 'in-row-tags' },
           el('span', { class: `in-when ${when}` }, when === 'dusk' ? 'Dusk' : 'Night'),
           notTarget ? el('span', { class: 'in-when nt' }, 'Not a target') : null,
@@ -214,7 +247,7 @@ export function renderIntel(root, data, ctx = {}) {
       loadPhotos(all.map((s) => s.inatTaxonId)).then(() => {
         root.querySelectorAll('.in-thumb[data-taxon]').forEach((t) => {
           const photo = photoCache.get(Number(t.dataset.taxon));
-          if (photo && !t.querySelector('img')) { t.textContent = ''; t.append(el('img', { src: photo.square, alt: '', loading: 'lazy', decoding: 'async' })); }
+          if (photo && !t.querySelector('img')) { const letter = t.textContent; t.textContent = ''; t.append(thumbImg(photo.square, letter)); }
         });
       });
     }
@@ -326,7 +359,7 @@ export function renderIntel(root, data, ctx = {}) {
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
     const found = life.get(id);
     const lifeLine = el('p', { class: `in-lifeline${found ? ' on' : ''}` }, found
-      ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })} at ${spotName(found.spotId)}${found.seen ? '' : ' (heard only so far)'}. Found on ${found.walks} walk${found.walks === 1 ? '' : 's'}.`
+      ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'inat' ? ' (iNaturalist)' : ` at ${lifeWhere(found)}`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`
       : 'Not on your life list yet.');
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
     return [
@@ -360,10 +393,11 @@ export function renderIntel(root, data, ctx = {}) {
     const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '\u2039 All species');
     back.addEventListener('click', () => { state.lifeView = false; draw({ focus: true }); });
     const order = state.lifeSort || 'recent';
-    const entries = [...life.entries()].filter(([id]) => byId.has(id));
+    const nameOf = ([id, l]) => byId.get(id)?.commonName || l.commonName || id;
+    const entries = [...life.entries()].filter(([id, l]) => byId.has(id) || l.extra);
     entries.sort(order === 'az'
-      ? (a, b) => byId.get(a[0]).commonName.localeCompare(byId.get(b[0]).commonName)
-      : (a, b) => b[1].first.localeCompare(a[1].first) || byId.get(a[0]).commonName.localeCompare(byId.get(b[0]).commonName));
+      ? (a, b) => nameOf(a).localeCompare(nameOf(b))
+      : (a, b) => b[1].first.localeCompare(a[1].first) || nameOf(a).localeCompare(nameOf(b)));
     const sort = el('div', { class: 'seg', role: 'group', 'aria-label': 'Sort life list' });
     for (const [id, label] of [['recent', 'Newest first'], ['az', 'A to Z']]) {
       const b = el('button', { type: 'button', 'aria-pressed': String(order === id) }, label);
@@ -374,13 +408,19 @@ export function renderIntel(root, data, ctx = {}) {
     const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
     const list = el('ul', { class: 'in-list in-lifelist' }, ...entries.map(([id, l]) => {
       const sp = byId.get(id);
-      const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${sp.commonName}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)} at ${spotName(l.spotId)}. Open overview.` },
-        thumb(sp),
-        el('span', { class: 'in-row-body' },
-          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, sp.commonName),
-            el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard')),
-          el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${spotName(l.spotId)}`),
-          el('span', { class: 'meta' }, `${l.walks} walk${l.walks === 1 ? '' : 's'}`)));
+      const name = nameOf([id, l]);
+      const body = el('span', { class: 'in-row-body' },
+        el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, name),
+          el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard'),
+          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null),
+        el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),
+        el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),
+        el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. Not in the local species list.' : '')));
+      if (l.extra) {
+        return el('li', {}, el('a', { class: 'in-row', href: `https://www.inaturalist.org/taxa/${l.taxonId}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
+          el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, name[0]), body));
+      }
+      const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp), body);
       b.addEventListener('click', () => open(id));
       return el('li', {}, b);
     }));
@@ -388,13 +428,15 @@ export function renderIntel(root, data, ctx = {}) {
       back,
       el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
       el('div', { class: 'in-sort' }, sort),
-      entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.')
+      entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
+      el('p', { class: 'meta in-foot' }, 'Includes your reptile and frog observations on iNaturalist, refreshed twice a day. Only the species and date are used.')
     ];
   }
 
   function draw({ focus = false } = {}) {
     targets = getTargets();
-    life = lifeList(readLogs());
+    inatRows.last = inatRows();
+    life = lifeList(readLogs(), inatRows.last);
     const sheet = root.closest('.sheet');
     if (state.open && byId.has(state.open)) {
       root.replaceChildren(...detailView(state.open).filter(Boolean));

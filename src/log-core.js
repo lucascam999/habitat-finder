@@ -89,7 +89,7 @@ export function logsToCsv(logs, { spotName = (id) => id, speciesName = (id) => i
     const found = new Set(log.found.map((f) => f.speciesId));
     const fmt = (how) => log.found.filter((f) => f.how === how).map((f) => `${speciesName(f.speciesId)}${f.count > 1 ? ` x${f.count}` : ''}`).join('; ');
     const blanks = targetsFor(log).filter((id) => !found.has(id)).map(speciesName).join('; ');
-    return [log.date, spotName(log.spotId), log.method, log.hours, fmt('seen'), fmt('heard'), blanks, log.otherFinds, log.weatherNote || weatherLine(log.weather), log.notes, log.source];
+    return [log.date, log.place?.name || spotName(log.spotId), log.method, log.hours, fmt('seen'), fmt('heard'), blanks, log.otherFinds, log.weatherNote || weatherLine(log.weather), log.notes, log.source];
   });
   return [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
 }

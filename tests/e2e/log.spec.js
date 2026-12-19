@@ -124,3 +124,28 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   await card.getByRole('button', { name: 'Undo edits' }).click();
   await expect(card).toContainText('Red-crowned Toadlet heard');
 });
+
+test('past walk at another place: name, pin, saved and offered again', async ({ page }) => {
+  await openLog(page);
+  await page.getByRole('button', { name: 'or add a past walk' }).click();
+  await page.locator('#tab-log select').first().selectOption('__other');
+  await page.getByRole('button', { name: 'Save walk' }).click();
+  await expect(page.locator('#tab-log .lg-error')).toContainText('name');
+  await page.getByRole('textbox', { name: 'Place name' }).fill('Test Creek crossing');
+  await page.getByRole('button', { name: 'Save walk' }).click();
+  await expect(page.locator('#tab-log .lg-error')).toContainText('pin');
+  const map = page.locator('#tab-log .lg-pinmap');
+  await expect(map.locator('.leaflet-pane').first()).toBeAttached();
+  await map.click({ position: { x: 120, y: 100 } });
+  await expect(page.locator('#tab-log [data-pin]')).toContainText('Pin at');
+  await page.getByRole('combobox', { name: 'Add another species' }).fill('Bandy-bandy');
+  await page.getByRole('combobox', { name: 'Add another species' }).dispatchEvent('change');
+  await page.getByRole('button', { name: 'Save walk' }).click();
+  const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Test Creek crossing' });
+  await expect(card).toContainText('Bandy-bandy');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));
+  expect(stored[0].place).toEqual(expect.objectContaining({ name: 'Test Creek crossing', lat: expect.any(Number) }));
+  // The place is offered in the list next time.
+  await page.getByRole('button', { name: 'or add a past walk' }).click();
+  await expect(page.locator('#tab-log select').first().locator('option[value="place:Test Creek crossing"]')).toHaveCount(1);
+});
