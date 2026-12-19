@@ -1,12 +1,13 @@
 // Fetch walkable OpenStreetMap ways around every spot from the Overpass API.
-// Run by .github/workflows/fetch-osm.yml, because the Claude cloud container
-// cannot reach Overpass. Output: scripts/routes/cache/osm/<spotId>.json, a
+// Run by hand: node scripts/routes/fetch-osm.mjs [spotId ...]. On 19 Dec 2026
+// the Claude cloud container's proxy could not hold a connection to Overpass,
+// so routes were built from NSW data only. Output: scripts/routes/cache/osm/<spotId>.json, a
 // compact list of ways with their tags and geometry, used by build.py.
 // OpenStreetMap data (c) OpenStreetMap contributors, ODbL 1.0.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const PAD = 0.02; // degrees around parking and spot, about 2 km
-const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const ENDPOINTS = ['https://overpass-api.de/api/interpreter'];
 const spots = JSON.parse(await readFile('data/spots.json', 'utf8')).spots;
 const only = process.argv.slice(2);
 await mkdir('scripts/routes/cache/osm', { recursive: true });

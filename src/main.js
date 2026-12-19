@@ -4,10 +4,11 @@ import { mountMap, BASEMAPS } from './map.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER } from './spot-filter.js';
 import { searchPlaces } from './geocode.js';
 import { spotView } from './scoring/view.js';
+import { renderSpotDetail, defaultOption, ROUTE_COLOURS } from './spot-detail.js';
 
 const TABS = ['map', 'tonight', 'log', 'intel'];
 // Views without a tab button, opened from the header.
-const VIEWS = [...TABS, 'roadmap'];
+const VIEWS = [...TABS, 'roadmap', 'spot'];
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -17,7 +18,7 @@ function el(tag, attrs = {}, ...children) {
 }
 
 // How far the sheet is pulled up for each view. The grab handle toggles it.
-const SHEET_STATE = { map: 'peek', tonight: 'half', log: 'full', intel: 'full', roadmap: 'full' };
+const SHEET_STATE = { map: 'peek', tonight: 'half', log: 'full', intel: 'full', roadmap: 'full', spot: 'site' };
 
 function setSheet(state) {
   const sheet = document.getElementById('sheet');
@@ -32,6 +33,7 @@ function toggleSheet() {
 }
 
 function showTab(name) {
+  if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
   for (const v of VIEWS) {
@@ -132,6 +134,55 @@ function drawTonight() {
   );
 }
 
+// Spot detail (layout A with numbered stops, see src/spot-detail.js).
+let appData = null;
+let openSpotId = null;
+let spotReturnTab = 'tonight';
+const spotRoutes = new Map();
+
+function openSpot(id, optionId, fit = true) {
+  const spot = appData?.spots.find((s) => s.id === id);
+  if (!spot) return;
+  const root = document.getElementById('tab-spot');
+  if (!root) return;
+  if (document.body.dataset.view !== 'spot') spotReturnTab = document.body.dataset.view || 'tonight';
+  const route = spotRoutes.get(id) || null;
+  const selected = optionId || defaultOption(route)?.id || null;
+  const species = new Map(appData.species.map((s) => [s.id, s]));
+  const row = scorer?.rows.get(id);
+  const view = row ? spotView(row.score, species) : null;
+  openSpotId = id;
+  renderSpotDetail(root, {
+    spot,
+    route,
+    access: appData.access.find((a) => a.id === spot.accessId),
+    speciesById: species,
+    scoreView: view,
+    selected,
+    noRouteReason: route?.notMapped,
+    onSelect: (opt) => openSpot(id, opt),
+    onClose: () => closeSpot()
+  });
+  showTab('spot');
+  root.dataset.spot = id;
+  root.dataset.route = selected ?? '';
+  mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit);
+  if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
+}
+
+// Leave the spot view: put the map back to the ranked pins.
+function leaveSpot() {
+  openSpotId = null;
+  document.getElementById('zone-toast')?.remove();
+  mapCtl?.clearSite();
+  if (location.hash.startsWith('#spot=')) history.pushState(null, '', location.pathname + location.search);
+}
+
+function closeSpot() {
+  leaveSpot();
+  showTab(spotReturnTab === 'spot' ? 'tonight' : spotReturnTab);
+}
+
 let picked = [];
 let currentFilter = DEFAULT_FILTER;
 let rankingText = 'ranked on habitat';
@@ -205,7 +256,11 @@ function showZone(info, data) {
   if (!info) {
     const f = currentFilter;
     const list = el('ol', { class: 'picked' });
-    for (const p of picked.slice(0, 3)) list.append(el('li', { 'data-picked': p.spot.id }, `${p.spot.name}, ${p.km} km`));
+    for (const p of picked.slice(0, 3)) {
+      const li = el('li', { 'data-picked': p.spot.id }, el('button', { type: 'button', class: 'linkish' }, `${p.spot.name}, ${p.km} km`));
+      li.querySelector('button').addEventListener('click', () => openSpot(p.spot.id));
+      list.append(li);
+    }
     box.replaceChildren(
       el('div', { class: 'label' }, `Top ${f.top}: ${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`),
       picked.length ? list : el('div', { class: 'meta' }, `No verified spots match within ${f.radiusKm} km. Try a bigger radius or another toggle.`),
@@ -218,6 +273,14 @@ function showZone(info, data) {
     el('div', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
     el('div', { class: 'community' }, info.community),
     el('div', { class: 'meta' }, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.'));
+}
+
+// In the spot view a tapped zone shows its community name in a small label.
+function zoneToast(info) {
+  let t = document.getElementById('zone-toast');
+  if (!info) { t?.remove(); return; }
+  if (!t) { t = el('div', { id: 'zone-toast', class: 'zone-toast' }); document.body.append(t); }
+  t.replaceChildren(el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), el('b', {}, info.zoneLabel), el('span', {}, info.community));
 }
 
 const RENDERERS = {
@@ -270,6 +333,10 @@ const RENDERERS = {
     startPanel();
   },
   tonight(root, data) {
+    root.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-spot-id]');
+      if (item && !e.target.closest('summary')) openSpot(item.dataset.spotId);
+    });
     tonightRoot = root;
     tonightData = data;
     drawTonight();
@@ -333,6 +400,11 @@ async function start() {
   window.addEventListener('hashchange', () => {
     if (location.hash === '#roadmap') showTab('roadmap');
   });
+  window.addEventListener('popstate', () => {
+    const m = location.hash.match(/^#spot=([a-z0-9-]+)$/);
+    if (m) openSpot(m[1]);
+    else if (document.body.dataset.view === 'spot') closeSpot();
+  });
   showTab(location.hash === '#roadmap' ? 'roadmap' : 'tonight');
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
@@ -344,7 +416,10 @@ async function start() {
     renderIssues([{ dataset: 'app', path: '$', message: err.message }]);
   }
 
+  appData = data;
+  for (const r of data.routes || []) spotRoutes.set(r.id, r);
   for (const name of VIEWS) {
+    if (!RENDERERS[name]) continue;
     const root = document.getElementById(`tab-${name}`);
     if (!root) continue;
     try {
@@ -359,7 +434,9 @@ async function start() {
     mapCtl = mountMap(document.getElementById('map'), {
       spots: data.spots,
       scorer,
+      onSpotTap: (spot) => openSpot(spot.id),
       onZoneTap: (info) => {
+        if (document.body.dataset.view === 'spot') { zoneToast(info); return; }
         if (info && document.body.dataset.view !== 'map') showTab('map');
         if (info) setSheet('half');
         showZone(info, data);
@@ -380,6 +457,8 @@ async function start() {
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);
   }
+  const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
+  if (deep) openSpot(deep[1]);
   document.body.dataset.ready = 'true';
 }
 

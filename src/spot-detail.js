@@ -1,0 +1,274 @@
+// Spot detail: the zoomed-in site view opened by tapping a spot.
+// Layout (Lucas, 19 Dec 2026, mockups/spot-detail): the map shows the site
+// with every route option drawn, and the sheet below holds route chips, the
+// chosen route's numbers, climb profile, habitat along it, numbered stops,
+// species by zone, access and directions.
+//
+// The pure helpers at the top have no DOM, so Node tests check them directly.
+
+export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8' };
+export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby' };
+const PICK_ORDER = ['short', 'main', 'long', 'flat'];
+const ZONE_LABEL = {
+  'wet-forest-gully': 'Wet forest, gully',
+  'woodland-ridge': 'Woodland, ridge',
+  'heath-rock': 'Heath and rock',
+  'wetland-creek': 'Wetland, creek',
+  none: 'Unmapped or cleared'
+};
+const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Night snakes', geckos: 'Geckos', dusk: 'Dusk only' };
+const LIKELY_ORDER = { likely: 0, possible: 1, occasional: 2 };
+// Judgement call, not from a source: a slow herping search covers roughly
+// 1 to 1.5 km an hour. Shown as an estimate only.
+const SEARCH_KMH = 1.2;
+
+/** Route options in chip order: short, main, long, then the flatter one nearby. */
+export function orderedOptions(route) {
+  if (!route) return [];
+  return [...route.options].sort((a, b) => PICK_ORDER.indexOf(a.pick) - PICK_ORDER.indexOf(b.pick));
+}
+
+/** The option to show first: the main one if there is one. */
+export function defaultOption(route) {
+  const opts = orderedOptions(route);
+  return opts.find((o) => o.pick === 'main') || opts[0] || null;
+}
+
+/** Numbers for the stats row of one route option. */
+export function routeStats(o) {
+  const ret = { 'same-way': 'return', loop: 'loop', 'one-way': 'one way' }[o.return] || 'return';
+  const stats = [
+    { value: `${o.lengthKm} km`, label: ret },
+    { value: `${Math.round(o.climbM)} m`, label: 'climb' },
+    { value: o.mode === 'cruise' ? 'drive' : o.level, label: o.mode === 'cruise' ? 'slowly' : 'grade' }
+  ];
+  if (o.mode === 'walk') {
+    const h = Math.max(0.5, Math.round((o.lengthKm / SEARCH_KMH) * 2) / 2);
+    stats.push({ value: `~${h} h`, label: 'search pace' });
+  } else {
+    stats.push({ value: `${o.steepestPct}%`, label: 'steepest' });
+  }
+  return stats;
+}
+
+/** Habitat along the route, biggest first, dropping slivers under 3%. */
+export function habitatLine(o) {
+  return Object.entries(o.habitatMix || {})
+    .filter(([, v]) => v >= 3)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => ({ zone: k, label: ZONE_LABEL[k] || k, pct: v }));
+}
+
+/**
+ * Climb profile as SVG points (x across, y down). An out-and-back route is
+ * mirrored so the profile covers the walk back as well.
+ */
+export function profilePoints(o, width, height) {
+  const p = o.profile || [];
+  if (p.length < 2) return null;
+  const pts = p.map(([d, z]) => [d, z]);
+  if (o.return === 'same-way') {
+    const last = p[p.length - 1][0];
+    for (let i = p.length - 2; i >= 0; i--) pts.push([2 * last - p[i][0], p[i][1]]);
+  }
+  const maxD = pts[pts.length - 1][0] || 1;
+  const zs = pts.map((x) => x[1]);
+  const lo = Math.min(...zs) - 4;
+  const hi = Math.max(...zs) + 4;
+  const xy = pts.map(([d, z]) => [
+    Math.round((d / maxD) * width * 10) / 10,
+    Math.round((height - 2 - ((z - lo) / (hi - lo)) * (height - 4)) * 10) / 10
+  ]);
+  return { xy, min: Math.min(...zs), max: Math.max(...zs) };
+}
+
+/** Directions to a parking point in Google Maps (a link only, no Google data is used). */
+export function directionsUrl(parking) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${parking.lat},${parking.lng}&travelmode=driving`;
+}
+
+/** Species grouped by zone: night targets first by likelihood, dusk last. */
+export function speciesByZone(spot, speciesById) {
+  return spot.zones.map((z) => {
+    const targets = [...z.targets].sort((a, b) =>
+      (a.group === 'dusk') - (b.group === 'dusk') || LIKELY_ORDER[a.likelihood] - LIKELY_ORDER[b.likelihood]);
+    return {
+      name: z.name,
+      habitat: z.habitat,
+      habitatLabel: ZONE_LABEL[z.habitat],
+      night: targets.filter((t) => t.group !== 'dusk').length,
+      dusk: targets.filter((t) => t.group === 'dusk').length,
+      species: targets.map((t) => ({
+        id: t.speciesId,
+        name: speciesById.get(t.speciesId)?.commonName ?? t.speciesId,
+        group: GROUP_LABEL[t.group],
+        dusk: t.group === 'dusk',
+        likelihood: t.likelihood,
+        threatened: Boolean(speciesById.get(t.speciesId)?.threatened)
+      }))
+    };
+  });
+}
+
+/** One plain line on whether a night visit is legal, from the access record. */
+export function accessLine(spot, access) {
+  if (!access) return 'Access record missing.';
+  const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
+  if (cruise) return access.roadCruiseLegal ? 'Road cruising legal at night.' : 'Road cruising not allowed at night.';
+  if (access.closure === 'none') return 'Walk-in legal at night. No closing time.';
+  if (access.closure === 'vehicle-gate') return 'Walk-in legal at night. Only a vehicle gate closes.';
+  return access.nightWalkInLegal ? 'Walk-in legal at night.' : 'Park closes at night: no walk-ins after dark.';
+}
+
+// ---- DOM ------------------------------------------------------------------
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+
+const SVG = 'http://www.w3.org/2000/svg';
+function profileSvg(o, colour) {
+  const W = 320;
+  const H = 64;
+  const p = profilePoints(o, W, H);
+  if (!p) return el('div', { class: 'meta' }, 'No height data for this route.');
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class', 'profile');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `Height from ${p.min} m to ${p.max} m`);
+  const line = p.xy.map(([x, y]) => `${x},${y}`).join(' ');
+  const area = document.createElementNS(SVG, 'polygon');
+  area.setAttribute('points', `0,${H} ${line} ${W},${H}`);
+  area.setAttribute('fill', colour);
+  area.setAttribute('fill-opacity', '0.18');
+  const pl = document.createElementNS(SVG, 'polyline');
+  pl.setAttribute('points', line);
+  pl.setAttribute('fill', 'none');
+  pl.setAttribute('stroke', colour);
+  pl.setAttribute('stroke-width', '2');
+  svg.append(area, pl);
+  return el('div', { class: 'profile-box' },
+    el('div', { class: 'profile-axis' }, el('span', {}, `${p.max} m`), el('span', {}, `${p.min} m`)),
+    svg);
+}
+
+/**
+ * Draw the spot detail into root.
+ * @param {HTMLElement} root
+ * @param {object} ctx { spot, route, access, speciesById, scoreView, selected, onSelect(optionId), onClose() }
+ */
+export function renderSpotDetail(root, ctx) {
+  const { spot, route, access, speciesById, scoreView } = ctx;
+  const options = orderedOptions(route);
+  const o = options.find((x) => x.id === ctx.selected) || defaultOption(route);
+
+  const head = el('div', { class: 'sd-head' },
+    el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Back' }, '\u2039'),
+    el('div', { class: 'sd-title' },
+      el('h2', {}, spot.name),
+      el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)),
+    scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'tonight')) : null);
+  head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
+
+  const parts = [head];
+
+  if (options.length) {
+    const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });
+    for (const x of options) {
+      const b = el('button', { type: 'button', 'data-route': x.id, 'aria-pressed': String(x.id === o.id) },
+        el('i', { style: `background: ${ROUTE_COLOURS[x.pick]}` }), `${PICK_LABEL[x.pick]}: ${x.label}`);
+      b.addEventListener('click', () => ctx.onSelect?.(x.id));
+      chips.append(b);
+    }
+    parts.push(chips);
+
+    const stats = el('div', { class: 'sd-stats' });
+    for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
+    parts.push(el('p', { class: 'sd-summary' }, o.summary), stats);
+    if (o.parking) {
+      parts.push(el('div', { class: 'card sd-note' }, `Starts from ${o.parking.name}, not the main spot parking.`));
+    }
+
+    const mix = habitatLine(o);
+    const bar = el('div', { class: 'sd-mix' });
+    for (const m of mix) bar.append(el('i', { style: `width: ${m.pct}%; background: var(--zone-${m.zone}, #2a332e)` }));
+    parts.push(
+      el('div', { class: 'card' },
+        el('div', { class: 'label' }, o.return === 'same-way' ? 'Climb profile, there and back' : 'Climb profile'),
+        profileSvg(o, ROUTE_COLOURS[o.pick]),
+        el('div', { class: 'label sd-gap' }, 'Habitat along this route'),
+        bar,
+        el('div', { class: 'meta' }, mix.map((m) => `${m.label} ${m.pct}%`).join(', '))));
+
+    const stops = o.stops || [];
+    if (stops.length) {
+      const list = el('ol', { class: 'sd-stops' });
+      for (const st of stops) {
+        list.append(el('li', { 'data-stop': String(st.n) },
+          el('span', { class: 'sd-pin' }, String(st.n)),
+          el('div', {}, el('div', { class: 'name' }, st.title), el('div', { class: 'meta' }, st.text))));
+      }
+      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), list));
+    }
+  } else {
+    parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },
+      el('div', { class: 'name' }, 'No mapped route yet'),
+      el('div', { class: 'meta' }, `${spot.route.name}. ${ctx.noRouteReason || 'This track is not in the mapped track data yet.'} Follow the source below.`),
+      el('a', { href: spot.route.source.url, target: '_blank', rel: 'noopener' }, spot.route.source.title)));
+  }
+
+  // How to herp it: the spot's own sourced steps.
+  const how = el('ol', { class: 'sd-how' });
+  for (const step of spot.howTo) how.append(el('li', {}, step));
+  parts.push(el('details', { class: 'card sd-section', open: '' }, el('summary', { class: 'label' }, 'How to herp it'), how));
+
+  // Species by zone.
+  const zones = el('div', { class: 'sd-zones' });
+  for (const z of speciesByZone(spot, speciesById)) {
+    const list = el('ul', { class: 'sd-species' });
+    for (const s of z.species) {
+      list.append(el('li', { class: s.dusk ? 'dusk' : '' },
+        el('span', {}, s.name, s.threatened ? el('em', {}, ' threatened, area level only') : null),
+        el('span', { class: `lk ${s.likelihood}` }, s.dusk ? `dusk, ${s.likelihood}` : s.likelihood)));
+    }
+    zones.append(el('details', { class: 'sd-zone' },
+      el('summary', {},
+        el('i', { class: 'sw', style: `background: var(--zone-${z.habitat})` }),
+        el('span', { class: 'name' }, z.name),
+        el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} dusk` : ''}`)),
+      list));
+  }
+  parts.push(el('div', { class: 'card sd-section' },
+    el('div', { class: 'label' }, 'Species by zone'),
+    el('div', { class: 'meta' }, 'Potential, never a guarantee.'),
+    zones));
+
+  // Access, parking and hazards.
+  const hours = access?.hours?.daylightSaving
+    ? `Daylight saving ${access.hours.daylightSaving.open} to ${access.hours.daylightSaving.close}; standard ${access.hours.standard?.open ?? '?'} to ${access.hours.standard?.close ?? '?'}.`
+    : 'No closing hours listed.';
+  const hazards = el('ul', { class: 'sd-hazards' });
+  for (const h of spot.hazards) hazards.append(el('li', {}, h));
+  parts.push(el('details', { class: 'card sd-section' },
+    el('summary', { class: 'label' }, 'Access, parking and hazards'),
+    el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}. ${hours}`),
+    el('div', { class: 'meta' }, `Park: ${spot.parking.name}. ${spot.parking.note ?? ''}`),
+    access?.parking?.rule ? el('div', { class: 'meta' }, access.parking.rule) : null,
+    hazards,
+    ...(access?.sources || []).map((s) => el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title))));
+
+  const park = o?.parking || spot.parking;
+  parts.push(el('div', { class: 'sd-buttons' },
+    el('a', { class: 'btn pri', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'data-directions': '' }, 'Directions'),
+    el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info')));
+
+  if (route) {
+    parts.push(el('div', { class: 'meta sd-sources' }, 'Route data: ',
+      ...route.sources.flatMap((s, i) => [i ? '; ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
+  }
+  root.replaceChildren(...parts);
+}

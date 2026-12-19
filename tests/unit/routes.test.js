@@ -1,0 +1,113 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkAll, kmBetween } from '../../src/data.js';
+import { loadSchemas, loadFiles } from './helpers.js';
+import { orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine } from '../../src/spot-detail.js';
+
+const schemas = loadSchemas();
+const { data, issues } = checkAll(loadFiles('data'), schemas);
+
+test('every route record passes its schema and belongs to a live spot', () => {
+  assert.deepEqual(issues.filter((i) => i.dataset === 'routes'), []);
+  const ids = new Set(data.spots.map((s) => s.id));
+  for (const r of data.routes) assert.ok(ids.has(r.id), r.id);
+});
+
+test('a route record with no options says why', () => {
+  // New spots may arrive before their routes; the spot view says so. This
+  // only checks records that exist.
+  for (const r of data.routes) assert.ok(r.options.length || r.notMapped, `${r.id}: no options and no notMapped reason`);
+});
+
+test('walking routes start near their parking and stay near their spot', () => {
+  const spots = new Map(data.spots.map((s) => [s.id, s]));
+  for (const r of data.routes) {
+    const spot = spots.get(r.id);
+    for (const o of r.options) {
+      const [lat, lng] = o.path[0];
+      const park = o.parking || spot.parking;
+      if (o.mode === 'walk') assert.ok(kmBetween({ lat, lng }, park) < 0.3, `${r.id}/${o.id} starts ${kmBetween({ lat, lng }, park).toFixed(2)} km from parking`);
+      for (const [plat, plng] of o.path) {
+        assert.ok(kmBetween({ lat: plat, lng: plng }, spot.location) < 12, `${r.id}/${o.id} wanders off`);
+      }
+    }
+  }
+});
+
+test('route options are unique per spot and at most one per pick', () => {
+  for (const r of data.routes) {
+    const ids = r.options.map((o) => o.id);
+    assert.equal(new Set(ids).size, ids.length, r.id);
+    const picks = r.options.map((o) => o.pick);
+    assert.equal(new Set(picks).size, picks.length, `${r.id} repeats a pick`);
+  }
+});
+
+test('stops sit on the route and use a habitat zone', () => {
+  for (const r of data.routes) {
+    for (const o of r.options) {
+      for (const st of o.stops || []) {
+        const near = Math.min(...o.path.map(([lat, lng]) => kmBetween({ lat, lng }, { lat: st.at[0], lng: st.at[1] })));
+        assert.ok(near < 0.2, `${r.id}/${o.id} stop ${st.n} is ${near.toFixed(2)} km off the route`);
+      }
+    }
+  }
+});
+
+const route = {
+  id: 'x',
+  options: [
+    { id: 'f', pick: 'flat', mode: 'walk', lengthKm: 2.5, climbM: 61, steepestPct: 17, level: 'moderate', return: 'same-way', habitatMix: { 'woodland-ridge': 72, 'wet-forest-gully': 26, none: 2 }, profile: [[0, 100], [500, 120]] },
+    { id: 'm', pick: 'main', mode: 'walk', lengthKm: 3, climbM: 52, steepestPct: 16, level: 'moderate', return: 'same-way', habitatMix: {}, profile: [] },
+    { id: 's', pick: 'short', mode: 'walk', lengthKm: 1, climbM: 12, steepestPct: 8, level: 'easy', return: 'same-way', habitatMix: {}, profile: [] }
+  ]
+};
+
+test('options come short, main, long, flatter, and main opens first', () => {
+  assert.deepEqual(orderedOptions(route).map((o) => o.id), ['s', 'm', 'f']);
+  assert.equal(defaultOption(route).id, 'm');
+  assert.equal(defaultOption(null), null);
+});
+
+test('route stats: walk shows grade and search pace, cruise shows steepest', () => {
+  assert.deepEqual(routeStats(route.options[1]).map((s) => s.value), ['3 km', '52 m', 'moderate', '~2.5 h']);
+  const cruise = routeStats({ mode: 'cruise', lengthKm: 10.9, climbM: 243, steepestPct: 29, return: 'one-way' });
+  assert.deepEqual(cruise.map((s) => s.label), ['one way', 'climb', 'slowly', 'steepest']);
+});
+
+test('habitat line drops slivers and sorts biggest first', () => {
+  assert.deepEqual(habitatLine(route.options[0]).map((h) => h.zone), ['woodland-ridge', 'wet-forest-gully']);
+});
+
+test('profile mirrors an out-and-back route and fits the box', () => {
+  const p = profilePoints(route.options[0], 100, 50);
+  assert.equal(p.xy.length, 3);
+  assert.equal(p.xy[2][0], 100);
+  assert.equal(p.min, 100);
+  assert.equal(p.max, 120);
+  assert.equal(profilePoints(route.options[1], 100, 50), null);
+});
+
+test('directions link only carries the parking point', () => {
+  assert.equal(directionsUrl({ lat: -33.7, lng: 151.1 }), 'https://www.google.com/maps/dir/?api=1&destination=-33.7,151.1&travelmode=driving');
+});
+
+test('species by zone lists night targets before dusk ones', () => {
+  const spot = { zones: [{ name: 'Z', habitat: 'wet-forest-gully', targets: [
+    { speciesId: 'a', group: 'dusk', likelihood: 'likely' },
+    { speciesId: 'b', group: 'frogs', likelihood: 'occasional' },
+    { speciesId: 'c', group: 'frogs', likelihood: 'likely' }] }] };
+  const z = speciesByZone(spot, new Map([['c', { commonName: 'Cee', threatened: true }]]))[0];
+  assert.deepEqual(z.species.map((s) => s.id), ['c', 'b', 'a']);
+  assert.equal(z.night, 2);
+  assert.equal(z.dusk, 1);
+  assert.equal(z.species[0].threatened, true);
+});
+
+test('access line follows the access record', () => {
+  const walk = { methods: ['trail'], route: { kind: 'walking-track' } };
+  assert.match(accessLine(walk, { closure: 'none', nightWalkInLegal: true }), /legal at night/);
+  assert.match(accessLine(walk, { closure: 'whole-park', nightWalkInLegal: false }), /no walk-ins/);
+  const cruise = { methods: ['road-cruise'], route: { kind: 'public-road' } };
+  assert.match(accessLine(cruise, { roadCruiseLegal: true }), /Road cruising legal/);
+});

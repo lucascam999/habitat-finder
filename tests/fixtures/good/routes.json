@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "routes": [
+  {
+   "id": "test-gully-walk",
+   "sources": [
+    {
+     "url": "https://example.org/test-route",
+     "title": "Made-up test route",
+     "checked": "2026-01-01"
+    }
+   ],
+   "options": [
+    {
+     "id": "main",
+     "label": "Test main route",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Made-up route for tests.",
+     "return": "same-way",
+     "lengthKm": 2.0,
+     "climbM": 40,
+     "steepestPct": 12,
+     "heightRangeM": [
+      50,
+      70
+     ],
+     "level": "moderate",
+     "surface": {
+      "path": 100
+     },
+     "habitatMix": {
+      "wet-forest-gully": 80,
+      "woodland-ridge": 20
+     },
+     "mappedNames": [
+      "Test Track"
+     ],
+     "parks": [],
+     "path": [
+      [
+       -33.7,
+       151.1
+      ],
+      [
+       -33.702,
+       151.102
+      ],
+      [
+       -33.705,
+       151.103
+      ]
+     ],
+     "profile": [
+      [
+       0,
+       70
+      ],
+      [
+       300,
+       60
+      ],
+      [
+       600,
+       50
+      ]
+     ],
+     "stops": [
+      {
+       "n": 1,
+       "title": "Test gully",
+       "at": [
+        -33.702,
+        151.102
+       ],
+       "habitat": "wet-forest-gully",
+       "text": "Made-up stop."
+      }
+     ]
+    },
+    {
+     "id": "short",
+     "label": "Test short route",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "Made-up short route.",
+     "return": "same-way",
+     "lengthKm": 0.8,
+     "climbM": 10,
+     "steepestPct": 5,
+     "heightRangeM": [
+      65,
+      70
+     ],
+     "level": "easy",
+     "surface": {
+      "path": 100
+     },
+     "habitatMix": {
+      "woodland-ridge": 100
+     },
+     "mappedNames": [],
+     "parks": [],
+     "path": [
+      [
+       -33.7,
+       151.1
+      ],
+      [
+       -33.701,
+       151.101
+      ]
+     ],
+     "profile": [
+      [
+       0,
+       70
+      ],
+      [
+       400,
+       65
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

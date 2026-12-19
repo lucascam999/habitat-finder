@@ -7,7 +7,7 @@
 import { validate } from './validate.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {
@@ -114,7 +114,15 @@ export function checkCrossRules(data) {
     return problems.length === 0;
   });
 
-  return { data: { ...data, spots }, issues };
+  // Routes belong to a spot that passed its own checks.
+  const spotIds = new Set(spots.map((s) => s.id));
+  const routes = (data.routes || []).filter((r) => {
+    if (spotIds.has(r.id)) return true;
+    issues.push({ dataset: 'routes', id: r.id, path: '$', message: `spot "${r.id}" not found or dropped` });
+    return false;
+  });
+
+  return { data: { ...data, spots, routes }, issues };
 }
 
 /**

@@ -1,0 +1,75 @@
+import { test, expect } from '@playwright/test';
+
+const BLANK_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+  page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
+  await page.route(/basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+    route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
+    route.fulfill({ contentType: 'application/json', body: '{}' }));
+  testInfo.errors_ = errors;
+});
+
+test.afterEach(async ({}, testInfo) => {
+  expect(testInfo.errors_, 'console and page errors').toEqual([]);
+});
+
+async function ready(page, query = '') {
+  await page.goto(`/index.html${query}`);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
+}
+
+test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  const detail = page.locator('#tab-spot');
+  await expect(detail).toBeVisible();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
+  await expect(detail.locator('h2')).toHaveText('Test Gully Walk');
+  // Short first, then main; main is open.
+  await expect(detail.locator('.sd-chips button')).toHaveCount(2);
+  await expect(detail.locator('[data-route="main"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(detail.locator('.sd-stats')).toContainText('2 km');
+  await expect(detail.locator('.sd-stops li')).toHaveCount(1);
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
+  await expect(page.locator('#map .hf-route')).toHaveCount(2);
+  await expect(page.locator('#map .hf-pin.stop')).toHaveCount(1);
+  // Pins and ring step aside while a site is open.
+  await expect(page.locator('#map [data-map-spot]')).toHaveCount(0);
+
+  await detail.locator('[data-route="short"]').click();
+  await expect(detail.locator('[data-route="short"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(detail.locator('.sd-stats')).toContainText('0.8 km');
+  await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'short');
+  await expect(detail.locator('[data-directions]')).toHaveAttribute('href', /google\.com\/maps\/dir\/\?api=1&destination=-33\.7,151\.1/);
+
+  await detail.locator('.sd-back').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'tonight');
+  await expect(page.locator('#map')).not.toHaveAttribute('data-site', /.+/);
+  await expect(page.locator('#map [data-map-spot]').first()).toBeAttached();
+});
+
+test('spot detail: a spot with no route says so and still shows species and access', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good#spot=test-park-cruise');
+  const detail = page.locator('#tab-spot');
+  await expect(detail).toBeVisible();
+  await expect(detail.locator('[data-no-route]')).toContainText('No mapped route yet');
+  await expect(detail.locator('.sd-zone').first()).toBeVisible();
+  await expect(detail).toContainText('Access, parking and hazards');
+});
+
+test('spot detail: real data opens Darri Track with its routes and stops @site', async ({ page }) => {
+  await ready(page, '#spot=darri-track');
+  const detail = page.locator('#tab-spot');
+  await expect(detail.locator('h2')).toHaveText(/Darri Track/);
+  await expect(detail.locator('.sd-chips button')).toHaveCount(4);
+  await expect(detail.locator('.sd-stops li')).toHaveCount(3);
+  await expect(detail.locator('.profile polyline')).toHaveCount(1);
+  await expect(page.locator('#map .hf-route')).toHaveCount(4);
+});

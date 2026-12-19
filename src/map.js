@@ -286,7 +286,67 @@ export function mountMap(el, options = {}) {
   placeRing();
   drawSpots();
 
+  // Spot detail: the site with its route options, parking and numbered stops.
+  // While a site is open the other pins and the radius ring step aside.
+  const site = L.layerGroup();
+  // SVG, not the canvas the rest of the map uses, so each route is its own
+  // tappable element (and tests can find it).
+  const siteRenderer = L.svg({ padding: 0.5 });
+  let siteOn = false;
+  function pinIcon(text, cls) {
+    return L.divIcon({ className: `hf-pin ${cls}`, html: `<span>${text}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] });
+  }
+  function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true) {
+    site.clearLayers();
+    const bounds = L.latLngBounds([[spot.location.lat, spot.location.lng], [spot.parking.lat, spot.parking.lng]]);
+    const opts = route ? route.options : [];
+    const sel = opts.find((o) => o.id === selectedId) || opts[0];
+    // Others first, so the chosen route draws on top.
+    for (const o of [...opts.filter((x) => x !== sel), ...(sel ? [sel] : [])]) {
+      const on = o === sel;
+      const colour = colours[o.pick] || '#f2d27a';
+      // Search corridor: a soft wide band either side of the chosen route.
+      if (on) site.addLayer(L.polyline(o.path, { renderer: siteRenderer, color: colour, weight: 26, opacity: 0.13, interactive: false, lineCap: 'round' }));
+      site.addLayer(L.polyline(o.path, { renderer: siteRenderer, color: '#000', weight: on ? 8 : 5, opacity: 0.5, interactive: false }));
+      const line = L.polyline(o.path, { renderer: siteRenderer, color: colour, weight: on ? 5 : 3, opacity: on ? 1 : 0.55, dashArray: o.pick === 'flat' ? '6 7' : null, className: `hf-route${on ? ' on' : ''}` });
+      line.on('click', (e) => { L.DomEvent.stopPropagation(e); onRouteTap(o.id); });
+      site.addLayer(line);
+      if (on) bounds.extend(line.getBounds());
+      if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
+    }
+    for (const st of sel?.stops || []) site.addLayer(L.marker(st.at, { icon: pinIcon(String(st.n), 'stop'), title: st.title, keyboard: false }));
+    site.addLayer(L.marker([spot.parking.lat, spot.parking.lng], { icon: pinIcon('P', 'park'), title: spot.parking.name, keyboard: false }));
+    if (!opts.length) {
+      site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: '#f2d27a', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));
+      bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
+    }
+    if (!siteOn) {
+      markers.remove(); ring.remove(); originDot.remove(); handle.remove();
+      site.addTo(map);
+      siteOn = true;
+      el.dataset.site = spot.id;
+    }
+    el.dataset.site = spot.id;
+    el.dataset.siteRoute = sel?.id ?? '';
+    if (fit) {
+      const h = map.getSize().y;
+      map.fitBounds(bounds, { paddingTopLeft: [24, 90], paddingBottomRight: [24, Math.round(h * 0.5) + 16], maxZoom: 16 });
+    }
+  }
+  function clearSite() {
+    if (!siteOn) return;
+    site.clearLayers();
+    site.remove();
+    markers.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
+    siteOn = false;
+    delete el.dataset.site;
+    delete el.dataset.siteRoute;
+    map.fitBounds(radiusBounds(filter), FIT);
+  }
+
   return {
+    showSite,
+    clearSite,
     map,
     ready,
     setBasemap,
