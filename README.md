@@ -1,0 +1,39 @@
+# Habitat Finder
+
+A personal field web app for finding herps (frogs, nocturnal snakes, geckos, dusk lizards) at night, starting around Wahroonga, Sydney.
+
+Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is switched on).
+
+## Layout
+
+| Folder | What is in it |
+|---|---|
+| `index.html`, `src/` | App logic and UI. Plain ES modules, no build step. |
+| `data/` | Spots, species, subareas and access records. Data only, no logic. |
+| `schemas/` | JSON schemas every data record is checked against when the app loads. |
+| `tests/unit/` | Node tests: validator, schemas, cross-file rules, house style. |
+| `tests/e2e/` | Headless Chromium tests of the real app. Fail on any console error. |
+| `tests/fixtures/` | Made-up test data (good, broken, corrupt). Never real spots. |
+
+## How data is checked
+
+1. Each file must be `{ "schemaVersion": 1, "<name>": [ ... ] }`.
+2. Each record is checked on its own against `schemas/<name>.schema.json`. A bad record is skipped and listed in a "data issues" box, so one bad key never blanks a tab.
+3. Cross-file rules then run. A spot is skipped if:
+   - its access record or subarea is missing,
+   - a target species is missing,
+   - a diurnal species is listed as a night target (diurnal species are allowed in the dusk group only),
+   - a target sits in the wrong animal group,
+   - its park bans night walk-ins and the spot is not a road cruise.
+
+## Running it
+
+```sh
+npm install
+npm run serve            # http://127.0.0.1:4173
+npm test                 # unit tests, then browser tests
+```
+
+The browser tests download Playwright's Chromium on first use (`npx playwright install chromium`). To use a Chromium you already have instead, set `CHROME_PATH=/path/to/chromium`.
+
+Every push and pull request runs the full suite on GitHub Actions. A push to `main` that passes is deployed to GitHub Pages.

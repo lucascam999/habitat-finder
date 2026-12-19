@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { checkAll, checkDataset } from '../../src/data.js';
+import { ROOT, loadFiles, loadSchemas } from './helpers.js';
+
+const schemas = loadSchemas();
+
+test('the shipped data/ files all pass with no issues', () => {
+  const { issues } = checkAll(loadFiles('data'), schemas);
+  assert.deepEqual(issues, []);
+});
+
+test('every schema record definition is usable by the validator', () => {
+  for (const [name, schema] of Object.entries(schemas)) {
+    assert.doesNotThrow(() => checkDataset(name, { schemaVersion: 1, [schema.file.key]: [{}] }, schema), name);
+  }
+});
+
+test('good fixture: every record survives', () => {
+  const { data, issues } = checkAll(loadFiles('tests/fixtures/good'), schemas);
+  assert.deepEqual(issues, []);
+  assert.deepEqual(data.spots.map((s) => s.id), ['test-gully-walk', 'test-park-cruise']);
+});
+
+test('broken fixture: bad spots are dropped one by one, the good one survives', () => {
+  const { data, issues } = checkAll(loadFiles('tests/fixtures/broken'), schemas);
+  assert.deepEqual(data.spots.map((s) => s.id), ['test-gully-walk']);
+  const byId = (id) => issues.filter((i) => i.id === id).map((i) => i.message).join(' | ');
+  assert.match(byId('test-diurnal-night-target'), /diurnal and may only be a dusk target/);
+  assert.match(byId('test-bad-schema'), /unknown key "colour"/);
+  assert.match(byId('test-bad-schema'), /must be one of "likely", "possible", "occasional"/);
+  assert.match(byId('test-illegal-walkin'), /bans night walk-ins/);
+});
+
+test('corrupt fixture: an unreadable file loses only its own records', () => {
+  const { data, issues } = checkAll(loadFiles('tests/fixtures/corrupt'), schemas);
+  assert.equal(data.species.length, 2);
+  assert.equal(data.access.length, 0);
+  assert.ok(issues.some((i) => i.dataset === 'access'));
+});
+
+test('wrong schemaVersion is reported, not crashed on', () => {
+  const { records, issues } = checkDataset('spots', { schemaVersion: 2, spots: [] }, schemas.spots);
+  assert.equal(records.length, 0);
+  assert.match(issues[0].message, /expected 1/);
+});
+
+test('duplicate ids are rejected', () => {
+  const sub = { id: 'dup', name: 'Dup' };
+  const { records, issues } = checkDataset('subareas', { schemaVersion: 1, subareas: [sub, sub] }, schemas.subareas);
+  assert.equal(records.length, 1);
+  assert.match(issues[0].message, /duplicate id/);
+});
+
+test('every fixture folder has all four datasets', () => {
+  for (const dir of readdirSync(ROOT + 'tests/fixtures')) {
+    const files = readdirSync(`${ROOT}tests/fixtures/${dir}`).sort();
+    assert.deepEqual(files, ['access.json', 'species.json', 'spots.json', 'subareas.json'], dir);
+  }
+});

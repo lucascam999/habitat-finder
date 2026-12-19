@@ -1,0 +1,55 @@
+{
+  "$id": "access",
+  "title": "Access record",
+  "description": "Legal night access for a park or reserve. Every spot points at one. hours are null when the area never closes.",
+  "file": { "key": "access" },
+  "$defs": {
+    "hours": {
+      "type": ["object", "null"],
+      "required": ["open", "close"],
+      "additionalProperties": false,
+      "properties": {
+        "open": { "$ref": "#/$defs/time" },
+        "close": { "$ref": "#/$defs/time" }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "landManager", "closure", "hours", "nightWalkInLegal", "roadCruiseLegal", "parking", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "landManager": { "type": "string", "minLength": 1 },
+        "closure": {
+          "description": "none: never closes. vehicle-gate: only a vehicle gate locks, walk-ins stay legal. whole-park: entering after close is an offence.",
+          "enum": ["none", "vehicle-gate", "whole-park"]
+        },
+        "hours": {
+          "type": "object",
+          "required": ["daylightSaving", "standard"],
+          "additionalProperties": false,
+          "properties": {
+            "daylightSaving": { "$ref": "#/$defs/hours" },
+            "standard": { "$ref": "#/$defs/hours" }
+          }
+        },
+        "nightWalkInLegal": { "type": "boolean" },
+        "roadCruiseLegal": { "type": "boolean" },
+        "parking": {
+          "type": "object",
+          "required": ["rule"],
+          "additionalProperties": false,
+          "properties": {
+            "rule": { "type": "string", "minLength": 1 },
+            "name": { "type": "string" },
+            "lat": { "$ref": "#/$defs/lat" },
+            "lng": { "$ref": "#/$defs/lng" }
+          }
+        },
+        "notes": { "type": "string" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

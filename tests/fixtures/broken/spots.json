@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "spots": [
+    {
+      "id": "test-gully-walk",
+      "name": "Test Gully Walk",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "test-diurnal-night-target",
+      "name": "Test Diurnal Night Target",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "test-bad-schema",
+      "name": "Test Bad Schema",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-open-reserve",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "guaranteed"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "colour": "red"
+    },
+    {
+      "id": "test-illegal-walkin",
+      "name": "Test Illegal Walk-in",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "test-closed-park",
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      }
+    }
+  ]
+}

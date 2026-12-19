@@ -1,0 +1,76 @@
+import { test, expect } from '@playwright/test';
+
+// Every test fails on any console error or uncaught page error.
+// Warnings are collected so tests can assert on them.
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  const warnings = [];
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
+    if (msg.type() === 'warning') warnings.push(msg.text());
+  });
+  page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
+  testInfo.errors_ = errors;
+  testInfo.warnings_ = warnings;
+});
+
+test.afterEach(async ({}, testInfo) => {
+  expect(testInfo.errors_, 'console and page errors').toEqual([]);
+});
+
+async function open(page, query = '') {
+  await page.goto(`/index.html${query}`);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+}
+
+test('real data: loads clean with no data issues or warnings', async ({ page }, testInfo) => {
+  await open(page);
+  await expect(page.locator('#data-issues')).toBeHidden();
+  await expect(page.locator('#tab-tonight h2')).toHaveText('Tonight');
+  expect(testInfo.warnings_).toEqual([]);
+});
+
+test('tabs switch and only one shows at a time', async ({ page }) => {
+  await open(page);
+  for (const tab of ['map', 'log', 'intel', 'tonight']) {
+    await page.getByRole('tab', { name: tab, exact: false }).click();
+    await expect(page.locator(`#tab-${tab}`)).toBeVisible();
+    await expect(page.locator('main > section:visible')).toHaveCount(1);
+    await expect(page.locator(`[data-tab="${tab}"]`)).toHaveAttribute('aria-selected', 'true');
+  }
+});
+
+test('good fixture: every spot is listed', async ({ page }) => {
+  await open(page, '?data=tests/fixtures/good');
+  await expect(page.locator('#data-issues')).toBeHidden();
+  await expect(page.locator('[data-spot-id]')).toHaveCount(2);
+});
+
+test('broken fixture: bad records are skipped, the good one still shows', async ({ page }, testInfo) => {
+  await open(page, '?data=tests/fixtures/broken');
+  await expect(page.locator('[data-spot-id]')).toHaveCount(1);
+  await expect(page.locator('[data-spot-id="test-gully-walk"]')).toBeVisible();
+  const issues = page.locator('#data-issues');
+  await expect(issues).toBeVisible();
+  await issues.locator('summary').click();
+  await expect(issues).toContainText('test-diurnal-night-target');
+  await expect(issues).toContainText('test-bad-schema');
+  await expect(issues).toContainText('test-illegal-walkin');
+  expect(testInfo.warnings_.some((w) => w.includes('data issues'))).toBe(true);
+});
+
+test('corrupt fixture: an unreadable file does not blank the other tabs', async ({ page }) => {
+  await open(page, '?data=tests/fixtures/corrupt');
+  await expect(page.locator('#data-issues')).toContainText('data issue');
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await expect(page.locator('#tab-intel')).toContainText('2 species loaded');
+  for (const tab of ['map', 'tonight', 'log', 'intel']) {
+    await expect(page.locator(`#tab-${tab} h2`)).toHaveCount(1);
+  }
+});
+
+test('data folder parameter rejects anything but a plain relative path', async ({ page }) => {
+  await open(page, '?data=https://evil.example/x');
+  await expect(page.locator('#data-issues')).toBeHidden();
+});

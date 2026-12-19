@@ -1,0 +1,24 @@
+{
+  "$id": "species",
+  "title": "Species",
+  "description": "One herp species. activity decides whether it can ever be a night target: diurnal species may only appear in the dusk group.",
+  "file": { "key": "species" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "commonName", "scientificName", "group", "activity", "threatened", "inatTaxonId", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "commonName": { "type": "string", "minLength": 1 },
+        "scientificName": { "type": "string", "minLength": 1 },
+        "group": { "$ref": "#/$defs/group" },
+        "activity": { "enum": ["nocturnal", "crepuscular", "diurnal"] },
+        "threatened": { "type": "boolean" },
+        "inatTaxonId": { "type": ["integer", "null"], "minimum": 1 },
+        "notes": { "type": "string" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

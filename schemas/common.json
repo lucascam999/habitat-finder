@@ -1,0 +1,22 @@
+{
+  "$id": "common",
+  "description": "Shared definitions. Merged into each schema's $defs by the loader.",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+    "group": { "enum": ["frogs", "snakes", "geckos", "dusk"] },
+    "source": {
+      "type": "object",
+      "required": ["url", "title", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "title": { "type": "string", "minLength": 1 },
+        "checked": { "type": "string", "format": "date" }
+      }
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }
+  }
+}

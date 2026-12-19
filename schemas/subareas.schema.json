@@ -1,0 +1,18 @@
+{
+  "$id": "subareas",
+  "title": "Subarea",
+  "description": "A named group of nearby spots, the unit Tonight ranks.",
+  "file": { "key": "subareas" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

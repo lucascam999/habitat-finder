@@ -1,0 +1,89 @@
+{
+  "$id": "spots",
+  "title": "Spot",
+  "description": "A verified place to search. Coordinates are area level (trailhead or car park), never an animal location.",
+  "file": { "key": "spots" },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": ["speciesId", "group", "likelihood"],
+      "additionalProperties": false,
+      "properties": {
+        "speciesId": { "$ref": "#/$defs/id" },
+        "group": { "$ref": "#/$defs/group" },
+        "likelihood": { "enum": ["likely", "possible", "occasional"] }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": ["name", "habitat", "targets"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "habitat": { "enum": ["wet-forest-gully", "woodland-ridge", "heath-rock", "wetland-creek"] },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/target" } }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "subareaId", "location", "parking", "walkInKm", "methods", "accessId", "zones", "difficulty", "howTo", "hazards", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "subareaId": { "$ref": "#/$defs/id" },
+        "location": {
+          "type": "object",
+          "required": ["lat", "lng", "precision"],
+          "additionalProperties": false,
+          "properties": {
+            "lat": { "$ref": "#/$defs/lat" },
+            "lng": { "$ref": "#/$defs/lng" },
+            "precision": { "const": "area" }
+          }
+        },
+        "parking": {
+          "type": "object",
+          "required": ["name", "lat", "lng"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "lat": { "$ref": "#/$defs/lat" },
+            "lng": { "$ref": "#/$defs/lng" },
+            "note": { "type": "string" }
+          }
+        },
+        "walkInKm": { "type": "number", "minimum": 0 },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["trail", "creek", "rock-wall", "listening", "road-cruise"] }
+        },
+        "accessId": { "$ref": "#/$defs/id" },
+        "zones": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/zone" } },
+        "difficulty": {
+          "type": "object",
+          "required": ["level", "distanceKm", "ascentM", "surface"],
+          "additionalProperties": false,
+          "properties": {
+            "level": { "enum": ["easy", "moderate", "hard"] },
+            "distanceKm": { "type": "number", "minimum": 0 },
+            "ascentM": { "type": ["number", "null"], "minimum": 0 },
+            "surface": { "type": "string", "minLength": 1 }
+          }
+        },
+        "howTo": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "hazards": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "verified": {
+          "type": "object",
+          "required": ["date", "sources"],
+          "additionalProperties": false,
+          "properties": {
+            "date": { "type": "string", "format": "date" },
+            "sources": { "$ref": "#/$defs/sources" }
+          }
+        }
+      }
+    }
+  }
+}

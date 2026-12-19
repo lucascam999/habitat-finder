@@ -1,0 +1,115 @@
+// Data loading and checking. Pure functions: no DOM, so Node tests use them too.
+//
+// Each data file is { "schemaVersion": 1, "<key>": [records] }.
+// Every record is checked on its own. A bad record is dropped and reported,
+// never allowed to blank a whole tab.
+
+import { validate } from './validate.js';
+
+export const SCHEMA_VERSION = 1;
+export const DATASETS = ['species', 'access', 'subareas', 'spots'];
+
+/** Merge shared $defs into a dataset schema. */
+export function buildSchema(datasetSchema, commonSchema) {
+  return { ...datasetSchema, $defs: { ...commonSchema.$defs, ...datasetSchema.$defs } };
+}
+
+/**
+ * Check one dataset file against its schema.
+ * @returns {{records: object[], issues: object[]}}
+ */
+export function checkDataset(name, file, schema) {
+  const issues = [];
+  const key = schema.file.key;
+  if (file === null || typeof file !== 'object' || Array.isArray(file)) {
+    return { records: [], issues: [{ dataset: name, path: '$', message: 'file is not a JSON object' }] };
+  }
+  if (file.schemaVersion !== SCHEMA_VERSION) {
+    issues.push({ dataset: name, path: '$.schemaVersion', message: `expected ${SCHEMA_VERSION}, got ${JSON.stringify(file.schemaVersion)}` });
+    return { records: [], issues };
+  }
+  if (!Array.isArray(file[key])) {
+    issues.push({ dataset: name, path: `$.${key}`, message: 'missing or not an array' });
+    return { records: [], issues };
+  }
+  const records = [];
+  const seen = new Set();
+  file[key].forEach((record, i) => {
+    const errors = validate(record, schema.$defs.record, schema, `$.${key}[${i}]`);
+    const id = record && typeof record === 'object' ? record.id : undefined;
+    if (errors.length === 0 && seen.has(id)) {
+      errors.push({ path: `$.${key}[${i}].id`, message: `duplicate id "${id}"` });
+    }
+    if (errors.length) {
+      for (const e of errors) issues.push({ dataset: name, id, ...e });
+    } else {
+      seen.add(id);
+      records.push(record);
+    }
+  });
+  return { records, issues };
+}
+
+/**
+ * Rules that span files. Runs after each dataset passes its own schema.
+ * Drops spots that break a hard rule and reports why.
+ * @param {{species: object[], access: object[], subareas: object[], spots: object[]}} data
+ * @returns {{data: object, issues: object[]}}
+ */
+export function checkCrossRules(data) {
+  const issues = [];
+  const species = new Map(data.species.map((s) => [s.id, s]));
+  const access = new Map(data.access.map((a) => [a.id, a]));
+  const subareas = new Set(data.subareas.map((s) => s.id));
+
+  const spots = data.spots.filter((spot) => {
+    const problems = [];
+    if (!access.has(spot.accessId)) problems.push(`access record "${spot.accessId}" not found`);
+    if (!subareas.has(spot.subareaId)) problems.push(`subarea "${spot.subareaId}" not found`);
+    spot.zones.forEach((zone, zi) => {
+      zone.targets.forEach((t, ti) => {
+        const where = `zones[${zi}].targets[${ti}]`;
+        const sp = species.get(t.speciesId);
+        if (!sp) {
+          problems.push(`${where}: species "${t.speciesId}" not found`);
+          return;
+        }
+        // Hard rule: diurnal species are never night targets, dusk group only.
+        if (sp.activity === 'diurnal' && t.group !== 'dusk') {
+          problems.push(`${where}: ${sp.commonName} is diurnal and may only be a dusk target, not ${t.group}`);
+        }
+        if (t.group !== 'dusk' && t.group !== sp.group) {
+          problems.push(`${where}: ${sp.commonName} belongs to ${sp.group}, not ${t.group}`);
+        }
+      });
+    });
+    const acc = access.get(spot.accessId);
+    if (acc && !acc.nightWalkInLegal && !acc.roadCruiseLegal) {
+      problems.push(`access "${acc.id}" allows neither a night walk-in nor a road cruise`);
+    }
+    if (acc && !acc.nightWalkInLegal && !spot.methods.includes('road-cruise')) {
+      problems.push(`access "${acc.id}" bans night walk-ins, so the spot must be a road cruise`);
+    }
+    for (const p of problems) issues.push({ dataset: 'spots', id: spot.id, path: '$', message: p });
+    return problems.length === 0;
+  });
+
+  return { data: { ...data, spots }, issues };
+}
+
+/**
+ * Check every dataset, then the cross-file rules.
+ * @param {Record<string, unknown>} files  Parsed JSON per dataset (null if it failed to load).
+ * @param {Record<string, object>} schemas Built schemas per dataset.
+ */
+export function checkAll(files, schemas) {
+  const data = {};
+  let issues = [];
+  for (const name of DATASETS) {
+    const result = checkDataset(name, files[name], schemas[name]);
+    data[name] = result.records;
+    issues = issues.concat(result.issues);
+  }
+  const cross = checkCrossRules(data);
+  return { data: cross.data, issues: issues.concat(cross.issues) };
+}

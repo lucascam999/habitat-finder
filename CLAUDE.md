@@ -1,0 +1,11 @@
+# Habitat Finder: repo rules
+
+Read the project brief (habitat-finder-brief.md in project files) before build work.
+
+- No em-dashes anywhere: app copy, data, docs, code comments. `tests/unit/style.test.js` enforces it.
+- Australian English.
+- Data lives in `data/`, logic in `src/`. Every data record must pass its schema in `schemas/`. Add or change a field by changing the schema first, then the data.
+- Test fixtures in `tests/fixtures/` are made up. Never put a real spot or real access claim there.
+- Every claim in `data/` needs a source with a URL and a checked date.
+- After every change run `npm test` (unit tests plus headless Chromium). The browser tests fail on any console error. Never call something verified unless the tests actually ran. In the Claude cloud container use `CHROME_PATH=/opt/pw-browsers/chromium npm test`.
+- Hard rules for data (also checked in `src/data.js`): diurnal species are dusk-group targets only; likelihood is likely, possible or occasional; spot coordinates are area level only; parks that close at night allow road cruising only.
