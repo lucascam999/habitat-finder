@@ -39,3 +39,8 @@ test('species profiles cite evidence that exists', () => {
     if (p.callingRecordsByMonth) assert.ok(ids.has(p.callingRecordsByMonth.evidence), `${p.id}: unknown evidence`);
   }
 });
+
+test('every species profile matches a species in species.json', () => {
+  const ids = new Set(data.species.map((s) => s.id));
+  for (const p of data['species-profiles']) assert.ok(ids.has(p.id), `profile "${p.id}" has no species record`);
+});
