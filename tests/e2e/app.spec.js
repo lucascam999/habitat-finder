@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
+const BLANK_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
 // Every test fails on any console error or uncaught page error.
 // Warnings are collected so tests can assert on them.
 test.beforeEach(async ({ page }, testInfo) => {
@@ -12,6 +15,9 @@ test.beforeEach(async ({ page }, testInfo) => {
     if (msg.type() === 'warning') warnings.push(msg.text());
   });
   page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
+  // Map tiles come from outside hosts. Serve a blank tile so tests never need the network.
+  await page.route(/basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+    route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   testInfo.errors_ = errors;
   testInfo.warnings_ = warnings;
 });

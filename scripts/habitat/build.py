@@ -1,0 +1,218 @@
+"""Build the habitat map layers from the raw downloads made by fetch.py.
+
+Usage: python3 -I scripts/habitat/build.py <raw-dir> <zone-mapping.json> <out-dir>
+
+Method (see docs/map.md):
+Vegetation comes from the Sydney Metro map, with the statewide SVTM map filling
+cells it leaves out (Berowra Valley, north of the Hawkesbury).
+1. Public land = NPWS estate + land zoned RE1 (Public Recreation), C1 (National
+   Parks and Nature Reserves) or C2 (Environmental Conservation).
+2. Remove every street-addressed property under 4000 m2 (house lots) and every
+   residential or private zone, each grown by 15 m, so no polygon touches them.
+3. Habitat zones = mapped native vegetation clipped to that public land with
+   true polygon intersection, sorted into the 4 zones by data/habitat-zones.json.
+4. Cut into web map tiles at zoom 12, plus one flat bushland overview.
+Requires shapely 2.
+"""
+import glob, json, math, os, sys
+from datetime import date
+import shapely
+from shapely.geometry import shape, mapping, box
+from shapely.ops import unary_union
+import numpy as np
+from shapely.strtree import STRtree
+
+RAW, MAPPING, OUT = sys.argv[1:4]
+TILE_ZOOM = 12
+BUFFER_M = 15
+# Zones that are never public bushland. Everything not listed in PUBLIC_ZONES is
+# ignored anyway; this list is what gets the 15 m keep-away buffer.
+PRIVATE_PREFIXES = ('R', 'E', 'MU', 'B', 'IN', 'RU', 'C3', 'C4', 'SP1', 'SP3', 'RE2')
+PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
+SMALL_WATER_HA = 2  # open water counts only as ponds and dams, not estuaries
+
+# Local metre grid around Sydney (equirectangular), accurate to well under 1%.
+LAT0 = math.radians(-33.75)
+KX, KY = 111320 * math.cos(LAT0), 110574
+SCALE = np.array([KX, KY])
+to_m = lambda c: c * SCALE
+to_deg = lambda c: c / SCALE
+
+
+def transform(fn, g):
+    return shapely.transform(g, fn)
+
+
+def load(prefix):
+    feats = []
+    for p in sorted(glob.glob(os.path.join(RAW, f'{prefix}_*.json'))):
+        feats += [f for f in json.load(open(p)).get('features', []) if f.get('geometry')]
+    return feats
+
+
+def geom_m(f):
+    return shapely.make_valid(transform(to_m, shape(f['geometry'])))
+
+
+def polys(g):
+    # Keep only polygon parts of a geometry collection.
+    parts = [p for p in shapely.get_parts(g) if p.geom_type in ('Polygon', 'MultiPolygon')]
+    return unary_union(parts) if parts else shapely.Polygon()
+
+
+print('loading', flush=True)
+zoning = load('zoning')
+npws = [geom_m(f) for f in load('npws')]
+public_zone = [geom_m(f) for f in zoning if f['properties'].get('SYM_CODE') in PUBLIC_ZONES]
+private_zone = [geom_m(f) for f in zoning
+                if str(f['properties'].get('SYM_CODE') or '').startswith(PRIVATE_PREFIXES)
+                and f['properties'].get('SYM_CODE') not in PUBLIC_ZONES]
+house_lots = []
+for p in glob.glob(os.path.join(RAW, 'props', '*.json')):
+    house_lots += [geom_m(f) for f in json.load(open(p)).get('features', []) if f.get('geometry')]
+print(f'npws {len(npws)} public zones {len(public_zone)} private zones {len(private_zone)} house lots {len(house_lots)}', flush=True)
+
+mapping_doc = json.load(open(MAPPING))
+by_form, by_unit = {}, {}
+for z in mapping_doc['zones']:
+    for f in z['formations']:
+        by_form[f] = z['id']
+    for u in z['mapUnits']:
+        by_unit[u] = z['id']
+
+
+def zone_of(p):
+    return by_unit.get(p.get('MapUnitCod')) or by_form.get(p.get('StateForm'))
+
+
+veg = []
+for f in load('veg') + load('vegx'):
+    p = f['properties']
+    z = zone_of(p)
+    if not z:
+        continue
+    g = polys(geom_m(f))
+    if p.get('MapUnitCod') == 'Water' and g.area > SMALL_WATER_HA * 10000:
+        continue
+    name = (p.get('PCTName') or '').strip() or (p.get('MapUnitNam') or '').split(': ', 1)[-1].strip()
+    veg.append((g, z, name))
+# Statewide vegetation map (SVTM) fills the cells the Sydney Metro map leaves out.
+# fetch.py names each file by its 0.02 degree cell, so the cells come from the names.
+GAP_CELL = 0.02
+gap = unary_union([box(int(i) * GAP_CELL, int(j) * GAP_CELL, (int(i) + 1) * GAP_CELL, (int(j) + 1) * GAP_CELL)
+                   for i, j, _ in (os.path.basename(p)[:-5].split('_') for p in glob.glob(os.path.join(RAW, 'svtm', '*.json')))])
+gap = transform(to_m, gap) if not gap.is_empty else gap
+shapely.prepare(gap)
+seen = set()
+for p in sorted(glob.glob(os.path.join(RAW, 'svtm', '*.json'))):
+    for f in json.load(open(p)).get('features', []):
+        oid = f['properties'].get('OBJECTID')
+        if oid in seen or not f.get('geometry'):
+            continue
+        seen.add(oid)
+        form = (f['properties'].get('vegForm') or '').split(' (')[0]
+        z = by_form.get(form)
+        if not z:
+            continue
+        g = polys(geom_m(f).intersection(gap))
+        if g.is_empty:
+            continue
+        veg.append((g, z, (f['properties'].get('PCTName') or '').strip()))
+print('veg features', len(veg), flush=True)
+
+
+def tile_box(x, y, z=TILE_ZOOM):
+    n = 2 ** z
+    lon = lambda tx: tx / n * 360 - 180
+    lat = lambda ty: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * ty / n))))
+    return transform(to_m, box(lon(x), lat(y + 1), lon(x + 1), lat(y)))
+
+
+def tile_of(lon, lat, z=TILE_ZOOM):
+    n = 2 ** z
+    r = math.radians(lat)
+    return int((lon + 180) / 360 * n), int((1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n)
+
+
+pub_tree = STRtree(npws + public_zone)
+pub_all = npws + public_zone
+priv_all = private_zone + house_lots
+priv_tree = STRtree(priv_all)
+veg_tree = STRtree([v[0] for v in veg])
+
+minx, miny, maxx, maxy = transform(to_deg, unary_union([v[0].envelope for v in veg]).envelope).bounds
+x0, y0 = tile_of(minx, maxy)
+x1, y1 = tile_of(maxx, miny)
+
+communities, comm_index = [], {}
+tiles, overview = [], []
+os.makedirs(os.path.join(OUT, 'zones'), exist_ok=True)
+for old in glob.glob(os.path.join(OUT, 'zones', '*.json')):
+    os.remove(old)
+
+for tx in range(x0, x1 + 1):
+    for ty in range(y0, y1 + 1):
+        tb = tile_box(tx, ty)
+        pub = [pub_all[i] for i in pub_tree.query(tb)]
+        if not pub:
+            continue
+        public = unary_union([g.intersection(tb) for g in pub])
+        near = [priv_all[i] for i in priv_tree.query(tb.buffer(BUFFER_M * 2))]
+        if near:
+            public = public.difference(unary_union(near).buffer(BUFFER_M, quad_segs=4))
+        public = polys(public)
+        if public.is_empty:
+            continue
+        shapely.prepare(public)
+        feats = []
+        for i in veg_tree.query(tb):
+            g, z, name = veg[i]
+            if not public.intersects(g):
+                continue
+            part = polys(g.intersection(tb).intersection(public))
+            if part.is_empty or part.area < 50:
+                continue
+            part = part.simplify(2, preserve_topology=True)
+            if part.is_empty:
+                continue
+            overview.append(part)
+            if name not in comm_index:
+                comm_index[name] = len(communities)
+                communities.append(name)
+            gj = mapping(shapely.set_precision(transform(to_deg, part), 1e-5))
+            feats.append({'type': 'Feature', 'properties': {'z': z, 'c': comm_index[name]}, 'geometry': gj})
+        if feats:
+            key = f'{tx}_{ty}'
+            tiles.append(key)
+            with open(os.path.join(OUT, 'zones', f'{key}.json'), 'w') as f:
+                json.dump({'type': 'FeatureCollection', 'features': feats}, f, separators=(',', ':'))
+            print('tile', key, len(feats), flush=True)
+
+print('overview', flush=True)
+bush = unary_union([g.buffer(4, quad_segs=2) for g in overview]).buffer(-4, quad_segs=2).simplify(12)
+bush = polys(bush)
+with open(os.path.join(OUT, 'bushland.json'), 'w') as f:
+    json.dump({'type': 'FeatureCollection', 'features': [
+        {'type': 'Feature', 'properties': {}, 'geometry': mapping(shapely.set_precision(transform(to_deg, bush), 1e-4))}]},
+        f, separators=(',', ':'))
+
+today = date.today().isoformat()
+index = {
+    'schemaVersion': 1,
+    'built': today,
+    'tileZoom': TILE_ZOOM,
+    'tiles': sorted(tiles),
+    'communities': communities,
+    'method': 'Native vegetation clipped to NPWS estate and land zoned RE1, C1 or C2, minus residential and private zones and street-addressed lots under 4000 m2, each grown by 15 m.',
+    'sources': [
+        {'title': 'NSW Sydney Metro vegetation v3.1 (OEH 2016), CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2', 'checked': today},
+        {'title': 'NSW State Vegetation Type Map, extant PCTs (fills gaps in the Sydney Metro map), CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3', 'checked': today},
+        {'title': 'NPWS managed land', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0', 'checked': today},
+        {'title': 'NSW LEP land zoning', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2', 'checked': today},
+        {'title': 'NSW property boundaries (Spatial Services)', 'url': 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12', 'checked': today},
+        {'title': 'Zone mapping (data/habitat-zones.json)', 'url': 'https://github.com/lucascam999/habitat-finder/blob/main/data/habitat-zones.json', 'checked': today}
+    ]
+}
+with open(os.path.join(OUT, 'index.json'), 'w') as f:
+    json.dump(index, f, indent=1)
+print('done', len(tiles), 'tiles', len(communities), 'communities', flush=True)
