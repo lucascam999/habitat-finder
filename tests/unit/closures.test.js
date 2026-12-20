@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseFeed, kindOf } from '../../scripts/park-alerts.mjs';
+import { spotClosure, closuresFor, norm } from '../../src/closures.js';
+
+// Made-up feed in the NPWS shape: one item per park, double-encoded HTML.
+const FEED = `<?xml version="1.0"?><rss><channel><title>Fires, floods and park closures</title>
+<item><title>Example Gully National Park</title><category>Closed areas</category><category>Fire bans</category>
+<link>http://www.example.org/example-gully/local-alerts</link><pubDate>Fri, 18 Dec 2026 08:37:00 +1100</pubDate>
+<description>&amp;lt;strong&amp;gt;Closed areas: Possum Gully Track&amp;lt;/strong&amp;gt;&amp;lt;p&amp;gt;Possum Gully Track is closed due to flood damage.&amp;lt;/p&amp;gt;&amp;lt;strong&amp;gt;Fire bans: Park fire ban&amp;lt;/strong&amp;gt;&amp;lt;p&amp;gt;No campfires.&amp;lt;/p&amp;gt;</description></item>
+<item><title>Shut Range Nature Reserve</title><category>Closed parks</category>
+<link>https://www.example.org/shut-range</link>
+<description><![CDATA[<strong>Closed parks: Shut Range Nature Reserve</strong> The reserve is closed due to fire.]]></description></item>
+<item><title>Somewhere Else National Park</title><category>Closed parks</category><description>closed</description></item>
+</channel></rss>`;
+
+const PARKS = new Set(['Example Gully National Park', 'Shut Range Nature Reserve']);
+
+test('feed parser keeps closures for our parks, drops fire bans and other parks', () => {
+  const alerts = parseFeed(FEED, PARKS, '2026-12-20');
+  assert.deepEqual(alerts.map((a) => [a.park, a.kind, a.title]), [
+    ['Example Gully National Park', 'area-closed', 'Possum Gully Track'],
+    ['Shut Range Nature Reserve', 'park-closed', 'Shut Range Nature Reserve']
+  ]);
+  assert.match(alerts[0].text, /closed due to flood damage/);
+  assert.equal(alerts[0].source.url, 'https://www.example.org/example-gully/local-alerts');
+  assert.equal(alerts[0].source.checked, '2026-12-20');
+  for (const a of alerts) assert.match(a.id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+
+test('kindOf maps NPWS categories', () => {
+  assert.equal(kindOf('Closed parks'), 'park-closed');
+  assert.equal(kindOf('Closed areas'), 'area-closed');
+  assert.equal(kindOf('Safety alerts'), 'other');
+});
+
+const access = [
+  { id: 'eg', npwsPark: 'Example Gully National Park' },
+  { id: 'sr', npwsPark: 'Shut Range Nature Reserve' },
+  { id: 'council' }
+];
+const spot = (id, accessId, name, route) => ({ id, accessId, name, route: { name: route } });
+
+test('a closed park closes every spot in it; a named track closes only its spot', () => {
+  const alerts = parseFeed(FEED, PARKS, '2026-12-20');
+  const spots = [
+    spot('possum', 'eg', 'Possum Gully, lower pools', 'Possum Gully Tk'),
+    spot('ridge', 'eg', 'Echidna Ridge', 'Echidna Ridge Fire Trail'),
+    spot('shut', 'sr', 'Shut Range loop', 'Loop'),
+    spot('town', 'council', 'Town reserve', 'Town Track')
+  ];
+  const c = closuresFor(spots, access, alerts);
+  assert.equal(c.get('possum').status, 'closed');
+  assert.match(c.get('possum').reason, /Possum Gully Track/);
+  assert.equal(c.get('ridge').status, 'alert');
+  assert.equal(c.get('shut').status, 'closed');
+  assert.equal(c.has('town'), false);
+});
+
+test('generic names never match on their own', () => {
+  const alerts = [{ park: 'Example Gully National Park', kind: 'area-closed', title: 'Some Other Track', text: 'The track is closed.' }];
+  assert.equal(spotClosure(spot('x', 'eg', 'Track', 'Track'), access[0], alerts).status, 'alert');
+});
+
+test('norm expands common road abbreviations', () => {
+  assert.equal(norm('West Rd').trim(), 'west road');
+  assert.equal(norm('Ck Tk').trim(), 'creek track');
+});

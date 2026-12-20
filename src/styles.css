@@ -501,3 +501,14 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-day.lo .r { color: #e9a38f; }
 .plan-veto { font-size: 0.78rem; color: #e9a38f; margin: 6px 0 2px; line-height: 1.4; }
 .plan-spots.if-calm .q-pct { color: var(--muted); }
+
+/* Live NPWS closures (src/closures.js). Red for closed, amber for an alert. */
+.closure-note { border-left: 3px solid #e9a38f; background: rgba(233, 163, 143, 0.08); border-radius: 12px; padding: 8px 10px; margin: 6px 0; font-size: 0.82rem; line-height: 1.4; }
+.closure-note.alert { border-left-color: var(--warn); background: rgba(227, 194, 107, 0.07); }
+.closure-note .label { color: #e9a38f; margin: 0 0 2px; }
+.closure-note.alert .label { color: var(--warn); }
+.closure-note ul { margin: 2px 0 4px; padding-left: 16px; }
+.closure-note a { color: var(--accent); }
+.closed-list { margin-top: 10px; }
+.closed-list summary { color: #e9a38f; cursor: pointer; font-size: 0.85rem; }
+.closed-row { padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }

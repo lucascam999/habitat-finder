@@ -97,3 +97,24 @@ test('spot detail: Log a walk opens the Log tab with that spot picked', async ({
   await expect(page.locator('body')).toHaveAttribute('data-view', 'log');
   await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
 });
+
+test('park closures: an NPWS closed park drops its spot and shows why', async ({ page }) => {
+  await page.route(/park-alerts\.json/, (route) => route.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      checked: '2026-12-20',
+      alerts: [{ id: 'test-closed', park: 'Test Closed Park', category: 'Closed parks', kind: 'park-closed', title: 'Test Closed Park', text: 'Closed for a made-up test fire.', source: { url: 'https://example.org/alert', title: 'Test alert', checked: '2026-12-20' } }]
+    })
+  }));
+  await ready(page, '?data=tests/fixtures/good');
+  const card = page.locator('#tab-tonight .closed-list');
+  await expect(card).toHaveAttribute('data-closed-count', '1');
+  await expect(page.locator('#tab-tonight .spot-list [data-spot-id="test-park-cruise"]')).toHaveCount(0);
+  await card.locator('summary').click();
+  await card.locator('[data-spot-id="test-park-cruise"]').click();
+  const note = page.locator('#tab-spot .closure-note');
+  await expect(note).toHaveAttribute('data-closure', 'closed');
+  await expect(note).toContainText('made-up test fire');
+  await expect(note).toContainText('checked 2026-12-20');
+});

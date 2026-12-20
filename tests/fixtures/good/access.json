@@ -6,22 +6,51 @@
       "name": "Test Open Reserve",
       "landManager": "Test Council",
       "closure": "none",
-      "hours": { "daylightSaving": null, "standard": null },
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
       "nightWalkInLegal": true,
       "roadCruiseLegal": false,
-      "parking": { "rule": "Street parking outside the reserve." },
-      "sources": [{ "url": "https://example.org/fixture", "title": "Test fixture", "checked": "2026-12-19" }]
+      "parking": {
+        "rule": "Street parking outside the reserve."
+      },
+      "sources": [
+        {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "test-closed-park",
       "name": "Test Closed Park",
       "landManager": "Test Parks",
+      "npwsPark": "Test Closed Park",
       "closure": "whole-park",
-      "hours": { "daylightSaving": { "open": "07:00", "close": "20:30" }, "standard": { "open": "07:00", "close": "18:00" } },
+      "hours": {
+        "daylightSaving": {
+          "open": "07:00",
+          "close": "20:30"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      },
       "nightWalkInLegal": false,
       "roadCruiseLegal": true,
-      "parking": { "rule": "Never park inside the gate after close." },
-      "sources": [{ "url": "https://example.org/fixture", "title": "Test fixture", "checked": "2026-12-19" }]
+      "parking": {
+        "rule": "Never park inside the gate after close."
+      },
+      "sources": [
+        {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      ]
     }
   ]
 }
