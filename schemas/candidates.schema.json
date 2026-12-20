@@ -28,7 +28,7 @@
           "required": ["kind", "source"],
           "additionalProperties": false,
           "properties": {
-            "kind": { "enum": ["npws-open-at-night", "public-bushland"] },
+            "kind": { "enum": ["npws-open-at-night", "public-bushland", "public-road"] },
             "park": { "type": "string", "minLength": 1 },
             "accessId": { "$ref": "#/$defs/id" },
             "source": { "$ref": "#/$defs/source" }
@@ -45,6 +45,7 @@
             "source": { "$ref": "#/$defs/source" }
           }
         },
+        "method": { "description": "walk (a track) or cruise (a road to drive slowly). Missing means walk.", "enum": ["walk", "cruise"] },
         "score": { "description": "Habitat-led score from the candidate finder (scripts/candidates), 0 to 10. Habitat counts most; records are support only.", "type": "number", "minimum": 0, "maximum": 10 },
         "habitatMix": {
           "description": "Share of points along the track in each habitat zone, in percent (candidate finder).",

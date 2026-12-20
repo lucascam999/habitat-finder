@@ -12,10 +12,10 @@
 // Each run scans the next ring out from home (config.json) and saves how far
 // it got in state.json, so weekly runs push outward over time.
 //
-// Run: node scripts/candidates/find-candidates.mjs [--ring 0-30] [--dry]
+// Run: node scripts/candidates/find-candidates.mjs [--ring 0-30] [--roads-only] [--dry]
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { km, ringCells, samplePaths, groupTrails, looseEnds, middle, inGeometry, tileOf, habitatMix, score, slug, titleCase, pickSpread } from './lib.mjs';
+import { km, ringCells, samplePaths, groupTrails, looseEnds, middle, inGeometry, tileOf, habitatMix, score, slug, titleCase, pickSpread, sideSamples, roadScore, longestRun } from './lib.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
@@ -57,12 +57,12 @@ async function getJson(url, tries = 4) {
 
 const arcgis = (base, p) => getJson(`${base}?${new URLSearchParams({ f: 'json', outSR: '4326', inSR: '4326', ...p })}`);
 
-async function tracksIn(box) {
+async function tracksIn(box, where = 'functionhierarchy in (8,9)', thin = null) {
   const out = [];
   let offset = 0;
   for (;;) {
     const j = await arcgis(TRANSPORT, {
-      where: 'functionhierarchy in (8,9)', geometry: `${box.west},${box.south},${box.east},${box.north}`,
+      where, ...(thin ? { maxAllowableOffset: String(thin) } : {}), geometry: `${box.west},${box.south},${box.east},${box.north}`,
       geometryType: 'esriGeometryEnvelope', spatialRel: 'esriSpatialRelIntersects',
       outFields: 'roadnamebase,roadnametype,functionhierarchy', returnGeometry: 'true',
       resultOffset: String(offset), resultRecordCount: '1000'
@@ -137,7 +137,8 @@ const excluded = (pt) => cfg.excludeAreas.find((a) => pt.lat >= a.south && pt.la
 console.log(`Scanning ${inner} to ${outer} km from ${cfg.home.name}`);
 const cells = ringCells(cfg.home, inner, outer, cfg.cellKm);
 const segs = [];
-for (const [i, c] of cells.entries()) {
+const doTracks = !args.includes('--roads-only');
+for (const [i, c] of (doTracks ? cells : []).entries()) {
   segs.push(...(await tracksIn(c)));
   if (i % 20 === 0) console.log(`  cells ${i + 1}/${cells.length}, ${segs.length} track pieces`);
 }
@@ -213,14 +214,86 @@ for (const t of trails) {
       'Not checked by a person: access, parking, hours, hazards and cultural sites still to verify'
     ],
     origin: { url: 'https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs', title: 'Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist', checked: today },
-    checked: today
+    checked: today,
+    method: 'walk'
   };
   found.push(rec);
   stats.kept++;
   console.log(`  + ${rec.score} ${name} (${rec.distanceKm} km, ${allTime}/${last90Days})`);
 }
 
-const picked = pickSpread(found, taken, cfg.minKmApart, cfg.maxNewPerRun);
+// Cruise roads (README.md: what makes a road good). Only cells with some bush
+// are fetched, so suburbs cost nothing.
+const GOOD = new Set(['heath-rock', 'wet-forest-gully', 'wetland-creek', 'woodland-ridge']);
+const WET = new Set(['wet-forest-gully', 'wetland-creek']);
+const bushyCells = cells.filter((c) => {
+  let n = 0;
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+    const pt = { lat: c.south + ((i + 0.5) / 5) * (c.north - c.south), lng: c.west + ((j + 0.5) / 5) * (c.east - c.west) };
+    if (GOOD.has(zoneAt(pt)) || onBushland(pt)) n++;
+  }
+  return n >= 5;
+});
+const roadSegs = [];
+for (const c of bushyCells) roadSegs.push(...(await tracksIn(c, 'functionhierarchy in (3,4,5,6,7)', 0.00005)));
+const roads = groupTrails(roadSegs).filter((r) => r.lengthM >= cfg.roads.minKm * 1000);
+console.log(`Roads: ${bushyCells.length} bushy cells, ${roads.length} named roads of ${cfg.roads.minKm} km or more`);
+const cruiseTaken = [...spots.filter((x) => x.route?.kind === 'public-road').map((x) => x.location), ...candFile.candidates.filter((c) => c.method === 'cruise').map((c) => c.location)];
+const rstats = { roads: roads.length, outOfRing: 0, excluded: 0, covered: 0, lowHabitat: 0, closedPark: 0, kept: 0 };
+for (const r of roads) {
+  const sides = sideSamples(r.paths, 200, 80);
+  if (!sides.length) continue;
+  const mid = middle(sides.map((s) => s.centre));
+  const d = km(cfg.home, mid);
+  if (d < inner || d > outer) { rstats.outOfRing++; continue; }
+  if (excluded(mid) || rejectRe.test(r.name)) { rstats.excluded++; continue; }
+  if (cruiseTaken.some((p) => km(p, mid) < cfg.minKmApart) || [...spotRoutes].some((n) => n.includes(r.name.toLowerCase()))) { rstats.covered++; continue; }
+  const both = sides.map((s) => GOOD.has(zoneAt(s.left)) && GOOD.has(zoneAt(s.right)));
+  const bothSidesPct = Math.round((both.filter(Boolean).length / both.length) * 100);
+  const longestKm = Math.round(longestRun(both) * 0.2 * 10) / 10;
+  if (process.env.DEBUG) console.log(`    ${r.name} ${bothSidesPct}% ${longestKm}km`);
+  if (bothSidesPct < cfg.roads.minBothSidesPct || longestKm < cfg.roads.minKm) { rstats.lowHabitat++; continue; }
+  const sideZones = sides.flatMap((s) => [zoneAt(s.left), zoneAt(s.right)]);
+  const wetPct = Math.round((sideZones.filter((z) => WET.has(z)).length / sideZones.length) * 100);
+  const parks = await estatesOn(r.paths);
+  if (parks.some((p) => !openParks.has(p))) { rstats.closedPark++; continue; }
+  const allTime = await inatCount(mid);
+  const last90Days = await inatCount(mid, { d1: since });
+  const roadName = titleCase(`${r.name} ${r.type || ''}`.trim());
+  const location = { lat: Math.round(mid.lat * 1000) / 1000, lng: Math.round(mid.lng * 1000) / 1000, precision: 'area' };
+  found.push({
+    id: `auto-cruise-${slug(roadName)}`,
+    name: `${roadName} cruise (${longestKm} km of bush in a row)`,
+    tier: 'unverified',
+    location,
+    distanceKm: Math.round(d * 10) / 10,
+    tenure: { kind: 'public-road', ...(parks[0] ? { park: parks[0], accessId: openParks.get(parks[0]) } : {}), source: { url: TRANSPORT.replace(/\/query$/, ''), title: `NSW Transport Theme: ${roadName}, a public road`, checked: today } },
+    sightings: {
+      radiusKm: 1, allTime, last90Days,
+      source: { url: `https://www.inaturalist.org/observations?lat=${location.lat}&lng=${location.lng}&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research`, title: 'iNaturalist: research-grade herp records within 1 km', checked: today }
+    },
+    score: roadScore({ bothSidesPct, longestKm, wetPct, allTime, last90Days, quiet: r.fh >= 5 }),
+    habitatMix: habitatMix(sideZones),
+    checks: [
+      `Public road (NSW Transport Theme, ${r.fh >= 5 ? 'local road' : 'regional or park through-road'}), ${(r.lengthM / 1000).toFixed(1)} km`,
+      `Bush on both sides at ${bothSidesPct}% of points, longest unbroken bush stretch ${longestKm} km`,
+      `Creek, gully or soak zones beside the road: ${wetPct}%`,
+      parks.length ? `Runs through ${parks.join(', ')}, open at night per access records` : 'Runs through no NPWS park',
+      'Not checked by a person: safe places to pull over, speed limit, gates and traffic still to verify'
+    ],
+    origin: { url: 'https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/README.md', title: 'Candidate finder (no AI): cruise road rules', checked: today },
+    checked: today,
+    method: 'cruise'
+  });
+  rstats.kept++;
+  console.log(`  + cruise ${found.at(-1).score} ${roadName} (${bothSidesPct}% both sides, ${longestKm} km, ${allTime}/${last90Days})`);
+}
+console.log(JSON.stringify(rstats));
+
+const picked = [
+  ...pickSpread(found.filter((c) => c.method === 'walk'), taken, cfg.minKmApart, cfg.maxNewPerRun),
+  ...pickSpread(found.filter((c) => c.method === 'cruise'), cruiseTaken, cfg.minKmApart, cfg.maxNewPerRun)
+];
 console.log(JSON.stringify(stats), `picked ${picked.length}`);
 if (noRecord.size) console.log('NPWS parks with no access record (add one to use them):', JSON.stringify(Object.fromEntries(noRecord)));
 if (dry) process.exit(0);
@@ -228,5 +301,5 @@ const ids = new Set(candFile.candidates.map((c) => c.id));
 candFile.candidates.push(...picked.filter((c) => !ids.has(c.id)));
 writeFileSync(new URL('data/candidates.json', ROOT), JSON.stringify(candFile, null, 1) + '\n');
 state.scannedKm = Math.max(state.scannedKm, outer);
-state.runs.push({ date: today, ringKm: [inner, outer], ...stats, picked: picked.length, parksNeedingAccessRecords: Object.fromEntries(noRecord) });
+state.runs.push({ date: today, ringKm: [inner, outer], ...stats, roads: rstats, picked: picked.length, parksNeedingAccessRecords: Object.fromEntries(noRecord) });
 writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
