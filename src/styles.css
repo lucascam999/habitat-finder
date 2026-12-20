@@ -551,3 +551,20 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .share-preview .q-top { display: flex; justify-content: space-between; align-items: center; }
 .share-preview img { width: 100%; border-radius: 12px; margin: 8px 0; }
 .share-text { white-space: pre-wrap; font: inherit; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); border-radius: 10px; padding: 8px; }
+
+/* Live sightings feed on the spot page (src/sightings.js). */
+.sd-sightings .sf-list { margin: 6px 0 4px; }
+.sf-row { border-bottom: 1px solid var(--line); }
+.sf-row summary { display: flex; align-items: center; gap: 8px; padding: 8px 0; cursor: pointer; list-style: none; }
+.sf-row summary::-webkit-details-marker { display: none; }
+.sf-row summary::after { content: '\203A'; margin-left: auto; color: var(--muted, #9fb3a6); transition: transform 0.15s; }
+.sf-row[open] summary::after { transform: rotate(90deg); }
+.sf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.sf-row.day .sf-dot { background: var(--accent-2); }
+.sf-text { display: flex; flex-direction: column; min-width: 0; }
+.sf-text small { color: var(--muted, #9fb3a6); }
+.sf-new { font-style: normal; font-size: 0.72rem; margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #24331f; color: var(--accent); }
+.sf-recs { margin: 0 0 8px 16px; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted, #9fb3a6); }
+.sf-recs li { padding: 2px 0; }
+.sf-day-label { color: var(--accent-2); margin-top: 10px; }
+.sd-sightings > a { display: inline-block; margin-top: 6px; }

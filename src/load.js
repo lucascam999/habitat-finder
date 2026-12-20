@@ -38,5 +38,12 @@ export async function loadAll(dir = dataDir()) {
   // When the park alerts feed was last read (top-level "checked"), so the app
   // can say how fresh the closures are, even when there are none.
   const alertsChecked = files['park-alerts']?.checked;
-  return { data: result.data, issues: issues.concat(rest), alertsChecked: typeof alertsChecked === 'string' ? alertsChecked : null };
+  // Same for the daily sightings feed.
+  const sightingsChecked = files.sightings?.checked;
+  return {
+    data: result.data,
+    issues: issues.concat(rest),
+    alertsChecked: typeof alertsChecked === 'string' ? alertsChecked : null,
+    sightingsChecked: typeof sightingsChecked === 'string' ? sightingsChecked : null
+  };
 }

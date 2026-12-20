@@ -1,0 +1,37 @@
+{
+  "$id": "sightings",
+  "title": "Recent sightings near a spot",
+  "description": "The live sightings feed for one spot (id = the spot's id): verifiable, wild iNaturalist herp records within the spot's sightings radius over the last 90 days, newest first. Refreshed daily by scripts/sightings-feed.mjs. Holds no coordinates or place names: records are area activity, never a place to go, and obscured records stay obscured.",
+  "file": { "key": "spots" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "radiusKm", "last90Days", "last7Days", "records", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "radiusKm": { "type": "number", "minimum": 0, "maximum": 3 },
+        "last90Days": { "type": "integer", "minimum": 0 },
+        "last7Days": { "type": "integer", "minimum": 0 },
+        "records": { "type": "array", "items": { "$ref": "#/$defs/obs" } },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "obs": {
+      "type": "object",
+      "required": ["taxonId", "name", "observed", "grade", "obscured", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "taxonId": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "commonName": { "type": "string" },
+        "speciesId": { "$ref": "#/$defs/id" },
+        "observed": { "type": "string", "format": "date" },
+        "time": { "$ref": "#/$defs/time" },
+        "grade": { "enum": ["research", "needs_id"] },
+        "obscured": { "type": "boolean" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}

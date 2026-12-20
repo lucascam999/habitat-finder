@@ -1,0 +1,50 @@
+name: Sightings feed
+
+# Daily, about 5am Sydney: pull the newest wild iNaturalist herp records near
+# every spot into data/sightings.json, refresh each spot's record counts in
+# data/spots.json, test the data, commit and redeploy. Runs with no AI.
+
+on:
+  schedule:
+    - cron: '23 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  sightings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Read iNaturalist
+        run: |
+          node scripts/sightings-feed.mjs
+          node scripts/refresh-sightings.mjs
+      - name: Unit and data tests
+        run: npm run test:unit
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "habitat-finder-sightings"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sightings.json data/spots.json
+          git commit -m "Sightings feed: daily iNaturalist refresh"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy (pushes from this job do not trigger other workflows)
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
