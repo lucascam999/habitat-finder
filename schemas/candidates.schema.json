@@ -45,6 +45,20 @@
             "source": { "$ref": "#/$defs/source" }
           }
         },
+        "score": { "description": "Habitat-led score from the candidate finder (scripts/candidates), 0 to 10. Habitat counts most; records are support only.", "type": "number", "minimum": 0, "maximum": 10 },
+        "habitatMix": {
+          "description": "Share of points along the track in each habitat zone, in percent (candidate finder).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "heath-rock": { "type": "number", "minimum": 0, "maximum": 100 },
+            "wet-forest-gully": { "type": "number", "minimum": 0, "maximum": 100 },
+            "wetland-creek": { "type": "number", "minimum": 0, "maximum": 100 },
+            "woodland-ridge": { "type": "number", "minimum": 0, "maximum": 100 },
+            "none": { "type": "number", "minimum": 0, "maximum": 100 },
+            "unmapped": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
         "checks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
         "origin": { "$ref": "#/$defs/source" },
         "checked": { "type": "string", "format": "date" }

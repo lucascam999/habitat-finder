@@ -1,0 +1,49 @@
+name: Candidate finder
+
+# Weekly, Sunday about 2am Sydney: scan the next ring outward from home for
+# possible spots (named tracks on land open at night, through good habitat,
+# starting at a public road), add the best to data/candidates.json as
+# unverified, test the data, commit and redeploy. Runs with no AI.
+
+on:
+  schedule:
+    - cron: '17 15 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Find candidates in the next ring
+        run: node scripts/candidates/find-candidates.mjs
+      - name: Unit and data tests
+        run: npm run test:unit
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "habitat-finder-candidates"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/candidates.json scripts/candidates/state.json
+          git commit -m "Candidate finder: next ring of unverified spots"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy (pushes from this job do not trigger other workflows)
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -385,7 +385,7 @@
     "lng": 151.207,
     "precision": "area"
    },
-   "distanceKm": 20.0,
+   "distanceKm": 20,
    "tenure": {
     "kind": "npws-open-at-night",
     "park": "Ku-ring-gai Chase National Park",
@@ -674,7 +674,7 @@
     "lng": 151.059,
     "precision": "area"
    },
-   "distanceKm": 29.0,
+   "distanceKm": 29,
    "tenure": {
     "kind": "public-bushland",
     "source": {
@@ -830,6 +830,499 @@
     "checked": "2026-12-19"
    },
    "checked": "2026-12-19"
+  },
+  {
+   "id": "auto-smiths-creek-east-trail-general-san-martin-drive",
+   "name": "Smiths Creek East Trail from General San Martin Drive",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.666,
+    "lng": 151.226,
+    "precision": "area"
+   },
+   "distanceKm": 11.7,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 9,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.226&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.9,
+   "habitatMix": {
+    "wet-forest-gully": 20,
+    "woodland-ridge": 40,
+    "heath-rock": 40
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.9 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (General San Martin Drive)",
+    "Habitat along the track: wet-forest-gully 20%, woodland-ridge 40%, heath-rock 40%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-showground-trail-unnamed-road",
+   "name": "Showground Trail from unnamed road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.704,
+    "lng": 151.189,
+    "precision": "area"
+   },
+   "distanceKm": 6.8,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 169,
+    "last90Days": 14,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.704&lng=151.189&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.7,
+   "habitatMix": {
+    "none": 15,
+    "woodland-ridge": 55,
+    "wet-forest-gully": 30
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 3.4 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (unnamed road)",
+    "Habitat along the track: none 15%, woodland-ridge 55%, wet-forest-gully 30%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-benowie-walking-track-glenview-road",
+   "name": "Benowie Walking Track from Glenview Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.637,
+    "lng": 151.119,
+    "precision": "area"
+   },
+   "distanceKm": 9.1,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Berowra Valley National Park",
+    "accessId": "berowra-valley-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Berowra Valley National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 56,
+    "last90Days": 10,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.637&lng=151.119&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.6,
+   "habitatMix": {
+    "woodland-ridge": 40,
+    "wet-forest-gully": 35,
+    "none": 18,
+    "wetland-creek": 6
+   },
+   "checks": [
+    "Track in the NSW road network (fire trail), 10.8 km",
+    "In Berowra Valley National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Glenview Road)",
+    "Habitat along the track: woodland-ridge 40%, wet-forest-gully 35%, none 18%, wetland-creek 6%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-gundah-ridge-track-beaumont-road",
+   "name": "Gundah Ridge Track from Beaumont Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.627,
+    "lng": 151.125,
+    "precision": "area"
+   },
+   "distanceKm": 10.2,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Berowra Valley National Park",
+    "accessId": "berowra-valley-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Berowra Valley National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 54,
+    "last90Days": 7,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=151.125&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.6,
+   "habitatMix": {
+    "wet-forest-gully": 10,
+    "woodland-ridge": 90
+   },
+   "checks": [
+    "Track in the NSW road network (path), 1.8 km",
+    "In Berowra Valley National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Beaumont Road)",
+    "Habitat along the track: wet-forest-gully 10%, woodland-ridge 90%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-benowie-walking-track-galston-road",
+   "name": "Benowie Walking Track from Galston Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.649,
+    "lng": 151.096,
+    "precision": "area"
+   },
+   "distanceKm": 7.9,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Berowra Valley National Park",
+    "accessId": "berowra-valley-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Berowra Valley National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 50,
+    "last90Days": 4,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.649&lng=151.096&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.3,
+   "habitatMix": {
+    "none": 24,
+    "woodland-ridge": 35,
+    "wet-forest-gully": 33,
+    "wetland-creek": 8
+   },
+   "checks": [
+    "Track in the NSW road network (fire trail), 13.4 km",
+    "In Berowra Valley National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Galston Road)",
+    "Habitat along the track: none 24%, woodland-ridge 35%, wet-forest-gully 33%, wetland-creek 8%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-terrey-hills-trail-terrey-hills-trail",
+   "name": "Terrey Hills Trail",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.679,
+    "lng": 151.237,
+    "precision": "area"
+   },
+   "distanceKm": 11.9,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 25,
+    "last90Days": 3,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.679&lng=151.237&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.1,
+   "habitatMix": {
+    "wet-forest-gully": 44,
+    "woodland-ridge": 28,
+    "none": 28
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 3.2 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Terrey Hills Trail)",
+    "Habitat along the track: wet-forest-gully 44%, woodland-ridge 28%, none 28%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-deadmans-trail-depot-road",
+   "name": "Deadmans Trail from Depot Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.676,
+    "lng": 151.123,
+    "precision": "area"
+   },
+   "distanceKm": 4.7,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 56,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.676&lng=151.123&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 6.1,
+   "habitatMix": {
+    "woodland-ridge": 100
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.7 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Depot Road)",
+    "Habitat along the track: woodland-ridge 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-murrua-side-trail-kirkpatrick-street",
+   "name": "Murrua Side Trail from Kirkpatrick Street",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.689,
+    "lng": 151.143,
+    "precision": "area"
+   },
+   "distanceKm": 4.1,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 73,
+    "last90Days": 14,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.689&lng=151.143&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 5.7,
+   "habitatMix": {
+    "none": 13,
+    "woodland-ridge": 88
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 1.2 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Kirkpatrick Street)",
+    "Habitat along the track: none 13%, woodland-ridge 88%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-cooper-park-cliff-walk-bellevue-road",
+   "name": "Cooper Park Cliff Walk from Bellevue Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.887,
+    "lng": 151.255,
+    "precision": "area"
+   },
+   "distanceKm": 22.6,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 100,
+    "last90Days": 9,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.887&lng=151.255&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 5.3,
+   "habitatMix": {
+    "none": 38,
+    "woodland-ridge": 38,
+    "wet-forest-gully": 25
+   },
+   "checks": [
+    "Walk in the NSW road network (path), 0.8 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (Bellevue Road)",
+    "Habitat along the track: none 38%, woodland-ridge 38%, wet-forest-gully 25%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-cumbora-trail-cumbora-circuit",
+   "name": "Cumbora Trail from Cumbora Circuit",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.623,
+    "lng": 151.141,
+    "precision": "area"
+   },
+   "distanceKm": 10.9,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Berowra Valley National Park",
+    "accessId": "berowra-valley-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Berowra Valley National Park",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 61,
+    "last90Days": 4,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.623&lng=151.141&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 3.1,
+   "habitatMix": {
+    "none": 60,
+    "woodland-ridge": 40
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.8 km",
+    "In Berowra Valley National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Cumbora Circuit)",
+    "Habitat along the track: none 60%, woodland-ridge 40%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20"
   }
  ]
 }

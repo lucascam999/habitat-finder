@@ -1,0 +1,19 @@
+{
+ "about": "Settings for the candidate finder (find-candidates.mjs). Each run scans the next ring outward from home, stepKm wide, until maxKm.",
+ "home": { "lat": -33.7186, "lng": 151.117, "name": "Wahroonga" },
+ "stepKm": 10,
+ "firstRingKm": 30,
+ "maxKm": 200,
+ "cellKm": 4,
+ "minTrailM": 600,
+ "minHabitat": 0.35,
+ "minKmApart": 1.2,
+ "maxNewPerRun": 40,
+ "excludeAreas": [
+  { "name": "West Head, beyond the vehicle gate", "south": -33.655, "west": 151.24, "north": -33.55, "east": 151.35, "reason": "Gate shuts at night: only dusk walks Lucas approved, which need a person to check (kcnp-west-head)." }
+ ],
+ "rejectNames": [
+  "LORNA PASS", "BELLAMY", "ZIG ZAG", "ELOUERA", "BIBBENLUKE", "DUCKPONDS RIDGE", "RED HANDS", "RESOLUTE", "BASIN", "MACKEREL", "AARON", "ENGRAVING"
+ ],
+ "rejectWhy": "Names held or rejected after a person checked them (spot-candidates.md in project memory), or tracks that centre on Aboriginal cultural sites."
+}
