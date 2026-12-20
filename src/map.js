@@ -65,6 +65,30 @@ function cssVar(name, fallback) {
   return v || fallback;
 }
 
+// Mix a hex colour 35% toward white.
+function lighten(hex) {
+  const n = parseInt(String(hex).replace('#', '').trim(), 16);
+  if (Number.isNaN(n)) return hex;
+  const mix = (c) => Math.round(c + (255 - c) * 0.35);
+  return `rgb(${mix((n >> 16) & 255)}, ${mix((n >> 8) & 255)}, ${mix(n & 255)})`;
+}
+
+// Point in a GeoJSON Polygon or MultiPolygon (even-odd rule, holes included).
+export function containsPoint(geom, x, y) {
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+  return polys.some((rings) => {
+    let inside = false;
+    for (const ring of rings) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+    }
+    return inside;
+  });
+}
+
 async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
@@ -142,9 +166,10 @@ export function mountMap(el, options = {}) {
   setBasemap(options.basemap || 'dark');
 
   const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
-  const isSwamp = (f) => f.properties.c !== undefined && SWAMP_COMMUNITY.test(index?.communities?.[f.properties.c] || '');
-  const zoneStyle = (f) => (isSwamp(f)
-    ? { stroke: true, color: SWAMP_COLOUR, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 }
+  // Zone tiles hold one joined shape per zone (Lucas, 20 Dec: no breaks inside the
+  // same woodland), plus outline-only swamp and soak shapes ({ s: 1 }).
+  const zoneStyle = (f) => (f.properties.s
+    ? { stroke: true, color: SWAMP_COLOUR, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: false }
     : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
@@ -158,22 +183,47 @@ export function mountMap(el, options = {}) {
   let index = null;
   let selected = null;
 
-  zones.on('click', (e) => {
+  // Community names live in a second, per-community copy of each tile, fetched
+  // only when a zone is tapped.
+  const communityTiles = new Map();
+  async function communityAt(tile, latlng) {
+    if (!communityTiles.has(tile)) communityTiles.set(tile, fetchJson(`${habitatDir}/communities/${tile}.json`).catch(() => null));
+    const fc = await communityTiles.get(tile);
+    const f = fc?.features.find((ft) => containsPoint(ft.geometry, latlng.lng, latlng.lat));
+    return f ? index?.communities?.[f.properties.c] ?? null : null;
+  }
+
+  // A tapped zone lights up as one shape across tiles: a brighter fill, no outline,
+  // so tile edges never show as lines.
+  let selectedGroup = null;
+  const selectedStyle = (f) => ({ stroke: false, fill: true, fillColor: lighten(zoneColour[f.properties.z]), fillOpacity: 1 });
+  function restyle(l) {
+    if (!l.feature) return;
+    l.setStyle(l.feature.properties.g !== undefined && l.feature.properties.g === selectedGroup ? selectedStyle(l.feature) : zoneStyle(l.feature));
+  }
+  function select(group) {
+    selectedGroup = group ?? null;
+    zones.eachLayer((tile) => tile.eachLayer(restyle));
+  }
+
+  zones.on('click', async (e) => {
     L.DomEvent.stopPropagation(e);
-    if (selected) selected.setStyle(zoneStyle(selected.feature));
-    selected = e.layer;
-    selected.setStyle({ fillOpacity: 1, stroke: true, color: cssVar('--text', '#e6eee8'), weight: 1.2, opacity: 0.8 });
-    const p = e.layer.feature.properties;
+    const layer = e.layer;
+    select(layer.feature.properties.g);
+    selected = layer;
+    const p = layer.feature.properties;
+    const name = await communityAt(layer.hfTile, e.latlng);
+    if (selected !== layer) return;
     onZoneTap({
       zone: p.z,
       zoneLabel: ZONES[p.z],
-      community: index?.communities?.[p.c] ?? 'Unnamed vegetation community',
-      swamp: isSwamp(e.layer.feature),
+      community: name ?? 'Mixed vegetation communities',
+      swamp: SWAMP_COMMUNITY.test(name || ''),
       latlng: e.latlng
     });
   });
   map.on('click', () => {
-    if (selected) selected.setStyle(zoneStyle(selected.feature));
+    select(null);
     selected = null;
     onZoneTap(null);
   });
@@ -201,7 +251,13 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await fetchJson(`${habitatDir}/zones/${k}.json`), { style: zoneStyle });
+        const layer = L.geoJSON(await fetchJson(`${habitatDir}/zones/${k}.json`), {
+          style: (f) => (selectedGroup !== null && f.properties.g === selectedGroup ? selectedStyle(f) : zoneStyle(f)),
+          onEachFeature: (f, l) => {
+            l.hfTile = k;
+            if (f.properties.s) l.options.interactive = false;
+          }
+        });
         if (loaded.get(k) !== 'loading') return;
         loaded.set(k, layer);
         zones.addLayer(layer);

@@ -23,7 +23,7 @@ tree = STRtree(private)
 M2 = 1 / (111320 * 0.83 * 110574)  # one square metre in square degrees near Sydney
 bad = 0
 n = 0
-for p in sorted(glob.glob(os.path.join(BUILT, 'zones', '*.json'))) + [os.path.join(BUILT, 'bushland.json')]:
+for p in sorted(glob.glob(os.path.join(BUILT, 'zones', '*.json')) + glob.glob(os.path.join(BUILT, 'communities', '*.json'))) + [os.path.join(BUILT, 'bushland.json')]:
     for f in json.load(open(p))['features']:
         n += 1
         g = shapely.make_valid(shape(f['geometry']))
