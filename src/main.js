@@ -242,8 +242,9 @@ function drawTonight() {
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
     ...(scored ? [sortBar] : []),
-    ...(cruise ? [cruise] : []),
+    el('h3', { class: 'q-section' }, currentFilter.mode === 'cruise' ? 'Cruise spots' : 'Walks'),
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
+    ...(cruise ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : [])
   );
@@ -271,10 +272,12 @@ async function drawPlanner() {
   const root = plannerRoot;
   const data = plannerData;
   if (!root || !data) return;
-  const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
-  const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
+  // Every verified spot that is open (Lucas, 20 Dec), not only the map's top few.
+  const origin = currentFilter.origin || HOME;
+  const spots = data.spots.filter((s) => !isClosed(s.id));
+  const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
   const shutN = data.spots.filter((s) => isClosed(s.id)).length;
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for the ${spots.length} spots on your map. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for all ${spots.length} verified spots. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
@@ -493,11 +496,21 @@ function cruiseLoopCard(data) {
     cruiseScoring = true;
     scorer.scoreAll(missing).then(() => drawTonight(), (err) => console.warn('[habitat-finder] cruise scores', err.message));
   }
-  return cruiseCard(origin, roads, (loop) => {
+  const card = cruiseCard(origin, roads, (loop) => {
     showTab('map');
     clearCruise?.();
     if (mapCtl?.map) clearCruise = showLoop(mapCtl.map, origin, loop, () => { clearCruise = null; });
   });
+  if (!card) return null;
+  // A couple of the best roads on their own, each with its score (Lucas, 20 Dec).
+  const rows = roads.slice(0, 3).map((r) => {
+    const km = Math.round(kmBetween(origin, r.spot.location) * 10) / 10;
+    const site = scorer ? scorer.site(r.spot.id, km) : null;
+    return el('li', { class: 'row', 'data-spot-id': r.spot.id },
+      el('div', { class: 'q-top' }, el('span', { class: 'name' }, r.spot.name, el('small', { class: 'q-km' }, `${km} km`)),
+        site ? el('b', { class: 'q-pct' }, site.ten.toFixed(1), el('small', {}, '/10')) : el('span', {}, '')));
+  });
+  return el('section', { class: 'tonight-cruise' }, el('h3', { class: 'q-section' }, 'Road cruising'), card, el('ul', { class: 'spot-list' }, ...rows));
 }
 const isClosed = (id) => closures.get(id)?.status === 'closed';
 
