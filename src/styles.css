@@ -501,3 +501,10 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-day.lo .r { color: #e9a38f; }
 .plan-veto { font-size: 0.78rem; color: #e9a38f; margin: 6px 0 2px; line-height: 1.4; }
 .plan-spots.if-calm .q-pct { color: var(--muted); }
+
+/* Rock map (NSW Seamless Geology) */
+.zone-card .rock-line { font-size: 0.76rem; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.rock-key { margin-top: 8px; }
+.rock-key[hidden] { display: none; }
+.rock-key .label { margin-bottom: 2px; }
+.sd-rock-notes { margin: 4px 0 2px 18px; padding: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }

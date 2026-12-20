@@ -88,6 +88,9 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await expect(page.locator('#map .hf-route')).toHaveCount(5);
   await detail.locator('[data-route="best-habitat"]').click();
   await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'best-habitat');
+  // Rock underfoot from the rock map: Darri Track runs on Hawkesbury Sandstone.
+  await expect(detail.locator('.sd-rock')).toHaveAttribute('data-rock', 'ready');
+  await expect(detail.locator('.sd-rock')).toContainText('Hawkesbury Sandstone');
 });
 
 test('spot detail: Log a walk opens the Log tab with that spot picked', async ({ page }) => {

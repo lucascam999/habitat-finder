@@ -1,6 +1,7 @@
 import { loadAll, dataDir } from './load.js';
 import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
+import { ROCK_COLOURS } from './rock.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
@@ -72,6 +73,16 @@ function suitsText(zone) {
     const groups = Object.entries(zone.potential).filter(([, v]) => v.likelihood === lv).map(([g]) => GROUP_WORDS[g] || g);
     return groups.length ? `${lv[0].toUpperCase()}${lv.slice(1)}: ${groups.join(', ')}` : '';
   }).filter(Boolean).join('. ');
+}
+function rockType(data, id) {
+  return (data['rock-types'] || []).find((r) => r.id === id) || null;
+}
+const GROUP_NAMES = { frogs: 'Frogs', snakes: 'Night snakes', geckos: 'Geckos', dusk: 'Dusk reptiles' };
+// What the research says a rock type means for herps, one line per note.
+function rockNotes(r) {
+  if (!r) return [];
+  if (!r.herps.length) return [el('small', { class: 'why' }, 'No herp research found tied to this rock type yet. Go by the habitat zone.')];
+  return r.herps.map((h) => el('small', { class: 'why' }, `${GROUP_NAMES[h.group] || h.group}: ${h.text}${h.judgementCall ? ' (judgement call)' : ''}`));
 }
 const SWAMP_TEXT = 'Hanging swamp or soak: potential Giant Burrowing Frog breeding seep.';
 
@@ -364,6 +375,7 @@ function openSpot(id, optionId, fit = true) {
     route,
     access: appData.access.find((a) => a.id === spot.accessId),
     speciesById: species,
+    rockTypes: appData['rock-types'] || [],
     scoreView: view,
     site: row ? scorer.site(id, picked.find((p) => p.spot.id === id)?.km ?? null) : null,
     selected,
@@ -706,6 +718,20 @@ function showZone(info, data) {
     return;
   }
   const near = mapCtl?.nearestSpot(info.latlng);
+  const rock = rockType(data, info.rock);
+  if (!info.zone) {
+    // Rock map on: name the rock under the tap and what it means for herps.
+    const close = el('button', { type: 'button', class: 'link', 'aria-label': 'Close rock' }, '\u2715');
+    close.addEventListener('click', () => showZone(null, data));
+    box.replaceChildren(el('div', { class: 'spot-card zone-card rock-card' },
+      el('span', { class: 'body' },
+        el('span', { class: 'label' }, 'Rock type'),
+        el('b', { class: 'name' }, el('i', { class: 'sw', style: `background: ${ROCK_COLOURS[info.rock]}` }), rock?.name || info.rock),
+        rock ? el('span', { class: 'community' }, rock.ground) : '',
+        ...rockNotes(rock)),
+      close));
+    return;
+  }
   const close = el('button', { type: 'button', class: 'link', 'aria-label': 'Close zone' }, '\u2715');
   close.addEventListener('click', () => showZone(null, data));
   box.replaceChildren(el('div', { class: 'spot-card zone-card' },
@@ -714,6 +740,7 @@ function showZone(info, data) {
       el('b', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
       el('span', { class: 'community' }, info.community),
       info.swamp ? el('span', { class: 'swamp-note' }, SWAMP_TEXT) : '',
+      rock ? el('span', { class: 'rock-line' }, el('i', { class: 'sw', style: `background: ${ROCK_COLOURS[info.rock]}` }), `On ${rock.name}`) : '',
       el('span', { class: 'suits' }, suitsText(zoneResearch(data, info.zone))),
       ...Object.values(zoneResearch(data, info.zone)?.potential || {})
         .filter((v) => v.likelihood === 'likely').map((v) => el('small', { class: 'why' }, v.why)),
@@ -746,12 +773,17 @@ const RENDERERS = {
     }
     legend.append(el('span', { class: 'zone-key swamp' }, el('i', { class: 'swamp-sw' }),
       el('span', {}, el('b', {}, 'Swamp and soak hotspot'), el('small', {}, 'Dashed outline. ' + SWAMP_TEXT.replace('Hanging swamp or soak: p', 'P')))));
+    const rockKey = el('div', { class: 'legend rock-key', hidden: '' }, el('div', { class: 'label' }, 'Rock type (NSW Seamless Geology)'));
+    for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
+      rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));
+    }
     const bases = el('div', { class: 'seg', role: 'group', 'aria-label': 'Basemap' });
     for (const [key, b] of Object.entries(BASEMAPS)) {
       const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
       btn.addEventListener('click', () => {
         pressOne(bases, btn);
         mapCtl?.setBasemap(key);
+        rockKey.hidden = !b.rock;
       });
       bases.append(btn);
     }
@@ -767,7 +799,7 @@ const RENDERERS = {
     const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' },
       el('div', { class: 'label' }, 'Habitat zones'), legend,
       el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'),
-      el('div', { class: 'label' }, 'Basemap'), bases);
+      el('div', { class: 'label' }, 'Basemap'), bases, rockKey);
     layersBtn.addEventListener('click', () => {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));

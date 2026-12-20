@@ -2,6 +2,7 @@
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
+import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates } from './spot-filter.js';
 
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
@@ -33,6 +34,13 @@ export const BASEMAPS = {
     label: 'Topo',
     url: 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/{z}/{y}/{x}',
     options: { maxZoom: 19, maxNativeZoom: 16, attribution: '&copy; Spatial Services NSW' }
+  },
+  // Dark map with rock type under the habitat zones (NSW Seamless Geology).
+  rock: {
+    label: 'Rock',
+    rock: true,
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    options: { maxZoom: 19, className: 'hf-dark-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, geology &copy; Geological Survey of NSW' }
   },
   satellite: {
     label: 'Satellite',
@@ -71,22 +79,6 @@ function lighten(hex) {
   if (Number.isNaN(n)) return hex;
   const mix = (c) => Math.round(c + (255 - c) * 0.35);
   return `rgb(${mix((n >> 16) & 255)}, ${mix((n >> 8) & 255)}, ${mix(n & 255)})`;
-}
-
-// Point in a GeoJSON Polygon or MultiPolygon (even-odd rule, holes included).
-export function containsPoint(geom, x, y) {
-  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
-  return polys.some((rings) => {
-    let inside = false;
-    for (const ring of rings) {
-      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-        const [xi, yi] = ring[i];
-        const [xj, yj] = ring[j];
-        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-      }
-    }
-    return inside;
-  });
 }
 
 async function fetchJson(url) {
@@ -143,6 +135,7 @@ export function mountMap(el, options = {}) {
     spots = [],
     unverified = [],
     habitatDir = 'data/habitat',
+    geologyUrl = 'data/geology/rock.json',
     onZoneTap = () => {},
     onSpotTap = () => {},
     onPicked = () => {},
@@ -162,7 +155,31 @@ export function mountMap(el, options = {}) {
     base = L.tileLayer(b.url, b.options).addTo(map);
     base.bringToBack();
     el.dataset.basemap = BASEMAPS[key] ? key : 'dark';
+    rockOn = Boolean(b.rock);
+    if (layersReady) updateLayers();
+    if (rockOn) {
+      loadRock(geologyUrl).then((fc) => {
+        if (!fc || !rockOn) return;
+        if (!rockLayer.getLayers().length) rockLayer.addData(fc);
+        rockLayer.addTo(map);
+        el.dataset.rock = 'on';
+      });
+    } else {
+      rockLayer.remove();
+      delete el.dataset.rock;
+    }
   }
+  // Rock map (Lucas picked style A, 20 Dec 2026): picking Rock hides the habitat
+  // zones and colours the map by rock type. Tap anywhere to name the rock.
+  let rockOn = false;
+  let layersReady = false;
+  map.createPane('hf-rock').style.zIndex = 350;
+  const rockLayer = L.geoJSON(null, {
+    pane: 'hf-rock',
+    renderer: L.canvas({ pane: 'hf-rock' }),
+    interactive: false,
+    style: (f) => ({ stroke: true, color: '#0e1411', weight: 0.6, opacity: 0.6, fill: true, fillColor: ROCK_COLOURS[f.properties.rock], fillOpacity: 0.78 })
+  });
   setBasemap(options.basemap || 'dark');
 
   const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
@@ -212,20 +229,24 @@ export function mountMap(el, options = {}) {
     select(layer.feature.properties.g);
     selected = layer;
     const p = layer.feature.properties;
-    const name = await communityAt(layer.hfTile, e.latlng);
+    const [name, rocks] = await Promise.all([communityAt(layer.hfTile, e.latlng), loadRock(geologyUrl)]);
     if (selected !== layer) return;
     onZoneTap({
       zone: p.z,
       zoneLabel: ZONES[p.z],
       community: name ?? 'Mixed vegetation communities',
       swamp: SWAMP_COMMUNITY.test(name || ''),
+      rock: rockAt(rocks, e.latlng.lng, e.latlng.lat),
       latlng: e.latlng
     });
   });
-  map.on('click', () => {
+  map.on('click', async (e) => {
     select(null);
     selected = null;
-    onZoneTap(null);
+    // With the Rock map on, a tap off the habitat names the rock there.
+    const rock = rockOn ? rockAt(await loadRock(geologyUrl), e.latlng.lng, e.latlng.lat) : null;
+    if (selected) return;
+    onZoneTap(rock ? { zone: null, rock, latlng: e.latlng } : null);
   });
 
   function visibleTiles(pad = 0) {
@@ -287,6 +308,14 @@ export function mountMap(el, options = {}) {
     el.dataset.zoneMode = zoomedIn ? 'zones' : 'bushland';
     if (zoomedIn) unverifiedLayer.addTo(map); else unverifiedLayer.remove();
     el.dataset.unverifiedShown = String(zoomedIn);
+    if (rockOn) {
+      if (selected) onZoneTap(null);
+      select(null);
+      selected = null;
+      zones.remove();
+      bushland.remove();
+      return;
+    }
     if (zoomedIn) {
       bushland.remove();
       zones.addTo(map);

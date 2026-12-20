@@ -6,6 +6,8 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
+
 export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8', habitat: '#d59cf0' };
 export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby', habitat: 'Herping route' };
 const PICK_ORDER = ['habitat', 'short', 'main', 'long', 'flat'];
@@ -337,6 +339,36 @@ export function renderSpotDetail(root, ctx) {
         el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} dusk` : ''}`)),
       list));
   }
+  // Rock underfoot along the chosen route (or at the spot), from NSW Seamless
+  // Geology, with what the research says each rock means for herps.
+  const rockBox = el('div', { class: 'card sd-section sd-rock', 'data-rock': 'loading' },
+    el('div', { class: 'label' }, 'Rock underfoot'),
+    el('div', { class: 'meta' }, 'Loading the rock map...'));
+  parts.push(rockBox);
+  const points = o?.path?.length ? o.path : [[spot.location.lat, spot.location.lng]];
+  loadRock().then((fc) => {
+    const mix = rockMix(fc, points);
+    rockBox.dataset.rock = mix.length ? 'ready' : 'none';
+    if (!mix.length) {
+      rockBox.lastChild.textContent = 'No rock type mapped here.';
+      return;
+    }
+    const rows = mix.map((m) => {
+      const r = (ctx.rockTypes || []).find((x) => x.id === m.rock);
+      const notes = (r?.herps || []).map((h) => el('li', {}, `${h.text}${h.judgementCall ? ' (judgement call)' : ''}`));
+      return el('details', { class: 'sd-zone' },
+        el('summary', {},
+          el('i', { class: 'sw', style: `background: ${ROCK_COLOURS[m.rock]}` }),
+          el('span', { class: 'name' }, r?.name || m.rock),
+          el('span', { class: 'meta' }, `${Math.round(m.share * 100)}%`)),
+        el('div', { class: 'meta' }, r?.ground || ''),
+        notes.length ? el('ul', { class: 'sd-rock-notes' }, ...notes) : el('div', { class: 'meta' }, 'No herp research found tied to this rock type yet.'));
+    });
+    rockBox.replaceChildren(el('div', { class: 'label' }, 'Rock underfoot'),
+      el('div', { class: 'meta' }, points.length > 1 ? 'Share of the route on each rock type. Potential, never a guarantee.' : 'Rock at the spot. Potential, never a guarantee.'),
+      el('div', { class: 'sd-zones' }, ...rows));
+  });
+
   parts.push(el('div', { class: 'card sd-section' },
     el('div', { class: 'label' }, 'Species by zone'),
     el('div', { class: 'meta' }, 'Potential, never a guarantee.'),
