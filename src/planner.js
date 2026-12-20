@@ -2,6 +2,8 @@
 // same engine as Tonight. Pure functions here; drawing lives in main.js.
 // Layout chosen 20 Dec: a day strip on top with the best outings underneath.
 
+import { findChance } from './scoring/model.js';
+
 const GROUPS = ['snakes', 'frogs', 'geckos', 'dusk'];
 
 const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
@@ -28,17 +30,41 @@ export function metricValue(row, metric, siteFor) {
 }
 
 /**
+ * The same night as if no safety veto applied (gusts, storm, heavy rain).
+ * Lets the Planner say "if the wind drops, this is what it would be": vetoes
+ * days ahead rest on forecasts that often change.
+ */
+export function withoutVeto(score) {
+  if (!score.vetoes?.length) return score;
+  const groups = {};
+  for (const [id, g] of Object.entries(score.groups)) {
+    const species = g.species.map((s) => ({ ...s, today: findChance(s.presence, s.p2, s.season * s.weather, score.hours) }));
+    groups[id] = { ...g, species, today: anyOf(species.map((s) => s.today)), expected: species.reduce((a, s) => a + s.today, 0) };
+  }
+  const night = ['frogs', 'snakes', 'geckos'].filter((id) => groups[id]).flatMap((id) => groups[id].species);
+  return { ...score, groups, vetoes: [], today: anyOf(night.map((s) => s.today)), expected: night.reduce((a, s) => a + s.today, 0) };
+}
+
+/**
  * One entry per date: every spot ranked for that night, best first.
  * @returns {{ date: string, ranked: {row, value, label}[], best: object|null }[]}
  */
 export function planDays(rows, dates, metric, siteFor) {
   return dates.map((date) => {
-    const ranked = rows
-      .filter((r) => r.date === date)
+    const night = rows.filter((r) => r.date === date);
+    const ranked = night
       .map((row) => ({ row, ...metricValue(row, metric, siteFor) }))
       .filter((x) => x.value > 0)
       .sort((a, b) => b.value - a.value);
-    return { date, ranked, best: ranked[0] || null };
+    // A vetoed night scores 0. Keep what it would be if the forecast eases,
+    // greyed, so a windy forecast days out does not hide a good night.
+    const vetoes = [...new Map(night.flatMap((r) => r.score.vetoes || []).map((v) => [v.id, v])).values()];
+    const ifCalm = ranked.length || !vetoes.length ? [] : night
+      .map((r) => ({ row: { ...r, score: withoutVeto(r.score) } }))
+      .map((x) => ({ ...x, ...metricValue(x.row, metric, siteFor) }))
+      .filter((x) => x.value > 0)
+      .sort((a, b) => b.value - a.value);
+    return { date, ranked, best: ranked[0] || null, vetoes, ifCalm };
   });
 }
 

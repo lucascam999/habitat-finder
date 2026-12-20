@@ -98,7 +98,10 @@ export function siteScore(score, { spot, speciesById, profiles, km = null }) {
   const place = 1 - Math.exp(-placeI / SCALE);
   const { drive, hours } = searchHours(km, spot?.difficulty?.level);
   const trip = hours / TRIP.maxSearchHours;
-  const value = (PARTS.tonight * tonight + PARTS.place * place) * (PARTS.tripFloor + (1 - PARTS.tripFloor) * trip);
+  // A safety veto (gusts, storm, heavy rain) makes it a no-go night: 0, not
+  // a score carried by the spot's potential alone.
+  const vetoed = score.vetoes?.length > 0;
+  const value = vetoed ? 0 : (PARTS.tonight * tonight + PARTS.place * place) * (PARTS.tripFloor + (1 - PARTS.tripFloor) * trip);
   const recent = Object.values(score.groups).flatMap((g) => g.species).filter((s) => s.presenceBasis === 'recent-record').length;
   return {
     ten: Math.floor(value * 100 + 1e-9) / 10,
@@ -108,6 +111,7 @@ export function siteScore(score, { spot, speciesById, profiles, km = null }) {
     top: parts.slice(0, 3),
     hours: Math.round(hours * 10) / 10,
     drive: Math.round(drive * 10) / 10,
-    recent
+    recent,
+    vetoed
   };
 }

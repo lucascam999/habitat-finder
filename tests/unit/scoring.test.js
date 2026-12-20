@@ -298,4 +298,5 @@ test('site score: rare species, diversity and snakes count; one common species c
   assert.ok(searchHours(0, 'hard').hours < searchHours(0, 'easy').hours);
   assert.equal(siteScore(mk({}), opts).value, 0, 'no chance, no score');
   assert.ok(siteScore(mk({ snakes: [sp('snake', 1)] }), opts).ten < 10, '10 is out of reach for one species');
+  assert.equal(siteScore({ ...mk({ snakes: [sp('snake', 0, 0.3)] }), vetoes: [{ id: 'gust-veto' }] }, opts).value, 0, 'a vetoed night scores 0');
 });

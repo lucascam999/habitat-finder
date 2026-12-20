@@ -28,3 +28,15 @@ test('weather line is short and plain', () => {
   assert.equal(weatherLine({ tempWindow: 25.6, rhWindow: 85, rainDuring: 1.2, rain72: 14, gustMax: 20 }), '26 C, humid, rain 1.2 mm/h, 14 mm in 3 days');
   assert.equal(weatherLine(null), 'No forecast');
 });
+
+test('a vetoed night scores 0 but keeps what it would be if the forecast eases', async () => {
+  const { withoutVeto } = await import('../../src/planner.js');
+  const sp = { speciesId: 'test-frog', presence: 0.9, p2: 0.5, season: 1, weather: 0.8, today: 0 };
+  const vetoed = { spot: { id: 'a' }, date: 'd1', score: { hours: 2, vetoes: [{ id: 'gust-veto', label: 'Gusts over 40 km/h' }], groups: { frogs: { today: 0, species: [sp] } } } };
+  const days = planDays([vetoed], ['d1'], 'frogs', siteFor);
+  assert.equal(days[0].best, null);
+  assert.equal(days[0].vetoes[0].id, 'gust-veto');
+  assert.ok(days[0].ifCalm[0].value > 0.3, 'the calm-night value is kept');
+  assert.ok(withoutVeto(vetoed.score).groups.frogs.today > 0.3);
+  assert.deepEqual(bestOutings(days), [], 'a vetoed night is never a best outing');
+});

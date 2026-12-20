@@ -240,6 +240,8 @@ let planMetric = 'all';
 let planDay = null;
 let planToken = 0;
 
+const vetoWord = (v) => (/gust/i.test(v.id) ? 'gusty' : /storm/i.test(v.id) ? 'storms' : /flood|rain/i.test(v.id) ? 'heavy rain' : 'unsafe');
+
 const PLAN_CHIPS = [['all', 'Everything'], ['snakes', 'Snakes'], ['frogs', 'Frogs'], ['geckos', 'Geckos'], ['dusk', 'Dusk']];
 
 function planSpecies(data, spots) {
@@ -295,17 +297,18 @@ async function drawPlanner() {
     const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}${!d.best ? ' lo' : ''}`, 'data-date': d.date, role: 'listitem' },
       el('b', {}, lab.day), el('span', {}, lab.num),
       el('span', { class: 't' }, w?.tempWindow != null ? `${Math.round(w.tempWindow)}\u00b0` : ''),
-      el('span', { class: 'r' }, !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
-      el('span', { class: 'sc' }, d.best ? d.best.label : '0'));
+      el('span', { class: 'r' }, d.vetoes.length && !d.best ? vetoWord(d.vetoes[0]) : !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
+      el('span', { class: 'sc' }, d.best ? d.best.label : d.ifCalm[0] ? d.ifCalm[0].label : '0'));
     b.addEventListener('click', () => { planDay = d.date; drawPlanner(); });
     strip.append(b);
   }
 
   // The chosen day.
   const day = days.find((d) => d.date === planDay);
+  const shown = day.best ? day.ranked : day.ifCalm;
   const dl = dayLabel(planDay, scorer.date);
   const list = el('ul', { class: 'spot-list plan-spots' });
-  for (const x of day.ranked.slice(0, 5)) {
+  for (const x of shown.slice(0, 5)) {
     const g = x.row.score.groups;
     const pc = (id) => `${Math.round((g[id]?.today ?? 0) * 100)}%`;
     list.append(el('li', { class: 'row', 'data-spot-id': x.row.spot.id },
@@ -314,8 +317,10 @@ async function drawPlanner() {
   }
   const dayCard = el('div', { class: 'card plan-daycard' },
     el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`), el('span', { class: 'meta' }, weatherLine(scorer.weatherByDate.get(planDay)))),
+    ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not this night as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. Forecasts this far out often change, so check again closer to the day. If it eases, these would be best:`)] : []),
     el('div', { class: 'label' }, `Best spots, ${windowText(planMetric)}`),
-    day.ranked.length ? list : el('div', { class: 'meta' }, 'No chance at these spots that night.'));
+    shown.length ? list : el('div', { class: 'meta' }, 'No chance at these spots that night.'));
+  if (!day.best) list.classList.add('if-calm');
 
   // Best outings this week.
   const outs = el('div', { class: 'plan-outings' });
