@@ -91,3 +91,10 @@
 .in-when.dusk { color: var(--accent-2); }
 .in-when.nt { color: var(--muted); }
 .in-sci { font-style: italic; font-size: 0.76rem; margin-top: -1px; }
+
+/* Sort by: rarity and family (20 Dec) */
+.in-sortbar { justify-content: flex-start; margin: 2px 2px 6px; }
+.in-sortnote { margin: 0 2px 8px; font-size: 0.74rem; }
+.in-fam { list-style: none; padding: 14px 4px 4px; color: var(--accent); }
+.in-fam span { color: var(--muted); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.in-recs { color: var(--accent-2); }

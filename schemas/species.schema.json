@@ -15,6 +15,7 @@
         "group": { "$ref": "#/$defs/group" },
         "taxon": { "enum": ["frog", "snake", "lizard", "turtle"], "description": "From the iNaturalist taxon ancestry (Anura, Serpentes, other Squamata, Testudines). Lets the map filter snakes or frogs at dusk too." },
         "activity": { "enum": ["nocturnal", "crepuscular", "diurnal"] },
+        "family": { "type": "string", "pattern": "^[A-Z][a-z]+idae$", "description": "Family, from iNaturalist taxonomy (the inatTaxonId source)." },
         "threatened": { "type": "boolean" },
         "escapee": { "type": "boolean", "description": "Escaped, released or translocated pet with no wild population here. Hidden from Intel (Lucas, 19 Dec)." },
         "inatTaxonId": { "type": ["integer", "null"], "minimum": 1 },

@@ -7,7 +7,7 @@
 // without a network the app falls back to a coloured initial.
 
 import { LOGS_KEY, readStore } from './log-core.js';
-import { cachedInatLife, inatLifeRows, refreshInatLife } from './inat-life.js';
+import { LOCAL_COUNTS_SOURCE, cachedInatLife, cachedLocalCounts, inatLifeRows, refreshInatLife, refreshLocalCounts } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
@@ -20,6 +20,18 @@ const METHOD = {
   'creek-search': 'Creek search', 'rock-wall': 'Rock wall scan', 'not-a-field-target': 'Not a field target'
 };
 const ZONE = { 'wet-forest-gully': 'Wet forest / gully', 'woodland-ridge': 'Woodland / ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland / creek' };
+// Plain names for the families in the list (sort by family).
+const FAMILY_NAME = {
+  Scincidae: 'Skinks', Elapidae: 'Elapid snakes', Pelodryadidae: 'Tree frogs', Myobatrachidae: 'Ground frogs',
+  Limnodynastidae: 'Marsh and burrowing frogs', Agamidae: 'Dragons', Chelidae: 'Side-necked turtles',
+  Cheloniidae: 'Sea turtles', Colubridae: 'Colubrid snakes', Gekkonidae: 'House geckos', Pythonidae: 'Pythons',
+  Diplodactylidae: 'Velvet geckos', Varanidae: 'Monitors', Carphodactylidae: 'Leaf-tailed geckos',
+  Pygopodidae: 'Legless lizards', Bufonidae: 'Toads', Typhlopidae: 'Blind snakes', Dermochelyidae: 'Leatherback turtle',
+  Emydidae: 'Pond turtles'
+};
+const SORTS = [['az', 'A to Z'], ['season', 'Active this month'], ['rare', 'Rarest first'], ['common', 'Most recorded'], ['family', 'Family and genus']];
+const genus = (sp) => sp.scientificName.split(' ')[0];
+
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -199,10 +211,29 @@ export function renderIntel(root, data, ctx = {}) {
   }
 
   function sorted(list) {
-    if (state.sort !== 'season') return list;
-    const score = (sp) => monthStrength(profiles.get(sp.id))[nowMonth];
-    return [...list].sort((a, b) => score(b) - score(a) || a.commonName.localeCompare(b.commonName));
+    const byName = (a, b) => a.commonName.localeCompare(b.commonName);
+    if (state.sort === 'season') {
+      const score = (sp) => monthStrength(profiles.get(sp.id))[nowMonth];
+      return [...list].sort((a, b) => score(b) - score(a) || byName(a, b));
+    }
+    if (state.sort === 'rare' || state.sort === 'common') {
+      const n = (sp) => localCounts?.counts[sp.id] || 0;
+      const dir = state.sort === 'rare' ? 1 : -1;
+      return [...list].sort((a, b) => dir * (n(a) - n(b)) || byName(a, b));
+    }
+    if (state.sort === 'family') {
+      return [...list].sort((a, b) => (a.family || '~').localeCompare(b.family || '~') || genus(a).localeCompare(genus(b)) || a.scientificName.localeCompare(b.scientificName));
+    }
+    return list;
   }
+
+  // Rarity uses local iNaturalist record counts, fetched once a day.
+  let localCounts = cachedLocalCounts(store);
+  refreshLocalCounts(byTaxon, { store }).then((c) => {
+    const changed = c && JSON.stringify(c.counts) !== JSON.stringify(localCounts?.counts);
+    localCounts = c || localCounts;
+    if (changed && (state.sort === 'rare' || state.sort === 'common') && listEl?.isConnected) fillList();
+  });
 
   function row(sp) {
     const p = profiles.get(sp.id);
@@ -223,7 +254,8 @@ export function renderIntel(root, data, ctx = {}) {
         el('span', { class: 'in-row-tags' },
           el('span', { class: `in-when ${when}` }, when === 'dusk' ? 'Dusk' : 'Night'),
           notTarget ? el('span', { class: 'in-when nt' }, 'Not a target') : null,
-          el('span', { class: 'meta' }, tags.slice(0, 2).join(' · '))),
+          el('span', { class: 'meta' }, tags.slice(0, 2).join(' · ')),
+          (state.sort === 'rare' || state.sort === 'common') && localCounts ? el('span', { class: 'meta in-recs' }, `${localCounts.counts[sp.id] || 0} local records`) : null),
         monthStrip(monthStrength(p), { current: nowMonth })));
     btn.addEventListener('click', () => open(sp.id));
     return el('li', {}, btn);
@@ -234,6 +266,15 @@ export function renderIntel(root, data, ctx = {}) {
   function fillList() {
     const shown = sorted(all.filter(matches));
     countEl.textContent = `${shown.length} of ${all.length} species`;
+    const rows = [];
+    let fam = null;
+    for (const sp of shown) {
+      if (state.sort === 'family' && sp.family !== fam) {
+        fam = sp.family;
+        rows.push(el('li', { class: 'in-fam label' }, `${FAMILY_NAME[fam] || fam || 'Family not set'}`, el('span', {}, ` ${fam || ''}`)));
+      }
+      rows.push(row(sp));
+    }
     const why = state.q ? `No species match "${state.q}"` : 'No species match these filters';
     const empty = el('li', { class: 'card empty muted' }, `${why}.`);
     if (state.filters.size || state.group !== 'all') {
@@ -241,7 +282,7 @@ export function renderIntel(root, data, ctx = {}) {
       clear.addEventListener('click', () => { state.filters.clear(); state.group = 'all'; draw(); });
       empty.append(' ', clear);
     }
-    listEl.replaceChildren(...(shown.length ? shown.map(row) : [empty]));
+    listEl.replaceChildren(...(shown.length ? rows : [empty]));
     if (!photosAsked) {
       photosAsked = true;
       loadPhotos(all.map((s) => s.inatTaxonId)).then(() => {
@@ -266,16 +307,18 @@ export function renderIntel(root, data, ctx = {}) {
       });
       groups.append(b);
     }
-    const sort = el('div', { class: 'seg', role: 'group', 'aria-label': 'Sort' });
-    for (const [id, label] of [['az', 'A to Z'], ['season', `Active in ${MONTH_NAMES[nowMonth]}`]]) {
-      const b = el('button', { type: 'button', 'aria-pressed': String(state.sort === id) }, label);
-      b.addEventListener('click', () => {
-        state.sort = id;
-        sort.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        fillList();
-      });
-      sort.append(b);
-    }
+    const sortSel = el('select', { class: 'q-sort', 'aria-label': 'Sort species by' },
+      ...SORTS.map(([id, label]) => el('option', { value: id, selected: state.sort === id }, id === 'season' ? `Active in ${MONTH_NAMES[nowMonth]}` : label)));
+    const sortNote = el('p', { class: 'meta in-sortnote' });
+    const note = () => {
+      sortNote.textContent = state.sort === 'rare' || state.sort === 'common'
+        ? `By ${LOCAL_COUNTS_SOURCE}${localCounts ? '' : ' (loading, needs a connection)'}. Record counts reflect where people look as much as how rare a species is.`
+        : state.sort === 'family' ? 'Grouped by family (iNaturalist taxonomy), then genus.' : '';
+      sortNote.hidden = !sortNote.textContent;
+    };
+    note();
+    sortSel.addEventListener('change', () => { state.sort = sortSel.value; note(); fillList(); });
+    const sort = el('label', { class: 'q-sortbar in-sortbar' }, el('span', {}, 'Sort by'), sortSel);
     const filters = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Filters' });
     for (const [id, label] of FILTERS) {
       const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, label);
@@ -304,7 +347,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      search, groups, filters, el('div', { class: 'in-sort' }, sort),
+      search, groups, filters, sort, sortNote,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen. Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each overview.')
     ];

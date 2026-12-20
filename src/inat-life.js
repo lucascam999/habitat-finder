@@ -68,3 +68,41 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
   try { store?.setItem(KEY, JSON.stringify(out)); } catch { /* storage full: use in memory */ }
   return out;
 }
+
+// Local record counts for the rarity sort: iNaturalist research-grade
+// reptile and frog records within 50 km of Wahroonga. Cached for a day.
+const COUNTS_KEY = 'hf.inatLocalCounts.v1';
+export const LOCAL_COUNTS_SOURCE = 'iNaturalist research-grade records within 50 km of Wahroonga';
+
+export function cachedLocalCounts(store = globalThis.localStorage) {
+  try {
+    const c = JSON.parse(store?.getItem(COUNTS_KEY) || 'null');
+    return c && c.counts ? c : null;
+  } catch { return null; }
+}
+
+/**
+ * Records per species: subspecies roll up to the species in our list.
+ * @returns {Promise<{fetchedAt: number, counts: Object<string, number>}|null>} counts keyed by our species id
+ */
+export async function refreshLocalCounts(speciesByTaxon, { fetcher = fetch, store = globalThis.localStorage } = {}) {
+  const cached = cachedLocalCounts(store);
+  if (cached && Date.now() - cached.fetchedAt < 24 * 60 * 60 * 1000) return cached;
+  try {
+    const res = await fetcher('https://api.inaturalist.org/v1/observations/species_counts?lat=-33.718&lng=151.117&radius=50&iconic_taxa=Reptilia,Amphibia&quality_grade=research&per_page=500');
+    if (!res.ok) return cached;
+    const body = await res.json();
+    if (!Array.isArray(body?.results)) return cached;
+    const counts = {};
+    for (const r of body.results) {
+      const t = r.taxon || {};
+      const id = speciesByTaxon.get(t.id) || (t.ancestor_ids || []).map((a) => speciesByTaxon.get(a)).find(Boolean);
+      if (id) counts[id] = (counts[id] || 0) + r.count;
+    }
+    const out = { fetchedAt: Date.now(), counts };
+    try { store?.setItem(COUNTS_KEY, JSON.stringify(out)); } catch { /* full */ }
+    return out;
+  } catch {
+    return cached;
+  }
+}

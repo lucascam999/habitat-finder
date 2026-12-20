@@ -107,3 +107,15 @@ test('escaped pets are not listed', async ({ page }) => {
     await expect(page.locator(`#tab-intel [data-species-id="${id}"]`)).toHaveCount(0);
   }
 });
+
+test('sort by family groups species under family headers; rarity explains its source', async ({ page }) => {
+  await openIntel(page);
+  const sort = page.getByRole('combobox', { name: 'Sort species by' });
+  await sort.selectOption('family');
+  await expect(page.locator('#tab-intel .in-fam').first()).toBeVisible();
+  expect(await page.locator('#tab-intel .in-fam').count()).toBeGreaterThan(10);
+  await expect(page.locator('#tab-intel .in-fam', { hasText: 'Elapidae' })).toHaveCount(1);
+  await sort.selectOption('rare');
+  await expect(page.locator('#tab-intel .in-sortnote')).toContainText('iNaturalist research-grade records within 50 km');
+  await expect(page.locator('#tab-intel .in-fam')).toHaveCount(0);
+});
