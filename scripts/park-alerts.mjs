@@ -55,7 +55,7 @@ export function kindOf(category) {
 const KEEP_OTHER = /fire|flood|storm|hazard|danger/i;
 const DROP_OTHER = /fire ban/i;
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'alert';
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'alert';
 
 /**
  * Parse the feed. Returns alert records for the named parks only.
@@ -89,7 +89,7 @@ export function parseFeed(xml, parks, checked) {
       const kind = kindOf(category);
       if (kind === 'other' && (!KEEP_OTHER.test(category) || DROP_OTHER.test(category))) return;
       let id = slug(`${park}-${title}`);
-      while (seen.has(id)) id = `${id}-${i + 2}`.slice(0, 64);
+      for (let n = 2; seen.has(id); n++) id = `${slug(`${park}-${title}`)}-${n}`;
       seen.add(id);
       out.push({
         id, park, category, kind, title,
@@ -134,6 +134,8 @@ async function main() {
   const checked = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
   const alerts = parseFeed(xml, parks, checked);
   const file = { schemaVersion: 1, checked, alerts };
+  for (const a of alerts) console.log(`${a.kind} | ${a.park} | ${a.category} | ${a.title} | ${a.text.slice(0, 160)}`);
+
   // Unchanged (same alerts, same day): leave the file so nothing is committed.
   // The checked date still moves once a day, so the app can show freshness.
   try {
