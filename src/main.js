@@ -1,7 +1,8 @@
 import { loadAll, dataDir } from './load.js';
+import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked } from './spot-filter.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -9,6 +10,8 @@ import { spotView } from './scoring/view.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
+import { cruiseRoads } from './cruise.js';
+import { cruiseCard, showLoop } from './cruise-ui.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
@@ -41,6 +44,7 @@ function toggleSheet() {
 
 function showTab(name) {
   if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
+  if (name !== 'map') clearCruise?.();
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
   if (name === 'intel') intelApi?.refresh?.();
@@ -224,6 +228,8 @@ function drawTonight() {
   const restList = el('ul', { class: 'spot-list' });
   for (const spot of rest) restList.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
   more.append(restList);
+  let cruise = null;
+  try { cruise = cruiseLoopCard(data); } catch (err) { console.warn('[habitat-finder] cruise loop', err.message); }
   // Spots NPWS has closed: out of the ranking, listed with the reason.
   const shut = data.spots.filter((s) => isClosed(s.id));
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
@@ -234,6 +240,7 @@ function drawTonight() {
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
     ...(scored ? [sortBar] : []),
+    ...(cruise ? [cruise] : []),
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
     ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : [])
@@ -418,6 +425,35 @@ let scorer = null;
 let closures = new Map();
 let alertsChecked = null;
 let offlineApi = null;
+let clearCruise = null;
+let cruiseScoring = false;
+
+// Cruise loop (option A, Lucas 20 Dec): tonight's best night cruise roads in
+// range, linked into one drive from the start point.
+function cruiseLoopCard(data) {
+  const origin = currentFilter.origin || HOME;
+  const inRange = data.spots.filter((s) => !isClosed(s.id) && kmBetween(origin, s.location) <= (currentFilter.radiusKm || 30));
+  const accessById = new Map(data.access.map((a) => [a.id, a]));
+  const missing = [];
+  const roads = cruiseRoads(inRange, (s) => spotRoutes.get(s.id), (s) => accessById.get(s.accessId),
+    (s) => {
+      if (!scorer) return 1; // fixtures: no live scores, habitat only
+      const row = scorer.rows.get(s.id);
+      if (!row) missing.push(s);
+      return row ? scorer.site(s.id, kmBetween(origin, s.location)).value : 0;
+    },
+    (t) => targetFits(t, 'night'));
+  // Cruise roads are not on the map in Walk mode, so score them here once.
+  if (missing.length && !cruiseScoring) {
+    cruiseScoring = true;
+    scorer.scoreAll(missing).then(() => drawTonight(), (err) => console.warn('[habitat-finder] cruise scores', err.message));
+  }
+  return cruiseCard(origin, roads, (loop) => {
+    showTab('map');
+    clearCruise?.();
+    if (mapCtl?.map) clearCruise = showLoop(mapCtl.map, origin, loop, () => { clearCruise = null; });
+  });
+}
 const isClosed = (id) => closures.get(id)?.status === 'closed';
 
 function pressOne(group, btn) {
