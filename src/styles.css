@@ -502,6 +502,12 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-veto { font-size: 0.78rem; color: #e9a38f; margin: 6px 0 2px; line-height: 1.4; }
 .plan-spots.if-calm .q-pct { color: var(--muted); }
 
+/* Rock map (NSW Seamless Geology) */
+.zone-card .rock-line { font-size: 0.76rem; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.rock-key { margin-top: 8px; }
+.rock-key[hidden] { display: none; }
+.rock-key .label { margin-bottom: 2px; }
+.sd-rock-notes { margin: 4px 0 2px 18px; padding: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
 /* Live NPWS closures (src/closures.js). Red for closed, amber for an alert. */
 .closure-note { border-left: 3px solid #e9a38f; background: rgba(233, 163, 143, 0.08); border-radius: 12px; padding: 8px 10px; margin: 6px 0; font-size: 0.82rem; line-height: 1.4; }
 .closure-note.alert { border-left-color: var(--warn); background: rgba(227, 194, 107, 0.07); }

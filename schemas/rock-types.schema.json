@@ -1,0 +1,35 @@
+{
+  "$id": "rock-types",
+  "title": "Rock type",
+  "description": "One of the 6 rock types on the Rock map (NSW Seamless Geology units sorted by scripts/geology/build.py), and what the research says it means for herps. Potential only, never a guarantee. evidence lists ids in data/evidence.json.",
+  "file": { "key": "rockTypes" },
+  "$defs": {
+    "herpNote": {
+      "type": "object",
+      "required": ["group", "text", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "group": { "$ref": "#/$defs/group" },
+        "text": { "type": "string", "minLength": 1 },
+        "judgementCall": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "units", "ground", "herps", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "enum": ["sandstone", "narrabeen", "shale", "volcanic", "alluvium", "sand"] },
+        "name": { "type": "string", "minLength": 1 },
+        "units": {
+          "description": "Seamless Geology unit names (Unit_Name) sorted into this rock type.",
+          "type": "array", "items": { "type": "string", "minLength": 1 }
+        },
+        "ground": { "description": "What the rock looks like, from the geology source.", "type": "string", "minLength": 1 },
+        "herps": { "type": "array", "items": { "$ref": "#/$defs/herpNote" } },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

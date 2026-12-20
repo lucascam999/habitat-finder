@@ -1,0 +1,205 @@
+{
+ "schemaVersion": 1,
+ "rockTypes": [
+  {
+   "id": "sandstone",
+   "name": "Hawkesbury Sandstone",
+   "units": [
+    "Hawkesbury Sandstone",
+    "Hawkesbury Sandstone - mudstone"
+   ],
+   "ground": "Quartz sandstone with mudstone lenses. Forms the plateaus, cliffs, rock shelves and overhangs of the Sydney bush.",
+   "herps": [
+    {
+     "group": "frogs",
+     "text": "Red-crowned Toadlets live mostly on Hawkesbury and Narrabeen sandstones, in wet drainage lines below sandstone ridges.",
+     "evidence": [
+      "bionet-red-crowned-toadlet"
+     ]
+    },
+    {
+     "group": "frogs",
+     "text": "Giant Burrowing Frogs breed in soaks and hanging swamp seepage lines, and use any soil except clay.",
+     "evidence": [
+      "bionet-giant-burrowing-frog"
+     ]
+    },
+    {
+     "group": "snakes",
+     "text": "Broad-headed Snakes pick rocks close to west-facing cliff edges; Small-eyed Snakes pick rocks near cliffs and leaf litter.",
+     "evidence": [
+      "croak-2012-rock-habitat"
+     ]
+    },
+    {
+     "group": "snakes",
+     "text": "Golden-crowned Snakes live in deep forest and sandstone areas, under stones, logs and leaf litter.",
+     "evidence": [
+      "australian-museum-golden-crowned-snake"
+     ]
+    },
+    {
+     "group": "geckos",
+     "text": "Velvet Geckos favour rocks on large outcrops near cliff edges; Broad-tailed Geckos use open rock walls and overhangs.",
+     "evidence": [
+      "croak-2012-rock-habitat",
+      "mo-2014-leaftail-habitat"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_PTB/MapServer",
+     "title": "NSW Seamless Geology, Permian-Triassic basins (Geological Survey of NSW)",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "narrabeen",
+   "name": "Narrabeen sandstone and claystone",
+   "units": [
+    "Bald Hill Claystone",
+    "Burralow Formation",
+    "Terrigal Formation"
+   ],
+   "ground": "Older sandstone, claystone and shale under the Hawkesbury Sandstone, exposed low in the deep northern valleys and on the coast.",
+   "herps": [
+    {
+     "group": "frogs",
+     "text": "Red-crowned Toadlets also live on Narrabeen sandstones.",
+     "evidence": [
+      "bionet-red-crowned-toadlet"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_PTB/MapServer",
+     "title": "NSW Seamless Geology, Permian-Triassic basins (Geological Survey of NSW)",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "shale",
+   "name": "Wianamatta shale",
+   "units": [
+    "Ashfield Shale",
+    "Bringelly Shale",
+    "Minchinbury Sandstone",
+    "Mittagong Formation"
+   ],
+   "ground": "Black to light grey shale and laminite capping the ridges, where most suburbs sit. Few rock outcrops.",
+   "herps": [
+    {
+     "group": "frogs",
+     "text": "Giant Burrowing Frogs avoid clay soils, and shale country mostly weathers to clay, so they are unlikely here.",
+     "judgementCall": true,
+     "evidence": [
+      "bionet-giant-burrowing-frog"
+     ]
+    },
+    {
+     "group": "geckos",
+     "text": "The rock-dwelling geckos and snakes above need outcrops and cliff edges, which shale ridges mostly lack.",
+     "judgementCall": true,
+     "evidence": [
+      "croak-2012-rock-habitat"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_PTB/MapServer",
+     "title": "NSW Seamless Geology, Permian-Triassic basins (Geological Survey of NSW)",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "volcanic",
+   "name": "Volcanic breccia and basalt",
+   "units": [
+    "Prospect Picrite",
+    "Unnamed Mesozoic igneous units - basalt",
+    "Unnamed Mesozoic igneous units - breccia",
+    "Unnamed Mesozoic igneous units - teschenite"
+   ],
+   "ground": "Small pipes of volcanic breccia and dykes of basalt and dolerite, many of them old quarries.",
+   "herps": [],
+   "sources": [
+    {
+     "url": "https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_MIP/MapServer",
+     "title": "NSW Seamless Geology, Mesozoic igneous province (Geological Survey of NSW)",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "alluvium",
+   "name": "Creek and river alluvium",
+   "units": [
+    "Alluvial backswamp deposits",
+    "Alluvial channel deposits- in-channel bar",
+    "Alluvial channel deposits- subaqueous",
+    "Alluvial fan deposits",
+    "Alluvial floodplain deposits",
+    "Alluvial floodplain deposits- swamp facies",
+    "Alluvial levee/overbank deposits",
+    "Alluvial palaeochannel deposits",
+    "Alluvial terrace deposits",
+    "Alluvial terrace deposits- high-stand facies",
+    "Alluvial valley deposits",
+    "Alluvium",
+    "Rickabys Creek Gravel"
+   ],
+   "ground": "Sand, silt and gravel laid down on creek and river flats.",
+   "herps": [],
+   "sources": [
+    {
+     "url": "https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_CSP/MapServer",
+     "title": "NSW Seamless Geology, Cenozoic sedimentary provinces (Geological Survey of NSW)",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sand",
+   "name": "Coastal sand and estuarine mud",
+   "units": [
+    "Coastal deposits - Bay sand sheet (subaqueous)",
+    "Coastal deposits- backbarrier flat facies",
+    "Coastal deposits- barrier lake facies",
+    "Coastal deposits- barrier lake facies (subaqueous)",
+    "Coastal deposits- beach facies",
+    "Coastal deposits- beach ridge",
+    "Coastal deposits- bedrock-mantling dune facies",
+    "Coastal deposits- dune facies",
+    "Coastal deposits- gravel beach facies",
+    "Coastal deposits- lagoon facies",
+    "Coastal deposits- lagoon facies (subaqueous)",
+    "Estuarine Plain",
+    "Estuarine basin and bay (subaqueous)",
+    "Estuarine channel deposits (subaqueous)",
+    "Estuarine in-channel bar and beach deposits",
+    "Estuarine interbarrier creek deposits",
+    "Estuarine shoreline ridge and dune",
+    "Estuarine swamp",
+    "Estuarine tidal delta flat (subaqueous)",
+    "Estuarine tidal-delta flat",
+    "Estuarine- fluvial delta front",
+    "Estuarine- fluvial delta front (subaqueous)"
+   ],
+   "ground": "Beach and dune sand, estuarine sand flats and swamp mud.",
+   "herps": [],
+   "sources": [
+    {
+     "url": "https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_CSP/MapServer",
+     "title": "NSW Seamless Geology, Cenozoic sedimentary provinces (Geological Survey of NSW)",
+     "checked": "2026-12-20"
+    }
+   ]
+  }
+ ]
+}

@@ -100,7 +100,11 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
   await expect(page.locator('#layers-panel .zone-key')).toHaveCount(5);
   await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
+  await page.locator('[data-basemap="rock"]').click();
+  await expect(box).toHaveAttribute('data-rock', 'on');
+  await expect(page.locator('#layers-panel .rock-key')).toBeVisible();
   await page.locator('[data-basemap="satellite"]').click();
+  await expect(page.locator('#layers-panel .rock-key')).toBeHidden();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
 });
 
