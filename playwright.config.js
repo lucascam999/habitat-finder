@@ -11,7 +11,10 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    trace: 'retain-on-failure'
+    trace: 'retain-on-failure',
+    // The offline service worker would answer requests the tests mock.
+    // tests/e2e/offline.spec.js turns it back on.
+    serviceWorkers: 'block'
   },
   projects: [
     {

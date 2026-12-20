@@ -8,6 +8,7 @@ import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './ta
 import { spotView } from './scoring/view.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote } from './spot-detail.js';
 import { closuresFor } from './closures.js';
+import { mountOffline } from './offline-ui.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
@@ -416,6 +417,7 @@ let scorer = null;
 // Live NPWS closures by spot id (src/closures.js) and when the feed was read.
 let closures = new Map();
 let alertsChecked = null;
+let offlineApi = null;
 const isClosed = (id) => closures.get(id)?.status === 'closed';
 
 function pressOne(group, btn) {
@@ -953,11 +955,16 @@ async function start() {
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
         drawTonight();
+        offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
     window.__hfMap = mapCtl;
+    // Offline mode B (Lucas, 20 Dec): keep tonight's spots saved on the phone.
+    offlineApi = mountOffline({ getSpots: () => picked.map((p) => p.spot), routesById: spotRoutes, habitatDir: 'data/habitat' });
+    window.__hfOffline = offlineApi;
+    offlineApi.spotsChanged();
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);
   }

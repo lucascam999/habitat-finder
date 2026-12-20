@@ -12,7 +12,8 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
-    if (msg.type() === 'warning') warnings.push(msg.text());
+    // Playwright's own notice that it blocked the offline service worker (playwright.config.js).
+    if (msg.type() === 'warning' && !/Service Worker registration blocked by Playwright/.test(msg.text())) warnings.push(msg.text());
   });
   page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
   // Map tiles come from outside hosts. Serve a blank tile so tests never need the network.

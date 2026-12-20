@@ -514,3 +514,17 @@ body[data-view="map"] .map-fab { display: block; }
 .closed-row { padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .closure-note.other { border-left-color: var(--line); background: transparent; padding: 4px 10px; }
 .closure-others summary { cursor: pointer; color: var(--muted); }
+
+/* Offline badge and panel (src/offline-ui.js). */
+.offline-btn { font: inherit; font-size: 0.72rem; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; flex: none; }
+.offline-btn .ic { font-size: 0.85rem; line-height: 1; }
+.offline-btn[data-state="ready"] { color: var(--accent); }
+.offline-btn[data-state="saving"], .offline-btn[data-state="old"] { color: var(--warn); }
+.offline-btn[data-state="offline"] { color: var(--bg); background: var(--warn); border-color: var(--warn); }
+.offline-panel { position: fixed; z-index: 5; top: calc(var(--topbar-h) + 18px + env(safe-area-inset-top)); right: 12px; width: min(300px, calc(100vw - 24px)); margin: 0; box-shadow: 0 8px 24px #000c; font-size: 0.85rem; }
+.offline-panel .meta { margin-top: 4px; }
+.offline-panel .warn { color: var(--warn); }
+.offline-panel .offline-modes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.offline-panel [data-save-now] { margin-top: 8px; }
+.offline-names { font-size: 0.75rem; }
+@media (max-width: 420px) { .offline-btn .t { display: none; } .offline-btn { padding: 6px 8px; } }
