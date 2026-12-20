@@ -123,3 +123,7 @@ Record share measures how often people meet and photograph a species, not true a
 **First results (20 Dec, a cool 19.6 C night for snakes, from Wahroonga)**: Bobbin Head roads 7.7, West Head Rd 7.2, the Duckhole 6.6, Darri 6.3. Frog-heavy spots with few rarities now sit low even with a 99% frog chance: Frog Hollow 3.6, Warriewood Wetlands 2.6. Refuge Rock is lowest at 0.3. The biggest contributors are Red-crowned Toadlet, Giant Burrowing Frog, Thick-tailed Gecko, Wallum Rocket Frog, Golden-crowned Snake and Bandy-bandy.
 
 **To evolve**: once Lucas's walk logs hold enough nights, check the snake bonus and scale against which trips he rates as good.
+
+## Planner (20 Dec 2026)
+
+The Plan tab runs the same model over the next 7 nights of the Open-Meteo forecast (the same 7-day forecast URL as tonight, so no extra requests). Local records stay at today's 90-day window for every night. Each night is ranked by the site score, a group's chance or one species' chance. Forecast skill drops with lead time, so nights 5 to 7 are rougher guides than tonight and tomorrow. Code: src/planner.js, scores.js scoreWeek.

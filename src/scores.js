@@ -1,7 +1,7 @@
 // Live scores for the spots the map and Tonight need: tonight's weather and
 // local records, scored by src/scoring. Each spot is scored once per date and
 // page load, a few at a time. Display stays elsewhere: this only returns rows.
-import { scoreSpotLive, localDate } from './scoring/live.js';
+import { scoreSpotLive, localDate, fetchInputs } from './scoring/live.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots } from './scoring/model.js';
 import { siteScore } from './scoring/site.js';
@@ -104,5 +104,57 @@ export function createScorer(data, opts = {}) {
     return new Map(ranked.map((r) => [r.spot.id, r.value]));
   }
 
-  return { date, rows, scoreAll, values, site, groupModels, profiles, calibration };
+  // Planner: the next nights for a set of spots. Weather comes from the same
+  // 7-day forecast URL as tonight and records from today's lookups, so a week
+  // costs no more requests than tonight does.
+  const weekRows = new Map(); // `${spotId}|${date}` -> { spot, date, score }
+  const weekPending = new Map();
+  const weatherByDate = new Map(); // date -> frogs/snakes inputs at the first spot
+
+  /** The next `n` local dates starting today. */
+  function nextDates(n = 7) {
+    const t0 = Date.parse(`${date}T00:00:00Z`);
+    return Array.from({ length: n }, (_, i) => new Date(t0 + i * 86400000).toISOString().slice(0, 10));
+  }
+
+  function scoreDay(spot, day) {
+    const key = `${spot.id}|${day}`;
+    if (weekRows.has(key)) return Promise.resolve(weekRows.get(key));
+    if (!weekPending.has(key)) {
+      weekPending.set(key, scoreSpotLive({ spot, data, groupModels, profiles, date: day, recordsDate: date, calibration, fetcher })
+        .then((score) => { const row = { spot, date: day, score }; weekRows.set(key, row); return row; })
+        .catch((err) => { console.warn('[habitat-finder] planner score failed', spot.id, day, err); return null; })
+        .finally(() => weekPending.delete(key)));
+    }
+    return weekPending.get(key);
+  }
+
+  /** Score `spots` on each of `dates`. Resolves to [{ spot, date, score }]. */
+  async function scoreWeek(spots, dates = nextDates()) {
+    const jobs = spots.flatMap((s) => dates.map((d) => [s, d]));
+    const out = [];
+    const worker = async () => {
+      while (jobs.length) {
+        const [s, d] = jobs.shift();
+        const row = await scoreDay(s, d);
+        if (row) out.push(row);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
+    if (spots[0]) {
+      for (const d of dates) {
+        if (weatherByDate.has(d)) continue;
+        const inputs = await fetchInputs({ lat: spots[0].location.lat, lng: spots[0].location.lng, date: d, groupModels, fetcher });
+        weatherByDate.set(d, inputs?.frogs || null);
+      }
+    }
+    return out;
+  }
+
+  /** Site score for a week row. */
+  function siteFor(row, km = null) {
+    return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
+  }
+
+  return { date, rows, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
 }

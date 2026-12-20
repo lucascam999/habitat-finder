@@ -254,3 +254,16 @@ test('map: unverified candidates load but stay hidden until zoomed in', async ({
   await expect(map).toHaveAttribute('data-unverified-count', '1');
   await expect(map).toHaveAttribute('data-unverified-shown', 'false');
 });
+
+test('plan: a week of nights, pick a day and a group @site', async ({ page }) => {
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await expect(page.locator('#tab-plan .plan-day')).toHaveCount(7, { timeout: 20000 });
+  await expect(page.locator('#tab-plan .plan-day').first()).toContainText('Tonight');
+  await page.locator('#tab-plan .plan-day').nth(3).click();
+  await expect(page.locator('#tab-plan .plan-day').nth(3)).toHaveClass(/on/);
+  await page.locator('#tab-plan [data-metric="snakes"]').click();
+  await expect(page.locator('#tab-plan [data-metric="snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
+});
