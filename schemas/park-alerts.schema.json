@@ -1,0 +1,23 @@
+{
+  "$id": "park-alerts",
+  "title": "NPWS park alert",
+  "description": "One live alert from the NSW National Parks alerts feed, for a park named in an access record (access.npwsPark). Fetched by scripts/park-alerts.mjs on a schedule. kind: park-closed shuts the whole park, area-closed shuts named tracks, roads or areas, other is information only.",
+  "file": { "key": "alerts" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "park", "category", "kind", "title", "text", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "park": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["park-closed", "area-closed", "other"] },
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "published": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    }
+  }
+}

@@ -508,3 +508,69 @@ body[data-view="map"] .map-fab { display: block; }
 .rock-key[hidden] { display: none; }
 .rock-key .label { margin-bottom: 2px; }
 .sd-rock-notes { margin: 4px 0 2px 18px; padding: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+/* Live NPWS closures (src/closures.js). Red for closed, amber for an alert. */
+.closure-note { border-left: 3px solid #e9a38f; background: rgba(233, 163, 143, 0.08); border-radius: 12px; padding: 8px 10px; margin: 6px 0; font-size: 0.82rem; line-height: 1.4; }
+.closure-note.alert { border-left-color: var(--warn); background: rgba(227, 194, 107, 0.07); }
+.closure-note .label { color: #e9a38f; margin: 0 0 2px; }
+.closure-note.alert .label { color: var(--warn); }
+.closure-note ul { margin: 2px 0 4px; padding-left: 16px; }
+.closure-note a { color: var(--accent); }
+.closed-list { margin-top: 10px; }
+.closed-list summary { color: #e9a38f; cursor: pointer; font-size: 0.85rem; }
+.closed-row { padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.closure-note.other { border-left-color: var(--line); background: transparent; padding: 4px 10px; }
+.closure-others summary { cursor: pointer; color: var(--muted); }
+
+/* Offline badge and panel (src/offline-ui.js). */
+.offline-btn { font: inherit; font-size: 0.72rem; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; flex: none; }
+.offline-btn .ic { font-size: 0.85rem; line-height: 1; }
+.offline-btn[data-state="ready"] { color: var(--accent); }
+.offline-btn[data-state="saving"], .offline-btn[data-state="old"] { color: var(--warn); }
+.offline-btn[data-state="offline"] { color: var(--bg); background: var(--warn); border-color: var(--warn); }
+.offline-panel { position: fixed; z-index: 5; top: calc(var(--topbar-h) + 18px + env(safe-area-inset-top)); right: 12px; width: min(300px, calc(100vw - 24px)); margin: 0; box-shadow: 0 8px 24px #000c; font-size: 0.85rem; }
+.offline-panel .meta { margin-top: 4px; }
+.offline-panel .warn { color: var(--warn); }
+.offline-panel .offline-modes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.offline-panel [data-save-now] { margin-top: 8px; }
+.offline-names { font-size: 0.75rem; }
+@media (max-width: 420px) { .offline-btn .t { display: none; } .offline-btn { padding: 6px 8px; } }
+
+/* Cruise loop (src/cruise-ui.js). Gold like the cruise line on the map. */
+.cruise-card { border-left: 3px solid var(--accent-2); margin: 8px 0; }
+.cruise-card .label { color: var(--accent-2); margin-top: 0; }
+.cruise-buttons { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.cruise-buttons a.pill-btn { text-decoration: none; }
+.cruise-float { position: fixed; z-index: 4; left: 12px; right: 12px; bottom: calc(var(--dock-h) + 10px); max-height: 46vh; overflow: auto; margin: 0; box-shadow: 0 8px 24px #000c; font-size: 0.85rem; }
+.cruise-float .q-top { display: flex; justify-content: space-between; align-items: center; }
+.cruise-stops { margin: 4px 0 6px; padding-left: 20px; }
+.cruise-stops li::marker { color: var(--accent-2); font-weight: 700; }
+.cruise-rules { margin: 6px 0 8px; }
+.cruise-float .btn { display: block; text-align: center; }
+body[data-cruise] .map-cards { display: none !important; }
+.hf-cruise-stop span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; background: #e3c26b; color: #0e1411; font: 700 12px/1 system-ui, sans-serif; box-shadow: 0 0 0 2px #0e1411; }
+.hf-cruise-slow { width: 10px; height: 10px; border-radius: 5px; background: #0e1411; border: 2px solid #e3c26b; box-sizing: border-box; }
+.cruise-more summary { cursor: pointer; color: var(--accent-2); margin: 6px 0; }
+body[data-cruise] .hf-spot { opacity: 0.3; }
+
+/* Share preview when the phone has no share sheet (src/share.js). */
+.share-preview { position: fixed; z-index: 6; left: 12px; right: 12px; top: calc(var(--topbar-h) + 18px + env(safe-area-inset-top)); max-height: calc(100vh - 160px); overflow: auto; margin: 0; box-shadow: 0 8px 24px #000c; }
+.share-preview .q-top { display: flex; justify-content: space-between; align-items: center; }
+.share-preview img { width: 100%; border-radius: 12px; margin: 8px 0; }
+.share-text { white-space: pre-wrap; font: inherit; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); border-radius: 10px; padding: 8px; }
+
+/* Live sightings feed on the spot page (src/sightings.js). */
+.sd-sightings .sf-list { margin: 6px 0 4px; }
+.sf-row { border-bottom: 1px solid var(--line); }
+.sf-row summary { display: flex; align-items: center; gap: 8px; padding: 8px 0; cursor: pointer; list-style: none; }
+.sf-row summary::-webkit-details-marker { display: none; }
+.sf-row summary::after { content: '\203A'; margin-left: auto; color: var(--muted, #9fb3a6); transition: transform 0.15s; }
+.sf-row[open] summary::after { transform: rotate(90deg); }
+.sf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.sf-row.day .sf-dot { background: var(--accent-2); }
+.sf-text { display: flex; flex-direction: column; min-width: 0; }
+.sf-text small { color: var(--muted, #9fb3a6); }
+.sf-new { font-style: normal; font-size: 0.72rem; margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #24331f; color: var(--accent); }
+.sf-recs { margin: 0 0 8px 16px; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted, #9fb3a6); }
+.sf-recs li { padding: 2px 0; }
+.sf-day-label { color: var(--accent-2); margin-top: 10px; }
+.sd-sightings > a { display: inline-block; margin-top: 6px; }

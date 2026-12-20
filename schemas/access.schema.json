@@ -21,6 +21,7 @@
         "id": { "$ref": "#/$defs/id" },
         "name": { "type": "string", "minLength": 1 },
         "landManager": { "type": "string", "minLength": 1 },
+        "npwsPark": { "type": "string", "minLength": 1, "description": "The park's exact name in the NSW National Parks alerts feed, so live closures reach its spots." },
         "closure": {
           "description": "none: never closes. vehicle-gate: only a vehicle gate locks, walk-ins stay legal. whole-park: entering after close is an offence.",
           "enum": ["none", "vehicle-gate", "whole-park"]

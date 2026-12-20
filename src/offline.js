@@ -1,0 +1,155 @@
+// Offline mode, option B (Lucas, 20 Dec 2026; mockups in project files
+// mockups/field-features/offline-options.png): whenever the app is open with
+// signal, keep tonight's top spots saved on the phone. What is saved: the app
+// itself, its data, tonight's spots' routes and habitat tiles, and NSW topo
+// map tiles around each spot. sw.js serves them when there is no signal.
+//
+// Basemap: the NSW Base Map topo tiles are CC BY (data.nsw.gov.au, NSW
+// basemap dataset). OpenStreetMap tiles may not be saved for offline use
+// (OSMF tile usage policy), so they never are.
+
+export const SAVED = 'hf-offline-v1';
+export const META_KEY = 'hf-offline';
+export const MODE_KEY = 'hf-offline-mode';
+export const MODES = [['always', 'Wi-Fi and mobile'], ['wifi', 'Wi-Fi only'], ['off', 'Off']];
+export const SIX_TOPO = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/';
+
+const TOPO_ZOOMS = [12, 13, 14, 15, 16]; // the topo layer's own zooms (maxNativeZoom 16)
+const PAD_KM = 0.4; // map around each route
+// Judgement call: about 10 to 15 MB. Keeps a save quick on mobile data and
+// light on Spatial Services, which may cap volumes (SIX Maps terms 3.10).
+export const MAX_TILES = 900;
+// Re-save when the spots change, or every 3 hours so data stays fresh.
+const STALE_MS = 3 * 3600 * 1000;
+
+export function tileXY(lat, lng, z) {
+  const n = 2 ** z;
+  const x = Math.floor(((lng + 180) / 360) * n);
+  const r = (lat * Math.PI) / 180;
+  const y = Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n);
+  return [Math.min(n - 1, Math.max(0, x)), Math.min(n - 1, Math.max(0, y))];
+}
+
+/** Bounding box of a spot, its parking and every route option, padded. */
+export function spotBox(spot, route) {
+  const pts = [[spot.location.lat, spot.location.lng]];
+  if (spot.parking?.lat != null) pts.push([spot.parking.lat, spot.parking.lng]);
+  for (const o of route?.options || []) for (const p of o.path || []) pts.push(p);
+  const lats = pts.map((p) => p[0]);
+  const lngs = pts.map((p) => p[1]);
+  const dLat = PAD_KM / 111;
+  const dLng = PAD_KM / (111 * Math.cos((lats[0] * Math.PI) / 180));
+  return { s: Math.min(...lats) - dLat, n: Math.max(...lats) + dLat, w: Math.min(...lngs) - dLng, e: Math.max(...lngs) + dLng };
+}
+
+function tilesIn(box, z) {
+  const [x0, y0] = tileXY(box.n, box.w, z);
+  const [x1, y1] = tileXY(box.s, box.e, z);
+  const out = [];
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push([z, x, y]);
+  return out;
+}
+
+/**
+ * Everything map-shaped to save for these spots. Pure, tested in Node.
+ * Drops the closest zoom first if the tile cap is reached.
+ * @returns {{ topo: string[], zones: string[] }}  URLs (topo) and zone keys
+ */
+export function offlinePlan(spots, routesById, zoneKeys = [], zoneZoom = 12) {
+  const boxes = spots.map((s) => spotBox(s, routesById.get(s.id)));
+  const byZoom = TOPO_ZOOMS.map((z) => [...new Set(boxes.flatMap((b) => tilesIn(b, z).map(([zz, x, y]) => `${SIX_TOPO}${zz}/${y}/${x}`)))]);
+  const topo = [];
+  for (const list of byZoom) {
+    if (topo.length + list.length > MAX_TILES) break;
+    topo.push(...list);
+  }
+  const known = new Set(zoneKeys);
+  const zones = [...new Set(boxes.flatMap((b) => tilesIn(b, zoneZoom).map(([, x, y]) => `${x}_${y}`)))].filter((k) => !known.size || known.has(k));
+  return { topo, zones };
+}
+
+export function readMeta() {
+  try { return JSON.parse(localStorage.getItem(META_KEY)) || null; } catch { return null; }
+}
+
+export function readMode() {
+  try { const v = localStorage.getItem(MODE_KEY); return MODES.some(([k]) => k === v) ? v : 'always'; } catch { return 'always'; }
+}
+
+export function saveMode(v) {
+  try { localStorage.setItem(MODE_KEY, v); } catch { /* private mode */ }
+}
+
+/** Should an automatic save run now? Pure apart from its arguments. */
+export function needsSave(meta, spotIds, now, mode, conn = {}) {
+  if (mode === 'off' || !spotIds.length) return false;
+  if (conn.online === false) return false;
+  if (mode === 'wifi' && conn.type && conn.type !== 'wifi' && conn.type !== 'ethernet') return false;
+  if (!meta?.at) return true;
+  const same = meta.spotIds?.length === spotIds.length && spotIds.every((id) => meta.spotIds.includes(id));
+  return !same || now - meta.at > STALE_MS;
+}
+
+export function serviceWorkerOk() {
+  return typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof caches !== 'undefined' && window.isSecureContext;
+}
+
+export function register() {
+  if (!serviceWorkerOk()) return;
+  navigator.serviceWorker.register('sw.js').catch((err) => console.info('[habitat-finder] offline: no service worker', err.message));
+}
+
+/**
+ * Save the app and tonight's spots. Fresh copy each time: the old saved set is
+ * replaced only after the new one is complete, so a failed save never leaves
+ * the phone with nothing.
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], habitatDir: string, onProgress?: (done, total) => void }} o
+ */
+export async function saveOffline(o) {
+  const plan = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
+  const here = new URL('./', location.href);
+  // The app itself: every same-origin file this page has loaded (scripts,
+  // styles, schemas, data, fonts, icons), with their cache-stamps.
+  const app = new Set([here.href, new URL('index.html', here).href]);
+  for (const e of performance.getEntriesByType('resource')) {
+    const u = new URL(e.name);
+    if (u.origin === location.origin && !/\/sw\.js$/.test(u.pathname)) app.add(u.href);
+  }
+  for (const k of plan.zones) app.add(new URL(`${o.habitatDir}/zones/${k}.json`, here).href);
+  const urls = [...app, ...plan.topo];
+  const tmp = `${SAVED}-new`;
+  await caches.delete(tmp);
+  const cache = await caches.open(tmp);
+  let done = 0;
+  let failed = 0;
+  let next = 0;
+  const worker = async () => {
+    while (next < urls.length) {
+      const url = urls[next++];
+      try {
+        const cross = !url.startsWith(location.origin);
+        const res = await fetch(url, cross ? { mode: 'cors' } : { cache: 'no-cache' });
+        if (res.ok) await cache.put(url, res);
+        else failed++;
+      } catch {
+        failed++;
+      }
+      done++;
+      o.onProgress?.(done, urls.length);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  // Too much missing (lost signal half way): keep the previous save.
+  if (failed > urls.length * 0.2) {
+    await caches.delete(tmp);
+    throw new Error(`${failed} of ${urls.length} files failed`);
+  }
+  // Copy into the live cache name in one go.
+  await caches.delete(SAVED);
+  const live = await caches.open(SAVED);
+  for (const req of await cache.keys()) await live.put(req, await cache.match(req));
+  await caches.delete(tmp);
+  const meta = { at: Date.now(), spotIds: o.spots.map((s) => s.id), names: o.spots.map((s) => s.name), files: urls.length - failed, tiles: plan.topo.length };
+  try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
+  return meta;
+}

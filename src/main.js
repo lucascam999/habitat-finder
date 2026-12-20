@@ -1,13 +1,20 @@
 import { loadAll, dataDir } from './load.js';
+import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked } from './spot-filter.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
-import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList } from './spot-detail.js';
+import { localDate } from './scoring/live.js';
+import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote } from './spot-detail.js';
+import { closuresFor } from './closures.js';
+import { mountOffline } from './offline-ui.js';
+import { cruiseRoads } from './cruise.js';
+import { cruiseCard, showLoop } from './cruise-ui.js';
+import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
@@ -40,6 +47,7 @@ function toggleSheet() {
 
 function showTab(name) {
   if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
+  if (name !== 'map') clearCruise?.();
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
   if (name === 'intel') intelApi?.refresh?.();
@@ -146,7 +154,8 @@ function overview(spot, view, site, km, species) {
   for (const g of view.groups) {
     tiles.append(el('div', { class: `score-tile g-${g.id}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), el('span', {}, `of ${g.bestPct}%`)));
   }
-  const parts = [siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
+  const note = closureNote(closures.get(spot.id), alertsChecked);
+  const parts = [...(note ? [note] : []), siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
   if (view.holding.length) {
     const chips = el('div', { class: 'chips' });
     for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
@@ -227,17 +236,26 @@ function drawTonight() {
   const sortBar = el('label', { class: 'q-sortbar' }, el('span', {}, 'Sort by'), sort);
 // Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
-  const rest = data.spots.filter((s) => !shown.has(s.id));
+  const rest = data.spots.filter((s) => !shown.has(s.id) && !isClosed(s.id));
   const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${data.spots.length} spots`));
   const restList = el('ul', { class: 'spot-list' });
   for (const spot of rest) restList.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
   more.append(restList);
+  let cruise = null;
+  try { cruise = cruiseLoopCard(data); } catch (err) { console.warn('[habitat-finder] cruise loop', err.message); }
+  // Spots NPWS has closed: out of the ranking, listed with the reason.
+  const shut = data.spots.filter((s) => isClosed(s.id));
+  const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
+    el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS tonight`),
+    ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
   const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
     ...(scored ? [sortBar] : []),
+    ...(cruise ? [cruise] : []),
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
+    ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : [])
   );
 }
@@ -266,7 +284,8 @@ async function drawPlanner() {
   if (!root || !data) return;
   const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
   const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for the ${spots.length} spots on your map. Potential, never a guarantee.`)];
+  const shutN = data.spots.filter((s) => isClosed(s.id)).length;
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for the ${spots.length} spots on your map. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
@@ -374,6 +393,11 @@ function openSpot(id, optionId, fit = true) {
     spot,
     route,
     access: appData.access.find((a) => a.id === spot.accessId),
+    closure: closures.get(id),
+    alertsChecked,
+    sightings: (appData.sightings || []).find((f) => f.id === id) || null,
+    sightingsChecked,
+    today: localDate(),
     speciesById: species,
     rockTypes: appData['rock-types'] || [],
     scoreView: view,
@@ -383,13 +407,52 @@ function openSpot(id, optionId, fit = true) {
     onSelect: (opt) => openSpot(id, opt),
     onStopTap: (n) => mapCtl?.focusStop(n),
     onClose: () => closeSpot(),
-    onLog: () => { logApi?.pickSpot(id); showTab('log'); }
+    onLog: () => { logApi?.pickSpot(id); showTab('log'); },
+    onShare: () => shareSpot(spot)
   });
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
   mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
+}
+
+// Share a night (option A, picture card, Lucas 20 Dec). The phone's share sheet
+// does the sending; nothing leaves the app without Lucas picking who.
+async function shareSpot(spot) {
+  const species = new Map(appData.species.map((s) => [s.id, s]));
+  const row = scorer?.rows.get(spot.id);
+  const date = scorer?.date || new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+  if (scorer && row && !scorer.weatherByDate.has(date)) {
+    try { await scorer.scoreWeek([spot], [date]); } catch { /* card says no forecast */ }
+  }
+  const card = nightCard({
+    spot,
+    date,
+    site: row ? scorer.site(spot.id, picked.find((p) => p.spot.id === spot.id)?.km ?? null) : null,
+    species: row ? spotView(row.score, species).allSpecies : [],
+    weather: scorer?.weatherByDate.get(date)
+  });
+  const result = await shareNight(card);
+  if (result?.fallback) showSharePreview(result);
+}
+
+// No share sheet (desktop browsers): show the card to copy or save by hand.
+function showSharePreview({ text, blob }) {
+  document.getElementById('share-preview')?.remove();
+  const url = blob ? URL.createObjectURL(blob) : null;
+  const copy = el('button', { type: 'button', class: 'btn pri' }, 'Copy text');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy failed: select the text'; }
+  });
+  const close = el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Close' }, '\u00d7');
+  const box = el('div', { id: 'share-preview', class: 'share-preview card', role: 'dialog', 'aria-label': 'Share this night' },
+    el('div', { class: 'q-top' }, el('b', {}, 'Share this night'), close),
+    ...(url ? [el('img', { src: url, alt: 'Night card' })] : []),
+    el('pre', { class: 'share-text' }, text),
+    el('div', { class: 'sd-buttons' }, copy, ...(url ? [el('a', { class: 'btn', href: url, download: 'herping-tonight.png' }, 'Save picture')] : [])));
+  close.addEventListener('click', () => { box.remove(); if (url) URL.revokeObjectURL(url); });
+  document.body.append(box);
 }
 
 // Leave the spot view: put the map back to the ranked pins.
@@ -414,6 +477,41 @@ let intelApi = null;
 let logApi = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
+// Live NPWS closures by spot id (src/closures.js) and when the feed was read.
+let closures = new Map();
+let alertsChecked = null;
+let sightingsChecked = null;
+let offlineApi = null;
+let clearCruise = null;
+let cruiseScoring = false;
+
+// Cruise loop (option A, Lucas 20 Dec): tonight's best night cruise roads in
+// range, linked into one drive from the start point.
+function cruiseLoopCard(data) {
+  const origin = currentFilter.origin || HOME;
+  const inRange = data.spots.filter((s) => !isClosed(s.id) && kmBetween(origin, s.location) <= (currentFilter.radiusKm || 30));
+  const accessById = new Map(data.access.map((a) => [a.id, a]));
+  const missing = [];
+  const roads = cruiseRoads(inRange, (s) => spotRoutes.get(s.id), (s) => accessById.get(s.accessId),
+    (s) => {
+      if (!scorer) return 1; // fixtures: no live scores, habitat only
+      const row = scorer.rows.get(s.id);
+      if (!row) missing.push(s);
+      return row ? scorer.site(s.id, kmBetween(origin, s.location)).value : 0;
+    },
+    (t) => targetFits(t, 'night'));
+  // Cruise roads are not on the map in Walk mode, so score them here once.
+  if (missing.length && !cruiseScoring) {
+    cruiseScoring = true;
+    scorer.scoreAll(missing).then(() => drawTonight(), (err) => console.warn('[habitat-finder] cruise scores', err.message));
+  }
+  return cruiseCard(origin, roads, (loop) => {
+    showTab('map');
+    clearCruise?.();
+    if (mapCtl?.map) clearCruise = showLoop(mapCtl.map, origin, loop, () => { clearCruise = null; });
+  });
+}
+const isClosed = (id) => closures.get(id)?.status === 'closed';
 
 function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
@@ -922,6 +1020,10 @@ async function start() {
   try {
     const result = await loadAll();
     data = result.data;
+    alertsChecked = result.alertsChecked;
+    sightingsChecked = result.sightingsChecked;
+    const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
+    closures = closuresFor(data.spots, data.access, data['park-alerts'] || [], routeNames);
     useSpecies(data.species);
     refreshWalked(data);
     renderIssues(result.issues);
@@ -945,7 +1047,8 @@ async function start() {
   try {
     if (dataDir() === 'data') scorer = createScorer(data);
     mapCtl = mountMap(document.getElementById('map'), {
-      spots: data.spots,
+      // NPWS-closed spots never reach the map, so they drop out of Tonight and Plan too.
+      spots: data.spots.filter((s) => !isClosed(s.id)),
       unverified: data.candidates || [],
       scorer,
       onSpotTap: (spot) => openSpot(spot.id),
@@ -966,11 +1069,16 @@ async function start() {
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
         drawTonight();
+        offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
     window.__hfMap = mapCtl;
+    // Offline mode B (Lucas, 20 Dec): keep tonight's spots saved on the phone.
+    offlineApi = mountOffline({ getSpots: () => picked.map((p) => p.spot), routesById: spotRoutes, habitatDir: 'data/habitat' });
+    window.__hfOffline = offlineApi;
+    offlineApi.spotsChanged();
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);
   }

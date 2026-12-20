@@ -35,5 +35,15 @@ export async function loadAll(dir = dataDir()) {
   // A file that failed to load is already reported above, so skip the
   // duplicate "not a JSON object" issue for it.
   const rest = result.issues.filter((i) => !(files[i.dataset] === null && i.path === '$'));
-  return { data: result.data, issues: issues.concat(rest) };
+  // When the park alerts feed was last read (top-level "checked"), so the app
+  // can say how fresh the closures are, even when there are none.
+  const alertsChecked = files['park-alerts']?.checked;
+  // Same for the daily sightings feed.
+  const sightingsChecked = files.sightings?.checked;
+  return {
+    data: result.data,
+    issues: issues.concat(rest),
+    alertsChecked: typeof alertsChecked === 'string' ? alertsChecked : null,
+    sightingsChecked: typeof sightingsChecked === 'string' ? sightingsChecked : null
+  };
 }

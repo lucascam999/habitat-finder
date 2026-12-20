@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseFeed, kindOf } from '../../scripts/park-alerts.mjs';
+import { spotClosure, closuresFor, norm } from '../../src/closures.js';
+
+// Made-up feed in the NPWS shape: one item per park, double-encoded HTML.
+const FEED = `<?xml version="1.0"?><rss><channel><title>Fires, floods and park closures</title>
+<item><title>Example Gully National Park</title><category>Closed areas</category><category>Fire bans</category>
+<link>http://www.example.org/example-gully/local-alerts</link><pubDate>Fri, 18 Dec 2026 08:37:00 +1100</pubDate>
+<description>&amp;lt;strong&amp;gt;Closed areas: Possum Gully Track&amp;lt;/strong&amp;gt;&amp;lt;p&amp;gt;Possum Gully Track is closed due to flood damage.&amp;lt;/p&amp;gt;&amp;lt;strong&amp;gt;Fire bans: Park fire ban&amp;lt;/strong&amp;gt;&amp;lt;p&amp;gt;No campfires.&amp;lt;/p&amp;gt;</description></item>
+<item><title>Shut Range Nature Reserve</title><category>Closed parks</category>
+<link>https://www.example.org/shut-range</link>
+<description><![CDATA[<strong>Closed parks: Shut Range Nature Reserve</strong> The reserve is closed due to fire.]]></description></item>
+<item><title>Somewhere Else National Park</title><category>Closed parks</category><description>closed</description></item>
+</channel></rss>`;
+
+const PARKS = new Set(['Example Gully National Park', 'Shut Range Nature Reserve']);
+
+test('feed parser keeps closures for our parks, drops fire bans and other parks', () => {
+  const alerts = parseFeed(FEED, PARKS, '2026-12-20');
+  assert.deepEqual(alerts.map((a) => [a.park, a.kind, a.title]), [
+    ['Example Gully National Park', 'area-closed', 'Possum Gully Track'],
+    ['Shut Range Nature Reserve', 'park-closed', 'Shut Range Nature Reserve']
+  ]);
+  assert.match(alerts[0].text, /closed due to flood damage/);
+  assert.equal(alerts[0].source.url, 'https://www.example.org/example-gully/local-alerts');
+  assert.equal(alerts[0].source.checked, '2026-12-20');
+  for (const a of alerts) assert.match(a.id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+
+test('kindOf maps NPWS categories', () => {
+  assert.equal(kindOf('Closed parks'), 'park-closed');
+  assert.equal(kindOf('Closed areas'), 'area-closed');
+  assert.equal(kindOf('Safety alerts'), 'other');
+});
+
+const access = [
+  { id: 'eg', npwsPark: 'Example Gully National Park' },
+  { id: 'sr', npwsPark: 'Shut Range Nature Reserve' },
+  { id: 'council' }
+];
+const spot = (id, accessId, name, route) => ({ id, accessId, name, route: { name: route } });
+
+test('a closed park closes every spot in it; a named track closes only its spot', () => {
+  const alerts = parseFeed(FEED, PARKS, '2026-12-20');
+  const spots = [
+    spot('possum', 'eg', 'Possum Gully, lower pools', 'Possum Gully Tk'),
+    spot('ridge', 'eg', 'Echidna Ridge', 'Echidna Ridge Fire Trail'),
+    spot('shut', 'sr', 'Shut Range loop', 'Loop'),
+    spot('town', 'council', 'Town reserve', 'Town Track')
+  ];
+  const c = closuresFor(spots, access, alerts);
+  assert.equal(c.get('possum').status, 'closed');
+  assert.match(c.get('possum').reason, /Possum Gully Track/);
+  assert.equal(c.get('ridge').status, null);
+  assert.equal(c.get('ridge').others.length, 1);
+  assert.equal(c.get('shut').status, 'closed');
+  assert.equal(c.has('town'), false);
+});
+
+test('generic names never match on their own', () => {
+  const alerts = [{ park: 'Example Gully National Park', kind: 'area-closed', title: 'Some Other Track', text: 'The track is closed.' }];
+  assert.equal(spotClosure(spot('x', 'eg', 'Track', 'Track'), access[0], alerts).status, null);
+});
+
+test('a road named only in the body, or a partial closure, is an alert, not a closure', () => {
+  const alerts = [
+    { park: 'Example Gully National Park', kind: 'area-closed', title: 'Lyrebird Falls access unsafe', text: 'Do not park on Gully Creek Rd to reach the falls.' },
+    { park: 'Example Gully National Park', kind: 'area-closed', title: 'Possum Gully Track partial closure', text: 'Closed from the bridge to the lookout.' }
+  ];
+  const road = spotClosure(spot('r', 'eg', 'Gully Creek Rd cruise', 'Gully Creek Road'), access[0], alerts);
+  assert.equal(road.status, 'alert');
+  assert.equal(road.alerts.length, 1);
+  assert.equal(spotClosure(spot('p', 'eg', 'Possum Gully', 'Possum Gully Track'), access[0], alerts).status, 'alert');
+});
+
+test('norm expands common road abbreviations', () => {
+  assert.equal(norm('West Rd').trim(), 'west road');
+  assert.equal(norm('Ck Tk').trim(), 'creek track');
+});
+
+test('bold text inside an alert body stays in that alert', () => {
+  const xml = `<rss><channel><item><title>Example Gully National Park</title><category>Closed areas</category>
+<description><![CDATA[<strong>Closed areas: Wombat Flat closed</strong> Wombat Flat is <strong>closed to the public between sunset and sunrise</strong> for made-up works. <strong>Penalties apply.</strong>]]></description></item></channel></rss>`;
+  const alerts = parseFeed(xml, PARKS, '2026-12-20');
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].title, 'Wombat Flat closed');
+  assert.match(alerts[0].text, /closed to the public between sunset and sunrise for made-up works\. Penalties apply/);
+});

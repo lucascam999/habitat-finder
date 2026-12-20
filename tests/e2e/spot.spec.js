@@ -100,3 +100,105 @@ test('spot detail: Log a walk opens the Log tab with that spot picked', async ({
   await expect(page.locator('body')).toHaveAttribute('data-view', 'log');
   await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
 });
+
+test('park closures: an NPWS closed park drops its spot and shows why', async ({ page }) => {
+  await page.route(/park-alerts\.json/, (route) => route.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      checked: '2026-12-20',
+      alerts: [{ id: 'test-closed', park: 'Test Closed Park', category: 'Closed parks', kind: 'park-closed', title: 'Test Closed Park', text: 'Closed for a made-up test fire.', source: { url: 'https://example.org/alert', title: 'Test alert', checked: '2026-12-20' } }]
+    })
+  }));
+  await ready(page, '?data=tests/fixtures/good');
+  const card = page.locator('#tab-tonight .closed-list');
+  await expect(card).toHaveAttribute('data-closed-count', '1');
+  await expect(page.locator('#tab-tonight .spot-list [data-spot-id="test-park-cruise"]')).toHaveCount(0);
+  await card.locator('summary').click();
+  await card.locator('[data-spot-id="test-park-cruise"]').click();
+  const note = page.locator('#tab-spot .closure-note');
+  await expect(note).toHaveAttribute('data-closure', 'closed');
+  await expect(note).toContainText('made-up test fire');
+  await expect(note).toContainText('checked 2026-12-20');
+});
+
+// A made-up cruise road for the fixture cruise spot (the fixture itself keeps
+// it route-less for the test above).
+const TEST_CRUISE_ROUTE = {
+  id: 'test-park-cruise',
+  sources: [{ url: 'https://example.org/test-cruise', title: 'Made-up test cruise road', checked: '2026-01-01' }],
+  options: [{
+    id: 'road', label: 'Test cruise road', mode: 'cruise', pick: 'main', summary: 'Made-up road for tests.', return: 'one-way',
+    lengthKm: 3, climbM: 20, steepestPct: 6, heightRangeM: [40, 60], level: 'easy', surface: { path: 100 }, habitatMix: { 'woodland-ridge': 100 },
+    mappedNames: ['Test Road'], parks: [], path: [[-33.7, 151.1], [-33.71, 151.11], [-33.72, 151.12]], profile: [[0, 60], [1500, 50], [3000, 40]],
+    stops: [{ n: 1, title: 'Road over a creek: Test Creek', at: [-33.71, 151.11], habitat: 'wetland-creek', text: 'Made-up slow point.', kind: 'road-crossing' }]
+  }]
+};
+
+test('cruise loop: Tonight card draws the loop on the map with stops', async ({ page }) => {
+  await page.route(/fixtures\/good\/routes\.json/, async (route) => {
+    const res = await route.fetch();
+    const file = await res.json();
+    file.routes.push(TEST_CRUISE_ROUTE);
+    await route.fulfill({ response: res, json: file });
+  });
+  await ready(page, '?data=tests/fixtures/good');
+  const card = page.locator('#tab-tonight .cruise-card');
+  await expect(card).toHaveAttribute('data-cruise', '1');
+  await expect(card.locator('a', { hasText: 'Start in Google Maps' })).toHaveAttribute('href', /google\.com\/maps\/dir\/\?api=1/);
+  await card.locator('[data-cruise-show]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  const float = page.locator('#cruise-float');
+  await expect(float).toBeVisible();
+  await float.locator('summary').click();
+  await expect(float).toContainText('Test car park');
+  await expect(float).toContainText('spotlight only once parked legally');
+  await expect(page.locator('.hf-cruise-stop')).toHaveCount(1);
+  await expect(page.locator('.hf-cruise-slow')).toHaveCount(1);
+  await float.locator('[aria-label="Close the cruise loop"]').click();
+  await expect(float).toHaveCount(0);
+  await expect(page.locator('.hf-cruise-stop')).toHaveCount(0);
+});
+
+test('share a night: opens the share sheet only on tap, with picture and text', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__shared = [];
+    navigator.canShare = () => true;
+    navigator.share = async (d) => { window.__shared.push({ text: d.text, files: (d.files || []).map((f) => [f.name, f.type, f.size]) }); };
+  });
+  await ready(page, '?data=tests/fixtures/good#spot=test-gully-walk');
+  expect(await page.evaluate(() => window.__shared.length)).toBe(0);
+  await page.locator('#tab-spot [data-share-night]').click();
+  await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+  const shared = await page.evaluate(() => window.__shared[0]);
+  expect(shared.text).toContain('Test Gully Walk');
+  expect(shared.text).toContain('8 to 11pm');
+  expect(shared.files[0][0]).toBe('herping-tonight.png');
+  expect(shared.files[0][2]).toBeGreaterThan(1000);
+});
+
+test('share a night: with no share sheet, a preview to copy or save', async ({ page }) => {
+  await page.addInitScript(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
+  await ready(page, '?data=tests/fixtures/good#spot=test-gully-walk');
+  await page.locator('#tab-spot [data-share-night]').click();
+  const box = page.locator('#share-preview');
+  await expect(box).toBeVisible();
+  await expect(box.locator('.share-text')).toContainText('Park: ');
+  await expect(box.locator('img')).toBeVisible();
+  await box.locator('[aria-label="Close"]').click();
+  await expect(box).toHaveCount(0);
+});
+
+test('spot detail: live sightings feed, night species first, tap for records', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  const card = page.locator('#tab-spot [data-sightings]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('4 records within 2 km in 90 days, 2 this week. Refreshed 2026-12-20.');
+  await expect(card.locator('.sf-row')).toHaveCount(3);
+  await expect(card.locator('.sf-row').first()).toHaveAttribute('data-sighting', 'test-night-frog');
+  await expect(card.locator('.sf-row.day')).toHaveCount(1);
+  await card.locator('.sf-row').first().locator('summary').click();
+  await expect(card.locator('.sf-row').first().locator('.sf-recs li')).toHaveCount(2);
+  await expect(card.locator('.sf-row').first().locator('.sf-recs li').nth(1)).toContainText('awaiting ID');
+});

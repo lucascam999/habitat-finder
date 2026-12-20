@@ -1,0 +1,77 @@
+// Offline mode (Lucas, 20 Dec). Network first for everything, so with signal
+// the app is always the newest deploy and never a stale copy. Only when the
+// network fails (or stalls in the bush) does it fall back to what
+// src/offline.js saved for tonight. Nothing here caches on its own, except the
+// last forecast, so tonight's scores still work with no signal.
+
+const SAVED = 'hf-offline-v1';
+const FORECAST = 'hf-forecast-v1';
+const SIX_TOPO = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/';
+// Weak signal can hang a request for a minute: give up and use the saved copy.
+const STALL_MS = 7000;
+
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('stalled')), ms);
+    promise.then((r) => { clearTimeout(t); resolve(r); }, (err) => { clearTimeout(t); reject(err); });
+  });
+}
+
+async function fromSaved(req, opts) {
+  const c = await caches.open(SAVED);
+  return c.match(req, opts);
+}
+
+async function sameOrigin(req) {
+  try {
+    return await withTimeout(fetch(req), STALL_MS);
+  } catch (err) {
+    const hit = (await fromSaved(req)) || (req.mode === 'navigate' ? await fromSaved(new URL('./', self.registration.scope).href, { ignoreSearch: true }) || await fromSaved(new URL('index.html', self.registration.scope).href, { ignoreSearch: true }) : null);
+    if (hit) return hit;
+    throw err;
+  }
+}
+
+// Saved NSW topo tiles first (they change rarely), then the network.
+async function topoTile(req) {
+  return (await fromSaved(req)) || fetch(req);
+}
+
+// OpenStreetMap's tiles may not be stored for offline use (OSMF tile policy),
+// so with no signal show the saved NSW topo tile for the same place instead.
+async function osmTile(req) {
+  try {
+    return await withTimeout(fetch(req), STALL_MS);
+  } catch (err) {
+    const m = new URL(req.url).pathname.match(/^\/(\d+)\/(\d+)\/(\d+)\.png$/);
+    const hit = m ? await fromSaved(`${SIX_TOPO}${m[1]}/${m[3]}/${m[2]}`) : null;
+    if (hit) return hit;
+    throw err;
+  }
+}
+
+async function forecast(req) {
+  const c = await caches.open(FORECAST);
+  try {
+    const res = await withTimeout(fetch(req), STALL_MS);
+    if (res.ok) c.put(req, res.clone());
+    return res;
+  } catch (err) {
+    const hit = await c.match(req);
+    if (hit) return hit;
+    throw err;
+  }
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
+  else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
+  else if (url.hostname === 'tile.openstreetmap.org') e.respondWith(osmTile(req));
+  else if (url.hostname === 'api.open-meteo.com') e.respondWith(forecast(req));
+});

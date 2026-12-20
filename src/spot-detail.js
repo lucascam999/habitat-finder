@@ -7,6 +7,7 @@
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
+import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
 export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8', habitat: '#d59cf0' };
 export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby', habitat: 'Herping route' };
@@ -179,6 +180,37 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+/**
+ * Live sightings feed for a spot (layout B "by species", built as the recommended
+ * option on 20 Dec 2026 while Lucas was away; mockups/sightings-feed). Night species first,
+ * then dusk and day. Tap a species for its records. Returns null with no feed.
+ */
+export function sightingsCard(feed, speciesById, today, checked) {
+  if (!feed) return null;
+  const g = feedBySpecies(feed, speciesById, today);
+  const row = (r) => el('details', { class: `sf-row${r.night ? '' : ' day'}`, 'data-sighting': r.key },
+    el('summary', {},
+      el('i', { class: 'sf-dot' }),
+      el('span', { class: 'sf-text' },
+        el('span', { class: 'name' }, r.name, r.isNew ? el('em', { class: 'sf-new' }, 'new') : null),
+        el('small', {}, speciesLine(r), r.threatened ? ', threatened, area level only' : ''))),
+    el('ul', { class: 'sf-recs' }, ...r.records.map((x) => el('li', {},
+      `${x.observed}${x.time ? `, ${clock(x.time)}` : ''}${x.grade === 'needs_id' ? ', awaiting ID' : ''}${x.obscured ? ', location obscured' : ''}. `,
+      el('a', { href: x.url, target: '_blank', rel: 'noopener' }, 'iNaturalist')))));
+  const total = g.last90Days;
+  const head = total
+    ? `${total} record${total === 1 ? '' : 's'} within ${feed.radiusKm} km in 90 days, ${g.last7Days} this week.${checked ? ` Refreshed ${checked}.` : ''}`
+    : `No herp records within ${feed.radiusKm} km in the last 90 days.${checked ? ` Refreshed ${checked}.` : ''}`;
+  return el('div', { class: 'card sd-section sd-sightings', 'data-sightings': '' },
+    el('div', { class: 'label' }, 'Seen nearby lately'),
+    el('div', { class: 'meta' }, head),
+    g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
+    g.day.length ? el('div', { class: 'label sf-day-label' }, 'Dusk and day') : null,
+    g.day.length ? el('div', { class: 'sf-list' }, ...g.day.map(row)) : null,
+    el('div', { class: 'meta' }, 'Area activity from iNaturalist, never an exact place to go. Some are garden or snake-catcher records.'),
+    el('a', { href: feed.source.url, target: '_blank', rel: 'noopener' }, 'Open on iNaturalist'));
+}
+
 const SVG = 'http://www.w3.org/2000/svg';
 function profileSvg(o, colour) {
   const W = 320;
@@ -211,6 +243,12 @@ function profileSvg(o, colour) {
  * @param {HTMLElement} root
  * @param {object} ctx { spot, route, access, speciesById, scoreView, selected, onSelect(optionId), onClose() }
  */
+function shareButton(onShare) {
+  const b = el('button', { type: 'button', class: 'btn', 'data-share-night': '' }, 'Share this night');
+  b.addEventListener('click', onShare);
+  return b;
+}
+
 function logButton(onLog) {
   const b = el('button', { type: 'button', class: 'btn', 'data-log-here': '' }, 'Log a walk');
   b.addEventListener('click', onLog);
@@ -237,6 +275,29 @@ export function speciesChanceList(items, first = 6) {
   return el('div', {}, list, rest);
 }
 
+/**
+ * Live NPWS closure or alert for a spot (src/closures.js), with each alert's
+ * reason and a link to the NPWS page. Returns null when there is none.
+ */
+export function closureNote(c, checked, withOthers = false) {
+  const others = withOthers ? c?.others || [] : [];
+  if (!c?.status && !others.length) return null;
+  const item = (a) => el('li', {},
+    el('b', {}, `${a.category}: ${a.title}. `),
+    a.text ? `${a.text.length > 220 ? `${a.text.slice(0, 220).replace(/\s\S*$/, '')}...` : a.text} ` : '',
+    el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, 'NPWS alert'));
+  const when = checked ? ` Alerts checked ${checked}.` : '';
+  const fold = others.length ? el('details', { class: 'closure-others' },
+    el('summary', {}, `${others.length} other NPWS alert${others.length === 1 ? '' : 's'} in this park`),
+    el('ul', {}, ...others.map(item))) : null;
+  if (!c.status) return el('div', { class: 'closure-note other', 'data-closure': 'other' }, fold, el('div', { class: 'meta' }, `None of them names this spot's track or road.${when}`));
+  return el('div', { class: `closure-note ${c.status}`, 'data-closure': c.status },
+    el('div', { class: 'label' }, c.status === 'closed' ? 'Closed by NPWS' : 'NPWS park alert'),
+    el('ul', {}, ...c.alerts.map(item)),
+    el('div', { class: 'meta' }, `${c.status === 'closed' ? 'Left out of Tonight, Plan and the map until NPWS lifts it.' : 'This spot stays in: the alert names it but does not close its track.'}${when}`),
+    fold);
+}
+
 export function renderSpotDetail(root, ctx) {
   const { spot, route, access, speciesById, scoreView } = ctx;
   const options = orderedOptions(route);
@@ -252,6 +313,8 @@ export function renderSpotDetail(root, ctx) {
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
 
   const parts = [head];
+  const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
+  if (closed) parts.push(closed);
 
   if (options.length) {
     const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });
@@ -323,6 +386,9 @@ export function renderSpotDetail(root, ctx) {
       speciesChanceList(scoreView.allSpecies)));
   }
 
+  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);
+  if (seen) parts.push(seen);
+
   // Species by zone.
   const zones = el('div', { class: 'sd-zones' });
   for (const z of speciesByZone(spot, speciesById)) {
@@ -392,7 +458,8 @@ export function renderSpotDetail(root, ctx) {
   parts.push(el('div', { class: 'sd-buttons' },
     el('a', { class: 'btn pri', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'data-directions': '' }, 'Directions'),
     el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info'),
-    ctx.onLog ? logButton(ctx.onLog) : null));
+    ctx.onLog ? logButton(ctx.onLog) : null,
+    ctx.onShare ? shareButton(ctx.onShare) : null));
 
   if (route) {
     parts.push(el('div', { class: 'meta sd-sources' }, 'Route data: ',

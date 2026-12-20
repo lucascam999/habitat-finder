@@ -1346,6 +1346,309 @@
      "return": "same-way"
     }
    ]
+  },
+  {
+   "spotId": "topham-track-dusk",
+   "options": [
+    {
+     "id": "track",
+     "label": "Topham track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Topham track from West Head Rd along the ridge heath, back the same way.",
+     "waypoints": [
+      [
+       151.26912,
+       -33.60946
+      ],
+      [
+       151.25568,
+       -33.59959
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "bairne-track-dusk",
+   "options": [
+    {
+     "id": "ridge",
+     "label": "First 1.5 km",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Bairne track from Number 8 post along the ridge, back the same way before the gate deadline.",
+     "waypoints": [
+      [
+       151.26979,
+       -33.60777
+      ],
+      [
+       151.29092,
+       -33.61332
+      ]
+     ],
+     "cutAtM": 1500,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "heath-rock",
+       "text": "Turn back here to be through the gate by 8:15pm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "waratah-track-dusk",
+   "options": [
+    {
+     "id": "heath",
+     "label": "First 1.5 km",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Waratah track from Number 2 post across the heath, back the same way before the gate deadline.",
+     "waypoints": [
+      [
+       151.25802,
+       -33.64112
+      ],
+      [
+       151.23216,
+       -33.62881
+      ]
+     ],
+     "cutAtM": 1500,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "heath-rock",
+       "text": "Turn back here to be through the gate by 8:15pm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "smiths-creek-trail-terrey-hills",
+   "options": [
+    {
+     "id": "creek",
+     "label": "Down to Smiths Creek",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Perimeter Trail then Smiths Creek West Trail from Booligal Rd down to the creek, back the same way.",
+     "waypoints": [
+      [
+       151.20836,
+       -33.67396
+      ],
+      [
+       151.20854,
+       -33.67318
+      ],
+      [
+       151.21197,
+       -33.65742
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back at the creek",
+       "habitat": "wet-forest-gully",
+       "text": "The creek below is tidal and muddy: turn back here."
+      }
+     ]
+    },
+    {
+     "id": "ridge",
+     "label": "Ridge section",
+     "mode": "walk",
+     "pick": "short",
+     "summary": "The upper Smiths Creek Trail along the ridge, back the same way.",
+     "waypoints": [
+      [
+       151.20836,
+       -33.67396
+      ],
+      [
+       151.20854,
+       -33.67318
+      ],
+      [
+       151.21197,
+       -33.65742
+      ]
+     ],
+     "cutAtM": 1500
+    }
+   ]
+  },
+  {
+   "spotId": "marramarra-smugglers-ridge",
+   "options": [
+    {
+     "id": "ridge",
+     "label": "Marramarra Ridge north",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Marramarra Ridge Trail north from the Smugglers turn-off along the main ridge, back the same way.",
+     "waypoints": [
+      [
+       151.0691,
+       -33.56051
+      ],
+      [
+       151.07171,
+       -33.55669
+      ],
+      [
+       151.07773,
+       -33.55134
+      ],
+      [
+       151.07938,
+       -33.54744
+      ]
+     ],
+     "cutAtM": 3000
+    },
+    {
+     "id": "smugglers",
+     "label": "To Smugglers Ridge",
+     "mode": "walk",
+     "pick": "long",
+     "summary": "Smugglers Ridge from the NPWS turn-off parking, west along the ridge and back.",
+     "waypoints": [
+      [
+       151.0691,
+       -33.56051
+      ],
+      [
+       151.06286,
+       -33.55842
+      ],
+      [
+       151.06066,
+       -33.55111
+      ]
+     ],
+     "cutAtM": 2500,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "heath-rock",
+       "text": "Turn back here and walk the ridge again slowly on the way out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "long-trail-duffys-forest",
+   "options": [
+    {
+     "id": "ridge",
+     "label": "Ridge, first 3 km",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Perimeter Trail from Cullamine Rd to the Long Trail, then north along the ridge and back.",
+     "waypoints": [
+      [
+       151.1897,
+       -33.66312
+      ],
+      [
+       151.19307,
+       -33.6597
+      ],
+      [
+       151.18723,
+       -33.65491
+      ],
+      [
+       151.18273,
+       -33.64838
+      ]
+     ],
+     "cutAtM": 3000,
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back",
+       "habitat": "heath-rock",
+       "text": "Turn back here, or go on to Peach Trees lookout."
+      }
+     ]
+    },
+    {
+     "id": "peach",
+     "label": "To Peach Trees",
+     "mode": "walk",
+     "pick": "long",
+     "summary": "The whole Long Trail to Peach Trees lookout over Cowan Creek and back.",
+     "waypoints": [
+      [
+       151.1897,
+       -33.66312
+      ],
+      [
+       151.19307,
+       -33.6597
+      ],
+      [
+       151.18723,
+       -33.65491
+      ],
+      [
+       151.18273,
+       -33.64838
+      ],
+      [
+       151.17804,
+       -33.6307
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "duffys-wharf-track",
+   "options": [
+    {
+     "id": "wharf",
+     "label": "Down to the wharf",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Slades Trail then Duffys Wharf Track down to Cowan Creek, back the same way.",
+     "waypoints": [
+      [
+       151.18115,
+       -33.66861
+      ],
+      [
+       151.17887,
+       -33.66836
+      ],
+      [
+       151.17257,
+       -33.66537
+      ]
+     ],
+     "stops": [
+      {
+       "atFrac": 1.0,
+       "title": "Turn back at the wharf",
+       "habitat": "wet-forest-gully",
+       "text": "Turn back here. Skip the off-track spur at night."
+      }
+     ]
+    }
+   ]
   }
  ],
  "notMapped": {}
