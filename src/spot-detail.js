@@ -6,6 +6,8 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { feedBySpecies, speciesLine, clock } from './sightings.js';
+
 export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8', habitat: '#d59cf0' };
 export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby', habitat: 'Herping route' };
 const PICK_ORDER = ['habitat', 'short', 'main', 'long', 'flat'];
@@ -175,6 +177,37 @@ function el(tag, attrs = {}, ...children) {
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
   return node;
+}
+
+/**
+ * Live sightings feed for a spot (layout B "by species", built as the recommended
+ * option on 20 Dec 2026 while Lucas was away; mockups/sightings-feed). Night species first,
+ * then dusk and day. Tap a species for its records. Returns null with no feed.
+ */
+export function sightingsCard(feed, speciesById, today, checked) {
+  if (!feed) return null;
+  const g = feedBySpecies(feed, speciesById, today);
+  const row = (r) => el('details', { class: `sf-row${r.night ? '' : ' day'}`, 'data-sighting': r.key },
+    el('summary', {},
+      el('i', { class: 'sf-dot' }),
+      el('span', { class: 'sf-text' },
+        el('span', { class: 'name' }, r.name, r.isNew ? el('em', { class: 'sf-new' }, 'new') : null),
+        el('small', {}, speciesLine(r), r.threatened ? ', threatened, area level only' : ''))),
+    el('ul', { class: 'sf-recs' }, ...r.records.map((x) => el('li', {},
+      `${x.observed}${x.time ? `, ${clock(x.time)}` : ''}${x.grade === 'needs_id' ? ', awaiting ID' : ''}${x.obscured ? ', location obscured' : ''}. `,
+      el('a', { href: x.url, target: '_blank', rel: 'noopener' }, 'iNaturalist')))));
+  const total = g.last90Days;
+  const head = total
+    ? `${total} record${total === 1 ? '' : 's'} within ${feed.radiusKm} km in 90 days, ${g.last7Days} this week.${checked ? ` Refreshed ${checked}.` : ''}`
+    : `No herp records within ${feed.radiusKm} km in the last 90 days.${checked ? ` Refreshed ${checked}.` : ''}`;
+  return el('div', { class: 'card sd-section sd-sightings', 'data-sightings': '' },
+    el('div', { class: 'label' }, 'Seen nearby lately'),
+    el('div', { class: 'meta' }, head),
+    g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
+    g.day.length ? el('div', { class: 'label sf-day-label' }, 'Dusk and day') : null,
+    g.day.length ? el('div', { class: 'sf-list' }, ...g.day.map(row)) : null,
+    el('div', { class: 'meta' }, 'Area activity from iNaturalist, never an exact place to go. Some are garden or snake-catcher records.'),
+    el('a', { href: feed.source.url, target: '_blank', rel: 'noopener' }, 'Open on iNaturalist'));
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -351,6 +384,9 @@ export function renderSpotDetail(root, ctx) {
       el('div', { class: 'meta' }, 'Chance of finding each in 2 hours tonight. Bars are relative to the most likely. Potential, never a guarantee.'),
       speciesChanceList(scoreView.allSpecies)));
   }
+
+  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);
+  if (seen) parts.push(seen);
 
   // Species by zone.
   const zones = el('div', { class: 'sd-zones' });

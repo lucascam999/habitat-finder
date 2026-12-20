@@ -7,6 +7,7 @@ import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
+import { localDate } from './scoring/live.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
@@ -383,6 +384,9 @@ function openSpot(id, optionId, fit = true) {
     access: appData.access.find((a) => a.id === spot.accessId),
     closure: closures.get(id),
     alertsChecked,
+    sightings: (appData.sightings || []).find((f) => f.id === id) || null,
+    sightingsChecked,
+    today: localDate(),
     speciesById: species,
     scoreView: view,
     site: row ? scorer.site(id, picked.find((p) => p.spot.id === id)?.km ?? null) : null,
@@ -464,6 +468,7 @@ let scorer = null;
 // Live NPWS closures by spot id (src/closures.js) and when the feed was read.
 let closures = new Map();
 let alertsChecked = null;
+let sightingsChecked = null;
 let offlineApi = null;
 let clearCruise = null;
 let cruiseScoring = false;
@@ -984,6 +989,7 @@ async function start() {
     const result = await loadAll();
     data = result.data;
     alertsChecked = result.alertsChecked;
+    sightingsChecked = result.sightingsChecked;
     const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
     closures = closuresFor(data.spots, data.access, data['park-alerts'] || [], routeNames);
     useSpecies(data.species);

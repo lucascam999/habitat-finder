@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "checked": "2026-12-20",
+  "spots": [
+    {
+      "id": "test-gully-walk",
+      "radiusKm": 2,
+      "last90Days": 4,
+      "last7Days": 2,
+      "source": { "url": "https://example.org/records", "title": "iNaturalist: made-up test records", "checked": "2026-12-20" },
+      "records": [
+        { "taxonId": 1001, "name": "Testus noctis", "commonName": "Test Night Frog", "speciesId": "test-night-frog", "observed": "2026-12-18", "time": "21:40", "grade": "research", "obscured": false, "url": "https://example.org/obs/1" },
+        { "taxonId": 1002, "name": "Testus diurnus", "commonName": "Test Day Snake", "speciesId": "test-day-snake", "observed": "2026-12-17", "time": "12:55", "grade": "research", "obscured": false, "url": "https://example.org/obs/2" },
+        { "taxonId": 1001, "name": "Testus noctis", "commonName": "Test Night Frog", "speciesId": "test-night-frog", "observed": "2026-11-02", "grade": "needs_id", "obscured": false, "url": "https://example.org/obs/3" },
+        { "taxonId": 1003, "name": "Testus ignotus", "commonName": "Test Unlisted Gecko", "observed": "2026-10-01", "time": "22:05", "grade": "research", "obscured": true, "url": "https://example.org/obs/4" }
+      ]
+    }
+  ]
+}

@@ -185,3 +185,17 @@ test('share a night: with no share sheet, a preview to copy or save', async ({ p
   await box.locator('[aria-label="Close"]').click();
   await expect(box).toHaveCount(0);
 });
+
+test('spot detail: live sightings feed, night species first, tap for records', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  const card = page.locator('#tab-spot [data-sightings]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('4 records within 2 km in 90 days, 2 this week. Refreshed 2026-12-20.');
+  await expect(card.locator('.sf-row')).toHaveCount(3);
+  await expect(card.locator('.sf-row').first()).toHaveAttribute('data-sighting', 'test-night-frog');
+  await expect(card.locator('.sf-row.day')).toHaveCount(1);
+  await card.locator('.sf-row').first().locator('summary').click();
+  await expect(card.locator('.sf-row').first().locator('.sf-recs li')).toHaveCount(2);
+  await expect(card.locator('.sf-row').first().locator('.sf-recs li').nth(1)).toContainText('awaiting ID');
+});
