@@ -52,17 +52,38 @@ test('a closed park closes every spot in it; a named track closes only its spot'
   const c = closuresFor(spots, access, alerts);
   assert.equal(c.get('possum').status, 'closed');
   assert.match(c.get('possum').reason, /Possum Gully Track/);
-  assert.equal(c.get('ridge').status, 'alert');
+  assert.equal(c.get('ridge').status, null);
+  assert.equal(c.get('ridge').others.length, 1);
   assert.equal(c.get('shut').status, 'closed');
   assert.equal(c.has('town'), false);
 });
 
 test('generic names never match on their own', () => {
   const alerts = [{ park: 'Example Gully National Park', kind: 'area-closed', title: 'Some Other Track', text: 'The track is closed.' }];
-  assert.equal(spotClosure(spot('x', 'eg', 'Track', 'Track'), access[0], alerts).status, 'alert');
+  assert.equal(spotClosure(spot('x', 'eg', 'Track', 'Track'), access[0], alerts).status, null);
+});
+
+test('a road named only in the body, or a partial closure, is an alert, not a closure', () => {
+  const alerts = [
+    { park: 'Example Gully National Park', kind: 'area-closed', title: 'Lyrebird Falls access unsafe', text: 'Do not park on Gully Creek Rd to reach the falls.' },
+    { park: 'Example Gully National Park', kind: 'area-closed', title: 'Possum Gully Track partial closure', text: 'Closed from the bridge to the lookout.' }
+  ];
+  const road = spotClosure(spot('r', 'eg', 'Gully Creek Rd cruise', 'Gully Creek Road'), access[0], alerts);
+  assert.equal(road.status, 'alert');
+  assert.equal(road.alerts.length, 1);
+  assert.equal(spotClosure(spot('p', 'eg', 'Possum Gully', 'Possum Gully Track'), access[0], alerts).status, 'alert');
 });
 
 test('norm expands common road abbreviations', () => {
   assert.equal(norm('West Rd').trim(), 'west road');
   assert.equal(norm('Ck Tk').trim(), 'creek track');
+});
+
+test('bold text inside an alert body stays in that alert', () => {
+  const xml = `<rss><channel><item><title>Example Gully National Park</title><category>Closed areas</category>
+<description><![CDATA[<strong>Closed areas: Wombat Flat closed</strong> Wombat Flat is <strong>closed to the public between sunset and sunrise</strong> for made-up works. <strong>Penalties apply.</strong>]]></description></item></channel></rss>`;
+  const alerts = parseFeed(xml, PARKS, '2026-12-20');
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].title, 'Wombat Flat closed');
+  assert.match(alerts[0].text, /closed to the public between sunset and sunrise for made-up works\. Penalties apply/);
 });

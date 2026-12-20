@@ -55,7 +55,7 @@ export function kindOf(category) {
 const KEEP_OTHER = /fire|flood|storm|hazard|danger/i;
 const DROP_OTHER = /fire ban/i;
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'alert';
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'alert';
 
 /**
  * Parse the feed. Returns alert records for the named parks only.
@@ -75,21 +75,29 @@ export function parseFeed(xml, parks, checked) {
     // The description is HTML, often entity-encoded twice.
     let html = tag(item, 'description');
     for (let i = 0; i < 2 && /&lt;|&amp;lt;/.test(html); i++) html = decode(html);
-    const parts = html.split(/<strong[^>]*>/i).slice(1);
-    const sections = parts.length
-      ? parts.map((p) => {
-        const [head, ...rest] = p.split(/<\/strong>/i);
-        return { head: plain(head), body: plain(rest.join(' ')) };
-      })
-      : [{ head: cats[0] || 'Alert', body: plain(html) }];
+    // Each alert starts with "<strong>Category: title</strong>". Other bold
+    // text inside an alert's body stays part of that body.
+    const sections = [];
+    const parts = html.split(/<strong[^>]*>/i);
+    let lead = plain(parts[0]);
+    for (const p of parts.slice(1)) {
+      const [headHtml, ...rest] = p.split(/<\/strong>/i);
+      const head = plain(headHtml);
+      const body = plain(rest.join(' '));
+      const m = head.match(/^([^:]{3,40}):\s*(.*)$/);
+      const isHead = m && (cats.some((c) => c.toLowerCase() === m[1].trim().toLowerCase()) || kindOf(m[1]) !== 'other');
+      if (isHead) sections.push({ category: m[1].trim(), title: m[2], body });
+      else if (sections.length) sections.at(-1).body = `${sections.at(-1).body} ${head} ${body}`.trim();
+      else lead = `${lead} ${head} ${body}`.trim();
+    }
+    if (!sections.length && lead) sections.push({ category: cats[0] || 'Alert', title: '', body: lead });
     sections.forEach((sec, i) => {
-      const m = sec.head.match(/^([^:]{3,40}):\s*(.+)$/);
-      const category = m ? m[1].trim() : cats[i] || cats[0] || 'Alert';
-      const title = (m ? m[2] : sec.head).replace(/[.:\s]+$/, '').trim() || category;
+      const category = sec.category;
+      const title = sec.title.replace(/[.:\s]+$/, '').trim() || category;
       const kind = kindOf(category);
       if (kind === 'other' && (!KEEP_OTHER.test(category) || DROP_OTHER.test(category))) return;
       let id = slug(`${park}-${title}`);
-      while (seen.has(id)) id = `${id}-${i + 2}`.slice(0, 64);
+      for (let n = 2; seen.has(id); n++) id = `${slug(`${park}-${title}`)}-${n}`;
       seen.add(id);
       out.push({
         id, park, category, kind, title,
@@ -134,6 +142,8 @@ async function main() {
   const checked = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
   const alerts = parseFeed(xml, parks, checked);
   const file = { schemaVersion: 1, checked, alerts };
+  for (const a of alerts) console.log(`${a.kind} | ${a.park} | ${a.category} | ${a.title} | ${a.text.slice(0, 160)}`);
+
   // Unchanged (same alerts, same day): leave the file so nothing is committed.
   // The checked date still moves once a day, so the app can show freshness.
   try {

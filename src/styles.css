@@ -512,3 +512,5 @@ body[data-view="map"] .map-fab { display: block; }
 .closed-list { margin-top: 10px; }
 .closed-list summary { color: #e9a38f; cursor: pointer; font-size: 0.85rem; }
 .closed-row { padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.closure-note.other { border-left-color: var(--line); background: transparent; padding: 4px 10px; }
+.closure-others summary { cursor: pointer; color: var(--muted); }
