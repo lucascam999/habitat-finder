@@ -53,3 +53,18 @@ test('picks spread out and keep clear of taken spots', () => {
   assert.deepEqual(picked.map((p) => p.score), [9, 7]);
   assert.equal(slug('Smiths Creek West TRAIL from Booligal Road!'), 'smiths-creek-west-trail-from-booligal-road');
 });
+
+test('cruise roads: side points sit either side, and bush on both sides drives the score', async () => {
+  const { sideSamples, roadScore, longestRun } = await import('../../scripts/candidates/lib.mjs');
+  const road = [[151.1, -33.7], [151.1, -33.71]]; // made up, runs north to south
+  const s = sideSamples([road], 200, 80);
+  assert.ok(s.length >= 5);
+  const d = km(s[2].left, s[2].right);
+  assert.ok(d > 0.15 && d < 0.17, String(d));
+  assert.ok(Math.abs(s[2].left.lat - s[2].right.lat) < 0.0001);
+  assert.equal(longestRun([true, true, false, true, true, true]), 3);
+  const bush = roadScore({ bothSidesPct: 90, longestKm: 4, wetPct: 20, allTime: 5, last90Days: 0, quiet: false });
+  const suburb = roadScore({ bothSidesPct: 5, longestKm: 0.2, wetPct: 0, allTime: 3000, last90Days: 40, quiet: true });
+  assert.ok(bush > suburb, `${bush} vs ${suburb}`);
+  assert.ok(roadScore({ bothSidesPct: 100, longestKm: 9, wetPct: 90, allTime: 1e5, last90Days: 99, quiet: true }) <= 10);
+});

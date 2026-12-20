@@ -1,0 +1,50 @@
+# Candidate finder
+
+Finds possible spots from public data with no AI, habitat first. Runs weekly
+(`.github/workflows/candidates.yml`); each run scans the next ring out from
+home (`config.json`, progress in `state.json`). Results go into
+`data/candidates.json` as `unverified`: shown faintly on the map, never in
+Tonight, until a person or the AI sweep checks them with the full spot method.
+
+## Walking tracks
+
+Every named fire trail and path (NSW Transport Theme, functionhierarchy 8 and
+9). Kept when it is 600 m or longer, at least 35% of points along it fall in a
+good habitat zone, it crosses no NPWS park that is closed at night or has no
+access record, its middle is on an always-open park or mapped public bushland,
+the land about 300 m in from the trailhead is public too, and it starts within
+120 m of a public road.
+
+## Cruise roads
+
+What makes a road good for cruising (Lucas, 21 Dec: "a lot of good habitat
+either side"). These are judgement calls built from the cruise spots that
+already work (West Head Rd, Bobbin Head Rd, McCarrs Creek Rd). Each one stands
+for something a cruiser needs:
+
+1. **Bush on both sides.** Snakes and frogs cross from habitat to habitat. A
+   road with bush on one side only, or houses on both, has few crossings.
+   Points 80 m either side of the road are checked every 200 m; a point counts
+   when it falls in a habitat zone. The share of places where BOTH sides are
+   bush is most of the score.
+2. **A long unbroken stretch.** One slow pass needs at least 2 km of bush in a
+   row; 4 km or more scores full.
+3. **Creeks, gullies and soaks.** Frogs and many snakes concentrate where a
+   road crosses wet ground, so wet-forest-gully and wetland-creek zones beside
+   the road add a little.
+4. **Quiet at night.** Motorways and highways (functionhierarchy 1 and 2) are
+   left out: heavy traffic, no way to drive slowly, nowhere to stop. Classes 3
+   and 4 stay in, because the best park roads (Bobbin Head Rd, Ku-ring-gai
+   Chase Rd, McCarrs Creek Rd) are class 3; local roads (5 to 7) get a small
+   bonus for being quieter.
+5. **Legal at night.** The road must not run inside a park whose gates shut
+   (config `excludeAreas`, and parks closed at night per their access
+   records). Public through-roads are fine.
+6. **Records as support only.** iNaturalist counts near the middle add up to 2
+   points, scaled down when habitat is poor, so a busy suburb cannot outrank
+   bush.
+
+Not checked by the script, left for the verifier: safe places to pull over,
+the speed limit, sight lines, and whether stopping is allowed. NSW rules:
+fitted driving lamps are legal; spotlights only when stopped and parked
+legally.

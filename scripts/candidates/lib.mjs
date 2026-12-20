@@ -180,3 +180,59 @@ export function pickSpread(cands, taken, minKm = 1.2, max = 40) {
   }
   return out;
 }
+
+/**
+ * Points beside a path: for each sample every stepM metres, one point offsetM
+ * to the left and one to the right, square to the path. Used to ask whether a
+ * road has good habitat on both sides.
+ */
+export function sideSamples(paths, stepM = 200, offsetM = 80) {
+  const out = [];
+  for (const p of paths) {
+    const pts = samplePaths([p], stepM);
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)];
+      const b = pts[Math.min(pts.length - 1, i + 1)];
+      const kx = 111.32 * Math.cos((pts[i].lat * Math.PI) / 180);
+      const dx = (b.lng - a.lng) * kx;
+      const dy = (b.lat - a.lat) * 110.574;
+      const len = Math.hypot(dx, dy);
+      if (!len) continue;
+      const nx = (-dy / len) * (offsetM / 1000);
+      const ny = (dx / len) * (offsetM / 1000);
+      out.push({
+        centre: pts[i],
+        left: { lat: pts[i].lat + ny / 110.574, lng: pts[i].lng + nx / kx },
+        right: { lat: pts[i].lat - ny / 110.574, lng: pts[i].lng - nx / kx }
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Cruise road score out of 10 (judgement calls, written down in
+ * scripts/candidates/README.md): bush on both sides is most of it (5), a long
+ * unbroken bush stretch (1), creeks, gullies and soaks along it (1), then
+ * records as support (up to 2, scaled by habitat) and a quiet road class (1).
+ */
+export function roadScore({ bothSidesPct, longestKm, wetPct, allTime, last90Days, quiet }) {
+  const hab = bothSidesPct / 100;
+  const run = Math.min(1, longestKm / 4);
+  const wet = Math.min(1, wetPct / 20);
+  const rec = Math.min(1, Math.log10(1 + allTime) / 2.5);
+  const recent = Math.min(1, last90Days / 5);
+  const total = 5 * hab + run + wet + (1.4 * rec + 0.6 * recent) * Math.max(hab, 0.25) + (quiet ? 1 : 0);
+  return Math.round(Math.min(10, total) * 10) / 10;
+}
+
+/** Longest run of consecutive true values, in steps. */
+export function longestRun(flags) {
+  let best = 0;
+  let cur = 0;
+  for (const f of flags) {
+    cur = f ? cur + 1 : 0;
+    best = Math.max(best, cur);
+  }
+  return best;
+}

@@ -1323,6 +1323,110 @@
     "checked": "2026-12-20"
    },
    "checked": "2026-12-20"
+  },
+  {
+   "id": "auto-cruise-cottage-point-road",
+   "name": "Cottage Point Road cruise (3.4 km of bush in a row)",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.631,
+    "lng": 151.204,
+    "precision": "area"
+   },
+   "distanceKm": 12.7,
+   "tenure": {
+    "kind": "public-road",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+     "title": "NSW Transport Theme: Cottage Point Road, a public road",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 7,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.631&lng=151.204&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 7,
+   "habitatMix": {
+    "none": 8,
+    "woodland-ridge": 60,
+    "heath-rock": 30,
+    "wet-forest-gully": 3
+   },
+   "checks": [
+    "Public road (NSW Transport Theme, local road), 7.8 km",
+    "Bush on both sides at 90% of points, longest unbroken bush stretch 3.4 km",
+    "Creek, gully or soak zones beside the road: 3%",
+    "Runs through Ku-ring-gai Chase National Park, open at night per access records",
+    "Not checked by a person: safe places to pull over, speed limit, gates and traffic still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/README.md",
+    "title": "Candidate finder (no AI): cruise road rules",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "method": "cruise"
+  },
+  {
+   "id": "auto-cruise-general-san-martin-drive",
+   "name": "General San Martin Drive cruise (3.2 km of bush in a row)",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.646,
+    "lng": 151.237,
+    "precision": "area"
+   },
+   "distanceKm": 13.7,
+   "tenure": {
+    "kind": "public-road",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+     "title": "NSW Transport Theme: General San Martin Drive, a public road",
+     "checked": "2026-12-20"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 8,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.646&lng=151.237&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-20"
+    }
+   },
+   "score": 4.6,
+   "habitatMix": {
+    "woodland-ridge": 58,
+    "heath-rock": 15,
+    "wet-forest-gully": 8,
+    "none": 20
+   },
+   "checks": [
+    "Public road (NSW Transport Theme, regional or park through-road), 19.1 km",
+    "Bush on both sides at 60% of points, longest unbroken bush stretch 3.2 km",
+    "Creek, gully or soak zones beside the road: 8%",
+    "Runs through Ku-ring-gai Chase National Park, open at night per access records",
+    "Not checked by a person: safe places to pull over, speed limit, gates and traffic still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/README.md",
+    "title": "Candidate finder (no AI): cruise road rules",
+    "checked": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "method": "cruise"
   }
  ]
 }
