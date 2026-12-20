@@ -11,7 +11,8 @@ cells it leaves out (Berowra Valley, north of the Hawkesbury).
    residential or private zone, each grown by 15 m, so no polygon touches them.
 3. Habitat zones = mapped native vegetation clipped to that public land with
    true polygon intersection, sorted into the 4 zones by data/habitat-zones.json.
-4. Cut into web map tiles at zoom 12, plus a lighter overview in the same 4 zone colours.
+4. Cut into web map tiles at zoom 12 (communities/, one shape per community;
+   dissolve.py then joins them into zones/), plus a lighter overview in the same 4 zone colours.
 Requires shapely 2.
 """
 import glob, json, math, os, sys
@@ -171,8 +172,8 @@ x1, y1 = tile_of(maxx, miny)
 
 communities, comm_index = [], {}
 tiles, overview, public_parts = [], [], []
-os.makedirs(os.path.join(OUT, 'zones'), exist_ok=True)
-for old in glob.glob(os.path.join(OUT, 'zones', '*.json')):
+os.makedirs(os.path.join(OUT, 'communities'), exist_ok=True)
+for old in glob.glob(os.path.join(OUT, 'communities', '*.json')):
     os.remove(old)
 
 for tx in range(x0, x1 + 1):
@@ -216,7 +217,7 @@ for tx in range(x0, x1 + 1):
         if feats:
             key = f'{tx}_{ty}'
             tiles.append(key)
-            with open(os.path.join(OUT, 'zones', f'{key}.json'), 'w') as f:
+            with open(os.path.join(OUT, 'communities', f'{key}.json'), 'w') as f:
                 json.dump({'type': 'FeatureCollection', 'features': feats}, f, separators=(',', ':'))
             print('tile', key, len(feats), flush=True)
 
@@ -260,3 +261,4 @@ index = {
 with open(os.path.join(OUT, 'index.json'), 'w') as f:
     json.dump(index, f, indent=1)
 print('done', len(tiles), 'tiles', len(communities), 'communities', flush=True)
+print('next: python3 -I scripts/habitat/dissolve.py', OUT, 'to join shapes into zones/')
