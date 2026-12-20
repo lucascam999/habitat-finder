@@ -52,7 +52,8 @@ test('a closed park closes every spot in it; a named track closes only its spot'
   const c = closuresFor(spots, access, alerts);
   assert.equal(c.get('possum').status, 'closed');
   assert.match(c.get('possum').reason, /Possum Gully Track/);
-  assert.equal(c.has('ridge'), false);
+  assert.equal(c.get('ridge').status, null);
+  assert.equal(c.get('ridge').others.length, 1);
   assert.equal(c.get('shut').status, 'closed');
   assert.equal(c.has('town'), false);
 });
