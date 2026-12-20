@@ -235,6 +235,22 @@ export function speciesChanceList(items, first = 6) {
   return el('div', {}, list, rest);
 }
 
+/**
+ * Live NPWS closure or alert for a spot (src/closures.js), with each alert's
+ * reason and a link to the NPWS page. Returns null when there is none.
+ */
+export function closureNote(c, checked) {
+  if (!c?.status) return null;
+  const items = c.alerts.map((a) => el('li', {},
+    el('b', {}, `${a.category}: ${a.title}. `),
+    a.text ? `${a.text.length > 220 ? `${a.text.slice(0, 220).replace(/\s\S*$/, '')}...` : a.text} ` : '',
+    el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, 'NPWS alert')));
+  return el('div', { class: `closure-note ${c.status}`, 'data-closure': c.status },
+    el('div', { class: 'label' }, c.status === 'closed' ? 'Closed by NPWS' : 'NPWS park alert'),
+    el('ul', {}, ...items),
+    el('div', { class: 'meta' }, `${c.status === 'closed' ? 'Left out of Tonight, Plan and the map until NPWS lifts it.' : 'This spot stays in: the alert does not name its track.'}${checked ? ` Alerts checked ${checked}.` : ''}`));
+}
+
 export function renderSpotDetail(root, ctx) {
   const { spot, route, access, speciesById, scoreView } = ctx;
   const options = orderedOptions(route);
@@ -250,6 +266,8 @@ export function renderSpotDetail(root, ctx) {
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
 
   const parts = [head];
+  const closed = closureNote(ctx.closure, ctx.alertsChecked);
+  if (closed) parts.push(closed);
 
   if (options.length) {
     const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });

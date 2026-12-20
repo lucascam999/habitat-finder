@@ -6,7 +6,8 @@ import { LOGS_KEY, readStore } from './log-core.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
-import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList } from './spot-detail.js';
+import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote } from './spot-detail.js';
+import { closuresFor } from './closures.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
@@ -135,7 +136,8 @@ function overview(spot, view, site, km, species) {
   for (const g of view.groups) {
     tiles.append(el('div', { class: `score-tile g-${g.id}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), el('span', {}, `of ${g.bestPct}%`)));
   }
-  const parts = [siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
+  const note = closureNote(closures.get(spot.id), alertsChecked);
+  const parts = [...(note ? [note] : []), siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
   if (view.holding.length) {
     const chips = el('div', { class: 'chips' });
     for (const h of view.holding) chips.append(el('span', { class: 'chip lo' }, h.text));
@@ -216,17 +218,23 @@ function drawTonight() {
   const sortBar = el('label', { class: 'q-sortbar' }, el('span', {}, 'Sort by'), sort);
 // Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
-  const rest = data.spots.filter((s) => !shown.has(s.id));
+  const rest = data.spots.filter((s) => !shown.has(s.id) && !isClosed(s.id));
   const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${data.spots.length} spots`));
   const restList = el('ul', { class: 'spot-list' });
   for (const spot of rest) restList.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
   more.append(restList);
+  // Spots NPWS has closed: out of the ranking, listed with the reason.
+  const shut = data.spots.filter((s) => isClosed(s.id));
+  const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
+    el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS tonight`),
+    ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
   const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
     ...(scored ? [sortBar] : []),
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
+    ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : [])
   );
 }
@@ -255,7 +263,8 @@ async function drawPlanner() {
   if (!root || !data) return;
   const spots = picked.length ? picked.map((p) => p.spot) : data.spots;
   const kmById = new Map(picked.map((p) => [p.spot.id, p.km]));
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for the ${spots.length} spots on your map. Potential, never a guarantee.`)];
+  const shutN = data.spots.filter((s) => isClosed(s.id)).length;
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for the ${spots.length} spots on your map. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
@@ -363,6 +372,8 @@ function openSpot(id, optionId, fit = true) {
     spot,
     route,
     access: appData.access.find((a) => a.id === spot.accessId),
+    closure: closures.get(id),
+    alertsChecked,
     speciesById: species,
     scoreView: view,
     site: row ? scorer.site(id, picked.find((p) => p.spot.id === id)?.km ?? null) : null,
@@ -402,6 +413,10 @@ let intelApi = null;
 let logApi = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
+// Live NPWS closures by spot id (src/closures.js) and when the feed was read.
+let closures = new Map();
+let alertsChecked = null;
+const isClosed = (id) => closures.get(id)?.status === 'closed';
 
 function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
@@ -890,6 +905,9 @@ async function start() {
   try {
     const result = await loadAll();
     data = result.data;
+    alertsChecked = result.alertsChecked;
+    const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
+    closures = closuresFor(data.spots, data.access, data['park-alerts'] || [], routeNames);
     useSpecies(data.species);
     refreshWalked(data);
     renderIssues(result.issues);
@@ -913,7 +931,8 @@ async function start() {
   try {
     if (dataDir() === 'data') scorer = createScorer(data);
     mapCtl = mountMap(document.getElementById('map'), {
-      spots: data.spots,
+      // NPWS-closed spots never reach the map, so they drop out of Tonight and Plan too.
+      spots: data.spots.filter((s) => !isClosed(s.id)),
       unverified: data.candidates || [],
       scorer,
       onSpotTap: (spot) => openSpot(spot.id),
