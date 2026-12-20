@@ -5475,6 +5475,776 @@
           }
         ]
       }
+    },
+    {
+      "id": "topham-track-dusk",
+      "name": "Topham track heath, dusk only (West Head)",
+      "subareaId": "west-head-plateau",
+      "location": {
+        "lat": -33.603,
+        "lng": 151.261,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Topham trackhead parking, West Head Rd (inside the gate)",
+        "lat": -33.6094,
+        "lng": 151.2692,
+        "note": "Inside the West Head gate. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "Topham walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/topham-walking-track/visitor-info",
+          "title": "NPWS: Topham walking track (trackhead on the left of West Head Rd; parking near the track; 3.7 km return, grade 4, formed track with gentle hills; limited signage and mobile reception)",
+          "checked": "2026-12-21"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-21"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.603&lng=151.261&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-21"
+        },
+        "radiusKm": 1.0,
+        "allTime": 52,
+        "last90Days": 3,
+        "checked": "2026-12-21"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge heath along the track",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath soaks and swales",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 3.7,
+        "ascentM": null,
+        "surface": "Formed track with gentle hills and occasional steps (NPWS: 3.7 km return, grade 4)"
+      },
+      "howTo": [
+        "Daylight saving only. Drive in through the West Head gate after about 7pm, pay the $12 vehicle entry in the Park'nPay app, and park at the trackhead.",
+        "Hard rule (Lucas, 19 Dec): be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+        "Walk the ridge heath slowly in the last light for monitors and legless lizards. Look, never touch or lift.",
+        "Stop at any wet swale and listen for frogs before using a torch. Threatened frogs here are listen only, at area level."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm: being late means being locked in",
+        "Limited signage and mobile reception (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/topham-walking-track/visitor-info",
+            "title": "NPWS: Topham walking track (trackhead on the left of West Head Rd; parking near the track; 3.7 km return, grade 4, formed track with gentle hills; limited signage and mobile reception)",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.603&lng=151.261&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://aussiepythons.com/threads/ku-ring-gai-chase-national-park.107755",
+            "title": "Aussie Pythons forum: Ku-ring-gai Chase NP trip reports (Bandy-bandy, Golden-crowned Snake, Yellow-faced Whipsnake; Lace and Heath Monitors at West Head)",
+            "checked": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bairne-track-dusk",
+      "name": "Bairne track ridge, dusk only (West Head)",
+      "subareaId": "west-head-plateau",
+      "location": {
+        "lat": -33.611,
+        "lng": 151.283,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Number 8 post, West Head Rd (inside the gate)",
+        "lat": -33.6078,
+        "lng": 151.2698,
+        "note": "Inside the West Head gate. Busy on weekends by day. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "Bairne walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bairne-walking-track/visitor-info",
+          "title": "NPWS: Bairne walking track (starts at Number 8 post on West Head Rd, parking near the gate; 9.6 km return to the beach, grade 3, formed track, clearly signposted)",
+          "checked": "2026-12-21"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-21"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.611&lng=151.283&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 800 m",
+          "checked": "2026-12-21"
+        },
+        "radiusKm": 0.8,
+        "allTime": 5,
+        "last90Days": 1,
+        "checked": "2026-12-21"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge heath and open rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 3,
+        "ascentM": null,
+        "surface": "Formed track with occasional steps and short steep hills (NPWS: grade 3, clearly signposted)"
+      },
+      "howTo": [
+        "Daylight saving only. Drive in through the West Head gate after about 7pm, pay the $12 vehicle entry in the Park'nPay app, and park at the trackhead.",
+        "Hard rule (Lucas, 19 Dec): be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+        "Walk the first 1.5 km of the ridge and turn back: the full walk to the beach is too long for the dusk window.",
+        "Scan the open rock and heath edges for basking monitors and whipsnakes in the last light. Look, never touch or lift. Few people search here, so low record counts mean few observers."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm: being late means being locked in",
+        "Open rock on the ridge: keep back from any edge in poor light",
+        "Limited mobile reception (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bairne-walking-track/visitor-info",
+            "title": "NPWS: Bairne walking track (starts at Number 8 post on West Head Rd, parking near the gate; 9.6 km return to the beach, grade 3, formed track, clearly signposted)",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.611&lng=151.283&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 800 m",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://aussiepythons.com/threads/ku-ring-gai-chase-national-park.107755",
+            "title": "Aussie Pythons forum: Ku-ring-gai Chase NP trip reports (Bandy-bandy, Golden-crowned Snake, Yellow-faced Whipsnake; Lace and Heath Monitors at West Head)",
+            "checked": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "waratah-track-dusk",
+      "name": "Waratah track heath, dusk only (West Head)",
+      "subareaId": "west-head-plateau",
+      "location": {
+        "lat": -33.635,
+        "lng": 151.248,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Number 2 post, West Head Rd",
+        "lat": -33.6411,
+        "lng": 151.2581,
+        "note": "Treated as inside the West Head gate (NPWS does not publish the gate's exact place). Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "Waratah walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/waratah-walking-track/visitor-info",
+          "title": "NPWS: Waratah walking track (starts at Number 2 post on West Head Rd, parking near the post; 10 km return, grade 4, formed track with gentle hills; limited signage)",
+          "checked": "2026-12-21"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-21"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.248&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1200 m",
+          "checked": "2026-12-21"
+        },
+        "radiusKm": 1.2,
+        "allTime": 89,
+        "last90Days": 8,
+        "checked": "2026-12-21"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and rock outcrops",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath soaks and swales",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 3,
+        "ascentM": null,
+        "surface": "Formed track with gentle hills (NPWS: 10 km return, grade 4)"
+      },
+      "howTo": [
+        "Daylight saving only. Drive in through the West Head gate after about 7pm, pay the $12 vehicle entry in the Park'nPay app, and park at the trackhead.",
+        "Hard rule (Lucas, 19 Dec): be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+        "Walk about 1.5 km out across the heath and turn back; the full track is too long for the dusk window.",
+        "Same plateau heath as the West Head Rd Bandy-bandy and Death Adder stretch. Scan the track edges and outcrops slowly in the last light. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Gate locks at 8:30pm: being late means being locked in",
+        "Limited signage and mobile reception (NPWS)",
+        "Rock outcrops: keep to the track in poor light"
+      ],
+      "verified": {
+        "date": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/waratah-walking-track/visitor-info",
+            "title": "NPWS: Waratah walking track (starts at Number 2 post on West Head Rd, parking near the post; 10 km return, grade 4, formed track with gentle hills; limited signage)",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.248&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1200 m",
+            "checked": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "smiths-creek-trail-terrey-hills",
+      "name": "Smiths Creek Trail (Terrey Hills, Ku-ring-gai Chase)",
+      "subareaId": "terrey-hills-smiths-creek",
+      "location": {
+        "lat": -33.665,
+        "lng": 151.211,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "End of Booligal Rd, Terrey Hills (street)",
+        "lat": -33.674,
+        "lng": 151.2083,
+        "note": "Limited street parking at the road end. Never block the trail gate or driveways. Outside any park gate, usable all night."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Perimeter Trail and Smiths Creek West Trail",
+        "source": {
+          "url": "https://hikingtheworld.blog/2020/04/16/smiths-creek-trail-ku-ring-gai-chase-np/",
+          "title": "Hiking the World: Smiths Creek Trail (from the end of Booligal Rd, Terrey Hills, limited parking; 100 m of Perimeter Trail then Smiths Creek Trail to the creek; wide fire trail, 5.8 km return, 185 m ascent, easy; muddy at the tidal creek)",
+          "checked": "2026-12-21"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-21"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.668&lng=151.212&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1200 m",
+          "checked": "2026-12-21"
+        },
+        "radiusKm": 1.2,
+        "allTime": 21,
+        "last90Days": 0,
+        "checked": "2026-12-21"
+      },
+      "zones": [
+        {
+          "name": "Ridge woodland and heath along the trail",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Smiths Creek and gully soaks",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 5.8,
+        "ascentM": 185,
+        "surface": "Wide fire trail, mostly flat, then down to the creek (Hiking the World: 5.8 km return, 185 m ascent)"
+      },
+      "howTo": [
+        "Park at the end of Booligal Rd and walk about 100 m along the Perimeter Trail to the Smiths Creek Trail junction.",
+        "Walk the fire trail slowly by headlamp for snakes on the trail edges, then stop and listen for frogs as it drops to Smiths Creek. Threatened frogs are listen only, at area level.",
+        "Turn back at the creek: the lower creek is tidal, muddy and mangrove-lined. Look, never touch or lift.",
+        "Few people search here at night, so low record counts mean few observers, not few animals."
+      ],
+      "hazards": [
+        "Muddy, tidal creek bank at the bottom: stay on the trail",
+        "185 m climb back out",
+        "Park may close in poor weather or high fire danger (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://hikingtheworld.blog/2020/04/16/smiths-creek-trail-ku-ring-gai-chase-np/",
+            "title": "Hiking the World: Smiths Creek Trail (from the end of Booligal Rd, Terrey Hills, limited parking; 100 m of Perimeter Trail then Smiths Creek Trail to the creek; wide fire trail, 5.8 km return, 185 m ascent, easy; muddy at the tidal creek)",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/perimeter-trail/visitor-info",
+            "title": "NPWS: Perimeter Trail, a 7 km walking, cycling and horse trail at Terrey Hills; park always open",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+            "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.668&lng=151.212&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1200 m",
+            "checked": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marramarra-smugglers-ridge",
+      "name": "Marramarra Ridge to Smugglers Ridge (Fiddletown)",
+      "subareaId": "marramarra-fiddletown",
+      "location": {
+        "lat": -33.56,
+        "lng": 151.07,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Smugglers Ridge turn-off on Marramarra Ridge Trail (NPWS trackhead parking)",
+        "lat": -33.5604,
+        "lng": 151.069,
+        "note": "NPWS names parking here: drive in from the end of Bloodwood Rd, Fiddletown, about 1 km along Marramarra Ridge Trail. That first kilometre crosses a large lot outside the park (NSW cadastre), so stay on the trail and never walk off it there. Unsealed: check conditions after rain."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "marramarra-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Marramarra Ridge Trail and Smugglers Ridge",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/Marramarra-Ridge-to-Smugglers-Ridge-walking-track/visitor-info",
+          "title": "NPWS: Marramarra Ridge to Smugglers Ridge walking track (from Fiddletown via Bloodwood Rd to the Marramarra Ridge trail; 13 km loop, grade 4, formed track; remote, limited signage and mobile reception; park always open)",
+          "checked": "2026-12-21"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Marramarra Ridge Trail and Smugglers Ridge are in Marramarra National Park; the end of Bloodwood Rd is just outside it",
+          "checked": "2026-12-21"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.56&lng=151.072&radius=2.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2500 m",
+          "checked": "2026-12-21"
+        },
+        "radiusKm": 2.5,
+        "allTime": 13,
+        "last90Days": 0,
+        "checked": "2026-12-21"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge heath and woodland",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge-top soaks and drainage lines",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-palmed-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 5,
+        "ascentM": null,
+        "surface": "Fire trail and formed track along sandstone ridges (NPWS: grade 4, remote)"
+      },
+      "howTo": [
+        "Drive in from the end of Bloodwood Rd, Fiddletown, along Marramarra Ridge Trail to the Smugglers Ridge turn-off and park at the NPWS trackhead parking.",
+        "Follow Smugglers Ridge for a kilometre or so and turn back. Herpers name the Smugglers and Marra Marra fire trails as good ground, best in long-unburnt patches.",
+        "Walk slowly by headlamp and stop to listen at any soak. Threatened frogs are listen only, at area level. Look, never touch or lift.",
+        "Very few records here because very few people search: treat it as exploring good habitat, not a sure thing."
+      ],
+      "hazards": [
+        "Remote, limited mobile reception: tell someone your plans (NPWS)",
+        "Limited signage: carry a map or GPS track",
+        "Park may close in poor weather or high fire danger (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/Marramarra-Ridge-to-Smugglers-Ridge-walking-track/visitor-info",
+            "title": "NPWS: Marramarra Ridge to Smugglers Ridge walking track (from Fiddletown via Bloodwood Rd to the Marramarra Ridge trail; 13 km loop, grade 4, formed track; remote, limited signage and mobile reception; park always open)",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: Bloodwood Rd (public road) ends at Marramarra Ridge Trail, about 1 km south of the Smugglers Ridge turn-off",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Marramarra Ridge Trail and Smugglers Ridge are in Marramarra National Park; the end of Bloodwood Rd is just outside it",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://aussiepythons.com/threads/herping-in-sydney.220701",
+            "title": "Aussie Pythons forum: Herping in Sydney (Marra Marra Creek via the Duckponds, Smugglers and Marra Marra fire trails; long-unburnt areas best)",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.56&lng=151.072&radius=2.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2500 m",
+            "checked": "2026-12-21"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+            "title": "NSW cadastre: the first 1 km of Marramarra Ridge Trail from Bloodwood Rd crosses Lot 4 DP1261301, outside the NPWS estate",
+            "checked": "2026-12-21"
+          }
+        ]
+      }
     }
   ]
 }
