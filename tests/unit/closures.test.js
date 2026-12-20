@@ -66,3 +66,12 @@ test('norm expands common road abbreviations', () => {
   assert.equal(norm('West Rd').trim(), 'west road');
   assert.equal(norm('Ck Tk').trim(), 'creek track');
 });
+
+test('bold text inside an alert body stays in that alert', () => {
+  const xml = `<rss><channel><item><title>Example Gully National Park</title><category>Closed areas</category>
+<description><![CDATA[<strong>Closed areas: Wombat Flat closed</strong> Wombat Flat is <strong>closed to the public between sunset and sunrise</strong> for made-up works. <strong>Penalties apply.</strong>]]></description></item></channel></rss>`;
+  const alerts = parseFeed(xml, PARKS, '2026-12-20');
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].title, 'Wombat Flat closed');
+  assert.match(alerts[0].text, /closed to the public between sunset and sunrise for made-up works\. Penalties apply/);
+});
