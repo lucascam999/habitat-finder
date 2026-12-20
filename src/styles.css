@@ -486,3 +486,15 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-out .tag { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); margin: 5px 4px 0 0; }
 .plan-daycard .q-top, .plan-spots .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .plan-daycard > .q-top .meta { text-align: right; }
+
+/* Zone key and zone card: which herp groups each zone suits (research file) */
+.layers-panel { width: 264px; max-height: calc(100dvh - var(--topbar-h) - 220px); overflow-y: auto; }
+.zone-key { display: flex; align-items: flex-start; gap: 0; }
+.zone-key i { flex: none; margin-top: 3px; }
+.zone-key > span { display: flex; flex-direction: column; gap: 1px; }
+.zone-key b { color: var(--text); font-weight: 600; }
+.zone-key small { font-size: 0.72rem; line-height: 1.3; color: var(--muted); }
+.legend i.swamp-sw { background: transparent; border: 1.6px dashed #7fe0cf; }
+.zone-card .suits { font-size: 0.78rem; color: var(--text); line-height: 1.3; }
+.zone-card .swamp-note { font-size: 0.76rem; color: #7fe0cf; line-height: 1.3; }
+.zone-card .why { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }

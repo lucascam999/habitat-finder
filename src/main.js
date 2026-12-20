@@ -59,6 +59,22 @@ const ZONES = [
   ['wetland-creek', 'Wetland / creek']
 ];
 
+// Which herp groups each zone suits, straight from the research file
+// (data/habitat-zones.json). Always potential, never a guarantee.
+const GROUP_WORDS = { frogs: 'frogs', snakes: 'night snakes', geckos: 'geckos', dusk: 'dusk reptiles' };
+const LIKELIHOODS = ['likely', 'possible', 'occasional'];
+function zoneResearch(data, id) {
+  return (data['habitat-zones'] || []).find((z) => z.id === id) || null;
+}
+function suitsText(zone) {
+  if (!zone?.potential) return '';
+  return LIKELIHOODS.map((lv) => {
+    const groups = Object.entries(zone.potential).filter(([, v]) => v.likelihood === lv).map(([g]) => GROUP_WORDS[g] || g);
+    return groups.length ? `${lv[0].toUpperCase()}${lv.slice(1)}: ${groups.join(', ')}` : '';
+  }).filter(Boolean).join('. ');
+}
+const SWAMP_TEXT = 'Hanging swamp or soak: potential Giant Burrowing Frog breeding seep.';
+
 function emptyCard(text) {
   return el('div', { class: 'card empty muted' }, text);
 }
@@ -692,6 +708,10 @@ function showZone(info, data) {
       el('span', { class: 'label' }, 'Zone'),
       el('b', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
       el('span', { class: 'community' }, info.community),
+      info.swamp ? el('span', { class: 'swamp-note' }, SWAMP_TEXT) : '',
+      el('span', { class: 'suits' }, suitsText(zoneResearch(data, info.zone))),
+      ...Object.values(zoneResearch(data, info.zone)?.potential || {})
+        .filter((v) => v.likelihood === 'likely').map((v) => el('small', { class: 'why' }, v.why)),
       el('small', {}, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.')),
     close));
 }
@@ -716,8 +736,11 @@ const RENDERERS = {
   map(root, data) {
     const legend = el('div', { class: 'legend' });
     for (const [key, label] of ZONES) {
-      legend.append(el('span', {}, el('i', { style: `background: var(--zone-${key})` }), label));
+      legend.append(el('span', { class: 'zone-key' }, el('i', { style: `background: var(--zone-${key})` }),
+        el('span', {}, el('b', {}, label), el('small', {}, suitsText(zoneResearch(data, key))))));
     }
+    legend.append(el('span', { class: 'zone-key swamp' }, el('i', { class: 'swamp-sw' }),
+      el('span', {}, el('b', {}, 'Swamp and soak hotspot'), el('small', {}, 'Dashed outline. ' + SWAMP_TEXT.replace('Hanging swamp or soak: p', 'P')))));
     const bases = el('div', { class: 'seg', role: 'group', 'aria-label': 'Basemap' });
     for (const [key, b] of Object.entries(BASEMAPS)) {
       const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);

@@ -58,6 +58,7 @@ test('map: zone-coloured overview zoomed out, full zones from zoom 13, tap a zon
   await expect(card).toContainText('Zone');
   await expect(card).toContainText(/Wet forest|Woodland|Heath|Wetland/);
   await expect(card).toContainText(/Nearest spot: .+ km|never a guarantee/);
+  await expect(card.locator('.suits')).toContainText(/Likely: |Possible: /);
 });
 
 test('map: mode toggles pick the best spots and the radius ring moves', async ({ page }) => {
@@ -97,6 +98,8 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
 
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
+  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(5);
+  await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
   await page.locator('[data-basemap="satellite"]').click();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
 });
