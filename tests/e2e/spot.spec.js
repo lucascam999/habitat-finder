@@ -156,3 +156,32 @@ test('cruise loop: Tonight card draws the loop on the map with stops', async ({ 
   await expect(float).toHaveCount(0);
   await expect(page.locator('.hf-cruise-stop')).toHaveCount(0);
 });
+
+test('share a night: opens the share sheet only on tap, with picture and text', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__shared = [];
+    navigator.canShare = () => true;
+    navigator.share = async (d) => { window.__shared.push({ text: d.text, files: (d.files || []).map((f) => [f.name, f.type, f.size]) }); };
+  });
+  await ready(page, '?data=tests/fixtures/good#spot=test-gully-walk');
+  expect(await page.evaluate(() => window.__shared.length)).toBe(0);
+  await page.locator('#tab-spot [data-share-night]').click();
+  await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+  const shared = await page.evaluate(() => window.__shared[0]);
+  expect(shared.text).toContain('Test Gully Walk');
+  expect(shared.text).toContain('8 to 11pm');
+  expect(shared.files[0][0]).toBe('herping-tonight.png');
+  expect(shared.files[0][2]).toBeGreaterThan(1000);
+});
+
+test('share a night: with no share sheet, a preview to copy or save', async ({ page }) => {
+  await page.addInitScript(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
+  await ready(page, '?data=tests/fixtures/good#spot=test-gully-walk');
+  await page.locator('#tab-spot [data-share-night]').click();
+  const box = page.locator('#share-preview');
+  await expect(box).toBeVisible();
+  await expect(box.locator('.share-text')).toContainText('Park: ');
+  await expect(box.locator('img')).toBeVisible();
+  await box.locator('[aria-label="Close"]').click();
+  await expect(box).toHaveCount(0);
+});

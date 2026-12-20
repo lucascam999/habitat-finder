@@ -12,6 +12,7 @@ import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { cruiseRoads } from './cruise.js';
 import { cruiseCard, showLoop } from './cruise-ui.js';
+import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
@@ -390,13 +391,52 @@ function openSpot(id, optionId, fit = true) {
     onSelect: (opt) => openSpot(id, opt),
     onStopTap: (n) => mapCtl?.focusStop(n),
     onClose: () => closeSpot(),
-    onLog: () => { logApi?.pickSpot(id); showTab('log'); }
+    onLog: () => { logApi?.pickSpot(id); showTab('log'); },
+    onShare: () => shareSpot(spot)
   });
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
   mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
+}
+
+// Share a night (option A, picture card, Lucas 20 Dec). The phone's share sheet
+// does the sending; nothing leaves the app without Lucas picking who.
+async function shareSpot(spot) {
+  const species = new Map(appData.species.map((s) => [s.id, s]));
+  const row = scorer?.rows.get(spot.id);
+  const date = scorer?.date || new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+  if (scorer && row && !scorer.weatherByDate.has(date)) {
+    try { await scorer.scoreWeek([spot], [date]); } catch { /* card says no forecast */ }
+  }
+  const card = nightCard({
+    spot,
+    date,
+    site: row ? scorer.site(spot.id, picked.find((p) => p.spot.id === spot.id)?.km ?? null) : null,
+    species: row ? spotView(row.score, species).allSpecies : [],
+    weather: scorer?.weatherByDate.get(date)
+  });
+  const result = await shareNight(card);
+  if (result?.fallback) showSharePreview(result);
+}
+
+// No share sheet (desktop browsers): show the card to copy or save by hand.
+function showSharePreview({ text, blob }) {
+  document.getElementById('share-preview')?.remove();
+  const url = blob ? URL.createObjectURL(blob) : null;
+  const copy = el('button', { type: 'button', class: 'btn pri' }, 'Copy text');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy failed: select the text'; }
+  });
+  const close = el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Close' }, '\u00d7');
+  const box = el('div', { id: 'share-preview', class: 'share-preview card', role: 'dialog', 'aria-label': 'Share this night' },
+    el('div', { class: 'q-top' }, el('b', {}, 'Share this night'), close),
+    ...(url ? [el('img', { src: url, alt: 'Night card' })] : []),
+    el('pre', { class: 'share-text' }, text),
+    el('div', { class: 'sd-buttons' }, copy, ...(url ? [el('a', { class: 'btn', href: url, download: 'herping-tonight.png' }, 'Save picture')] : [])));
+  close.addEventListener('click', () => { box.remove(); if (url) URL.revokeObjectURL(url); });
+  document.body.append(box);
 }
 
 // Leave the spot view: put the map back to the ranked pins.

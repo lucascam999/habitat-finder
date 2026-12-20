@@ -545,3 +545,9 @@ body[data-cruise] .map-cards { display: none !important; }
 .hf-cruise-slow { width: 10px; height: 10px; border-radius: 5px; background: #0e1411; border: 2px solid #e3c26b; box-sizing: border-box; }
 .cruise-more summary { cursor: pointer; color: var(--accent-2); margin: 6px 0; }
 body[data-cruise] .hf-spot { opacity: 0.3; }
+
+/* Share preview when the phone has no share sheet (src/share.js). */
+.share-preview { position: fixed; z-index: 6; left: 12px; right: 12px; top: calc(var(--topbar-h) + 18px + env(safe-area-inset-top)); max-height: calc(100vh - 160px); overflow: auto; margin: 0; box-shadow: 0 8px 24px #000c; }
+.share-preview .q-top { display: flex; justify-content: space-between; align-items: center; }
+.share-preview img { width: 100%; border-radius: 12px; margin: 8px 0; }
+.share-text { white-space: pre-wrap; font: inherit; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); border-radius: 10px; padding: 8px; }
