@@ -118,3 +118,41 @@ test('park closures: an NPWS closed park drops its spot and shows why', async ({
   await expect(note).toContainText('made-up test fire');
   await expect(note).toContainText('checked 2026-12-20');
 });
+
+// A made-up cruise road for the fixture cruise spot (the fixture itself keeps
+// it route-less for the test above).
+const TEST_CRUISE_ROUTE = {
+  id: 'test-park-cruise',
+  sources: [{ url: 'https://example.org/test-cruise', title: 'Made-up test cruise road', checked: '2026-01-01' }],
+  options: [{
+    id: 'road', label: 'Test cruise road', mode: 'cruise', pick: 'main', summary: 'Made-up road for tests.', return: 'one-way',
+    lengthKm: 3, climbM: 20, steepestPct: 6, heightRangeM: [40, 60], level: 'easy', surface: { path: 100 }, habitatMix: { 'woodland-ridge': 100 },
+    mappedNames: ['Test Road'], parks: [], path: [[-33.7, 151.1], [-33.71, 151.11], [-33.72, 151.12]], profile: [[0, 60], [1500, 50], [3000, 40]],
+    stops: [{ n: 1, title: 'Road over a creek: Test Creek', at: [-33.71, 151.11], habitat: 'wetland-creek', text: 'Made-up slow point.', kind: 'road-crossing' }]
+  }]
+};
+
+test('cruise loop: Tonight card draws the loop on the map with stops', async ({ page }) => {
+  await page.route(/fixtures\/good\/routes\.json/, async (route) => {
+    const res = await route.fetch();
+    const file = await res.json();
+    file.routes.push(TEST_CRUISE_ROUTE);
+    await route.fulfill({ response: res, json: file });
+  });
+  await ready(page, '?data=tests/fixtures/good');
+  const card = page.locator('#tab-tonight .cruise-card');
+  await expect(card).toHaveAttribute('data-cruise', '1');
+  await expect(card.locator('a', { hasText: 'Start in Google Maps' })).toHaveAttribute('href', /google\.com\/maps\/dir\/\?api=1/);
+  await card.locator('[data-cruise-show]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  const float = page.locator('#cruise-float');
+  await expect(float).toBeVisible();
+  await float.locator('summary').click();
+  await expect(float).toContainText('Test car park');
+  await expect(float).toContainText('spotlight only once parked legally');
+  await expect(page.locator('.hf-cruise-stop')).toHaveCount(1);
+  await expect(page.locator('.hf-cruise-slow')).toHaveCount(1);
+  await float.locator('[aria-label="Close the cruise loop"]').click();
+  await expect(float).toHaveCount(0);
+  await expect(page.locator('.hf-cruise-stop')).toHaveCount(0);
+});

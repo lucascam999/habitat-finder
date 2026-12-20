@@ -528,3 +528,20 @@ body[data-view="map"] .map-fab { display: block; }
 .offline-panel [data-save-now] { margin-top: 8px; }
 .offline-names { font-size: 0.75rem; }
 @media (max-width: 420px) { .offline-btn .t { display: none; } .offline-btn { padding: 6px 8px; } }
+
+/* Cruise loop (src/cruise-ui.js). Gold like the cruise line on the map. */
+.cruise-card { border-left: 3px solid var(--accent-2); margin: 8px 0; }
+.cruise-card .label { color: var(--accent-2); margin-top: 0; }
+.cruise-buttons { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.cruise-buttons a.pill-btn { text-decoration: none; }
+.cruise-float { position: fixed; z-index: 4; left: 12px; right: 12px; bottom: calc(var(--dock-h) + 10px); max-height: 46vh; overflow: auto; margin: 0; box-shadow: 0 8px 24px #000c; font-size: 0.85rem; }
+.cruise-float .q-top { display: flex; justify-content: space-between; align-items: center; }
+.cruise-stops { margin: 4px 0 6px; padding-left: 20px; }
+.cruise-stops li::marker { color: var(--accent-2); font-weight: 700; }
+.cruise-rules { margin: 6px 0 8px; }
+.cruise-float .btn { display: block; text-align: center; }
+body[data-cruise] .map-cards { display: none !important; }
+.hf-cruise-stop span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; background: #e3c26b; color: #0e1411; font: 700 12px/1 system-ui, sans-serif; box-shadow: 0 0 0 2px #0e1411; }
+.hf-cruise-slow { width: 10px; height: 10px; border-radius: 5px; background: #0e1411; border: 2px solid #e3c26b; box-sizing: border-box; }
+.cruise-more summary { cursor: pointer; color: var(--accent-2); margin: 6px 0; }
+body[data-cruise] .hf-spot { opacity: 0.3; }
