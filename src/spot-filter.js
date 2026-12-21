@@ -3,7 +3,7 @@
 import { kmBetween } from './data.js';
 
 export const HOME = { lat: -33.7177, lng: 151.1153, name: 'Home, Wahroonga' };
-export const RADIUS_STEPS = [30, 50, 100];
+export const RADIUS_STEPS = [10, 30, 50, 100];
 
 export const DEFAULT_FILTER = Object.freeze({
   mode: 'walk', // walk | cruise

@@ -190,7 +190,41 @@ export function mountMap(el, options = {}) {
     : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
-  const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false });
+  // Habitat draws only inside the search radius, so the map shows a clean circle
+  // (Lucas, 21 Dec 2026). A canvas renderer that clips to the ring.
+  const ClippedCanvas = L.Canvas.extend({
+    _draw() {
+      const c = clipCircle();
+      const ctx = this._ctx;
+      ctx.save();
+      if (c) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.clip();
+      }
+      L.Canvas.prototype._draw.call(this);
+      ctx.restore();
+    }
+  });
+  const habitatRenderer = new ClippedCanvas({ padding: 0.5 });
+  let dragKm = null;
+  function clipCircle() {
+    if (!filter?.origin || !filter.radiusKm) return null;
+    const o = L.latLng(filter.origin.lat, filter.origin.lng);
+    const p = map.latLngToLayerPoint(o);
+    const km = dragKm ?? filter.radiusKm;
+    const edge = map.latLngToLayerPoint(L.latLng(o.lat + (km * 1000) / 111320, o.lng));
+    return { x: p.x, y: p.y, r: Math.abs(p.y - edge.y) };
+  }
+  function insideRadius(latlng) {
+    return !filter?.origin || L.latLng(filter.origin.lat, filter.origin.lng).distanceTo(latlng) <= filter.radiusKm * 1000;
+  }
+  function redrawHabitat() {
+    if (!habitatRenderer._map) return;
+    habitatRenderer._redrawBounds = null;
+    habitatRenderer._redraw();
+  }
+  const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false, renderer: habitatRenderer });
   // Habitat zones, loaded tile by tile from zoom 13.
   // One layer per zone tile, so tiles far from view can be dropped again and a
   // long pan on a phone never leaves thousands of shapes on the canvas.
@@ -225,6 +259,12 @@ export function mountMap(el, options = {}) {
 
   zones.on('click', async (e) => {
     L.DomEvent.stopPropagation(e);
+    if (!insideRadius(e.latlng)) {
+      select(null);
+      selected = null;
+      onZoneTap(null);
+      return;
+    }
     const layer = e.layer;
     select(layer.feature.properties.g);
     selected = layer;
@@ -273,6 +313,7 @@ export function mountMap(el, options = {}) {
       loaded.set(k, 'loading');
       try {
         const layer = L.geoJSON(await fetchJson(`${habitatDir}/zones/${k}.json`), {
+          renderer: habitatRenderer,
           style: (f) => (selectedGroup !== null && f.properties.g === selectedGroup ? selectedStyle(f) : zoneStyle(f)),
           onEachFeature: (f, l) => {
             l.hfTile = k;
@@ -365,15 +406,18 @@ export function mountMap(el, options = {}) {
     // Handle sits on the ring due east of the start point.
     handle.setLatLng([o.lat, o.lng + filter.radiusKm / (111.32 * Math.cos((o.lat * Math.PI) / 180))]);
     handleText();
+    redrawHabitat();
   }
   const snap = (km) => Math.min(100, Math.max(5, Math.round(km / 5) * 5));
   handle.on('drag', () => {
     const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
     ring.setRadius(km * 1000);
+    if (km !== dragKm) { dragKm = km; redrawHabitat(); }
     const n = handle.getElement()?.querySelector('span');
     if (n) n.textContent = `${km} km`;
   });
   handle.on('dragend', () => {
+    dragKm = null;
     const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
     setFilter({ radiusKm: km });
   });
