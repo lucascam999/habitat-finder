@@ -51,3 +51,4 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .plan-out .tag[class*="go-"] { box-shadow: inset 3px 0 0 var(--go); }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: #24452c; border-color: var(--accent); color: #cfeccf; }
+.q-keep { display: inline-flex; gap: 6px; }
