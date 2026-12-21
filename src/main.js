@@ -3,7 +3,7 @@ import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits } from './spot-filter.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { repoWalksFor } from './inat-life.js';
 import { searchPlaces } from './geocode.js';
@@ -286,7 +286,10 @@ async function drawPlanner() {
   if (!root || !data) return;
   // Every verified spot that is open (Lucas, 20 Dec), not only the map's top few.
   const origin = currentFilter.origin || HOME;
-  const spots = data.spots.filter((s) => !isClosed(s.id));
+  // Night chases only rank spots with night targets: a daytime basking cruise
+  // would otherwise top a vetoed night with 0% for everything (Lucas, 21 Dec).
+  const fits = (s) => planMetric === 'dusk' || (PLAN_CHIPS.some(([id]) => id === planMetric) ? matchesTime(s, 'night') : hasTarget(s, planMetric));
+  const spots = data.spots.filter((s) => !isClosed(s.id) && fits(s));
   const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
   const shutN = data.spots.filter((s) => isClosed(s.id)).length;
   const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for all ${spots.length} verified spots. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
