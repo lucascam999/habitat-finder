@@ -25,7 +25,7 @@ async function openLog(page) {
   await page.evaluate(() => { localStorage.removeItem('hf.walkLogs.v1'); localStorage.removeItem('hf.activeWalk.v1'); });
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await page.getByRole('tab', { name: 'Log' }).click();
+  await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
   await expect(page.locator('#tab-log')).toBeVisible();
 }
 
@@ -50,7 +50,7 @@ test('live walk: tap species, survives a reload, finish saves it', async ({ page
   await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('x2');
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await page.getByRole('tab', { name: 'Log' }).click();
+  await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
   await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('seen x2');
   await page.getByRole('button', { name: 'Finish walk' }).click();
   await expect(page.locator('#tab-log .lg-flash')).toContainText('1 find');
@@ -126,7 +126,7 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   await page.getByRole('tab', { name: 'Intel' }).click();
   await page.locator('#tab-intel .in-lifecount').click();
   await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]')).toContainText('Seen');
-  await page.getByRole('tab', { name: 'Log' }).click();
+  await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
   await card.getByRole('button', { name: 'Undo edits' }).click();
   await expect(card).toContainText('Red-crowned Toadlet heard');
 });

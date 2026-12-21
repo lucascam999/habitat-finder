@@ -18,9 +18,12 @@ import { cruiseCard, showLoop } from './cruise-ui.js';
 import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
+import { renderMe } from './me.js';
+import { trackLoading } from './loading.js';
+import { loadSaved, toggleSaved } from './saved.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
 
-const TABS = ['map', 'tonight', 'plan', 'log', 'intel'];
+const TABS = ['map', 'tonight', 'plan', 'me', 'intel'];
 // Views without a tab button, opened from the header.
 const VIEWS = [...TABS, 'spot'];
 
@@ -31,20 +34,15 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-// How far the sheet is pulled up for each view. The grab handle toggles it.
-const SHEET_STATE = { map: 'peek', tonight: 'half', plan: 'full', log: 'full', intel: 'full', spot: 'site' };
+// How far the sheet is pulled up for each view.
+// Lucas (21 Dec): the map is its own tab, so every other tab covers it fully.
+const SHEET_STATE = { map: 'peek', tonight: 'full', plan: 'full', me: 'full', intel: 'full', spot: 'site' };
 
 function setSheet(state) {
   const sheet = document.getElementById('sheet');
   if (sheet) sheet.dataset.state = state;
 }
 
-function toggleSheet() {
-  const sheet = document.getElementById('sheet');
-  if (!sheet) return;
-  const next = { peek: 'half', half: 'full', full: 'half' };
-  setSheet(next[sheet.dataset.state] || 'half');
-}
 
 function showTab(name) {
   if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
@@ -52,6 +50,7 @@ function showTab(name) {
   setSheet(SHEET_STATE[name] || 'half');
   document.body.dataset.view = name;
   if (name === 'intel') intelApi?.refresh?.();
+  if (name === 'me') meApi?.refresh();
   if (name === 'plan') drawPlanner();
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
@@ -419,7 +418,9 @@ function openSpot(id, optionId, fit = true) {
     onSelect: (opt) => openSpot(id, opt),
     onStopTap: (n) => mapCtl?.focusStop(n),
     onClose: () => closeSpot(),
-    onLog: () => { logApi?.pickSpot(id); showTab('log'); },
+    onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
+    isSaved: loadSaved().includes(id),
+    onToggleSave: () => { toggleSaved(id); meApi?.refresh(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot)
   });
   showTab('spot');
@@ -487,6 +488,7 @@ let speciesById = new Map();
 let starred = loadTargets();
 let intelApi = null;
 let logApi = null;
+let meApi = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
 // Live NPWS closures by spot id (src/closures.js) and when the feed was read.
@@ -1004,19 +1006,29 @@ const RENDERERS = {
     tonightData = data;
     drawTonight();
   },
-  log(root, data) {
-    logApi = renderLog(root, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
-  },
   intel(root, data) {
     intelApi = renderIntel(root, data, {
       openSpot: (id) => openSpot(id),
       getTargets: () => starred,
-      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); },
+      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); }
+    });
+  },
+  // Me (layout B, 21 Dec): saved spots, walks (the old Log tab), targets,
+  // life list and the iNaturalist username.
+  me(root, data) {
+    meApi = renderMe(root, data, {
+      renderWalks: (box) => { logApi = renderLog(box, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id }); },
+      getScorer: () => scorer,
+      getTargets: () => starred,
+      getLife: () => intelApi?.getLife() || new Map(),
+      lifeNodes: () => intelApi?.lifeNodes() || [],
+      openSpot: (id) => openSpot(id),
+      openSpecies: (id, from) => { if (from === 'life') intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
       // A new iNaturalist username swaps whose walks show (Lucas's repo walks are his phone only).
       onUserChange: () => {
         refreshWalked(data);
-        const logRoot = document.getElementById('tab-log');
-        if (logRoot) logApi = renderLog(logRoot, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
+        meApi?.resetWalks();
+        intelApi?.userChanged()?.then(() => meApi?.refresh());
       }
     });
   }
@@ -1038,17 +1050,18 @@ function renderIssues(issues) {
 }
 
 async function start() {
+  const line = document.getElementById('loading-line');
+  if (line) trackLoading(line);
   prefetchHabitat();
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
-  document.getElementById('sheet-grab')?.addEventListener('click', toggleSheet);
   window.addEventListener('popstate', () => {
     const m = location.hash.match(/^#spot=([a-z0-9-]+)$/);
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
   });
-  showTab(location.hash.startsWith('#species=') ? 'intel' : 'tonight');
+  showTab(location.hash.startsWith('#species=') ? 'intel' : 'map'); // Lucas 21 Dec: open on the map
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
@@ -1080,6 +1093,7 @@ async function start() {
   }
   try {
     if (dataDir() === 'data') scorer = createScorer(data);
+    meApi?.refresh(); // Me renders before Intel and the scorer exist
     mapCtl = mountMap(document.getElementById('map'), {
       // NPWS-closed spots never reach the map, so they drop out of Tonight and Plan too.
       spots: data.spots.filter((s) => !isClosed(s.id)),

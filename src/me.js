@@ -1,0 +1,223 @@
+// Me tab (layout B, Lucas picked 21 Dec 2026 from mockups/personal-tab/).
+// A short profile strip, then one list at a time: Saved spots, Walks (the
+// old Log tab), Targets and Life list. Personalise (the iNaturalist
+// username) sits behind Edit and is saved on this phone only.
+
+import { LOGS_KEY, readStore } from './log-core.js';
+import { cleanInatLogin, getInatUser, lookupInatUser, repoWalksFor, setInatUser } from './inat-life.js';
+import { loadSaved, toggleSaved } from './saved.js';
+import { kmBetween } from './data.js';
+import { HOME } from './spot-filter.js';
+import { spotView } from './scoring/view.js';
+
+const PANES = [['saved', 'Saved'], ['walks', 'Walks'], ['targets', 'Targets'], ['life', 'Life list']];
+const PANE_KEY = 'hf.mePane';
+const METHOD = { trail: 'Walk', creek: 'Creek walk', 'rock-wall': 'Rock walk', listening: 'Listening', 'road-cruise': 'Road cruise' };
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v === null || v === undefined) continue;
+    node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+
+/**
+ * @param {HTMLElement} root
+ * @param {object} data
+ * @param {object} ctx { storage, renderWalks(el), getScorer(), getTargets(), lifeNodes(), getLife(),
+ *   openSpot(id), openSpecies(id), onUserChange(), onSavedChange() }
+ */
+export function renderMe(root, data, ctx = {}) {
+  const store = ctx.storage || globalThis.localStorage;
+  const spots = new Map(data.spots.map((s) => [s.id, s]));
+  const species = new Map(data.species.map((s) => [s.id, s]));
+  let pane = (() => { try { const v = sessionStorage.getItem(PANE_KEY); return PANES.some(([k]) => k === v) ? v : 'saved'; } catch { return 'saved'; } })();
+  let editOpen = !getInatUser(store);
+  let note = '';
+
+  // The Walks pane keeps one Log instance so a live walk survives switching panes.
+  const walksEl = el('div', { class: 'me-pane', 'data-pane': 'walks', id: 'tab-log' });
+  ctx.renderWalks?.(walksEl);
+  const paneEls = {
+    saved: el('div', { class: 'me-pane', 'data-pane': 'saved' }),
+    walks: walksEl,
+    targets: el('div', { class: 'me-pane', 'data-pane': 'targets' }),
+    life: el('div', { class: 'me-pane', 'data-pane': 'life' })
+  };
+  // Life list and target rows open the species in Intel.
+  for (const p of [paneEls.life, paneEls.targets]) {
+    p.addEventListener('click', (e) => {
+      const row = e.target.closest('[data-species-id]');
+      if (row) { ctx.openSpecies?.(row.dataset.speciesId, row.closest('[data-pane="life"]') ? 'life' : null); return; }
+      if (e.target.closest('.in-sort button')) setTimeout(() => fillLife(), 0);
+    });
+  }
+
+  const walkCount = () => {
+    const local = readStore(store, LOGS_KEY, []);
+    const ids = new Set(local.map((l) => l.id));
+    return repoWalksFor(data, store).filter((l) => !ids.has(l.id)).length + local.length;
+  };
+
+  function personalise() {
+    const user = getInatUser(store);
+    const input = el('input', { type: 'text', class: 'in-search me-input', id: 'me-inat-user', name: 'inat-user', value: user, placeholder: 'e.g. yourname', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done' });
+    const save = el('button', { type: 'submit', class: 'btn pri' }, user ? 'Change' : 'Save');
+    const status = el('p', { class: 'meta me-status', role: 'status' }, note);
+    note = '';
+    const form = el('form', { class: 'me-form' },
+      el('label', { class: 'meta', for: 'me-inat-user' }, 'iNaturalist username'),
+      el('div', { class: 'me-row' }, input, save));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const typed = input.value.trim();
+      if (!typed) { status.textContent = 'Type a username first.'; return; }
+      const login = cleanInatLogin(typed);
+      if (!login) { status.textContent = 'That does not look like an iNaturalist username (letters, numbers, - and _ only).'; return; }
+      save.disabled = true;
+      status.textContent = 'Checking with iNaturalist...';
+      const found = await lookupInatUser(login);
+      save.disabled = false;
+      if (!found.ok && found.reason === 'missing') { status.textContent = `No iNaturalist user called "${login}".`; return; }
+      const saved = found.ok ? found.login : login;
+      setInatUser(saved, store);
+      note = found.ok
+        ? `Saved. Your life list now uses @${saved}.`
+        : `Saved @${saved}. Could not reach iNaturalist to check it, so the life list fills in once you are online.`;
+      ctx.onUserChange?.(true);
+      draw();
+    });
+    const parts = [form, status];
+    if (user) {
+      const remove = el('button', { type: 'button', class: 'linkish' }, 'Remove username');
+      remove.addEventListener('click', () => {
+        setInatUser('', store);
+        note = 'Removed. The life list now only uses walks logged on this phone.';
+        ctx.onUserChange?.(false);
+        draw();
+      });
+      parts.push(el('p', { class: 'meta' }, el('a', { href: `https://www.inaturalist.org/people/${encodeURIComponent(user)}`, target: '_blank', rel: 'noopener' }, 'Open profile'), ' \u00b7 ', remove));
+    }
+    parts.push(el('p', { class: 'meta' }, 'Saved on this phone only. Your public reptile and frog observations on iNaturalist fill your life list (species and date only). No account or password needed.'));
+    return el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts);
+  }
+
+  function head() {
+    const user = getInatUser(store);
+    const life = ctx.getLife?.() || new Map();
+    const walks = walkCount();
+    const edit = el('button', { type: 'button', class: 'linkish me-editbtn', 'aria-expanded': String(editOpen) }, editOpen ? 'Done' : 'Edit');
+    edit.addEventListener('click', () => { editOpen = !editOpen; draw(); });
+    const who = user ? `@${user}` : 'Add your iNaturalist username';
+    return el('div', { class: 'me-head' },
+      el('div', { class: 'me-av', 'aria-hidden': 'true' }, (user[0] || '?').toUpperCase()),
+      el('div', { class: 'me-who' }, el('h2', { tabindex: '-1' }, 'Me'),
+        el('div', { class: 'meta' }, `${who} \u00b7 ${life.size} species \u00b7 ${walks} walk${walks === 1 ? '' : 's'}`)),
+      edit);
+  }
+
+  function seg() {
+    const bar = el('div', { class: 'seg me-seg', role: 'group', 'aria-label': 'Me sections' });
+    for (const [id, label] of PANES) {
+      const b = el('button', { type: 'button', 'data-me-pane': id, 'aria-pressed': String(pane === id) }, label);
+      b.addEventListener('click', () => {
+        pane = id;
+        try { sessionStorage.setItem(PANE_KEY, id); } catch { /* private mode */ }
+        draw();
+      });
+      bar.append(b);
+    }
+    return bar;
+  }
+
+  // Saved spots with tonight's site score and the chance of any find tonight
+  // against the best night (same numbers as Tonight).
+  let scoring = false;
+  function fillSaved() {
+    const box = paneEls.saved;
+    const ids = loadSaved(store).filter((id) => spots.has(id));
+    if (!ids.length) {
+      box.replaceChildren(el('div', { class: 'card empty muted' }, 'No saved spots yet. Tap the \u2606 on any spot page to save it here and keep an eye on its score.'));
+      return;
+    }
+    const scorer = ctx.getScorer?.();
+    const missing = scorer ? ids.filter((id) => !scorer.rows.has(id)).map((id) => spots.get(id)) : [];
+    if (scorer && missing.length && !scoring) {
+      scoring = true;
+      scorer.scoreAll(missing).then(() => { scoring = false; if (pane === 'saved' && root.isConnected) fillSaved(); }, () => { scoring = false; });
+    }
+    const rows = ids.map((id) => {
+      const spot = spots.get(id);
+      const km = Math.round(kmBetween(HOME, spot.location));
+      const row = scorer?.rows.get(id);
+      const site = row ? scorer.site(id, km) : null;
+      const view = row ? spotView(row.score, species) : null;
+      return { spot, km, site, view };
+    });
+    rows.sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1));
+    const cards = rows.map(({ spot, km, site, view }) => {
+      const method = spot.methods.includes('road-cruise') ? METHOD['road-cruise'] : METHOD[spot.methods[0]] || 'Walk';
+      const unstar = el('button', { type: 'button', class: 'me-star', 'aria-label': `Remove ${spot.name} from saved spots` }, '\u2605');
+      unstar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSaved(spot.id, store);
+        ctx.onSavedChange?.();
+        fillSaved();
+      });
+      const scoreLine = site
+        ? el('div', { class: 'me-score' },
+          el('span', {}, el('b', {}, site.ten.toFixed(1)), el('small', {}, ' /10 tonight')),
+          el('span', { class: 'meta' }, `any find ${view.pct}% \u00b7 best night ${view.bestPct}%`))
+        : el('div', { class: 'me-score meta' }, scorer ? 'Working out tonight\u2019s score...' : 'Scores load on the live data.');
+      const bar = site ? el('div', { class: 'me-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
+      const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 tonight` : ''}. Open spot.` },
+        el('b', {}, spot.name),
+        el('span', { class: 'meta' }, `${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km from home`));
+      open.addEventListener('click', () => ctx.openSpot?.(spot.id));
+      return el('li', { class: 'card me-saved' }, el('div', { class: 'me-saved-top' }, open, unstar), scoreLine, bar);
+    });
+    box.replaceChildren(
+      el('p', { class: 'meta me-note' }, `${ids.length} saved spot${ids.length === 1 ? '' : 's'}, best tonight first. Score out of 10 for the trip tonight, potential, never a guarantee.`),
+      el('ul', { class: 'me-list' }, ...cards));
+  }
+
+  function fillTargets() {
+    const box = paneEls.targets;
+    const life = ctx.getLife?.() || new Map();
+    const ids = [...(ctx.getTargets?.() || [])].filter((id) => species.has(id));
+    const rows = ids.map((id) => {
+      const sp = species.get(id);
+      const l = life.get(id);
+      const state = l ? (l.seen ? 'Seen' : 'Heard') : 'Not seen';
+      return el('li', {}, el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${sp.commonName}, ${state.toLowerCase()}. Open overview.` },
+        el('span', { class: 'in-row-body' },
+          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, sp.commonName), el('span', { class: 'in-star' }, '\u2605'),
+            l ? el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, state) : el('span', { class: 'in-when nt' }, state)),
+          el('span', { class: 'meta in-sci' }, sp.scientificName))));
+    });
+    box.replaceChildren(
+      ids.length ? el('ul', { class: 'in-list' }, ...rows) : el('div', { class: 'card empty muted' }, 'No targets yet.'),
+      el('p', { class: 'meta me-note' }, 'Star species in Intel or the map\u2019s target picker. Targets lift spots where they are likely in your overall score.'));
+  }
+
+  function fillLife() {
+    paneEls.life.replaceChildren(...(ctx.lifeNodes?.() || []));
+  }
+
+  function draw() {
+    const fill = { saved: fillSaved, targets: fillTargets, life: fillLife }[pane];
+    fill?.();
+    for (const [id, p] of Object.entries(paneEls)) p.hidden = id !== pane;
+    root.replaceChildren(...[head(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
+  }
+
+  draw();
+  return {
+    refresh: () => draw(),
+    showPane: (id) => { if (PANES.some(([k]) => k === id)) { pane = id; draw(); } },
+    resetWalks: () => { ctx.renderWalks?.(walksEl); }
+  };
+}
