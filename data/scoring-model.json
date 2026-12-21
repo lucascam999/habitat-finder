@@ -244,6 +244,205 @@
           ],
           "judgementCall": true
         }
+      ],
+      "guilds": [
+        {
+          "id": "burrowing-frogs",
+          "label": "Burrowing frogs",
+          "species": [
+            "giant-burrowing-frog",
+            "eastern-banjo-frog",
+            "ornate-burrowing-frog"
+          ],
+          "why": "Burrowing frogs spend most of their time underground and come up to move and breed when rain soaks the soil. The Giant Burrowing Frog was tracked moving mainly after 5 mm or more of rain. In Sydney iNaturalist records the Giant Burrowing Frog's share of night frog records rose 1.8 times after 1 to 5 mm in the last 24 hours (1.5 times for the guild pooled), on top of the frog group's own rise with rain. Banjo frogs and the Ornate Burrowing Frog have too few records to fit alone and share the curve as fellow burrowers (judgement call).",
+          "evidence": [
+            "penman-lemckert-mahony-2006",
+            "bionet-giant-burrowing-frog",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain24",
+              "label": "Rain in the last 24 hours",
+              "input": "rain24",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.55
+                ],
+                [
+                  1,
+                  0.6
+                ],
+                [
+                  3,
+                  0.85
+                ],
+                [
+                  5,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Penman et al. 2006 advise surveying after at least 5 mm of rain; the Sydney fit gives about 1.8x on nights after recent rain. The fit's heavier-rain bins have few records and wide intervals, so the curve stays at full from 5 mm, as the tracking study found (judgement call where the two disagree).",
+              "evidence": [
+                "penman-lemckert-mahony-2006",
+                "bionet-giant-burrowing-frog",
+                "inat-sydney-guild-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "toadlets",
+          "label": "Toadlets",
+          "species": [
+            "red-crowned-toadlet",
+            "brown-toadlet",
+            "red-backed-toadlet",
+            "smooth-toadlet",
+            "dusky-toadlet",
+            "tylers-toadlet",
+            "mahonys-toadlet"
+          ],
+          "why": "Toadlets were the strongest rain responders in the Sydney fit: their share of night frog records was 2.1 to 2.5 times higher after 1 to 15 mm of rain in 3 days and 4.9 times higher after 30 mm or more (95% interval 2.3 to 10), compared with dry nights. Red-crowned Toadlets breed beside ephemeral drainage lines that only run after rain. Most records are Pseudophryne; Uperoleia toadlets have too few Sydney records to fit alone and share the curve (judgement call).",
+          "evidence": [
+            "bionet-red-crowned-toadlet",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.15
+                ],
+                [
+                  3,
+                  0.3
+                ],
+                [
+                  10,
+                  0.35
+                ],
+                [
+                  20,
+                  0.6
+                ],
+                [
+                  30,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit: toadlet share of night frog records by 3-day rain, multiplied by the frog group's own rain curve and scaled so the wettest bin is 1. Dry bin floored at 0.15 (fit gives 0.1) because it holds only 13 records.",
+              "evidence": [
+                "bionet-red-crowned-toadlet",
+                "inat-sydney-guild-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ground-frogs",
+          "label": "Froglets and marsh frogs",
+          "species": [
+            "common-eastern-froglet",
+            "striped-marsh-frog",
+            "spotted-marsh-frog"
+          ],
+          "why": "Ground-calling pond frogs rose more with rain than frogs as a whole in the Sydney fit (share 1.9 times higher after 5 to 15 mm in 3 days, 2.2 times after 30 mm or more).",
+          "evidence": [
+            "lemckert-penman-mahony-2013",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  3,
+                  0.4
+                ],
+                [
+                  10,
+                  0.55
+                ],
+                [
+                  25,
+                  0.65
+                ],
+                [
+                  35,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit: guild share of night frog records by 3-day rain, multiplied by the frog group's own rain curve and scaled so the wettest bin is 1.",
+              "evidence": [
+                "lemckert-penman-mahony-2013",
+                "inat-sydney-guild-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tree-frogs",
+          "label": "Tree frogs",
+          "species": [
+            "perons-tree-frog",
+            "eastern-dwarf-tree-frog",
+            "leaf-green-tree-frog",
+            "green-tree-frog",
+            "screaming-tree-frog",
+            "verreauxs-tree-frog"
+          ],
+          "why": "Common tree frogs barely change with recent rain: their share of night frog records fell as rain rose, almost cancelling the frog group's rise, so warm nights matter more than wet ones for them.",
+          "evidence": [
+            "lemckert-penman-mahony-2013",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.8
+                ],
+                [
+                  15,
+                  0.8
+                ],
+                [
+                  30,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit: guild share of night frog records by 3-day rain (0.63 to 0.79 of dry nights), multiplied by the frog group's own rain curve and scaled so the wettest bin is 1. Lemckert et al. 2013 found 3-day rain positive for most pond species, so the curve stays slightly positive.",
+              "evidence": [
+                "lemckert-penman-mahony-2013",
+                "inat-sydney-guild-fit"
+              ]
+            }
+          ]
+        }
       ]
     },
     {

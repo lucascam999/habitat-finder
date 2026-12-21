@@ -5,7 +5,7 @@ const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Snakes', geckos: 'Geckos', dusk: 
 const GROUP_NOUN = { frogs: 'frog', snakes: 'snake', geckos: 'gecko', dusk: 'dusk' };
 const SPECIES_GROUP = { frogs: 'Frog', snakes: 'Night snake', geckos: 'Gecko', dusk: 'Dusk' };
 const NIGHT = ['frogs', 'geckos', 'snakes'];
-const UNIT = { tempWindow: ' C', meanMin10: ' C', rain72: ' mm', rainDuring: ' mm/h', windMax: ' km/h', gustMax: ' km/h', rhWindow: '%', cloudDay: '% cloud', moonlight: '' };
+const UNIT = { tempWindow: ' C', meanMin10: ' C', rain72: ' mm', rain24: ' mm', rainDuring: ' mm/h', windMax: ' km/h', gustMax: ' km/h', rhWindow: '%', cloudDay: '% cloud', moonlight: '' };
 
 /** Whole percent, never rounding a real chance down to 0 or up to 100. */
 export function pct(p) {

@@ -1,0 +1,356 @@
+{
+  "generated": "2026-12-21",
+  "point": {
+    "lat": -33.75,
+    "lng": 151.1
+  },
+  "start": "2016-01-01",
+  "evenings": 1269,
+  "frogRecords": 3420,
+  "method": "Binomial GLM: logit(guild share of night frog records) = season (2 harmonics) + year + rain bins. Ratio is relative to the driest bin and sits on top of the frog group rain curve.",
+  "guilds": {
+    "burrowing-frogs": {
+      "members": [
+        "giant-burrowing-frog",
+        "eastern-banjo-frog",
+        "ornate-burrowing-frog"
+      ],
+      "records": 184,
+      "rain24": [
+        {
+          "bin": "< 1",
+          "evenings": 730,
+          "guildRecords": 88,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 282,
+          "guildRecords": 62,
+          "ratio": 1.53,
+          "low": 1.09,
+          "high": 2.14
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 173,
+          "guildRecords": 19,
+          "ratio": 0.74,
+          "low": 0.45,
+          "high": 1.23
+        },
+        {
+          "bin": ">= 15",
+          "evenings": 78,
+          "guildRecords": 11,
+          "ratio": 1.16,
+          "low": 0.61,
+          "high": 2.23
+        }
+      ],
+      "rain72": [
+        {
+          "bin": "< 1",
+          "evenings": 361,
+          "guildRecords": 47,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 339,
+          "guildRecords": 53,
+          "ratio": 1.07,
+          "low": 0.71,
+          "high": 1.6
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 294,
+          "guildRecords": 45,
+          "ratio": 1.04,
+          "low": 0.68,
+          "high": 1.59
+        },
+        {
+          "bin": "15 to 30",
+          "evenings": 155,
+          "guildRecords": 22,
+          "ratio": 0.87,
+          "low": 0.52,
+          "high": 1.48
+        },
+        {
+          "bin": ">= 30",
+          "evenings": 114,
+          "guildRecords": 13,
+          "ratio": 0.75,
+          "low": 0.4,
+          "high": 1.42
+        }
+      ]
+    },
+    "toadlets": {
+      "members": [
+        "red-crowned-toadlet",
+        "brown-toadlet",
+        "red-backed-toadlet",
+        "smooth-toadlet",
+        "dusky-toadlet",
+        "tylers-toadlet",
+        "mahonys-toadlet"
+      ],
+      "records": 105,
+      "rain24": [
+        {
+          "bin": "< 1",
+          "evenings": 730,
+          "guildRecords": 31,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 282,
+          "guildRecords": 38,
+          "ratio": 3.01,
+          "low": 1.84,
+          "high": 4.92
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 173,
+          "guildRecords": 26,
+          "ratio": 3.49,
+          "low": 2.04,
+          "high": 5.96
+        },
+        {
+          "bin": ">= 15",
+          "evenings": 78,
+          "guildRecords": 10,
+          "ratio": 3.23,
+          "low": 1.54,
+          "high": 6.77
+        }
+      ],
+      "rain72": [
+        {
+          "bin": "< 1",
+          "evenings": 361,
+          "guildRecords": 13,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 339,
+          "guildRecords": 30,
+          "ratio": 2.45,
+          "low": 1.26,
+          "high": 4.77
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 294,
+          "guildRecords": 23,
+          "ratio": 2.08,
+          "low": 1.04,
+          "high": 4.16
+        },
+        {
+          "bin": "15 to 30",
+          "evenings": 155,
+          "guildRecords": 20,
+          "ratio": 3.7,
+          "low": 1.81,
+          "high": 7.58
+        },
+        {
+          "bin": ">= 30",
+          "evenings": 114,
+          "guildRecords": 19,
+          "ratio": 4.89,
+          "low": 2.33,
+          "high": 10.27
+        }
+      ]
+    },
+    "ground-frogs": {
+      "members": [
+        "common-eastern-froglet",
+        "striped-marsh-frog",
+        "spotted-marsh-frog"
+      ],
+      "records": 838,
+      "rain24": [
+        {
+          "bin": "< 1",
+          "evenings": 730,
+          "guildRecords": 405,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 282,
+          "guildRecords": 209,
+          "ratio": 1.36,
+          "low": 1.12,
+          "high": 1.66
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 173,
+          "guildRecords": 169,
+          "ratio": 1.98,
+          "low": 1.59,
+          "high": 2.47
+        },
+        {
+          "bin": ">= 15",
+          "evenings": 78,
+          "guildRecords": 51,
+          "ratio": 1.36,
+          "low": 0.96,
+          "high": 1.92
+        }
+      ],
+      "rain72": [
+        {
+          "bin": "< 1",
+          "evenings": 361,
+          "guildRecords": 175,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 339,
+          "guildRecords": 213,
+          "ratio": 1.39,
+          "low": 1.1,
+          "high": 1.75
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 294,
+          "guildRecords": 233,
+          "ratio": 1.88,
+          "low": 1.49,
+          "high": 2.36
+        },
+        {
+          "bin": "15 to 30",
+          "evenings": 155,
+          "guildRecords": 117,
+          "ratio": 1.64,
+          "low": 1.25,
+          "high": 2.16
+        },
+        {
+          "bin": ">= 30",
+          "evenings": 114,
+          "guildRecords": 96,
+          "ratio": 2.19,
+          "low": 1.61,
+          "high": 2.98
+        }
+      ]
+    },
+    "tree-frogs": {
+      "members": [
+        "perons-tree-frog",
+        "eastern-dwarf-tree-frog",
+        "leaf-green-tree-frog",
+        "green-tree-frog",
+        "screaming-tree-frog",
+        "verreauxs-tree-frog"
+      ],
+      "records": 2022,
+      "rain24": [
+        {
+          "bin": "< 1",
+          "evenings": 730,
+          "guildRecords": 1181,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 282,
+          "guildRecords": 468,
+          "ratio": 0.77,
+          "low": 0.65,
+          "high": 0.91
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 173,
+          "guildRecords": 250,
+          "ratio": 0.59,
+          "low": 0.48,
+          "high": 0.72
+        },
+        {
+          "bin": ">= 15",
+          "evenings": 78,
+          "guildRecords": 115,
+          "ratio": 0.87,
+          "low": 0.64,
+          "high": 1.18
+        }
+      ],
+      "rain72": [
+        {
+          "bin": "< 1",
+          "evenings": 361,
+          "guildRecords": 600,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "1 to 5",
+          "evenings": 339,
+          "guildRecords": 550,
+          "ratio": 0.79,
+          "low": 0.66,
+          "high": 0.96
+        },
+        {
+          "bin": "5 to 15",
+          "evenings": 294,
+          "guildRecords": 456,
+          "ratio": 0.7,
+          "low": 0.57,
+          "high": 0.85
+        },
+        {
+          "bin": "15 to 30",
+          "evenings": 155,
+          "guildRecords": 246,
+          "ratio": 0.69,
+          "low": 0.54,
+          "high": 0.87
+        },
+        {
+          "bin": ">= 30",
+          "evenings": 114,
+          "guildRecords": 162,
+          "ratio": 0.63,
+          "low": 0.48,
+          "high": 0.82
+        }
+      ]
+    }
+  }
+}
