@@ -5,6 +5,7 @@ import { scoreSpotLive, localDate, fetchInputs } from './scoring/live.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots } from './scoring/model.js';
 import { siteScore } from './scoring/site.js';
+import { excludeSpecies, goRefs, setGoRefs } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
 const CONCURRENCY = 4;
@@ -42,16 +43,30 @@ export function createScorer(data, opts = {}) {
     if (!row) return null;
     return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
   }
-  const rows = new Map(); // spot id -> { spot, score }
+  const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
+  const raw = new Map(); // spot id -> { spot, score } as scored
   const pending = new Map(); // spot id -> promise
+  let drop = new Set(); // species left out (Unseen only: the life list)
+  const shown = (row) => (drop.size ? { ...row, score: excludeSpecies(row.score, drop) } : row);
+  const refresh = () => setGoRefs(goRefs([...rows.values()]));
+
+  /** Leave these species out of every score (empty set: show all). */
+  function setExclude(ids) {
+    drop = new Set(ids);
+    for (const [id, row] of raw) rows.set(id, shown(row));
+    for (const [key, row] of weekRaw) weekRows.set(key, shown(row));
+    refresh();
+  }
 
   function scoreOne(spot) {
     if (rows.has(spot.id)) return Promise.resolve(rows.get(spot.id));
     if (!pending.has(spot.id)) {
       pending.set(spot.id, scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher })
         .then((score) => {
-          const row = { spot, score };
+          raw.set(spot.id, { spot, score });
+          const row = shown({ spot, score });
           rows.set(spot.id, row);
+          refresh();
           return row;
         })
         .catch((err) => {
@@ -107,7 +122,8 @@ export function createScorer(data, opts = {}) {
   // Planner: the next nights for a set of spots. Weather comes from the same
   // 7-day forecast URL as tonight and records from today's lookups, so a week
   // costs no more requests than tonight does.
-  const weekRows = new Map(); // `${spotId}|${date}` -> { spot, date, score }
+  const weekRows = new Map(); // `${spotId}|${date}` -> { spot, date, score }, Unseen only applied
+  const weekRaw = new Map();
   const weekPending = new Map();
   const weatherByDate = new Map(); // date -> frogs/snakes inputs at the first spot
 
@@ -122,7 +138,7 @@ export function createScorer(data, opts = {}) {
     if (weekRows.has(key)) return Promise.resolve(weekRows.get(key));
     if (!weekPending.has(key)) {
       weekPending.set(key, scoreSpotLive({ spot, data, groupModels, profiles, date: day, recordsDate: date, calibration, fetcher })
-        .then((score) => { const row = { spot, date: day, score }; weekRows.set(key, row); return row; })
+        .then((score) => { weekRaw.set(key, { spot, date: day, score }); const row = shown({ spot, date: day, score }); weekRows.set(key, row); return row; })
         .catch((err) => { console.warn('[habitat-finder] planner score failed', spot.id, day, err); return null; })
         .finally(() => weekPending.delete(key)));
     }
@@ -156,5 +172,5 @@ export function createScorer(data, opts = {}) {
     return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
   }
 
-  return { date, rows, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
+  return { date, rows, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
 }
