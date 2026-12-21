@@ -204,3 +204,16 @@ test('spot detail: live sightings feed, night species first, tap for records', a
   await expect(card.locator('.sf-row').first().locator('.sf-recs li')).toHaveCount(2);
   await expect(card.locator('.sf-row').first().locator('.sf-recs li').nth(1)).toContainText('awaiting ID');
 });
+
+test('Tonight search finds any verified spot and opens it', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  const box = page.getByRole('searchbox', { name: 'Search all spots' });
+  await box.fill('zzzz nothing');
+  await expect(page.locator('#tab-tonight .q-results')).toContainText('No spots match');
+  await box.fill('gully');
+  const hit = page.locator('#tab-tonight .q-results [data-spot-id="test-gully-walk"]');
+  await expect(hit).toBeVisible();
+  await hit.click();
+  await expect(page.locator('#tab-spot')).toBeVisible();
+});
+

@@ -19,6 +19,7 @@ import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
 import { renderIntel } from './intel.js';
 import { renderMe } from './me.js';
+import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel } from './planner.js';
@@ -249,16 +250,58 @@ function drawTonight() {
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS tonight`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
   const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
+  const t = tonightSearchBox(data, root);
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
     ...(scored ? [sortBar] : []),
+    t.wrap,
+    t.results,
+    t.body);
+  t.fill();
+  t.body.replaceChildren(
     el('h3', { class: 'q-section' }, currentFilter.mode === 'cruise' ? 'Cruise spots' : 'Walks'),
     spots.length ? list : emptyCard('No verified spots match the map filters.'),
     ...(cruise ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : [])
   );
+}
+
+// Search every verified spot (Lucas, 21 Dec): by name, suburb, park, habitat,
+// method or target species. The box survives redraws so typing is not lost.
+let tonightSearch = null;
+function tonightSearchBox(data, root) {
+  if (tonightSearch?.data === data) return tonightSearch;
+  const index = buildSpotIndex(data);
+  const input = el('input', { type: 'search', class: 'in-search q-search', placeholder: 'Search spots: name, suburb, habitat, species', 'aria-label': 'Search all spots', autocomplete: 'off', enterkeyhint: 'search' });
+  const results = el('div', { class: 'q-results', hidden: '' });
+  const body = el('div', { class: 'q-body-list' });
+  const wrap = el('div', { class: 'q-searchbar' }, input);
+  function fill() {
+    const q = input.value.trim();
+    results.hidden = !q;
+    body.hidden = !!q;
+    if (!q) { results.replaceChildren(); return; }
+    const hits = searchSpots(index, q);
+    const origin = currentFilter.origin || HOME;
+    const list = el('ul', { class: 'spot-list' });
+    for (const spot of hits) {
+      const row = scorer?.rows.get(spot.id);
+      const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
+      const site = row ? scorer.site(spot.id, km) : null;
+      const sub = (data.subareas || []).find((x) => x.id === spot.subareaId)?.name;
+      list.append(el('li', { class: 'row q-hit', 'data-spot-id': spot.id },
+        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, spot.name), site ? el('b', { class: 'q-pct' }, site.ten.toFixed(1), el('small', {}, '/10')) : el('span', {})),
+        el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed by NPWS tonight' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
+    }
+    results.replaceChildren(
+      el('div', { class: 'meta q-hits' }, hits.length ? `${hits.length} spot${hits.length === 1 ? '' : 's'} match "${q}"` : `No spots match "${q}". Try a suburb, park, habitat (creek, heath, swamp) or a species.`),
+      ...(hits.length ? [list] : []));
+  }
+  input.addEventListener('input', fill);
+  tonightSearch = { data, wrap, results, body, fill, input };
+  return tonightSearch;
 }
 
 // Planner (Lucas, 20 Dec): the next 7 nights. Layout "strip with best

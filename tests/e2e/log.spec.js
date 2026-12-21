@@ -68,7 +68,7 @@ test('past walk form validates, saves a blank night, and delete needs two taps',
   await page.getByLabel('Hours').fill('1.5');
   await page.getByRole('button', { name: 'Save walk' }).click();
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' });
-  await expect(card).toContainText('Blank night');
+  await expect(card).toContainText(/blank night/i);
   const del = card.getByRole('button', { name: /Delete walk/ });
   await del.click();
   await expect(card).toHaveCount(1);

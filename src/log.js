@@ -502,17 +502,22 @@ export function renderLog(root, data, ctx = {}) {
     const chips = el('div', { class: 'lg-chips' });
     for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesName(f.speciesId), el('small', {}, ` ${f.how}${f.count > 1 ? ` x${f.count}` : ''}`)));
     const weather = log.weatherNote || weatherLine(log.weather);
-    const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${log.km ? `, ${log.km} km` : ''}`, weather].filter(Boolean).join('. ');
+    // Compact card (Lucas, 21 Dec): a count on the card, species behind a tap.
+    const seen = log.found.filter((f) => f.how === 'seen').length;
+    const count = log.found.length
+      ? `${log.found.length} species${seen ? `, ${seen} seen` : ''}`
+      : 'blank night';
+    const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${log.km ? `, ${log.km} km` : ''}`, count].join(' \u00b7 ');
+    const extra = [log.found.length ? chips : null, log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
+      weather ? el('div', { class: 'meta' }, weather) : null, log.notes ? el('p', {}, log.notes) : null].filter(Boolean);
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
       el('div', { class: 'meta' }, meta),
       log.origin === 'phone' && !weather ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
-      log.found.length ? chips : el('div', { class: 'meta lg-blank' }, 'Blank night: nothing found.'),
-      log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
-      log.notes ? el('details', { class: 'lg-notes' }, el('summary', {}, 'Notes'), el('p', {}, log.notes)) : null);
+      extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null);
     const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${whereName(log)} on ${longDate(log.date)}` }, 'Edit');
     edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
-    if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, ''), edit));
+    if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot slim' }, el('span', { class: 'meta' }, ''), edit));
     if (log.origin === 'edited') {
       const undo = el('button', { type: 'button', class: 'lg-del' }, 'Undo edits');
       undo.addEventListener('click', () => { saveLocal(localLogs().filter((l) => l.id !== log.id)); draw(); });

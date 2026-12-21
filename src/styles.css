@@ -516,16 +516,20 @@ body[data-view="map"] .map-fab { display: block; }
 .closure-others summary { cursor: pointer; color: var(--muted); }
 
 /* Offline badge and panel (src/offline-ui.js). */
-.offline-btn { font: inherit; font-size: 0.72rem; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; flex: none; }
-.offline-btn .ic { font-size: 0.85rem; line-height: 1; }
-.offline-btn[data-state="ready"] { color: var(--accent); }
-.offline-btn[data-state="saving"], .offline-btn[data-state="old"] { color: var(--warn); }
-.offline-btn[data-state="offline"] { color: var(--bg); background: var(--warn); border-color: var(--warn); }
+.offline-btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 50%; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); cursor: pointer; opacity: 0.75; }
+.offline-btn .ic, .offline-btn svg { display: block; width: 24px; height: 24px; }
+.offline-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.offline-btn:not([data-state="off"]) { opacity: 1; color: var(--accent); border-color: var(--accent); }
+.offline-btn[data-state="ready"], .offline-btn[data-state="old"] { background: rgba(124, 196, 127, 0.16); }
+.offline-btn[data-state="offline"] { color: var(--warn); border-color: var(--warn); }
+.offline-btn .spin { transform-origin: 12px 13px; animation: hf-spin 0.9s linear infinite; }
+@keyframes hf-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .offline-btn .spin { animation-duration: 3s; } }
+.offline-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .offline-panel { position: fixed; z-index: 5; top: calc(var(--topbar-h) + 18px + env(safe-area-inset-top)); right: 12px; width: min(300px, calc(100vw - 24px)); margin: 0; box-shadow: 0 8px 24px #000c; font-size: 0.85rem; }
 .offline-panel .meta { margin-top: 4px; }
 .offline-panel .warn { color: var(--warn); }
 .offline-panel .offline-modes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.offline-panel [data-save-now] { margin-top: 8px; }
 .offline-names { font-size: 0.75rem; }
 @media (max-width: 420px) { .offline-btn .t { display: none; } .offline-btn { padding: 6px 8px; } }
 
@@ -583,3 +587,10 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .loading-line.on { opacity: 1; }
 .loading-line i { display: block; height: 100%; width: 8%; background: var(--accent); border-radius: 3px; transition: width 0.3s ease; box-shadow: 0 0 6px var(--accent); }
 @media (prefers-reduced-motion: reduce) { .loading-line i { transition: none; } }
+
+/* Tonight search (21 Dec). */
+.q-searchbar { margin: 10px 0 6px; }
+.q-search { width: 100%; margin: 0; }
+.q-hits { margin: 6px 4px 8px; }
+.q-hit { cursor: pointer; }
+.q-hit-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
