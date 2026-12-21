@@ -341,7 +341,12 @@ async function drawPlanner() {
   const shown = day.best ? day.ranked : day.ifCalm;
   const dl = dayLabel(planDay, scorer.date);
   const list = el('ul', { class: 'spot-list plan-spots' });
-  for (const x of shown.slice(0, 5)) {
+  // Walks first, then the best couple of cruise roads (Lucas, 21 Dec).
+  const isCruise = (x) => x.row.spot.methods.includes('road-cruise');
+  const walks = shown.filter((x) => !isCruise(x)).slice(0, 5);
+  const cruises = shown.filter(isCruise).slice(0, 2);
+  for (const x of [...walks, ...cruises]) {
+    if (x === cruises[0]) list.append(el('li', { class: 'q-section plan-cruise-head' }, 'Road cruising'));
     const g = x.row.score.groups;
     const pc = (id) => `${Math.round((g[id]?.today ?? 0) * 100)}%`;
     list.append(el('li', { class: 'row', 'data-spot-id': x.row.spot.id },
@@ -513,7 +518,13 @@ function cruiseLoopCard(data) {
     clearCruise?.();
     if (mapCtl?.map) clearCruise = showLoop(mapCtl.map, origin, loop, () => { clearCruise = null; });
   });
-  if (!card) return null;
+  if (!card) {
+    // Keep the section so cruising never just vanishes: say why it is empty.
+    const any = cruiseRoads(inRange, (s) => spotRoutes.get(s.id), (s) => accessById.get(s.accessId), () => 1, (t) => targetFits(t, 'night'));
+    if (!any.length) return null;
+    return el('section', { class: 'tonight-cruise' }, el('h3', { class: 'q-section' }, 'Road cruising'),
+      el('div', { class: 'meta' }, missing.length ? "Working out tonight's chances on the cruise roads..." : `No cruise road has a real chance tonight (${any.length} in range). Check Plan for a better night.`));
+  }
   // A couple of the best roads on their own, each with its score (Lucas, 20 Dec).
   const rows = roads.slice(0, 3).map((r) => {
     const km = Math.round(kmBetween(origin, r.spot.location) * 10) / 10;
