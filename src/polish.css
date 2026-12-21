@@ -37,3 +37,17 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   .topbar h1 { font-size: 1rem; gap: 6px; }
   .topbar h1 .logo { width: 22px; height: 22px; }
 }
+
+/* Go colours (Lucas chose layout C, 21 Dec): red = don't go, green = go,
+   each chance measured against a great night for that group or species. */
+:root { --go-0: #d9604c; --go-1: #e08a4a; --go-2: #e3c26b; --go-3: #a8cf6a; --go-4: #5fcf74; }
+.go-meter { display: inline-block; width: 34px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; vertical-align: middle; }
+.go-meter i { display: block; height: 100%; border-radius: 3px; background: currentColor; }
+.go-0 { --go: var(--go-0); } .go-1 { --go: var(--go-1); } .go-2 { --go: var(--go-2); } .go-3 { --go: var(--go-3); } .go-4 { --go: var(--go-4); }
+.go-meter.go-0, .go-meter.go-1, .go-meter.go-2, .go-meter.go-3, .go-meter.go-4 { color: var(--go); }
+.q-g[class*="go-"] b, .q-pct[class*="go-"], .score-tile[class*="go-"] b, .go-text [class*="go-"], .sc-row[class*="go-"] .sc-top b, .spot-card .pct[class*="go-"] { color: var(--go); }
+.score-tile .go-meter { width: 80%; margin: 3px auto 2px; }
+.sc-row[class*="go-"] .sc-bar i, .spot-card .bar[class*="go-"] i { background: var(--go); }
+.plan-out .tag[class*="go-"] { box-shadow: inset 3px 0 0 var(--go); }
+.q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: #24452c; border-color: var(--accent); color: #cfeccf; }

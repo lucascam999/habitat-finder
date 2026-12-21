@@ -6,6 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { goFor } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
@@ -262,13 +263,13 @@ function logButton(onLog) {
  * @param {object[]} items  spotView().allSpecies
  */
 export function speciesChanceList(items, first = 6) {
-  const max = Math.max(...items.map((s) => s.chance), 0.01);
-  const row = (s) => el('li', { class: `sc-row g-${s.group}` },
+  // Bars fill against a great night for that species (go colours, Lucas 21 Dec).
+  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id }); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
     el('div', { class: 'sc-top' },
       el('span', { class: 'sc-name' }, s.name),
-      el('b', {}, `${s.pct}%`)),
-    el('div', { class: 'sc-bar' }, el('i', { style: `width: ${Math.max(2, Math.round((s.chance / max) * 100))}%` })),
-    el('small', {}, [s.kind, s.likelihood, s.recent ? 'recorded nearby lately' : null, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', ')));
+      el('b', { title: go.word }, `${s.pct}%`)),
+    el('div', { class: 'sc-bar' }, el('i', { style: `width: ${Math.max(4, Math.round(go.fill * 100))}%` })),
+    el('small', {}, [s.kind, s.likelihood, s.recent ? 'recorded nearby lately' : null, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
   const list = el('ul', { class: 'sc-list' }, ...items.slice(0, first).map(row));
   if (items.length <= first) return list;
   const rest = el('details', { class: 'sc-more' }, el('summary', {}, `All ${items.length} potential species`), el('ul', { class: 'sc-list' }, ...items.slice(first).map(row)));
