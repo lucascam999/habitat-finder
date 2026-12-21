@@ -137,8 +137,16 @@ test('map: target chip ranks spots for one species, diurnal ones at dusk only', 
   await panel.locator('[data-species="test-night-frog"]').click();
   await expect(page.locator('[data-toggle="time"] [data-value="night"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#map-info')).toContainText('Test Night Frog tonight');
+  // The current target is pinned on top; tapping it again clears it and puts the time back.
+  await chip.click();
+  await expect(panel.locator('.species-list li').nth(1)).toHaveClass(/on/);
+  await panel.locator('li.on [data-species="test-night-frog"]').click();
+  await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  await chip.click();
+  await panel.locator('[data-species="test-day-snake"]').first().click();
   await page.locator('[data-target-clear]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-toggle="time"] [data-value="night"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#map-info')).toContainText('Top 10: walk, night');
 });
 

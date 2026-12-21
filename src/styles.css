@@ -604,3 +604,8 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
               linear-gradient(90deg, var(--zone-heath-rock) 0 50%, var(--zone-wetland-creek) 50%) bottom / 100% 50% no-repeat; }
 .map-chips { -webkit-mask-image: none; mask-image: none; }
 .layers-panel { top: calc(var(--topbar-h) + 68px + env(safe-area-inset-top)); }
+/* Target chip on: dark chip, green edge and text (was green on green, Lucas 21 Dec). */
+.map-chips .chip.target[aria-pressed="true"] { background: var(--float); }
+.map-chips .chip.target[aria-pressed="true"] .x { color: var(--text); font-size: 1.05rem; padding: 0 2px 0 4px; }
+.species-list li.on .pick { border-color: var(--accent); }
+.species-list li.on .pick .n { color: var(--accent); }
