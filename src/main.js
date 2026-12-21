@@ -669,8 +669,14 @@ function targetHead(f) {
 }
 
 // Target chip: one chip beside the toggles opens a searchable species list, his targets on top.
+// Clearing a target goes back to the filters you had before it (Lucas, 21 Dec).
+let timeBeforeTarget = null;
 function setTarget(species) {
-  const patch = species ? { speciesId: species.id, time: targetTime(species) } : { speciesId: null };
+  if (species && !currentFilter.speciesId) timeBeforeTarget = currentFilter.time;
+  const patch = species
+    ? { speciesId: species.id, time: targetTime(species) }
+    : { speciesId: null, ...(timeBeforeTarget ? { time: timeBeforeTarget } : {}) };
+  if (!species) timeBeforeTarget = null;
   if (patch.time) {
     const tog = document.querySelector('[data-toggle="time"]');
     const btn = tog?.querySelector(`[data-value="${patch.time}"]`);
@@ -709,8 +715,14 @@ function speciesRow(r) {
   const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots ? {} : { disabled: '' }) },
     el('span', { class: 'nm' }, s.commonName, el('small', {}, describe(s))),
     el('span', { class: 'n' }, count));
-  pick.addEventListener('click', () => { setTarget(s); closeTargets(); });
-  return el('li', { class: r.starred ? 'mine' : '' }, star, pick);
+  const on = currentFilter.speciesId === s.id;
+  if (on) {
+    pick.setAttribute('aria-pressed', 'true');
+    pick.querySelector('.n').textContent = 'Selected, tap to clear';
+  }
+  // Tap the selected target again to clear it.
+  pick.addEventListener('click', () => { setTarget(on ? null : s); closeTargets(); });
+  return el('li', { class: [r.starred ? 'mine' : '', on ? 'on' : ''].filter(Boolean).join(' ') }, star, pick);
 }
 
 let targetData = { species: [], spots: [] };
@@ -722,10 +734,16 @@ function fillTargets() {
   const rows = pickerRows(targetData.species, targetData.spots, currentFilter, starred, q);
   const list = panel.querySelector('.species-list');
   const section = (title, items) => (items.length ? [el('li', { class: 'label' }, title), ...items.map(speciesRow)] : []);
+  // The current target is pinned at the top.
+  const current = currentFilter.speciesId;
+  const all = [...rows.targets, ...rows.all, ...rows.none];
+  const pinned = current ? all.filter((r) => r.species.id === current).slice(0, 1) : [];
+  const not = (list) => list.filter((r) => r.species.id !== current);
   list.replaceChildren(
-    ...section('Your targets', rows.targets),
-    ...section(`In your spots (${currentFilter.radiusKm} km, ${MODE_TEXT[currentFilter.mode]}, ${EFFORT_TEXT[currentFilter.effort]})`, rows.all),
-    ...section('Not in any verified spot yet', rows.none));
+    ...section('Current target', pinned),
+    ...section('Your targets', not(rows.targets)),
+    ...section(`In your spots (${currentFilter.radiusKm} km, ${MODE_TEXT[currentFilter.mode]}, ${EFFORT_TEXT[currentFilter.effort]})`, not(rows.all)),
+    ...section('Not in any verified spot yet', not(rows.none)));
   if (!list.children.length) list.append(el('li', { class: 'muted' }, 'No species match that search.'));
 }
 
