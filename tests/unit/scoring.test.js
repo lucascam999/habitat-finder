@@ -300,3 +300,50 @@ test('site score: rare species, diversity and snakes count; one common species c
   assert.ok(siteScore(mk({ snakes: [sp('snake', 1)] }), opts).ten < 10, '10 is out of reach for one species');
   assert.equal(siteScore({ ...mk({ snakes: [sp('snake', 0, 0.3)] }), vetoes: [{ id: 'gust-veto' }] }, opts).value, 0, 'a vetoed night scores 0');
 });
+
+test('guilds: curves stay between 0 and 1, cite real evidence, name real species once', () => {
+  const ids = new Set(readJson('data/evidence.json').evidence.map((e) => e.id));
+  const species = new Map(readJson('data/species.json').species.map((s) => [s.id, s]));
+  for (const g of model) {
+    const seen = new Set();
+    for (const guild of g.guilds ?? []) {
+      guild.evidence.forEach((id) => assert.ok(ids.has(id), `${guild.id} cites ${id}`));
+      for (const sp of guild.species) {
+        assert.equal(species.get(sp)?.group, g.id, `${guild.id}: ${sp} is a ${g.id} species`);
+        assert.ok(!seen.has(sp), `${sp} sits in one guild only`);
+        seen.add(sp);
+      }
+      for (const f of guild.factors) {
+        f.points.forEach(([, y]) => assert.ok(y >= 0 && y <= 1, `${guild.id}.${f.key} y=${y}`));
+        for (let i = 1; i < f.points.length; i++) assert.ok(f.points[i][0] > f.points[i - 1][0], `${guild.id}.${f.key} x must rise`);
+        f.evidence.forEach((id) => assert.ok(ids.has(id), `${guild.id}.${f.key} cites ${id}`));
+      }
+    }
+  }
+});
+
+test('guilds: rain lifts burrowing frogs and toadlets far more than tree frogs', () => {
+  const frogSpot = {
+    id: 'made-up-swamp', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+    zones: [{ name: 'Soak', habitat: 'wetland-creek', targets: ['giant-burrowing-frog', 'red-crowned-toadlet', 'perons-tree-frog', 'frog-a']
+      .map((speciesId) => ({ speciesId, group: 'frogs', likelihood: 'likely' })) }]
+  };
+  const profs = new Map(['giant-burrowing-frog', 'red-crowned-toadlet', 'perons-tree-frog', 'frog-a'].map((id) => [id, flatProfile(id, 0.3)]));
+  const base = { ...perfect, rhWindow: 85 };
+  const dry = { ...base, rain24: 0, rain72: 0 };
+  const wet = { ...base, rain24: 12, rain72: 30 };
+  const run = (inp) => {
+    const s = scoreSpot({ spot: frogSpot, groupModels, profiles: profs, inputs: allGroups(inp), date: '2026-12-15' });
+    return new Map(s.groups.frogs.species.map((x) => [x.speciesId, x]));
+  };
+  const d = run(dry);
+  const w = run(wet);
+  const lift = (id) => w.get(id).weather / d.get(id).weather;
+  assert.equal(w.get('giant-burrowing-frog').guild, 'burrowing-frogs');
+  assert.equal(w.get('frog-a').guild, null);
+  assert.ok(lift('giant-burrowing-frog') >= 3, `burrowing lift ${lift('giant-burrowing-frog')}`);
+  assert.ok(lift('red-crowned-toadlet') >= 5, `toadlet lift ${lift('red-crowned-toadlet')}`);
+  assert.ok(lift('perons-tree-frog') < lift('frog-a'), 'tree frogs respond less than the group');
+  assert.ok(lift('perons-tree-frog') < 1.5, `tree frog lift ${lift('perons-tree-frog')}`);
+  for (const x of w.values()) assert.ok(x.today <= x.bestDay + 1e-12, `${x.speciesId} today never beats best day`);
+});
