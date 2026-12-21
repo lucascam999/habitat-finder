@@ -31,7 +31,7 @@ test('map: zone-coloured overview zoomed out, full zones from zoom 13, tap a zon
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
-  await expect(box.locator('canvas')).toHaveCount(1);
+  await expect(box.locator('canvas')).toHaveCount(2); // habitat (clipped to the radius) and the rest
   // Zoom to Darri Track on Cowan Creek, a council reserve with mapped vegetation.
   await page.evaluate(() => window.__hfMap.map.setView([-33.7193, 151.1501], 16, { animate: false }));
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');
@@ -68,11 +68,12 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeVisible();
   // Filters live in one sheet behind the summary pill.
-  await expect(page.locator('#filter-btn')).toContainText('Walk · Night · All · Any');
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', 'Filters: Walk, Night, All, Any');
+  await expect(page.locator('#filter-btn')).toHaveText('Filter');
   await page.locator('#filter-btn').click();
   await expect(page.locator('#filter-panel')).toBeVisible();
   await page.locator('[data-toggle="mode"] [data-value="cruise"]').click();
-  await expect(page.locator('#filter-btn')).toContainText('Cruise · Night');
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Cruise, Night/);
   await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await page.locator('[data-toggle="effort"] [data-value="hard"]').click();
@@ -95,6 +96,9 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.locator('[data-radius="50"]').click();
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 50 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
+  await page.locator('#place-btn').click();
+  await page.locator('[data-radius="10"]').click();
+  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 10 km');
 
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
@@ -120,7 +124,7 @@ test('map: target chip ranks spots for one species, diurnal ones at dusk only', 
   await panel.locator('[data-species="test-day-snake"]').click();
   await expect(panel).toBeHidden();
   await expect(chip).toHaveAttribute('aria-pressed', 'true');
-  await expect(chip).toContainText('Test Day Snake');
+  await expect(chip).toHaveAttribute('aria-label', 'Target: Test Day Snake');
   // A diurnal species is a dusk target only: the time toggle follows it.
   await expect(page.locator('[data-toggle="time"] [data-value="dusk"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#map-info')).toContainText('Test Day Snake at dusk');
