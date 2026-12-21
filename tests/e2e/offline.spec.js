@@ -19,7 +19,8 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
 
   await page.goto('/index.html?data=tests/fixtures/good');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'none');
+  // Off and grey until tapped (Lucas, 21 Dec).
+  await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'off');
   await page.evaluate(() => navigator.serviceWorker.ready);
 
   await page.evaluate(() => window.__hfOffline.saveNow());
@@ -39,4 +40,24 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
   await expect(page.locator('#offline-panel')).toContainText('No signal');
   await context.setOffline(false);
   expect(errors).toEqual([]);
+});
+
+test('offline cloud: off by default, one tap downloads and turns it green, panel turns it off', async ({ page, context }) => {
+  await context.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+    route.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
+  await context.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
+    route.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/index.html?data=tests/fixtures/good');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const btn = page.locator('#offline-btn');
+  await expect(btn).toHaveAttribute('data-state', 'off');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
+  await btn.click();
+  await expect(btn).toHaveAttribute('data-state', 'ready', { timeout: 20000 });
+  expect(await page.evaluate(() => localStorage.getItem('hf-offline-mode'))).toBe('always');
+  await btn.click();
+  await page.locator('[data-offline-off]').click();
+  await expect(btn).toHaveAttribute('data-state', 'off');
+  expect(await page.evaluate(() => localStorage.getItem('hf-offline'))).toBeNull();
 });

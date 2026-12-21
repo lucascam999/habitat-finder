@@ -72,8 +72,26 @@ export function readMeta() {
   try { return JSON.parse(localStorage.getItem(META_KEY)) || null; } catch { return null; }
 }
 
+// Off until switched on (Lucas, 21 Dec). A phone that already holds a saved
+// copy from before the switch stays on, so its data is not dropped.
 export function readMode() {
-  try { const v = localStorage.getItem(MODE_KEY); return MODES.some(([k]) => k === v) ? v : 'always'; } catch { return 'always'; }
+  try {
+    const v = localStorage.getItem(MODE_KEY);
+    if (MODES.some(([k]) => k === v)) return v;
+    return readMeta()?.at ? 'always' : 'off';
+  } catch { return 'off'; }
+}
+
+/** Turn offline saving off and delete the saved copy. */
+export async function removeOffline() {
+  saveMode('off');
+  try { localStorage.removeItem(META_KEY); } catch { /* private mode */ }
+  try { await caches.delete(SAVED); } catch { /* no cache API */ }
+}
+
+/** Ask the browser not to clear saved data when the phone runs low on space. */
+export async function keepStored() {
+  try { return await navigator.storage?.persist?.(); } catch { return false; }
 }
 
 export function saveMode(v) {

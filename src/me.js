@@ -10,7 +10,7 @@ import { kmBetween } from './data.js';
 import { HOME } from './spot-filter.js';
 import { spotView } from './scoring/view.js';
 
-const PANES = [['saved', 'Saved'], ['walks', 'Walks'], ['targets', 'Targets'], ['life', 'Life list']];
+const PANES = [['saved', 'Saved'], ['walks', 'Log'], ['targets', 'Targets'], ['life', 'Life list']];
 const PANE_KEY = 'hf.mePane';
 const METHOD = { trail: 'Walk', creek: 'Creek walk', 'rock-wall': 'Rock walk', listening: 'Listening', 'road-cruise': 'Road cruise' };
 
