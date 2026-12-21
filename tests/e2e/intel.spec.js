@@ -8,6 +8,10 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
   await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
+  // These tests are Lucas's phone: his iNat username, so his walks from the data show.
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('hf.test.friend') && localStorage.getItem('hf.inatUser.v1') === null) localStorage.setItem('hf.inatUser.v1', 'lucascameron');
+  });
   testInfo.errors_ = errors;
 });
 
@@ -118,4 +122,39 @@ test('sort by family groups species under family headers; rarity explains its so
   await sort.selectOption('rare');
   await expect(page.locator('#tab-intel .in-sortnote')).toContainText('iNaturalist research-grade records within 50 km');
   await expect(page.locator('#tab-intel .in-fam')).toHaveCount(0);
+});
+
+test('a friend sets their own iNaturalist username: their list, not Lucas\'s', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.evaluate(() => { sessionStorage.setItem('hf.test.friend', '1'); localStorage.clear(); });
+  // Made-up friend with one froglet observation.
+  await page.route(/api\.inaturalist\.org\/v1\/users\//, (r) => (r.request().url().includes('nosuchperson')
+    ? r.fulfill({ contentType: 'application/json', body: '{"results":[]}' }) // a real 404 would log a console error
+    : r.fulfill({ contentType: 'application/json', body: '{"results":[{"id":1,"login":"Test_Friend","name":"Test Friend"}]}' })));
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?user_login=/, (r) => r.fulfill({ contentType: 'application/json',
+    body: JSON.stringify({ results: [{ observed_on: '2026-11-02', taxon: { id: 25231, rank: 'species', name: 'Crinia signifera', ancestor_ids: [25231] } }] }) }));
+  await page.reload();
+  await openIntel(page);
+  const me = page.locator('#tab-intel .in-me');
+  await expect(me).toHaveAttribute('open', '');
+  await expect(me).toContainText('Add your iNaturalist username');
+  // Nothing of Lucas's: no repo walks, no iNat list.
+  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('0');
+  const input = page.getByLabel('iNaturalist username');
+  await input.fill('nosuchperson');
+  await me.getByRole('button', { name: 'Save' }).click();
+  await expect(me).toContainText('No iNaturalist user called "nosuchperson"');
+  await input.fill('@test_friend');
+  await me.getByRole('button', { name: 'Save' }).click();
+  await expect(me).toContainText('iNaturalist: @Test_Friend');
+  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
+  // Remembered on the phone after a reload.
+  await page.reload();
+  await openIntel(page);
+  await expect(page.locator('#tab-intel .in-me')).toContainText('@Test_Friend');
+  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
+  await page.locator('#tab-intel .in-me summary').click();
+  await page.getByRole('button', { name: 'Remove username' }).click();
+  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('0');
+  await expect(page.locator('#tab-intel .in-me')).toContainText('Add your iNaturalist username');
 });

@@ -5,6 +5,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
+import { repoWalksFor } from './inat-life.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView } from './scoring/view.js';
@@ -786,7 +787,7 @@ function targetPanel(data) {
 // Spots already walked: imported logs plus walks logged on this phone.
 function refreshWalked(data) {
   const phone = readStore(globalThis.localStorage, LOGS_KEY, []);
-  const ids = [...(data['walk-logs'] || []), ...(Array.isArray(phone) ? phone : [])].map((l) => l?.spotId).filter(Boolean);
+  const ids = [...repoWalksFor(data), ...(Array.isArray(phone) ? phone : [])].map((l) => l?.spotId).filter(Boolean);
   useWalked(ids);
   return new Set(ids).size;
 }
@@ -1007,7 +1008,13 @@ const RENDERERS = {
     intelApi = renderIntel(root, data, {
       openSpot: (id) => openSpot(id),
       getTargets: () => starred,
-      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); }
+      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); },
+      // A new iNaturalist username swaps whose walks show (Lucas's repo walks are his phone only).
+      onUserChange: () => {
+        refreshWalked(data);
+        const logRoot = document.getElementById('tab-log');
+        if (logRoot) logApi = renderLog(logRoot, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id });
+      }
     });
   }
 };

@@ -11,6 +11,7 @@ import {
   addFix, spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import * as photoStore from './photo-store.js';
+import { repoWalksFor } from './inat-life.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
@@ -82,7 +83,7 @@ export function renderLog(root, data, ctx = {}) {
     return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
   }
   const speciesName = (id) => species.get(id)?.commonName || id;
-  const repoLogs = (data['walk-logs'] || []).map((l) => ({ ...l, origin: 'repo' }));
+  const repoLogs = repoWalksFor(data, storage).map((l) => ({ ...l, origin: 'repo' }));
   let timer = null;
   let view = 'home'; // home | past
   let lastSpotId = null;
