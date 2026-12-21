@@ -268,7 +268,7 @@ function drawTonight() {
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
-    el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), unseenChip()),
+    el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, ...keepChips())),
     t.wrap,
     t.results,
     t.body);
@@ -434,7 +434,7 @@ async function drawPlanner() {
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id })}` }, `${x.name} ${x.pct}%`)))));
   }
   const metricName = PLAN_CHIPS.find(([id]) => id === planMetric)?.[1] || nameOf(planMetric);
-  chips.append(unseenChip());
+  chips.append(...keepChips());
   root.replaceChildren(...head, chips, strip, dayCard,
     el('div', { class: 'label' }, `Best nights this week: ${metricName}`),
     outs.childElementCount ? outs : el('div', { class: 'meta' }, 'No good night in the forecast for this.'));
@@ -725,6 +725,7 @@ function speciesRow(r) {
     starred = r.starred ? starred.filter((x) => x !== s.id) : [...starred, s.id];
     saveTargets(starred);
     fillTargets();
+    if (currentFilter.targetsOnly) setKeep('targetsOnly', true);
   });
   const count = r.spots ? `${r.spots} spot${r.spots === 1 ? '' : 's'}` : r.known ? 'none in range' : 'no spots yet';
   const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots ? {} : { disabled: '' }) },
@@ -815,22 +816,39 @@ function seenIds() {
   return [...life].filter(([, l]) => l.seen).map(([id]) => id);
 }
 
-function setUnseen(on) {
-  const btn = document.getElementById('unseen-only');
-  btn?.setAttribute('aria-pressed', String(on));
-  const ids = on ? seenIds() : [];
-  scorer?.setExclude(ids);
-  const note = document.querySelector('[data-unseen-note]');
-  if (note) note.textContent = on ? `Leaving out ${ids.length} species already on your life list. Colours compare unseen species only.` : '';
-  mapCtl?.setFilter({ unseen: on });
+// Unseen only and Targets only (Lucas, 21 Dec) both drop species from every
+// score. Together they keep unseen targets.
+function applyKeep(f) {
+  const drop = new Set(f.unseen ? seenIds() : []);
+  if (f.targetsOnly) {
+    const keep = new Set(starred);
+    for (const id of speciesById.keys()) if (!keep.has(id)) drop.add(id);
+  }
+  scorer?.setExclude([...drop]);
+  return drop.size;
 }
 
-// The same switch on Tonight and Plan.
-function unseenChip() {
-  const b = el('button', { type: 'button', class: 'chip unseen-chip', 'aria-pressed': String(!!currentFilter.unseen), 'data-unseen-chip': '', title: 'Score only species you have not seen yet' }, 'Unseen only');
-  b.addEventListener('click', () => setUnseen(!currentFilter.unseen));
+function setKeep(key, on) {
+  const f = { ...currentFilter, [key]: on };
+  document.getElementById('unseen-only')?.setAttribute('aria-pressed', String(!!f.unseen));
+  document.getElementById('targets-only')?.setAttribute('aria-pressed', String(!!f.targetsOnly));
+  const n = applyKeep(f);
+  const note = document.querySelector('[data-unseen-note]');
+  if (note) {
+    const bits = [f.unseen ? 'species already seen' : null, f.targetsOnly ? `species not starred as targets (${starred.length} targets)` : null].filter(Boolean);
+    note.textContent = bits.length ? `Leaving out ${n} species: ${bits.join(' and ')}. Colours compare what is left.` : '';
+  }
+  mapCtl?.setFilter({ [key]: on });
+}
+const setUnseen = (on) => setKeep('unseen', on);
+
+// The same switches on Tonight and Plan.
+function keepChip(key, label, title) {
+  const b = el('button', { type: 'button', class: 'chip unseen-chip', 'aria-pressed': String(!!currentFilter[key]), title }, label);
+  b.addEventListener('click', () => setKeep(key, !currentFilter[key]));
   return b;
 }
+const keepChips = () => [keepChip('unseen', 'Unseen only', 'Score only species you have not seen yet'), keepChip('targetsOnly', 'Targets only', 'Score only your starred target species')];
 
 // Filter sheet: the summary pill names the current picks.
 const SUMMARY = { mode: { walk: 'Walk', cruise: 'Cruise' }, time: { night: 'Night', dusk: 'Dusk' }, group: { all: 'All', snakes: 'Snakes', frogs: 'Frogs' }, effort: { easy: 'Easy', any: 'Any', hard: 'Hard' } };
@@ -841,6 +859,7 @@ function drawSummary(f) {
   if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
   if (f.unseen) bits.push('Unseen');
+  if (f.targetsOnly) bits.push('Targets');
   btn.replaceChildren(el('span', { class: 'tune', 'aria-hidden': 'true' }), 'Filter', el('span', { class: 'caret', 'aria-hidden': 'true' }));
   btn.setAttribute('aria-label', `Filters: ${bits.join(', ')}`);
   btn.title = bits.join(' \u00b7 ');
@@ -1086,7 +1105,9 @@ const RENDERERS = {
     const unseen = el('button', { type: 'button', id: 'unseen-only', class: 'chip', 'aria-pressed': 'false', title: 'Score only species you have not seen yet' }, 'Unseen species only');
     const unseenNote = el('div', { class: 'meta', 'data-unseen-note': '' });
     unseen.addEventListener('click', () => setUnseen(unseen.getAttribute('aria-pressed') !== 'true'));
-    fresh.after(unseen, unseenNote);
+    const targetsOnly = el('button', { type: 'button', id: 'targets-only', class: 'chip', 'aria-pressed': 'false', title: 'Score only your starred target species' }, 'Target species only');
+    targetsOnly.addEventListener('click', () => setKeep('targetsOnly', targetsOnly.getAttribute('aria-pressed') !== 'true'));
+    fresh.after(unseen, targetsOnly, unseenNote);
     const reset = el('button', { type: 'button', class: 'link', 'data-filter-reset': '' }, 'Reset');
     reset.addEventListener('click', () => {
       for (const [key] of TOGGLES) {
@@ -1094,7 +1115,8 @@ const RENDERERS = {
         pressOne(tog, tog.querySelector(`[data-value="${DEFAULT_FILTER[key]}"]`));
       }
       fresh.setAttribute('aria-pressed', 'false');
-      if (currentFilter.unseen) setUnseen(false);
+      if (currentFilter.unseen) setKeep('unseen', false);
+      if (currentFilter.targetsOnly) setKeep('targetsOnly', false);
       mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, time: DEFAULT_FILTER.time, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
     });
     const done = el('button', { type: 'button', class: 'done', 'data-filter-done': '' }, 'Show spots');
@@ -1128,7 +1150,7 @@ const RENDERERS = {
     intelApi = renderIntel(root, data, {
       openSpot: (id) => openSpot(id),
       getTargets: () => starred,
-      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); }
+      setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }
     });
   },
   // Me (layout B, 21 Dec): saved spots, walks (the old Log tab), targets,

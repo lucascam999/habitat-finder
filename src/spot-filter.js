@@ -14,6 +14,7 @@ export const DEFAULT_FILTER = Object.freeze({
   speciesId: null, // rank by one target species
   newOnly: false, // hide spots he has already walked
   unseen: false, // score only species not yet seen (life list)
+  targetsOnly: false, // score only starred target species
   radiusKm: 30,
   origin: HOME
 });
