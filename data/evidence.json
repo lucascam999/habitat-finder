@@ -1481,6 +1481,46 @@
           "checked": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "inat-sydney-snake-guild-fit",
+      "citation": "Habitat Finder analysis (scripts/fit-guilds.mjs --group snakes): research-grade iNaturalist snake records timed 7pm to midnight on Sydney evenings since 2016 (172 Golden-crowned Snake records), matched to Open-Meteo historical temperature 8 to 11pm at 33.75 S 151.1 E. Binomial model of the species' share of the evening's snake records, with a 2-harmonic season curve and a year trend. Results in docs/research/guild-fit-snakes.json.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Relative to evenings below 16 C, Golden-crowned Snake's share of night snake records was 5.2 times at 16 to 18 C, 2.7 at 18 to 20 C, 3.3 at 20 to 22 C, 2.0 at 22 to 24 C and 1.2 at 24 C or more. Intervals are wide (for example 1.8 to 15 at 16 to 18 C).",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp"
+          ]
+        },
+        {
+          "text": "In the same run Diamond Python showed no temperature trend relative to other snakes, while death adders, marsh snakes and blind snakes pooled rose towards hot nights (5.2 times at 24 C or more).",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp"
+          ]
+        }
+      ],
+      "caveats": "Shares are relative to other snakes, so the curve multiplies them by the group temperature curve (inat-sydney-weather-fit), an approximation. The coolest bin holds only 13 records. One weather point stands for all of Sydney.",
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/observations?taxon_id=85553&nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&d1=2016-01-01&quality_grade=research",
+          "title": "iNaturalist API: Sydney snake records",
+          "checked": "2026-12-21"
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&end_date=2026-12-14&hourly=precipitation,temperature_2m&timezone=Australia%2FSydney",
+          "title": "Open-Meteo historical weather (query used)",
+          "checked": "2026-12-21"
+        }
+      ]
     }
   ]
 }

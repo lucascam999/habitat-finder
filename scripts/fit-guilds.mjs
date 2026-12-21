@@ -1,18 +1,20 @@
 #!/usr/bin/env node
-// Fit how recent rain changes a frog guild's share of Sydney night frog
-// records, after season. Used to size the guild rain curves in
-// data/scoring-model.json (docs/research/scoring-model.md, "Species guilds").
+// Fit how weather changes a guild's share of its group's Sydney night records
+// (frogs by rain, snakes by temperature), after season. Used to size the guild
+// curves in data/scoring-model.json (docs/research/scoring-model.md, "Species guilds").
 //
-//   NODE_USE_ENV_PROXY=1 node scripts/fit-guilds.mjs [--cache /tmp/guild-cache.json] [--out docs/research/guild-fit.json]
+//   NODE_USE_ENV_PROXY=1 node scripts/fit-guilds.mjs [--group frogs] [--cache /tmp/guild-cache.json] [--out docs/research/guild-fit.json]
+//   NODE_USE_ENV_PROXY=1 node scripts/fit-guilds.mjs --group snakes --out docs/research/guild-fit-snakes.json
 //
 // Method:
-// - iNaturalist research-grade frog records (Anura) in the Sydney box since
-//   2016, timed 7pm to midnight local. One row per evening with any frog record.
-// - y = guild records, n = all frog records that evening. The other frogs are
-//   the effort baseline, so the result is the guild's rain response OVER AND
-//   ABOVE the frog group's own rain curve.
-// - Binomial GLM (logit link): season (2 harmonics) + year + rain bins.
-//   Multipliers are relative to the driest bin, with 95% intervals.
+// - iNaturalist research-grade records of the group (Anura or Serpentes) in
+//   the Sydney box since 2016, timed 7pm to midnight local. One row per
+//   evening with any record of the group.
+// - y = guild records, n = all group records that evening. The rest of the
+//   group is the effort baseline, so the result is the guild's response OVER
+//   AND ABOVE the group's own curve.
+// - Binomial GLM (logit link): season (2 harmonics) + year + weather bins.
+//   Multipliers are relative to the lowest bin, with 95% intervals.
 // - Caveat: people go frogging after rain, which raises all frog records; the
 //   baseline absorbs most of that. Small guilds give wide intervals.
 
@@ -21,17 +23,20 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const cachePath = opt('--cache', null);
-const outPath = opt('--out', 'docs/research/guild-fit.json');
+const groupId = opt('--group', 'frogs');
+const outPath = opt('--out', groupId === 'frogs' ? 'docs/research/guild-fit.json' : `docs/research/guild-fit-${groupId}.json`);
+// iNaturalist taxon for each group's records: Anura, Serpentes.
+const TAXON = { frogs: 20979, snakes: 85553 };
 const BOX = 'nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6';
 const POINT = { lat: -33.75, lng: 151.1 };
 const START = '2016-01-01';
 
 const model = JSON.parse(readFileSync('data/scoring-model.json'));
-const guilds = model.groups.flatMap((g) => g.guilds ?? []);
+const guilds = model.groups.find((g) => g.id === groupId)?.guilds ?? [];
 const species = JSON.parse(readFileSync('data/species.json')).species;
 const taxonToSpecies = new Map(species.map((s) => [s.inatTaxonId, s.id]));
 
-const BINS = { rain24: [1, 5, 15], rain72: [1, 5, 15, 30] };
+const BINS = groupId === 'frogs' ? { rain24: [1, 5, 15], rain72: [1, 5, 15, 30] } : { tempWindow: [16, 18, 20, 22, 24] };
 
 async function getJson(url) {
   for (let i = 0; i < 5; i++) {
@@ -53,11 +58,11 @@ function localOf(iso) {
   return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) };
 }
 
-async function frogRecords() {
+async function groupRecords() {
   const out = [];
   let idAbove = 0;
   for (;;) {
-    const url = `https://api.inaturalist.org/v1/observations?taxon_id=20979&${BOX}&d1=${START}&quality_grade=research&per_page=200&order_by=id&order=asc&id_above=${idAbove}`;
+    const url = `https://api.inaturalist.org/v1/observations?taxon_id=${TAXON[groupId]}&${BOX}&d1=${START}&quality_grade=research&per_page=200&order_by=id&order=asc&id_above=${idAbove}`;
     const j = await getJson(url);
     if (!j.results.length) break;
     for (const o of j.results) {
@@ -76,9 +81,9 @@ async function frogRecords() {
 
 async function rainHours() {
   const end = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
-  const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${POINT.lat}&longitude=${POINT.lng}&start_date=${START}&end_date=${end}&hourly=precipitation&timezone=Australia%2FSydney`;
+  const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${POINT.lat}&longitude=${POINT.lng}&start_date=${START}&end_date=${end}&hourly=precipitation,temperature_2m&timezone=Australia%2FSydney`;
   const j = await getJson(url);
-  return { time: j.hourly.time, rain: j.hourly.precipitation };
+  return { time: j.hourly.time, rain: j.hourly.precipitation, temp: j.hourly.temperature_2m };
 }
 
 // IRLS for a binomial GLM with a dense design matrix.
@@ -151,7 +156,7 @@ function fitGuild(rows, members, input) {
 }
 
 const cache = cachePath && existsSync(cachePath) ? JSON.parse(readFileSync(cachePath)) : {};
-cache.frogs ??= await frogRecords();
+cache.records ??= await groupRecords();
 cache.rain ??= await rainHours();
 if (cachePath) writeFileSync(cachePath, JSON.stringify(cache));
 
@@ -164,8 +169,16 @@ const rainBack = (date, h) => {
   return total;
 };
 
+// Mean temperature over the 8 to 11pm walk window.
+const tempWindow = (date) => {
+  const s = hourIdx.get(`${date}T20:00`);
+  if (s === undefined || !cache.rain.temp) return null;
+  const xs = [0, 1, 2].map((k) => cache.rain.temp[s + k]).filter((v) => v !== null && v !== undefined);
+  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+};
+
 const evenings = new Map();
-for (const rec of cache.frogs) {
+for (const rec of cache.records) {
   const { date, hour } = localOf(rec.t);
   if (hour < 19) continue;
   const e = evenings.get(date) ?? { date, total: 0, bySpecies: {} };
@@ -175,10 +188,10 @@ for (const rec of cache.frogs) {
 }
 const rows = [...evenings.values()].map((e) => {
   const d = new Date(`${e.date}T12:00:00Z`);
-  return { ...e, year: d.getUTCFullYear(), doy: (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000, rain24: rainBack(e.date, 24), rain72: rainBack(e.date, 72) };
+  return { ...e, year: d.getUTCFullYear(), doy: (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000, rain24: rainBack(e.date, 24), rain72: rainBack(e.date, 72), tempWindow: tempWindow(e.date) };
 });
 
-const result = { generated: new Date().toISOString().slice(0, 10), point: POINT, start: START, evenings: rows.length, frogRecords: rows.reduce((a, r) => a + r.total, 0), method: 'Binomial GLM: logit(guild share of night frog records) = season (2 harmonics) + year + rain bins. Ratio is relative to the driest bin and sits on top of the frog group rain curve.', guilds: {} };
+const result = { generated: new Date().toISOString().slice(0, 10), point: POINT, start: START, evenings: rows.length, group: groupId, groupRecords: rows.reduce((a, r) => a + r.total, 0), method: 'Binomial GLM: logit(guild share of the group night records) = season (2 harmonics) + year + weather bins. Ratio is relative to the lowest bin and sits on top of the group curve.', guilds: {} };
 for (const g of guilds) {
   result.guilds[g.id] = { members: g.species, records: rows.reduce((a, r) => a + g.species.reduce((s, m) => s + (r.bySpecies[m] ?? 0), 0), 0) };
   for (const input of Object.keys(BINS)) result.guilds[g.id][input] = fitGuild(rows, g.species, input);

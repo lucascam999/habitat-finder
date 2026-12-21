@@ -1,0 +1,70 @@
+{
+  "generated": "2026-12-21",
+  "point": {
+    "lat": -33.75,
+    "lng": 151.1
+  },
+  "start": "2016-01-01",
+  "evenings": 463,
+  "group": "snakes",
+  "groupRecords": 751,
+  "method": "Binomial GLM: logit(guild share of the group night records) = season (2 harmonics) + year + weather bins. Ratio is relative to the lowest bin and sits on top of the group curve.",
+  "guilds": {
+    "golden-crowned": {
+      "members": [
+        "golden-crowned-snake"
+      ],
+      "records": 172,
+      "tempWindow": [
+        {
+          "bin": "< 16",
+          "evenings": 52,
+          "guildRecords": 13,
+          "ratio": 1,
+          "low": 1,
+          "high": 1
+        },
+        {
+          "bin": "16 to 18",
+          "evenings": 54,
+          "guildRecords": 23,
+          "ratio": 5.22,
+          "low": 1.76,
+          "high": 15.48
+        },
+        {
+          "bin": "18 to 20",
+          "evenings": 91,
+          "guildRecords": 28,
+          "ratio": 2.66,
+          "low": 0.89,
+          "high": 7.97
+        },
+        {
+          "bin": "20 to 22",
+          "evenings": 117,
+          "guildRecords": 56,
+          "ratio": 3.31,
+          "low": 1.1,
+          "high": 10.01
+        },
+        {
+          "bin": "22 to 24",
+          "evenings": 85,
+          "guildRecords": 32,
+          "ratio": 1.96,
+          "low": 0.6,
+          "high": 6.37
+        },
+        {
+          "bin": ">= 24",
+          "evenings": 62,
+          "guildRecords": 18,
+          "ratio": 1.18,
+          "low": 0.35,
+          "high": 3.94
+        }
+      ]
+    }
+  }
+}
