@@ -98,3 +98,17 @@
 .in-fam { list-style: none; padding: 14px 4px 4px; color: var(--accent); }
 .in-fam span { color: var(--muted); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .in-recs { color: var(--accent-2); }
+
+/* Personalise: this phone's iNaturalist username */
+.in-me { margin: 10px 0 4px; padding: 10px 12px; }
+.in-me summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.in-me summary::-webkit-details-marker { display: none; }
+.in-me summary::after { content: '\203A'; color: var(--muted); transition: transform 0.15s; }
+.in-me[open] summary::after { transform: rotate(90deg); }
+.in-me-who { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.in-me-form { margin-top: 8px; display: grid; gap: 4px; }
+.in-me-row { display: flex; gap: 8px; }
+.in-me-row .in-me-input { flex: 1; min-width: 0; margin: 0; }
+.in-me-status:empty { display: none; }
+.in-me p { margin: 6px 0 0; }
+.in-me a { color: var(--accent); }

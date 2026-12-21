@@ -19,3 +19,48 @@ test('iNat observations become life list rows: subspecies roll up, earliest date
   assert.equal(life.get('marsh-snake').firstFrom, 'inat');
   assert.equal(life.get('inat-900').extra, true);
 });
+
+// Per-phone iNaturalist username (Intel > Personalise).
+import { OWNER_INAT_USER, cachedInatLife, cleanInatLogin, getInatUser, isOwner, refreshInatLife, repoWalksFor, setInatUser } from '../../src/inat-life.js';
+
+function memStore(init = {}) {
+  const m = new Map(Object.entries(init));
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+}
+
+test('typed usernames are tidied: @, profile links and spaces; junk is refused', () => {
+  assert.equal(cleanInatLogin('  @frog_fan-2 '), 'frog_fan-2');
+  assert.equal(cleanInatLogin('https://www.inaturalist.org/people/someone?tab=x'), 'someone');
+  assert.equal(cleanInatLogin('two words'), null);
+  assert.equal(cleanInatLogin(''), null);
+});
+
+test('a new phone has no username, so no one else\'s life list or walks', async () => {
+  const store = memStore();
+  assert.equal(getInatUser(store), '');
+  assert.equal(cachedInatLife(store), null);
+  assert.deepEqual(repoWalksFor({ 'walk-logs': [{ id: 'w' }] }, store), []);
+  let called = false;
+  assert.equal(await refreshInatLife({ store, fetcher: async () => { called = true; } }), null);
+  assert.equal(called, false);
+});
+
+test('a phone holding the old cached list keeps the owner username', () => {
+  const store = memStore({ 'hf.inatLife.v1': JSON.stringify({ fetchedAt: 1, observations: [] }) });
+  assert.equal(getInatUser(store), OWNER_INAT_USER);
+  assert.ok(cachedInatLife(store));
+  assert.equal(repoWalksFor({ 'walk-logs': [{ id: 'w' }] }, store).length, 1);
+});
+
+test('changing the username drops the old list and fetches the new user', async () => {
+  const store = memStore({ 'hf.inatLife.v1': JSON.stringify({ fetchedAt: Date.now(), observations: [{}] }) });
+  setInatUser('Mate_1', store);
+  assert.equal(getInatUser(store), 'Mate_1');
+  assert.equal(isOwner('Mate_1'), false);
+  assert.equal(cachedInatLife(store), null);
+  let url = '';
+  const out = await refreshInatLife({ store, fetcher: async (u) => { url = u; return { ok: true, json: async () => ({ results: [] }) }; } });
+  assert.match(url, /user_login=Mate_1&/);
+  assert.equal(out.user, 'Mate_1');
+  assert.ok(cachedInatLife(store));
+});

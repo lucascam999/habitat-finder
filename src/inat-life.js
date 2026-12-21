@@ -1,10 +1,71 @@
-// Life list entries from Lucas's own public iNaturalist observations
+// Life list entries from the phone owner's public iNaturalist observations
 // (reptiles and amphibians only). Only taxon and date are kept: never the
 // observation's place, so nothing precise is stored or shown.
+//
+// Each phone keeps its own iNaturalist username (Intel > Personalise), so a
+// friend who opens the app gets their own life list, not Lucas's.
 
-export const INAT_USER = 'lucascameron'; // Lucas's iNaturalist username (given 19 Dec 2026)
+export const OWNER_INAT_USER = 'lucascameron'; // Lucas's iNaturalist username (given 19 Dec 2026)
 const KEY = 'hf.inatLife.v1';
+const USER_KEY = 'hf.inatUser.v1';
 const MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const LOGIN_RE = /^[A-Za-z0-9_-]{1,40}$/;
+
+/** Tidy what someone typed: trims spaces, a leading @ and a pasted profile link. */
+export function cleanInatLogin(text) {
+  let s = String(text || '').trim();
+  const m = s.match(/inaturalist\.org\/(?:people|observations)\/([^/?#\s]+)/i);
+  if (m) s = m[1];
+  s = s.replace(/^@/, '');
+  return LOGIN_RE.test(s) ? s : null;
+}
+
+/**
+ * The iNaturalist username saved on this phone, or '' when none is set.
+ * A phone that already held Lucas's cached iNat list from before this
+ * setting existed keeps his username, so his own phone carries on as it was.
+ */
+export function getInatUser(store = globalThis.localStorage) {
+  try {
+    const saved = store?.getItem(USER_KEY);
+    if (saved !== null && saved !== undefined) return saved;
+    const legacy = JSON.parse(store?.getItem(KEY) || 'null');
+    if (legacy && Array.isArray(legacy.observations) && !legacy.user) {
+      store.setItem(USER_KEY, OWNER_INAT_USER);
+      return OWNER_INAT_USER;
+    }
+  } catch { /* no storage */ }
+  return '';
+}
+
+/** Save (or clear with '') this phone's iNaturalist username and drop the old list. */
+export function setInatUser(login, store = globalThis.localStorage) {
+  try {
+    store?.setItem(USER_KEY, login || '');
+    store?.removeItem(KEY);
+  } catch { /* no storage */ }
+}
+
+/** True when the phone belongs to Lucas, whose repo walk logs count toward the life list. */
+export const isOwner = (login) => String(login || '').toLowerCase() === OWNER_INAT_USER;
+
+/**
+ * Check a username with iNaturalist. Resolves to { ok: true, login, name }
+ * with the canonical login, { ok: false, reason: 'missing' } when no such
+ * user exists, or { ok: false, reason: 'offline' } when it cannot check.
+ */
+export async function lookupInatUser(login, { fetcher = fetch } = {}) {
+  try {
+    const res = await fetcher(`https://api.inaturalist.org/v1/users/${encodeURIComponent(login)}`);
+    if (res.status === 404) return { ok: false, reason: 'missing' };
+    if (!res.ok) return { ok: false, reason: 'offline' };
+    const u = (await res.json())?.results?.[0];
+    if (!u?.login) return { ok: false, reason: 'missing' };
+    return { ok: true, login: u.login, name: u.name || '' };
+  } catch {
+    return { ok: false, reason: 'offline' };
+  }
+}
 
 /**
  * Turn iNaturalist observations into life list rows, earliest first per taxon.
@@ -32,10 +93,14 @@ export function inatLifeRows(observations, speciesByTaxon) {
   return [...rows.values()];
 }
 
-/** Cached rows from the last fetch (may be stale or empty). */
+/** Cached rows from the last fetch for this phone's username (may be stale or empty). */
 export function cachedInatLife(store = globalThis.localStorage) {
   try {
+    const user = getInatUser(store);
+    if (!user) return null;
     const c = JSON.parse(store?.getItem(KEY) || 'null');
+    const owner = c?.user || OWNER_INAT_USER; // caches from before usernames were saved were Lucas's
+    if (owner.toLowerCase() !== user.toLowerCase()) return null;
     return c && Array.isArray(c.observations) ? c : null;
   } catch { return null; }
 }
@@ -45,12 +110,14 @@ export function cachedInatLife(store = globalThis.localStorage) {
  * Resolves to the cache object { fetchedAt, observations } or null offline.
  */
 export async function refreshInatLife({ fetcher = fetch, store = globalThis.localStorage, force = false } = {}) {
+  const user = getInatUser(store);
+  if (!user) return null;
   const cached = cachedInatLife(store);
   if (!force && cached && Date.now() - cached.fetchedAt < MAX_AGE_MS) return cached;
   const keep = [];
   try {
     for (let page = 1; page <= 5; page++) {
-      const res = await fetcher(`https://api.inaturalist.org/v1/observations?user_login=${INAT_USER}&iconic_taxa=Reptilia,Amphibia&per_page=200&page=${page}&order_by=observed_on&order=asc&verifiable=any`);
+      const res = await fetcher(`https://api.inaturalist.org/v1/observations?user_login=${encodeURIComponent(user)}&iconic_taxa=Reptilia,Amphibia&per_page=200&page=${page}&order_by=observed_on&order=asc&verifiable=any`);
       if (!res.ok) return cached;
       const body = await res.json();
       const results = body?.results || [];
@@ -63,8 +130,8 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
   } catch {
     return cached;
   }
-  if (!keep.length && !cached) return null;
-  const out = { fetchedAt: Date.now(), observations: keep };
+  if (getInatUser(store) !== user) return null; // username changed while loading
+  const out = { fetchedAt: Date.now(), user, observations: keep };
   try { store?.setItem(KEY, JSON.stringify(out)); } catch { /* storage full: use in memory */ }
   return out;
 }
@@ -105,4 +172,12 @@ export async function refreshLocalCounts(speciesByTaxon, { fetcher = fetch, stor
   } catch {
     return cached;
   }
+}
+
+/**
+ * Lucas's walks from data/walk-logs.json, only on his phone. A friend's
+ * phone starts with an empty log and life list instead of his.
+ */
+export function repoWalksFor(data, store = globalThis.localStorage) {
+  return isOwner(getInatUser(store)) ? (data['walk-logs'] || []) : [];
 }
