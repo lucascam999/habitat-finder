@@ -23,6 +23,8 @@ async function ready(page, query = '') {
   await page.goto(`/index.html${query}`);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
+  // The app opens on the map (Lucas, 21 Dec); these tests start from Tonight.
+  if (!query.includes('#')) await page.getByRole('tab', { name: 'Tonight' }).click();
 }
 
 test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
@@ -93,11 +95,11 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await expect(detail.locator('.sd-rock')).toContainText('Hawkesbury Sandstone');
 });
 
-test('spot detail: Log a walk opens the Log tab with that spot picked', async ({ page }) => {
+test('spot detail: Log a walk opens Me > Walks with that spot picked', async ({ page }) => {
   await ready(page, '?data=tests/fixtures/good');
   await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
   await page.locator('#tab-spot [data-log-here]').click();
-  await expect(page.locator('body')).toHaveAttribute('data-view', 'log');
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'me');
   await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
 });
 

@@ -22,7 +22,7 @@
   --bushland: #2c4a33;
   /* Shell measurements the map can use to keep its controls clear. */
   --topbar-h: 64px;
-  --dock-h: calc(76px + env(safe-area-inset-bottom));
+  --dock-h: calc(58px + env(safe-area-inset-bottom));
   font-family: 'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -76,30 +76,24 @@ h1 { margin: 0; font-size: 0.95rem; font-weight: 600; }
 }
 .sheet[data-state="peek"] { top: calc(100% - var(--dock-h) - 170px); }
 .sheet[data-state="half"] { top: 38%; }
-.sheet[data-state="full"] { top: calc(var(--topbar-h) + 20px + env(safe-area-inset-top)); }
-.grab {
-  position: sticky; top: 0; z-index: 1;
-  display: block; width: 100%; height: 22px; margin: 0 0 4px;
-  background: var(--bg); border: 0; padding: 0; cursor: pointer;
-}
-.grab::after { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--line); }
+.sheet[data-state="full"] { top: 0; border-radius: 0; border-top: 0; padding-top: calc(var(--topbar-h) + 22px + env(safe-area-inset-top)); }
 h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 
-/* Floating tab pill. */
+/* Solid icon bar (Lucas, 21 Dec): icons with tiny names, the open tab green. */
 .dock {
-  position: fixed; z-index: 4;
-  left: 50%; transform: translateX(-50%);
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  display: flex; gap: 4px;
-  background: rgba(30, 42, 35, 0.97); border: 1px solid var(--line); border-radius: 999px;
-  padding: 6px;
+  position: fixed; z-index: 4; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-around;
+  background: var(--panel); border-top: 1px solid var(--line);
+  padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
 }
 .dock button {
-  font: inherit; font-size: 0.8rem;
-  background: none; border: 0; color: var(--muted);
-  padding: 9px 15px; border-radius: 999px;
+  flex: 1; max-width: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font: inherit; font-size: 0.66rem; background: none; border: 0; color: var(--muted);
+  padding: 4px 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.dock button[aria-selected="true"] { background: var(--accent); color: var(--bg); font-weight: 600; }
+.dock svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
+.dock button[aria-selected="true"] svg { stroke-width: 2.3; }
 
 /* Tiles. */
 .muted { color: var(--muted); font-size: 0.9rem; }
@@ -279,7 +273,7 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 
 /* Spot detail (layout A with numbered stops, chosen 19 Dec 2026). The map
    shows the site above; the sheet sits at half height so both stay usable. */
-.sheet[data-state="site"] { top: 50%; }
+.sheet[data-state="site"] { top: 50%; padding-top: 14px; }
 body[data-view="spot"] .topbar { display: none; }
 .sd-head { display: flex; align-items: flex-start; gap: 10px; margin: 0 2px 10px; }
 .sd-back {
@@ -578,3 +572,14 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .tonight-cruise .q-section { color: var(--accent-2); }
 .tonight-cruise .row .q-top { display: flex; justify-content: space-between; align-items: baseline; }
 .plan-cruise-head { list-style: none; color: var(--accent-2); padding-top: 8px; }
+
+/* Spot page save star. */
+.sd-save { flex: none; width: 36px; height: 36px; border-radius: 12px; font-size: 1.2rem; line-height: 1; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
+.sd-save[aria-pressed="true"] { color: var(--accent-2); }
+
+/* Loading line under the header (Lucas picked A, 21 Dec). */
+.topbar { position: fixed; }
+.loading-line { position: absolute; left: 18px; right: 18px; bottom: -1px; height: 3px; border-radius: 3px; overflow: hidden; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.loading-line.on { opacity: 1; }
+.loading-line i { display: block; height: 100%; width: 8%; background: var(--accent); border-radius: 3px; transition: width 0.3s ease; box-shadow: 0 0 6px var(--accent); }
+@media (prefers-reduced-motion: reduce) { .loading-line i { transition: none; } }

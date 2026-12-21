@@ -44,7 +44,7 @@ test('real data: loads clean with no data issues or warnings @site', async ({ pa
 
 test('tabs switch and only one shows at a time @site', async ({ page }) => {
   await open(page);
-  for (const tab of ['map', 'log', 'intel', 'tonight']) {
+  for (const tab of ['map', 'me', 'intel', 'tonight']) {
     await page.getByRole('tab', { name: tab, exact: false }).click();
     if (tab === 'map') {
       // Map view (layout A): the sheet steps aside and spot cards float over the map.
@@ -66,6 +66,7 @@ test('good fixture: every spot is listed', async ({ page }) => {
 
 test('broken fixture: bad records are skipped, the good one still shows', async ({ page }, testInfo) => {
   await open(page, '?data=tests/fixtures/broken');
+  await page.getByRole('tab', { name: 'Tonight' }).click();
   await expect(page.locator('[data-spot-id]')).toHaveCount(1);
   await expect(page.locator('[data-spot-id="test-gully-walk"]')).toBeVisible();
   const issues = page.locator('#data-issues');

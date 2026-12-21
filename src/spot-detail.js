@@ -311,6 +311,12 @@ export function renderSpotDetail(root, ctx) {
     ctx.site ? el('div', { class: 'sd-score' }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, 'out of 10 tonight'), scoreView ? el('span', {}, `${scoreView.pct}% any find`) : null)
       : scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'tonight')) : null);
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
+  if (ctx.onToggleSave) {
+    const on = !!ctx.isSaved;
+    const star = el('button', { type: 'button', class: 'sd-save', 'aria-pressed': String(on), 'aria-label': on ? 'Saved. Tap to remove from saved spots' : 'Save this spot' }, on ? '\u2605' : '\u2606');
+    star.addEventListener('click', () => ctx.onToggleSave());
+    head.insertBefore(star, head.querySelector('.sd-score'));
+  }
 
   const parts = [head];
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);

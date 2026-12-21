@@ -124,7 +124,7 @@ test('sort by family groups species under family headers; rarity explains its so
   await expect(page.locator('#tab-intel .in-fam')).toHaveCount(0);
 });
 
-test('a friend sets their own iNaturalist username: their list, not Lucas\'s', async ({ page }) => {
+test('a friend sets their own iNaturalist username in Me: their list, not Lucas\'s', async ({ page }) => {
   await page.goto('/index.html');
   await page.evaluate(() => { sessionStorage.setItem('hf.test.friend', '1'); localStorage.clear(); });
   // Made-up friend with one froglet observation.
@@ -134,27 +134,47 @@ test('a friend sets their own iNaturalist username: their list, not Lucas\'s', a
   await page.route(/api\.inaturalist\.org\/v1\/observations\?user_login=/, (r) => r.fulfill({ contentType: 'application/json',
     body: JSON.stringify({ results: [{ observed_on: '2026-11-02', taxon: { id: 25231, rank: 'species', name: 'Crinia signifera', ancestor_ids: [25231] } }] }) }));
   await page.reload();
-  await openIntel(page);
-  const me = page.locator('#tab-intel .in-me');
-  await expect(me).toHaveAttribute('open', '');
-  await expect(me).toContainText('Add your iNaturalist username');
-  // Nothing of Lucas's: no repo walks, no iNat list.
-  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('0');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  const me = page.locator('#tab-me');
+  // A new phone opens Personalise straight away, with nothing of Lucas's.
+  await expect(me.locator('.me-edit')).toBeVisible();
+  await expect(me.locator('.me-head')).toContainText('Add your iNaturalist username · 0 species · 0 walks');
   const input = page.getByLabel('iNaturalist username');
   await input.fill('nosuchperson');
-  await me.getByRole('button', { name: 'Save' }).click();
+  await me.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(me).toContainText('No iNaturalist user called "nosuchperson"');
   await input.fill('@test_friend');
-  await me.getByRole('button', { name: 'Save' }).click();
-  await expect(me).toContainText('iNaturalist: @Test_Friend');
-  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
-  // Remembered on the phone after a reload.
+  await me.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(me.locator('.me-head')).toContainText('@Test_Friend · 1 species');
+  await me.locator('[data-me-pane="life"]').click();
+  await expect(me.locator('[data-pane="life"] [data-species-id="common-eastern-froglet"]')).toBeVisible();
+  // Remembered on the phone after a reload; Intel agrees.
   await page.reload();
   await openIntel(page);
-  await expect(page.locator('#tab-intel .in-me')).toContainText('@Test_Friend');
   await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
-  await page.locator('#tab-intel .in-me summary').click();
-  await page.getByRole('button', { name: 'Remove username' }).click();
-  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('0');
-  await expect(page.locator('#tab-intel .in-me')).toContainText('Add your iNaturalist username');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await expect(me.locator('.me-head')).toContainText('@Test_Friend');
+  await me.getByRole('button', { name: 'Edit' }).click();
+  await me.getByRole('button', { name: 'Remove username' }).click();
+  await expect(me.locator('.me-head')).toContainText('0 species');
+});
+
+test('star a spot and it shows in Me > Saved; unstar removes it', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="saved"]').click();
+  await expect(page.locator('#tab-me [data-pane="saved"]')).toContainText('No saved spots yet');
+  await expect(page.locator('#tab-me')).not.toContainText('null');
+  await page.goto('/index.html#spot=darri-track');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#tab-spot')).toBeVisible();
+  await page.getByRole('button', { name: 'Save this spot' }).click();
+  await expect(page.locator('#tab-spot .sd-save')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  const saved = page.locator('#tab-me [data-saved-spot="darri-track"]');
+  await expect(saved).toBeVisible();
+  await page.getByRole('button', { name: /Remove .* from saved spots/ }).click();
+  await expect(saved).toHaveCount(0);
 });

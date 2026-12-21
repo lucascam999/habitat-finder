@@ -8,8 +8,8 @@
 
 import { LOGS_KEY, readStore } from './log-core.js';
 import {
-  LOCAL_COUNTS_SOURCE, cachedInatLife, cachedLocalCounts, cleanInatLogin, getInatUser, inatLifeRows,
-  lookupInatUser, refreshInatLife, refreshLocalCounts, repoWalksFor, setInatUser
+  LOCAL_COUNTS_SOURCE, cachedInatLife, cachedLocalCounts, getInatUser, inatLifeRows,
+  refreshInatLife, refreshLocalCounts, repoWalksFor
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 
@@ -351,60 +351,10 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      meCard(),
       search, groups, filters, sort, sortNote,
       listEl,
-      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username under Personalise). Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each overview.')
+      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each overview.')
     ];
-  }
-
-  // Personalise: this phone's iNaturalist username, saved on the phone only,
-  // so anyone Lucas sends the app to gets their own life list.
-  function meCard() {
-    const user = getInatUser(store);
-    if (state.meOpen === undefined) state.meOpen = !user;
-    const card = el('details', { class: 'card in-me', open: state.meOpen });
-    card.addEventListener('toggle', () => { state.meOpen = card.open; });
-    const summary = el('summary', {},
-      el('span', { class: 'label' }, 'Personalise'),
-      el('span', { class: 'meta in-me-who' }, user ? `iNaturalist: @${user}` : 'Add your iNaturalist username'));
-    const input = el('input', { type: 'text', class: 'in-search in-me-input', id: 'in-me-user', name: 'inat-user', value: user, placeholder: 'e.g. yourname', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done' });
-    const save = el('button', { type: 'submit', class: 'btn pri' }, user ? 'Change' : 'Save');
-    const status = el('p', { class: 'meta in-me-status', role: 'status' });
-    const form = el('form', { class: 'in-me-form' },
-      el('label', { class: 'meta', for: 'in-me-user' }, 'iNaturalist username'),
-      el('div', { class: 'in-me-row' }, input, save));
-    const changed = () => { state.meOpen = true; ctx.onUserChange?.(); draw(); };
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const typed = input.value.trim();
-      if (!typed) { status.textContent = 'Type a username first.'; return; }
-      const login = cleanInatLogin(typed);
-      if (!login) { status.textContent = 'That does not look like an iNaturalist username (letters, numbers, - and _ only).'; return; }
-      save.disabled = true;
-      status.textContent = 'Checking with iNaturalist...';
-      const found = await lookupInatUser(login);
-      save.disabled = false;
-      if (!found.ok && found.reason === 'missing') { status.textContent = `No iNaturalist user called "${login}".`; return; }
-      const saved = found.ok ? found.login : login;
-      setInatUser(saved, store);
-      state.meNote = found.ok
-        ? `Saved. Loading @${saved}'s reptiles and frogs.`
-        : `Saved @${saved}. Could not reach iNaturalist to check it, so the life list fills in once you are online.`;
-      changed();
-      syncInat(true).then(() => { state.meNote = `Life list now uses @${saved}.`; if (!state.open && !state.lifeView) draw(); });
-    });
-    const parts = [summary, form];
-    if (state.meNote) { status.textContent = state.meNote; state.meNote = ''; }
-    parts.push(status);
-    if (user) {
-      const remove = el('button', { type: 'button', class: 'linkish' }, 'Remove username');
-      remove.addEventListener('click', () => { setInatUser('', store); state.meNote = 'Removed. The life list now only uses walks logged on this phone.'; changed(); });
-      parts.push(el('p', { class: 'meta' }, el('a', { href: `https://www.inaturalist.org/people/${encodeURIComponent(user)}`, target: '_blank', rel: 'noopener' }, 'Open profile'), ' \u00b7 ', remove));
-    }
-    parts.push(el('p', { class: 'meta' }, 'Saved on this phone only. Your public reptile and frog observations on iNaturalist fill your life list (species and date only). No account or password needed.'));
-    card.append(...parts);
-    return card;
   }
 
   function section(title, ...body) {
@@ -528,7 +478,7 @@ export function renderIntel(root, data, ctx = {}) {
       entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
       el('p', { class: 'meta in-foot' }, getInatUser(store)
         ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, refreshed twice a day. Only the species and date are used.`
-        : 'Add your iNaturalist username under Personalise on the Intel page to include your iNaturalist observations.')
+        : 'Add your iNaturalist username in Me (tap Edit) to include your iNaturalist observations.')
     ];
   }
 
@@ -572,5 +522,16 @@ export function renderIntel(root, data, ctx = {}) {
   const deep = location.hash.match(/^#species=([a-z0-9-]+)$/);
   if (deep && byId.has(deep[1])) state.open = deep[1];
   draw();
-  return { open, isOpen: () => !!state.open, refresh: () => draw() };
+  return {
+    open,
+    isOpen: () => !!state.open,
+    refresh: () => draw(),
+    // A new username: fetch that person's iNat list now, then redraw.
+    userChanged: () => { draw(); return syncInat(true); },
+    getLife: () => life,
+    // The life list for the Me tab, without Intel's back button. Rows open
+    // the species overview here in Intel.
+    lifeNodes: () => { life = lifeList(readLogs(), inatRows()); return lifeView().slice(1); },
+    showLife: () => { state.open = null; state.lifeView = true; draw(); }
+  };
 }

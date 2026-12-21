@@ -19,32 +19,32 @@
   <script type="module" src="src/main.js"></script>
 </head>
 <body>
-  <!-- Layout: Blend A, chosen 19 Dec 2026. Full-screen map, floating top pill,
-       pull-up tile sheet, floating tab pill. The map mounts into #map. -->
+  <!-- Layout: Blend A (19 Dec 2026), changed 21 Dec: the map is its own tab
+       and other tabs cover it fully; solid icon bar at the bottom. -->
   <div id="map" class="map-canvas" aria-label="Map"></div>
 
   <header class="topbar">
     <h1><img class="logo" src="icons/logo.svg" alt="" width="26" height="26">Habitat Finder</h1>
     <button id="place-btn" class="place" type="button" title="Change start point and radius">Wahroonga, 30 km</button>
+    <div id="loading-line" class="loading-line" role="progressbar" aria-label="Loading data" data-busy="false"><i></i></div>
   </header>
   <details id="data-issues" class="issues" hidden></details>
 
   <main id="sheet" class="sheet" data-state="half">
-    <button id="sheet-grab" class="grab" type="button" aria-label="Expand or shrink the panel"></button>
     <section id="tab-map" hidden></section>
     <section id="tab-tonight"></section>
     <section id="tab-plan" hidden></section>
-    <section id="tab-log" hidden></section>
+    <section id="tab-me" hidden></section>
     <section id="tab-intel" hidden></section>
     <section id="tab-spot" class="spot-detail" hidden aria-label="Spot detail"></section>
   </main>
 
-  <nav class="dock" role="tablist">
-    <button role="tab" data-tab="map">Map</button>
-    <button role="tab" data-tab="tonight">Tonight</button>
-    <button role="tab" data-tab="plan">Plan</button>
-    <button role="tab" data-tab="log">Log</button>
-    <button role="tab" data-tab="intel">Intel</button>
+  <nav class="dock" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="map" aria-label="Map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button>
+    <button role="tab" data-tab="tonight" aria-label="Tonight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Tonight</span></button>
+    <button role="tab" data-tab="plan" aria-label="Plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Plan</span></button>
+    <button role="tab" data-tab="me" aria-label="Me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Me</span></button>
+    <button role="tab" data-tab="intel" aria-label="Intel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3"/></svg><span>Intel</span></button>
   </nav>
 </body>
 </html>
