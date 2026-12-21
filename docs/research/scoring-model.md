@@ -92,6 +92,8 @@ Sized by `scripts/fit-guilds.mjs` (results in `docs/research/guild-fit.json`): e
 
 Judgement calls: banjo and Ornate Burrowing frogs share the Giant Burrowing Frog curve (too few records to fit alone); Uperoleia share the Pseudophryne-led toadlet curve; heavy-rain bins for burrowing frogs had wide intervals, so the curve follows the tracking study and stays full above 5 mm. Next: snakes and geckos by species once enough records exist (the group fits found no rain effect for snakes).
 
+Golden-crowned Snake (21 Dec, after Lucas asked why it scored so low on a 19 C night): `scripts/fit-guilds.mjs --group snakes` found its share of night snake records 1.7 to 4.4 times higher on 16 to 22 C evenings than on 24 C ones, so it now has its own temperature curve (0.75 at 20 C, full from 21.5 C, versus the group's 0.33 and 0.51). Death adders, marsh snakes and blind snakes pooled leaned the other way, towards hot nights; not changed yet (116 records across three species).
+
 ## How it keeps learning
 
 1. **Every load** pulls tonight's forecast (Open-Meteo) and the last 90 days of local records (iNaturalist), and rescores every spot. So the picture changes day to day.
