@@ -5,7 +5,7 @@
   "file": { "key": "groups" },
   "$defs": {
     "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
-    "input": { "enum": ["tempWindow", "meanMin10", "rain72", "rainDuring", "windMax", "gustMax", "rhWindow", "moonlight", "cloudDay", "thunder"] },
+    "input": { "enum": ["tempWindow", "meanMin10", "rain24", "rain72", "rainDuring", "windMax", "gustMax", "rhWindow", "moonlight", "cloudDay", "thunder"] },
     "factor": {
       "type": "object",
       "required": ["key", "label", "input", "points", "evidence", "judgementCall", "why", "affects"],
@@ -35,6 +35,20 @@
         "judgementCall": { "type": "boolean" }
       }
     },
+    "guild": {
+      "description": "Species whose weather response differs from their group's, from species-level evidence. Each guild factor replaces the group factor with the same key, or is added. Group vetoes still apply.",
+      "type": "object",
+      "required": ["id", "label", "species", "why", "evidence", "factors"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1 },
+        "species": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "why": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "factors": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/factor" } }
+      }
+    },
     "record": {
       "type": "object",
       "required": ["id", "label", "window", "why", "windowEvidence", "factors", "vetoes"],
@@ -54,7 +68,8 @@
         "why": { "type": "string", "minLength": 1 },
         "windowEvidence": { "type": "array", "items": { "$ref": "#/$defs/id" } },
         "factors": { "type": "array", "items": { "$ref": "#/$defs/factor" } },
-        "vetoes": { "type": "array", "items": { "$ref": "#/$defs/veto" } }
+        "vetoes": { "type": "array", "items": { "$ref": "#/$defs/veto" } },
+        "guilds": { "type": "array", "items": { "$ref": "#/$defs/guild" } }
       }
     }
   }

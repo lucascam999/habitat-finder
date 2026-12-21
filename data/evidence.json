@@ -1386,6 +1386,101 @@
           "checked": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "penman-lemckert-mahony-2006",
+      "citation": "Penman, T.D., Lemckert, F.L. & Mahony, M.J. (2006). Meteorological effects on the activity of the giant burrowing frog (Heleioporus australiacus) in south-eastern Australia. Wildlife Research 33(1), 35-40.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "South-eastern NSW, 33 radio-tracked frogs over 2 years",
+      "findings": [
+        {
+          "text": "Frogs were active all year; activity (share of frogs that moved since the previous day) was associated with rainfall, humidity, temperature and wind.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "humidity",
+            "temp",
+            "wind"
+          ]
+        },
+        {
+          "text": "Surveys should follow rainfall of at least 5 mm, with temperatures above 8 C, relative humidity above 60% and still or light wind.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "humidity",
+            "temp",
+            "wind"
+          ]
+        }
+      ],
+      "caveats": "Abstract only; effect sizes are in the full text. Southern population, so Sydney timing may differ slightly.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR04081",
+          "title": "Wildlife Research DOI",
+          "checked": "2026-12-21"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1071/wr04081",
+          "title": "Crossref record with abstract",
+          "checked": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "inat-sydney-guild-fit",
+      "citation": "Habitat Finder analysis (scripts/fit-guilds.mjs): 3,420 research-grade iNaturalist frog records timed 7pm to midnight on 1,269 Sydney evenings since 2016, matched to Open-Meteo historical rain at 33.75 S 151.1 E. Binomial model of each guild's share of the evening's frog records, with a 2-harmonic season curve and a year trend. Results in docs/research/guild-fit.json.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Relative to the frog group, toadlets (mostly Pseudophryne) were 2.1 to 2.5 times more likely after 1 to 15 mm of rain in 3 days and 4.9 times after 30 mm or more (95% interval 2.3 to 10).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Giant Burrowing Frog alone was 1.8 times more likely (1.2 to 2.6) after 1 to 5 mm in the last 24 hours, the burrowing guild pooled 1.5 times (1.1 to 2.1); heavier-rain bins had few records and intervals spanning 1. Three-day rain made no extra difference beyond the frog group's own rise.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Froglets and marsh frogs rose 1.4 to 2.2 times with 3-day rain; common tree frogs fell to 0.63 to 0.79, so they barely respond to rain in absolute terms.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "Shares are relative to other frogs, so guild curves multiply them by the frog group's own rain curve (inat-sydney-weather-fit), an approximation because the two fits use different bins. Road-cruise records after rain may inflate burrowing frogs. One rain point stands for all of Sydney, which blurs local storms. Banjo frogs and Uperoleia toadlets have too few records to fit alone.",
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/observations?taxon_id=20979&nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&d1=2016-01-01&quality_grade=research",
+          "title": "iNaturalist API: Sydney frog records",
+          "checked": "2026-12-21"
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&end_date=2026-12-14&hourly=precipitation&timezone=Australia%2FSydney",
+          "title": "Open-Meteo historical rain (query used)",
+          "checked": "2026-12-21"
+        }
+      ]
     }
   ]
 }

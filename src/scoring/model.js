@@ -76,6 +76,22 @@ export function groupConditions(groupModel, inputs) {
   return { activity, detection, factors, vetoes };
 }
 
+/** The guild a species belongs to within its group, or null. */
+export function guildOf(groupModel, speciesId) {
+  return (groupModel.guilds ?? []).find((g) => g.species.includes(speciesId)) ?? null;
+}
+
+/**
+ * A group model with a guild's factors swapped in: a guild factor replaces the
+ * group factor with the same key, or is added. Group vetoes still apply.
+ */
+export function guildModel(groupModel, guild) {
+  const own = new Map(guild.factors.map((f) => [f.key, f]));
+  const factors = groupModel.factors.map((f) => own.get(f.key) ?? f);
+  for (const f of guild.factors) if (!groupModel.factors.some((x) => x.key === f.key)) factors.push(f);
+  return { ...groupModel, factors };
+}
+
 /**
  * Chance the species uses the habitat this spot's walk covers.
  * @param {string} likelihood  Best zone likelihood for the species at the spot.
@@ -143,20 +159,28 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     if (!gm || !prof) continue;
     if (!groups[t.group]) {
       const cond = inputs?.[t.group] ? groupConditions(gm, inputs[t.group]) : null;
-      groups[t.group] = { id: t.group, label: gm.label, conditions: cond, species: [] };
+      groups[t.group] = { id: t.group, label: gm.label, conditions: cond, guilds: {}, species: [] };
     }
     const g = groups[t.group];
+    // Species with their own weather response (a guild) use its curves.
+    const guild = guildOf(gm, t.speciesId);
+    let cond = g.conditions;
+    if (guild && cond) {
+      g.guilds[guild.id] ??= { id: guild.id, label: guild.label, conditions: groupConditions(guildModel(gm, guild), inputs[t.group]) };
+      cond = g.guilds[guild.id].conditions;
+    }
     const pres = presence(t.likelihood, local[t.speciesId], herpTotal, prof.share, threatened.has(t.speciesId));
     const season = seasonOn(prof.season, date);
     const k = (calibration?.groups?.[t.group] ?? 1) * (calibration?.species?.[t.speciesId] ?? 1);
     const p2 = 1 - Math.pow(1 - prof.p2, k);
-    const vetoed = g.conditions?.vetoes.length > 0;
-    const weather = g.conditions ? g.conditions.activity * g.conditions.detection : 1;
+    const vetoed = cond?.vetoes.length > 0;
+    const weather = cond ? cond.activity * cond.detection : 1;
     const exposure = vetoed ? 0 : season * weather;
     g.species.push({
       speciesId: t.speciesId,
       likelihood: t.likelihood,
       zone: t.zone,
+      guild: guild?.id ?? null,
       presence: round2(pres.psi),
       presenceBasis: pres.basis,
       p2: round2(p2),

@@ -76,6 +76,22 @@ How this answers the six audit fixes:
 
 Humidity is never a gate, and pressure is not used.
 
+### Species guilds (21 Dec 2026)
+
+Lucas asked whether each species is scored on its own conditions, starting with burrowing frogs after heavy rain. Frogs in one group do not all respond to rain the same way, so a group can now hold guilds: species that share a weather response different from their group's. A guild factor replaces the group factor with the same key (or is added), and group vetoes still apply, so a guild can never lift a spot above its best day.
+
+Sized by `scripts/fit-guilds.mjs` (results in `docs/research/guild-fit.json`): each guild's share of Sydney night frog records by recent rain, after season and year trend, multiplied by the frog group's own rain curve.
+
+| Guild | Species | Rain response used | Dry night vs after heavy rain |
+|---|---|---|---|
+| Burrowing frogs | Giant Burrowing Frog, banjo frogs, Ornate Burrowing Frog | Group 3-day rain curve plus a new 24-hour rain factor, full from 5 mm (Penman et al. 2006) | about 0.28 vs 1, so 3.6x |
+| Toadlets | Pseudophryne and Uperoleia toadlets | Own 3-day rain curve | 0.15 vs 1, so 6.7x |
+| Froglets and marsh frogs | Common Eastern Froglet, Striped and Spotted Marsh Frog | Own 3-day rain curve | 0.25 vs 1, so 4x |
+| Tree frogs | Peron's, Eastern Dwarf, Leaf-green, Green, Screaming, Verreaux's | Own 3-day rain curve, nearly flat | 0.8 vs 1 |
+| Everything else | Stream frogs, bell frog and the rest | Frog group curve | 0.5 vs 1, so 2x |
+
+Judgement calls: banjo and Ornate Burrowing frogs share the Giant Burrowing Frog curve (too few records to fit alone); Uperoleia share the Pseudophryne-led toadlet curve; heavy-rain bins for burrowing frogs had wide intervals, so the curve follows the tracking study and stays full above 5 mm. Next: snakes and geckos by species once enough records exist (the group fits found no rain effect for snakes).
+
 ## How it keeps learning
 
 1. **Every load** pulls tonight's forecast (Open-Meteo) and the last 90 days of local records (iNaturalist), and rescores every spot. So the picture changes day to day.
