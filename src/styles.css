@@ -594,3 +594,13 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .q-hits { margin: 6px 4px 8px; }
 .q-hit { cursor: pointer; }
 .q-hit-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+/* Three small map chips: Filter, Target, Legend (Lucas, 21 Dec 2026) */
+.map-chips .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; padding: 0 11px; min-height: 36px; color: var(--text); }
+.map-chips .chip .caret { width: 0; height: 0; margin-left: 1px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; opacity: 0.7; }
+.map-chips .chip[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.map-chips .chip.changed, .map-chips .chip.target[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.chip.legend-chip .key { width: 12px; height: 12px; flex: none; border-radius: 3px;
+  background: linear-gradient(90deg, var(--zone-wet-forest-gully) 0 50%, var(--zone-woodland-ridge) 50%) top / 100% 50% no-repeat,
+              linear-gradient(90deg, var(--zone-heath-rock) 0 50%, var(--zone-wetland-creek) 50%) bottom / 100% 50% no-repeat; }
+.map-chips { -webkit-mask-image: none; mask-image: none; }
+.layers-panel { top: calc(var(--topbar-h) + 68px + env(safe-area-inset-top)); }

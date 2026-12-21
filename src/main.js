@@ -685,13 +685,16 @@ function drawTargetChip(id) {
   if (!chip) return;
   const sp = id && speciesById.get(id);
   chip.setAttribute('aria-pressed', String(Boolean(sp)));
+  // Small chip: icon, one word, arrow (Lucas, 21 Dec). The spot cards say what is shown.
+  chip.setAttribute('aria-label', sp ? `Target: ${sp.commonName}` : 'Target species');
+  chip.title = sp ? `Target: ${sp.commonName}` : 'Target species';
   if (!sp) {
-    chip.replaceChildren(el('span', { class: 'aim', 'aria-hidden': 'true' }), 'Target species');
+    chip.replaceChildren(el('span', { class: 'aim', 'aria-hidden': 'true' }), 'Target', el('span', { class: 'caret', 'aria-hidden': 'true' }));
     return;
   }
   const clear = el('span', { class: 'x', role: 'button', 'aria-label': 'Clear target', 'data-target-clear': '' }, '\u00d7');
   clear.addEventListener('click', (e) => { e.stopPropagation(); setTarget(null); });
-  chip.replaceChildren(el('span', { class: 'aim', 'aria-hidden': 'true' }), sp.commonName, clear);
+  chip.replaceChildren(el('span', { class: 'aim', 'aria-hidden': 'true' }), 'Target', clear);
 }
 
 function speciesRow(r) {
@@ -781,8 +784,10 @@ function drawSummary(f) {
   const bits = ['mode', 'time', 'group', 'effort'].map((k) => SUMMARY[k][f[k]]);
   if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
-  btn.replaceChildren(el('span', { class: 'tune', 'aria-hidden': 'true' }), bits.join(' \u00b7 '));
+  btn.replaceChildren(el('span', { class: 'tune', 'aria-hidden': 'true' }), 'Filter', el('span', { class: 'caret', 'aria-hidden': 'true' }));
   btn.setAttribute('aria-label', `Filters: ${bits.join(', ')}`);
+  btn.title = bits.join(' \u00b7 ');
+  btn.classList.toggle('changed', bits.join() !== 'Walk,Night,All,Any');
   const done = document.querySelector('[data-filter-done]');
   if (done) done.textContent = picked.length ? `Show ${picked.length} spot${picked.length === 1 ? '' : 's'}` : 'No spots match: close';
 }
@@ -966,7 +971,8 @@ const RENDERERS = {
     document.getElementById('layers-panel')?.remove();
     document.body.append(el('section', { id: 'map-cards', class: 'map-cards', 'aria-label': 'Tonight on the map' },
       el('div', { id: 'map-info' })));
-    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'map-fab', 'aria-expanded': 'false', 'aria-controls': 'layers-panel' }, 'Zones');
+    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend and basemap' },
+      el('span', { class: 'key', 'aria-hidden': 'true' }), 'Legend', el('span', { class: 'caret', 'aria-hidden': 'true' }));
     const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' },
       el('div', { class: 'label' }, 'Habitat zones'), legend,
       el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'),
@@ -975,7 +981,7 @@ const RENDERERS = {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
     });
-    document.body.append(layersBtn, layers);
+    document.body.append(layers);
     showZone(null, data);
 
     // Filters fold into one summary pill that opens a filter sheet (Lucas, 19 Dec:
@@ -1028,7 +1034,7 @@ const RENDERERS = {
       el('div', { class: 'target-top' }, el('h3', {}, 'Filters'), reset), body, done));
     const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
     target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
-    chips.append(summary, target);
+    chips.append(summary, target, layersBtn);
     document.body.append(chips);
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
