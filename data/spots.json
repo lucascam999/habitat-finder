@@ -901,6 +901,20 @@
         "road-cruise"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
+      "roadGate": {
+        "status": "gated",
+        "note": "NPWS: West Head gates close 8:30pm to 6am in daylight saving, 6pm to 6am the rest of the year. Cruise inside only while open.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase NP visitor info (gates)",
+          "checked": "2026-12-22"
+        }
+      },
       "route": {
         "kind": "public-road",
         "name": "West Head Rd, Ku-ring-gai Chase NP",
@@ -1881,6 +1895,15 @@
         "road-cruise"
       ],
       "accessId": "kcnp",
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS says the park is always open and names only two gates that lock (West Head Rd and the Sphinx Memorial car park). Bobbin Head Rd and Ku-ring-gai Chase Rd are public through-roads with no night gate listed. Car parks off the road may be signed otherwise: check signs on arrival.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase NP visitor info (gates)",
+          "checked": "2026-12-22"
+        }
+      },
       "route": {
         "kind": "public-road",
         "name": "Bobbin Head Rd (from North Turramurra) and Ku-ring-gai Chase Rd (from Mt Colah), through Ku-ring-gai Chase NP",
@@ -3109,6 +3132,15 @@
         "road-cruise"
       ],
       "accessId": "kcnp",
+      "roadGate": {
+        "status": "none",
+        "note": "Public through-road between Church Point and Terrey Hills, outside the West Head gate. NPWS lists no gate on it.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase NP visitor info (gates)",
+          "checked": "2026-12-22"
+        }
+      },
       "route": {
         "kind": "public-road",
         "name": "McCarrs Creek Rd, Ku-ring-gai Chase NP",
@@ -4849,6 +4881,11 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
       "route": {
         "kind": "walking-track",
         "name": "America Bay walking track",
@@ -4986,6 +5023,11 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
       "route": {
         "kind": "walking-track",
         "name": "Willunga Trig walking track",
@@ -5351,6 +5393,20 @@
         "road-cruise"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
+      "roadGate": {
+        "status": "gated",
+        "note": "NPWS: West Head gates close 8:30pm to 6am in daylight saving, 6pm to 6am the rest of the year. Cruise inside only while open.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+          "title": "NPWS: Ku-ring-gai Chase NP visitor info (gates)",
+          "checked": "2026-12-22"
+        }
+      },
       "route": {
         "kind": "public-road",
         "name": "West Head Rd, Ku-ring-gai Chase NP",
@@ -5497,6 +5553,11 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
       "route": {
         "kind": "walking-track",
         "name": "Topham walking track",
@@ -5658,6 +5719,11 @@
         "rock-wall"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
       "route": {
         "kind": "walking-track",
         "name": "Bairne walking track",
@@ -5790,6 +5856,11 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
+      "openHoursOnly": {
+        "reason": "vehicle-gate",
+        "outByMinutes": 15,
+        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
+      },
       "route": {
         "kind": "walking-track",
         "name": "Waratah walking track",
@@ -6531,6 +6602,290 @@
             "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.176&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
             "title": "iNaturalist: research-grade herp records within 800 m",
             "checked": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "garigal-cascades-trail-dusk",
+      "name": "Cascades Trail to Middle Harbour Creek, day and dusk (Garigal)",
+      "subareaId": "garigal-upper-middle-harbour",
+      "location": {
+        "lat": -33.728,
+        "lng": 151.186,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Douglas St, St Ives (street parking near Acron Oval)",
+        "lat": -33.7258,
+        "lng": 151.1774,
+        "note": "Street parking on Douglas St, outside the park. NPWS lists Douglas St as a park entry."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek"
+      ],
+      "accessId": "garigal-np",
+      "openHoursOnly": {
+        "reason": "park-closes",
+        "outByMinutes": 15,
+        "note": "Garigal National Park closes at 8pm in daylight saving and 6pm otherwise, and entering after close is an offence. Day and dusk only: be back on the street by 7:45pm in daylight saving, 5:45pm otherwise. Never a night walk."
+      },
+      "route": {
+        "kind": "fire-trail",
+        "name": "Cascades Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/cascades-trail/visitor-info",
+          "title": "NPWS: Cascades trail (starts at the oval at the end of Douglas St and Gwyn Close, St Ives; medium fire trail; street parking on Douglas St; limited mobile reception)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.728&lng=151.186&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 190,
+        "last90Days": 14,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Middle Harbour Creek pools and cascades",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone woodland along the fire trail",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.2,
+        "ascentM": null,
+        "surface": "Fire trail, medium difficulty (NPWS), down to the creek and back up"
+      },
+      "howTo": [
+        "Day or dusk only. Start from the oval end of Douglas St by late afternoon and be back on the street by 7:45pm in daylight saving (5:45pm otherwise). The park closes at 8pm (6pm).",
+        "Walk down the fire trail slowly in the late light for Lace Monitors, then sit at the creek pools for Water Dragons and Water Skinks on the rocks. Look, never touch or lift.",
+        "Giant Burrowing Frog is recorded in Garigal (reserve level only), but it is active well after dark, when the park is shut, so it is not a target here."
+      ],
+      "hazards": [
+        "Park closes at 8pm in daylight saving, 6pm otherwise: entering or staying after close is an offence",
+        "Limited mobile reception (NPWS)",
+        "Creek rocks are slippery; creeks rise fast after rain"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/cascades-trail/visitor-info",
+            "title": "NPWS: Cascades trail (starts at the oval at the end of Douglas St and Gwyn Close, St Ives; medium fire trail; street parking on Douglas St; limited mobile reception)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+            "title": "NPWS: Garigal National Park is open 6am to 6pm, 8pm in daylight saving",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.728&lng=151.186&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "garigal-bungaroo-track-dusk",
+      "name": "Pipeline and Bungaroo tracks to Stepping Stones, day and dusk (Garigal)",
+      "subareaId": "garigal-upper-middle-harbour",
+      "location": {
+        "lat": -33.7445,
+        "lng": 151.183,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Hunter Ave, St Ives (street parking at the trackhead)",
+        "lat": -33.7431,
+        "lng": 151.1761,
+        "note": "On-street parking on Hunter Ave, outside the park (NPWS)."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek"
+      ],
+      "accessId": "garigal-np",
+      "openHoursOnly": {
+        "reason": "park-closes",
+        "outByMinutes": 15,
+        "note": "Garigal National Park closes at 8pm in daylight saving and 6pm otherwise, and entering after close is an offence. Day and dusk only: be back on the street by 7:45pm in daylight saving, 5:45pm otherwise. Never a night walk."
+      },
+      "route": {
+        "kind": "walking-track",
+        "name": "Pipeline and Bungaroo tracks",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pipeline-and-bungaroo-tracks-to-stepping-stones-crossing/visitor-info",
+          "title": "NPWS: Pipeline and Bungaroo tracks to Stepping Stones Crossing (Hunter Ave trackhead, St Ives; 3.6 km return, grade 4, rough track, short steep hills, many steps)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.7445&lng=151.183&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 79,
+        "last90Days": 11,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Middle Harbour Creek at the Stepping Stones",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sheltered forest slopes on the Bungaroo Track",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 3.6,
+        "ascentM": null,
+        "surface": "Rough track with many obstacles, short steep hills and many steps (NPWS: 3.6 km return, grade 4)"
+      },
+      "howTo": [
+        "Day or dusk only. Leave Hunter Ave by late afternoon and be back on the street by 7:45pm in daylight saving (5:45pm otherwise). The park closes at 8pm (6pm). Allow 1 to 1.5 hours (NPWS).",
+        "Walk the Bungaroo Track slowly for Lace Monitors and Tree Snakes in the canopy, then scan the creek edge at the Stepping Stones for Water Dragons. Look, never touch or lift.",
+        "Do not cross the Stepping Stones if they are under water (NPWS).",
+        "Giant Burrowing Frog is recorded in Garigal (reserve level only), but it is active well after dark, when the park is shut, so it is not a target here."
+      ],
+      "hazards": [
+        "Park closes at 8pm in daylight saving, 6pm otherwise: entering or staying after close is an offence",
+        "Rough grade 4 track with many steps: slow going in fading light",
+        "Middle Harbour Creek can be unsafe to cross after heavy rain (NPWS)",
+        "Limited mobile reception (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pipeline-and-bungaroo-tracks-to-stepping-stones-crossing/visitor-info",
+            "title": "NPWS: Pipeline and Bungaroo tracks to Stepping Stones Crossing (Hunter Ave trackhead, St Ives; 3.6 km return, grade 4, rough track, short steep hills, many steps)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+            "title": "NPWS: Garigal National Park is open 6am to 6pm, 8pm in daylight saving",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.7445&lng=151.183&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
           }
         ]
       }

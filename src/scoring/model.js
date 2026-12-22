@@ -146,6 +146,9 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
   const targets = new Map();
   for (const zone of spot.zones) {
     for (const t of zone.targets) {
+      // Open-hours-only spots (gate or park shuts around dark) are scored on the
+      // dusk group alone, so they never rank for the night.
+      if (spot.openHoursOnly && t.group !== 'dusk') continue;
       const key = `${t.group}:${t.speciesId}`;
       const prev = targets.get(key);
       if (!prev || HABITAT_USE[t.likelihood] > HABITAT_USE[prev.likelihood]) targets.set(key, { ...t, zone: zone.name });

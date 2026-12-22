@@ -45,6 +45,17 @@
             "source": { "$ref": "#/$defs/source" }
           }
         },
+        "roadGate": {
+          "description": "Cruise candidates: whether a gate locks the road at night. The finder writes unconfirmed; a check sets none or gated (gated roads are usable only while the gate is open).",
+          "type": "object",
+          "required": ["status", "note"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "enum": ["none", "gated", "unconfirmed"] },
+            "note": { "type": "string", "minLength": 1 },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        },
         "method": { "description": "walk (a track) or cruise (a road to drive slowly). Missing means walk.", "enum": ["walk", "cruise"] },
         "score": { "description": "Habitat-led score from the candidate finder (scripts/candidates), 0 to 10. Habitat counts most; records are support only.", "type": "number", "minimum": 0, "maximum": 10 },
         "habitatMix": {

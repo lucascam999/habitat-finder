@@ -87,8 +87,23 @@ export function checkCrossRules(data) {
     if (acc && !acc.nightWalkInLegal && !acc.roadCruiseLegal) {
       problems.push(`access "${acc.id}" allows neither a night walk-in nor a road cruise`);
     }
-    if (acc && !acc.nightWalkInLegal && !spot.methods.includes('road-cruise')) {
-      problems.push(`access "${acc.id}" bans night walk-ins, so the spot must be a road cruise`);
+    // A park that closes at night allows a walk only while it is open (day or
+    // dusk, out before close): the spot must say so with openHoursOnly.
+    if (acc && !acc.nightWalkInLegal && !spot.methods.includes('road-cruise') && spot.openHoursOnly?.reason !== 'park-closes') {
+      problems.push(`access "${acc.id}" bans night walk-ins, so the spot must be a road cruise or marked openHoursOnly (park-closes)`);
+    }
+    if (spot.openHoursOnly && acc && !acc.hours?.daylightSaving?.close) {
+      problems.push(`openHoursOnly needs closing times on access "${acc.id}"`);
+    }
+    if (spot.openHoursOnly?.reason === 'vehicle-gate' && acc && acc.closure !== 'vehicle-gate') {
+      problems.push(`openHoursOnly says a vehicle gate locks but access "${acc.id}" has closure "${acc.closure}"`);
+    }
+    // Cruise roads (Lucas, 22 Dec): every road needs a checked gate status, and a
+    // gated road is usable only while the gate is open.
+    if (spot.methods.includes('road-cruise')) {
+      if (!spot.roadGate) problems.push('a road cruise needs roadGate (is the road ever locked?)');
+      else if (spot.roadGate.status === 'unconfirmed') problems.push('roadGate is unconfirmed: check the gate before listing the cruise');
+      else if (spot.roadGate.status === 'gated' && !spot.openHoursOnly) problems.push('a gated road needs openHoursOnly');
     }
     // Hard rule: spots sit on documented public land run by the same manager as the access record.
     if (acc && spot.tenure.landManager !== acc.landManager) {
