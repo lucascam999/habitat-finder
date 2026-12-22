@@ -6952,6 +6952,904 @@
           }
         ]
       }
+    },
+    {
+      "id": "maitland-bay-track-bouddi",
+      "name": "Maitland Bay track and Bullimah Spur (Bouddi)",
+      "subareaId": "bouddi-peninsula",
+      "location": {
+        "lat": -33.521,
+        "lng": 151.387,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Maitland Bay Information Centre car park, The Scenic Rd",
+        "lat": -33.5199,
+        "lng": 151.3828,
+        "note": "NPWS car park at the trackhead, $8 vehicle entry. No gate listed."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "bouddi-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Maitland Bay track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/maitland-bay-track/visitor-info",
+          "title": "NPWS: Maitland Bay track (from the Maitland Bay Information Centre, 174 The Scenic Rd; 2 km return, grade 3, short steep hills, occasional steps)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Bouddi National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.387&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 43,
+        "last90Days": 2,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Moist forest down the gully to Maitland Bay",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "land-mullet",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dwarf-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone ridge heath on Bullimah Spur",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Formed track with some obstacles, short steep hills, occasional steps (NPWS: 2 km return, grade 3)"
+      },
+      "howTo": [
+        "Park at the Maitland Bay Information Centre and walk down the gully track toward Maitland Bay, back the same way. Bullimah Spur (2.4 km return) branches off for ridge heath.",
+        "Dusk: Land Mullets and Lace Monitors bask by the track in the gully; slow down near logs and rock.",
+        "After dark: torch the gully for Small-eyed Snakes and Dwarf Crowned Snakes, and the ridge rocks for Diamond Pythons and Broad-tailed Geckos. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+      ],
+      "hazards": [
+        "Steep return climb from the beach",
+        "Unfenced rocky knoll on Bullimah Spur (NPWS)",
+        "Unpatrolled beach with strong rips; limited mobile reception (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/maitland-bay-track/visitor-info",
+            "title": "NPWS: Maitland Bay track (from the Maitland Bay Information Centre, 174 The Scenic Rd; 2 km return, grade 3, short steep hills, occasional steps)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bullimah-spur-track/visitor-info",
+            "title": "NPWS: Bullimah Spur track (same start; 2.4 km return; unfenced rocky knoll about 500 m in)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+            "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Bouddi National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.387&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stroms-trail-bouddi-ridge",
+      "name": "Stroms Trail along the Bouddi ridge",
+      "subareaId": "bouddi-peninsula",
+      "location": {
+        "lat": -33.516,
+        "lng": 151.39,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Maitland Bay Information Centre car park, The Scenic Rd",
+        "lat": -33.5199,
+        "lng": 151.3828,
+        "note": "NPWS car park at the trail end, $8 vehicle entry. No gate listed."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail"
+      ],
+      "accessId": "bouddi-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Stroms Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/bouddi-ridge-explorer",
+          "title": "NPWS: Bouddi Ridge explorer (fire trails along the Bouddi ridge, shared with walkers)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Bouddi National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.39&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 29,
+        "last90Days": 2,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Ridge woodland and heath along the fire trail",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "land-mullet",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dwarf-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Soaks and gully heads off the ridge",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 5,
+        "ascentM": null,
+        "surface": "Fire trail along the ridge between The Scenic Rd and Mount Bouddi Rd (NSW track data, about 2.5 km each way, estimate)"
+      },
+      "howTo": [
+        "From the Maitland Bay Information Centre walk Stroms Trail east along the ridge toward Mount Bouddi Rd and back. A wide fire trail, easy to walk slowly at night.",
+        "Torch the trail edges and rock for snakes crossing, and listen at damp gully heads for toadlets. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+      ],
+      "hazards": [
+        "Mountain bikes share the trail by day",
+        "Limited mobile reception (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/bouddi-ridge-explorer",
+            "title": "NPWS: Bouddi Ridge explorer (fire trails along the Bouddi ridge, shared with walkers)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+            "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Bouddi National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.39&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mount-bouddi-track",
+      "name": "Mount Bouddi walking track to Little Beach",
+      "subareaId": "bouddi-peninsula",
+      "location": {
+        "lat": -33.521,
+        "lng": 151.401,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Mount Bouddi (Dingeldei) picnic area car park",
+        "lat": -33.5164,
+        "lng": 151.4033,
+        "note": "NPWS picnic area car park, $8 vehicle entry. No gate listed."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "bouddi-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Mount Bouddi walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-bouddi-walking-track/visitor-info",
+          "title": "NPWS: Mount Bouddi walking track (from the Mount Bouddi (Dingeldei) picnic area car park; 2.4 km return, grade 3, many steps)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Bouddi National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.401&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 7,
+        "last90Days": 0,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Rainforest gully down to Little Beach",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.4,
+        "ascentM": null,
+        "surface": "Formed track with some obstacles, short steep hills, many steps (NPWS: 2.4 km return, grade 3)"
+      },
+      "howTo": [
+        "Walk down from the picnic area through the gully to Little Beach and back up.",
+        "Few records because few people search here at night, not because it is empty: the gully habitat matches the Maitland Bay side. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+      ],
+      "hazards": [
+        "Many steps, steep climb back",
+        "Limited mobile reception (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-bouddi-walking-track/visitor-info",
+            "title": "NPWS: Mount Bouddi walking track (from the Mount Bouddi (Dingeldei) picnic area car park; 2.4 km return, grade 3, many steps)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+            "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Bouddi National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.401&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rocky-point-trail-bouddi",
+      "name": "Rocky Point trail to Allen Strom lookout (Bouddi)",
+      "subareaId": "bouddi-peninsula",
+      "location": {
+        "lat": -33.516,
+        "lng": 151.365,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Unsealed car park at the top of Wards Hill Rd",
+        "lat": -33.5143,
+        "lng": 151.3697,
+        "note": "NPWS: opposite Maitland Bay Dr at the top of Wards Hill Rd. No gate listed."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "bouddi-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Rocky Point trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/rocky-point-trail",
+          "title": "NPWS: Rocky Point trail (from the unsealed car park at the top of Wards Hill Rd, opposite Maitland Bay Dr; 1 km one way to Allen Strom lookout; trails suitable for walking)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Bouddi National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.365&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 17,
+        "last90Days": 0,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Ridge woodland and sandstone outcrops",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "sand-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Damp heath and soaks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Easy fire trail, 1 km each way to Allen Strom lookout (NPWS)"
+      },
+      "howTo": [
+        "Walk the fire trail west from Wards Hill Rd to Allen Strom lookout and back.",
+        "Diamond Pythons (6 records within 1 km) use the sandstone outcrops: torch the rock edges slowly. Stay back from the lookout edge. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+      ],
+      "hazards": [
+        "Lookout cliff edge at the end: stay on the track",
+        "Mountain bikes share the trail by day"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/rocky-point-trail",
+            "title": "NPWS: Rocky Point trail (from the unsealed car park at the top of Wards Hill Rd, opposite Maitland Bay Dr; 1 km one way to Allen Strom lookout; trails suitable for walking)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+            "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Bouddi National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.365&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "patonga-drive-night-cruise",
+      "name": "Patonga Drive night cruise (Brisbane Water NP)",
+      "subareaId": "brisbane-water-patonga",
+      "location": {
+        "lat": -33.543,
+        "lng": 151.29,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Patonga wharf or boat ramp parking",
+        "lat": -33.5505,
+        "lng": 151.2725,
+        "note": "Public parking in Patonga village at the road end (NPWS). Turn around here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "brisbane-water-np",
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS says areas of Brisbane Water NP other than the Girrakool and Somersby Falls picnic areas are open at all times and names no gate on this road, a public road to a town. Patonga village is reached only by this road.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+          "title": "NPWS: Brisbane Water NP open at all times except the Girrakool and Somersby Falls picnic areas",
+          "checked": "2026-12-22"
+        }
+      },
+      "route": {
+        "kind": "public-road",
+        "name": "Patonga Dr, Brisbane Water NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-brisbane-water-national-park/visitor-info",
+          "title": "NPWS: Great North Walk, Brisbane Water NP (reach Patonga by Patonga Drive from Umina Beach; parking at Patonga wharf or boat ramp)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Brisbane Water National Park (road runs through the park)",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.543&lng=151.29&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 2,
+        "allTime": 152,
+        "last90Days": 10,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and woodland both sides of the road",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Creek crossings and soaks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 12,
+        "ascentM": null,
+        "surface": "Sealed public road through the park (length from NSW road data, estimate)"
+      },
+      "howTo": [
+        "Drive Patonga Dr from Umina toward Patonga and back slowly, without holding up traffic. Use fitted driving lamps only; no hand-held spotlight while moving. Pull fully off the road before stopping, then search on foot with a headlamp.",
+        "Bandy-bandy, Golden-crowned Snake and Death Adder are all recorded within 2 km: best on warm, still nights after rain. Keep threatened records at park level."
+      ],
+      "hazards": [
+        "Regional road with bends and no wide verge in places: stop only where you can pull fully off",
+        "Wildlife and cyclists on the road at dusk",
+        "Limited mobile reception"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-brisbane-water-national-park/visitor-info",
+            "title": "NPWS: Great North Walk, Brisbane Water NP (reach Patonga by Patonga Drive from Umina Beach; parking at Patonga wharf or boat ramp)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+            "title": "NPWS: Brisbane Water NP open at all times except the Girrakool and Somersby Falls picnic areas",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: road and track network",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Brisbane Water National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.543&lng=151.29&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "woy-woy-road-night-cruise",
+      "name": "Woy Woy Road night cruise, Kariong to Woy Woy (Brisbane Water NP)",
+      "subareaId": "brisbane-water-patonga",
+      "location": {
+        "lat": -33.465,
+        "lng": 151.295,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Staples Lookout car park, off Woy Woy Rd",
+        "lat": -33.4718,
+        "lng": 151.2885,
+        "note": "NPWS gravel car park 300 m off the road, about 5 km south of Kariong. No gate listed. Use it to stop and turn."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "brisbane-water-np",
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS says areas of Brisbane Water NP other than the Girrakool and Somersby Falls picnic areas are open at all times and names no gate on this road, a public road to a town.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/staples-lookout/visitor-info",
+          "title": "NPWS: Staples Lookout (gravel car park off Woy Woy Rd, about 5 km south of Kariong; sealed 2WD road; no gate listed)",
+          "checked": "2026-12-22"
+        }
+      },
+      "route": {
+        "kind": "public-road",
+        "name": "Woy Woy Rd, Brisbane Water NP",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/staples-lookout/visitor-info",
+          "title": "NPWS: Staples Lookout (gravel car park off Woy Woy Rd, about 5 km south of Kariong; sealed 2WD road; no gate listed)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Brisbane Water National Park (road runs through the park)",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.465&lng=151.295&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 2,
+        "allTime": 48,
+        "last90Days": 3,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Ridge woodland and heath both sides of the road",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Creek lines and soaks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-palmed-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 4.7,
+        "ascentM": null,
+        "surface": "Sealed public road through the park (length from NSW road data, estimate)"
+      },
+      "howTo": [
+        "Drive Woy Woy Rd from Staples Lookout toward the Woy Woy edge and back (about 2.3 km each way), slowly without holding up traffic. Extend north toward Kariong if traffic is light. Use fitted driving lamps only; no hand-held spotlight while moving. Pull fully off the road before stopping, then search on foot with a headlamp.",
+        "Stop at Staples Lookout car park to turn or search its edges on foot.",
+        "Skip the Tunnel Fire Trail rock platform side: there is a stone arrangement there that may be an Aboriginal site."
+      ],
+      "hazards": [
+        "Through road with steady evening traffic: never stop on the carriageway",
+        "Wildlife on the road at dusk",
+        "Limited mobile reception"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/staples-lookout/visitor-info",
+            "title": "NPWS: Staples Lookout (gravel car park off Woy Woy Rd, about 5 km south of Kariong; sealed 2WD road; no gate listed)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+            "title": "NPWS: Brisbane Water NP open at all times except the Girrakool and Somersby Falls picnic areas",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: road and track network",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Brisbane Water National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.465&lng=151.295&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
     }
   ]
 }

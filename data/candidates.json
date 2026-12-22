@@ -1445,6 +1445,253 @@
      "checked": "2026-12-22"
     }
    }
+  },
+  {
+   "id": "auto-turkey-trail-unnamed-road",
+   "name": "Turkey Trail from unnamed road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.512,
+    "lng": 151.389,
+    "precision": "area"
+   },
+   "distanceKm": 34.1,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Bouddi National Park",
+    "accessId": "bouddi-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Bouddi National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 16,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.512&lng=151.389&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 8.2,
+   "habitatMix": {
+    "wet-forest-gully": 100
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.8 km",
+    "In Bouddi National Park, open at night per its access record",
+    "Starts within 120 m of a public road (unnamed road)",
+    "Habitat along the track: wet-forest-gully 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-torulosa-trail-bronzewing-drive",
+   "name": "Torulosa Trail from Bronzewing Drive",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.446,
+    "lng": 151.395,
+    "precision": "area"
+   },
+   "distanceKm": 39.8,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 18,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.446&lng=151.395&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 7.4,
+   "habitatMix": {
+    "wet-forest-gully": 80,
+    "none": 20
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.8 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (Bronzewing Drive)",
+    "Habitat along the track: wet-forest-gully 80%, none 20%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-hawkesbury-track-old-pacific-highway",
+   "name": "Hawkesbury Track from Old Pacific Highway",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.443,
+    "lng": 151.257,
+    "precision": "area"
+   },
+   "distanceKm": 33.3,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Brisbane Water National Park",
+    "accessId": "brisbane-water-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Brisbane Water National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 10,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.443&lng=151.257&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.6,
+   "habitatMix": {
+    "wet-forest-gully": 50,
+    "wetland-creek": 33,
+    "none": 17
+   },
+   "checks": [
+    "Track in the NSW road network (path), 2.2 km",
+    "In Brisbane Water National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Old Pacific Highway)",
+    "Habitat along the track: wet-forest-gully 50%, wetland-creek 33%, none 17%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-sid-pulsford-trail-beatties-road",
+   "name": "Sid Pulsford Trail from Beatties Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.456,
+    "lng": 151.377,
+    "precision": "area"
+   },
+   "distanceKm": 37.8,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 18,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.456&lng=151.377&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 4.3,
+   "habitatMix": {
+    "none": 54,
+    "wet-forest-gully": 44,
+    "woodland-ridge": 3
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 6.1 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (Beatties Road)",
+    "Habitat along the track: none 54%, wet-forest-gully 44%, woodland-ridge 3%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-beehive-firetrail-old-pacific-highway",
+   "name": "Beehive Firetrail from Old Pacific Highway",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.431,
+    "lng": 151.243,
+    "precision": "area"
+   },
+   "distanceKm": 34.1,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Brisbane Water National Park",
+    "accessId": "brisbane-water-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Brisbane Water National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 5,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.431&lng=151.243&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 2.7,
+   "habitatMix": {
+    "none": 58,
+    "woodland-ridge": 42
+   },
+   "checks": [
+    "Firetrail in the NSW road network (fire trail), 3.3 km",
+    "In Brisbane Water National Park, open at night per its access record",
+    "Starts within 120 m of a public road (Old Pacific Highway)",
+    "Habitat along the track: none 58%, woodland-ridge 42%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
   }
  ]
 }

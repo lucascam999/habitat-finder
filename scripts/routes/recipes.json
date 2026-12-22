@@ -1701,6 +1701,165 @@
      ]
     }
    ]
+  },
+  {
+   "spotId": "maitland-bay-track-bouddi",
+   "options": [
+    {
+     "id": "track",
+     "label": "Maitland Bay track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the information centre down the gully to Maitland Bay, back the same way.",
+     "waypoints": [
+      [
+       151.38268,
+       -33.5201
+      ],
+      [
+       151.38971,
+       -33.52258
+      ]
+     ]
+    },
+    {
+     "id": "spur",
+     "label": "Bullimah Spur",
+     "mode": "walk",
+     "summary": "Bullimah Spur ridge heath, back the same way.",
+     "waypoints": [
+      [
+       151.38268,
+       -33.5201
+      ],
+      [
+       151.38435,
+       -33.52095
+      ],
+      [
+       151.38116,
+       -33.52857
+      ]
+     ],
+     "pick": "long"
+    }
+   ]
+  },
+  {
+   "spotId": "stroms-trail-bouddi-ridge",
+   "options": [
+    {
+     "id": "trail",
+     "label": "Stroms Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Stroms Trail east along the ridge, back the same way.",
+     "waypoints": [
+      [
+       151.38266,
+       -33.52002
+      ],
+      [
+       151.38762,
+       -33.51618
+      ],
+      [
+       151.40062,
+       -33.5111
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "mount-bouddi-track",
+   "options": [
+    {
+     "id": "track",
+     "label": "Mount Bouddi walking track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down the gully to Little Beach, back the same way.",
+     "waypoints": [
+      [
+       151.40335,
+       -33.51635
+      ],
+      [
+       151.39918,
+       -33.52589
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "rocky-point-trail-bouddi",
+   "options": [
+    {
+     "id": "trail",
+     "label": "Rocky Point trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Wards Hill Rd to Allen Strom lookout, back the same way.",
+     "waypoints": [
+      [
+       151.36954,
+       -33.51441
+      ],
+      [
+       151.36124,
+       -33.51616
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "spotId": "patonga-drive-night-cruise",
+   "options": [
+    {
+     "id": "road",
+     "label": "Patonga Dr",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Umina edge to Patonga and back.",
+     "waypoints": [
+      [
+       151.314,
+       -33.535
+      ],
+      [
+       151.2756,
+       -33.5496
+      ]
+     ],
+     "return": "same-way"
+    }
+   ]
+  },
+  {
+   "spotId": "woy-woy-road-night-cruise",
+   "options": [
+    {
+     "id": "road",
+     "label": "Woy Woy Rd",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Staples Lookout stretch toward the Woy Woy edge and back.",
+     "waypoints": [
+      [
+       151.28777,
+       -33.47139
+      ],
+      [
+       151.30305,
+       -33.48451
+      ]
+     ],
+     "return": "same-way"
+    }
+   ]
   }
  ],
  "notMapped": {}
