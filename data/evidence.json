@@ -1631,6 +1631,67 @@
           "factors": [
             "temp"
           ]
+        },
+        {
+          "text": "Common Eastern Froglet (394 records, within season): share 1.6 below 14 C, about 1 at 14 to 22 C, 0.3 at 24 C or more.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp"
+          ]
+        },
+        {
+          "text": "Eastern Dwarf Tree Frog (443 records, within season): share 1.3 after 1 to 5 mm in 3 days, 0.57 after 15 to 30 mm, 0.46 after 30 mm or more. Temperature close to the frog group.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "temp"
+          ]
+        },
+        {
+          "text": "Peron's Tree Frog (1026 records), Leaf-green Tree Frog (246), Striped Marsh Frog (434) and Red-crowned Toadlet (89) matched their existing guild curves (tree frogs, ground frogs, toadlets) with no clear extra pattern. Wallum Rocket Frog (67) leaned to hot nights but most Sydney records may be other rocket frogs.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "rain"
+          ]
+        },
+        {
+          "text": "Broad-tailed Gecko (Oct to Apr, 487 records): share 1.4 to 1.5 below 16 C, 0.6 at 24 C or more; 0.54 below 60% humidity, 1.2 above 90%; 1.25 after 15 mm or more in 3 days.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "humidity",
+            "rain"
+          ]
+        },
+        {
+          "text": "Eastern Stone Gecko (Oct to Apr, 54 records): share 1.8 at 24 C or more, under 0.5 below 18 C; 1.4 after under 1 mm in 3 days, under 0.5 after 5 mm or more.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "rain"
+          ]
+        },
+        {
+          "text": "Blackish Blind Snake (44 records), Brown Tree Snake (39), Marsh Snake (20) and Small-eyed Snake (11) showed no pattern beyond the night snake curves that their counts can support.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp",
+            "rain",
+            "humidity"
+          ]
         }
       ],
       "caveats": "Relative shares, multiplied by the group curve, then shrunk halfway towards no effect because counts are small: estimates, not field measurements. Most records are from 2023 on, so the curves were fitted on all years and the improvement check (docs/research/species-ratios.txt) is in-sample. Season is only controlled by month window. One weather point stands for all of Sydney. Record counts depend on where and when people look.",
@@ -1644,6 +1705,58 @@
           "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.78&longitude=151.12&start_date=2016-01-01&end_date=2026-12-21&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
           "title": "Open-Meteo historical weather",
           "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "lemckert-2001-froglet",
+      "citation": "Lemckert, F.L. (2001). The influence of micrometeorological factors on the calling activity of the frog Crinia signifera (Anura: Myobatrachidae). Australian Zoologist 31(4), 625-631.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "New South Wales, one population recorded through 1988",
+      "findings": [
+        {
+          "text": "Chorusing was recorded in every month of the year; time of day was the strong predictor. Rain over the preceding three days explained calling only weakly, and air temperature was not among the significant predictors.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "rain",
+            "season"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.7882/az.2001.009",
+          "title": "Australian Zoologist (Crossref abstract)",
+          "checked": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "bustard-1968-stone-gecko",
+      "citation": "Bustard, H.R. (1968). Temperature dependent activity in the Australian gecko Diplodactylus vittatus. Copeia 1968(3), 606.",
+      "kind": "paper",
+      "status": "unverified",
+      "region": "Eastern Australia",
+      "findings": [
+        {
+          "text": "A study of how activity in this gecko depends on temperature. Only the title could be checked here, so it supports the idea of a temperature response, not the curve shape.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.2307/1442032",
+          "title": "Copeia (Crossref record)",
+          "checked": "2026-12-23"
         }
       ]
     }

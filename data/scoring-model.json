@@ -436,10 +436,100 @@
           ]
         },
         {
+          "id": "common-eastern-froglet",
+          "label": "Common Eastern Froglet",
+          "species": [
+            "common-eastern-froglet"
+          ],
+          "why": "Froglets call in every month of the year, and air temperature did not predict their calling in a year-round study (Lemckert 2001). In Sydney iNaturalist records their share of evening frog records, within the same season, was 1.6 times higher below 14 C and fell to 0.3 at 24 C or more, so cool nights count for more than for frogs in general. Rain keeps the ground frogs curve.",
+          "evidence": [
+            "lemckert-2001-froglet",
+            "inat-sydney-target-fit",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.4
+                ],
+                [
+                  12,
+                  0.52
+                ],
+                [
+                  15,
+                  0.65
+                ],
+                [
+                  17,
+                  0.75
+                ],
+                [
+                  19,
+                  0.86
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  25,
+                  0.97
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit within season (warm and cool halves of the year, 394 records): froglet share of evening frog records by temperature, multiplied by the frog group curve, shrunk halfway towards no effect and scaled so the best is 1. The 10 C point extends the same rule. Estimate from records; Lemckert 2001 supports a weak temperature effect.",
+              "evidence": [
+                "lemckert-2001-froglet",
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  3,
+                  0.4
+                ],
+                [
+                  10,
+                  0.55
+                ],
+                [
+                  25,
+                  0.65
+                ],
+                [
+                  35,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Same as the ground frogs guild (froglets and marsh frogs): Sydney fit: guild share of night frog records by 3-day rain, multiplied by the frog group's own rain curve and scaled so the wettest bin is 1.",
+              "evidence": [
+                "lemckert-penman-mahony-2013",
+                "inat-sydney-guild-fit"
+              ]
+            }
+          ]
+        },
+        {
           "id": "ground-frogs",
           "label": "Froglets and marsh frogs",
           "species": [
-            "common-eastern-froglet",
             "striped-marsh-frog",
             "spotted-marsh-frog"
           ],
@@ -486,11 +576,57 @@
           ]
         },
         {
+          "id": "eastern-dwarf-tree-frog",
+          "label": "Eastern Dwarf Tree Frog",
+          "species": [
+            "eastern-dwarf-tree-frog"
+          ],
+          "why": "Unlike most frogs, Eastern Dwarf Tree Frog records thin out after heavy rain: within the same season their share of evening frog records was 1.3 after 1 to 5 mm in 3 days but 0.57 after 15 to 30 mm and 0.46 after 30 mm or more. Temperature matched the frog group closely, so it keeps the group curve.",
+          "evidence": [
+            "inat-sydney-target-fit",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.67
+                ],
+                [
+                  3,
+                  0.89
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  22,
+                  0.97
+                ],
+                [
+                  35,
+                  0.94
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit within season (443 records): share by 3-day rain, multiplied by the frog group rain curve, shrunk halfway towards no effect and scaled so the best is 1. So some rain helps, but heavy rain adds nothing, where most frogs keep rising. Estimate from records, not a field study.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
+        },
+        {
           "id": "tree-frogs",
           "label": "Tree frogs",
           "species": [
             "perons-tree-frog",
-            "eastern-dwarf-tree-frog",
             "leaf-green-tree-frog",
             "green-tree-frog",
             "screaming-tree-frog",
@@ -1208,6 +1344,207 @@
               ],
               "judgementCall": true,
               "why": "Sydney fit: share 1.93 below 60%, 1.08 at 60 to 75%, 0.83 at 75 to 90%, 0.57 above 90%. Replaces the gecko group humidity curve. 3-day rain showed the same pattern, so it is not added on top. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "broad-tailed-gecko",
+          "label": "Broad-tailed Gecko",
+          "species": [
+            "broad-tailed-gecko"
+          ],
+          "why": "Broad-tailed Geckos make up over half of Sydney night gecko records, but relative to other geckos they lean to cooler, humid evenings and to evenings after rain: share 1.4 to 1.5 below 16 C against 0.6 at 24 C or more, 0.54 below 60% humidity against 1.2 above 90%, and 1.25 after 15 mm or more in 3 days.",
+          "evidence": [
+            "inat-sydney-target-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.12
+                ],
+                [
+                  12,
+                  0.17
+                ],
+                [
+                  15,
+                  0.29
+                ],
+                [
+                  17,
+                  0.38
+                ],
+                [
+                  19,
+                  0.44
+                ],
+                [
+                  21,
+                  0.52
+                ],
+                [
+                  23,
+                  0.72
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit (Oct to Apr, 487 records): share by temperature, multiplied by the gecko group curve, shrunk halfway towards no effect and scaled so the best is 1. Still warmest is best, but cool nights lose less than for other geckos. Estimate from records.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "humidity",
+              "label": "Humidity 8 to 11pm",
+              "input": "rhWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  50,
+                  0.63
+                ],
+                [
+                  67,
+                  0.87
+                ],
+                [
+                  82,
+                  0.95
+                ],
+                [
+                  95,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit (Oct to Apr): share 0.54 below 60% humidity up to 1.21 above 90%, multiplied by the gecko group curve, shrunk halfway and scaled so the best is 1. Not a gate: a dry night still scores about two thirds. Estimate from records.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.81
+                ],
+                [
+                  3,
+                  0.87
+                ],
+                [
+                  10,
+                  0.91
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  35,
+                  0.98
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit (Oct to Apr): share 0.85 on dry evenings up to 1.28 after 15 to 30 mm in 3 days, shrunk halfway and scaled so the best is 1. The gecko group has no rain factor, so this is added. Estimate from records.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eastern-stone-gecko",
+          "label": "Eastern Stone Gecko",
+          "species": [
+            "eastern-stone-gecko"
+          ],
+          "why": "Eastern Stone Gecko is a dry-country gecko at the edge of its range in Sydney. Its share of night gecko records was 1.8 at 24 C or more and under 0.5 below 18 C, and 1.4 on evenings with under 1 mm in 3 days against under 0.5 after 5 mm or more. Few records (54), so these are rough estimates.",
+          "evidence": [
+            "inat-sydney-target-fit",
+            "bustard-1968-stone-gecko"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.03
+                ],
+                [
+                  15,
+                  0.09
+                ],
+                [
+                  17,
+                  0.14
+                ],
+                [
+                  20,
+                  0.25
+                ],
+                [
+                  23,
+                  0.39
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit (Oct to Apr, 54 records): share by temperature, multiplied by the gecko group curve, shrunk halfway and scaled so the best is 1; the 19 to 22 C bins were merged so the curve only rises. Bustard (1968) studied its temperature-dependent activity, but that paper could not be read here. Estimate from few records.",
+              "evidence": [
+                "inat-sydney-target-fit",
+                "bustard-1968-stone-gecko"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0.87
+                ],
+                [
+                  10,
+                  0.6
+                ],
+                [
+                  35,
+                  0.58
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit (Oct to Apr, 54 records): share 1.44 after under 1 mm in 3 days, 0.47 after 5 mm or more; shrunk halfway and scaled so the best is 1. Estimate from few records.",
               "evidence": [
                 "inat-sydney-target-fit"
               ]
