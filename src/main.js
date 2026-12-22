@@ -207,8 +207,8 @@ function quickRow(spot, view, km, site, focus, score) {
 
 /** On the list itself: this walk's parking is behind a gate that locks. */
 function gateLine(spot) {
-  const out = outsideParking(spot, appData?.spots);
-  return el('span', { class: 'q-gate', 'data-inside-gate': '' }, `Parking is inside the gate. After it locks${out ? `, walk in at least ${out.km} km each way` : ', park outside and walk in'}.`);
+  const out = outsideParking(spot, appData?.spots, spotRoutes.get(spot.id));
+  return el('span', { class: 'q-gate', 'data-inside-gate': '' }, `Parking is inside the gate. After it locks${out ? `, walk in ${out.walked ? '' : 'at least '}${out.km} km each way` : ', park outside and walk in'}.`);
 }
 
 function siteWorking(site, km, species) {
@@ -593,7 +593,8 @@ function openSpot(id, optionId, fit = true) {
     route,
     access: appData.access.find((a) => a.id === spot.accessId),
     closure: closures.get(id),
-    outside: outsideParking(spot, appData.spots),
+    outside: outsideParking(spot, appData.spots, route),
+    onShowAfterGate: () => mapCtl?.showAfterGate(),
     alertsChecked,
     sightings: (appData.sightings || []).find((f) => f.id === id) || null,
     sightingsChecked,

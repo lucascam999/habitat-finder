@@ -587,6 +587,13 @@ export function mountMap(el, options = {}) {
   function pinIcon(text, cls) {
     return L.divIcon({ className: `hf-pin ${cls}`, html: `<span>${text}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] });
   }
+  let afterGate = null;
+  // Zoom out to the whole walk in from the parking outside the gate.
+  function showAfterGate() {
+    if (!afterGate) return;
+    const h = map.getSize().y;
+    map.fitBounds(L.latLngBounds(afterGate.path), { paddingTopLeft: [24, 90], paddingBottomRight: [24, Math.round(h * 0.5) + 16], maxZoom: 16 });
+  }
   function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true, onStopTap = () => {}) {
     site.clearLayers();
     stopPins.clear();
@@ -613,6 +620,13 @@ export function mountMap(el, options = {}) {
       site.addLayer(pin);
     }
     site.addLayer(L.marker([spot.parking.lat, spot.parking.lng], { icon: pinIcon('P', 'park'), title: spot.parking.name, keyboard: false }));
+    // After the gate locks: the outside parking and the dotted walk in from it.
+    afterGate = route?.afterGate || null;
+    if (afterGate) {
+      site.addLayer(L.polyline(afterGate.path, { renderer: siteRenderer, color: 'var(--route-case)', weight: 6, opacity: 0.5, interactive: false }));
+      site.addLayer(L.polyline(afterGate.path, { renderer: siteRenderer, color: '#f4f1e8', weight: 3, opacity: 0.95, dashArray: '1 8', lineCap: 'round', interactive: false, className: 'hf-aftergate' }));
+      site.addLayer(L.marker([afterGate.parking.lat, afterGate.parking.lng], { icon: pinIcon(afterGate.parking.unconfirmed ? 'P?' : 'P', 'park after'), title: `After the gate locks: ${afterGate.parking.name}${afterGate.parking.unconfirmed ? ' (unconfirmed)' : ''}`, keyboard: false }));
+    }
     if (!opts.length) {
       site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: 'var(--route-main)', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));
       bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
@@ -634,6 +648,7 @@ export function mountMap(el, options = {}) {
     if (!siteOn) return;
     site.clearLayers();
     stopPins.clear();
+    afterGate = null;
     site.remove();
     markers.addTo(map); extras.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
@@ -660,6 +675,7 @@ export function mountMap(el, options = {}) {
     showSite,
     clearSite,
     focusStop,
+    showAfterGate,
     map,
     ready,
     setBasemap,

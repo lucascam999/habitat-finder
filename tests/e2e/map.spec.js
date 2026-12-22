@@ -368,7 +368,13 @@ test('audit: a walk with parking inside the West Head gate says so and links the
   await page.goto('/index.html#spot=salvation-loop-trail-west-head');
   const gate = page.locator('#tab-spot .gate-warn');
   await expect(gate).toContainText('car must be out before');
-  await expect(gate).toContainText('Duckholes picnic area car park');
-  await expect(gate.locator('[data-outside-parking]')).toHaveAttribute('href', /-33\.6636/);
+  // Closest parking outside the gate by the real walk (dotted line), marked unconfirmed.
+  await expect(gate).toContainText('bottom of Centre Trail');
+  await expect(gate).toContainText('km each way along the dotted line');
+  await expect(gate).toContainText('Check the signs');
+  await expect(gate.locator('[data-outside-parking]')).toHaveAttribute('href', /-33\.6523/);
+  await expect(page.locator('#map .hf-aftergate')).toHaveCount(1);
+  await expect(page.locator('#map .hf-pin.park.after')).toHaveCount(1);
+  await gate.locator('[data-show-after-gate]').click();
   await page.waitForLoadState('networkidle');
 });

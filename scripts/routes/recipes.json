@@ -2141,5 +2141,27 @@
    ]
   }
  ],
- "notMapped": {}
+ "notMapped": {},
+ "outsideParking": [
+  {
+   "name": "Roadside pull-off at the bottom of Centre Trail, Liberator General San Martin Dr (outside the West Head gate)",
+   "lat": -33.65234,
+   "lng": 151.25568,
+   "accessId": "kcnp-west-head",
+   "unconfirmed": true,
+   "note": "Unconfirmed parking: a wide gravel shoulder seen on NSW aerial imagery, and a walker's first-hand report. Check the signs before you leave the car.",
+   "sources": [
+    {
+     "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+     "title": "NSW Spatial Services aerial imagery (CC BY): gravel shoulder where Centre Trail meets Liberator General San Martin Dr",
+     "checked": "2026-12-23"
+    },
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "title": "OpenStreetMap via Overture Maps: gate on West Head Rd just past the Liberator General San Martin Dr junction",
+     "checked": "2026-12-23"
+    }
+   ]
+  }
+ ]
 }

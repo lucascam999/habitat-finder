@@ -647,3 +647,7 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .rc-msg { color: var(--text); font-weight: 600; }
 .rc-msg:empty { display: none; }
 .recce-open { display: block; width: 100%; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 9px; margin: 0 0 8px; color: var(--recce); border: 1px dashed var(--recce); }
+/* Parking outside a gate that locks: dashed ring so it reads as "after hours". */
+.hf-pin.park.after span { background: var(--bg); color: var(--text); border: 2px dashed var(--text); }
+.gate-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; } .gate-links .gate-show { color: var(--accent); text-decoration: underline; }
+.hf-pin.park.after span { font-size: 10px; }
