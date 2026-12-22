@@ -165,3 +165,7 @@ Check (in-sample, so not proof): on the best third of nights by the species' own
 ### Local species guilds (23 Dec 2026)
 
 The 15 night species most recorded at Lucas's spots were checked the same way (log: `docs/research/species-research-log.md`). Four got their own curves: Common Eastern Froglet (cool nights count for more; Lemckert 2001), Eastern Dwarf Tree Frog (heavy rain adds nothing), Broad-tailed Gecko (cool, humid, after rain) and Eastern Stone Gecko (warm and dry; few records, judgement call). The rest matched their existing group or guild curves.
+
+### Walks whose parking is behind a locked gate (23 Dec 2026)
+
+Six West Head walks park inside the gate that locks at 8:30pm (`parking.insideGate`). After the gate locks, the night groups' trip part counts the walk-in from the nearest parking outside the gate in the same park: straight-line km x 1.35 for the road's bends, at 4 km/h each way, and a walk-in of 4 km or more in total makes the night one difficulty level harder. These are judgement calls. Dusk targets, searched before the gate locks, are not charged. The walks stay listed and scored. Known limit: the road walk-in is itself good herp ground (West Head Rd), which this counts only as lost time.

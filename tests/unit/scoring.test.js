@@ -395,3 +395,25 @@ test('a dusk-only spot gets the safety veto too', () => {
   const s = scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups({ ...perfect, gustMax: 55 }), date: '2026-12-15' });
   assert.deepEqual(s.vetoes.map((v) => v.id), ['gust-veto']);
 });
+
+test('parking behind a gate that locks: night groups pay for the walk-in, dusk targets do not', async () => {
+  const { siteScore, gateWalkInKm, GATE } = await import('../../src/scoring/site.js');
+  const inside = { id: 'made-up-gated-walk', accessId: 'made-up-park', difficulty: { level: 'easy' }, parking: { name: 'Inner car park', lat: -33.6, lng: 151.3, insideGate: true } };
+  const outside = { id: 'made-up-gate-walk', accessId: 'made-up-park', difficulty: { level: 'easy' }, parking: { name: 'Outside the gate', lat: -33.63, lng: 151.3 } };
+  const other = { id: 'made-up-other-park', accessId: 'another-park', difficulty: { level: 'easy' }, parking: { name: 'Elsewhere', lat: -33.6, lng: 151.31 } };
+  const km = gateWalkInKm(inside, [inside, outside, other]);
+  assert.ok(km > 3.3 * GATE.pathFactor && km < 3.4 * GATE.pathFactor, `one-way walk-in from the outside parking of the same park (${km})`);
+  assert.equal(gateWalkInKm(outside, [inside, outside]), null);
+  const speciesById = new Map([['night-frog', { taxon: 'frog' }], ['dusk-skink', { taxon: 'lizard' }]]);
+  const profiles = new Map([['night-frog', { share: 0.01 }], ['dusk-skink', { share: 0.01 }]]);
+  const sp = (id, today) => ({ speciesId: id, today, bestDay: today, presenceBasis: 'record' });
+  const night = { groups: { frogs: { id: 'frogs', species: [sp('night-frog', 0.6)] } }, vetoes: [] };
+  const dusk = { groups: { dusk: { id: 'dusk', species: [sp('dusk-skink', 0.6)] } }, vetoes: [] };
+  const opts = { spot: inside, speciesById, profiles, km: 10 };
+  const free = siteScore(night, opts);
+  const walked = siteScore(night, { ...opts, gateWalkKm: km });
+  assert.ok(walked.value < free.value * 0.9, 'a long night walk-in costs search time');
+  assert.equal(walked.gateWalk.level, 'moderate', 'and makes an easy walk harder');
+  assert.ok(walked.value > 0, 'the walk is still scored, never dropped');
+  assert.equal(siteScore(dusk, { ...opts, gateWalkKm: km }).value, siteScore(dusk, opts).value, 'dusk score unchanged');
+});

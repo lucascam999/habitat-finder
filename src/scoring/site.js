@@ -33,6 +33,7 @@
 // species' own chance instead (see rankSpots and Tonight).
 // All of this is a set of judgement calls, written down in
 // docs/research/scoring-model.md, "Site score".
+import { kmBetween } from '../data.js';
 
 /** Parts of the score. */
 export const PARTS = Object.freeze({ tonight: 0.7, place: 0.3, tripFloor: 0.75 });
@@ -56,11 +57,35 @@ export const TRIP = Object.freeze({
   difficulty: { easy: 1, moderate: 0.9, hard: 0.75 } // search pace on rougher tracks
 });
 
-/** Hours of searching left after the round trip, slowed by track difficulty. */
-export function searchHours(km, level) {
+/**
+ * Night walk-in when a walk's parking is behind a gate that locks (audit,
+ * 23 Dec): after dark the walk starts from the nearest parking outside the
+ * gate. Judgement calls: 4 km/h on a road or track at night with a headlamp,
+ * the same road circuity as driving, and a walk-in of 4 km or more in total
+ * makes the night one difficulty level harder.
+ */
+export const GATE = Object.freeze({ walkKmh: 4, pathFactor: TRIP.roadFactor, harderFromKm: 4 });
+const LEVELS = ['easy', 'moderate', 'hard'];
+
+/** One-way km walked in from outside a locked gate, or null when the parking is not behind one. */
+export function gateWalkInKm(spot, spots = []) {
+  if (!spot?.parking?.insideGate) return null;
+  let best = null;
+  for (const s of spots) {
+    if (s.accessId !== spot.accessId || s.parking?.insideGate || s.openHoursOnly) continue;
+    const km = kmBetween(s.parking, spot.parking);
+    if (best === null || km < best) best = km;
+  }
+  return best === null ? null : Math.round(best * GATE.pathFactor * 10) / 10;
+}
+
+/** Hours of searching left after the round trip (and any walk-in), slowed by track difficulty. */
+export function searchHours(km, level, walkInKm = 0) {
   const drive = km == null ? 0 : (2 * km * TRIP.roadFactor) / TRIP.kmPerHour;
-  const left = Math.min(TRIP.maxSearchHours, Math.max(TRIP.minSearchHours, TRIP.eveningHours - drive));
-  return { drive, hours: left * (TRIP.difficulty[level] ?? TRIP.difficulty.moderate) };
+  const walk = walkInKm ? (2 * walkInKm) / GATE.walkKmh : 0;
+  const lvl = walkInKm && 2 * walkInKm >= GATE.harderFromKm ? LEVELS[Math.min(LEVELS.length - 1, LEVELS.indexOf(level) + 1)] ?? 'hard' : level;
+  const left = Math.min(TRIP.maxSearchHours, Math.max(TRIP.minSearchHours, TRIP.eveningHours - drive - walk));
+  return { drive, walk, level: lvl, hours: left * (TRIP.difficulty[lvl] ?? TRIP.difficulty.moderate) };
 }
 
 /** How much a find of this species is worth, 0.05 to 5. */
@@ -80,15 +105,18 @@ export function worthOf(sp, profile, groupId) {
  * @param {Map<string, object>} opts.speciesById
  * @param {Map<string, object>} opts.profiles  activity-profiles by species id
  * @param {number|null} [opts.km]  Straight-line km from the start location.
+ * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); night groups only.
  */
-export function siteScore(score, { spot, speciesById, profiles, km = null }) {
+export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null }) {
   let tonightI = 0;
+  let duskI = 0;
   let placeI = 0;
   const parts = [];
   for (const g of Object.values(score.groups)) {
     for (const s of g.species) {
       const w = worthOf(speciesById.get(s.speciesId), profiles.get(s.speciesId), g.id);
       tonightI += w * s.today;
+      if (g.id === 'dusk') duskI += w * s.today;
       placeI += w * s.bestDay;
       parts.push({ speciesId: s.speciesId, group: g.id, worth: w, today: s.today, adds: w * s.today });
     }
@@ -96,8 +124,14 @@ export function siteScore(score, { spot, speciesById, profiles, km = null }) {
   parts.sort((a, b) => b.adds - a.adds);
   const tonight = 1 - Math.exp(-tonightI / SCALE);
   const place = 1 - Math.exp(-placeI / SCALE);
-  const { drive, hours } = searchHours(km, spot?.difficulty?.level);
-  const trip = hours / TRIP.maxSearchHours;
+  // Dusk targets are searched before the gate locks, so only the night
+  // groups pay for a walk-in; the trip part mixes the two by tonight's interest.
+  const day = searchHours(km, spot?.difficulty?.level);
+  const night = gateWalkKm ? searchHours(km, spot?.difficulty?.level, gateWalkKm) : day;
+  const duskShare = tonightI > 0 ? duskI / tonightI : 0;
+  const trip = (duskShare * day.hours + (1 - duskShare) * night.hours) / TRIP.maxSearchHours;
+  const { drive } = day;
+  const hours = duskShare < 1 ? night.hours : day.hours;
   // A safety veto (gusts, storm, heavy rain) makes it a no-go night: 0, not
   // a score carried by the spot's potential alone.
   const vetoed = score.vetoes?.length > 0;
@@ -112,6 +146,7 @@ export function siteScore(score, { spot, speciesById, profiles, km = null }) {
     hours: Math.round(hours * 10) / 10,
     drive: Math.round(drive * 10) / 10,
     recent,
-    vetoed
+    vetoed,
+    gateWalk: gateWalkKm ? { km: gateWalkKm, hours: Math.round(night.walk * 10) / 10, level: night.level } : null
   };
 }

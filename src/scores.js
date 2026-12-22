@@ -13,7 +13,7 @@ import { getSnapshot, gridKey } from './scoring/forecast.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots, scoreSpot } from './scoring/model.js';
-import { siteScore } from './scoring/site.js';
+import { siteScore, gateWalkInKm } from './scoring/site.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
@@ -102,11 +102,14 @@ export function createScorer(data, opts = {}) {
     try { return nightInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm.window, best.location); } catch { return null; }
   }
 
+  const gateWalks = new Map();
+  const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots)); return gateWalks.get(spot.id); };
+
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
   function site(spotId, km = null) {
     const row = rows.get(spotId);
     if (!row) return null;
-    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km }), night: row.score.night };
+    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km, gateWalkKm: gateWalk(row.spot) }), night: row.score.night };
   }
   const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
   const raw = new Map(); // spot id -> { spot, score } as scored
@@ -264,7 +267,7 @@ export function createScorer(data, opts = {}) {
 
   /** Site score for a week row. */
   function siteFor(row, km = null) {
-    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km }), night: row.score.night };
+    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km, gateWalkKm: gateWalk(row.spot) }), night: row.score.night };
   }
 
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
