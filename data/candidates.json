@@ -981,55 +981,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "auto-gundah-ridge-track-beaumont-road",
-   "name": "Gundah Ridge Track from Beaumont Road",
-   "tier": "unverified",
-   "location": {
-    "lat": -33.627,
-    "lng": 151.125,
-    "precision": "area"
-   },
-   "distanceKm": 10.2,
-   "tenure": {
-    "kind": "npws-open-at-night",
-    "park": "Berowra Valley National Park",
-    "accessId": "berowra-valley-np",
-    "source": {
-     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
-     "title": "NPWS Estate layer: Berowra Valley National Park",
-     "checked": "2026-12-20"
-    }
-   },
-   "sightings": {
-    "radiusKm": 1,
-    "allTime": 54,
-    "last90Days": 7,
-    "source": {
-     "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=151.125&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-     "title": "iNaturalist: research-grade herp records within 1 km",
-     "checked": "2026-12-20"
-    }
-   },
-   "score": 6.6,
-   "habitatMix": {
-    "wet-forest-gully": 10,
-    "woodland-ridge": 90
-   },
-   "checks": [
-    "Track in the NSW road network (path), 1.8 km",
-    "In Berowra Valley National Park, open at night per its access record",
-    "Starts within 120 m of a public road (Beaumont Road)",
-    "Habitat along the track: wet-forest-gully 10%, woodland-ridge 90%",
-    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-   ],
-   "origin": {
-    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-    "checked": "2026-12-20"
-   },
-   "checked": "2026-12-20"
-  },
-  {
    "id": "auto-benowie-walking-track-galston-road",
    "name": "Benowie Walking Track from Galston Road",
    "tier": "unverified",
