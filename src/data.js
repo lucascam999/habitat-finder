@@ -87,10 +87,10 @@ export function checkCrossRules(data) {
     if (acc && !acc.nightWalkInLegal && !acc.roadCruiseLegal) {
       problems.push(`access "${acc.id}" allows neither a night walk-in nor a road cruise`);
     }
-    // A park that closes at night allows a walk only while it is open (day or
-    // dusk, out before close): the spot must say so with openHoursOnly.
-    if (acc && !acc.nightWalkInLegal && !spot.methods.includes('road-cruise') && spot.openHoursOnly?.reason !== 'park-closes') {
-      problems.push(`access "${acc.id}" bans night walk-ins, so the spot must be a road cruise or marked openHoursOnly (park-closes)`);
+    // Walks stay listed after closing time (Lucas, 22 Dec): the app shows a
+    // yellow warning from the access record. Only cruises use openHoursOnly.
+    if (spot.openHoursOnly && !spot.methods.includes('road-cruise')) {
+      problems.push('openHoursOnly is for cruise roads behind a gate; walks get the closing-time warning from their access record');
     }
     const backup = spot.openHoursOnly?.backupSpotId;
     if (backup) {

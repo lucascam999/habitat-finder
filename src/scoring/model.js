@@ -146,8 +146,9 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
   const targets = new Map();
   for (const zone of spot.zones) {
     for (const t of zone.targets) {
-      // Open-hours-only spots (gate or park shuts around dark) are scored on the
-      // dusk group alone, so they never rank for the night.
+      // Cruise roads behind a gate that locks around dark are scored on the
+      // dusk group alone, so they never rank for the night. Walks are scored
+      // as normal (Lucas, 22 Dec).
       if (spot.openHoursOnly && t.group !== 'dusk') continue;
       const key = `${t.group}:${t.speciesId}`;
       const prev = targets.get(key);
