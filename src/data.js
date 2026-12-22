@@ -5,9 +5,10 @@
 // never allowed to blank a whole tab.
 
 import { validate } from './validate.js';
+import { recordProblems } from './recce-core.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {
@@ -143,7 +144,15 @@ export function checkCrossRules(data) {
     return false;
   });
 
-  return { data: { ...data, spots, routes }, issues };
+  // Recce notes (Lucas's own, unconfirmed) belong to a spot and sit near it.
+  const spotById = new Map(spots.map((s) => [s.id, s]));
+  const recce = (data.recce || []).filter((r) => {
+    const problems = recordProblems(r, spotById.get(r.spotId));
+    for (const message of problems) issues.push({ dataset: 'recce', id: r.id, path: '$', message });
+    return problems.length === 0;
+  });
+
+  return { data: { ...data, spots, routes, recce }, issues };
 }
 
 /**
