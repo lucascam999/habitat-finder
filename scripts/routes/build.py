@@ -373,6 +373,53 @@ def best_habitat_end(g, start, budget, edge_value):
     best = max(score, key=lambda n: score[n])
     return best, score[best], dist[best]
 
+NEVER_WALK = {'MCCARRS CREEK'}  # no verge, 80 km/h: never a walk-in (project rule)
+
+def after_gate(spot, spots, access, extra=()):
+    """For a spot whose own parking is behind a gate that locks: the legal
+    parking outside the gate with the shortest real walk to the trackhead,
+    along mapped tracks and roads (never a never-walk road). The app draws it
+    as a second parking pin and a dotted walk-in line."""
+    if not spot['parking'].get('insideGate'): return None
+    acc = {a['id']: a for a in access}
+    target = (spot['parking']['lng'], spot['parking']['lat'])
+    cands, seen = [], set()
+    for s in spots.values():
+        pk = s['parking']
+        a = acc.get(s['accessId'])
+        if pk.get('insideGate') or s.get('openHoursOnly') or not a or not a['nightWalkInLegal']: continue
+        key = (round(pk['lat'], 4), round(pk['lng'], 4))
+        if key in seen: continue
+        if math.dist(m((pk['lng'], pk['lat'])), m(target)) > 7000: continue
+        seen.add(key); cands.append(pk)
+    # Hand-checked pull-offs from recipes.json, for this spot's access record.
+    for pk in extra:
+        if pk.get('accessId') == spot['accessId'] and math.dist(m((pk['lng'], pk['lat'])), m(target)) <= 7000: cands.append(pk)
+    best = None
+    for pk in cands:
+        a_ll = (pk['lng'], pk['lat'])
+        lo, hi = min(a_ll[0], target[0]) - 0.01, max(a_ll[0], target[0]) + 0.01
+        la, ha = min(a_ll[1], target[1]) - 0.01, max(a_ll[1], target[1]) + 0.01
+        bbox = [round(lo, 4), round(la, 4), round(hi, 4), round(ha, 4)]
+        roads = query(ROADS, bbox, '1=1', 'functionhierarchy,surface,operationalstatus,roadontype,roadnamebase,roadnametype', f"roads_{'_'.join(map(str, bbox))}.json")
+        feats = [f for f in roads['features'] if (f['properties'].get('roadnamebase') or '') not in NEVER_WALK]
+        g = build_graph(feats, {9, 8, 6, 7, 11, 2, 3, 4, 5})
+        g.walk = False  # plain shortest walk: the gate roads are the way in
+        s0, d0 = nearest(g, m(a_ll)); s1, d1 = nearest(g, m(target))
+        if d0 > 150 or d1 > 150: continue
+        try:
+            pts, _ = stitch(dijkstra(g, s0, s1))
+        except SystemExit:
+            continue
+        km = (LineString(pts).length + d0 + d1) / 1000
+        if best is None or km < best['lengthKm']:
+            path = [[round(ll(q)[1], 5), round(ll(q)[0], 5)] for q in [m(a_ll)] + pts + [m(target)]]
+            best = {'parking': {k: pk[k] for k in ('name', 'lat', 'lng', 'unconfirmed', 'note') if k in pk}, 'lengthKm': round(km, 1), 'path': path}
+            if pk.get('sources'): best['sources'] = pk['sources']
+    if best: print(f"{spot['id']}: after the gate, park at {best['parking']['name']}, walk {best['lengthKm']} km")
+    else: print(f"{spot['id']}: after the gate, no outside parking found within 7 km")
+    return best
+
 def main():
     recipes = json.load(open(RECIPES))
     spots = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data/spots.json')))['spots']}
@@ -606,7 +653,10 @@ def main():
             sources.append({'url': ROADS, 'title': 'NSW Spatial Services, NSW Transport Theme: Road Segment (paths, fire trails, roads). CC BY.', 'checked': TODAY})
         sources.append({'url': WATER, 'title': 'NSW Spatial Services, Water Theme: watercourses and waterfalls (creek crossing and creekside stops). CC BY.', 'checked': TODAY})
         sources.append({'url': CONTOURS, 'title': 'NSW Spatial Services, Elevation and Depth Theme: 2 m contours (climb and descent). CC BY.', 'checked': TODAY})
-        out.append({'id': r['spotId'], 'options': options, 'sources': sources})
+        rec = {'id': r['spotId'], 'options': options, 'sources': sources}
+        ag = after_gate(spot, spots, access, recipes.get('outsideParking', []))
+        if ag: rec['afterGate'] = ag
+        out.append(rec)
     for sid, why in recipes.get('notMapped', {}).items():
         out.append({'id': sid, 'options': [], 'notMapped': why, 'sources': [
             {'url': ROADS, 'title': 'NSW Spatial Services, NSW Transport Theme: Road Segment (checked, track not mapped). CC BY.', 'checked': TODAY}]})
