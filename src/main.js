@@ -12,7 +12,7 @@ import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { localDate } from './scoring/live.js';
-import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote } from './spot-detail.js';
+import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { cruiseRoads } from './cruise.js';
@@ -200,7 +200,14 @@ function quickRow(spot, view, km, site, focus, score) {
   }
   return el('summary', { class: 'q-row q-pills' },
     el('span', { class: 'q-top' }, name, pct),
-    el('span', { class: 'q-groups' }, ...groups));
+    el('span', { class: 'q-groups' }, ...groups),
+    ...(spot.parking?.insideGate ? [gateLine(spot)] : []));
+}
+
+/** On the list itself: this walk's parking is behind a gate that locks. */
+function gateLine(spot) {
+  const out = outsideParking(spot, appData?.spots);
+  return el('span', { class: 'q-gate', 'data-inside-gate': '' }, `Parking is inside the gate. After it locks${out ? `, walk in at least ${out.km} km each way` : ', park outside and walk in'}.`);
 }
 
 function siteWorking(site, km, species) {
@@ -584,6 +591,7 @@ function openSpot(id, optionId, fit = true) {
     route,
     access: appData.access.find((a) => a.id === spot.accessId),
     closure: closures.get(id),
+    outside: outsideParking(spot, appData.spots),
     alertsChecked,
     sightings: (appData.sightings || []).find((f) => f.id === id) || null,
     sightingsChecked,

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, gateClock, sydneyDst } from '../../src/spot-detail.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, gateClock, sydneyDst } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -168,4 +168,33 @@ test('gate warning: vehicle gate vs whole park, right time for the season', () =
   assert.equal(gateWarning(walk, { closure: 'none', hours: { daylightSaving: null, standard: null } }, summer), null);
   const only = gateWarning({ ...cruise, openHoursOnly: { reason: 'vehicle-gate', outByMinutes: 15 } }, gate, summer);
   assert.match(only.text, /be out by 8:15pm/);
+});
+
+test('parking behind a gate: the note says the car must be out and gives the parking outside', () => {
+  const hours = { daylightSaving: { open: '06:00', close: '20:30' }, standard: { open: '06:00', close: '18:00' } };
+  const gate = { closure: 'vehicle-gate', hours };
+  const base = { accessId: 'made-up-gate', methods: ['trail'], route: { kind: 'walking-track' } };
+  const inside = { ...base, id: 'in', parking: { name: 'Inner', lat: -33.6, lng: 151.2, insideGate: true } };
+  const near = { ...base, id: 'near', parking: { name: 'Outer', lat: -33.63, lng: 151.2 } };
+  const far = { ...base, id: 'far', parking: { name: 'Far', lat: -33.7, lng: 151.2 } };
+  const other = { ...base, id: 'other', accessId: 'another', parking: { name: 'Wrong park', lat: -33.601, lng: 151.2 } };
+  const out = outsideParking(inside, [inside, far, near, other]);
+  assert.equal(out.parking.name, 'Outer');
+  assert.equal(out.km, 3.3);
+  assert.equal(outsideParking(near, [inside, near]), null);
+  const g = gateWarning(inside, gate, new Date('2027-01-10T08:00:00Z'), out);
+  assert.equal(g.level, 'note');
+  assert.match(g.text, /car must be out before 8:30pm/);
+  assert.match(g.text, /park at Outer and walk in, at least 3\.3 km each way/);
+});
+
+test('every spot whose parking is described as inside a gate carries the insideGate field', () => {
+  const spots = data.spots;
+  for (const s of spots) {
+    const text = `${s.parking.name}. ${s.parking.note || ''}`;
+    if (!s.openHoursOnly && /inside the (\w+ ){0,3}gate/i.test(text)) {
+      assert.equal(s.parking.insideGate, true, `${s.id}: parking.insideGate missing`);
+      assert.ok(outsideParking(s, spots), `${s.id}: no parking outside the gate in the data`);
+    }
+  }
 });

@@ -363,3 +363,12 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(0);
   await expect(page.locator('#tab-tonight .q-pct.go-2, #tab-tonight .q-pct.go-3, #tab-tonight .q-pct.go-4')).toHaveCount(0);
 });
+
+test('audit: a walk with parking inside the West Head gate says so and links the outside parking @site', async ({ page }) => {
+  await page.goto('/index.html#spot=salvation-loop-trail-west-head');
+  const gate = page.locator('#tab-spot .gate-warn');
+  await expect(gate).toContainText('car must be out before');
+  await expect(gate).toContainText('Duckholes picnic area car park');
+  await expect(gate.locator('[data-outside-parking]')).toHaveAttribute('href', /-33\.6636/);
+  await page.waitForLoadState('networkidle');
+});

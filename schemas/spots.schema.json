@@ -130,6 +130,10 @@
             "lng": {
               "$ref": "#/$defs/lng"
             },
+            "insideGate": {
+              "type": "boolean",
+              "description": "True when this parking is behind a gate that locks: the car must be out before it does, and a walk after dark starts from outside."
+            },
             "note": {
               "type": "string"
             }
