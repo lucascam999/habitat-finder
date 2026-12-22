@@ -6,6 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
@@ -309,7 +310,23 @@ function gateBackup(ctx) {
   return b;
 }
 
-export function gateWarning(spot, access, now = new Date()) {
+/**
+ * For a walk whose own parking is behind a gate that locks: the nearest
+ * parking outside it (another spot under the same access record), with the
+ * straight-line km to walk back in. Null when the parking is outside.
+ */
+export function outsideParking(spot, spots = []) {
+  if (!spot.parking?.insideGate) return null;
+  let best = null;
+  for (const s of spots) {
+    if (s.accessId !== spot.accessId || s.parking.insideGate || s.openHoursOnly) continue;
+    const km = kmBetween(s.parking, spot.parking);
+    if (!best || km < best.km) best = { parking: s.parking, km: Math.round(km * 10) / 10 };
+  }
+  return best;
+}
+
+export function gateWarning(spot, access, now = new Date(), outside = null) {
   if (!access || access.closure === 'none') return null;
   const dst = sydneyDst(now);
   const h = access.hours?.[dst ? 'daylightSaving' : 'standard'];
@@ -335,7 +352,9 @@ export function gateWarning(spot, access, now = new Date()) {
       return {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
-        text: `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
+        text: spot.parking?.insideGate
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, at least ${outside.km} km each way` : ', from parking outside the gate'}.`
+          : `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
     return {
@@ -400,10 +419,11 @@ export function renderSpotDetail(root, ctx) {
 
   const parts = [head];
   if (scoreView?.vetoed) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `Tonight's forecast trips a safety limit, so this spot scores 0. On its best night: ${scoreView.bestPct}% chance of any find.`)));
-  const gate = gateWarning(spot, access, ctx.now || new Date());
+  const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
     el('div', {}, gate.text),
+    ctx.outside ? el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate') : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   if (closed) parts.push(closed);

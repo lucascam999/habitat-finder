@@ -77,3 +77,5 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 /* Thumb-sized taps for the controls used in the dark (audit, 22 Dec 2026). */
 .chip.unseen-chip, .plan-chips button, .q-sort, #place-btn { min-height: 40px; }
 .sc-more > summary, .show-all > summary { padding-top: 10px; padding-bottom: 10px; }
+.q-gate { display: block; margin-top: 6px; font-size: 0.76rem; color: var(--warn); }
+.gate-warn a[data-outside-parking] { display: inline-block; padding: 10px 0 4px; color: var(--accent); font-weight: 600; }
