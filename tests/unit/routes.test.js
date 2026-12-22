@@ -182,9 +182,15 @@ test('parking behind a gate: the note says the car must be out and gives the par
   assert.equal(out.parking.name, 'Outer');
   assert.equal(out.km, 3.3);
   assert.equal(outsideParking(near, [inside, near]), null);
+  // A built walk in (the dotted line) wins over the straight line.
+  const walked = outsideParking(inside, [inside, near], { afterGate: { parking: { name: 'Built', lat: 1, lng: 2 }, lengthKm: 5.3, path: [[1, 2], [3, 4]] } });
+  assert.equal(walked.km, 5.3);
+  assert.equal(walked.walked, true);
+  assert.equal(walked.unconfirmed, false);
   const g = gateWarning(inside, gate, new Date('2027-01-10T08:00:00Z'), out);
   assert.equal(g.level, 'note');
   assert.match(g.text, /car must be out before 8:30pm/);
+  assert.match(gateWarning(inside, gate, new Date('2027-01-10T08:00:00Z'), walked).text, /park at Built and walk in, 5\.3 km each way along the dotted line/);
   assert.match(g.text, /park at Outer and walk in, at least 3\.3 km each way/);
 });
 

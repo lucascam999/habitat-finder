@@ -234,6 +234,61 @@
           "type": "string",
           "minLength": 1,
           "description": "Why the spot has no drawn route yet. Required when options is empty."
+        },
+        "afterGate": {
+          "type": "object",
+          "required": [
+            "parking",
+            "lengthKm",
+            "path"
+          ],
+          "additionalProperties": false,
+          "description": "Only for a spot whose own parking is behind a gate that locks: the legal parking outside the gate with the shortest walk to the trackhead along mapped tracks and roads. Drawn as a second parking pin and a dotted line.",
+          "properties": {
+            "parking": {
+              "type": "object",
+              "required": [
+                "name",
+                "lat",
+                "lng"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lat": {
+                  "type": "number"
+                },
+                "lng": {
+                  "type": "number"
+                },
+                "unconfirmed": {
+                  "type": "boolean",
+                  "description": "Found on aerial imagery or a first-hand report, not in an official source: check signs."
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "lengthKm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "path": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/latlng"
+              }
+            },
+            "sources": {
+              "$ref": "#/$defs/sources"
+            }
+          }
         }
       }
     }

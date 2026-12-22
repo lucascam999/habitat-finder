@@ -301,6 +301,13 @@ export function gateClock(t) {
  * locks tonight (daylight saving or standard time), and whether only the
  * vehicle gate shuts or the whole park closes. Null when nothing closes.
  */
+/** Zoom the map out to the dotted walk in from the parking outside the gate. */
+function afterGateButton(ctx) {
+  const b = el('button', { type: 'button', class: 'linkish gate-show', 'data-show-after-gate': '' }, 'Show the walk in on the map');
+  b.addEventListener('click', () => ctx.onShowAfterGate());
+  return b;
+}
+
 /** Link under the gate warning to a nearby spot that stays legal after close. */
 function gateBackup(ctx) {
   if (!ctx.backupSpot) return null;
@@ -315,8 +322,10 @@ function gateBackup(ctx) {
  * parking outside it (another spot under the same access record), with the
  * straight-line km to walk back in. Null when the parking is outside.
  */
-export function outsideParking(spot, spots = []) {
+export function outsideParking(spot, spots = [], route = null) {
   if (!spot.parking?.insideGate) return null;
+  // Built route: the real walk along mapped tracks and roads (the dotted line on the map).
+  if (route?.afterGate) return { parking: route.afterGate.parking, km: route.afterGate.lengthKm, walked: true, unconfirmed: !!route.afterGate.parking.unconfirmed, note: route.afterGate.parking.note };
   let best = null;
   for (const s of spots) {
     if (s.accessId !== spot.accessId || s.parking.insideGate || s.openHoursOnly) continue;
@@ -353,7 +362,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, at least ${outside.km} km each way` : ', from parking outside the gate'}.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line` : `at least ${outside.km} km each way`}${outside.unconfirmed ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
           : `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
@@ -423,7 +432,9 @@ export function renderSpotDetail(root, ctx) {
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
     el('div', {}, gate.text),
-    ctx.outside ? el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate') : null,
+    ctx.outside ? el('div', { class: 'gate-links' },
+      ctx.outside.walked && ctx.onShowAfterGate ? afterGateButton(ctx) : null,
+      el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate')) : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   if (closed) parts.push(closed);
