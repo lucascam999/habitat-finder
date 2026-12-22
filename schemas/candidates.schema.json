@@ -1,7 +1,7 @@
 {
   "$id": "candidates",
   "title": "Unverified candidate spot",
-  "description": "A possible spot that has passed automated checks only: public land (NPWS Estate layer or mapped public bushland), not in a park closed at night (access records), and iNaturalist sightings counted. Nobody has checked the track, parking or hazards yet. Shown on the map marked Unverified, never ranked with verified spots. A candidate becomes a spot only after the full spot method.",
+  "description": "A possible spot that has passed automated checks only: public land (NPWS Estate layer or mapped public bushland), opening hours noted (a park that closes at night no longer rules a walk out), and iNaturalist sightings counted. Nobody has checked the track, parking or hazards yet. Shown on the map marked Unverified, never ranked with verified spots. A candidate becomes a spot only after the full spot method.",
   "file": { "key": "candidates" },
   "$defs": {
     "record": {
@@ -28,7 +28,7 @@
           "required": ["kind", "source"],
           "additionalProperties": false,
           "properties": {
-            "kind": { "enum": ["npws-open-at-night", "public-bushland", "public-road"] },
+            "kind": { "enum": ["npws-open-at-night", "npws-closes-at-night", "npws-hours-unknown", "public-bushland", "public-road"] },
             "park": { "type": "string", "minLength": 1 },
             "accessId": { "$ref": "#/$defs/id" },
             "source": { "$ref": "#/$defs/source" }
@@ -45,6 +45,7 @@
             "source": { "$ref": "#/$defs/source" }
           }
         },
+        "hoursNote": { "description": "Disclaimer when a park on the way closes at night or its hours are not recorded (Lucas, 22 Dec: closing hours never rule out a walk with physical access).", "type": "string", "minLength": 1 },
         "roadGate": {
           "description": "Cruise candidates: whether a gate locks the road at night. The finder writes unconfirmed; a check sets none or gated (gated roads are usable only while the gate is open).",
           "type": "object",

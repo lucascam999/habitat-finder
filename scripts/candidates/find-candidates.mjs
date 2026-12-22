@@ -127,13 +127,26 @@ const onBushland = (pt) => bushland.some((f) => inGeometry(pt, f.geometry));
 const access = read('data/access.json').access;
 const cruiseParks = new Set(access.filter((a) => a.npwsPark && a.roadCruiseLegal).map((a) => a.npwsPark));
 const openParks = new Map(access.filter((a) => a.npwsPark && a.closure === 'none' && a.nightWalkInLegal).map((a) => [a.npwsPark, a.id]));
+// Lucas, 22 Dec: closing hours never rule out a walk if there is physical
+// access. Walks in parks that close (or whose hours are not recorded yet) are
+// kept with a disclaimer; only private land drops a track.
+const accessOfPark = (park) => access.find((a) => a.npwsPark === park && a.closure !== 'vehicle-gate') || access.find((a) => a.npwsPark === park) || null;
+function hoursNote(park) {
+  const a = accessOfPark(park);
+  if (!a) return `${park}: opening hours not recorded yet. Check the NPWS page before going.`;
+  if (a.closure === 'none') return null;
+  const h = a.hours || {};
+  const t = (x) => x?.close ? x.close : '?';
+  if (a.closure === 'vehicle-gate') return `${park}: a vehicle gate locks at ${t(h.daylightSaving)} in daylight saving (${t(h.standard)} otherwise). Walking in is legal; park outside the gate.`;
+  return `${park} closes at ${t(h.daylightSaving)} in daylight saving (${t(h.standard)} otherwise). NPWS treats entering after close as an offence.`;
+}
 const spots = read('data/spots.json').spots;
 const candFile = read('data/candidates.json');
 const taken = [...spots.map((s) => s.location), ...candFile.candidates.map((c) => c.location)];
 const rejectRe = new RegExp(cfg.rejectNames.join('|'), 'i');
 const noRecord = new Map(); // parks with no access record yet: a job for a person or the AI sweep
 const spotRoutes = new Set(spots.map((s) => (s.route?.name || '').toLowerCase()));
-const excluded = (pt) => cfg.excludeAreas.find((a) => pt.lat >= a.south && pt.lat <= a.north && pt.lng >= a.west && pt.lng <= a.east);
+const excluded = (pt, kind) => cfg.excludeAreas.find((a) => (!a.appliesTo || a.appliesTo === kind) && pt.lat >= a.south && pt.lat <= a.north && pt.lng >= a.west && pt.lng <= a.east);
 
 console.log(`Scanning ${inner} to ${outer} km from ${cfg.home.name}`);
 const cells = ringCells(cfg.home, inner, outer, cfg.cellKm);
@@ -146,7 +159,7 @@ for (const [i, c] of (doTracks ? cells : []).entries()) {
 const trails = groupTrails(segs).filter((t) => t.lengthM >= cfg.minTrailM);
 console.log(`${trails.length} named tracks of ${cfg.minTrailM} m or more`);
 
-const stats = { tracks: trails.length, outOfRing: 0, rejected: 0, excluded: 0, covered: 0, lowHabitat: 0, closedOrPrivate: 0, noTrailhead: 0, kept: 0 };
+const stats = { tracks: trails.length, outOfRing: 0, rejected: 0, excluded: 0, covered: 0, lowHabitat: 0, privateLand: 0, noTrailhead: 0, kept: 0, keptClosesAtNight: 0, keptHoursUnknown: 0 };
 const found = [];
 for (const t of trails) {
   const samples = samplePaths(t.paths, 200);
@@ -155,7 +168,7 @@ for (const t of trails) {
   if (d < inner || d > outer) { stats.outOfRing++; continue; }
   if (rejectRe.test(t.name)) { stats.rejected++; continue; }
   if ([...spotRoutes].some((r) => r.includes(t.name.toLowerCase()))) { stats.covered++; continue; }
-  if (excluded(mid)) { stats.excluded++; continue; }
+  if (excluded(mid, 'walks')) { stats.excluded++; continue; }
   if (taken.some((p) => km(p, mid) < cfg.minKmApart)) { stats.covered++; continue; }
   const zones = samples.map(zoneAt);
   const mix = habitatMix(zones);
@@ -163,20 +176,17 @@ for (const t of trails) {
   const habOk = known.length === 0 ? true : known.filter((z) => z !== 'none').length / known.length >= cfg.minHabitat;
   if (!habOk) { stats.lowHabitat++; continue; }
   const parks = await estatesOn(t.paths);
-  const shut = parks.filter((p) => !openParks.has(p));
-  if (shut.length) {
-    stats.closedOrPrivate++;
-    for (const p of shut) if (!access.some((a) => a.npwsPark === p)) noRecord.set(p, (noRecord.get(p) || 0) + 1);
-    continue;
-  }
+  for (const p of parks) if (!access.some((a) => a.npwsPark === p)) noRecord.set(p, (noRecord.get(p) || 0) + 1);
+  const notes = [...new Set(parks.map(hoursNote).filter(Boolean))];
   const park = await estateAt(mid);
   let tenure;
   if (park) {
-    if (!openParks.has(park)) { stats.closedOrPrivate++; continue; }
-    tenure = { kind: 'npws-open-at-night', park, accessId: openParks.get(park), source: { url: ESTATE.replace(/\/query$/, ''), title: `NPWS Estate layer: ${park}`, checked: today } };
+    const acc = accessOfPark(park);
+    const kind = openParks.has(park) ? 'npws-open-at-night' : acc ? 'npws-closes-at-night' : 'npws-hours-unknown';
+    tenure = { kind, park, ...(acc ? { accessId: acc.id } : {}), source: { url: ESTATE.replace(/\/query$/, ''), title: `NPWS Estate layer: ${park}`, checked: today } };
   } else if (onBushland(mid)) {
     tenure = { kind: 'public-bushland', source: { url: 'https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json', title: 'Mapped public bushland (data/habitat/bushland.json)', checked: today } };
-  } else { stats.closedOrPrivate++; continue; }
+  } else { stats.privateLand++; continue; }
   let trailhead = null;
   for (const e of looseEnds(t.paths).slice(0, 4)) {
     const road = await roadNear(e);
@@ -187,7 +197,7 @@ for (const t of trails) {
   const inward = samples.filter((p) => { const k = km(p, trailhead.at); return k > 0.2 && k < 0.45; })[0];
   if (inward) {
     const p2 = await estateAt(inward);
-    if (!(p2 && openParks.has(p2)) && !onBushland(inward)) { stats.closedOrPrivate++; continue; }
+    if (!p2 && !onBushland(inward)) { stats.privateLand++; continue; }
   }
   const allTime = await inatCount(mid);
   const last90Days = await inatCount(mid, { d1: since });
@@ -201,6 +211,7 @@ for (const t of trails) {
     location,
     distanceKm: Math.round(d * 10) / 10,
     tenure,
+    ...(notes.length ? { hoursNote: notes.join(' ') } : {}),
     sightings: {
       radiusKm: 1, allTime, last90Days,
       source: { url: `https://www.inaturalist.org/observations?lat=${location.lat}&lng=${location.lng}&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research`, title: 'iNaturalist: research-grade herp records within 1 km', checked: today }
@@ -209,7 +220,7 @@ for (const t of trails) {
     habitatMix: mix,
     checks: [
       `${titleCase(t.type || 'track')} in the NSW road network (${t.fh === 8 ? 'fire trail' : 'path'}), ${(t.lengthM / 1000).toFixed(1)} km`,
-      tenure.kind === 'public-bushland' ? 'On mapped public bushland' : `In ${tenure.park}, open at night per its access record`,
+      tenure.kind === 'public-bushland' ? 'On mapped public bushland' : tenure.kind === 'npws-open-at-night' ? `In ${tenure.park}, open at night per its access record` : `In ${tenure.park}. Hours: ${notes.join(' ')}`,
       `Starts within 120 m of a public road (${trailhead.road})`,
       `Habitat along the track: ${Object.entries(mix).map(([z, p]) => `${z} ${p}%`).join(', ')}`,
       'Not checked by a person: access, parking, hours, hazards and cultural sites still to verify'
@@ -220,6 +231,8 @@ for (const t of trails) {
   };
   found.push(rec);
   stats.kept++;
+  if (tenure.kind === 'npws-closes-at-night') stats.keptClosesAtNight++;
+  if (tenure.kind === 'npws-hours-unknown') stats.keptHoursUnknown++;
   console.log(`  + ${rec.score} ${name} (${rec.distanceKm} km, ${allTime}/${last90Days})`);
 }
 
@@ -247,7 +260,7 @@ for (const r of roads) {
   const mid = middle(sides.map((s) => s.centre));
   const d = km(cfg.home, mid);
   if (d < inner || d > outer) { rstats.outOfRing++; continue; }
-  if (excluded(mid) || rejectRe.test(r.name)) { rstats.excluded++; continue; }
+  if (excluded(mid, 'roads') || rejectRe.test(r.name)) { rstats.excluded++; continue; }
   if (cruiseTaken.some((p) => km(p, mid) < cfg.minKmApart) || [...spotRoutes].some((n) => n.includes(r.name.toLowerCase()))) { rstats.covered++; continue; }
   const both = sides.map((s) => GOOD.has(zoneAt(s.left)) && GOOD.has(zoneAt(s.right)));
   const bothSidesPct = Math.round((both.filter(Boolean).length / both.length) * 100);
@@ -297,11 +310,29 @@ const picked = [
   ...pickSpread(found.filter((c) => c.method === 'cruise'), cruiseTaken, cfg.minKmApart, cfg.maxNewPerRun)
 ];
 console.log(JSON.stringify(stats), `picked ${picked.length}`);
+// Gap check: cells of bush in the ring with no spot or candidate within
+// gapKm get flagged, so big areas of bush are never quietly skipped.
+const gapKm = cfg.gapKm ?? 2.5;
+const have = [...spots.map((x) => x.location), ...candFile.candidates.map((c) => c.location), ...picked.map((c) => c.location)];
+const gaps = [];
+for (const c of cells) {
+  let n = 0;
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+    const pt = { lat: c.south + ((i + 0.5) / 5) * (c.north - c.south), lng: c.west + ((j + 0.5) / 5) * (c.east - c.west) };
+    if (onBushland(pt) || GOOD.has(zoneAt(pt))) n++;
+  }
+  if (n < 13) continue; // at least half the cell is bush
+  const centre = { lat: (c.south + c.north) / 2, lng: (c.west + c.east) / 2 };
+  const near = Math.min(...have.map((p) => km(p, centre)));
+  if (near > gapKm) gaps.push({ lat: Math.round(centre.lat * 1000) / 1000, lng: Math.round(centre.lng * 1000) / 1000, bushPct: n * 4, nearestKm: Math.round(near * 10) / 10 });
+}
+gaps.sort((x, y) => y.nearestKm - x.nearestKm);
+if (gaps.length) console.log(`Bush gaps with nothing within ${gapKm} km: ${gaps.length}`, JSON.stringify(gaps.slice(0, 10)));
 if (noRecord.size) console.log('NPWS parks with no access record (add one to use them):', JSON.stringify(Object.fromEntries(noRecord)));
 if (dry) process.exit(0);
 const ids = new Set(candFile.candidates.map((c) => c.id));
 candFile.candidates.push(...picked.filter((c) => !ids.has(c.id)));
 writeFileSync(new URL('data/candidates.json', ROOT), JSON.stringify(candFile, null, 1) + '\n');
 state.scannedKm = Math.max(state.scannedKm, outer);
-state.runs.push({ date: today, ringKm: [inner, outer], ...stats, roads: rstats, picked: picked.length, parksNeedingAccessRecords: Object.fromEntries(noRecord) });
+state.runs.push({ date: today, ringKm: [inner, outer], ...stats, roads: rstats, picked: picked.length, parksNeedingAccessRecords: Object.fromEntries(noRecord), bushGaps: gaps });
 writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');

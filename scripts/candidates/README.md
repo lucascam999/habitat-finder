@@ -10,10 +10,24 @@ Tonight, until a person or the AI sweep checks them with the full spot method.
 
 Every named fire trail and path (NSW Transport Theme, functionhierarchy 8 and
 9). Kept when it is 600 m or longer, at least 35% of points along it fall in a
-good habitat zone, it crosses no NPWS park that is closed at night or has no
-access record, its middle is on an always-open park or mapped public bushland,
+good habitat zone, its middle is in an NPWS park or on mapped public bushland,
 the land about 300 m in from the trailhead is public too, and it starts within
 120 m of a public road.
+
+Closing hours never rule a walk out (Lucas, 22 Dec: "as long as there's
+physical access"). A walk in a park that closes at night gets tenure kind
+`npws-closes-at-night` and an `hoursNote` disclaimer with the closing times
+and closure type; a park with no access record yet gets `npws-hours-unknown`.
+Private land, cultural sites (config `rejectNames`) and safety closures stay
+out. Run stats count `privateLand` separately, plus `keptClosesAtNight` and
+`keptHoursUnknown`.
+
+## Bush gaps
+
+Each run also flags 4 km cells in the ring that are at least half bush
+(mapped bushland or a good habitat zone) with no spot or candidate within
+`gapKm` (2.5 km). They are listed in `state.json` under `bushGaps`, furthest
+from anything first, as places for the next sweep to look.
 
 ## Cruise roads
 
