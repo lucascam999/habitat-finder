@@ -1,0 +1,39 @@
+// Small marks left of a name (Lucas, 22 Dec): a green star on saved spots
+// and a target symbol on target species, wherever they appear in a list.
+// Colours come from the theme variables (see .mk-* in styles.css).
+import { loadSaved } from './saved.js';
+import { loadTargets } from './targets.js';
+
+const TARGET_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="3.4"/><circle cx="8" cy="8" r="0.9" class="dot"/></svg>';
+
+/** Target symbol as an element (also used inside buttons). */
+export function targetIcon() {
+  const i = document.createElement('i');
+  i.className = 'mk-target-ic';
+  i.innerHTML = TARGET_SVG;
+  return i;
+}
+
+/** Green star when this spot is saved, else null. */
+export function savedMark(spotId, saved = loadSaved()) {
+  if (!saved.includes(spotId)) return null;
+  const s = document.createElement('span');
+  s.className = 'mk mk-saved';
+  s.title = 'Saved spot';
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Saved');
+  s.textContent = '\u2605';
+  return s;
+}
+
+/** Target symbol when this species is a target, else null. */
+export function targetMark(speciesId, targets = loadTargets()) {
+  if (!targets.includes(speciesId)) return null;
+  const s = document.createElement('span');
+  s.className = 'mk mk-target';
+  s.title = 'Target species';
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Target');
+  s.append(targetIcon());
+  return s;
+}
