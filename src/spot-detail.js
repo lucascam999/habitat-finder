@@ -325,21 +325,22 @@ export function gateWarning(spot, access, now = new Date()) {
   if (only) {
     const [ch, cm] = h.close.split(':').map(Number);
     const t = ch * 60 + cm - (only.outByMinutes || 0);
-    outBy = ` This spot only works while it is open: be out by ${gateClock(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`)}.${only.note ? ` ${only.note}` : ''}`;
+    outBy = ` This spot only works while it is open: be out by ${gateClock(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`)}.`;
   }
   if (!cruise) {
+    const otherClose = other && other.close !== h.close ? ` In ${dst ? 'standard time' : 'daylight saving'} it is ${gateClock(other.close)}.` : '';
     // Walks never drop out at closing time (Lucas, 22 Dec): a smaller yellow note.
     if (access.closure === 'vehicle-gate') {
       return {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
-        text: `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherLine} Walking in is legal: after that, park outside the gate.`
+        text: `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
     return {
       kind: 'whole-park', level: 'note',
       title: `Park closes at ${gateClock(h.close)}`,
-      text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} NPWS says entering after close is an offence.`
+      text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherClose} NPWS says entering after close is an offence.`
     };
   }
   if (access.closure === 'vehicle-gate') {
