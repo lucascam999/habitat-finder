@@ -161,3 +161,7 @@ Lucas's targets each got a check against Sydney iNaturalist records (evidence `i
 | Diamond Python, Broad-headed Snake | Unchanged: python is most of the group curve; Broad-headed has 22 timed records, consistent with the group | Webb & Shine 1998 |
 
 Check (in-sample, so not proof): on the best third of nights by the species' own curve, records were 1.5 to 3 times those on the worst third, against 1 to 1.3 for the group curve for Golden-crowned and Giant Burrowing Frog.
+
+### Local species guilds (23 Dec 2026)
+
+The 15 night species most recorded at Lucas's spots were checked the same way (log: `docs/research/species-research-log.md`). Four got their own curves: Common Eastern Froglet (cool nights count for more; Lemckert 2001), Eastern Dwarf Tree Frog (heavy rain adds nothing), Broad-tailed Gecko (cool, humid, after rain) and Eastern Stone Gecko (warm and dry; few records, judgement call). The rest matched their existing group or guild curves.
