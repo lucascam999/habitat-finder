@@ -1,0 +1,173 @@
+// Same conditions, same answer (Lucas, 22 Dec). The real spots and data, a
+// made-up forecast, and a network that is slow, out of order or failing:
+// every load must give identical scores, order and colours, and a failure
+// must never be scored as a good night or as zero records.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkAll } from '../../src/data.js';
+import { createScorer } from '../../src/scores.js';
+import { siteGo, goFor } from '../../src/scoring/go.js';
+import { batchUrl, gridKey, splitBatch } from '../../src/scoring/forecast.js';
+import { loadFiles, loadSchemas } from './helpers.js';
+
+const { data } = checkAll(loadFiles('data'), loadSchemas());
+const DATE = '2026-12-23';
+const NOW = Date.parse('2026-12-23T08:00:00Z'); // 7pm Sydney
+
+// A made-up but varied forecast for one grid point (deterministic per point).
+function fakePlace(key) {
+  let h = 0;
+  for (const c of key) h = (h * 31 + c.charCodeAt(0)) % 9973;
+  const r = (i) => ((Math.sin(h + i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  const time = [];
+  const days = [];
+  const t0 = Date.parse(`${DATE}T00:00:00Z`) - 10 * 86400000;
+  for (let d = 0; d < 17; d++) {
+    const day = new Date(t0 + d * 86400000).toISOString().slice(0, 10);
+    days.push(day);
+    for (let hr = 0; hr < 24; hr++) time.push(`${day}T${String(hr).padStart(2, '0')}:00`);
+  }
+  const n = time.length;
+  const hourly = {
+    time,
+    temperature_2m: time.map((_, i) => 14 + 10 * r(i)),
+    relative_humidity_2m: time.map((_, i) => 55 + 40 * r(i + 1)),
+    precipitation: time.map((_, i) => (r(i + 2) > 0.85 ? 3 * r(i + 3) : 0)),
+    wind_speed_10m: time.map((_, i) => 20 * r(i + 4)),
+    wind_gusts_10m: time.map((_, i) => 38 * r(i + 5)),
+    cloud_cover: time.map((_, i) => 100 * r(i + 6)),
+    weather_code: time.map(() => 1)
+  };
+  assert.equal(hourly.temperature_2m.length, n);
+  return { utc_offset_seconds: 39600, hourly, daily: { time: days, temperature_2m_min: days.map((_, i) => 12 + 6 * r(i + 7)), sunset: days.map((d) => `${d}T20:05`) } };
+}
+
+const memStorage = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+const okJson = (body) => ({ ok: true, json: async () => body });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// A network with random delays; fail: 'forecast' | 'records' | null.
+function network(seed, fail = null) {
+  let s = seed;
+  const rand = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const calls = [];
+  const fetcher = async (url) => {
+    calls.push(url);
+    await wait(Math.floor(rand() * 15));
+    if (url.includes('open-meteo')) {
+      if (fail === 'forecast') throw new Error('offline');
+      const u = new URL(url);
+      const lat = u.searchParams.get('latitude').split(',');
+      const lng = u.searchParams.get('longitude').split(',');
+      return okJson(lat.map((a, i) => fakePlace(`${a},${lng[i]}`)));
+    }
+    if (fail === 'records') return { ok: false, json: async () => null };
+    return okJson({ results: [], total_results: 0 });
+  };
+  return { fetcher, calls };
+}
+
+async function load(seed, opts = {}) {
+  const net = network(seed, opts.fail);
+  const scorer = createScorer(data, { date: DATE, fetcher: net.fetcher, storage: opts.storage ?? memStorage(), now: () => opts.now ?? NOW });
+  // Ask in a random order, as the map and Tonight do.
+  const order = [...data.spots].sort((a, b) => ((a.id.length * seed) % 7) - ((b.id.length * seed) % 7));
+  await Promise.all([scorer.scoreAll(order.slice(0, 10)), scorer.whenAll(), scorer.scoreAll(order.slice(10))]);
+  const ids = data.spots.map((s) => s.id).filter((id) => scorer.rows.has(id));
+  const site = (id) => scorer.site(id);
+  const snap = ids.map((id) => {
+    const st = site(id);
+    const g = scorer.rows.get(id).score.groups;
+    return `${id} ${st.ten.toFixed(1)} ${siteGo(st).word} ${Object.keys(g).map((k) => `${k}:${(g[k].today * 100).toFixed(2)}:${goFor(g[k].today, { group: k, spotBest: g[k].bestDay }).word}`).join(',')}`;
+  });
+  const values = scorer.values(data.spots, { origin: null, time: 'night' });
+  const order2 = values ? [...values].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id) : null;
+  return { scorer, snap, order: order2, calls: net.calls };
+}
+
+test('one forecast request for every spot, on a stable grid', () => {
+  const keys = new Set(data.spots.map((s) => gridKey(s.location.lat, s.location.lng)));
+  const a = batchUrl(keys);
+  const b = batchUrl(new Set([...keys].reverse()));
+  assert.equal(a.url, b.url);
+  assert.ok(keys.size < data.spots.length);
+  assert.equal(splitBatch({ hourly: {} }, ['x']), null, 'malformed forecast is rejected, not scored');
+});
+
+test('every spot has stored records from the daily file', () => {
+  const ids = new Set(data['local-records'].map((r) => r.id));
+  const missing = data.spots.filter((s) => !ids.has(s.id)).map((s) => s.id);
+  assert.deepEqual(missing, []);
+});
+
+test('ten loads with slow, out of order requests give identical scores, order and colours', async () => {
+  const first = await load(1);
+  assert.equal(first.scorer.rows.size, data.spots.length, 'every spot scored');
+  assert.equal(first.calls.filter((u) => u.includes('open-meteo')).length, 1, 'one forecast request');
+  assert.equal(first.calls.filter((u) => u.includes('inaturalist')).length, 0, 'no live record lookups');
+  for (let seed = 2; seed <= 10; seed++) {
+    const again = await load(seed * 7919);
+    assert.deepEqual(again.snap, first.snap, `load ${seed}`);
+    assert.deepEqual(again.order, first.order, `order ${seed}`);
+  }
+});
+
+test('a failed forecast scores nothing (never a perfect night); a kept snapshot gives the same answer', async () => {
+  const storage = memStorage();
+  const good = await load(3, { storage });
+  const failed = await load(5, { fail: 'forecast' });
+  assert.equal(failed.scorer.rows.size, 0);
+  assert.equal(failed.scorer.unscored.size, data.spots.length);
+  assert.equal(failed.order, null, 'no ranking from nothing');
+  // Next load 90 minutes later: refresh fails, the kept snapshot is used and labelled.
+  const later = await load(9, { storage, fail: 'forecast', now: NOW + 90 * 60000 });
+  assert.deepEqual(later.snap, good.snap);
+  assert.equal(later.scorer.status().forecastStale, true);
+  // Opened again a few minutes later: no new request at all.
+  const soon = await load(11, { storage, now: NOW + 5 * 60000 });
+  assert.equal(soon.calls.filter((u) => u.includes('open-meteo')).length, 0);
+  assert.deepEqual(soon.snap, good.snap);
+});
+
+test('a spot with no stored records is looked up once; a failed lookup is not scored as zero', async () => {
+  const lean = { ...data, 'local-records': data['local-records'].filter((r) => r.id !== data.spots[0].id) };
+  const net = network(4, 'records');
+  const scorer = createScorer(lean, { date: DATE, fetcher: net.fetcher, storage: memStorage(), now: () => NOW });
+  await scorer.whenAll();
+  assert.equal(scorer.rows.has(data.spots[0].id), false);
+  assert.match(scorer.unscored.get(data.spots[0].id), /No sighting records/);
+  assert.equal(scorer.rows.size, data.spots.length - 1);
+});
+
+test('best spots are the true best of every matching spot, for each filter', async () => {
+  const { DEFAULT_FILTER, candidates, pickSpots, useSpecies } = await import('../../src/spot-filter.js');
+  useSpecies(data.species);
+  const { kmBetween } = await import('../../src/data.js');
+  const { scorer } = await load(13);
+  const taxon = new Map(data.species.map((s) => [s.id, s.taxon]));
+  const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
+  // Brute force: the value of one spot for a filter, worked out on its own.
+  const truth = (s, f) => {
+    const g = scorer.rows.get(s.id)?.score.groups;
+    if (!g) return 0;
+    if (f.speciesId) return anyOf(Object.values(g).flatMap((x) => x.species).filter((x) => x.speciesId === f.speciesId).map((x) => x.today));
+    if (f.time === 'dusk') return g.dusk?.today ?? 0;
+    if (f.group !== 'all') return anyOf(['frogs', 'snakes', 'geckos'].flatMap((k) => g[k]?.species ?? []).filter((x) => taxon.get(x.speciesId) === { snakes: 'snake', frogs: 'frog' }[f.group]).map((x) => x.today));
+    return scorer.site(s.id, kmBetween(f.origin, s.location)).value;
+  };
+  const filters = [
+    {}, { top: 20 }, { radiusKm: 10 }, { radiusKm: 50 }, { mode: 'cruise' }, { effort: 'easy' }, { effort: 'hard' },
+    { group: 'snakes' }, { group: 'frogs' }, { time: 'dusk' }, { speciesId: 'golden-crowned-snake' }, { speciesId: 'giant-burrowing-frog' },
+    { speciesId: 'southern-death-adder', radiusKm: 50 }
+  ];
+  for (const extra of filters) {
+    const f = { ...DEFAULT_FILTER, ...extra };
+    const values = scorer.values(candidates(data.spots, f), f);
+    assert.ok(candidates(data.spots, f).length > 0, `spots match ${JSON.stringify(extra)}`);
+    assert.ok(values, `scored for ${JSON.stringify(extra)}`);
+    const shown = pickSpots(data.spots, f, (s) => values.get(s.id) ?? 0).map((p) => p.spot.id);
+    const all = candidates(data.spots, f).map((s) => ({ id: s.id, v: truth(s, f), km: kmBetween(f.origin, s.location) }))
+      .filter((x) => x.v > 0).sort((a, b) => b.v - a.v || a.km - b.km).slice(0, f.top).map((x) => x.id);
+    assert.deepEqual(shown, all, `filter ${JSON.stringify(extra)}`);
+  }
+});

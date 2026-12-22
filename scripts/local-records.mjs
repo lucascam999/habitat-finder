@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// Daily: research-grade iNaturalist herp records near every spot, stored in
+// data/local-records.json so every page load scores on the same records
+// (Lucas, 22 Dec: same conditions must give the same answer). Uses the app's
+// own URL builder and parser (src/scoring/local.js), so the numbers match what
+// the app used to fetch live.
+//
+// A failed lookup never becomes zero records: the spot keeps its last good
+// record (and its older asOf). The script fails only if no spot could be read.
+//
+//   NODE_USE_ENV_PROXY=1 node scripts/local-records.mjs [YYYY-MM-DD]
+
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { localUrls, parseLocal, since90 } from '../src/scoring/local.js';
+
+const OUT = new URL('../data/local-records.json', import.meta.url);
+const today = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+const spots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url))).spots;
+const species = JSON.parse(readFileSync(new URL('../data/species.json', import.meta.url))).species;
+const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT)) : { spots: [] };
+const oldById = new Map(old.spots.map((r) => [r.id, r]));
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(url) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-data/0.1' } });
+      if (res.ok) return await res.json();
+      console.warn(`HTTP ${res.status} ${url}`);
+    } catch (e) {
+      console.warn(`${e.message} ${url}`);
+    }
+    await wait(3000 * attempt);
+  }
+  return null;
+}
+
+const out = [];
+let fresh = 0;
+for (const spot of spots) {
+  const urls = localUrls(spot, since90(today));
+  const allTime = await get(urls.allTime); await wait(1100);
+  const recent = await get(urls.recent); await wait(1100);
+  const total = await get(urls.total); await wait(1100);
+  if (!allTime || !recent || !total) {
+    const prev = oldById.get(spot.id);
+    console.warn(`${spot.id}: lookup failed, ${prev ? `keeping ${prev.asOf}` : 'no earlier record (not scored until the next run)'}`);
+    if (prev) out.push(prev);
+    continue;
+  }
+  const { local, herpTotal } = parseLocal({ allTime, recent, total }, species);
+  out.push({
+    id: spot.id,
+    asOf: today,
+    radiusKm: spot.sightings?.radiusKm ?? 2,
+    herpTotal,
+    species: Object.entries(local).sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) => ({ id, allTime: c.allTime, last90: c.last90 })),
+    source: urls.allTime
+  });
+  fresh++;
+  console.log(`${spot.id}: ${herpTotal} herp records, ${Object.keys(local).length} listed species`);
+}
+if (!fresh) throw new Error('no spot could be read from iNaturalist');
+writeFileSync(OUT, `${JSON.stringify({ schemaVersion: 1, spots: out }, null, 2)}\n`);
+console.log(`${fresh} of ${spots.length} spots refreshed`);

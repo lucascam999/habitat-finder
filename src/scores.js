@@ -1,22 +1,28 @@
-// Live scores for the spots the map and Tonight need: tonight's weather and
-// local records, scored by src/scoring. Each spot is scored once per date and
-// page load, a few at a time. Display stays elsewhere: this only returns rows.
-import { scoreSpotLive, localDate, fetchInputs } from './scoring/live.js';
+// Scores for the spots the map and Tonight need, scored by src/scoring.
+// Same conditions give the same answer on every load (Lucas, 22 Dec):
+// - weather: one shared forecast snapshot for all spots (scoring/forecast.js),
+//   kept on the phone (scoring/forecast.js), labelled with its time;
+// - local records: data/local-records.json, built once a day by a GitHub
+//   Action; a spot missing from it is looked up live once;
+// - a spot with no forecast or no records is NOT scored (never scored as a
+//   perfect night or as zero records), and says why.
+// Display stays elsewhere: this only returns rows.
+import { localDate } from './scoring/live.js';
+import { nightInputs } from './scoring/weather.js';
+import { getSnapshot, gridKey } from './scoring/forecast.js';
+import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
-import { rankSpots } from './scoring/model.js';
+import { rankSpots, scoreSpot } from './scoring/model.js';
 import { siteScore } from './scoring/site.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
 const CONCURRENCY = 4;
 
-/** Wrap fetch so identical URLs share one request. */
-function sharedFetch(fetcher) {
-  const cache = new Map();
-  return (url, init) => {
-    if (!cache.has(url)) cache.set(url, fetcher(url, init).then((r) => r.json()).then((body) => body, () => null));
-    return cache.get(url).then((body) => ({ ok: body !== null, json: async () => body }));
-  };
+/** Local records from the daily file, as scoreSpot() wants them. */
+export function recordsFromFile(rec) {
+  if (!rec) return null;
+  return { local: Object.fromEntries(rec.species.map((x) => [x.id, { allTime: x.allTime, last90: x.last90 }])), herpTotal: rec.herpTotal, asOf: rec.asOf };
 }
 
 /**
@@ -25,7 +31,9 @@ function sharedFetch(fetcher) {
  */
 export function createScorer(data, opts = {}) {
   const date = opts.date || localDate();
-  const fetcher = sharedFetch(opts.fetcher || ((u, i) => fetch(u, i)));
+  const fetcher = opts.fetcher || ((u, i) => fetch(u, i));
+  const storage = 'storage' in opts ? opts.storage : globalThis.localStorage;
+  const now = opts.now || (() => Date.now());
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
   let calibration = null;
@@ -36,6 +44,45 @@ export function createScorer(data, opts = {}) {
   }
   const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
   const speciesById = new Map((data.species || []).map((s) => [s.id, s]));
+  const threatened = new Set((data.species || []).filter((s) => s.threatened).map((s) => s.id));
+  const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
+  const allSpots = data.spots || [];
+  const unscored = new Map(); // spot id -> reason it could not be scored
+
+  // One forecast snapshot for every spot, fetched once per scorer.
+  let snapshotP = null;
+  const snapshot = () => (snapshotP ??= getSnapshot({ places: allSpots.map((s) => s.location), fetcher, storage, now }));
+  let snap = null;
+
+  // Records: the daily file, else one live lookup; null when neither works.
+  const liveRecords = new Map();
+  function recordsFor(spot) {
+    const rec = fileRecords.get(spot.id);
+    if (rec) return Promise.resolve(recordsFromFile(rec));
+    if (!liveRecords.has(spot.id)) {
+      const urls = localUrls(spot, since90(date));
+      const get = (u) => fetcher(u).then((r) => (r.ok ? r.json() : null), () => null);
+      liveRecords.set(spot.id, Promise.all([get(urls.allTime), get(urls.recent), get(urls.total)]).then(([allTime, recent, total]) =>
+        (allTime && recent && total ? { ...parseLocal({ allTime, recent, total }, data.species || []), asOf: date } : null)));
+    }
+    return liveRecords.get(spot.id);
+  }
+
+  /** Score a spot on a date from the snapshot, or { reason } when it cannot be. */
+  async function scoreFor(spot, day) {
+    const [s, rec] = await Promise.all([snapshot(), recordsFor(spot)]);
+    snap = s;
+    if (!s) return { reason: 'No forecast: the weather service did not answer' };
+    if (!rec) return { reason: 'No sighting records for this spot yet' };
+    const om = s.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    const inputs = {};
+    try {
+      for (const gm of groupModels.values()) inputs[gm.id] = nightInputs(om, day, gm.window, spot.location);
+    } catch {
+      return { reason: `No forecast for ${day}` };
+    }
+    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened }) };
+  }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [] });
 
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
@@ -50,7 +97,11 @@ export function createScorer(data, opts = {}) {
   let drop = new Set(); // species left out (Unseen only: the life list)
   // Each shown score carries where its night sits among past nights (go colours).
   const shown = (row) => { const score = drop.size ? excludeSpecies(row.score, drop) : row.score; return { ...row, score: { ...score, night: nightOf(score) } }; };
+  const resolved = () => allSpots.every((s) => rows.has(s.id) || unscored.has(s.id));
+  // Night verdict and spot tables use every spot, and only once all are
+  // scored, so colours never depend on which spots happened to load first.
   const refresh = () => {
+    if (!resolved()) return;
     setCurrentNight([...rows.values()].map((r) => r.score.night));
     // Spot tables: each spot's best-night potential, for the spot half of a colour.
     const t = { site: [], groups: {}, species: {} };
@@ -73,19 +124,26 @@ export function createScorer(data, opts = {}) {
     refresh();
   }
 
+  // Score every spot up front (one shared forecast, records from a file, so
+  // this is quick) so comparisons always cover the same set.
+  const whenAll = () => scoreAll(allSpots);
+
   function scoreOne(spot) {
     if (rows.has(spot.id)) return Promise.resolve(rows.get(spot.id));
+    if (unscored.has(spot.id)) return Promise.resolve(null);
     if (!pending.has(spot.id)) {
-      pending.set(spot.id, scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher })
-        .then((score) => {
-          raw.set(spot.id, { spot, score });
-          const row = shown({ spot, score });
+      pending.set(spot.id, scoreFor(spot, date)
+        .then((r) => {
+          if (!r.score) { unscored.set(spot.id, r.reason); refresh(); return null; }
+          raw.set(spot.id, { spot, score: r.score });
+          const row = shown({ spot, score: r.score });
           rows.set(spot.id, row);
           refresh();
           return row;
         })
         .catch((err) => {
           console.warn('[habitat-finder] score failed', spot.id, err);
+          unscored.set(spot.id, 'Scoring failed');
           return null;
         })
         .finally(() => pending.delete(spot.id)));
@@ -112,7 +170,9 @@ export function createScorer(data, opts = {}) {
    * Returns null until every given spot has a score.
    */
   function values(spots, filter) {
-    if (!spots.every((s) => rows.has(s.id))) return null;
+    if (!resolved() || !spots.every((s) => rows.has(s.id) || unscored.has(s.id))) return null;
+    if (spots.length && !spots.some((s) => rows.has(s.id))) return null;
+    spots = spots.filter((s) => rows.has(s.id));
     const taxon = { snakes: 'snake', frogs: 'frog' }[filter.group];
     if (taxon && !filter.speciesId) {
       // Snakes or Frogs only: chance of any of that taxon's species in tonight's (or dusk's) groups.
@@ -152,8 +212,8 @@ export function createScorer(data, opts = {}) {
     const key = `${spot.id}|${day}`;
     if (weekRows.has(key)) return Promise.resolve(weekRows.get(key));
     if (!weekPending.has(key)) {
-      weekPending.set(key, scoreSpotLive({ spot, data, groupModels, profiles, date: day, recordsDate: date, calibration, fetcher })
-        .then((score) => { weekRaw.set(key, { spot, date: day, score }); const row = shown({ spot, date: day, score }); weekRows.set(key, row); return row; })
+      weekPending.set(key, scoreFor(spot, day)
+        .then((r) => { if (!r.score) return null; const score = r.score; weekRaw.set(key, { spot, date: day, score }); const row = shown({ spot, date: day, score }); weekRows.set(key, row); return row; })
         .catch((err) => { console.warn('[habitat-finder] planner score failed', spot.id, day, err); return null; })
         .finally(() => weekPending.delete(key)));
     }
@@ -173,10 +233,13 @@ export function createScorer(data, opts = {}) {
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
     if (spots[0]) {
+      const s = await snapshot();
+      const om = s?.byKey[gridKey(spots[0].location.lat, spots[0].location.lng)];
       for (const d of dates) {
         if (weatherByDate.has(d)) continue;
-        const inputs = await fetchInputs({ lat: spots[0].location.lat, lng: spots[0].location.lng, date: d, groupModels, fetcher });
-        weatherByDate.set(d, inputs?.frogs || null);
+        let w = null;
+        try { w = om ? nightInputs(om, d, groupModels.get('frogs').window, spots[0].location) : null; } catch { w = null; }
+        weatherByDate.set(d, w);
       }
     }
     return out;
@@ -187,5 +250,8 @@ export function createScorer(data, opts = {}) {
     return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km }), night: row.score.night };
   }
 
-  return { date, rows, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
+  /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
+  const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
+
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
 }

@@ -17,6 +17,7 @@ import { DEFAULT_FILTER, candidates } from '../src/spot-filter.js';
 import { kmBetween } from '../src/data.js';
 import { closuresFor } from '../src/closures.js';
 import { alertIssue, strictFetcher } from '../src/great-night.js';
+import { recordsFromFile } from '../src/scores.js';
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
@@ -27,6 +28,8 @@ const date = arg('--date', localDate());
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const data = { species: read('species').species, spots: read('spots').spots };
+// Same stored records as the app, so the alert and the app agree.
+const fileRecords = new Map(read('local-records').spots.map((r) => [r.id, recordsFromFile(r)]));
 const groupModels = new Map(read('scoring-model').groups.map((g) => [g.id, g]));
 const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]));
 const calibration = calibrate(trialsFromLogs(read('walk-logs').logs));
@@ -47,7 +50,7 @@ const rows = [];
 for (const spot of pool.values()) {
   try {
     const { run: fetcher, state } = strictFetcher();
-    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher });
+    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null });
     if (state.failed) throw new Error(state.failed);
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
     const site = siteScore(score, { spot, speciesById, profiles, km });

@@ -1,0 +1,78 @@
+// One forecast snapshot for every spot (Lucas, 22 Dec: same conditions must
+// give the same answer on every refresh). A single Open-Meteo request covers
+// all spots at once, on a 0.05 degree grid (about 5 km; the forecast models
+// themselves resolve about 2 to 11 km, so finer points add requests, not
+// detail). The snapshot is kept on the phone, so opening the app again within
+// 10 minutes scores on exactly the same numbers with no request at all; after
+// that a reload fetches once more, and scores change only if the forecast
+// did. If the refresh fails, the last good snapshot (up to 12 hours old) is
+// used and labelled with its time. With no snapshot at all, spots are not scored: missing
+// weather is never treated as a good night.
+
+import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
+
+export const GRID = 0.05;
+export const MAX_AGE_MIN = 10;
+const KEY = 'hf.forecast.v1';
+
+/** Grid key for a place. */
+export function gridKey(lat, lng) {
+  const r = (x) => (Math.round(x / GRID) * GRID).toFixed(2);
+  return `${r(lat)},${r(lng)}`;
+}
+
+/** One Open-Meteo URL for many grid points (sorted, so the URL is stable). */
+export function batchUrl(keys, timezone = 'Australia/Sydney', pastDays = 10) {
+  const pts = [...keys].sort().map((k) => k.split(','));
+  const p = new URLSearchParams({
+    latitude: pts.map((x) => x[0]).join(','),
+    longitude: pts.map((x) => x[1]).join(','),
+    hourly: OPEN_METEO_HOURLY.join(','),
+    daily: OPEN_METEO_DAILY.join(','),
+    timezone,
+    past_days: String(pastDays),
+    forecast_days: '7',
+    wind_speed_unit: 'kmh'
+  });
+  return { url: `https://api.open-meteo.com/v1/forecast?${p}`, keys: pts.map((x) => x.join(',')) };
+}
+
+const valid = (om) => Boolean(om?.hourly?.time?.length && om?.daily?.time?.length);
+
+/** Split a batch response into grid key -> single-place response (null if malformed). */
+export function splitBatch(body, keys) {
+  const list = Array.isArray(body) ? body : [body];
+  if (list.length !== keys.length || !list.every(valid)) return null;
+  return Object.fromEntries(keys.map((k, i) => [k, list[i]]));
+}
+
+function readStore(storage) {
+  try { return JSON.parse(storage?.getItem(KEY) ?? 'null'); } catch { return null; }
+}
+function writeStore(storage, snap) {
+  try { storage?.setItem(KEY, JSON.stringify(snap)); } catch { /* full or private mode: keep it in memory */ }
+}
+
+/**
+ * The forecast snapshot for these places.
+ * @returns {Promise<{ asOf: string, stale: boolean, byKey: Record<string, object> } | null>}
+ */
+export async function getSnapshot({ places, fetcher = fetch, storage = globalThis.localStorage, now = () => Date.now(), timezone = 'Australia/Sydney' }) {
+  const need = new Set(places.map((p) => gridKey(p.lat, p.lng)));
+  const kept = readStore(storage);
+  const covers = (s) => s && [...need].every((k) => s.byKey?.[k]);
+  if (covers(kept) && now() - Date.parse(kept.asOf) < MAX_AGE_MIN * 60000) return { ...kept, stale: false };
+  const { url, keys } = batchUrl(need, timezone);
+  let fresh = null;
+  try {
+    const res = await fetcher(url);
+    if (res.ok) {
+      const byKey = splitBatch(await res.json(), keys);
+      if (byKey) fresh = { asOf: new Date(now()).toISOString(), byKey };
+    }
+  } catch { /* fall back below */ }
+  if (fresh) { writeStore(storage, fresh); return { ...fresh, stale: false }; }
+  // Refresh failed: the last good snapshot, if it covers these places and is from the last 12 hours.
+  if (covers(kept) && now() - Date.parse(kept.asOf) < 12 * 3600000) return { ...kept, stale: true };
+  return null;
+}

@@ -122,6 +122,14 @@ function goMeter(p, who) {
   return el('span', { class: `go-meter go-${g.level}`, title: `${g.word}: ${g.why}` }, el('i', { style: `width: ${Math.max(4, Math.round(g.fill * 100))}%` }));
 }
 const goClass = (p, who) => `go-${goFor(p, who).level}`;
+/** "Forecast as of" line: when the shared forecast and the records were fetched. */
+function asOfLine() {
+  const st = scorer.status();
+  const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
+  const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
+  const text = t ? `Forecast as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}. Scores only change when these do.` : 'No forecast loaded.';
+  return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text);
+}
 /** Tonight as a night, before any spot: overall and per group. */
 function nightVerdict() {
   const all = nightGo();
@@ -240,7 +248,7 @@ function drawTonight() {
     ? new Map(spots.map((s) => [s.id, Math.round(kmBetween(currentFilter.origin || HOME, s.location) * 10) / 10]))
     : new Map(picked.map((p) => [p.spot.id, p.km]));
   if (savedIds && scorer) {
-    const missing = spots.filter((s) => !scorer.rows.has(s.id));
+    const missing = spots.filter((s) => !scorer.rows.has(s.id) && !scorer.unscored.has(s.id));
     if (missing.length) scorer.scoreAll(missing).then(() => { if (tonightSavedOnly) drawTonight(); }, () => {});
   }
   const open = root.querySelector('details.q-item[open]')?.dataset.scoreId;
@@ -248,8 +256,15 @@ function drawTonight() {
   const rows = spots.map((spot) => {
     const row = scorer?.rows.get(spot.id);
     const km = kmById.get(spot.id) ?? null;
-    return row ? { spot, km, score: row.score, site: scorer.site(spot.id, km) } : { spot, km };
+    return row ? { spot, km, score: row.score, site: scorer.site(spot.id, km) } : { spot, km, why: scorer?.unscored.get(spot.id) };
   });
+  // Same conditions, same answer (Lucas, 22 Dec): no list, verdict or colours
+  // until every spot being compared is scored.
+  const loading = scorer && (!scorer.resolved() || rankingText.startsWith('working'));
+  if (loading) {
+    root.replaceChildren(el('h2', {}, 'Tonight'), el('div', { class: 'meta', 'data-tonight-loading': '' }, "Working out tonight's chances for every spot..."));
+    return;
+  }
   const scoredRows = rows.filter((r) => r.score);
   scoredRows.sort((a, b) => sortValue(tonightSort, b) - sortValue(tonightSort, a) || b.site.value - a.site.value);
   for (const r of [...scoredRows, ...rows.filter((x) => !x.score)]) {
@@ -260,7 +275,7 @@ function drawTonight() {
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {
-      list.append(el('li', { class: 'row', 'data-spot-id': spot.id }, el('div', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name), el('div', { class: 'meta' }, `${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
+      list.append(el('li', { class: 'row', 'data-spot-id': spot.id, 'data-unscored': '' }, el('div', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name), el('div', { class: 'meta' }, `Not scored tonight: ${r.why || 'no forecast'}. ${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
     }
   }
   const scored = scoredRows.length;
@@ -286,11 +301,12 @@ function drawTonight() {
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS tonight`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
-  const note = !scorer ? 'Live chances load on the real data only.' : scored < spots.length ? "Working out tonight's chances..." : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
+  const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores tonight: the forecast could not be loaded. Spots below are ranked on habitat only.' : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
   const t = tonightSearchBox(data, root);
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
+    ...(scorer ? [asOfLine()] : []),
     ...(scored ? [nightVerdict(), goLegend()] : []),
     el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, savedChip(), ...keepChips())),
     t.wrap,
@@ -605,7 +621,7 @@ function cruiseLoopCard(data) {
     (s) => {
       if (!scorer) return 1; // fixtures: no live scores, habitat only
       const row = scorer.rows.get(s.id);
-      if (!row) missing.push(s);
+      if (!row && !scorer.unscored.has(s.id)) missing.push(s);
       return row ? scorer.site(s.id, kmBetween(origin, s.location)).value : 0;
     },
     (t) => targetFits(t, 'night'));
@@ -1286,7 +1302,7 @@ async function start() {
       },
       onPicked: (list, f, ranking) => {
         picked = list;
-        rankingText = ranking === 'tonight' ? "ranked on tonight's chances" : scorer ? "ranked on habitat while tonight's chances load" : 'ranked on habitat';
+        rankingText = ranking === 'tonight' ? "ranked on tonight's chances" : ranking === 'loading' ? "working out tonight's chances" : scorer ? 'ranked on habitat: no forecast to score tonight' : 'ranked on habitat';
         currentFilter = f;
         const place = document.getElementById('place-btn');
         if (place) place.textContent = placeLabel(f);

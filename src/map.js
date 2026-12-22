@@ -459,10 +459,14 @@ export function mountMap(el, options = {}) {
     const cands = candidates(spots, filter);
     const values = scorer.values(cands, filter);
     if (!values) {
+      // Not every candidate is scored yet: show no ranking rather than a
+      // different one (Lucas, 22 Dec). If none could be scored (no forecast),
+      // fall back to habitat and say so.
       const f = filter;
-      scorer.scoreAll(cands).then(() => { if (f === filter) drawSpots(); });
-      ranking = 'habitat';
-      return pickSpots(spots, filter);
+      if (scorer.resolved()) { ranking = 'habitat'; return pickSpots(spots, filter); }
+      scorer.whenAll().then(() => { if (f === filter) drawSpots(); });
+      ranking = 'loading';
+      return [];
     }
     ranking = 'tonight';
     return pickSpots(spots, filter, (s) => values.get(s.id) ?? 0);

@@ -1,0 +1,33 @@
+{
+  "$id": "local-records",
+  "title": "Local records",
+  "description": "Research-grade iNaturalist herp records near each spot (its sightings radius, default 2 km): per species all time and in the 90 days before asOf, plus all herp records (the search effort behind a blank). Built once a day by scripts/local-records.mjs so every page load scores on the same records. A spot whose lookup failed keeps its last good record and its older asOf.",
+  "file": { "key": "spots" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "asOf", "radiusKm", "herpTotal", "species", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "radiusKm": { "type": "number", "minimum": 0.1, "maximum": 50 },
+        "herpTotal": { "type": "integer", "minimum": 0 },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "allTime", "last90"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "allTime": { "type": "integer", "minimum": 0 },
+              "last90": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "source": { "type": "string", "pattern": "^https://api\\.inaturalist\\.org/" }
+      }
+    }
+  }
+}
