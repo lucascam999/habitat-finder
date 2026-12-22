@@ -33,8 +33,8 @@ export function alertIssue({ date, threshold, great }, { owner, test = false }) 
       `[Open Habitat Finder](${APP_URL})`,
       'Potential, never a guarantee. Scores are estimates from the afternoon forecast. Check access and weather before you go.'
     ].join('\n\n'),
-    labels: ['great-night'],
-    assignees: [owner]
+    // The mention alone notifies the owner. Assigning them too sends a second email.
+    labels: ['great-night']
   };
 }
 

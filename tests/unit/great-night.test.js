@@ -12,7 +12,7 @@ test('no alert when nothing reaches the threshold', () => {
 test('alert names the best spot, notifies the owner and links the app', () => {
   const issue = alertIssue({ date: '2026-12-22', threshold: 8, great: [row, { ...row, id: 'b', name: 'B' }] }, { owner: 'someone' });
   assert.equal(issue.title, 'Great night tonight: Possum Gully Track 8.0/10 (Tue 22 Dec)');
-  assert.deepEqual(issue.assignees, ['someone']);
+  assert.equal(issue.assignees, undefined);
   assert.match(issue.body, /^@someone 2 spots score 8\/10 or better/);
   assert.match(issue.body, /#spot=possum-gully\)/);
   assert.match(issue.body, /never a guarantee/);
