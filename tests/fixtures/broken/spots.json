@@ -292,6 +292,11 @@
         "listening"
       ],
       "accessId": "test-closed-park",
+      "openHoursOnly": {
+        "reason": "park-closes",
+        "outByMinutes": 15,
+        "note": "Made-up: open-hours flag on a walk, which only cruises may carry."
+      },
       "zones": [
         {
           "name": "Creek line",

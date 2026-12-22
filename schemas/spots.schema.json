@@ -156,7 +156,7 @@
           "$ref": "#/$defs/id"
         },
         "openHoursOnly": {
-          "description": "The spot can only be used while its gate or park is open: be out by the access record's close time (access.hours, daylight saving and standard) minus outByMinutes. The app shows a red warning and never suggests the spot after close. vehicle-gate: a road gate locks; park-closes: the whole park closes.",
+          "description": "Cruise roads only: the road can only be driven while its gate is open: be out by the access record's close time (access.hours, daylight saving and standard) minus outByMinutes. The app shows a red warning and never suggests the spot after close. vehicle-gate: a road gate locks; park-closes: the whole park closes.",
           "type": "object",
           "required": ["reason", "outByMinutes", "note"],
           "additionalProperties": false,

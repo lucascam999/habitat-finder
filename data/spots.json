@@ -4882,12 +4882,6 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
-      "openHoursOnly": {
-        "reason": "vehicle-gate",
-        "outByMinutes": 15,
-        "backupSpotId": "west-head-rd-night-walk",
-        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
-      },
       "route": {
         "kind": "walking-track",
         "name": "America Bay walking track",
@@ -5025,12 +5019,6 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
-      "openHoursOnly": {
-        "reason": "vehicle-gate",
-        "outByMinutes": 15,
-        "backupSpotId": "west-head-rd-night-walk",
-        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
-      },
       "route": {
         "kind": "walking-track",
         "name": "Willunga Trig walking track",
@@ -5557,12 +5545,6 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
-      "openHoursOnly": {
-        "reason": "vehicle-gate",
-        "outByMinutes": 15,
-        "backupSpotId": "west-head-rd-night-walk",
-        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
-      },
       "route": {
         "kind": "walking-track",
         "name": "Topham walking track",
@@ -5724,12 +5706,6 @@
         "rock-wall"
       ],
       "accessId": "kcnp-west-head",
-      "openHoursOnly": {
-        "reason": "vehicle-gate",
-        "outByMinutes": 15,
-        "backupSpotId": "west-head-rd-night-walk",
-        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
-      },
       "route": {
         "kind": "walking-track",
         "name": "Bairne walking track",
@@ -5862,12 +5838,6 @@
         "listening"
       ],
       "accessId": "kcnp-west-head",
-      "openHoursOnly": {
-        "reason": "vehicle-gate",
-        "outByMinutes": 15,
-        "backupSpotId": "west-head-rd-night-walk",
-        "note": "Inside the West Head gate, which locks 8:30pm to 6am in daylight saving and 6pm to 6am otherwise. Usable only while the gate is open: car out through the gate by 8:15pm in daylight saving, 5:45pm otherwise."
-      },
       "route": {
         "kind": "walking-track",
         "name": "Waratah walking track",
@@ -6615,7 +6585,7 @@
     },
     {
       "id": "garigal-cascades-trail-dusk",
-      "name": "Cascades Trail to Middle Harbour Creek, day and dusk (Garigal)",
+      "name": "Cascades Trail to Middle Harbour Creek (Garigal)",
       "subareaId": "garigal-upper-middle-harbour",
       "location": {
         "lat": -33.728,
@@ -6634,11 +6604,6 @@
         "creek"
       ],
       "accessId": "garigal-np",
-      "openHoursOnly": {
-        "reason": "park-closes",
-        "outByMinutes": 15,
-        "note": "Garigal National Park closes at 8pm in daylight saving and 6pm otherwise, and entering after close is an offence. Day and dusk only: be back on the street by 7:45pm in daylight saving, 5:45pm otherwise. Never a night walk."
-      },
       "route": {
         "kind": "fire-trail",
         "name": "Cascades Trail",
@@ -6682,6 +6647,36 @@
               "speciesId": "eastern-water-skink",
               "group": "dusk",
               "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
             }
           ]
         },
@@ -6708,6 +6703,26 @@
               "speciesId": "yellow-faced-whipsnake",
               "group": "dusk",
               "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
             }
           ]
         }
@@ -6719,12 +6734,13 @@
         "surface": "Fire trail, medium difficulty (NPWS), down to the creek and back up"
       },
       "howTo": [
-        "Day or dusk only. Start from the oval end of Douglas St by late afternoon and be back on the street by 7:45pm in daylight saving (5:45pm otherwise). The park closes at 8pm (6pm).",
-        "Walk down the fire trail slowly in the late light for Lace Monitors, then sit at the creek pools for Water Dragons and Water Skinks on the rocks. Look, never touch or lift.",
-        "Giant Burrowing Frog is recorded in Garigal (reserve level only), but it is active well after dark, when the park is shut, so it is not a target here."
+        "Park on Douglas St and walk the fire trail down from the oval to Middle Harbour Creek, back the same way. Garigal National Park closes at 8pm in daylight saving (6pm otherwise) and NPWS treats entering after close as an offence: the app shows a closing-time warning.",
+        "Late light: scan the trail for Lace Monitors, then the creek rocks for Water Dragons and Water Skinks.",
+        "After dark: listen at the creek and soaks before using a torch. Lucas logged Striped Marsh Frog, Common Eastern Froglet, Red-crowned Toadlet and Leaf-green Tree Frog here on 14 Nov 2026. Threatened frogs (Red-crowned Toadlet, Giant Burrowing Frog) are at reserve level only: listen and look, never handle.",
+        "Look, never touch or lift. Check rock faces with a torch for Broad-tailed Geckos."
       ],
       "hazards": [
-        "Park closes at 8pm in daylight saving, 6pm otherwise: entering or staying after close is an offence",
+        "Park closes at 8pm in daylight saving, 6pm otherwise (NPWS)",
         "Limited mobile reception (NPWS)",
         "Creek rocks are slippery; creeks rise fast after rain"
       ],
@@ -6756,7 +6772,7 @@
     },
     {
       "id": "garigal-bungaroo-track-dusk",
-      "name": "Pipeline and Bungaroo tracks to Stepping Stones, day and dusk (Garigal)",
+      "name": "Pipeline and Bungaroo tracks to Stepping Stones (Garigal)",
       "subareaId": "garigal-upper-middle-harbour",
       "location": {
         "lat": -33.7445,
@@ -6775,11 +6791,6 @@
         "creek"
       ],
       "accessId": "garigal-np",
-      "openHoursOnly": {
-        "reason": "park-closes",
-        "outByMinutes": 15,
-        "note": "Garigal National Park closes at 8pm in daylight saving and 6pm otherwise, and entering after close is an offence. Day and dusk only: be back on the street by 7:45pm in daylight saving, 5:45pm otherwise. Never a night walk."
-      },
       "route": {
         "kind": "walking-track",
         "name": "Pipeline and Bungaroo tracks",
@@ -6828,6 +6839,31 @@
               "speciesId": "red-bellied-black-snake",
               "group": "dusk",
               "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tylers-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
             }
           ]
         },
@@ -6849,6 +6885,26 @@
               "speciesId": "yellow-faced-whipsnake",
               "group": "dusk",
               "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
             }
           ]
         }
@@ -6860,13 +6916,13 @@
         "surface": "Rough track with many obstacles, short steep hills and many steps (NPWS: 3.6 km return, grade 4)"
       },
       "howTo": [
-        "Day or dusk only. Leave Hunter Ave by late afternoon and be back on the street by 7:45pm in daylight saving (5:45pm otherwise). The park closes at 8pm (6pm). Allow 1 to 1.5 hours (NPWS).",
-        "Walk the Bungaroo Track slowly for Lace Monitors and Tree Snakes in the canopy, then scan the creek edge at the Stepping Stones for Water Dragons. Look, never touch or lift.",
+        "Park on Hunter Ave and take the Pipeline Track, then the Bungaroo Track down to the Stepping Stones on Middle Harbour Creek, back the same way. Allow 1 to 1.5 hours by day (NPWS), more at herping pace. Garigal National Park closes at 8pm in daylight saving (6pm otherwise) and NPWS treats entering after close as an offence: the app shows a closing-time warning.",
+        "Torch the forest slopes and rock faces for Broad-tailed Geckos, Brown Tree Snakes and Diamond Pythons; listen for frogs at the creek.",
         "Do not cross the Stepping Stones if they are under water (NPWS).",
-        "Giant Burrowing Frog is recorded in Garigal (reserve level only), but it is active well after dark, when the park is shut, so it is not a target here."
+        "Threatened frogs are at reserve level only. Look, never touch or lift."
       ],
       "hazards": [
-        "Park closes at 8pm in daylight saving, 6pm otherwise: entering or staying after close is an offence",
+        "Park closes at 8pm in daylight saving, 6pm otherwise (NPWS)",
         "Rough grade 4 track with many steps: slow going in fading light",
         "Middle Harbour Creek can be unsafe to cross after heavy rain (NPWS)",
         "Limited mobile reception (NPWS)"
