@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary } from '../../src/spot-detail.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, gateClock, sydneyDst } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -136,4 +136,29 @@ test('stopSummary counts stops by kind and skips notes', () => {
   assert.equal(stopSummary(stops), '1 creek crossing, 1 waterfall, 2 rock walls');
   assert.equal(stopSummary([{ kind: 'note' }]), '');
   assert.equal(stopSummary(undefined), '');
+});
+
+test('gate warning: vehicle gate vs whole park, right time for the season', () => {
+  const hours = { daylightSaving: { open: '06:00', close: '20:30' }, standard: { open: '06:00', close: '18:00' } };
+  const summer = new Date('2027-01-10T08:00:00Z');
+  const winter = new Date('2027-07-10T08:00:00Z');
+  assert.equal(sydneyDst(summer), true);
+  assert.equal(sydneyDst(winter), false);
+  assert.equal(gateClock('20:30'), '8:30pm');
+  assert.equal(gateClock('06:00'), '6am');
+  const cruise = { methods: ['road-cruise'], route: { kind: 'public-road' } };
+  const walk = { methods: ['trail'], route: { kind: 'walking-track' } };
+  const gate = { closure: 'vehicle-gate', hours, roadCruiseLegal: true };
+  const g = gateWarning(cruise, gate, summer);
+  assert.equal(g.kind, 'vehicle-gate');
+  assert.match(g.title, /8:30pm to 6am/);
+  assert.match(g.text, /standard time it is 6pm to 6am/);
+  assert.match(gateWarning(cruise, gate, winter).title, /6pm to 6am/);
+  assert.match(gateWarning(walk, gate, summer).text, /walking in stays legal/);
+  const park = gateWarning(walk, { closure: 'whole-park', hours, roadCruiseLegal: false }, summer);
+  assert.equal(park.kind, 'whole-park');
+  assert.match(park.text, /offence/);
+  assert.equal(gateWarning(walk, { closure: 'none', hours: { daylightSaving: null, standard: null } }, summer), null);
+  const only = gateWarning({ ...cruise, openHoursOnly: { reason: 'vehicle-gate', outByMinutes: 15 } }, gate, summer);
+  assert.match(only.text, /be out by 8:15pm/);
 });
