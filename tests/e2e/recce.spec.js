@@ -1,0 +1,123 @@
+import { test, expect } from '@playwright/test';
+
+const BLANK_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
+  testInfo.errors_ = errors;
+});
+test.afterEach(async ({}, testInfo) => { expect(testInfo.errors_, 'console and page errors').toEqual([]); });
+
+async function openSpot(page) {
+  await page.goto('/index.html?data=tests/fixtures/good#spot=test-gully-walk');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#tab-spot h2')).toHaveText('Test Gully Walk');
+}
+const store = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hf.recce.v1')));
+
+test('recce: add parking by crosshair, keep it over a reload, edit and remove it', async ({ page }) => {
+  await openSpot(page);
+  await expect(page.locator('.recce-card')).toHaveCount(0);
+  await page.locator('[data-recce-open]').click();
+  await expect(page.locator('.recce-panel')).toBeVisible();
+  await expect(page.locator('.dock')).toBeHidden();
+  const cross = await page.locator('.recce-cross').boundingBox();
+  await page.mouse.move(cross.x + 23, cross.y + 23);
+  await page.mouse.down();
+  await page.mouse.move(cross.x + 83, cross.y + 53, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+  await page.locator('[data-recce-name]').fill('Pull-off, 2 cars');
+  await page.locator('[data-recce-signs]').selectOption('none-seen');
+  const want = await page.evaluate(() => {
+    const r = document.querySelector('.recce-cross').getBoundingClientRect();
+    return window.__hfMap.map.containerPointToLatLng([r.x + r.width / 2, r.y + r.height / 2]);
+  });
+  await page.locator('[data-recce-save]').click();
+  const rec = (await store(page)).records[0];
+  // The saved place is what was under the crosshair, not the old parking pin.
+  expect(Math.abs(rec.lat - want.lat)).toBeLessThan(0.0001);
+  expect(Math.abs(rec.lng - want.lng)).toBeLessThan(0.0001);
+  expect(rec.lng).toBeLessThan(151.1);
+  expect(rec).toMatchObject({ kind: 'parking', signs: 'none-seen', via: 'map', spotId: 'test-gully-walk' });
+
+  await page.reload();
+  const card = page.locator('.recce-card');
+  await expect(card).toContainText('Added on a recce, not confirmed');
+  await expect(card).toContainText('Pull-off, 2 cars. No signs seen.');
+  await expect(card).toContainText('Only on this phone so far');
+  await expect(page.locator('#map .hf-recce-pin')).toHaveText('P?');
+  const href = await card.locator('[data-recce-send]').getAttribute('href');
+  expect(href).toContain('github.com/lucascam999/habitat-finder/issues/new');
+  expect(new URL(href).searchParams.get('body')).toContain('Pull-off, 2 cars');
+
+  // Edit: untouched, the place stays put.
+  await card.locator('[data-recce-edit]').click();
+  await page.locator('[data-recce-name]').fill('Edited');
+  await page.locator('[data-recce-save]').click();
+  const after = (await store(page)).records;
+  expect(after).toHaveLength(1);
+  expect(after[0].name).toBe('Edited');
+  expect(Math.abs(after[0].lat - rec.lat)).toBeLessThan(0.0001);
+
+  await card.locator('[data-recce-remove]').click();
+  await expect(page.locator('.recce-card')).toHaveCount(0);
+  await expect(page.locator('#map .hf-recce-pin')).toHaveCount(0);
+});
+
+test('recce: draw a road by points; an unsaved road survives closing', async ({ page }) => {
+  await openSpot(page);
+  await page.locator('[data-recce-open]').click();
+  await page.locator('.rc-types [data-kind="road"]').click();
+  await expect(page.locator('[data-recce-save]')).toBeDisabled();
+  await page.locator('[data-recce-point]').click();
+  await page.evaluate(() => window.__hfMap.map.panBy([80, 40], { animate: false }));
+  await page.locator('[data-recce-point]').click();
+  await page.locator('[data-recce-close]').click();
+  await page.locator('[data-recce-open]').click();
+  await expect(page.locator('.rc-msg')).toContainText('Picked up your unsaved road');
+  await page.locator('[data-recce-save]').click();
+  expect((await store(page)).records[0].path).toHaveLength(2);
+  await expect(page.locator('#map .hf-recce-road')).toHaveCount(1);
+  await expect(page.locator('.recce-card')).toContainText('Road: No description');
+});
+
+test('recce: record a drive and pin by GPS', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -33.7, longitude: 151.1, accuracy: 5 });
+  await openSpot(page);
+  await page.locator('[data-recce-open]').click();
+  await page.locator('[data-recce-gps]').click();
+  await expect(page.locator('.rc-msg')).toContainText('good to about 5 m');
+  await page.locator('.rc-types [data-kind="road"]').click();
+  await page.locator('[data-recce-record]').click();
+  for (let i = 1; i <= 4; i++) {
+    await context.setGeolocation({ latitude: -33.7 + i * 0.002, longitude: 151.1 + (i % 2) * 0.001, accuracy: 5 });
+    await page.waitForTimeout(250);
+  }
+  await expect(page.locator('.rc-msg')).toContainText(/Recording: 0\.\d km|Recording: 1/);
+  await page.locator('[data-recce-record]').click();
+  await page.locator('[data-recce-save]').click();
+  const rec = (await store(page)).records[0];
+  expect(rec.via).toBe('gps');
+  expect(rec.path.length).toBeGreaterThan(2);
+});
+
+test('recce: a note naming a threatened species stays on the phone', async ({ page }) => {
+  const file = await (await page.request.get('/tests/fixtures/good/species.json')).json();
+  const sp = file.species[0];
+  sp.threatened = true;
+  await page.route('**/tests/fixtures/good/species.json*', (route) => route.fulfill({ json: file }));
+  await openSpot(page);
+  await page.locator('[data-recce-open]').click();
+  await page.locator('.rc-types [data-kind="note"]').click();
+  await page.locator('[data-recce-name]').fill(`${sp.commonName} here`);
+  await page.locator('[data-recce-save]').click();
+  await expect(page.locator('[data-recce-blocked]')).toBeVisible();
+  await expect(page.locator('[data-recce-send]')).toHaveCount(0);
+});

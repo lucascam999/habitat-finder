@@ -16,6 +16,7 @@ import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChance
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { cruiseRoads } from './cruise.js';
+import { createRecce } from './recce-ui.js';
 import { cruiseCard, showLoop } from './cruise-ui.js';
 import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
@@ -571,6 +572,7 @@ async function drawPlanner() {
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
 let appData = null;
 let openSpotId = null;
+let recce = null;
 let spotReturnTab = 'tonight';
 const spotRoutes = new Map();
 
@@ -612,12 +614,15 @@ function openSpot(id, optionId, fit = true) {
     onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
     isSaved: loadSaved().includes(id),
     onToggleSave: () => { toggleSaved(id); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
-    onShare: () => shareSpot(spot)
+    onShare: () => shareSpot(spot),
+    recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
+    onRecce: recce && mapCtl ? () => recce.start(mapCtl.map, spot) : null
   });
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
   mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
+  if (mapCtl) recce?.draw(mapCtl.map, id);
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
 }
 
@@ -663,6 +668,7 @@ function showSharePreview({ text, blob }) {
 function leaveSpot() {
   openSpotId = null;
   document.getElementById('zone-toast')?.remove();
+  recce?.clear();
   mapCtl?.clearSite();
   if (location.hash.startsWith('#spot=')) history.pushState(null, '', location.pathname + location.search);
 }
@@ -1379,6 +1385,11 @@ async function start() {
 
   appData = data;
   for (const r of data.routes || []) spotRoutes.set(r.id, r);
+  recce = createRecce({
+    live: data.recce || [],
+    species: data.species,
+    onChange: (id) => { if (openSpotId === id) openSpot(id, document.getElementById('tab-spot').dataset.route || undefined, false); }
+  });
   for (const name of VIEWS) {
     if (!RENDERERS[name]) continue;
     const root = document.getElementById(`tab-${name}`);
@@ -1421,7 +1432,7 @@ async function start() {
         drawSummary(f);
         drawTonight();
         // A spot opened from a link before scoring finished gets its score now.
-        if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score')) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
+        if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
       },

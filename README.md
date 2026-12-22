@@ -26,6 +26,10 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
    - a target sits in the wrong animal group,
    - its park bans night walk-ins and the spot is not a road cruise.
 
+## Recce notes
+
+Parking, roads, gates and notes Lucas adds from the app (`src/recce-ui.js`) are saved on his phone, then sent as a GitHub issue. `.github/workflows/recce.yml` checks issues by the repository owner and writes them to `data/recce.json`. They are never confirmed: they show apart from checked data and change no access rule, gate time or score.
+
 ## Running it
 
 ```sh
