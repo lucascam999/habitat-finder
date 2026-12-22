@@ -37,9 +37,14 @@ for something a cruiser needs:
    and 4 stay in, because the best park roads (Bobbin Head Rd, Ku-ring-gai
    Chase Rd, McCarrs Creek Rd) are class 3; local roads (5 to 7) get a small
    bonus for being quieter.
-5. **Legal at night.** The road must not run inside a park whose gates shut
-   (config `excludeAreas`, and parks closed at night per their access
-   records). Public through-roads are fine.
+5. **Legal at night.** The road may run through a park only if that park's
+   access record allows road cruising (`roadCruiseLegal`), which covers public
+   through-roads in parks that close at night (Lucas, 22 Dec: being in a
+   national park is fine as long as no gate locks the road). Known gated
+   stretches are in config `excludeAreas`. Every road is written with
+   `roadGate.status` "unconfirmed": a person checks whether a gate locks it.
+   A gated road becomes a spot only with `openHoursOnly`, usable while the gate
+   is open, never suggested after it locks.
 6. **Records as support only.** iNaturalist counts near the middle add up to 2
    points, scaled down when habitat is poor, so a busy suburb cannot outrank
    bush.

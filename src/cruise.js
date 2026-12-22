@@ -46,6 +46,8 @@ export function cruiseRoads(spots, routeOf, accessOf, valueOf, isNightTarget) {
     // A road behind a vehicle gate locks before the 8 to 11pm window (West
     // Head Rd, 8:30pm in daylight saving): leave it to the dusk group.
     .filter((s) => accessOf(s)?.closure !== 'vehicle-gate')
+    // Open-hours-only spots and gated roads are never suggested for the night.
+    .filter((s) => !s.openHoursOnly && s.roadGate?.status !== 'gated')
     .filter((s) => s.zones.some((z) => z.targets.some(isNightTarget)))
     .map((s) => ({ spot: s, option: cruiseOption(routeOf(s)), value: valueOf(s) }))
     .filter((r) => r.option && r.value > 0)

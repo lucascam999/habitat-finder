@@ -125,6 +125,7 @@ function zoneAt(pt) {
 const bushland = read('data/habitat/bushland.json').features;
 const onBushland = (pt) => bushland.some((f) => inGeometry(pt, f.geometry));
 const access = read('data/access.json').access;
+const cruiseParks = new Set(access.filter((a) => a.npwsPark && a.roadCruiseLegal).map((a) => a.npwsPark));
 const openParks = new Map(access.filter((a) => a.npwsPark && a.closure === 'none' && a.nightWalkInLegal).map((a) => [a.npwsPark, a.id]));
 const spots = read('data/spots.json').spots;
 const candFile = read('data/candidates.json');
@@ -256,7 +257,7 @@ for (const r of roads) {
   const sideZones = sides.flatMap((s) => [zoneAt(s.left), zoneAt(s.right)]);
   const wetPct = Math.round((sideZones.filter((z) => WET.has(z)).length / sideZones.length) * 100);
   const parks = await estatesOn(r.paths);
-  if (parks.some((p) => !openParks.has(p))) { rstats.closedPark++; continue; }
+  if (parks.some((p) => !cruiseParks.has(p))) { rstats.closedPark++; continue; }
   const allTime = await inatCount(mid);
   const last90Days = await inatCount(mid, { d1: since });
   const roadName = titleCase(`${r.name} ${r.type || ''}`.trim());
@@ -267,7 +268,7 @@ for (const r of roads) {
     tier: 'unverified',
     location,
     distanceKm: Math.round(d * 10) / 10,
-    tenure: { kind: 'public-road', ...(parks[0] ? { park: parks[0], accessId: openParks.get(parks[0]) } : {}), source: { url: TRANSPORT.replace(/\/query$/, ''), title: `NSW Transport Theme: ${roadName}, a public road`, checked: today } },
+    tenure: { kind: 'public-road', ...(parks[0] ? { park: parks[0], accessId: access.find((a) => a.npwsPark === parks[0] && a.roadCruiseLegal)?.id } : {}), source: { url: TRANSPORT.replace(/\/query$/, ''), title: `NSW Transport Theme: ${roadName}, a public road`, checked: today } },
     sightings: {
       radiusKm: 1, allTime, last90Days,
       source: { url: `https://www.inaturalist.org/observations?lat=${location.lat}&lng=${location.lng}&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research`, title: 'iNaturalist: research-grade herp records within 1 km', checked: today }
@@ -278,12 +279,13 @@ for (const r of roads) {
       `Public road (NSW Transport Theme, ${r.fh >= 5 ? 'local road' : 'regional or park through-road'}), ${(r.lengthM / 1000).toFixed(1)} km`,
       `Bush on both sides at ${bothSidesPct}% of points, longest unbroken bush stretch ${longestKm} km`,
       `Creek, gully or soak zones beside the road: ${wetPct}%`,
-      parks.length ? `Runs through ${parks.join(', ')}, open at night per access records` : 'Runs through no NPWS park',
+      parks.length ? `Runs through ${parks.join(', ')}: public road open for cruising per access records (stay on the road at night)` : 'Runs through no NPWS park',
       'Not checked by a person: safe places to pull over, speed limit, gates and traffic still to verify'
     ],
     origin: { url: 'https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/README.md', title: 'Candidate finder (no AI): cruise road rules', checked: today },
     checked: today,
-    method: 'cruise'
+    method: 'cruise',
+    roadGate: { status: 'unconfirmed', note: 'Gate not checked yet: a road that locks at night is usable only while open.' }
   });
   rstats.kept++;
   console.log(`  + cruise ${found.at(-1).score} ${roadName} (${bothSidesPct}% both sides, ${longestKm} km, ${allTime}/${last90Days})`);

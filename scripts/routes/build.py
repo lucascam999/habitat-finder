@@ -386,6 +386,7 @@ def main():
     for t in zone_tiles:
         for f in json.load(open(os.path.join(ROOT, f'data/habitat/zones/{t}.json')))['features']:
             g = shape(f['geometry'])
+            if 'z' not in f['properties']: continue  # park-fill shapes with no zone
             all_zones.append((g, g.bounds, f['properties']['z']))
     out = []
     for r in recipes['routes']:
@@ -414,7 +415,8 @@ def main():
             if b[2] < lo or b[0] > hi or b[3] < la or b[1] > ha: continue
             zpolys.append((affinity.scale(g, xfact=KX, yfact=KY, origin=(0, 0)), z))
         ztree = STRtree([p for p, _ in zpolys])
-        # NPWS estate: a walk may not enter a park that is closed at night.
+        # NPWS estate: a walk may not enter a park that is closed at night,
+        # unless the spot is openHoursOnly (walked before the park closes).
         est = query(ESTATE, bbox, '1=1', 'NAME,NAME_SHORT,TYPE', f'estate_{key}.json')
         parks = []
         for f in est['features']:
@@ -449,7 +451,7 @@ def main():
                         for name, pg in parks:
                             if pg.contains(mid):
                                 rec = next((a for a in access if a['name'].lower().startswith(name.lower().replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
-                                if rec is None or not rec['nightWalkInLegal']: val = None
+                                if rec is None or not (rec['nightWalkInLegal'] or spot.get('openHoursOnly')): val = None
                                 break
                 ev_cache[k] = val
                 return val
@@ -517,7 +519,8 @@ def main():
                     rec = next((a for a in access if a['name'].lower().startswith(name.lower().replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
                     if rec is None:
                         raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
-                    legal = rec['nightWalkInLegal'] if o['mode'] == 'walk' else rec['roadCruiseLegal']
+                    # An openHoursOnly spot is walked only while the park is open (day or dusk).
+                    legal = (rec['nightWalkInLegal'] or bool(spot.get('openHoursOnly'))) if o['mode'] == 'walk' else rec['roadCruiseLegal']
                     if not legal:
                         raise SystemExit(f"{r['spotId']}/{o['id']}: {inside:.0f} m inside {name}, closed to night {'walk-ins' if o['mode'] == 'walk' else 'cruising'} ({rec['id']})")
                 up, down, steep, profile, (zmin, zmax) = climb(line, [contours[i] for i in ctree.query(line)])

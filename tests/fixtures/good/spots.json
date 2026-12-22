@@ -110,6 +110,15 @@
         "road-cruise"
       ],
       "accessId": "test-closed-park",
+      "roadGate": {
+        "status": "none",
+        "note": "Made-up test road with no gate.",
+        "source": {
+          "url": "https://example.org/test-road",
+          "title": "Made-up test source",
+          "checked": "2026-01-01"
+        }
+      },
       "zones": [
         {
           "name": "Creek line",
