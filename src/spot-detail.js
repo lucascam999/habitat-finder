@@ -11,7 +11,7 @@ import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
-export const ROUTE_COLOURS = { main: '#f2d27a', short: '#7cc47f', long: '#e39a6b', flat: '#8ec5e8', habitat: '#d59cf0' };
+export const ROUTE_COLOURS = { main: 'var(--route-main)', short: 'var(--route-short)', long: 'var(--route-long)', flat: 'var(--route-flat)', habitat: 'var(--route-habitat)' };
 export const PICK_LABEL = { main: 'Main', short: 'Short', long: 'Long', flat: 'Flatter nearby', habitat: 'Herping route' };
 const PICK_ORDER = ['habitat', 'short', 'main', 'long', 'flat'];
 const ZONE_LABEL = {
@@ -428,7 +428,7 @@ export function renderSpotDetail(root, ctx) {
 
     const mix = habitatLine(o);
     const bar = el('div', { class: 'sd-mix' });
-    for (const m of mix) bar.append(el('i', { style: `width: ${m.pct}%; background: var(--zone-${m.zone}, #2a332e)` }));
+    for (const m of mix) bar.append(el('i', { style: `width: ${m.pct}%; background: var(--zone-${m.zone})` }));
     parts.push(
       el('div', { class: 'card' },
         el('div', { class: 'label' }, o.return === 'same-way' ? 'Climb profile, there and back' : 'Climb profile'),

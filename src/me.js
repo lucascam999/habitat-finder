@@ -3,6 +3,7 @@
 // old Log tab), Targets and Life list. Personalise (the iNaturalist
 // username) sits behind Edit and is saved on this phone only.
 
+import { THEME_CHOICES, themeChoice, setThemeChoice } from './theme.js';
 import { siteGo } from './scoring/go.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { cleanInatLogin, getInatUser, lookupInatUser, repoWalksFor, setInatUser } from './inat-life.js';
@@ -104,7 +105,22 @@ export function renderMe(root, data, ctx = {}) {
       parts.push(el('p', { class: 'meta' }, el('a', { href: `https://www.inaturalist.org/people/${encodeURIComponent(user)}`, target: '_blank', rel: 'noopener' }, 'Open profile'), ' \u00b7 ', remove));
     }
     parts.push(el('p', { class: 'meta' }, 'Saved on this phone only. Your public reptile and frog observations on iNaturalist fill your life list (species and date only). No account or password needed.'));
+    parts.push(themePicker());
     return el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts);
+  }
+
+  // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).
+  function themePicker() {
+    const bar = el('div', { class: 'seg', role: 'group', 'aria-label': 'Light or dark' });
+    for (const [id, label] of THEME_CHOICES) {
+      const b = el('button', { type: 'button', 'data-theme-choice': id, 'aria-pressed': String(themeChoice() === id) }, label);
+      b.addEventListener('click', () => {
+        setThemeChoice(id);
+        for (const x of bar.children) x.setAttribute('aria-pressed', String(x === b));
+      });
+      bar.append(b);
+    }
+    return el('div', { class: 'me-theme' }, el('div', { class: 'label' }, 'Light or dark'), bar);
   }
 
   function head() {

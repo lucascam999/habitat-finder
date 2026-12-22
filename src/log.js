@@ -213,7 +213,7 @@ export function renderLog(root, data, ctx = {}) {
       where.textContent = `Pin at ${state.lat}, ${state.lng}`;
       if (map) {
         if (marker) marker.setLatLng([state.lat, state.lng]);
-        else marker = L.circleMarker([state.lat, state.lng], { radius: 9, color: '#0e1411', weight: 2, fillColor: '#e3c26b', fillOpacity: 1 }).addTo(map);
+        else marker = L.circleMarker([state.lat, state.lng], { renderer: L.svg(), radius: 9, color: 'var(--cruise-ink)', weight: 2, fillColor: 'var(--cruise)', fillOpacity: 1 }).addTo(map);
       }
       onChange(state);
     };
@@ -229,7 +229,7 @@ export function renderLog(root, data, ctx = {}) {
     requestAnimationFrame(() => {
       if (!box.isConnected) return;
       map = L.map(box, { zoomControl: true, attributionControl: true }).setView(HOME, 11);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'hf-dark-tiles', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
       map.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng));
     });
     return { el: el('div', { class: 'lg-place' }, name, box, el('div', { class: 'lg-gps-row' }, where, locate)), state };

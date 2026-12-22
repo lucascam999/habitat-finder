@@ -55,8 +55,12 @@ export function shareText(c) {
   ].filter(Boolean).join('\n');
 }
 
-// Drawing: Field Green on a phone-friendly 1080 x 1350 card.
-const C = { bg: '#0e1411', panel: '#17201b', panel2: '#1e2a23', line: '#26342c', text: '#e6eee8', muted: '#8ea195', accent: '#7cc47f', gold: '#e3c26b' };
+// Drawing: the app's own theme colours on a phone-friendly 1080 x 1350 card.
+function cardColours() {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name) => css.getPropertyValue(name).trim();
+  return { bg: v('--bg'), panel2: v('--panel-2'), text: v('--text'), muted: v('--muted'), accent: v('--accent'), gold: v('--accent-2') };
+}
 
 function wrap(ctx, text, maxW) {
   const words = text.split(/\s+/);
@@ -72,6 +76,7 @@ function wrap(ctx, text, maxW) {
 
 /** Draw the card. Resolves to a PNG Blob. */
 export async function cardImage(c) {
+  const C = cardColours();
   try { await document.fonts?.load('600 40px "Space Grotesk"'); } catch { /* system font */ }
   const W = 1080;
   const H = 1350;

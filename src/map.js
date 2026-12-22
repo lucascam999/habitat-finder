@@ -11,7 +11,6 @@ export const ZONE_MIN_ZOOM = 13;
 // The research file (data/habitat-zones.json) ties upland heath swamps and soaks
 // to Giant Burrowing Frog breeding seeps. Outlined from zoom 13.
 export const SWAMP_COMMUNITY = /upland swamp|heath swamps|cliff-face soak|seepage|button grass/i;
-export const SWAMP_COLOUR = '#7fe0cf';
 // Zone tiles are cut on the standard web map grid at this zoom.
 const TILE_ZOOM = 12;
 
@@ -24,23 +23,23 @@ export const ZONES = {
 
 export const BASEMAPS = {
   dark: {
-    label: 'Dark',
-    // OpenStreetMap's own tiles, darkened in CSS (.hf-dark-tiles). Carto's dark tiles
+    label: 'Plain',
+    // OpenStreetMap's own tiles, toned to the light or dark theme in CSS (.hf-plain-tiles). Carto's dark tiles
     // now need an API key and showed a watermark on the live site (Lucas, 19 Dec 2026).
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    options: { maxZoom: 19, className: 'hf-dark-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }
+    options: { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }
   },
   topo: {
     label: 'Topo',
     url: 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/{z}/{y}/{x}',
     options: { maxZoom: 19, maxNativeZoom: 16, attribution: '&copy; Spatial Services NSW' }
   },
-  // Dark map with rock type under the habitat zones (NSW Seamless Geology).
+  // Plain map with rock type under the habitat zones (NSW Seamless Geology).
   rock: {
     label: 'Rock',
     rock: true,
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    options: { maxZoom: 19, className: 'hf-dark-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, geology &copy; Geological Survey of NSW' }
+    options: { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, geology &copy; Geological Survey of NSW' }
   },
   satellite: {
     label: 'Satellite',
@@ -73,11 +72,12 @@ function cssVar(name, fallback) {
   return v || fallback;
 }
 
-// Mix a hex colour 35% toward white.
-function lighten(hex) {
+// Mix a hex colour 35% toward white (dark theme) or black (light theme), so a
+// tapped zone stands out against the map either way.
+function emphasise(hex, target) {
   const n = parseInt(String(hex).replace('#', '').trim(), 16);
   if (Number.isNaN(n)) return hex;
-  const mix = (c) => Math.round(c + (255 - c) * 0.35);
+  const mix = (c) => Math.round(c + (target - c) * 0.35);
   return `rgb(${mix((n >> 16) & 255)}, ${mix((n >> 8) & 255)}, ${mix(n & 255)})`;
 }
 
@@ -178,16 +178,31 @@ export function mountMap(el, options = {}) {
     pane: 'hf-rock',
     renderer: L.canvas({ pane: 'hf-rock' }),
     interactive: false,
-    style: (f) => ({ stroke: true, color: '#0e1411', weight: 0.6, opacity: 0.6, fill: true, fillColor: ROCK_COLOURS[f.properties.rock], fillOpacity: 0.78 })
+    style: (f) => ({ stroke: true, color: cssVar('--rock-line', '#0e1411'), weight: 0.6, opacity: 0.6, fill: true, fillColor: ROCK_COLOURS[f.properties.rock], fillOpacity: 0.78 })
   });
   setBasemap(options.basemap || 'dark');
 
-  const zoneColour = Object.fromEntries(Object.keys(ZONES).map((k) => [k, cssVar(`--zone-${k}`, '#3d6b4c')]));
+  // Canvas shapes cannot read CSS variables, so the colours are looked up here
+  // and again by refreshTheme() when the theme changes.
+  let ink = {};
+  const zoneColour = {};
+  function readTheme() {
+    for (const k of Object.keys(ZONES)) zoneColour[k] = cssVar(`--zone-${k}`, '#3d6b4c');
+    ink = {
+      swamp: cssVar('--swamp', '#7fe0cf'),
+      accent: cssVar('--accent', '#7cc47f'),
+      text: cssVar('--text', '#e6eee8'),
+      unverified: cssVar('--accent-2', '#e3c26b'),
+      zoneOpacity: Number(cssVar('--zone-opacity', '0.82')),
+      target: document.documentElement.dataset.theme === 'light' ? 0 : 255
+    };
+  }
+  readTheme();
   // Zone tiles hold one joined shape per zone (Lucas, 20 Dec: no breaks inside the
   // same woodland), plus outline-only swamp and soak shapes ({ s: 1 }).
   const zoneStyle = (f) => (f.properties.s
-    ? { stroke: true, color: SWAMP_COLOUR, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: false }
-    : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 0.82 });
+    ? { stroke: true, color: ink.swamp, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: false }
+    : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: ink.zoneOpacity });
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   // Habitat draws only inside the search radius, so the map shows a clean circle
@@ -247,7 +262,7 @@ export function mountMap(el, options = {}) {
   // A tapped zone lights up as one shape across tiles: a brighter fill, no outline,
   // so tile edges never show as lines.
   let selectedGroup = null;
-  const selectedStyle = (f) => ({ stroke: false, fill: true, fillColor: lighten(zoneColour[f.properties.z]), fillOpacity: 1 });
+  const selectedStyle = (f) => ({ stroke: false, fill: true, fillColor: emphasise(zoneColour[f.properties.z], ink.target), fillOpacity: 1 });
   function restyle(l) {
     if (!l.feature) return;
     l.setStyle(l.feature.properties.g !== undefined && l.feature.properties.g === selectedGroup ? selectedStyle(l.feature) : zoneStyle(l.feature));
@@ -353,7 +368,7 @@ export function mountMap(el, options = {}) {
   const unverifiedLayer = L.layerGroup();
   for (const c of unverified) {
     const dot = L.circleMarker([c.location.lat, c.location.lng], {
-      radius: 5, color: cssVar('--accent2', '#e3c26b'), weight: 1.5, dashArray: '2 2', fillOpacity: 0.1
+      radius: 5, color: ink.unverified, weight: 1.5, dashArray: '2 2', fillOpacity: 0.1
     });
     dot.bindTooltip(`Unverified: ${c.name}`, { direction: 'top', className: 'hf-unverified-tip' });
     dot.on('click', (e) => { L.DomEvent.stopPropagation(e); dot.openTooltip(); });
@@ -402,6 +417,7 @@ export function mountMap(el, options = {}) {
     } catch (err) {
       onIssue(`habitat layers failed: ${err.message}`);
     }
+    layersReady = true; // so picking Rock hides the zones at once, not on the next pan
     updateLayers();
     el.dataset.mapReady = 'true';
   })();
@@ -415,11 +431,11 @@ export function mountMap(el, options = {}) {
 
   // Search radius: a dashed ring with a handle you drag to resize it.
   const ring = L.circle([filter.origin.lat, filter.origin.lng], {
-    radius: filter.radiusKm * 1000, color: cssVar('--accent', '#7cc47f'), weight: 1.5, dashArray: '6 6',
+    radius: filter.radiusKm * 1000, color: ink.accent, weight: 1.5, dashArray: '6 6',
     fill: false, interactive: false
   }).addTo(map);
   const originDot = L.circleMarker([filter.origin.lat, filter.origin.lng], {
-    radius: 6, color: cssVar('--text', '#e6eee8'), weight: 2, fillColor: cssVar('--accent', '#7cc47f'), fillOpacity: 1, interactive: false
+    radius: 6, color: ink.text, weight: 2, fillColor: ink.accent, fillOpacity: 1, interactive: false
   }).addTo(map);
   const handle = L.marker([0, 0], {
     draggable: true, keyboard: false, zIndexOffset: 500,
@@ -576,10 +592,10 @@ export function mountMap(el, options = {}) {
     // Others first, so the chosen route draws on top.
     for (const o of [...opts.filter((x) => x !== sel), ...(sel ? [sel] : [])]) {
       const on = o === sel;
-      const colour = colours[o.pick] || '#f2d27a';
+      const colour = colours[o.pick] || 'var(--route-main)';
       // Search corridor: a soft wide band either side of the chosen route.
       if (on) site.addLayer(L.polyline(o.path, { renderer: siteRenderer, color: colour, weight: 26, opacity: 0.13, interactive: false, lineCap: 'round' }));
-      site.addLayer(L.polyline(o.path, { renderer: siteRenderer, color: '#000', weight: on ? 8 : 5, opacity: 0.5, interactive: false }));
+      site.addLayer(L.polyline(o.path, { renderer: siteRenderer, color: 'var(--route-case)', weight: on ? 8 : 5, opacity: 0.6, interactive: false }));
       const line = L.polyline(o.path, { renderer: siteRenderer, color: colour, weight: on ? 5 : 3, opacity: on ? 1 : 0.55, dashArray: o.pick === 'flat' ? '6 7' : null, className: `hf-route${on ? ' on' : ''}` });
       line.on('click', (e) => { L.DomEvent.stopPropagation(e); onRouteTap(o.id); });
       site.addLayer(line);
@@ -594,7 +610,7 @@ export function mountMap(el, options = {}) {
     }
     site.addLayer(L.marker([spot.parking.lat, spot.parking.lng], { icon: pinIcon('P', 'park'), title: spot.parking.name, keyboard: false }));
     if (!opts.length) {
-      site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: '#f2d27a', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));
+      site.addLayer(L.circle([spot.location.lat, spot.location.lng], { renderer: siteRenderer, radius: 400, color: 'var(--route-main)', weight: 1.5, dashArray: '5 6', fillOpacity: 0.06, interactive: false }));
       bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
     }
     if (!siteOn) {
@@ -622,7 +638,21 @@ export function mountMap(el, options = {}) {
     map.fitBounds(radiusBounds(filter), FIT);
   }
 
+  // Light or dark theme changed: redraw everything painted on canvas.
+  function refreshTheme() {
+    readTheme();
+    zones.eachLayer((tile) => tile.eachLayer(restyle));
+    bushland.setStyle(zoneStyle);
+    overview.eachLayer((tile) => tile.setStyle(zoneStyle));
+    rockLayer.setStyle({ color: cssVar('--rock-line', '#0e1411') });
+    unverifiedLayer.eachLayer((dot) => dot.setStyle({ color: ink.unverified }));
+    ring.setStyle({ color: ink.accent });
+    originDot.setStyle({ color: ink.text, fillColor: ink.accent });
+    el.dataset.theme = document.documentElement.dataset.theme || '';
+  }
+
   return {
+    refreshTheme,
     showSite,
     clearSite,
     focusStop,
