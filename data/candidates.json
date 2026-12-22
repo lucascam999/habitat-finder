@@ -1692,6 +1692,1624 @@
    },
    "checked": "2026-12-22",
    "method": "walk"
+  },
+  {
+   "id": "auto-dobroyd-head-track-dobroyd-scenic-drive",
+   "name": "Dobroyd Head Track from Dobroyd Scenic Drive",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.81,
+    "lng": 151.272,
+    "precision": "area"
+   },
+   "distanceKm": 17.5,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Sydney Harbour National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Sydney Harbour National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 152,
+    "last90Days": 20,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.81&lng=151.272&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 10,
+   "habitatMix": {
+    "heath-rock": 100
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.7 km",
+    "Hours: Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Dobroyd Scenic Drive)",
+    "Habitat along the track: heath-rock 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-fairfax-track-north-head-scenic-drive",
+   "name": "Fairfax Track from North Head Scenic Drive",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.822,
+    "lng": 151.299,
+    "precision": "area"
+   },
+   "distanceKm": 20.3,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Sydney Harbour National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Sydney Harbour National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 139,
+    "last90Days": 12,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.822&lng=151.299&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 10,
+   "habitatMix": {
+    "heath-rock": 100
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.9 km",
+    "Hours: Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (North Head Scenic Drive)",
+    "Habitat along the track: heath-rock 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-magazine-track-tipperary-avenue",
+   "name": "Magazine Track from Tipperary Avenue",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.777,
+    "lng": 151.23,
+    "precision": "area"
+   },
+   "distanceKm": 12.3,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Garigal National Park",
+    "accessId": "garigal-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Garigal National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 155,
+    "last90Days": 8,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.777&lng=151.23&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 9.5,
+   "habitatMix": {
+    "woodland-ridge": 15,
+    "wet-forest-gully": 85
+   },
+   "checks": [
+    "Track in the NSW road network (path), 2.3 km",
+    "Hours: Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Tipperary Avenue)",
+    "Habitat along the track: woodland-ridge 15%, wet-forest-gully 85%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-lane-cove-valley-walk-gloucester-avenue",
+   "name": "Lane Cove Valley Walk from Gloucester Avenue",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.761,
+    "lng": 151.117,
+    "precision": "area"
+   },
+   "distanceKm": 4.7,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 716,
+    "last90Days": 67,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.761&lng=151.117&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 9.3,
+   "habitatMix": {
+    "wet-forest-gully": 86,
+    "woodland-ridge": 11,
+    "none": 3
+   },
+   "checks": [
+    "Walk in the NSW road network (path), 16.0 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (Gloucester Avenue)",
+    "Habitat along the track: wet-forest-gully 86%, woodland-ridge 11%, none 3%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-flat-rock-beach-track-unnamed-road",
+   "name": "Flat Rock Beach Track from unnamed road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.779,
+    "lng": 151.214,
+    "precision": "area"
+   },
+   "distanceKm": 11.2,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 129,
+    "last90Days": 5,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.779&lng=151.214&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 9.3,
+   "habitatMix": {
+    "wet-forest-gully": 92,
+    "none": 8
+   },
+   "checks": [
+    "Track in the NSW road network (path), 2.4 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (unnamed road)",
+    "Habitat along the track: wet-forest-gully 92%, none 8%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-koolewong-track-west-head-road",
+   "name": "Koolewong Track from West Head Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.577,
+    "lng": 151.301,
+    "precision": "area"
+   },
+   "distanceKm": 23.2,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 91,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.577&lng=151.301&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 9.3,
+   "habitatMix": {
+    "wet-forest-gully": 100
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.8 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (West Head Road)",
+    "Habitat along the track: wet-forest-gully 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-salvation-loop-trail-west-head-road",
+   "name": "Salvation Loop Trail from West Head Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.624,
+    "lng": 151.252,
+    "precision": "area"
+   },
+   "distanceKm": 16.3,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 100,
+    "last90Days": 3,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.624&lng=151.252&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 7.9,
+   "habitatMix": {
+    "heath-rock": 35,
+    "woodland-ridge": 59,
+    "wet-forest-gully": 6
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 3.2 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (West Head Road)",
+    "Habitat along the track: heath-rock 35%, woodland-ridge 59%, wet-forest-gully 6%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-towlers-bay-trail-west-head-road",
+   "name": "Towlers Bay Trail from West Head Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.626,
+    "lng": 151.278,
+    "precision": "area"
+   },
+   "distanceKm": 18.1,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 36,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.626&lng=151.278&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 7.7,
+   "habitatMix": {
+    "wet-forest-gully": 48,
+    "none": 4,
+    "woodland-ridge": 37,
+    "heath-rock": 11
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 4.4 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (West Head Road)",
+    "Habitat along the track: wet-forest-gully 48%, none 4%, woodland-ridge 37%, heath-rock 11%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-caleyi-trail-wakehurst-parkway",
+   "name": "Caleyi Trail from Wakehurst Parkway",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.703,
+    "lng": 151.258,
+    "precision": "area"
+   },
+   "distanceKm": 13.1,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Garigal National Park",
+    "accessId": "garigal-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Garigal National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 30,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.703&lng=151.258&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 7.3,
+   "habitatMix": {
+    "wetland-creek": 50,
+    "woodland-ridge": 36,
+    "none": 4,
+    "wet-forest-gully": 4,
+    "heath-rock": 7
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 4.8 km",
+    "Hours: Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Wakehurst Parkway)",
+    "Habitat along the track: wetland-creek 50%, woodland-ridge 36%, none 4%, wet-forest-gully 4%, heath-rock 7%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-gap-bluff-walking-track-clovelly-street",
+   "name": "Gap Bluff Walking Track from Clovelly Street",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.842,
+    "lng": 151.284,
+    "precision": "area"
+   },
+   "distanceKm": 20.7,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Sydney Harbour National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Sydney Harbour National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 62,
+    "last90Days": 5,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.842&lng=151.284&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 7.2,
+   "habitatMix": {
+    "none": 29,
+    "heath-rock": 71
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.7 km",
+    "Hours: Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Clovelly Street)",
+    "Habitat along the track: none 29%, heath-rock 71%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-curry-street-trail-currie-road",
+   "name": "Curry Street Trail from Currie Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.763,
+    "lng": 151.222,
+    "precision": "area"
+   },
+   "distanceKm": 10.9,
+   "tenure": {
+    "kind": "public-bushland",
+    "source": {
+     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
+     "title": "Mapped public bushland (data/habitat/bushland.json)",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 105,
+    "last90Days": 6,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.763&lng=151.222&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 7,
+   "habitatMix": {
+    "woodland-ridge": 83,
+    "heath-rock": 17
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 1.1 km",
+    "On mapped public bushland",
+    "Starts within 120 m of a public road (Currie Road)",
+    "Habitat along the track: woodland-ridge 83%, heath-rock 17%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-beltana-trail-browns-road",
+   "name": "Beltana Trail from Browns Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.737,
+    "lng": 151.096,
+    "precision": "area"
+   },
+   "distanceKm": 2.9,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Lane Cove National Park",
+    "accessId": "lane-cove-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Lane Cove National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 74,
+    "last90Days": 9,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.737&lng=151.096&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.9,
+   "habitatMix": {
+    "wet-forest-gully": 67,
+    "none": 33
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.9 km",
+    "Hours: Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Browns Road)",
+    "Habitat along the track: wet-forest-gully 67%, none 33%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-kurrajong-street-track-blackbutt-avenue",
+   "name": "Kurrajong Street Track from Blackbutt Avenue",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.75,
+    "lng": 151.084,
+    "precision": "area"
+   },
+   "distanceKm": 4.6,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Lane Cove National Park",
+    "accessId": "lane-cove-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Lane Cove National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 158,
+    "last90Days": 50,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.75&lng=151.084&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.6,
+   "habitatMix": {
+    "none": 20,
+    "woodland-ridge": 40,
+    "wetland-creek": 20,
+    "wet-forest-gully": 20
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.8 km",
+    "Hours: Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Blackbutt Avenue)",
+    "Habitat along the track: none 20%, woodland-ridge 40%, wetland-creek 20%, wet-forest-gully 20%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-kitchener-east-trail-whitehaven-street",
+   "name": "Kitchener East Trail from Whitehaven Street",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.713,
+    "lng": 151.179,
+    "precision": "area"
+   },
+   "distanceKm": 5.8,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Garigal National Park",
+    "accessId": "garigal-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Garigal National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 321,
+    "last90Days": 16,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.713&lng=151.179&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.4,
+   "habitatMix": {
+    "woodland-ridge": 100
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 1.1 km",
+    "Hours: Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Whitehaven Street)",
+    "Habitat along the track: woodland-ridge 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-riverside-walk-riverside-drive",
+   "name": "Riverside Walk from Riverside Drive",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.788,
+    "lng": 151.147,
+    "precision": "area"
+   },
+   "distanceKm": 8.2,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Lane Cove National Park",
+    "accessId": "lane-cove-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Lane Cove National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 720,
+    "last90Days": 66,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.788&lng=151.147&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.3,
+   "habitatMix": {
+    "none": 40,
+    "wet-forest-gully": 57,
+    "woodland-ridge": 3
+   },
+   "checks": [
+    "Walk in the NSW road network (path), 7.1 km",
+    "Hours: Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Riverside Drive)",
+    "Habitat along the track: none 40%, wet-forest-gully 57%, woodland-ridge 3%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-lagoon-walking-track-cattai-road",
+   "name": "Lagoon Walking Track from Cattai Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.574,
+    "lng": 150.893,
+    "precision": "area"
+   },
+   "distanceKm": 26.2,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Scheyville National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Scheyville National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 12,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.574&lng=150.893&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.3,
+   "habitatMix": {
+    "woodland-ridge": 21,
+    "wetland-creek": 68,
+    "none": 11
+   },
+   "checks": [
+    "Track in the NSW road network (path), 3.1 km",
+    "Hours: Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Cattai Road)",
+    "Habitat along the track: woodland-ridge 21%, wetland-creek 68%, none 11%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-elvina-trail-west-head-road",
+   "name": "Elvina Trail from West Head Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.642,
+    "lng": 151.272,
+    "precision": "area"
+   },
+   "distanceKm": 16.7,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Ku-ring-gai Chase National Park",
+    "accessId": "kcnp",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 85,
+    "last90Days": 3,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.642&lng=151.272&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6.2,
+   "habitatMix": {
+    "heath-rock": 14,
+    "woodland-ridge": 50,
+    "none": 21,
+    "wet-forest-gully": 14
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 2.5 km",
+    "In Ku-ring-gai Chase National Park, open at night per its access record",
+    "Starts within 120 m of a public road (West Head Road)",
+    "Habitat along the track: heath-rock 14%, woodland-ridge 50%, none 21%, wet-forest-gully 14%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-girrahween-track-arncliffe-road",
+   "name": "Girrahween Track from Arncliffe Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.931,
+    "lng": 151.131,
+    "precision": "area"
+   },
+   "distanceKm": 23.6,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Wolli Creek Regional Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Wolli Creek Regional Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Wolli Creek Regional Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 116,
+    "last90Days": 19,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.931&lng=151.131&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6,
+   "habitatMix": {
+    "heath-rock": 25,
+    "woodland-ridge": 50,
+    "none": 25
+   },
+   "checks": [
+    "Track in the NSW road network (path), 1.3 km",
+    "Hours: Wolli Creek Regional Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Arncliffe Road)",
+    "Habitat along the track: heath-rock 25%, woodland-ridge 50%, none 25%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-hakea-trail-sanctuary-drive",
+   "name": "Hakea Trail from Sanctuary Drive",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.651,
+    "lng": 150.809,
+    "precision": "area"
+   },
+   "distanceKm": 29.5,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Windsor Downs Nature Reserve",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Windsor Downs Nature Reserve",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Windsor Downs Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 40,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.651&lng=150.809&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 6,
+   "habitatMix": {
+    "woodland-ridge": 100
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.8 km",
+    "Hours: Windsor Downs Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Sanctuary Drive)",
+    "Habitat along the track: woodland-ridge 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-scribbly-track-creek-flat-road",
+   "name": "Scribbly Track from Creek Flat Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.563,
+    "lng": 150.929,
+    "precision": "area"
+   },
+   "distanceKm": 24.5,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Cattai National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Cattai National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Cattai National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 21,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.563&lng=150.929&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5.8,
+   "habitatMix": {
+    "woodland-ridge": 100
+   },
+   "checks": [
+    "Track in the NSW road network (path), 1.0 km",
+    "Hours: Cattai National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Creek Flat Road)",
+    "Habitat along the track: woodland-ridge 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-bellamy-trail-de-saxe-close",
+   "name": "Bellamy Trail from De Saxe Close",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.727,
+    "lng": 151.069,
+    "precision": "area"
+   },
+   "distanceKm": 4.5,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Berowra Valley Regional Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Berowra Valley Regional Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Berowra Valley Regional Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 65,
+    "last90Days": 5,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.727&lng=151.069&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5.6,
+   "habitatMix": {
+    "none": 40,
+    "woodland-ridge": 20,
+    "wet-forest-gully": 40
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.6 km",
+    "Hours: Berowra Valley Regional Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (De Saxe Close)",
+    "Habitat along the track: none 40%, woodland-ridge 20%, wet-forest-gully 40%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-kamber-road-trail-unnamed-road",
+   "name": "Kamber Road Trail from unnamed road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.697,
+    "lng": 151.226,
+    "precision": "area"
+   },
+   "distanceKm": 10.4,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Garigal National Park",
+    "accessId": "garigal-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Garigal National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 42,
+    "last90Days": 5,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.697&lng=151.226&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5.6,
+   "habitatMix": {
+    "none": 33,
+    "woodland-ridge": 33,
+    "heath-rock": 33
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 1.1 km",
+    "Hours: Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (unnamed road)",
+    "Habitat along the track: none 33%, woodland-ridge 33%, heath-rock 33%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-market-garden-trail-old-pitt-town-road",
+   "name": "Market Garden Trail from Old Pitt Town Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.614,
+    "lng": 150.883,
+    "precision": "area"
+   },
+   "distanceKm": 24.5,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Scheyville National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Scheyville National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 19,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.614&lng=150.883&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5.6,
+   "habitatMix": {
+    "woodland-ridge": 100
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.8 km",
+    "Hours: Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Old Pitt Town Road)",
+    "Habitat along the track: woodland-ridge 100%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-flannel-flower-walking-track-high-view-road",
+   "name": "Flannel Flower Walking Track from High View Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.534,
+    "lng": 151.343,
+    "precision": "area"
+   },
+   "distanceKm": 29.4,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Bouddi National Park",
+    "accessId": "bouddi-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Bouddi National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 76,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.534&lng=151.343&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5.6,
+   "habitatMix": {
+    "heath-rock": 20,
+    "woodland-ridge": 60,
+    "none": 20
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.9 km",
+    "In Bouddi National Park, open at night per its access record",
+    "Starts within 120 m of a public road (High View Road)",
+    "Habitat along the track: heath-rock 20%, woodland-ridge 60%, none 20%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-taylors-bay-track-morella-road",
+   "name": "Taylors Bay Track from Morella Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.847,
+    "lng": 151.247,
+    "precision": "area"
+   },
+   "distanceKm": 18.6,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Sydney Harbour National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Sydney Harbour National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 808,
+    "last90Days": 77,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.847&lng=151.247&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5.1,
+   "habitatMix": {
+    "none": 24,
+    "woodland-ridge": 76
+   },
+   "checks": [
+    "Track in the NSW road network (path), 3.6 km",
+    "Hours: Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Morella Road)",
+    "Habitat along the track: none 24%, woodland-ridge 76%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-vista-street-track-vista-street",
+   "name": "Vista Street Track from Vista Street",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.738,
+    "lng": 151.156,
+    "precision": "area"
+   },
+   "distanceKm": 4.2,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Dalrymple-Hay Nature Reserve",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Dalrymple-Hay Nature Reserve",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Dalrymple-Hay Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 45,
+    "last90Days": 1,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.738&lng=151.156&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 5,
+   "habitatMix": {
+    "none": 50,
+    "wet-forest-gully": 50
+   },
+   "checks": [
+    "Track in the NSW road network (path), 0.6 km",
+    "Hours: Dalrymple-Hay Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Vista Street)",
+    "Habitat along the track: none 50%, wet-forest-gully 50%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-hermitage-foreshore-walk-steele-point-road",
+   "name": "Hermitage Foreshore Walk from Steele Point Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.857,
+    "lng": 151.268,
+    "precision": "area"
+   },
+   "distanceKm": 20.8,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Sydney Harbour National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Sydney Harbour National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 58,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.857&lng=151.268&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 4.6,
+   "habitatMix": {
+    "none": 50,
+    "woodland-ridge": 19,
+    "heath-rock": 31
+   },
+   "checks": [
+    "Walk in the NSW road network (path), 2.2 km",
+    "Hours: Sydney Harbour National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Steele Point Road)",
+    "Habitat along the track: none 50%, woodland-ridge 19%, heath-rock 31%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-p1-firetrail-reservoir-road",
+   "name": "P1 Firetrail from Reservoir Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.814,
+    "lng": 150.91,
+    "precision": "area"
+   },
+   "distanceKm": 21.9,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Prospect Nature Reserve",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Prospect Nature Reserve",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Prospect Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 8,
+    "last90Days": 2,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.814&lng=150.91&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 4.6,
+   "habitatMix": {
+    "none": 22,
+    "woodland-ridge": 78
+   },
+   "checks": [
+    "Firetrail in the NSW road network (fire trail), 1.3 km",
+    "Hours: Prospect Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Reservoir Road)",
+    "Habitat along the track: none 22%, woodland-ridge 78%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-bursaria-trail-pitt-town-dural-road",
+   "name": "Bursaria Trail from Pitt Town Dural Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.59,
+    "lng": 150.896,
+    "precision": "area"
+   },
+   "distanceKm": 25,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Scheyville National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Scheyville National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 3,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.59&lng=150.896&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 4.2,
+   "habitatMix": {
+    "woodland-ridge": 80,
+    "none": 20
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.9 km",
+    "Hours: Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Pitt Town Dural Road)",
+    "Habitat along the track: woodland-ridge 80%, none 20%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-llewellyn-creek-pipeline-trail-avondale-road",
+   "name": "Llewellyn Creek Pipeline Trail from Avondale Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.59,
+    "lng": 150.881,
+    "precision": "area"
+   },
+   "distanceKm": 26.1,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Scheyville National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Scheyville National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 2,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.59&lng=150.881&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 3.9,
+   "habitatMix": {
+    "woodland-ridge": 75,
+    "none": 25
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 0.6 km",
+    "Hours: Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Avondale Road)",
+    "Habitat along the track: woodland-ridge 75%, none 25%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-lane-cove-valley-walk-boronia-avenue",
+   "name": "Lane Cove Valley Walk from Boronia Avenue",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.815,
+    "lng": 151.142,
+    "precision": "area"
+   },
+   "distanceKm": 11,
+   "tenure": {
+    "kind": "npws-closes-at-night",
+    "park": "Lane Cove National Park",
+    "accessId": "lane-cove-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Lane Cove National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 129,
+    "last90Days": 13,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.815&lng=151.142&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 3.5,
+   "habitatMix": {
+    "woodland-ridge": 28,
+    "none": 61,
+    "wet-forest-gully": 6,
+    "wetland-creek": 6
+   },
+   "checks": [
+    "Walk in the NSW road network (path), 4.9 km",
+    "Hours: Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
+    "Starts within 120 m of a public road (Boronia Avenue)",
+    "Habitat along the track: woodland-ridge 28%, none 61%, wet-forest-gully 6%, wetland-creek 6%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
+  },
+  {
+   "id": "auto-chook-shed-trail-midson-road",
+   "name": "Chook Shed Trail from Midson Road",
+   "tier": "unverified",
+   "location": {
+    "lat": -33.602,
+    "lng": 150.9,
+    "precision": "area"
+   },
+   "distanceKm": 23.9,
+   "tenure": {
+    "kind": "npws-hours-unknown",
+    "park": "Scheyville National Park",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Scheyville National Park",
+     "checked": "2026-12-22"
+    }
+   },
+   "hoursNote": "Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 4,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-33.602&lng=150.9&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2026-12-22"
+    }
+   },
+   "score": 2.6,
+   "habitatMix": {
+    "none": 60,
+    "woodland-ridge": 40
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 1.7 km",
+    "Hours: Scheyville National Park: opening hours not recorded yet. Check the NPWS page before going.",
+    "Starts within 120 m of a public road (Midson Road)",
+    "Habitat along the track: none 60%, woodland-ridge 40%",
+    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2026-12-22"
+   },
+   "checked": "2026-12-22",
+   "method": "walk"
   }
  ]
 }

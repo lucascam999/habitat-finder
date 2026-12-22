@@ -11,10 +11,10 @@
  "maxNewPerRun": 40,
  "roads": { "minKm": 2, "minBothSidesPct": 40 },
  "excludeAreas": [
-  { "name": "West Head, beyond the vehicle gate", "south": -33.655, "west": 151.24, "north": -33.55, "east": 151.35, "reason": "Gate shuts at night: only dusk walks Lucas approved, which need a person to check (kcnp-west-head)." }
+  { "name": "West Head, beyond the vehicle gate", "south": -33.655, "west": 151.24, "north": -33.55, "east": 151.35, "appliesTo": "roads", "reason": "Gate shuts at night: roads behind it are cruise spots only while the gate is open, which a person checks (kcnp-west-head). Walks are fine (walking in is legal)." }
  ],
  "rejectNames": [
-  "LORNA PASS", "BELLAMY", "ZIG ZAG", "ELOUERA", "BIBBENLUKE", "DUCKPONDS RIDGE", "RED HANDS", "RESOLUTE", "BASIN", "MACKEREL", "AARON", "ENGRAVING", "KARIONG SCOUT CAMP", "DALEYS POINT"
+  "ELOUERA", "BIBBENLUKE", "DUCKPONDS RIDGE", "RED HANDS", "RESOLUTE", "BASIN", "MACKEREL", "AARON", "ENGRAVING", "KARIONG SCOUT CAMP", "DALEYS POINT"
  ],
  "rejectWhy": "Names held or rejected after a person checked them (spot-candidates.md in project memory), or tracks that centre on Aboriginal cultural sites."
 }
