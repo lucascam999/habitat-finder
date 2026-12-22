@@ -46,12 +46,12 @@
         "source": {
           "url": "https://www.inaturalist.org/observations?lat=-33.71&lng=151.158&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
           "title": "iNaturalist: research-grade herp records within 2 km",
-          "checked": "2026-12-21"
+          "checked": "2026-12-23"
         },
         "radiusKm": 2,
-        "allTime": 510,
-        "last90Days": 32,
-        "checked": "2026-12-21"
+        "allTime": 262,
+        "last90Days": 21,
+        "checked": "2026-12-23"
       },
       "zones": [
         {
@@ -3642,12 +3642,12 @@
         "source": {
           "url": "https://www.inaturalist.org/observations?lat=-33.69292&lng=151.28663&radius=0.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
           "title": "iNaturalist: research-grade herp records within 500 m",
-          "checked": "2026-12-21"
+          "checked": "2026-12-23"
         },
         "radiusKm": 0.5,
-        "allTime": 127,
-        "last90Days": 8,
-        "checked": "2026-12-21"
+        "allTime": 89,
+        "last90Days": 2,
+        "checked": "2026-12-23"
       },
       "zones": [
         {
@@ -4639,6 +4639,11 @@
               "speciesId": "brown-tree-snake",
               "group": "snakes",
               "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
             }
           ]
         }
@@ -5193,12 +5198,12 @@
         "source": {
           "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
           "title": "iNaturalist: research-grade herp records within 2 km of West Head Rd (Bandy-bandy 22, Southern Death Adder 21, Giant Burrowing Frog 51)",
-          "checked": "2026-12-21"
+          "checked": "2026-12-23"
         },
         "radiusKm": 2,
-        "allTime": 384,
-        "last90Days": 11,
-        "checked": "2026-12-21"
+        "allTime": 449,
+        "last90Days": 16,
+        "checked": "2026-12-23"
       },
       "zones": [
         {
@@ -5915,6 +5920,11 @@
             {
               "speciesId": "heath-monitor",
               "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
               "likelihood": "occasional"
             }
           ]
@@ -7300,12 +7310,12 @@
         "source": {
           "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.401&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
           "title": "iNaturalist: research-grade herp records within 1000 m",
-          "checked": "2026-12-22"
+          "checked": "2026-12-23"
         },
         "radiusKm": 1,
-        "allTime": 7,
+        "allTime": 16,
         "last90Days": 0,
-        "checked": "2026-12-22"
+        "checked": "2026-12-23"
       },
       "zones": [
         {
@@ -9341,6 +9351,694 @@
           },
           {
             "url": "https://www.inaturalist.org/observations?lat=-33.712&lng=151.272&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "salvation-loop-trail-west-head",
+      "name": "Salvation Loop Trail heath and hanging swamps (West Head)",
+      "subareaId": "west-head-plateau",
+      "location": {
+        "lat": -33.624,
+        "lng": 151.255,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Roadside at the Salvation Loop trackhead, West Head Rd (inside the gate)",
+        "lat": -33.6259,
+        "lng": 151.2606,
+        "note": "Inside the West Head gate (NPWS: park near the start on West Head Rd or at Salvation Creek picnic area). Car out through the gate before it locks at 8:30pm in daylight saving, 6pm otherwise."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "kcnp-west-head",
+      "route": {
+        "kind": "walking-track",
+        "name": "Salvation Loop Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/salvation-loop-trail/visitor-info",
+          "title": "NPWS: Salvation Loop Trail (starts on the left of West Head Rd 3.5 km in, just past Salvation Creek picnic area; 4 km loop, grade 3, formed track through hanging swamps and heathland; limited mobile reception)",
+          "checked": "2026-12-23"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.624&lng=151.255&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 105,
+        "last90Days": 3,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and rock outcrops",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-naped-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Hanging swamp and wet heath",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 4,
+        "ascentM": null,
+        "surface": "Formed track and management trail with gentle hills and occasional steps (NPWS: 4 km loop, grade 3)"
+      },
+      "howTo": [
+        "Drive in through the West Head gate in the last hour of light, park near the trackhead or at Salvation Creek picnic area, and walk the loop slowly through the heath.",
+        "The car must be back out through the gate before it locks (8:30pm in daylight saving, 6pm otherwise). After the gate locks you can still reach the heath on foot from the West Head Rd night walk start outside the gate.",
+        "This is sandstone heath with a hanging swamp: scan the trail edges for snakes crossing at dusk, and after rain stop at the swamp and listen for frogs before using a torch. Threatened frogs are listen only, at area level. Look, never touch or lift."
+      ],
+      "hazards": [
+        "West Head gate locks at 8:30pm in daylight saving, 6pm otherwise: being late means being locked in",
+        "Limited mobile reception (NPWS)",
+        "Very hot in summer (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/salvation-loop-trail/visitor-info",
+            "title": "NPWS: Salvation Loop Trail (starts on the left of West Head Rd 3.5 km in, just past Salvation Creek picnic area; 4 km loop, grade 3, formed track through hanging swamps and heathland; limited mobile reception)",
+            "checked": "2026-12-23"
+          },
+          {
+            "url": "https://www.trailhiking.com.au/hikes/salvation-loop-track/",
+            "title": "trailhiking.com.au: Salvation Loop Track (trailhead -33.6266, 151.2580; 4 km circuit on road or management trail past wet heath and a hanging swamp)",
+            "checked": "2026-12-23"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.624&lng=151.255&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "natural-bridge-track-forestville",
+      "name": "Natural Bridge track from Currie Rd (Garigal, Forestville)",
+      "subareaId": "garigal-bantry-bay",
+      "location": {
+        "lat": -33.765,
+        "lng": 151.225,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Currie Rd, Forestville (street parking at the trail start)",
+        "lat": -33.7679,
+        "lng": 151.2211,
+        "note": "Street parking on Currie Rd at the track start (NPWS lists Currie Rd as a start). Outside the park."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "garigal-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Natural Bridge track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/natural-bridge-track-to-davidson-park/visitor-info",
+          "title": "NPWS: Natural Bridge track to Davidson Park (from Grattan Cres or Currie Rd, Forestville; 6.8 km one way, grade 3, formed track, short steep hills, many steps)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Garigal National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.765&lng=151.225&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 162,
+        "last90Days": 9,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Sandstone slopes and the natural bridge",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Creek gully under the bridge",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2,
+        "ascentM": null,
+        "surface": "Formed track with short steep hills and many steps (NPWS: grade 3; full walk 6.8 km one way)"
+      },
+      "howTo": [
+        "Park on Currie Rd and follow the Currie Road Trail onto the Natural Bridge track, past the sandstone natural bridge, then back the same way. NPWS gives the full track as 6.8 km one way to Davidson Park.",
+        "Garigal National Park closes at 8pm in daylight saving (6pm otherwise), and NPWS treats entering after close as an offence.",
+        "Water Dragons, Water Skinks and Red-bellied Black Snakes are well recorded along the creek at dusk; after dark listen for tree frogs and torch rock faces for Diamond Pythons and geckos. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Many steps and short steep hills",
+        "Garigal NP closes at 8pm in daylight saving, 6pm otherwise (NPWS)",
+        "Check NPWS alerts: parts of this track have had closures"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/natural-bridge-track-to-davidson-park/visitor-info",
+            "title": "NPWS: Natural Bridge track to Davidson Park (from Grattan Cres or Currie Rd, Forestville; 6.8 km one way, grade 3, formed track, short steep hills, many steps)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+            "title": "NPWS: Garigal National Park is open 6am to 6pm, 8pm in daylight saving",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Garigal National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.765&lng=151.225&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "murrua-fire-trail-ku-ring-gai",
+      "name": "Murrua Fire Trail heath ridge (Ku-ring-gai Chase)",
+      "subareaId": "cowan-creek-headwaters",
+      "location": {
+        "lat": -33.686,
+        "lng": 151.145,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "End of Murrua Rd (street parking)",
+        "lat": -33.6939,
+        "lng": 151.1458,
+        "note": "Street parking at the end of Murrua Rd, at the trail start. Ku-ring-gai Chase NP is always open."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Murrua Fire Trail",
+        "source": {
+          "url": "https://hikingtheworld.blog/hiking-guides/ku-ring-gai-chase-trails/",
+          "title": "Hiking the World: Ku-ring-gai Chase trails, Murrua Fire Trail (starts at the end of Murrua Rd; 5.6 km return, easy; mostly flat heath-lined fire trail serving power pylons, then a forested descent)",
+          "checked": "2026-12-23"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park from the end of Murrua Rd",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.686&lng=151.145&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 92,
+        "last90Days": 18,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge woodland with heath edges",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "robust-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Forested descent and gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 4,
+        "ascentM": null,
+        "surface": "Wide, mostly flat fire trail along the ridge (Hiking the World: 5.6 km return including the forested descent)"
+      },
+      "howTo": [
+        "Park at the end of Murrua Rd and walk the fire trail north along the heath ridge under the power line, back the same way.",
+        "Ku-ring-gai Chase NP is always open, so this ridge works all night.",
+        "Walk slowly with a good headtorch and scan the trail and its edges for snakes crossing on warm nights, and check rock edges for geckos. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Power line easement: stay on the trail",
+        "Limited mobile reception in the park (NPWS)"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://hikingtheworld.blog/hiking-guides/ku-ring-gai-chase-trails/",
+            "title": "Hiking the World: Ku-ring-gai Chase trails, Murrua Fire Trail (starts at the end of Murrua Rd; 5.6 km return, easy; mostly flat heath-lined fire trail serving power pylons, then a forested descent)",
+            "checked": "2026-12-23"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park/visitor-info",
+            "title": "NPWS: Ku-ring-gai Chase National Park is always open (West Head gates aside)",
+            "checked": "2026-12-23"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Ku-ring-gai Chase National Park from the end of Murrua Rd",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.686&lng=151.145&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
             "title": "iNaturalist: research-grade herp records within 1000 m",
             "checked": "2026-12-22"
           }
