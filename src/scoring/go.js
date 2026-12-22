@@ -11,11 +11,11 @@
 import { anyOf } from './model.js';
 
 export const GO_LEVELS = [
-  { min: 0, word: "Don't go" },
+  { min: 0, word: "Don't bother" },
   { min: 0.15, word: 'Poor' },
   { min: 0.3, word: 'Fair' },
   { min: 0.5, word: 'Good' },
-  { min: 0.7, word: 'Go' }
+  { min: 0.7, word: 'Definitely go' }
 ];
 
 const NIGHT = ['frogs', 'snakes', 'geckos'];
@@ -33,7 +33,7 @@ function quantile(xs, q) {
  * References from scored rows ([{score}]): per group, per species, and for
  * any night find.
  */
-export function goRefs(rows) {
+export function goRefs(rows, sites = []) {
   const groups = {};
   const species = {};
   const night = [];
@@ -47,6 +47,10 @@ export function goRefs(rows) {
   }
   const ref = (xs) => Math.max(FLOOR, quantile(xs, 0.9) ?? FLOOR);
   return {
+    // Site score: tonight's part against a perfect night at a top spot (the
+    // 90th percentile of each spot's perfect-night part). Trip time is left
+    // out so the colour says how good the night is, not how far away.
+    site: ref(sites.filter(Boolean).map((x) => x.parts.place)),
     night: ref(night),
     groups: Object.fromEntries(Object.entries(groups).map(([id, xs]) => [id, ref(xs)])),
     species: Object.fromEntries(Object.entries(species).map(([id, v]) => [id, Math.max(FLOOR, v)]))
@@ -92,7 +96,7 @@ export function excludeSpecies(score, drop) {
 }
 
 // The app's current references, set by the scorer as spots are scored.
-let current = { night: 1, groups: {}, species: {} };
+let current = { site: 1, night: 1, groups: {}, species: {} };
 export const setGoRefs = (refs) => { current = refs; };
 export const getGoRefs = () => current;
 
@@ -100,4 +104,9 @@ export const getGoRefs = () => current;
 export function goFor(p, { group, speciesId } = {}) {
   const ref = speciesId ? current.species[speciesId] : group ? current.groups[group] : current.night;
   return goLevel(p, ref ?? 1);
+}
+
+/** Level for a site score (out of 10): is tonight worth going out? */
+export function siteGo(site) {
+  return goLevel(site?.vetoed ? 0 : site?.parts?.tonight ?? 0, current.site ?? 1);
 }

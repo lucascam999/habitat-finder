@@ -16,9 +16,9 @@ test('a 10% snake night can be green while 40% frogs is not', () => {
   const refs = goRefs(rows);
   assert.ok(refs.groups.snakes < 0.15, `snake ref ${refs.groups.snakes}`);
   assert.ok(refs.groups.frogs > 0.8, `frog ref ${refs.groups.frogs}`);
-  assert.equal(goLevel(0.1, refs.groups.snakes).word, 'Go');
+  assert.equal(goLevel(0.1, refs.groups.snakes).word, 'Definitely go');
   assert.ok(goLevel(0.4, refs.groups.frogs).level <= 2);
-  assert.equal(goLevel(0.001, refs.groups.snakes).word, "Don't go");
+  assert.equal(goLevel(0.001, refs.groups.snakes).word, "Don't bother");
   assert.equal(goLevel(5, 0.1).fill, 1);
 });
 
@@ -32,4 +32,13 @@ test('unseen only drops seen species and recomputes totals', () => {
   const none = excludeSpecies(s, new Set(['snake-a']));
   assert.equal(none.groups.snakes, undefined);
   assert.equal(excludeSpecies(s, new Set()), s);
+});
+
+test('site colour follows tonight against a perfect night at a top spot', async () => {
+  const { setGoRefs, siteGo } = await import('../../src/scoring/go.js');
+  const sites = Array.from({ length: 10 }, (_, i) => ({ parts: { place: 0.4 + i * 0.04, tonight: 0.2 } }));
+  setGoRefs(goRefs([], sites));
+  assert.equal(siteGo({ parts: { tonight: 0.7, place: 0.8 } }).word, 'Definitely go');
+  assert.equal(siteGo({ parts: { tonight: 0.05, place: 0.8 } }).word, "Don't bother");
+  assert.equal(siteGo({ vetoed: true, parts: { tonight: 0.9, place: 0.9 } }).word, "Don't bother");
 });

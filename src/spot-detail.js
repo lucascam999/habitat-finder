@@ -6,7 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
-import { goFor } from './scoring/go.js';
+import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
@@ -387,7 +387,7 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'sd-title' },
       el('h2', {}, spot.name),
       el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)),
-    ctx.site ? el('div', { class: 'sd-score' }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, 'out of 10 tonight'), scoreView ? el('span', {}, `${scoreView.pct}% any find`) : null)
+    ctx.site ? el('div', { class: `sd-score go-${siteGo(ctx.site).level}` }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, `out of 10 tonight, ${siteGo(ctx.site).word.toLowerCase()}`), scoreView ? el('span', {}, `${scoreView.pct}% any find`) : null)
       : scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'tonight')) : null);
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
   if (ctx.onToggleSave) {

@@ -2,6 +2,7 @@
 // same engine as Tonight. Pure functions here; drawing lives in main.js.
 // Layout chosen 20 Dec: a day strip on top with the best outings underneath.
 
+import { goFor, siteGo } from './scoring/go.js';
 import { findChance } from './scoring/model.js';
 
 const GROUPS = ['snakes', 'frogs', 'geckos', 'dusk'];
@@ -18,15 +19,15 @@ const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
 export function metricValue(row, metric, siteFor) {
   if (metric === 'all') {
     const s = siteFor(row);
-    return { value: s.value, label: s.ten.toFixed(1) };
+    return { value: s.value, label: s.ten.toFixed(1), go: siteGo(s) };
   }
   if (GROUPS.includes(metric)) {
     const p = row.score.groups[metric]?.today ?? 0;
-    return { value: p, label: `${Math.round(p * 100)}%` };
+    return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { group: metric }) };
   }
   const ps = Object.values(row.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === metric).map((s) => s.today);
   const p = anyOf(ps);
-  return { value: p, label: `${Math.round(p * 100)}%` };
+  return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { speciesId: metric }) };
 }
 
 /**

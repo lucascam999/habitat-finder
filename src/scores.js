@@ -48,7 +48,7 @@ export function createScorer(data, opts = {}) {
   const pending = new Map(); // spot id -> promise
   let drop = new Set(); // species left out (Unseen only: the life list)
   const shown = (row) => (drop.size ? { ...row, score: excludeSpecies(row.score, drop) } : row);
-  const refresh = () => setGoRefs(goRefs([...rows.values()]));
+  const refresh = () => { const rs = [...rows.values()]; setGoRefs(goRefs(rs, rs.map((r) => siteScore(r.score, { spot: r.spot, speciesById, profiles })))); };
 
   /** Leave these species out of every score (empty set: show all). */
   function setExclude(ids) {
