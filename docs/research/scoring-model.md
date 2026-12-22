@@ -145,3 +145,19 @@ Record share measures how often people meet and photograph a species, not true a
 ## Planner (20 Dec 2026)
 
 The Plan tab runs the same model over the next 7 nights of the Open-Meteo forecast (the same 7-day forecast URL as tonight, so no extra requests). Local records stay at today's 90-day window for every night. Each night is ranked by the site score, a group's chance or one species' chance. Forecast skill drops with lead time, so nights 5 to 7 are rougher guides than tonight and tomorrow. Code: src/planner.js, scores.js scoreWeek.
+
+### Target species guilds (22 Dec 2026)
+
+Lucas's targets each got a check against Sydney iNaturalist records (evidence `inat-sydney-target-fit`, numbers in `docs/research/species-ratios.txt`). Curves are estimates: shares relative to the group, shrunk halfway towards no effect because counts are small.
+
+| Species | Change | Main evidence |
+|---|---|---|
+| Giant Burrowing Frog | Own guild: Penman 2006 rain curve (5 mm in 24 h) plus a steeper warmth curve | Penman et al. 2006; share 2x at 22 C or more |
+| Golden-crowned Snake | Adds humidity (likes 75% or more) and wind (drops past 20 km/h) | Share 1.3 vs 0.6; 0.35 in wind |
+| Bandy-bandy | Own warmer temperature curve, dislikes very humid nights | Share 1.7 at 24 C or more |
+| Death Adder | Own hot curve, drops after rain in the last 3 days | Share 2.2 at 24 C or more, 1.9 when dry |
+| Thick-tailed Gecko | Own warmer curve, prefers drier air | Share 1.5 from 22 C, 1.9 below 60% |
+| Lesueur's Velvet Gecko | Unchanged: no pattern beyond the gecko group | 54 records, flat |
+| Diamond Python, Broad-headed Snake | Unchanged: python is most of the group curve; Broad-headed has 22 timed records, consistent with the group | Webb & Shine 1998 |
+
+Check (in-sample, so not proof): on the best third of nights by the species' own curve, records were 1.5 to 3 times those on the worst third, against 1 to 1.3 for the group curve for Golden-crowned and Giant Burrowing Frog.
