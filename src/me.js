@@ -165,11 +165,11 @@ export function renderMe(root, data, ctx = {}) {
     const missing = scorer ? ids.filter((id) => !scorer.rows.has(id) && !scorer.unscored.has(id)).map((id) => spots.get(id)) : [];
     if (scorer && missing.length && !scoring) {
       scoring = true;
-      scorer.scoreAll(missing).then(() => { scoring = false; if (pane === 'saved' && root.isConnected) fillSaved(); }, () => { scoring = false; });
+      scorer.whenAll().then(() => { scoring = false; if (pane === 'saved' && root.isConnected) fillSaved(); }, () => { scoring = false; });
     }
     const rows = ids.map((id) => {
       const spot = spots.get(id);
-      const km = Math.round(kmBetween(HOME, spot.location));
+      const km = ctx.kmTo?.(spot) ?? Math.round(kmBetween(HOME, spot.location) * 10) / 10;
       const row = scorer?.rows.get(id);
       const site = row ? scorer.site(id, km) : null;
       const view = row ? spotView(row.score, species) : null;

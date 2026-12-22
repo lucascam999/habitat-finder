@@ -264,9 +264,9 @@ function logButton(onLog) {
  * relative likelihood"). Shows `first` rows, the rest behind a tap.
  * @param {object[]} items  spotView().allSpecies
  */
-export function speciesChanceList(items, first = 6) {
+export function speciesChanceList(items, first = 6, night = undefined) {
   // Bars fill against a great night for that species (go colours, Lucas 21 Dec).
-  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
+  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
     el('div', { class: 'sc-top' },
       el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), s.name),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
@@ -399,6 +399,7 @@ export function renderSpotDetail(root, ctx) {
   }
 
   const parts = [head];
+  if (scoreView?.vetoed) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `Tonight's forecast trips a safety limit, so this spot scores 0. On its best night: ${scoreView.bestPct}% chance of any find.`)));
   const gate = gateWarning(spot, access, ctx.now || new Date());
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
@@ -417,7 +418,8 @@ export function renderSpotDetail(root, ctx) {
     }
     parts.push(chips);
     // Keep the chosen chip in view when the row scrolls sideways.
-    requestAnimationFrame(() => chips.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
+    // Scroll only the row: scrollIntoView also moved the sheet and hid the title.
+    requestAnimationFrame(() => { const on = chips.querySelector('[aria-pressed="true"]'); if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2; });
 
     const stats = el('div', { class: 'sd-stats' });
     for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
@@ -473,8 +475,8 @@ export function renderSpotDetail(root, ctx) {
   if (scoreView?.allSpecies?.length) {
     parts.push(el('div', { class: 'card sd-section sd-likely' },
       el('div', { class: 'label' }, 'Most likely tonight'),
-      el('div', { class: 'meta' }, 'Chance of finding each in 2 hours tonight. Bars are relative to the most likely. Potential, never a guarantee.'),
-      speciesChanceList(scoreView.allSpecies)));
+      el('div', { class: 'meta' }, 'Chance of finding each in 2 hours tonight. Bars and colours show how good tonight and this spot are for that species. Potential, never a guarantee.'),
+      speciesChanceList(scoreView.allSpecies, 6, ctx.night)));
   }
 
   const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);

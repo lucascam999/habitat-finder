@@ -265,7 +265,8 @@ body[data-view="spot"] .topbar { display: none; }
 }
 .sd-title { flex: 1; min-width: 0; }
 .sd-title h2 { margin: 0 0 2px; font-size: 1.1rem; }
-.sd-score { text-align: right; }
+.sd-score { flex: none; width: 88px; text-align: right; }
+.sd-score span { display: block; line-height: 1.25; }
 .sd-score b { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.1; }
 .sd-score span { font-size: 0.7rem; color: var(--muted); }
 .sd-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }

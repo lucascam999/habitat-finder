@@ -318,3 +318,48 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   expect(await snapshot()).toEqual(first);
   await expect(page.locator('#tab-tonight .as-of')).toContainText('Forecast as of');
 });
+
+test('audit: one score everywhere, and filters survive a refresh @site', async ({ page }) => {
+  await openMap(page);
+  const map = page.locator('#map');
+  await expect(map).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  // The map card, Tonight and the spot page show the same number.
+  const card = page.locator('.spot-card').first();
+  const id = await card.getAttribute('data-card');
+  const ten = (await card.locator('.pct').innerText()).replace('/10', '');
+  expect(ten).toMatch(/^\d+\.\d$/);
+  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await expect(page.locator(`#tab-tonight [data-score-id="${id}"] .q-pct`)).toContainText(ten);
+  await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
+  // Radius and animal filter are still on after a refresh, with the same spots.
+  await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes', radiusKm: 50 }));
+  const list = () => page.evaluate(() => window.__hfMap.picked().map((p) => p.spot.id));
+  const before = await list();
+  await expect(page.locator('#tab-tonight .q-pct').first()).toContainText('snakes');
+  await page.reload();
+  await expect(map).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await expect(page.locator('#place-btn')).toContainText('50 km');
+  expect(await list()).toEqual(before);
+});
+
+test('audit: a spot opened straight from a link gets its score @site', async ({ page }) => {
+  await page.goto('/index.html#spot=darri-track');
+  await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10', { timeout: 15000 });
+  await page.waitForLoadState('networkidle');
+});
+
+test('audit: a gusty night never looks like a go, and says why @site', async ({ page }) => {
+  // Gusts over the limit everywhere: nothing ranks, the reason is shown, no green zeros.
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
+    const { fakeForecastBody } = await import('./fake-forecast.js');
+    const body = JSON.parse(fakeForecastBody(route.request().url()));
+    for (const om of [body].flat()) om.hourly.wind_gusts_10m = om.hourly.wind_gusts_10m.map(() => 60);
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('left out tonight');
+  await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(0);
+  await expect(page.locator('#tab-tonight .q-pct.go-2, #tab-tonight .q-pct.go-3, #tab-tonight .q-pct.go-4')).toHaveCount(0);
+});
