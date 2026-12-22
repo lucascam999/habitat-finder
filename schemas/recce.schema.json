@@ -1,0 +1,26 @@
+{
+  "$id": "recce",
+  "title": "Recce note",
+  "description": "Something Lucas added from the app on a recce: a parking place, a road, a gate or sign, or a note. First-hand and NOT checked by us, so every record here is unconfirmed by definition. Shown apart from checked data, and never changes access rules, gate times or scores. Pull-offs found from maps or imagery belong in the routes data (afterGate), not here. Never an animal location: this file is public. Written by scripts/recce-ingest.mjs from a GitHub form Lucas submits.",
+  "file": { "key": "recce" },
+  "$defs": {
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "record": {
+      "type": "object",
+      "required": ["id", "spotId", "kind", "name", "seenOn", "via"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "spotId": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["parking", "road", "gate", "note"] },
+        "name": { "description": "Short description, up to 80 characters.", "type": "string", "pattern": "^[^\\n]{1,80}$" },
+        "lat": { "description": "Parking, gate and note only.", "$ref": "#/$defs/lat" },
+        "lng": { "$ref": "#/$defs/lng" },
+        "path": { "description": "Road only: [lat, lng] points in driving order.", "type": "array", "minItems": 2, "maxItems": 60, "items": { "$ref": "#/$defs/point" } },
+        "signs": { "description": "Parking only: what the signs said.", "enum": ["none-seen", "parking-ok", "no-parking", "not-checked"] },
+        "seenOn": { "description": "The day it was added.", "type": "string", "format": "date" },
+        "via": { "description": "gps: added at the phone's position. map: placed by hand on the map, maybe from home.", "enum": ["gps", "map"] }
+      }
+    }
+  }
+}
