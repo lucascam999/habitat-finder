@@ -92,6 +92,12 @@ export function checkCrossRules(data) {
     if (acc && !acc.nightWalkInLegal && !spot.methods.includes('road-cruise') && spot.openHoursOnly?.reason !== 'park-closes') {
       problems.push(`access "${acc.id}" bans night walk-ins, so the spot must be a road cruise or marked openHoursOnly (park-closes)`);
     }
+    const backup = spot.openHoursOnly?.backupSpotId;
+    if (backup) {
+      const b = data.spots.find((x) => x.id === backup);
+      if (!b) problems.push(`openHoursOnly.backupSpotId "${backup}" not found`);
+      else if (b.openHoursOnly) problems.push(`backup spot "${backup}" is itself open hours only`);
+    }
     if (spot.openHoursOnly && acc && !acc.hours?.daylightSaving?.close) {
       problems.push(`openHoursOnly needs closing times on access "${acc.id}"`);
     }

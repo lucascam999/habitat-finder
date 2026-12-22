@@ -163,6 +163,7 @@
           "properties": {
             "reason": { "enum": ["vehicle-gate", "park-closes"] },
             "outByMinutes": { "type": "integer", "minimum": 0, "maximum": 120 },
+            "backupSpotId": { "description": "A nearby spot that stays legal after the gate locks or the park closes, shown beside the warning. Leave out when nothing suitable is close.", "$ref": "#/$defs/id" },
             "note": { "type": "string", "minLength": 1 }
           }
         },
