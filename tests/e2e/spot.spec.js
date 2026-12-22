@@ -70,7 +70,7 @@ test('spot detail: a spot with no route says so and still shows species and acce
   await expect(detail).toBeVisible();
   await expect(detail.locator('[data-no-route]')).toContainText('No mapped route yet');
   // Park with closing hours: red warning first thing on the page.
-  await expect(detail.locator('.gate-warn[data-gate="whole-park"]')).toContainText('Whole park closed');
+  await expect(detail.locator('.gate-warn[data-gate="whole-park"][data-level="warn"]')).toContainText('Whole park closed');
   await expect(detail.locator('.sd-zone').first()).toBeVisible();
   await expect(detail).toContainText('Access, parking and hazards');
 });
@@ -140,6 +140,21 @@ const TEST_CRUISE_ROUTE = {
     stops: [{ n: 1, title: 'Road over a creek: Test Creek', at: [-33.71, 151.11], habitat: 'wetland-creek', text: 'Made-up slow point.', kind: 'road-crossing' }]
   }]
 };
+
+test('gate warning: an open-hours-only cruise links its backup walk', async ({ page }) => {
+  await page.route(/fixtures\/good\/spots\.json/, async (route) => {
+    const res = await route.fetch();
+    const file = await res.json();
+    file.spots.find((s) => s.id === 'test-park-cruise').openHoursOnly = { reason: 'park-closes', outByMinutes: 15, note: 'Made-up test note.', backupSpotId: 'test-gully-walk' };
+    await route.fulfill({ response: res, json: file });
+  });
+  await ready(page, '?data=tests/fixtures/good#spot=test-park-cruise');
+  const detail = page.locator('#tab-spot');
+  await expect(detail.locator('.gate-warn[data-level="warn"]')).toContainText('be out by');
+  await detail.locator('[data-backup="test-gully-walk"]').click();
+  await expect(detail.locator('h2')).toHaveText('Test Gully Walk');
+  await expect(detail.locator('.gate-warn')).toHaveCount(0);
+});
 
 test('cruise loop: Tonight card draws the loop on the map with stops', async ({ page }) => {
   await page.route(/fixtures\/good\/routes\.json/, async (route) => {

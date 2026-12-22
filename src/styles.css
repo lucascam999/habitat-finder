@@ -612,3 +612,7 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 /* Gate or park hours: red, at the top of the spot page (Lucas, 22 Dec). */
 .gate-warn { background: rgba(214, 64, 52, 0.16); border: 1px solid #d64034; border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; color: var(--text); }
 .gate-warn .gate-title { color: #ff7b70; font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+.gate-warn .gate-backup { display: block; margin-top: 6px; color: var(--accent); }
+/* Walks with closing hours: smaller yellow note, never the red warning. */
+.gate-warn.note { background: rgba(227, 194, 107, 0.08); border-color: var(--warn); padding: 6px 10px; font-size: 0.78rem; }
+.gate-warn.note .gate-title { color: var(--warn); font-size: 0.84rem; }

@@ -476,6 +476,8 @@ function openSpot(id, optionId, fit = true) {
     onSelect: (opt) => openSpot(id, opt),
     onStopTap: (n) => mapCtl?.focusStop(n),
     onClose: () => closeSpot(),
+    backupSpot: appData.spots.find((x) => x.id === spot.openHoursOnly?.backupSpotId) || null,
+    onOpenSpot: (other) => openSpot(other),
     onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
     isSaved: loadSaved().includes(id),
     onToggleSave: () => { toggleSaved(id); meApi?.refresh(); openSpot(id, selected, false); },

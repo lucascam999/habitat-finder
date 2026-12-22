@@ -299,6 +299,15 @@ export function gateClock(t) {
  * locks tonight (daylight saving or standard time), and whether only the
  * vehicle gate shuts or the whole park closes. Null when nothing closes.
  */
+/** Link under the gate warning to a nearby spot that stays legal after close. */
+function gateBackup(ctx) {
+  if (!ctx.backupSpot) return null;
+  const b = el('button', { type: 'button', class: 'linkish gate-backup', 'data-backup': ctx.backupSpot.id },
+    el('b', {}, 'After the gate locks: '), `${ctx.backupSpot.name} \u203a`);
+  b.addEventListener('click', () => ctx.onOpenSpot?.(ctx.backupSpot.id));
+  return b;
+}
+
 export function gateWarning(spot, access, now = new Date()) {
   if (!access || access.closure === 'none') return null;
   const dst = sydneyDst(now);
@@ -318,20 +327,33 @@ export function gateWarning(spot, access, now = new Date()) {
     const t = ch * 60 + cm - (only.outByMinutes || 0);
     outBy = ` This spot only works while it is open: be out by ${gateClock(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`)}.${only.note ? ` ${only.note}` : ''}`;
   }
+  if (!cruise) {
+    // Walks never drop out at closing time (Lucas, 22 Dec): a smaller yellow note.
+    if (access.closure === 'vehicle-gate') {
+      return {
+        kind: 'vehicle-gate', level: 'note',
+        title: `Vehicle gate locks at ${gateClock(h.close)}`,
+        text: `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherLine} Walking in is legal: after that, park outside the gate.`
+      };
+    }
+    return {
+      kind: 'whole-park', level: 'note',
+      title: `Park closes at ${gateClock(h.close)}`,
+      text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} NPWS says entering after close is an offence.`
+    };
+  }
   if (access.closure === 'vehicle-gate') {
     return {
-      kind: 'vehicle-gate',
+      kind: 'vehicle-gate', level: 'warn',
       title: `Vehicle gate locked ${tonight}`,
-      text: `Tonight (${season}) the gate locks at ${gateClock(h.close)}.${otherLine} `
-        + (cruise ? 'Be out before it locks: cruising past the gate stops then. ' : 'Only the vehicle gate shuts: walking in stays legal. ')
-        + 'Never park inside the gate.' + outBy
+      text: `Tonight (${season}) the gate locks at ${gateClock(h.close)}.${otherLine} Be out before it locks: cruising past the gate stops then. Never park inside the gate.` + outBy
     };
   }
   return {
-    kind: 'whole-park',
+    kind: 'whole-park', level: 'warn',
     title: `Whole park closed ${tonight}`,
-    text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence, so no walk-ins after dark.`
-      + (access.roadCruiseLegal ? ' Through public roads stay open to drive, but do not stop or walk in.' : '') + outBy
+    text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence.`
+      + (access.roadCruiseLegal ? ' Through public roads stay open to drive, but do not stop or walk in.' : ' No cruising after close.') + outBy
   };
 }
 
@@ -376,9 +398,10 @@ export function renderSpotDetail(root, ctx) {
 
   const parts = [head];
   const gate = gateWarning(spot, access, ctx.now || new Date());
-  if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind}`, role: 'alert', 'data-gate': gate.kind },
+  if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
-    el('div', {}, gate.text)));
+    el('div', {}, gate.text),
+    gate.level === 'warn' ? gateBackup(ctx) : null));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   if (closed) parts.push(closed);
 
