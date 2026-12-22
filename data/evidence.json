@@ -1521,6 +1521,50 @@
           "checked": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "inat-sydney-night-bands",
+      "citation": "Habitat Finder analysis (scripts/fit-night-bands.mjs): the app's night quality (season x weather) on every Sydney evening 2016 to 2026, percentiles from 2016 to 2022, checked on 2023 to 2026 against iNaturalist night records per 100 other night observations. docs/research/night-bands.md.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "On held-out nights, Definitely go (top 10% of nights) had 3.8 times the snake records and 2 times the gecko records of Fair nights; Don't bother nights had 0.2 and 0.27 times.",
+          "groups": [
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "season"
+          ]
+        },
+        {
+          "text": "Frogs: Don't bother 0.2 and Poor 0.6 times Fair, but Good 0.88 and Definitely go 1.12, so frog colours separate good from great only weakly.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "rain",
+            "season"
+          ]
+        }
+      ],
+      "caveats": "Weather curves were fitted on all years, so the check covers the cut points but is not fully independent. One weather point for all of Sydney. Records reflect people as well as animals.",
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/observations/histogram?date_field=observed&interval=day&nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&verifiable=true&hour=19,20,21,22,23",
+          "title": "iNaturalist night record histograms (query used, per year and taxon)",
+          "checked": "2026-12-22"
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&timezone=Australia%2FSydney",
+          "title": "Open-Meteo historical weather",
+          "checked": "2026-12-22"
+        }
+      ]
     }
   ]
 }

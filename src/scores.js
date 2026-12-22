@@ -5,7 +5,7 @@ import { scoreSpotLive, localDate, fetchInputs } from './scoring/live.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots } from './scoring/model.js';
 import { siteScore } from './scoring/site.js';
-import { excludeSpecies, goRefs, setGoRefs } from './scoring/go.js';
+import { excludeSpecies, configureGo, nightOf, setCurrentNight } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
 const CONCURRENCY = 4;
@@ -36,19 +36,21 @@ export function createScorer(data, opts = {}) {
   }
   const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
   const speciesById = new Map((data.species || []).map((s) => [s.id, s]));
+  configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [] });
 
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
   function site(spotId, km = null) {
     const row = rows.get(spotId);
     if (!row) return null;
-    return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
+    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km }), night: row.score.night };
   }
   const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
   const raw = new Map(); // spot id -> { spot, score } as scored
   const pending = new Map(); // spot id -> promise
   let drop = new Set(); // species left out (Unseen only: the life list)
-  const shown = (row) => (drop.size ? { ...row, score: excludeSpecies(row.score, drop) } : row);
-  const refresh = () => { const rs = [...rows.values()]; setGoRefs(goRefs(rs, rs.map((r) => siteScore(r.score, { spot: r.spot, speciesById, profiles })))); };
+  // Each shown score carries where its night sits among past nights (go colours).
+  const shown = (row) => { const score = drop.size ? excludeSpecies(row.score, drop) : row.score; return { ...row, score: { ...score, night: nightOf(score) } }; };
+  const refresh = () => setCurrentNight([...rows.values()].map((r) => r.score.night));
 
   /** Leave these species out of every score (empty set: show all). */
   function setExclude(ids) {
@@ -169,7 +171,7 @@ export function createScorer(data, opts = {}) {
 
   /** Site score for a week row. */
   function siteFor(row, km = null) {
-    return siteScore(row.score, { spot: row.spot, speciesById, profiles, km });
+    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km }), night: row.score.night };
   }
 
   return { date, rows, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
