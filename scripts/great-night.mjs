@@ -1,17 +1,22 @@
 #!/usr/bin/env node
 // Great-night check (Lucas, 19 Dec: email at 3pm when a spot scores 8/10 or
 // more). Scores every verified spot for tonight with live weather and records,
-// then prints the site scores, best first, as JSON. The scheduled task reads
-// this and sends the email; this script sends nothing.
+// then prints the site scores, best first, as JSON. Spots closed by NPWS are
+// left out, as in the app. This script sends nothing: with --issue it writes
+// the GitHub issue that .github/workflows/great-night.yml posts, and GitHub
+// emails it.
 //
 //   NODE_USE_ENV_PROXY=1 node scripts/great-night.mjs [--threshold 8] [--date YYYY-MM-DD]
+//     [--issue issue.json --owner login [--test]]
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { scoreSpotLive, localDate } from '../src/scoring/live.js';
 import { calibrate, trialsFromLogs } from '../src/scoring/calibrate.js';
 import { siteScore } from '../src/scoring/site.js';
 import { DEFAULT_FILTER, candidates } from '../src/spot-filter.js';
 import { kmBetween } from '../src/data.js';
+import { closuresFor } from '../src/closures.js';
+import { alertIssue, strictFetcher } from '../src/great-night.js';
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
@@ -29,14 +34,21 @@ const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
 const speciesById = new Map(data.species.map((s) => [s.id, s]));
 
+const routeNames = new Map(read('routes').routes.map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
+const closures = closuresFor(data.spots, read('access').access, read('park-alerts').alerts, routeNames);
+
 // Same spots the app would consider: walk and cruise, night, inside the radius.
 const pool = new Map();
-for (const mode of ['walk', 'cruise']) for (const s of candidates(data.spots, { ...DEFAULT_FILTER, mode })) pool.set(s.id, s);
+for (const mode of ['walk', 'cruise']) for (const s of candidates(data.spots, { ...DEFAULT_FILTER, mode })) {
+  if (closures.get(s.id)?.status !== 'closed') pool.set(s.id, s);
+}
 
 const rows = [];
 for (const spot of pool.values()) {
   try {
-    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration });
+    const { run: fetcher, state } = strictFetcher();
+    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher });
+    if (state.failed) throw new Error(state.failed);
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
     const site = siteScore(score, { spot, speciesById, profiles, km });
     const pct = (g) => Math.round((score.groups[g]?.today ?? 0) * 100);
@@ -51,3 +63,16 @@ for (const spot of pool.values()) {
 rows.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
 const great = rows.filter((r) => r.score >= threshold);
 console.log(JSON.stringify({ date, threshold, origin: origin.name, great, all: rows }, null, 2));
+
+const issuePath = arg('--issue');
+if (issuePath) {
+  const issue = alertIssue({ date, threshold, great }, { owner: arg('--owner'), test: process.argv.includes('--test') });
+  if (issue) writeFileSync(issuePath, JSON.stringify(issue));
+}
+
+// Fail loudly when the check is not worth trusting, so GitHub flags the run.
+const failed = rows.filter((r) => r.error);
+if (!rows.length || failed.length > rows.length / 2) {
+  console.error(`Great-night check failed: ${failed.length} of ${rows.length} spots could not be scored (${failed[0]?.error ?? 'no spots'})`);
+  process.exitCode = 1;
+}
