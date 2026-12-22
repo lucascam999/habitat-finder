@@ -1,74 +1,146 @@
-// Go or don't-go colours (Lucas, 21 Dec, layout C "relative meters").
-// A chance is coloured against what is realistic for that group or species,
-// so 10% for a snake can be green while frogs need far more.
+// Go or don't-go colours (Lucas, 21 and 22 Dec). The number says where (the
+// chance of a find); the colour says when: how tonight compares with about
+// 10 years of real Sydney nights for the same animals.
 //
-// Reference ("a great night here"): the 90th percentile of best-night chances
-// across the scored spots for a group, and the best spot's best-night chance
-// for a species. Tonight's chance over that reference fills the meter, and the
-// fill sets the colour. Cut points are a judgement call.
-// Pure functions, no DOM.
+// Night quality for a group or species = season x weather from the app's own
+// model (0 on a safety veto). data/night-bands.json holds its percentiles over
+// past nights (scripts/fit-night-bands.mjs). Tonight's percentile sets the
+// band: "better than 9 in 10 nights" is Definitely go. Because each species
+// has its own table, a rare species goes green on its own good nights even
+// when its chance is low. Held-out checks: docs/research/night-bands.md.
+// Pure functions plus a small registry the scorer fills; no DOM.
 
-import { anyOf } from './model.js';
+import { anyOf, seasonOn } from './model.js';
+import { worthOf } from './site.js';
 
-export const GO_LEVELS = [
-  { min: 0, word: "Don't bother" },
-  { min: 0.15, word: 'Poor' },
-  { min: 0.3, word: 'Fair' },
-  { min: 0.5, word: 'Good' },
-  { min: 0.7, word: 'Definitely go' }
+export const BANDS = [
+  { fromPercentile: 0, word: "Don't bother" },
+  { fromPercentile: 20, word: 'Poor' },
+  { fromPercentile: 40, word: 'Fair' },
+  { fromPercentile: 70, word: 'Good' },
+  { fromPercentile: 90, word: 'Definitely go' }
 ];
+export const GO_LEVELS = BANDS.map((b) => ({ min: b.fromPercentile / 100, word: b.word }));
 
 const NIGHT = ['frogs', 'snakes', 'geckos'];
-const FLOOR = 0.01;
 
-function quantile(xs, q) {
-  if (!xs.length) return null;
-  const s = [...xs].sort((a, b) => a - b);
-  const i = (s.length - 1) * q;
-  const lo = Math.floor(i);
-  return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo);
+/** Percentile (0 to 100) of x in a table of values at `ps` percentiles. */
+export function percentileIn(q, x, ps = q.map((_, i) => (i * 100) / (q.length - 1))) {
+  if (x <= q[0]) return 0;
+  for (let i = 1; i < q.length; i++) {
+    if (x <= q[i]) return ps[i - 1] + ((ps[i] - ps[i - 1]) * (x - q[i - 1])) / Math.max(1e-9, q[i] - q[i - 1]);
+  }
+  return 100;
+}
+
+/** Band for a percentile (null: no forecast). */
+export function goLevel(pct, vetoed = false) {
+  if (pct === null || pct === undefined) return { level: 'na', word: 'No forecast', fill: 0, pct: null, why: 'No forecast yet' };
+  const p = vetoed ? 0 : pct;
+  const level = BANDS.filter((b) => p >= b.fromPercentile).length - 1;
+  const tens = Math.min(10, Math.max(0, Math.round(p / 10)));
+  const why = vetoed ? 'Safety veto tonight (gusts, storm or flood rain)' : tens >= 10 ? 'Among the best nights of the year' : `Better than ${tens} in 10 nights`;
+  return { level, word: BANDS[level].word, fill: p / 100, pct: p, why };
+}
+
+// Registry: bands, profiles and species, set once by the scorer.
+let ctx = { bands: new Map(), profiles: new Map(), speciesById: new Map(), groupSpecies: {} };
+let currentNight = { groups: {}, species: {}, overall: null };
+
+export function configureGo({ bands = [], profiles = new Map(), species = [] }) {
+  const groupSpecies = {};
+  for (const s of species) if (profiles.has(s.id)) (groupSpecies[s.group] ??= []).push(s.id);
+  ctx = { bands: new Map(bands.map((b) => [b.id, b])), profiles, speciesById: new Map(species.map((s) => [s.id, s])), groupSpecies };
+}
+
+/** Group season: record-share weighted mean of its species (as the fit). */
+function groupSeason(gid, date) {
+  let w = 0;
+  let sum = 0;
+  for (const id of ctx.groupSpecies[gid] ?? []) {
+    const p = ctx.profiles.get(id);
+    const share = Math.max(p.share ?? 0, 1e-4);
+    w += share;
+    sum += share * seasonOn(p.season, date);
+  }
+  return w ? sum / w : 1;
 }
 
 /**
- * References from scored rows ([{score}]): per group, per species, and for
- * any night find.
+ * Where a scored night sits among past nights, per group and species, and
+ * overall for the spot (its species weighted by worth x best-night chance,
+ * so the colour follows Unseen only, Targets only and the spot's own mix).
  */
-export function goRefs(rows, sites = []) {
-  const groups = {};
-  const species = {};
-  const night = [];
-  for (const { score } of rows) {
-    if (!score) continue;
-    night.push(score.bestDay);
-    for (const [id, g] of Object.entries(score.groups)) {
-      (groups[id] ??= []).push(g.bestDay);
-      for (const s of g.species) species[s.speciesId] = Math.max(species[s.speciesId] ?? 0, s.bestDay);
+export function nightOf(score) {
+  const out = { groups: {}, species: {}, overall: null, overallVetoed: false };
+  if (!score?.groups) return out;
+  let wSum = 0;
+  let pSum = 0;
+  let vetoedAll = true;
+  for (const [gid, g] of Object.entries(score.groups)) {
+    const cond = g.conditions;
+    if (!cond) continue;
+    const vetoed = cond.vetoes.length > 0;
+    const band = ctx.bands.get(gid);
+    const x = vetoed ? 0 : cond.activity * cond.detection * groupSeason(gid, score.date);
+    out.groups[gid] = { pct: band ? percentileIn(band.q, x) : null, vetoed };
+    for (const s of g.species) {
+      const sb = ctx.bands.get(s.speciesId) ?? band;
+      const pct = sb ? percentileIn(sb.q, vetoed ? 0 : s.season * s.weather) : null;
+      out.species[s.speciesId] = { pct, vetoed, basis: ctx.bands.get(s.speciesId)?.basis ?? 'group' };
+      if (NIGHT.includes(gid) && pct !== null) {
+        const w = Math.max(1e-6, s.bestDay * worthOf(ctx.speciesById.get(s.speciesId), ctx.profiles.get(s.speciesId), gid));
+        wSum += w;
+        pSum += w * (vetoed ? 0 : pct);
+        if (!vetoed) vetoedAll = false;
+      }
     }
   }
-  const ref = (xs) => Math.max(FLOOR, quantile(xs, 0.9) ?? FLOOR);
-  return {
-    // Site score: tonight's part against a perfect night at a top spot (the
-    // 90th percentile of each spot's perfect-night part). Trip time is left
-    // out so the colour says how good the night is, not how far away.
-    site: ref(sites.filter(Boolean).map((x) => x.parts.place)),
-    night: ref(night),
-    groups: Object.fromEntries(Object.entries(groups).map(([id, xs]) => [id, ref(xs)])),
-    species: Object.fromEntries(Object.entries(species).map(([id, v]) => [id, Math.max(FLOOR, v)]))
-  };
+  if (wSum > 0) { out.overall = pSum / wSum; out.overallVetoed = vetoedAll; }
+  return out;
 }
 
-/** Meter fill (0 to 1), level (0 to 4) and word for chance `p` against `ref`. */
-export function goLevel(p, ref) {
-  const fill = ref > 0 ? Math.min(1, Math.max(0, p / ref)) : 0;
-  let level = 0;
-  GO_LEVELS.forEach((l, i) => { if (fill >= l.min) level = i; });
-  return { fill, level, word: GO_LEVELS[level].word };
+const median = (xs) => { const s = xs.filter((x) => x !== null && x !== undefined).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+/** Tonight across the scored spots (weather barely differs across Sydney). */
+export function setCurrentNight(nights) {
+  const groups = {};
+  const species = {};
+  for (const n of nights) {
+    for (const [k, v] of Object.entries(n.groups)) (groups[k] ??= []).push(v);
+    for (const [k, v] of Object.entries(n.species)) (species[k] ??= []).push(v);
+  }
+  const pick = (vs) => ({ pct: median(vs.map((v) => v.pct)), vetoed: vs.filter((v) => v.vetoed).length * 2 > vs.length, basis: vs[0]?.basis });
+  currentNight = {
+    groups: Object.fromEntries(Object.entries(groups).map(([k, vs]) => [k, pick(vs)])),
+    species: Object.fromEntries(Object.entries(species).map(([k, vs]) => [k, pick(vs)])),
+    overall: median(nights.map((n) => n.overall)),
+    overallVetoed: nights.filter((n) => n.overallVetoed).length * 2 > nights.length
+  };
+}
+export const getCurrentNight = () => currentNight;
+
+/**
+ * Band for a group or species (or the whole night) on `night` (default:
+ * tonight). The first argument is the chance shown beside it; the colour does
+ * not depend on it, only on how good the night is for those animals.
+ */
+export function goFor(_chance, { group, speciesId } = {}, night = currentNight) {
+  const v = speciesId ? night.species[speciesId] : group ? night.groups[group] : { pct: night.overall, vetoed: night.overallVetoed };
+  const g = goLevel(v?.pct ?? null, v?.vetoed);
+  if (v?.basis === 'group-season') g.why += ' (season borrowed from its group: few records)';
+  return g;
+}
+
+/** Band for a site score: its spot's own species mix on that night. */
+export function siteGo(site) {
+  if (site?.vetoed) return goLevel(0, true);
+  return goFor(null, {}, site?.night ?? currentNight);
 }
 
 /**
- * A copy of a scoreSpot() result without some species (Unseen only: drop the
- * species already on the life list). Group and night totals are recomputed the
- * same way scoreSpot() makes them.
+ * A copy of a scoreSpot() result without some species (Unseen only and
+ * Targets only). Group and night totals are recomputed as scoreSpot() does.
  */
 export function excludeSpecies(score, drop) {
   if (!drop?.size) return score;
@@ -93,20 +165,4 @@ export function excludeSpecies(score, drop) {
     expected: all.reduce((a, s) => a + s.today, 0),
     excluded: drop.size
   };
-}
-
-// The app's current references, set by the scorer as spots are scored.
-let current = { site: 1, night: 1, groups: {}, species: {} };
-export const setGoRefs = (refs) => { current = refs; };
-export const getGoRefs = () => current;
-
-/** Level for a group's chance, or a species' when `speciesId` is given. */
-export function goFor(p, { group, speciesId } = {}) {
-  const ref = speciesId ? current.species[speciesId] : group ? current.groups[group] : current.night;
-  return goLevel(p, ref ?? 1);
-}
-
-/** Level for a site score (out of 10): is tonight worth going out? */
-export function siteGo(site) {
-  return goLevel(site?.vetoed ? 0 : site?.parts?.tonight ?? 0, current.site ?? 1);
 }

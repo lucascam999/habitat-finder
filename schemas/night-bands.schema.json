@@ -1,0 +1,19 @@
+{
+  "$id": "night-bands",
+  "title": "Night bands",
+  "description": "For a group or species, its night quality (season x weather from the app's own model) at 21 percentiles (0, 5, ... 100) over about 10 years of real Sydney evenings, built by scripts/fit-night-bands.mjs. The app places tonight among those nights to colour each score from Don't bother to Definitely go. basis: species = its own season and weather; group-season = season mostly borrowed from its group (few records); group = a whole group.",
+  "file": { "key": "bands" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "kind", "basis", "q"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["group", "species"] },
+        "basis": { "enum": ["group", "species", "group-season"] },
+        "q": { "type": "array", "minItems": 21, "maxItems": 21, "items": { "type": "number", "minimum": 0, "maximum": 1 } }
+      }
+    }
+  }
+}

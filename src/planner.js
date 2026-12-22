@@ -23,11 +23,11 @@ export function metricValue(row, metric, siteFor) {
   }
   if (GROUPS.includes(metric)) {
     const p = row.score.groups[metric]?.today ?? 0;
-    return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { group: metric }) };
+    return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { group: metric }, row.score.night) };
   }
   const ps = Object.values(row.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === metric).map((s) => s.today);
   const p = anyOf(ps);
-  return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { speciesId: metric }) };
+  return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { speciesId: metric }, row.score.night) };
 }
 
 /**

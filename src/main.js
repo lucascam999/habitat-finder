@@ -118,7 +118,7 @@ const SHORT = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Snakes', dusk: 'Dusk'
 // against a great night for that group or species, red (don't go) to green (go).
 function goMeter(p, who) {
   const g = goFor(p, who);
-  return el('span', { class: `go-meter go-${g.level}`, title: g.word }, el('i', { style: `width: ${Math.max(4, Math.round(g.fill * 100))}%` }));
+  return el('span', { class: `go-meter go-${g.level}`, title: `${g.word}: ${g.why}` }, el('i', { style: `width: ${Math.max(4, Math.round(g.fill * 100))}%` }));
 }
 const goClass = (p, who) => `go-${goFor(p, who).level}`;
 /** Colour key: shown on Tonight and Plan (Lucas, 22 Dec). */
@@ -126,7 +126,7 @@ function goLegend() {
   return el('div', { class: 'go-legend', role: 'note' },
     el('div', { class: 'go-legend-bar' }, ...GO_LEVELS.map((_, i) => el('i', { class: `go-${i}` }))),
     el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)),
-    el('small', {}, 'Each number is coloured against a great night for that score, group or species, so 10% can be green for a rare snake. Band cut points are a judgement call.'));
+    el('small', {}, 'Numbers say where: the chance of a find. Colours say when: tonight against 10 years of Sydney nights for those animals, so a rare snake can be green at 5%. Green held up on past nights for snakes and geckos; frogs only weakly.'));
 }
 
 
@@ -142,7 +142,7 @@ function quickRow(spot, view, km, site, target) {
   const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.id })}` }, el('small', {}, SHORT[g.id] || g.label), goMeter(g.chance, { group: g.id }), el('b', {}, `${g.pct}%`)));
   const pct = target
     ? el('b', { class: `q-pct ${goClass(target.chance, { speciesId: target.id })}`, title: `Chance of ${target.name} in 2 hours tonight` }, `${Math.round(target.chance * 100)}%`, el('small', {}, ` ${target.name}`))
-    : el('b', { class: `q-pct go-${siteGo(site).level}`, title: `Site score out of 10: ${siteGo(site).word}` }, site.ten.toFixed(1), el('small', {}, '/10'));
+    : el('b', { class: `q-pct go-${siteGo(site).level}`, title: `Site score out of 10. ${siteGo(site).word}: ${siteGo(site).why}` }, site.ten.toFixed(1), el('small', {}, '/10'));
   if (TONIGHT_ROW === 'columns') {
     return el('summary', { class: 'q-row q-columns' }, name, el('span', { class: 'q-groups' }, ...groups), pct);
   }
@@ -162,7 +162,7 @@ function siteWorking(site, km, species) {
     `Place ${pc(site.parts.place)} on a perfect night, from habitat and past records${site.recent ? `, ${site.recent} species recorded nearby in the last 90 days` : ''}.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`
   ];
-  return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10, ${siteGo(site).word.toLowerCase()}. `), bits.join(' '));
+  return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10. Colour: ${siteGo(site).word.toLowerCase()}, ${siteGo(site).why.toLowerCase()} for these animals. `), bits.join(' '));
 }
 
 function overview(spot, view, site, km, species) {
@@ -170,7 +170,7 @@ function overview(spot, view, site, km, species) {
   const line = el('div', { class: 'score-line' }, `${view.headline}: `, el('em', {}, view.finds));
   const tiles = el('div', { class: 'score-tiles' });
   for (const g of view.groups) {
-    tiles.append(el('div', { class: `score-tile g-${g.id} ${goClass(g.chance, { group: g.id })}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), goMeter(g.chance, { group: g.id }), el('span', {}, `${goFor(g.chance, { group: g.id }).word}, best ${g.bestPct}%`)));
+    tiles.append(el('div', { class: `score-tile g-${g.id} ${goClass(g.chance, { group: g.id })}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), goMeter(g.chance, { group: g.id }), el('span', {}, `${goFor(g.chance, { group: g.id }).word}: ${goFor(g.chance, { group: g.id }).why.toLowerCase()}`)));
   }
   const note = closureNote(closures.get(spot.id), alertsChecked);
   const parts = [...(note ? [note] : []), siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
