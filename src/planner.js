@@ -4,6 +4,7 @@
 
 import { goFor, siteGo } from './scoring/go.js';
 import { findChance } from './scoring/model.js';
+import { pct } from './scoring/view.js';
 
 const GROUPS = ['snakes', 'frogs', 'geckos', 'dusk'];
 
@@ -23,12 +24,12 @@ export function metricValue(row, metric, siteFor) {
   }
   if (GROUPS.includes(metric)) {
     const p = row.score.groups[metric]?.today ?? 0;
-    return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { group: metric, spotBest: row.score.groups[metric]?.bestDay ?? 0 }, row.score.night) };
+    return { value: p, label: `${pct(p)}%`, go: goFor(p, { group: metric, spotBest: row.score.groups[metric]?.bestDay ?? 0 }, row.score.night) };
   }
   const ps = Object.values(row.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === metric).map((s) => s.today);
   const p = anyOf(ps);
   const best = anyOf(Object.values(row.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === metric).map((s) => s.bestDay));
-  return { value: p, label: `${Math.round(p * 100)}%`, go: goFor(p, { speciesId: metric, spotBest: best }, row.score.night) };
+  return { value: p, label: `${pct(p)}%`, go: goFor(p, { speciesId: metric, spotBest: best }, row.score.night) };
 }
 
 /**

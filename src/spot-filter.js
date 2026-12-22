@@ -82,7 +82,8 @@ export function habitatScore(spot, time, speciesId = null, group = 'all') {
 /** Spots that pass the toggles and lie inside the radius, unranked. */
 export function candidates(spots, filter = DEFAULT_FILTER) {
   const f = { ...DEFAULT_FILTER, ...filter };
-  return spots.filter((s) => matchesMode(s, f.mode) && (f.speciesId || matchesTime(s, f.time, f.group)) &&
+  // A gated road locked at dusk is never a night cruise.
+  return spots.filter((s) => matchesMode(s, f.mode) && !(s.openHoursOnly && f.time === 'night') && (f.speciesId || matchesTime(s, f.time, f.group)) &&
     matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && !(f.newOnly && walked.has(s.id)) && kmBetween(f.origin, s.location) <= f.radiusKm);
 }
 

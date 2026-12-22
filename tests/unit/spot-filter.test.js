@@ -79,3 +79,9 @@ test('New spots only hides walked spots', async () => {
     useWalked([]);
   }
 });
+
+test('a gated road locked at dusk is never a night cruise, only a dusk one', () => {
+  const gated = { ...spot('gated', { methods: ['road-cruise'], targets: [t('d', 'snakes', 'likely'), t('e', 'dusk', 'likely')] }), openHoursOnly: { reason: 'x' } };
+  assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise' })), []);
+  assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise', time: 'dusk' })), ['gated']);
+});
