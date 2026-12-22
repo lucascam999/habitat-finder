@@ -7908,6 +7908,11 @@
           "habitat": "heath-rock",
           "targets": [
             {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
               "speciesId": "cunninghams-skink",
               "group": "dusk",
               "likelihood": "likely"
@@ -8116,6 +8121,11 @@
           "habitat": "woodland-ridge",
           "targets": [
             {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
               "speciesId": "yellow-faced-whipsnake",
               "group": "dusk",
               "likelihood": "occasional"
@@ -8274,6 +8284,11 @@
           "name": "Ridge woodland and heath both sides of the road",
           "habitat": "woodland-ridge",
           "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
             {
               "speciesId": "lace-monitor",
               "group": "dusk",
@@ -8465,6 +8480,11 @@
           "habitat": "woodland-ridge",
           "targets": [
             {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
               "speciesId": "lace-monitor",
               "group": "dusk",
               "likelihood": "likely"
@@ -8625,6 +8645,11 @@
           "habitat": "woodland-ridge",
           "targets": [
             {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
               "speciesId": "lace-monitor",
               "group": "dusk",
               "likelihood": "likely"
@@ -8734,6 +8759,387 @@
           },
           {
             "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=151.125&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canoelands-ridge-track",
+      "name": "Canoelands Ridge walking track, first 3 km (Marramarra NP)",
+      "subareaId": "marramarra-canoelands",
+      "location": {
+        "lat": -33.488,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Canoelands Ridge car park, off Canoelands Rd",
+        "lat": -33.491,
+        "lng": 151.1106,
+        "note": "NPWS car park at the trackhead. No gate listed (park always open)."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "marramarra-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Canoelands Ridge walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/canoelands-ridge-walking-track/visitor-info",
+          "title": "NPWS: Canoelands Ridge walking track (car park off Canoelands Rd; 21 km return, grade 4, short steep hills, formed track; remote, limited signage and mobile reception)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Marramarra National Park",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.488&lng=151.1&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 3,
+        "allTime": 11,
+        "last90Days": 1,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge heath and woodland",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Gully heads off the ridge",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tylers-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 6,
+        "ascentM": null,
+        "surface": "Formed track with short steep hills and occasional steps (NPWS: grade 4 for the full 21 km; this spot is the first 3 km and back)"
+      },
+      "howTo": [
+        "Park at the Canoelands Ridge car park and walk about 3 km out along the ridge, then back the same way. The full track is 21 km: do not attempt it at night.",
+        "Torch rock outcrops and the track edge slowly for snakes and geckos. Evidence here is thin: only about 11 research-grade herp records within 3 km, because very few people search this remote ridge, not because it is empty. The heath and woodland match the Smugglers Ridge spot. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Remote, limited signage and mobile reception (NPWS): carry a map or GPS and tell someone your plans",
+        "Short steep hills and rock steps"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/canoelands-ridge-walking-track/visitor-info",
+            "title": "NPWS: Canoelands Ridge walking track (car park off Canoelands Rd; 21 km return, grade 4, short steep hills, formed track; remote, limited signage and mobile reception)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/marramarra-national-park",
+            "title": "NPWS: Marramarra National Park is always open",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://aussiepythons.com/threads/herping-in-sydney.220701",
+            "title": "Aussie Pythons forum: Herping in Sydney (Marramarra fire trails; long-unburnt areas best)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Marramarra National Park",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.488&lng=151.1&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3000 m",
+            "checked": "2026-12-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "manly-dam-circuit",
+      "name": "Manly Dam circuit track (Manly Vale)",
+      "subareaId": "manly-dam",
+      "location": {
+        "lat": -33.774,
+        "lng": 151.247,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "King St, Manly Vale (street, outside the main gate)",
+        "lat": -33.7819,
+        "lng": 151.2558,
+        "note": "Street parking outside the main gate, which closes 8.30pm in daylight saving (5.30pm otherwise). Never park inside after close."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "manly-dam",
+      "route": {
+        "kind": "walking-track",
+        "name": "Manly Dam Park Circuit Track",
+        "source": {
+          "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam/bushwalking",
+          "title": "Northern Beaches Council: Manly Dam bushwalking (Park Circuit Track 7.3 km, about 3 hours, mostly easy with some steep sections, shared with mountain bikes)",
+          "checked": "2026-12-22"
+        }
+      },
+      "tenure": {
+        "landManager": "Northern Beaches Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/manly-warringah-war-memorial-state-park",
+          "title": "Northern Beaches Council: Manly Warringah War Memorial State Park (public reserve)",
+          "checked": "2026-12-22"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.774&lng=151.247&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-22"
+        },
+        "radiusKm": 1,
+        "allTime": 205,
+        "last90Days": 26,
+        "checked": "2026-12-22"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and woodland above the dam",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Dam shore and Curl Curl Creek",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3,
+        "ascentM": null,
+        "surface": "Bush track, mostly easy with some steep sections, shared with mountain bikes (council: full circuit 7.3 km)"
+      },
+      "howTo": [
+        "Park on King St and walk in past the main gate onto the circuit track, west along the dam shore and back. The full circuit is 7.3 km if you want it.",
+        "The vehicle gate closes 8.30pm in daylight saving (5.30pm otherwise). Council lists pedestrian entries but does not say walking in after hours is allowed: check signs on the night.",
+        "Diamond Pythons are well recorded here (23 research-grade records within 1 km): torch the heath and rock edges slowly. Listen along the shore and Curl Curl Creek for frogs. Skip the Gulgadya Muru Aboriginal walk area. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Mountain bikes on the circuit by day",
+        "Some steep, rocky sections",
+        "Deep water at the dam edge"
+      ],
+      "verified": {
+        "date": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam/bushwalking",
+            "title": "Northern Beaches Council: Manly Dam bushwalking (Park Circuit Track 7.3 km, about 3 hours, mostly easy with some steep sections, shared with mountain bikes)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam",
+            "title": "Northern Beaches Council: Manly Dam gate times",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/manly-warringah-war-memorial-state-park",
+            "title": "Northern Beaches Council: Manly Warringah War Memorial State Park (public reserve)",
+            "checked": "2026-12-22"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.774&lng=151.247&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
             "title": "iNaturalist: research-grade herp records within 1000 m",
             "checked": "2026-12-22"
           }
