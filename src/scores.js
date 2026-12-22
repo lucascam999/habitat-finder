@@ -102,8 +102,9 @@ export function createScorer(data, opts = {}) {
     try { return nightInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm.window, best.location); } catch { return null; }
   }
 
+  const routesById = new Map((data.routes || []).map((r) => [r.id, r]));
   const gateWalks = new Map();
-  const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots)); return gateWalks.get(spot.id); };
+  const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
 
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
   function site(spotId, km = null) {
