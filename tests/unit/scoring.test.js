@@ -368,3 +368,20 @@ test('target species guilds: death adders prefer hot dry nights, Giant Burrowing
   assert.ok(warmWet.gbf.weather > 2 * hotDry.gbf.weather, 'frog: wet beats dry');
   assert.ok(warmWet.gbf.weather > coolWet.gbf.weather, 'frog: warm beats cool');
 });
+
+test('weather: rain and gusts are read for the hour they fell (Open-Meteo labels the hour before)', async () => {
+  const { nightInputs } = await import('../../src/scoring/weather.js');
+  const time = [];
+  for (const d of ['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']) for (let h = 0; h < 24; h++) time.push(`${d}T${String(h).padStart(2, '0')}:00`);
+  const at = (label) => time.indexOf(label);
+  const zero = () => time.map(() => 0);
+  const om = { utc_offset_seconds: 39600, hourly: { time, temperature_2m: time.map(() => 20), relative_humidity_2m: time.map(() => 80), precipitation: zero(), wind_speed_10m: zero(), wind_gusts_10m: zero(), cloud_cover: zero(), weather_code: zero() }, daily: { time: ['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23'], temperature_2m_min: [15, 15, 15, 15], sunset: ['2026-12-20T20:05', '2026-12-21T20:05', '2026-12-22T20:05', '2026-12-22T20:05'] } };
+  // A 50 km/h gust from 10 to 11pm carries the label 23:00.
+  om.hourly.wind_gusts_10m[at('2026-12-22T23:00')] = 50;
+  // 4 mm from 7 to 8pm carries the label 20:00: before the walk, so in rain24, not rain during.
+  om.hourly.precipitation[at('2026-12-22T20:00')] = 4;
+  const w = nightInputs(om, '2026-12-22', { start: '20:00', end: '23:00' }, { lat: -33.7, lng: 151.1 });
+  assert.equal(w.gustMax, 50);
+  assert.equal(w.rainDuring, 0);
+  assert.equal(w.rain24, 4);
+});

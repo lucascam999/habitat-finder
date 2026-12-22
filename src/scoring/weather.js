@@ -79,11 +79,15 @@ export function nightInputs(om, date, window, place) {
   }
   if (!hours.length) throw new Error(`no hourly data in the window on ${date}`);
   const pick = (key) => hours.map((i) => om.hourly[key][i]).filter((v) => v !== null && v !== undefined);
+  // Open-Meteo gives precipitation and gusts for the hour BEFORE each label
+  // (label 21:00 = 8 to 9pm), so for the 8 to 11pm window read labels 21 to 23.
+  const pickAfter = (key) => hours.map((i) => om.hourly[key][i + 1]).filter((v) => v !== null && v !== undefined);
 
-  // Rain sums over 24 h and 72 h ending at the window start.
+  // Rain sums over 24 h and 72 h ending at the window start: labels up to
+  // and including the start label (it holds the hour just before it).
   const startIso = om.hourly.time[hours[0]];
   const s = idx(startIso);
-  const rainBack = (h) => sum(om.hourly.precipitation.slice(Math.max(0, s - h), s).map((v) => v ?? 0));
+  const rainBack = (h) => sum(om.hourly.precipitation.slice(Math.max(0, s - h + 1), s + 1).map((v) => v ?? 0));
 
   // 10-day mean of daily minimum temperature, ending on the scored date.
   const mins = om.daily.temperature_2m_min.slice(Math.max(0, dayIdx - 9), dayIdx + 1).filter((v) => v !== null);
@@ -109,8 +113,8 @@ export function nightInputs(om, date, window, place) {
     tempWindow: round1(mean(pick('temperature_2m'))),
     rhWindow: round1(mean(pick('relative_humidity_2m'))),
     windMax: round1(max(pick('wind_speed_10m'))),
-    gustMax: round1(max(pick('wind_gusts_10m'))),
-    rainDuring: round1(max(pick('precipitation'))),
+    gustMax: round1(max(pickAfter('wind_gusts_10m'))),
+    rainDuring: round1(max(pickAfter('precipitation'))),
     thunder: pick('weather_code').some((c) => c >= 95) ? 1 : 0,
     rain24: round1(rainBack(24)),
     rain72: round1(rainBack(72)),
