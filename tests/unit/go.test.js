@@ -1,7 +1,7 @@
 // Go colours (night bands) and Unseen / Targets only. Scores here are made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { goLevel, percentileIn, excludeSpecies, configureGo, nightOf, goFor, siteGo } from '../../src/scoring/go.js';
+import { goLevel, percentileIn, excludeSpecies, configureGo, nightOf, goFor, siteGo, setSpotTables } from '../../src/scoring/go.js';
 import { checkAll } from '../../src/data.js';
 import { loadFiles, loadSchemas } from './helpers.js';
 
@@ -59,4 +59,27 @@ test('night bands file passes its schema and covers every group', () => {
   const ids = new Set(data['night-bands'].map((b) => b.id));
   for (const g of ['frogs', 'snakes', 'geckos', 'dusk']) assert.ok(ids.has(g), g);
   for (const b of data['night-bands']) for (let i = 1; i < 21; i++) assert.ok(b.q[i] >= b.q[i - 1], `${b.id} rises`);
+});
+
+test('green needs a good night and a good spot', () => {
+  const flat = { season: new Array(12).fill(1), share: 0.01 };
+  configureGo({
+    bands: [{ id: 'snakes', kind: 'group', basis: 'group', q: lin }, { id: 'rare-snake', kind: 'species', basis: 'species', q: lin }],
+    profiles: new Map([['rare-snake', flat]]),
+    species: [{ id: 'rare-snake', group: 'snakes', taxon: 'snake' }]
+  });
+  const n = nightOf(score({ snakes: [cond(0.95), [sp('rare-snake', 0.03, 0.06, 1, 0.95)]] }));
+  setSpotTables({ site: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], groups: {}, species: { 'rare-snake': [0.01, 0.02, 0.03, 0.04, 0.05, 0.06] } });
+  // Great night, best spot for the rare snake: green at a 3% chance.
+  assert.equal(goFor(0.03, { speciesId: 'rare-snake', spotBest: 0.06 }, n).word, 'Definitely go');
+  // Same night, its weakest spot: not green.
+  assert.equal(goFor(0.005, { speciesId: 'rare-snake', spotBest: 0.01 }, n).word, "Don't bother");
+  // A weak site on a great night is red; a top site is green.
+  assert.equal(siteGo({ night: n, parts: { place: 0.1 } }).word, "Don't bother");
+  assert.equal(siteGo({ night: n, parts: { place: 1 } }).word, 'Definitely go');
+  assert.match(siteGo({ night: n, parts: { place: 0.5 } }).why, /^Night: .*Spot: better than 5 in 10 spots in range$/);
+  // A poor night caps even the best spot.
+  const poor = nightOf(score({ snakes: [cond(0.25), [sp('rare-snake', 0.01, 0.06, 1, 0.25)]] }));
+  assert.equal(goFor(0.01, { speciesId: 'rare-snake', spotBest: 0.06 }, poor).word, 'Poor');
+  setSpotTables({});
 });
