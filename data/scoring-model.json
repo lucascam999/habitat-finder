@@ -247,14 +247,101 @@
       ],
       "guilds": [
         {
+          "id": "giant-burrowing-frog",
+          "label": "Giant Burrowing Frog",
+          "species": [
+            "giant-burrowing-frog"
+          ],
+          "why": "Radio-tracked Giant Burrowing Frogs moved most after 5 mm or more of rain on mild, humid, still nights (Penman et al. 2006). In Sydney iNaturalist records (Nov to Mar, 101 records) its share of night frog records rose 1.6 times after 1 to 5 mm in 24 hours and about 2 times on evenings of 22 C or more, so it is a warm wet-night frog more than frogs as a whole. Soaking 3-day totals over 30 mm did not raise its share further (0.45, few records, likely fewer people out in heavy rain), so that dip is not used.",
+          "evidence": [
+            "penman-lemckert-mahony-2006",
+            "inat-sydney-target-fit",
+            "inat-sydney-guild-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain24",
+              "label": "Rain in the last 24 hours",
+              "input": "rain24",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.55
+                ],
+                [
+                  1,
+                  0.6
+                ],
+                [
+                  3,
+                  0.85
+                ],
+                [
+                  5,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Penman et al. 2006 advise surveying after at least 5 mm of rain; the Sydney fit gives about 1.8x on nights after recent rain. The fit's heavier-rain bins have few records and wide intervals, so the curve stays at full from 5 mm, as the tracking study found (judgement call where the two disagree).",
+              "evidence": [
+                "penman-lemckert-mahony-2006",
+                "bionet-giant-burrowing-frog",
+                "inat-sydney-guild-fit"
+              ]
+            },
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.1
+                ],
+                [
+                  14,
+                  0.15
+                ],
+                [
+                  16,
+                  0.25
+                ],
+                [
+                  18,
+                  0.35
+                ],
+                [
+                  21,
+                  0.45
+                ],
+                [
+                  23,
+                  0.75
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit (Nov to Mar): its share of night frog records by evening temperature was 0.3 to 0.4 below 18 C, 0.7 from 18 to 22 C and 1.8 to 2.1 from 22 C, multiplied by the frog group curve. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate. Penman et al. 2006 still found movement above 8 C, so cool nights stay above zero.",
+              "evidence": [
+                "inat-sydney-target-fit",
+                "penman-lemckert-mahony-2006"
+              ]
+            }
+          ]
+        },
+        {
           "id": "burrowing-frogs",
           "label": "Burrowing frogs",
           "species": [
-            "giant-burrowing-frog",
             "eastern-banjo-frog",
             "ornate-burrowing-frog"
           ],
-          "why": "Burrowing frogs spend most of their time underground and come up to move and breed when rain soaks the soil. The Giant Burrowing Frog was tracked moving mainly after 5 mm or more of rain. In Sydney iNaturalist records the Giant Burrowing Frog's share of night frog records rose 1.8 times after 1 to 5 mm in the last 24 hours (1.5 times for the guild pooled), on top of the frog group's own rise with rain. Banjo frogs and the Ornate Burrowing Frog have too few records to fit alone and share the curve as fellow burrowers (judgement call).",
+          "why": "Burrowing frogs spend most of their time underground and come up to move and breed when rain soaks the soil. The Giant Burrowing Frog was tracked moving mainly after 5 mm or more of rain. In Sydney iNaturalist records the Giant Burrowing Frog's share of night frog records rose 1.8 times after 1 to 5 mm in the last 24 hours (1.5 times for the guild pooled), on top of the frog group's own rise with rain. Banjo frogs and the Ornate Burrowing Frog have too few records to fit alone and share the Giant Burrowing Frog rain curve as fellow burrowers (judgement call).",
           "evidence": [
             "penman-lemckert-mahony-2006",
             "bionet-giant-burrowing-frog",
@@ -600,9 +687,10 @@
           "species": [
             "golden-crowned-snake"
           ],
-          "why": "The night snake temperature curve is fitted on all night snakes, and Diamond Pythons and warm-loving small elapids pull it towards hot nights. In Sydney iNaturalist records the Golden-crowned Snake's share of night snake records was 1.7 to 4.4 times higher on 16 to 22 C evenings than on evenings of 24 C or more, so it stays active on mild nights that slow other snakes down.",
+          "why": "The night snake temperature curve is fitted on all night snakes, and Diamond Pythons and warm-loving small elapids pull it towards hot nights. In Sydney iNaturalist records the Golden-crowned Snake's share of night snake records was 1.7 to 4.4 times higher on 16 to 22 C evenings than on evenings of 24 C or more, so it stays active on mild nights that slow other snakes down. Its records also lean to humid, still nights (share 1.3 at 75 to 90% humidity against about 0.6 below 75%, and 0.35 with wind over 20 km/h).",
           "evidence": [
             "inat-sydney-snake-guild-fit",
+            "inat-sydney-target-fit",
             "inat-sydney-weather-fit"
           ],
           "factors": [
@@ -646,6 +734,234 @@
               "evidence": [
                 "inat-sydney-snake-guild-fit",
                 "inat-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "humidity",
+              "label": "Humidity 8 to 11pm",
+              "input": "rhWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  55,
+                  0.5
+                ],
+                [
+                  70,
+                  0.55
+                ],
+                [
+                  78,
+                  1
+                ],
+                [
+                  95,
+                  0.8
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit (Oct to Apr, 143 records): share of night snake records 0.56 below 60%, 0.64 at 60 to 75%, 1.28 at 75 to 90%, 0.97 above 90%. Scaled so the best is 1. Small elapids lose water fast, which fits. Estimate from records, not a field study.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "wind",
+              "label": "Wind 8 to 11pm",
+              "input": "windMax",
+              "affects": "detection",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  12,
+                  0.9
+                ],
+                [
+                  20,
+                  0.7
+                ],
+                [
+                  25,
+                  0.4
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 0.35 with sustained wind over 20 km/h (40 records). Very calm nights looked best of all, but on only 14 records, so the calm end is capped (judgement call on the shape).",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bandy-bandy",
+          "label": "Bandy-bandy",
+          "species": [
+            "bandy-bandy"
+          ],
+          "why": "In Sydney iNaturalist records (Oct to Apr, 72 records) the Bandy-bandy was found on hotter and drier evenings than night snakes as a whole: its share was 1.7 times higher at 24 C or more and fell on very humid nights. No field study of its weather response was found, so this is an estimate from records.",
+          "evidence": [
+            "inat-sydney-target-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  16,
+                  0.05
+                ],
+                [
+                  18,
+                  0.1
+                ],
+                [
+                  21,
+                  0.3
+                ],
+                [
+                  23,
+                  0.5
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  30,
+                  1
+                ],
+                [
+                  33,
+                  0.8
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 0.5 at 16 to 18 C, 0.8 to 0.9 from 18 to 24 C, 1.7 at 24 C or more, multiplied by the night snake curve. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "humidity",
+              "label": "Humidity 8 to 11pm",
+              "input": "rhWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  55,
+                  1
+                ],
+                [
+                  68,
+                  0.75
+                ],
+                [
+                  82,
+                  0.65
+                ],
+                [
+                  95,
+                  0.4
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 1.96 below 60%, 1.14 at 60 to 75%, 0.83 at 75 to 90%, 0.34 above 90%. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "death-adder",
+          "label": "Death Adder",
+          "species": [
+            "southern-death-adder"
+          ],
+          "why": "In Sydney iNaturalist records (Oct to Apr, 39 records) Death Adders turned up on hot, dry nights: share 2.2 times higher at 24 C or more, 1.9 times higher after no rain in 3 days, and none after 30 mm. Few records, so the curves are estimates.",
+          "evidence": [
+            "inat-sydney-target-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  16,
+                  0.03
+                ],
+                [
+                  18,
+                  0.12
+                ],
+                [
+                  21,
+                  0.2
+                ],
+                [
+                  23,
+                  0.45
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  30,
+                  1
+                ],
+                [
+                  33,
+                  0.8
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 0.6 to 0.7 from 18 to 22 C, 1.1 at 22 to 24 C, 2.2 at 24 C or more, none below 18 C, multiplied by the night snake curve. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0.67
+                ],
+                [
+                  10,
+                  0.5
+                ],
+                [
+                  20,
+                  0.35
+                ],
+                [
+                  30,
+                  0.25
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 1.86 with under 1 mm in 3 days, 0.83 at 1 to 5 mm, 0.47 at 5 to 15 mm, 0.22 at 15 to 30 mm, none above. Humidity showed the same pattern, so only rain is used to avoid counting it twice. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
               ]
             }
           ]
@@ -816,6 +1132,87 @@
             "nsw-frog-survey-guide-2020"
           ],
           "judgementCall": true
+        }
+      ],
+      "guilds": [
+        {
+          "id": "thick-tailed-gecko",
+          "label": "Thick-tailed Gecko",
+          "species": [
+            "thick-tailed-gecko"
+          ],
+          "why": "In Sydney iNaturalist records (Oct to Apr, 79 records) the Thick-tailed Gecko was found on warmer, drier evenings than geckos as a whole (which are mostly Broad-tailed Geckos): share 1.5 times higher from 22 C and 1.9 times higher below 60% humidity. No field study of its weather response was found, so this is an estimate from records.",
+          "evidence": [
+            "inat-sydney-target-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  14,
+                  0.05
+                ],
+                [
+                  17,
+                  0.17
+                ],
+                [
+                  19,
+                  0.25
+                ],
+                [
+                  21,
+                  0.31
+                ],
+                [
+                  23,
+                  0.62
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 0.56 at 16 to 18 C rising to 1.45 to 1.56 from 22 C, multiplied by the gecko group curve. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            },
+            {
+              "key": "humidity",
+              "label": "Humidity 8 to 11pm",
+              "input": "rhWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  55,
+                  1
+                ],
+                [
+                  68,
+                  0.75
+                ],
+                [
+                  82,
+                  0.65
+                ],
+                [
+                  95,
+                  0.55
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney fit: share 1.93 below 60%, 1.08 at 60 to 75%, 0.83 at 75 to 90%, 0.57 above 90%. Replaces the gecko group humidity curve. 3-day rain showed the same pattern, so it is not added on top. Ratios were shrunk halfway towards no effect (square root) because the species has under 150 timed records, so the curve is an estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
         }
       ]
     },

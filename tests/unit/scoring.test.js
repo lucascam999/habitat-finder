@@ -339,11 +339,32 @@ test('guilds: rain lifts burrowing frogs and toadlets far more than tree frogs',
   const d = run(dry);
   const w = run(wet);
   const lift = (id) => w.get(id).weather / d.get(id).weather;
-  assert.equal(w.get('giant-burrowing-frog').guild, 'burrowing-frogs');
+  assert.equal(w.get('giant-burrowing-frog').guild, 'giant-burrowing-frog');
   assert.equal(w.get('frog-a').guild, null);
   assert.ok(lift('giant-burrowing-frog') >= 3, `burrowing lift ${lift('giant-burrowing-frog')}`);
   assert.ok(lift('red-crowned-toadlet') >= 5, `toadlet lift ${lift('red-crowned-toadlet')}`);
   assert.ok(lift('perons-tree-frog') < lift('frog-a'), 'tree frogs respond less than the group');
   assert.ok(lift('perons-tree-frog') < 1.5, `tree frog lift ${lift('perons-tree-frog')}`);
   for (const x of w.values()) assert.ok(x.today <= x.bestDay + 1e-12, `${x.speciesId} today never beats best day`);
+});
+
+test('target species guilds: death adders prefer hot dry nights, Giant Burrowing Frogs warm wet ones', () => {
+  const spot = {
+    id: 'made-up-ridge', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+    zones: [{ name: 'Ridge', habitat: 'heath-rock', targets: [
+      { speciesId: 'southern-death-adder', group: 'snakes', likelihood: 'possible' },
+      { speciesId: 'giant-burrowing-frog', group: 'frogs', likelihood: 'possible' }] }]
+  };
+  const profs = new Map(['southern-death-adder', 'giant-burrowing-frog'].map((id) => [id, flatProfile(id, 0.2)]));
+  const run = (inp) => {
+    const s = scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups({ ...perfect, ...inp }), date: '2026-12-15' });
+    return { adder: s.groups.snakes.species[0], gbf: s.groups.frogs.species[0] };
+  };
+  const hotDry = run({ tempWindow: 25, rhWindow: 55, rain24: 0, rain72: 0 });
+  const warmWet = run({ tempWindow: 23, rhWindow: 95, rain24: 10, rain72: 25 });
+  const coolWet = run({ tempWindow: 16, rhWindow: 95, rain24: 10, rain72: 25 });
+  assert.equal(hotDry.adder.guild, 'death-adder');
+  assert.ok(hotDry.adder.weather > 2 * warmWet.adder.weather, 'adder: dry beats wet');
+  assert.ok(warmWet.gbf.weather > 2 * hotDry.gbf.weather, 'frog: wet beats dry');
+  assert.ok(warmWet.gbf.weather > coolWet.gbf.weather, 'frog: warm beats cool');
 });
