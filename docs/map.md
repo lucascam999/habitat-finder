@@ -36,3 +36,7 @@ Keep raw downloads out of the repo. Only `data/habitat/` is committed.
 - C2 land can include a private bush block larger than 4000 m2. The vegetation map usually marks the house and garden as urban, so it is not drawn, but this is not guaranteed.
 - Vegetation does not show cliffs or rock walls, which matter most for geckos.
 - Every zone is potential habitat only, labelled likely, possible or occasional, never a guarantee.
+
+## Wider areas (100 km and later NSW packs)
+
+`scripts/habitat/region.py` builds the same layers one web map tile at a time, downloading only what each tile needs, so it runs on GitHub Actions for areas far bigger than one machine's disk. `scripts/habitat/combine.py` joins the tiles, links zone shapes across tile edges, and writes a two-level overview (`overview/` tiles at web zoom 10 for map zoom 11 and 12, and a coarse `bushland.json`). The `Habitat data` workflow (`.github/workflows/habitat.yml`, run by hand with a centre and radius) publishes the result as `habitat.tar.gz` on the `habitat-data` release, and the deploy job unpacks it into the live site. The habitat data in the repo stays the 30 km build, used by the tests. Each tile is checked against the private land fetched for it: any overlap fails the run.

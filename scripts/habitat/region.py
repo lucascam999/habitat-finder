@@ -1,0 +1,264 @@
+"""Build habitat tiles for any area of NSW, one web map tile at a time.
+
+Usage:
+  python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km>
+      Print the zoom 12 tiles that touch the circle, one "x_y" per line.
+  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> <x_y> [<x_y> ...]
+      Download, clip and write each tile. Nothing is kept on disk but the output,
+      so this runs on a GitHub Actions runner for areas far bigger than its disk.
+
+Same method as build.py (docs/map.md), per tile:
+1. Public land = NPWS estate + land zoned RE1, C1 or C2, minus residential and
+   private zones and street-addressed lots under 4000 m2, each grown by 15 m.
+2. Vegetation: the Sydney Metro map where it exists; the statewide SVTM map fills
+   tiles it leaves out, and public land it leaves blank (no Sydney Metro polygon
+   within about 50 m, pieces of 2 ha or more).
+3. Clip to public land with true polygon intersection, sort into zones by the
+   vegetation formation (data/habitat-zones.json), write one shape per community.
+4. Check every written shape against the private land fetched for that tile.
+
+Writes per tile, under <out-dir>:
+  zones/x_y.json        drawn shapes: one joined shape per zone {z}, swamp outlines {s: 1}
+  communities/x_y.json  coarse lookup shapes {z, n: community name, f: formation}
+  public/x_y.json       public land shrunk by 20 m (for the zoomed-out overview)
+  checks/x_y.json       {"tile", "shapes", "overlaps", "unmapped": {formation: m2}}
+combine.py then numbers the communities, links zone shapes across tiles and writes the overview.
+"""
+import json, math, os, re, sys, time, urllib.parse, urllib.request
+import numpy as np
+import shapely
+from shapely.geometry import shape, mapping, box
+from shapely.strtree import STRtree
+
+TILE_ZOOM = 12
+BUFFER_M = 15
+PRIVATE_PREFIXES = ('R', 'E', 'MU', 'B', 'IN', 'RU', 'C3', 'C4', 'SP1', 'SP3', 'RE2')
+PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
+SMALL_WATER_M2 = 2 * 10000
+SIMPLIFY_M = 4
+MIN_AREA_M2 = 150
+GAP_EDGE_M = 50
+GAP_MIN_M2 = 2 * 10000
+CLOSE_M = 5
+LOOKUP_SIMPLIFY_M = 15
+# Same rule as SWAMP_COMMUNITY in src/map.js.
+SWAMP = re.compile(r'upland swamp|heath swamps|cliff-face soak|seepage|button grass', re.I)
+MARGIN_DEG = 0.003  # fetch a little past the tile so the 15 m keep-away sees lots next door
+
+BASE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
+SM = BASE + '/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2'
+SVTM = BASE + '/VIS/SVTM_NSW_Extant_PCT/MapServer/3'
+ZONING = BASE + '/Planning/EPI_Primary_Planning_Layers/MapServer/2'
+NPWS = BASE + '/Tenure/NPWS_AllManagedLand/MapServer/0'
+PROPS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12'
+
+
+def tile_bounds(x, y, z=TILE_ZOOM):
+    n = 2 ** z
+    lon = lambda tx: tx / n * 360 - 180
+    lat = lambda ty: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * ty / n))))
+    return lon(x), lat(y + 1), lon(x + 1), lat(y)
+
+
+def tile_of(lon, lat, z=TILE_ZOOM):
+    n = 2 ** z
+    r = math.radians(lat)
+    return int((lon + 180) / 360 * n), int((1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n)
+
+
+def tiles_in_circle(lat, lng, km):
+    dlat = km / 110.574
+    dlng = km / (111.320 * math.cos(math.radians(lat)))
+    x0, y0 = tile_of(lng - dlng, lat + dlat)
+    x1, y1 = tile_of(lng + dlng, lat - dlat)
+    out = []
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            w, s, e, n = tile_bounds(x, y)
+            # Nearest point of the tile to the centre, in km.
+            cx, cy = min(max(lng, w), e), min(max(lat, s), n)
+            d = math.hypot((cx - lng) * 111.320 * math.cos(math.radians(lat)), (cy - lat) * 110.574)
+            if d <= km:
+                out.append(f'{x}_{y}')
+    return out
+
+
+def get(url, tries=5):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=300) as r:
+                return json.load(r)
+        except Exception:  # network hiccup or a busy server: back off and retry
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def query(url, bounds, where, fields, order='OBJECTID', page=1000, extra=None):
+    feats, offset = [], 0
+    while True:
+        q = {'where': where, 'outFields': fields, 'returnGeometry': 'true',
+             'geometry': ','.join(map(str, bounds)), 'geometryType': 'esriGeometryEnvelope',
+             'inSR': 4326, 'outSR': 4326, 'spatialRel': 'esriSpatialRelIntersects',
+             'orderByFields': order, 'resultOffset': offset, 'resultRecordCount': page, 'f': 'geojson'}
+        q.update(extra or {})
+        data = get(f'{url}/query?{urllib.parse.urlencode(q)}')
+        got = data.get('features', [])
+        feats += [f for f in got if f.get('geometry')]
+        if len(got) < page and not data.get('exceededTransferLimit'):
+            return feats
+        offset += page
+
+
+def metre_grid(lat):
+    s = np.array([111320 * math.cos(math.radians(lat)), 110574])
+    return (lambda c: c * s), (lambda c: c / s)
+
+
+def polys(g):
+    parts = [p for p in shapely.get_parts(shapely.make_valid(g)) if p.geom_type in ('Polygon', 'MultiPolygon')]
+    return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
+def build_tile(key, by_form, by_unit, out):
+    x, y = map(int, key.split('_'))
+    w, s, e, n = tile_bounds(x, y)
+    to_m, to_deg = metre_grid((s + n) / 2)
+    m = lambda f: polys(shapely.transform(shape(f['geometry']), to_m))
+    fetch_box = (w - MARGIN_DEG, s - MARGIN_DEG, e + MARGIN_DEG, n + MARGIN_DEG)
+    tile = shapely.transform(box(w, s, e, n), to_m)
+
+    zoning = query(ZONING, fetch_box, '1=1', 'OBJECTID,SYM_CODE')
+    npws = [m(f) for f in query(NPWS, fetch_box, '1=1', 'OBJECTID')]
+    code = lambda f: str(f['properties'].get('SYM_CODE') or '')
+    public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
+    if not public:
+        return None
+    private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
+    if any(code(f) == 'C2' for f in zoning):
+        private += [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
+                                         'housenumber', order='RID', page=2000)]
+    pub = shapely.union_all(public).intersection(tile)
+    if private:
+        pub = pub.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
+    pub = polys(pub)
+    if pub.is_empty:
+        return None
+    shapely.prepare(pub)
+
+    # Vegetation: Sydney Metro first, statewide map for what it leaves out.
+    veg = []
+    sm = query(SM, fetch_box, "StateForm<>'N/A' OR MapUnitCod IN ('Rock','Water','Art_WL')",
+               'OBJECTID,StateForm,PCTName,MapUnitCod,MapUnitNam', extra={'geometryPrecision': 6})
+    for f in sm:
+        p = f['properties']
+        z = by_unit.get(p.get('MapUnitCod')) or by_form.get(p.get('StateForm'))
+        g = m(f)
+        if p.get('MapUnitCod') == 'Water' and g.area > SMALL_WATER_M2:
+            continue
+        name = (p.get('PCTName') or '').strip() or (p.get('MapUnitNam') or '').split(': ', 1)[-1].strip()
+        veg.append((g, z, name, p.get('StateForm') or p.get('MapUnitCod') or ''))
+    if sm:
+        mapped = shapely.union_all([v[0].buffer(GAP_EDGE_M, quad_segs=2) for v in veg])
+        gap = shapely.union_all([g for g in shapely.get_parts(polys(pub.difference(mapped))) if g.area >= GAP_MIN_M2])
+    else:
+        gap = pub
+    if not gap.is_empty:
+        # maxAllowableOffset (about 5 m, the SVTM raster cell) drops the 5 m raster staircase server side,
+        # far under the 15 m keep-away, so downloads stay small.
+        for f in query(SVTM, fetch_box, "vegForm <> 'Not classified'", 'OBJECTID,PCTName,vegForm',
+                       extra={'maxAllowableOffset': 0.00005, 'geometryPrecision': 6}):
+            form = (f['properties'].get('vegForm') or '').split(' (')[0]
+            g = polys(m(f).intersection(gap))
+            if not g.is_empty:
+                veg.append((g, by_form.get(form), (f['properties'].get('PCTName') or '').strip(), form))
+
+    parts, unmapped = {}, {}
+    for g, z, name, form in veg:
+        part = polys(g.intersection(pub))
+        if part.is_empty or part.area < 50:
+            continue
+        if not z:
+            unmapped[form] = unmapped.get(form, 0) + round(part.area)
+            continue
+        parts.setdefault((z, name, form), []).append(part)
+    # Drawn shapes: one joined shape per zone (gaps under 10 m closed, at most 5 m
+    # added at any edge, well inside the 15 m keep-away), plus outline-only
+    # swamp and soak shapes. Lookup shapes: one per community, coarse, only used
+    # to name the community under a tap.
+    by_zone, swamps, lookup = {}, [], []
+    for (z, name, form), group in parts.items():
+        g = shapely.union_all(group)
+        by_zone.setdefault(z, []).append(g)
+        if SWAMP.search(name):
+            swamps.append(g)
+        coarse = polys(g.simplify(LOOKUP_SIMPLIFY_M, preserve_topology=True))
+        if coarse.area >= MIN_AREA_M2:
+            lookup.append({'type': 'Feature', 'properties': {'z': z, 'n': name, 'f': form},
+                           'geometry': mapping(shapely.set_precision(shapely.transform(coarse, to_deg), 1e-4))})
+    feats, shapes = [], []
+    def add(props, g):
+        for piece in shapely.get_parts(g):
+            if piece.area >= MIN_AREA_M2:
+                shapes.append(piece)
+                feats.append({'type': 'Feature', 'properties': dict(props),
+                              'geometry': mapping(shapely.set_precision(shapely.transform(piece, to_deg), 1e-5))})
+    for z, group in by_zone.items():
+        joined = shapely.union_all(group).buffer(CLOSE_M, quad_segs=2).buffer(-CLOSE_M, quad_segs=2)
+        add({'z': z}, polys(polys(joined).intersection(pub).simplify(SIMPLIFY_M, preserve_topology=True)))
+    if swamps:
+        add({'s': 1}, polys(shapely.union_all(swamps).simplify(SIMPLIFY_M, preserve_topology=True)))
+
+    # Check: no drawn shape may overlap private land by more than 1 m2.
+    overlaps = 0
+    if private and shapes:
+        tree = STRtree(private)
+        for g in shapes:
+            for i in tree.query(g, predicate='intersects'):
+                if g.intersection(private[i]).area > 1:
+                    overlaps += 1
+    for d in ('zones', 'communities', 'public', 'checks'):
+        os.makedirs(os.path.join(out, d), exist_ok=True)
+    if feats:
+        with open(os.path.join(out, 'zones', f'{key}.json'), 'w') as f:
+            json.dump({'type': 'FeatureCollection', 'features': feats}, f, separators=(',', ':'))
+        with open(os.path.join(out, 'communities', f'{key}.json'), 'w') as f:
+            json.dump({'type': 'FeatureCollection', 'features': lookup}, f, separators=(',', ':'))
+        inner = polys(pub.buffer(-20, quad_segs=2).simplify(15))
+        if not inner.is_empty:
+            with open(os.path.join(out, 'public', f'{key}.json'), 'w') as f:
+                json.dump(mapping(shapely.set_precision(shapely.transform(inner, to_deg), 1e-5)), f, separators=(',', ':'))
+    result = {'tile': key, 'shapes': len(feats), 'overlaps': overlaps, 'unmapped': unmapped}
+    with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
+        json.dump(result, f)
+    return result
+
+
+def main():
+    if sys.argv[1] == 'tiles':
+        print('\n'.join(tiles_in_circle(float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]))))
+        return
+    mapping_doc = json.load(open(sys.argv[2]))
+    out = sys.argv[3]
+    by_form, by_unit = {}, {}
+    for z in mapping_doc['zones']:
+        for f in z['formations']:
+            by_form[f] = z['id']
+        for u in z['mapUnits']:
+            by_unit[u] = z['id']
+    failed = []
+    for key in sys.argv[4:]:
+        t = time.time()
+        try:
+            r = build_tile(key, by_form, by_unit, out)
+            print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
+        except Exception as e:  # one bad tile must not sink the shard: report it
+            print('FAILED', key, e, flush=True)
+            failed.append(key)
+    if failed:
+        print('failed tiles:', ' '.join(failed))
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
