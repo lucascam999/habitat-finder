@@ -609,3 +609,6 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .map-chips .chip.target[aria-pressed="true"] .x { color: var(--text); font-size: 1.05rem; padding: 0 2px 0 4px; }
 .species-list li.on .pick { border-color: var(--accent); }
 .species-list li.on .pick .n { color: var(--accent); }
+/* Gate or park hours: red, at the top of the spot page (Lucas, 22 Dec). */
+.gate-warn { background: rgba(214, 64, 52, 0.16); border: 1px solid #d64034; border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; color: var(--text); }
+.gate-warn .gate-title { color: #ff7b70; font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }

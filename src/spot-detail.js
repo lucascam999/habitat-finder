@@ -166,6 +166,7 @@ export function stopKindLabel(kind) {
 export function accessLine(spot, access) {
   if (!access) return 'Access record missing.';
   const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
+  if (cruise && access.closure === 'vehicle-gate') return 'Road cruising only until the gate locks.';
   if (cruise) return access.roadCruiseLegal ? 'Road cruising legal at night.' : 'Road cruising not allowed at night.';
   if (access.closure === 'none') return 'Walk-in legal at night. No closing time.';
   if (access.closure === 'vehicle-gate') return 'Walk-in legal at night. Only a vehicle gate closes.';
@@ -280,6 +281,60 @@ export function speciesChanceList(items, first = 6) {
  * Live NPWS closure or alert for a spot (src/closures.js), with each alert's
  * reason and a link to the NPWS page. Returns null when there is none.
  */
+/** Is daylight saving on in Sydney at this moment? */
+export function sydneyDst(now = new Date()) {
+  const name = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', timeZoneName: 'shortOffset' })
+    .formatToParts(now).find((x) => x.type === 'timeZoneName')?.value || '';
+  return name.includes('+11');
+}
+
+/** "20:30" as "8:30pm". */
+export function gateClock(t) {
+  const [h, m] = t.split(':').map(Number);
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''}${h < 12 ? 'am' : 'pm'}`;
+}
+
+/**
+ * The red warning at the top of a spot with a gate or park hours: when it
+ * locks tonight (daylight saving or standard time), and whether only the
+ * vehicle gate shuts or the whole park closes. Null when nothing closes.
+ */
+export function gateWarning(spot, access, now = new Date()) {
+  if (!access || access.closure === 'none') return null;
+  const dst = sydneyDst(now);
+  const h = access.hours?.[dst ? 'daylightSaving' : 'standard'];
+  const other = access.hours?.[dst ? 'standard' : 'daylightSaving'];
+  if (!h) return null;
+  const tonight = `${gateClock(h.close)} to ${gateClock(h.open)}`;
+  const season = dst ? 'daylight saving' : 'standard time';
+  const otherLine = other && (other.close !== h.close || other.open !== h.open)
+    ? ` In ${dst ? 'standard time' : 'daylight saving'} it is ${gateClock(other.close)} to ${gateClock(other.open)}.` : '';
+  const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
+  // Spots usable only while the gate or park is open (data thread field, optional).
+  const only = spot.openHoursOnly;
+  let outBy = '';
+  if (only) {
+    const [ch, cm] = h.close.split(':').map(Number);
+    const t = ch * 60 + cm - (only.outByMinutes || 0);
+    outBy = ` This spot only works while it is open: be out by ${gateClock(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`)}.${only.note ? ` ${only.note}` : ''}`;
+  }
+  if (access.closure === 'vehicle-gate') {
+    return {
+      kind: 'vehicle-gate',
+      title: `Vehicle gate locked ${tonight}`,
+      text: `Tonight (${season}) the gate locks at ${gateClock(h.close)}.${otherLine} `
+        + (cruise ? 'Be out before it locks: cruising past the gate stops then. ' : 'Only the vehicle gate shuts: walking in stays legal. ')
+        + 'Never park inside the gate.' + outBy
+    };
+  }
+  return {
+    kind: 'whole-park',
+    title: `Whole park closed ${tonight}`,
+    text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence, so no walk-ins after dark.`
+      + (access.roadCruiseLegal ? ' Through public roads stay open to drive, but do not stop or walk in.' : '') + outBy
+  };
+}
+
 export function closureNote(c, checked, withOthers = false) {
   const others = withOthers ? c?.others || [] : [];
   if (!c?.status && !others.length) return null;
@@ -320,6 +375,10 @@ export function renderSpotDetail(root, ctx) {
   }
 
   const parts = [head];
+  const gate = gateWarning(spot, access, ctx.now || new Date());
+  if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind}`, role: 'alert', 'data-gate': gate.kind },
+    el('div', { class: 'gate-title' }, gate.title),
+    el('div', {}, gate.text)));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   if (closed) parts.push(closed);
 
