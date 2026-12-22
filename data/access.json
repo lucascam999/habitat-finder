@@ -366,6 +366,84 @@
           "checked": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "brisbane-water-np",
+      "name": "Brisbane Water National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Brisbane Water National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park legally on the street or at an ungated trackhead. Never in the Girrakool or Somersby Falls picnic areas in the evening (open 7am to 8pm daylight saving, 7am to 6pm otherwise)."
+      },
+      "notes": "NPWS: areas other than the Girrakool and Somersby Falls picnic areas are open at all times, but may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+          "title": "NPWS: Brisbane Water NP visitor info (Girrakool and Somersby Falls picnic areas closed in the evening; other areas open at all times)",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "bouddi-np",
+      "name": "Bouddi National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Bouddi National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park legally on the street or at an ungated trackhead. Never inside a locked gate."
+      },
+      "notes": "NPWS: always open but may close for poor weather or fire danger; no gates listed.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+          "title": "NPWS: Bouddi National Park is always open but may have to close at times due to poor weather or fire danger",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "georges-river-np",
+      "name": "Georges River National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Georges River National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "19:30"
+        },
+        "standard": {
+          "open": "06:00",
+          "close": "18:30"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "No evening parking inside the park."
+      },
+      "notes": "NPWS: open 6am to 7:30pm in daylight saving, 6am to 6:30pm otherwise. Public through-roads only for night cruising.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
+          "title": "NPWS: Georges River NP visitor info (6am to 7:30pm daylight saving, 6:30pm otherwise)",
+          "checked": "2026-12-22"
+        }
+      ]
     }
   ]
 }
