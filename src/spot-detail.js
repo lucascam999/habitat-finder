@@ -362,7 +362,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line` : `at least ${outside.km} km each way`}${outside.unconfirmed ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
           : `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }

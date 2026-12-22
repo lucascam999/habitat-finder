@@ -414,7 +414,7 @@ def after_gate(spot, spots, access, extra=()):
         km = (LineString(pts).length + d0 + d1) / 1000
         if best is None or km < best['lengthKm']:
             path = [[round(ll(q)[1], 5), round(ll(q)[0], 5)] for q in [m(a_ll)] + pts + [m(target)]]
-            best = {'parking': {k: pk[k] for k in ('name', 'lat', 'lng', 'unconfirmed', 'note') if k in pk}, 'lengthKm': round(km, 1), 'path': path}
+            best = {'parking': {k: pk[k] for k in ('name', 'lat', 'lng', 'unconfirmed', 'note', 'confirmedBy') if k in pk}, 'lengthKm': round(km, 1), 'path': path}
             if pk.get('sources'): best['sources'] = pk['sources']
     if best: print(f"{spot['id']}: after the gate, park at {best['parking']['name']}, walk {best['lengthKm']} km")
     else: print(f"{spot['id']}: after the gate, no outside parking found within 7 km")
