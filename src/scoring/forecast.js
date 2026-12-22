@@ -1,8 +1,8 @@
 // One forecast snapshot for every spot (Lucas, 22 Dec: same conditions must
 // give the same answer on every refresh). A single Open-Meteo request covers
-// all spots at once, on a 0.05 degree grid (about 5 km; the forecast models
-// themselves resolve about 2 to 11 km, so finer points add requests, not
-// detail). The snapshot is kept on the phone, so opening the app again within
+// all spots at once, each at its own coordinates (3 decimals, about 100 m),
+// so every spot gets the model cell it sits in (the audit found a coarser
+// grid could hand a spot its neighbour cell's gusts). The snapshot is kept on the phone, so opening the app again within
 // 10 minutes scores on exactly the same numbers with no request at all; after
 // that a reload fetches once more, and scores change only if the forecast
 // did. If the refresh fails, the last good snapshot (up to 12 hours old) is
@@ -11,13 +11,13 @@
 
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
 
-export const GRID = 0.05;
+export const GRID = 0.001;
 export const MAX_AGE_MIN = 10;
-const KEY = 'hf.forecast.v1';
+const KEY = 'hf.forecast.v2';
 
 /** Grid key for a place. */
 export function gridKey(lat, lng) {
-  const r = (x) => (Math.round(x / GRID) * GRID).toFixed(2);
+  const r = (x) => (Math.round(x / GRID) * GRID).toFixed(3);
   return `${r(lat)},${r(lng)}`;
 }
 
