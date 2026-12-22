@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { routeFakeForecast } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -13,6 +14,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   // Live scoring sources: empty answers, so tests never need the network.
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}' }));
+  await routeFakeForecast(page);
   testInfo.errors_ = errors;
 });
 
@@ -282,4 +284,37 @@ test('plan: a week of nights, pick a day and a group @site', async ({ page }) =>
   await page.locator('#tab-plan [data-metric="snakes"]').click();
   await expect(page.locator('#tab-plan [data-metric="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
+});
+
+test('same conditions, same answer: reloads give identical spots, order, scores and colours @site', async ({ page }) => {
+  // Slow and out of order: every forecast answer is held back a random time.
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
+    await new Promise((r) => setTimeout(r, Math.floor(Math.random() * 400)));
+    const { fakeForecastBody } = await import('./fake-forecast.js');
+    await route.fulfill({ contentType: 'application/json', body: fakeForecastBody(route.request().url()) });
+  });
+  const snapshot = async () => {
+    await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+    await page.getByRole('tab', { name: 'Tonight' }).click();
+    await expect(page.locator('#tab-tonight details.q-item').first()).toBeVisible();
+    return page.locator('#tab-tonight details.q-item summary').evaluateAll((els) => els.map((e) => `${e.innerText.replace(/\s+/g, ' ')} | ${[...e.querySelectorAll('[class*="go-"]')].map((x) => x.className).join(',')}`));
+  };
+  await openMap(page);
+  const first = await snapshot();
+  expect(first.length).toBeGreaterThan(3);
+  for (let i = 0; i < 3; i++) {
+    // Clear the kept forecast so each reload fetches again, in a new order.
+    await page.evaluate(() => localStorage.removeItem('hf.forecast.v1'));
+    await page.reload();
+    await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+    expect(await snapshot()).toEqual(first);
+  }
+  // Forecast down inside the hour: the kept snapshot answers, so nothing changes (stale fallback: unit test).
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, (route) => route.abort());
+  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  expect(await snapshot()).toEqual(first);
+  await expect(page.locator('#tab-tonight .as-of')).toContainText('Forecast as of');
 });

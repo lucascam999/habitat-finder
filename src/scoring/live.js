@@ -1,7 +1,6 @@
-// Live scoring: fetch tonight's weather and local records, then score.
-// Works in the browser and in Node 18+ (global fetch). Every call is fresh,
-// so each page load gives a new picture. Network failures degrade to a score
-// without that input, never to a blank tab.
+// Live scoring for scripts and past walks: fetch the weather (and records,
+// unless given), then score. Works in the browser and in Node 18+. The app's
+// own spot scores use src/scores.js (one shared forecast, stored records).
 
 import { forecastUrl, nightInputs } from './weather.js';
 import { localUrls, parseLocal, since90 } from './local.js';
@@ -48,16 +47,23 @@ function pastDaysFor(date, timezone) {
 
 /**
  * Score one spot live. `recordsDate` sets the 90-day window for local records
- * (defaults to `date`); the Planner keeps it at today so a week of nights
- * reuses one set of record lookups.
+ * (defaults to `date`). `records` ({ local, herpTotal }, e.g. from
+ * data/local-records.json) skips the live record lookup.
+ * Throws when the forecast or the records could not be fetched: a failed
+ * lookup is never scored as a perfect night or as zero records (22 Dec).
  */
-export async function scoreSpotLive({ spot, data, groupModels, profiles, date, recordsDate = date, hours, calibration, fetcher = fetch }) {
+export async function scoreSpotLive({ spot, data, groupModels, profiles, date, recordsDate = date, hours, calibration, fetcher = fetch, records = null }) {
   const [inputs, ...loc] = await Promise.all([
     fetchInputs({ lat: spot.location.lat, lng: spot.location.lng, date, groupModels, fetcher }),
-    ...Object.values(localUrls(spot, since90(recordsDate))).map((u) => json(u, fetcher))
+    ...(records ? [] : Object.values(localUrls(spot, since90(recordsDate))).map((u) => json(u, fetcher)))
   ]);
-  const [allTime, recent, total] = loc;
-  const { local, herpTotal } = parseLocal({ allTime, recent, total }, data.species);
+  if (!inputs || Object.values(inputs).every((v) => !v)) throw new Error(`no forecast for ${spot.id} on ${date}`);
+  let rec = records;
+  if (!rec) {
+    const [allTime, recent, total] = loc;
+    if (!allTime || !recent || !total) throw new Error(`no iNaturalist records for ${spot.id}`);
+    rec = parseLocal({ allTime, recent, total }, data.species);
+  }
   const threatened = new Set(data.species.filter((s) => s.threatened).map((s) => s.id));
-  return scoreSpot({ spot, groupModels, profiles, inputs, date, local, herpTotal, hours, calibration, threatened });
+  return scoreSpot({ spot, groupModels, profiles, inputs, date, local: rec.local, herpTotal: rec.herpTotal, hours, calibration, threatened });
 }
