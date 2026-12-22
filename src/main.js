@@ -4,6 +4,7 @@ import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
+import { watchTheme } from './theme.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { repoWalksFor } from './inat-life.js';
@@ -1244,6 +1245,7 @@ function renderIssues(issues) {
 }
 
 async function start() {
+  watchTheme(() => mapCtl?.refreshTheme());
   const line = document.getElementById('loading-line');
   if (line) trackLoading(line);
   prefetchHabitat();

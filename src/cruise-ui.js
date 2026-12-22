@@ -35,9 +35,11 @@ export function cruiseCard(origin, roads, onShow) {
  */
 export function showLoop(map, origin, loop, onClose) {
   const layer = L.layerGroup().addTo(map);
+  // SVG, so the line follows the light or dark theme by itself.
+  const renderer = L.svg({ padding: 0.5 });
   for (const leg of loop.legs) {
-    if (leg.kind === 'cruise') L.polyline(leg.path, { color: '#e3c26b', weight: 5, opacity: 0.95, interactive: false }).addTo(layer);
-    else L.polyline([[leg.from.lat, leg.from.lng], [leg.to.lat, leg.to.lng]], { color: '#e3c26b', weight: 2, opacity: 0.6, dashArray: '4 8', interactive: false }).addTo(layer);
+    if (leg.kind === 'cruise') L.polyline(leg.path, { renderer, color: 'var(--cruise)', weight: 5, opacity: 0.95, interactive: false }).addTo(layer);
+    else L.polyline([[leg.from.lat, leg.from.lng], [leg.to.lat, leg.to.lng]], { renderer, color: 'var(--cruise)', weight: 2, opacity: 0.6, dashArray: '4 8', interactive: false }).addTo(layer);
   }
   let n = 0;
   const numbered = loop.stops.map((s) => (s.kind === 'search' ? { ...s, n: ++n } : s));
