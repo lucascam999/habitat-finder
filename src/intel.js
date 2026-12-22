@@ -12,6 +12,7 @@ import {
   refreshInatLife, refreshLocalCounts, repoWalksFor
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
+import { targetIcon, targetMark } from './marks.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
 // night or dusk tag on each species instead of a separate Dusk tab.
@@ -250,8 +251,7 @@ export function renderIntel(root, data, ctx = {}) {
       thumb(sp),
       el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' },
-          el('span', { class: 'name' }, sp.commonName),
-          targets.has(sp.id) ? el('span', { class: 'in-star', title: 'Target' }, '\u2605') : null,
+          el('span', { class: 'name' }, targetMark(sp.id, [...targets]), sp.commonName),
           life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
           sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
         el('span', { class: 'meta in-sci' }, sp.scientificName),
@@ -402,7 +402,7 @@ export function renderIntel(root, data, ctx = {}) {
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
     const sources = el('ul', { class: 'in-sources' }, ...(p.sources || sp.sources || []).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
     const isTarget = targets.has(id);
-    const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, isTarget ? '\u2605 Target' : '\u2606 Make it a target');
+    const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), isTarget ? ' Target' : ' Make it a target');
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
     const found = life.get(id);
     const lifeLine = el('p', { class: `in-lifeline${found ? ' on' : ''}` }, found
@@ -457,7 +457,7 @@ export function renderIntel(root, data, ctx = {}) {
       const sp = byId.get(id);
       const name = nameOf([id, l]);
       const body = el('span', { class: 'in-row-body' },
-        el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, name),
+        el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, [...targets]), name),
           el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard'),
           l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null),
         el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),

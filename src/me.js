@@ -11,6 +11,7 @@ import { loadSaved, toggleSaved } from './saved.js';
 import { kmBetween } from './data.js';
 import { HOME } from './spot-filter.js';
 import { spotView } from './scoring/view.js';
+import { targetMark } from './marks.js';
 
 const PANES = [['saved', 'Saved'], ['walks', 'Log'], ['targets', 'Targets'], ['life', 'Life list']];
 const PANE_KEY = 'hf.mePane';
@@ -211,7 +212,7 @@ export function renderMe(root, data, ctx = {}) {
       const state = l ? (l.seen ? 'Seen' : 'Heard') : 'Not seen';
       return el('li', {}, el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${sp.commonName}, ${state.toLowerCase()}. Open overview.` },
         el('span', { class: 'in-row-body' },
-          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, sp.commonName), el('span', { class: 'in-star' }, '\u2605'),
+          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, ids), sp.commonName),
             l ? el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, state) : el('span', { class: 'in-when nt' }, state)),
           el('span', { class: 'meta in-sci' }, sp.scientificName))));
     });

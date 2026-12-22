@@ -562,7 +562,7 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 
 /* Spot page save star. */
 .sd-save { flex: none; width: 36px; height: 36px; border-radius: 12px; font-size: 1.2rem; line-height: 1; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
-.sd-save[aria-pressed="true"] { color: var(--accent-2); }
+.sd-save[aria-pressed="true"] { color: var(--accent); }
 
 /* Loading line under the header (Lucas picked A, 21 Dec). */
 .topbar { position: fixed; }
@@ -604,3 +604,11 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
    iPhone app. Zero height in a normal browser tab. */
 body::before { content: ""; position: fixed; z-index: 8; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--status-bg); pointer-events: none; }
 .me-theme { margin-top: 12px; }
+/* Saved and target marks left of names (Lucas, 22 Dec). */
+.mk { display: inline-flex; align-items: center; justify-content: center; vertical-align: -0.1em; margin-right: 5px; flex: none; line-height: 1; }
+.mk-saved { color: var(--accent); font-size: 0.95em; }
+.mk-target { color: var(--accent-2); }
+.mk-target-ic { display: inline-flex; width: 0.95em; height: 0.95em; }
+.mk-target-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.mk-target-ic .dot { fill: currentColor; stroke: none; }
+.species-list .star .mk-target-ic { width: 1.15em; height: 1.15em; }
