@@ -52,3 +52,10 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: #24452c; border-color: var(--accent); color: #cfeccf; }
 .q-keep { display: inline-flex; gap: 6px; }
+.sd-score[class*="go-"] b, .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
+.me-bar[class*="go-"] i { background: var(--go); }
+.go-legend { margin: 8px 0 10px; }
+.go-legend-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; }
+.go-legend-bar i { flex: 1; background: var(--go); }
+.go-legend-ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+.go-legend small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }

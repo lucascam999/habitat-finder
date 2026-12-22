@@ -3,7 +3,7 @@
 // old Log tab), Targets and Life list. Personalise (the iNaturalist
 // username) sits behind Edit and is saved on this phone only.
 
-import { goFor } from './scoring/go.js';
+import { goFor, siteGo } from './scoring/go.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { cleanInatLogin, getInatUser, lookupInatUser, repoWalksFor, setInatUser } from './inat-life.js';
 import { loadSaved, toggleSaved } from './saved.js';
@@ -170,10 +170,10 @@ export function renderMe(root, data, ctx = {}) {
       });
       const scoreLine = site
         ? el('div', { class: 'me-score' },
-          el('span', {}, el('b', {}, site.ten.toFixed(1)), el('small', {}, ' /10 tonight')),
+          el('span', { class: `go-${siteGo(site).level}` }, el('b', {}, site.ten.toFixed(1)), el('small', {}, ` /10 tonight, ${siteGo(site).word.toLowerCase()}`)),
           el('span', { class: 'meta go-text' }, 'any find ', el('b', { class: `go-${goFor(view.chance).level}` }, `${view.pct}%`), ` \u00b7 best night ${view.bestPct}%`))
         : el('div', { class: 'me-score meta' }, scorer ? 'Working out tonight\u2019s score...' : 'Scores load on the live data.');
-      const bar = site ? el('div', { class: 'me-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
+      const bar = site ? el('div', { class: `me-bar go-${siteGo(site).level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
       const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 tonight` : ''}. Open spot.` },
         el('b', {}, spot.name),
         el('span', { class: 'meta' }, `${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km from home`));
