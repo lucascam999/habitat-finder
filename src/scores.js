@@ -85,6 +85,23 @@ export function createScorer(data, opts = {}) {
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [] });
 
+  /**
+   * Tonight's weather inputs for a group at the spot nearest `place`, from the
+   * forecast already loaded (null before it has loaded). Used by Intel's chart.
+   */
+  function inputsNear(place, group) {
+    const gm = groupModels.get(group);
+    if (!snap || !gm || !place) return null;
+    let best = null;
+    let bd = Infinity;
+    for (const s of allSpots) {
+      const d = (s.location.lat - place.lat) ** 2 + (s.location.lng - place.lng) ** 2;
+      if (d < bd && snap.byKey[gridKey(s.location.lat, s.location.lng)]) { bd = d; best = s; }
+    }
+    if (!best) return null;
+    try { return nightInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm.window, best.location); } catch { return null; }
+  }
+
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
   function site(spotId, km = null) {
     const row = rows.get(spotId);
@@ -253,5 +270,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, inputsNear };
 }
