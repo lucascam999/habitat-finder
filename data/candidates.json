@@ -1325,67 +1325,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "auto-cruise-cottage-point-road",
-   "name": "Cottage Point Road cruise (3.4 km of bush in a row)",
-   "tier": "unverified",
-   "location": {
-    "lat": -33.631,
-    "lng": 151.204,
-    "precision": "area"
-   },
-   "distanceKm": 12.7,
-   "tenure": {
-    "kind": "public-road",
-    "park": "Ku-ring-gai Chase National Park",
-    "accessId": "kcnp",
-    "source": {
-     "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
-     "title": "NSW Transport Theme: Cottage Point Road, a public road",
-     "checked": "2026-12-20"
-    }
-   },
-   "sightings": {
-    "radiusKm": 1,
-    "allTime": 7,
-    "last90Days": 0,
-    "source": {
-     "url": "https://www.inaturalist.org/observations?lat=-33.631&lng=151.204&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-     "title": "iNaturalist: research-grade herp records within 1 km",
-     "checked": "2026-12-20"
-    }
-   },
-   "score": 7,
-   "habitatMix": {
-    "none": 8,
-    "woodland-ridge": 60,
-    "heath-rock": 30,
-    "wet-forest-gully": 3
-   },
-   "checks": [
-    "Public road (NSW Transport Theme, local road), 7.8 km",
-    "Bush on both sides at 90% of points, longest unbroken bush stretch 3.4 km",
-    "Creek, gully or soak zones beside the road: 3%",
-    "Runs through Ku-ring-gai Chase National Park, open at night per access records",
-    "Not checked by a person: safe places to pull over, speed limit, gates and traffic still to verify"
-   ],
-   "origin": {
-    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/README.md",
-    "title": "Candidate finder (no AI): cruise road rules",
-    "checked": "2026-12-20"
-   },
-   "checked": "2026-12-20",
-   "method": "cruise",
-   "roadGate": {
-    "status": "none",
-    "note": "NPWS names only the West Head and Sphinx gates as locking. Cottage Point Rd is the only road to Cottage Point village, so it stays open.",
-    "source": {
-     "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
-     "title": "NPWS: Ku-ring-gai Chase NP visitor info (gates)",
-     "checked": "2026-12-22"
-    }
-   }
-  },
-  {
    "id": "auto-cruise-general-san-martin-drive",
    "name": "General San Martin Drive cruise (3.2 km of bush in a row)",
    "tier": "unverified",
@@ -1792,57 +1731,6 @@
    "method": "walk"
   },
   {
-   "id": "auto-magazine-track-tipperary-avenue",
-   "name": "Magazine Track from Tipperary Avenue",
-   "tier": "unverified",
-   "location": {
-    "lat": -33.777,
-    "lng": 151.23,
-    "precision": "area"
-   },
-   "distanceKm": 12.3,
-   "tenure": {
-    "kind": "npws-closes-at-night",
-    "park": "Garigal National Park",
-    "accessId": "garigal-np",
-    "source": {
-     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
-     "title": "NPWS Estate layer: Garigal National Park",
-     "checked": "2026-12-22"
-    }
-   },
-   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-   "sightings": {
-    "radiusKm": 1,
-    "allTime": 155,
-    "last90Days": 8,
-    "source": {
-     "url": "https://www.inaturalist.org/observations?lat=-33.777&lng=151.23&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-     "title": "iNaturalist: research-grade herp records within 1 km",
-     "checked": "2026-12-22"
-    }
-   },
-   "score": 9.5,
-   "habitatMix": {
-    "woodland-ridge": 15,
-    "wet-forest-gully": 85
-   },
-   "checks": [
-    "Track in the NSW road network (path), 2.3 km",
-    "Hours: Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-    "Starts within 120 m of a public road (Tipperary Avenue)",
-    "Habitat along the track: woodland-ridge 15%, wet-forest-gully 85%",
-    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-   ],
-   "origin": {
-    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-    "checked": "2026-12-22"
-   },
-   "checked": "2026-12-22",
-   "method": "walk"
-  },
-  {
    "id": "auto-lane-cove-valley-walk-gloucester-avenue",
    "name": "Lane Cove Valley Walk from Gloucester Avenue",
    "tier": "unverified",
@@ -1882,55 +1770,6 @@
     "On mapped public bushland",
     "Starts within 120 m of a public road (Gloucester Avenue)",
     "Habitat along the track: wet-forest-gully 86%, woodland-ridge 11%, none 3%",
-    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-   ],
-   "origin": {
-    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-    "checked": "2026-12-22"
-   },
-   "checked": "2026-12-22",
-   "method": "walk"
-  },
-  {
-   "id": "auto-flat-rock-beach-track-unnamed-road",
-   "name": "Flat Rock Beach Track from unnamed road",
-   "tier": "unverified",
-   "location": {
-    "lat": -33.779,
-    "lng": 151.214,
-    "precision": "area"
-   },
-   "distanceKm": 11.2,
-   "tenure": {
-    "kind": "public-bushland",
-    "source": {
-     "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
-     "title": "Mapped public bushland (data/habitat/bushland.json)",
-     "checked": "2026-12-22"
-    }
-   },
-   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-   "sightings": {
-    "radiusKm": 1,
-    "allTime": 129,
-    "last90Days": 5,
-    "source": {
-     "url": "https://www.inaturalist.org/observations?lat=-33.779&lng=151.214&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-     "title": "iNaturalist: research-grade herp records within 1 km",
-     "checked": "2026-12-22"
-    }
-   },
-   "score": 9.3,
-   "habitatMix": {
-    "wet-forest-gully": 92,
-    "none": 8
-   },
-   "checks": [
-    "Track in the NSW road network (path), 2.4 km",
-    "On mapped public bushland",
-    "Starts within 120 m of a public road (unnamed road)",
-    "Habitat along the track: wet-forest-gully 92%, none 8%",
     "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
    ],
    "origin": {
@@ -2083,60 +1922,6 @@
     "In Ku-ring-gai Chase National Park, open at night per its access record",
     "Starts within 120 m of a public road (West Head Road)",
     "Habitat along the track: wet-forest-gully 48%, none 4%, woodland-ridge 37%, heath-rock 11%",
-    "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-   ],
-   "origin": {
-    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-    "checked": "2026-12-22"
-   },
-   "checked": "2026-12-22",
-   "method": "walk"
-  },
-  {
-   "id": "auto-caleyi-trail-wakehurst-parkway",
-   "name": "Caleyi Trail from Wakehurst Parkway",
-   "tier": "unverified",
-   "location": {
-    "lat": -33.703,
-    "lng": 151.258,
-    "precision": "area"
-   },
-   "distanceKm": 13.1,
-   "tenure": {
-    "kind": "npws-closes-at-night",
-    "park": "Garigal National Park",
-    "accessId": "garigal-np",
-    "source": {
-     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
-     "title": "NPWS Estate layer: Garigal National Park",
-     "checked": "2026-12-22"
-    }
-   },
-   "hoursNote": "Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-   "sightings": {
-    "radiusKm": 1,
-    "allTime": 30,
-    "last90Days": 2,
-    "source": {
-     "url": "https://www.inaturalist.org/observations?lat=-33.703&lng=151.258&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-     "title": "iNaturalist: research-grade herp records within 1 km",
-     "checked": "2026-12-22"
-    }
-   },
-   "score": 7.3,
-   "habitatMix": {
-    "wetland-creek": 50,
-    "woodland-ridge": 36,
-    "none": 4,
-    "wet-forest-gully": 4,
-    "heath-rock": 7
-   },
-   "checks": [
-    "Trail in the NSW road network (fire trail), 4.8 km",
-    "Hours: Garigal National Park closes at 20:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-    "Starts within 120 m of a public road (Wakehurst Parkway)",
-    "Habitat along the track: wetland-creek 50%, woodland-ridge 36%, none 4%, wet-forest-gully 4%, heath-rock 7%",
     "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
    ],
    "origin": {
