@@ -119,3 +119,28 @@ test('installable: manifest, icons and logo load, roadmap is gone @site', async 
   const touch = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
   expect((await request.get(new URL(touch, page.url()).href)).ok()).toBe(true);
 });
+
+test('theme follows the phone, live, and a choice in Me sticks', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron')); // so Edit starts closed
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page);
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  // The map repaints its canvas shapes too.
+  await expect(page.locator('#map')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg);
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('.me-editbtn').click();
+  await page.locator('[data-theme-choice="light"]').click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('.me-editbtn').click();
+  await page.locator('[data-theme-choice="auto"]').click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});

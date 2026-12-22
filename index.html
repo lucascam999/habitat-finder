@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e1411">
+  <meta name="theme-color" content="">
   <title>Habitat Finder</title>
   <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -12,6 +12,16 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Habitat">
+  <script>
+    // Pick light or dark before the first paint. The rest is in src/theme.js.
+    (function () {
+      var c = null;
+      try { c = localStorage.getItem('hf.theme.v1'); } catch (e) { /* private mode */ }
+      if (c !== 'light' && c !== 'dark') c = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = c;
+    })();
+  </script>
+  <link rel="stylesheet" href="src/themes.css">
   <link rel="stylesheet" href="src/styles.css">
   <link rel="stylesheet" href="src/log.css">
   <link rel="stylesheet" href="src/intel.css">
