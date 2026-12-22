@@ -120,23 +120,64 @@ export function setCurrentNight(nights) {
 }
 export const getCurrentNight = () => currentNight;
 
+// Spot tables: best-night potential of every scored spot in range, per site
+// score, group and species, so a colour also says how good the spot is.
+let spotTables = { site: [], groups: {}, species: {} };
+export function setSpotTables(t) {
+  const sort = (xs) => [...xs].sort((a, b) => a - b);
+  spotTables = {
+    site: sort(t.site ?? []),
+    groups: Object.fromEntries(Object.entries(t.groups ?? {}).map(([k, v]) => [k, sort(v)])),
+    species: Object.fromEntries(Object.entries(t.species ?? {}).map(([k, v]) => [k, sort(v)]))
+  };
+}
+
+/** Percent of spots in range whose potential is at or below v (null: unknown). */
+export function spotPercentile(arr, v) {
+  if (!arr?.length || v === null || v === undefined) return null;
+  let n = 0;
+  for (const x of arr) if (x <= v + 1e-12) n += 1;
+  return (n / arr.length) * 100;
+}
+
 /**
- * Band for a group or species (or the whole night) on `night` (default:
- * tonight). The first argument is the chance shown beside it; the colour does
- * not depend on it, only on how good the night is for those animals.
+ * Green needs a good night AND a good spot (Lucas, 22 Dec: a spot scoring 1
+ * or 2 must not show green). The band is the lower of the night's band and
+ * the spot's band among spots in range for the same animals.
  */
-export function goFor(_chance, { group, speciesId } = {}, night = currentNight) {
+export function combine(night, spotPct) {
+  if (spotPct === null || spotPct === undefined || night.level === 'na') return night;
+  const spot = goLevel(spotPct);
+  const tens = Math.min(10, Math.max(0, Math.round(spotPct / 10)));
+  const spotWhy = spotPct >= 90 ? 'one of the best spots in range' : `better than ${tens} in 10 spots in range`;
+  const level = Math.min(night.level, spot.level);
+  return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, why: `Night: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };
+}
+
+/**
+ * Band for a group or species (or the whole night). The first argument is the
+ * chance shown beside it; the colour comes from how good the night is for
+ * those animals and, with spotBest (the spot's best-night chance), how good
+ * the spot is. night defaults to tonight.
+ */
+export function goFor(_chance, { group, speciesId, spotBest = null } = {}, night = currentNight) {
   const v = speciesId ? night.species[speciesId] : group ? night.groups[group] : { pct: night.overall, vetoed: night.overallVetoed };
   const g = goLevel(v?.pct ?? null, v?.vetoed);
   if (v?.basis === 'group-season') g.why += ' (season borrowed from its group: few records)';
-  return g;
+  if (spotBest === null) return g;
+  const arr = speciesId ? spotTables.species[speciesId] : group ? spotTables.groups[group] : spotTables.site;
+  return combine(g, spotPercentile(arr, spotBest));
 }
 
-/** Band for a site score: its spot's own species mix on that night. */
+/** Band for a site score: the night for its species, and the spot itself. */
 export function siteGo(site) {
   if (site?.vetoed) return goLevel(0, true);
-  return goFor(null, {}, site?.night ?? currentNight);
+  const g = goFor(null, {}, site?.night ?? currentNight);
+  return combine(g, spotPercentile(spotTables.site, site?.parts?.place));
 }
+
+/** Tonight's verdict for the night alone (top of Tonight). */
+export const nightGo = (group) => goFor(null, group ? { group } : {});
 
 /**
  * A copy of a scoreSpot() result without some species (Unseen only and

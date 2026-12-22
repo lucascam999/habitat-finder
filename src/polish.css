@@ -60,3 +60,10 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .go-legend-ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 .go-legend small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 .go-na { --go: var(--muted); }
+/* Night verdict on Tonight: the night alone, before any spot. */
+.night-verdict { margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--card, rgba(255,255,255,0.04)); box-shadow: inset 4px 0 0 var(--go, var(--muted)); }
+.night-verdict .nv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.night-verdict .nv-top b { color: var(--go, inherit); font-size: 1.1em; }
+.night-verdict .nv-groups { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.night-verdict .nv-g small { opacity: 0.7; margin-right: 4px; }
+.night-verdict .nv-g b { color: var(--go); }

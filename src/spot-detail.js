@@ -265,7 +265,7 @@ function logButton(onLog) {
  */
 export function speciesChanceList(items, first = 6) {
   // Bars fill against a great night for that species (go colours, Lucas 21 Dec).
-  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id }); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
+  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
     el('div', { class: 'sc-top' },
       el('span', { class: 'sc-name' }, s.name),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),

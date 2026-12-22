@@ -5,7 +5,7 @@ import { scoreSpotLive, localDate, fetchInputs } from './scoring/live.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots } from './scoring/model.js';
 import { siteScore } from './scoring/site.js';
-import { excludeSpecies, configureGo, nightOf, setCurrentNight } from './scoring/go.js';
+import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
 const CONCURRENCY = 4;
@@ -50,7 +50,20 @@ export function createScorer(data, opts = {}) {
   let drop = new Set(); // species left out (Unseen only: the life list)
   // Each shown score carries where its night sits among past nights (go colours).
   const shown = (row) => { const score = drop.size ? excludeSpecies(row.score, drop) : row.score; return { ...row, score: { ...score, night: nightOf(score) } }; };
-  const refresh = () => setCurrentNight([...rows.values()].map((r) => r.score.night));
+  const refresh = () => {
+    setCurrentNight([...rows.values()].map((r) => r.score.night));
+    // Spot tables: each spot's best-night potential, for the spot half of a colour.
+    const t = { site: [], groups: {}, species: {} };
+    for (const [id, r] of rows) {
+      const place = site(id)?.parts?.place;
+      if (place !== undefined) t.site.push(place);
+      for (const [gid, g] of Object.entries(r.score.groups)) {
+        (t.groups[gid] ??= []).push(g.bestDay);
+        for (const s of g.species) (t.species[s.speciesId] ??= []).push(s.bestDay);
+      }
+    }
+    setSpotTables(t);
+  };
 
   /** Leave these species out of every score (empty set: show all). */
   function setExclude(ids) {

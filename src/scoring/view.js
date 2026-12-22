@@ -28,7 +28,7 @@ function fmt(v, input) {
 export function spotView(score, speciesById, top = 5) {
   const groups = ['frogs', 'geckos', 'snakes', 'dusk']
     .filter((g) => score.groups[g])
-    .map((g) => ({ id: g, label: GROUP_LABEL[g], chance: score.groups[g].today, pct: pct(score.groups[g].today), bestPct: pct(score.groups[g].bestDay) }));
+    .map((g) => ({ id: g, label: GROUP_LABEL[g], chance: score.groups[g].today, best: score.groups[g].bestDay, pct: pct(score.groups[g].today), bestPct: pct(score.groups[g].bestDay) }));
 
   const night = NIGHT.filter((g) => score.groups[g]).map((g) => score.groups[g]);
   // Every potential species at the spot, night groups first, best chance first.
@@ -41,6 +41,7 @@ export function spotView(score, speciesById, top = 5) {
     recent: s.presenceBasis === 'recent-record',
     threatened: Boolean(speciesById.get(s.speciesId)?.threatened),
     chance: s.today,
+    best: s.bestDay,
     pct: pct(s.today)
   });
   const allSpecies = [

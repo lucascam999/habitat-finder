@@ -1,4 +1,4 @@
-import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
+import { goFor, siteGo, nightGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
@@ -121,27 +121,36 @@ function goMeter(p, who) {
   return el('span', { class: `go-meter go-${g.level}`, title: `${g.word}: ${g.why}` }, el('i', { style: `width: ${Math.max(4, Math.round(g.fill * 100))}%` }));
 }
 const goClass = (p, who) => `go-${goFor(p, who).level}`;
+/** Tonight as a night, before any spot: overall and per group. */
+function nightVerdict() {
+  const all = nightGo();
+  const part = (g) => { const v = nightGo(g); return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, SHORT[g]), el('b', {}, v.word)); };
+  return el('div', { class: `night-verdict go-${all.level}`, 'data-night-verdict': String(all.level) },
+    el('div', { class: 'nv-top' }, el('span', {}, 'Tonight as a night'), el('b', {}, all.word)),
+    el('div', { class: 'meta' }, `${all.why}, for the animals at these spots. Spot colours below also need a good spot.`),
+    el('div', { class: 'nv-groups' }, ...['snakes', 'geckos', 'frogs'].map(part)));
+}
 /** Colour key: shown on Tonight and Plan (Lucas, 22 Dec). */
 function goLegend() {
   return el('div', { class: 'go-legend', role: 'note' },
     el('div', { class: 'go-legend-bar' }, ...GO_LEVELS.map((_, i) => el('i', { class: `go-${i}` }))),
     el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)),
-    el('small', {}, 'Numbers say where: the chance of a find. Colours say when: tonight against 10 years of Sydney nights for those animals, so a rare snake can be green at 5%. Green held up on past nights for snakes and geckos; frogs only weakly.'));
+    el('small', {}, 'Numbers are the chance of a find. Colours say if it is worth going: green needs a good night (tonight against 10 years of Sydney nights for those animals) and a good spot (against the other spots in range for them), so a rare snake can be green at 5% at its best spots. Green held up on past nights for snakes and geckos; frogs only weakly.'));
 }
 
 
 // With a target species picked, the headline is that species' own chance
 // tonight (Lucas, 20 Dec), not the site score.
-function targetChance(score, id) {
-  const ps = Object.values(score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === id).map((s) => s.today);
+function targetChance(score, id, key = 'today') {
+  const ps = Object.values(score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === id).map((s) => s[key]);
   return 1 - ps.reduce((m, p) => m * (1 - p), 1);
 }
 
 function quickRow(spot, view, km, site, target) {
   const name = el('span', { class: 'name' }, spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
-  const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.id })}` }, el('small', {}, SHORT[g.id] || g.label), goMeter(g.chance, { group: g.id }), el('b', {}, `${g.pct}%`)));
+  const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.id, spotBest: g.best })}` }, el('small', {}, SHORT[g.id] || g.label), goMeter(g.chance, { group: g.id, spotBest: g.best }), el('b', {}, `${g.pct}%`)));
   const pct = target
-    ? el('b', { class: `q-pct ${goClass(target.chance, { speciesId: target.id })}`, title: `Chance of ${target.name} in 2 hours tonight` }, `${Math.round(target.chance * 100)}%`, el('small', {}, ` ${target.name}`))
+    ? el('b', { class: `q-pct ${goClass(target.chance, { speciesId: target.id, spotBest: target.best })}`, title: `Chance of ${target.name} in 2 hours tonight` }, `${Math.round(target.chance * 100)}%`, el('small', {}, ` ${target.name}`))
     : el('b', { class: `q-pct go-${siteGo(site).level}`, title: `Site score out of 10. ${siteGo(site).word}: ${siteGo(site).why}` }, site.ten.toFixed(1), el('small', {}, '/10'));
   if (TONIGHT_ROW === 'columns') {
     return el('summary', { class: 'q-row q-columns' }, name, el('span', { class: 'q-groups' }, ...groups), pct);
@@ -162,7 +171,7 @@ function siteWorking(site, km, species) {
     `Place ${pc(site.parts.place)} on a perfect night, from habitat and past records${site.recent ? `, ${site.recent} species recorded nearby in the last 90 days` : ''}.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`
   ];
-  return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10. Colour: ${siteGo(site).word.toLowerCase()}, ${siteGo(site).why.toLowerCase()} for these animals. `), bits.join(' '));
+  return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10. Colour: ${siteGo(site).word.toLowerCase()}. ${siteGo(site).why}. Green needs a good night and a good spot. `), bits.join(' '));
 }
 
 function overview(spot, view, site, km, species) {
@@ -170,7 +179,7 @@ function overview(spot, view, site, km, species) {
   const line = el('div', { class: 'score-line' }, `${view.headline}: `, el('em', {}, view.finds));
   const tiles = el('div', { class: 'score-tiles' });
   for (const g of view.groups) {
-    tiles.append(el('div', { class: `score-tile g-${g.id} ${goClass(g.chance, { group: g.id })}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), goMeter(g.chance, { group: g.id }), el('span', {}, `${goFor(g.chance, { group: g.id }).word}: ${goFor(g.chance, { group: g.id }).why.toLowerCase()}`)));
+    tiles.append(el('div', { class: `score-tile g-${g.id} ${goClass(g.chance, { group: g.id, spotBest: g.best })}` }, el('span', {}, g.label), el('b', {}, `${g.pct}%`), goMeter(g.chance, { group: g.id, spotBest: g.best }), el('span', {}, `${goFor(g.chance, { group: g.id, spotBest: g.best }).word}: ${goFor(g.chance, { group: g.id, spotBest: g.best }).why.toLowerCase()}`)));
   }
   const note = closureNote(closures.get(spot.id), alertsChecked);
   const parts = [...(note ? [note] : []), siteWorking(site, km, species), meta, line, tiles, el('div', { class: 'label' }, 'Most likely tonight'), view.allSpecies.length ? speciesChanceList(view.allSpecies) : el('div', { class: 'meta' }, 'No potential species listed')];
@@ -236,7 +245,7 @@ function drawTonight() {
     const { spot, km } = r;
     if (r.score) {
       const view = spotView(r.score, species);
-      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, km, r.site, currentFilter.speciesId ? { id: currentFilter.speciesId, name: species.get(currentFilter.speciesId)?.commonName || currentFilter.speciesId, chance: targetChance(r.score, currentFilter.speciesId) } : null), overview(spot, view, r.site, km, species));
+      const item = el('details', { class: 'q-item', 'data-score-id': spot.id }, quickRow(spot, view, km, r.site, currentFilter.speciesId ? { id: currentFilter.speciesId, name: species.get(currentFilter.speciesId)?.commonName || currentFilter.speciesId, chance: targetChance(r.score, currentFilter.speciesId), best: targetChance(r.score, currentFilter.speciesId, 'bestDay') } : null), overview(spot, view, r.site, km, species));
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {
@@ -271,7 +280,7 @@ function drawTonight() {
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     el('div', { class: 'meta' }, note),
-    ...(scored ? [goLegend()] : []),
+    ...(scored ? [nightVerdict(), goLegend()] : []),
     el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, ...keepChips())),
     t.wrap,
     t.results,
@@ -936,9 +945,9 @@ function spotCard(p) {
   const pct = tonight ? Math.round(p.score * 100) : null;
   const row = scorer?.rows.get(s.id);
   const go = !tonight || !row ? null
-    : currentFilter.speciesId ? goFor(p.score, { speciesId: currentFilter.speciesId })
-      : currentFilter.time === 'dusk' ? goFor(row.score.groups.dusk?.today ?? 0, { group: 'dusk' })
-        : { snakes: 'snakes', frogs: 'frogs' }[currentFilter.group] ? goFor(row.score.groups[currentFilter.group]?.today ?? 0, { group: currentFilter.group })
+    : currentFilter.speciesId ? goFor(p.score, { speciesId: currentFilter.speciesId, spotBest: targetChance(row.score, currentFilter.speciesId, 'bestDay') })
+      : currentFilter.time === 'dusk' ? goFor(row.score.groups.dusk?.today ?? 0, { group: 'dusk', spotBest: row.score.groups.dusk?.bestDay ?? 0 })
+        : { snakes: 'snakes', frogs: 'frogs' }[currentFilter.group] ? goFor(row.score.groups[currentFilter.group]?.today ?? 0, { group: currentFilter.group, spotBest: row.score.groups[currentFilter.group]?.bestDay ?? 0 })
           : siteGo(scorer.site(s.id, p.km));
   const card = el('button', { type: 'button', class: 'spot-card', 'data-card': s.id },
     el('span', { class: 'rk' }, String(p.rank)),
