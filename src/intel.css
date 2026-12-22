@@ -112,3 +112,20 @@
 .in-me-status:empty { display: none; }
 .in-me p { margin: 6px 0 0; }
 .in-me a { color: var(--accent); }
+
+/* Conditions chart (option C, 23 Dec) */
+.cc-box { margin: 6px 0 12px; }
+.cc-matrix { display: grid; grid-template-columns: auto 1fr; gap: 6px; }
+.cc-y { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-size: 0.7rem; color: var(--muted); padding-bottom: 20px; }
+.cc-ylab { writing-mode: vertical-rl; transform: rotate(180deg); }
+.cc-grid { display: block; width: 100%; aspect-ratio: 21 / 17; border-radius: 8px; overflow: hidden; }
+.cc-best { fill: var(--go-bar-4); stroke: var(--text); stroke-width: 1.5; }
+.cc-now { fill: none; stroke: var(--text); stroke-width: 2; }
+.cc-x, .cc-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+.cc-legend { margin: 10px 0 4px; }
+.cc-ramp { display: block; height: 6px; border-radius: 3px; }
+.cc-row { display: grid; grid-template-columns: 5.5em 1fr; gap: 2px 10px; align-items: start; margin: 8px 0; }
+.cc-name { font-size: 0.82rem; padding-top: 1px; }
+.cc-strip { position: relative; height: 14px; border-radius: 4px; }
+.cc-tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+.cc-src { grid-column: 2; font-size: 0.72rem; color: var(--muted); }

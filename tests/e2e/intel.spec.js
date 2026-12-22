@@ -178,3 +178,17 @@ test('star a spot and it shows in Me > Saved; unstar removes it', async ({ page 
   await page.getByRole('button', { name: /Remove .* from saved spots/ }).click();
   await expect(saved).toHaveCount(0);
 });
+
+test('conditions chart: temperature x rain matrix and one strip per condition, with what each curve is based on', async ({ page }) => {
+  await openIntel(page, '#species=red-crowned-toadlet');
+  const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
+  await expect(box).toBeVisible();
+  await expect(box.locator('svg.cc-grid rect')).toHaveCount(21 * 17);
+  await expect(box.locator('circle.cc-best')).toHaveCount(1);
+  await expect(box.locator('.cc-row')).toHaveCount(4);
+  await expect(box).toContainText('Rain 3 days');
+  await expect(box).toContainText('fitted for toadlets');
+  await expect(box).toContainText('frog group curve');
+  await expect(box).toContainText('40 km/h gusts');
+  await page.screenshot({ path: 'test-results/intel-conditions.png', fullPage: false });
+});

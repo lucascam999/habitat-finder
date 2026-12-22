@@ -1293,6 +1293,7 @@ const RENDERERS = {
   intel(root, data) {
     intelApi = renderIntel(root, data, {
       openSpot: (id) => openSpot(id),
+      getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || HOME, group) ?? null,
       getTargets: () => starred,
       setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }
     });

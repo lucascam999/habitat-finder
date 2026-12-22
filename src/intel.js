@@ -13,6 +13,7 @@ import {
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 import { targetIcon, targetMark } from './marks.js';
+import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
 // night or dusk tag on each species instead of a separate Dusk tab.
@@ -88,6 +89,68 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+const SVG = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) node.setAttribute(k, v);
+  for (const c of children) if (c) node.append(c);
+  return node;
+}
+const GROUP_NAME = { frogs: 'frog', snakes: 'night snake', geckos: 'gecko', dusk: 'dusk' };
+const fmt = (x, unit) => `${Math.round(x)}${unit === '%' ? '%' : ` ${unit}`}`;
+
+/**
+ * Conditions chart (option C): temperature x rain matrix plus one strip per
+ * condition, drawn from the same curves as the scores. tonight: that group's
+ * inputs for tonight near home, or null.
+ */
+export function conditionsChart(groupModel, sp, tonight = null) {
+  const cond = speciesConditions(groupModel, sp.id);
+  const m = matrix(cond);
+  const cw = 10; const ch = 10;
+  const W = m.temps.length * cw; const H = m.rains.length * ch;
+  const cells = m.cells.flatMap((row, i) => row.map((v, j) => svg('rect', { x: j * cw, y: i * ch, width: cw + 0.5, height: ch + 0.5, style: `fill: ${shade(v)}` })));
+  const px = (t) => ((Math.max(TEMP.min, Math.min(TEMP.max, t)) - TEMP.min) / (TEMP.max - TEMP.min)) * (W - cw) + cw / 2;
+  const py = (r) => (1 - (Math.max(m.rain.min, Math.min(m.rain.max, r)) - m.rain.min) / (m.rain.max - m.rain.min)) * (H - ch) + ch / 2;
+  const inside = (v, max) => Math.max(5, Math.min(max - 5, v));
+  const best = svg('circle', { class: 'cc-best', cx: inside(px(m.best.temp), W), cy: inside(py(m.best.rain), H), r: 5 });
+  const tv = tonight && Number.isFinite(tonight[TEMP.input]) && Number.isFinite(tonight[m.rain.input]) ? tonight : null;
+  const ring = tv ? svg('circle', { class: 'cc-now', cx: inside(px(tv[TEMP.input]), W), cy: inside(py(tv[m.rain.input]), H), r: 6 }) : null;
+  const grid = svg('svg', { class: 'cc-grid', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `Chance by ${TEMP.label.toLowerCase()} and ${m.rain.label.toLowerCase()}` }, ...cells, best, ring);
+  const rainShort = m.rain.input === 'rain24' ? 'Rain, 24 h' : 'Rain, 3 days';
+  const matrixBox = el('div', { class: 'cc-matrix' },
+    el('div', { class: 'cc-y' }, el('span', {}, `${m.rain.max} mm`), el('span', { class: 'cc-ylab' }, rainShort), el('span', {}, '0')),
+    el('div', { class: 'cc-plot' }, grid,
+      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
+  const legend = el('div', { class: 'cc-legend' }, el('i', { class: 'cc-ramp', style: `background: linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})` }),
+    el('div', { class: 'cc-ends' }, el('span', {}, 'Not worth going'), el('span', {}, 'Perfect')));
+  const rainWord = m.rain.input === 'rain24' ? 'in 24 hours' : 'in 3 days';
+  const caption = el('p', { class: 'meta' }, `Green dot: best (${fmt(m.best.temp, 'C')}${cond.factor(m.rain.input) ? `, ${fmt(m.best.rain, 'mm')} ${rainWord}` : ', any rain'}).`,
+    tv ? ` Ring: tonight near home (${fmt(tv[TEMP.input], 'C')}, ${fmt(tv[m.rain.input], 'mm')}).` : '');
+
+  const group = GROUP_NAME[groupModel.id] || groupModel.id;
+  const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : `no effect found for the ${group} group`);
+  const NAMES = { tempWindow: 'Temp', rain72: 'Rain 3 days', rain24: 'Rain 24 h', rhWindow: 'Humidity', windMax: 'Wind' };
+  const rows = stripAxes(cond).map((axis) => [axis, NAMES[axis.input]]).map(([axis, name]) => {
+    const pts = strip(cond, axis);
+    const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${shade(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
+    const now = tonight && Number.isFinite(tonight[axis.input]) ? tonight[axis.input] : null;
+    const tick = now === null ? null : el('i', { class: 'cc-tick', style: `left: ${Math.max(0, Math.min(100, ((now - axis.min) / (axis.max - axis.min)) * 100))}%`, title: `Tonight ${fmt(now, axis.unit)}` });
+    return el('div', { class: 'cc-row' },
+      el('span', { class: 'cc-name' }, name),
+      el('div', { class: 'cc-track' }, el('div', { class: 'cc-strip', style: `background: ${bg}` }, tick),
+        el('div', { class: 'cc-ends' }, el('span', {}, fmt(axis.min, axis.unit)), el('span', {}, fmt(axis.max, axis.unit)))),
+      el('span', { class: 'cc-src' }, source(axis.input)));
+  });
+  const notes = [cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
+    'Curves are estimates from Sydney records and papers. Season is separate: see the months above.'].filter(Boolean).join(' ');
+  return [
+    el('div', { class: 'cc-box' }, el('div', { class: 'label in-sub' }, `Temperature x rain`), matrixBox, legend, caption),
+    el('div', { class: 'cc-box' }, el('div', { class: 'label in-sub' }, 'Each condition on its own'), ...rows,
+      tonight ? el('p', { class: 'meta' }, 'Tick: tonight near home.') : null, el('p', { class: 'meta' }, notes))
+  ];
+}
+
 /** Month strength 0 to 1 for each month: calling counts when we have them, else peak months. */
 export function monthStrength(profile) {
   const counts = profile?.callingRecordsByMonth?.counts;
@@ -157,6 +220,7 @@ function thumb(sp) {
  */
 export function renderIntel(root, data, ctx = {}) {
   const profiles = new Map((data['species-profiles'] || []).map((p) => [p.id, p]));
+  const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   // Escaped or released pets are hidden (Lucas, 19 Dec): no wild population here.
   const all = data.species.filter((sp) => !sp.escapee).sort((a, b) => a.commonName.localeCompare(b.commonName));
   const byId = new Map(all.map((s) => [s.id, s]));
@@ -422,6 +486,7 @@ export function renderIntel(root, data, ctx = {}) {
       months,
       section('How to find it', methods, para(p.how?.text)),
       section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
+      groupModels.get(sp.group) ? section('Best conditions to find it', ...conditionsChart(groupModels.get(sp.group), sp, ctx.getTonight?.(sp.group) ?? null)) : null,
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
       section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
       section('Identification', para(p.identification?.features), look ? el('div', { class: 'label in-sub' }, 'Look-alikes') : null, look),
