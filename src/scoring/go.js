@@ -163,6 +163,8 @@ export function combine(night, spotPct) {
 export function goFor(_chance, { group, speciesId, spotBest = null } = {}, night = currentNight) {
   const v = speciesId ? night.species[speciesId] : group ? night.groups[group] : { pct: night.overall, vetoed: night.overallVetoed };
   const g = goLevel(v?.pct ?? null, v?.vetoed);
+  // No chance at all is never worth going, whatever the night (audit, 22 Dec).
+  if (_chance === 0 && g.level !== 'na') return { ...goLevel(0), why: 'No chance here tonight' };
   if (v?.basis === 'group-season') g.why += ' (season borrowed from its group: few records)';
   if (spotBest === null) return g;
   const arr = speciesId ? spotTables.species[speciesId] : group ? spotTables.groups[group] : spotTables.site;

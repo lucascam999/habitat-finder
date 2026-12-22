@@ -83,3 +83,11 @@ test('green needs a good night and a good spot', () => {
   assert.equal(goFor(0.01, { speciesId: 'rare-snake', spotBest: 0.06 }, poor).word, 'Poor');
   setSpotTables({});
 });
+
+test('a 0% chance is never coloured green', () => {
+  const flat = { season: new Array(12).fill(1), share: 0.01 };
+  configureGo({ bands: [{ id: 'snakes', kind: 'group', basis: 'group', q: lin }], profiles: new Map([['s', flat]]), species: [{ id: 's', group: 'snakes', taxon: 'snake' }] });
+  const n = nightOf(score({ snakes: [cond(0.99), [sp('s', 0.2, 0.3, 1, 0.99)]] }));
+  assert.equal(goFor(0.2, { group: 'snakes' }, n).word, 'Definitely go');
+  assert.equal(goFor(0, { group: 'snakes' }, n).word, "Don't bother");
+});
