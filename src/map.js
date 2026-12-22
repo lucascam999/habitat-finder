@@ -306,6 +306,23 @@ export function mountMap(el, options = {}) {
     }
   }
 
+  const overview = L.featureGroup();
+  const overviewLoaded = new Set();
+  async function loadOverview() {
+    const b = map.getBounds().pad(0.3);
+    const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() }, index.overviewZoom)
+      .filter((k) => index.overviewTiles.includes(k) && !overviewLoaded.has(k));
+    await Promise.all(want.map(async (k) => {
+      overviewLoaded.add(k);
+      try {
+        overview.addLayer(L.geoJSON(await fetchJson(`${habitatDir}/overview/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+      } catch (err) {
+        overviewLoaded.delete(k);
+        onIssue(`overview tile ${k} failed: ${err.message}`);
+      }
+    }));
+  }
+
   async function loadVisibleZones() {
     if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
     const want = visibleTiles().filter((k) => !loaded.has(k));
@@ -355,14 +372,25 @@ export function mountMap(el, options = {}) {
       selected = null;
       zones.remove();
       bushland.remove();
+      overview.remove();
       return;
     }
+    // Wide areas (100 km builds) add a middle level: overview tiles at zoom 11
+    // and 12, one coarse bushland.json further out.
+    const middle = !zoomedIn && index?.overviewTiles && map.getZoom() > 10;
     if (zoomedIn) {
       bushland.remove();
+      overview.remove();
       zones.addTo(map);
       loadVisibleZones();
+    } else if (middle) {
+      zones.remove();
+      bushland.remove();
+      overview.addTo(map);
+      loadOverview();
     } else {
       zones.remove();
+      overview.remove();
       bushland.addTo(map);
     }
   }

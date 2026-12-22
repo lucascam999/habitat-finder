@@ -1,0 +1,81 @@
+name: Habitat data
+
+# Builds the habitat map for a circle anywhere in NSW, tile by tile, then
+# publishes it as a release asset (kept out of git so the repo stays small).
+# The deploy job in ci.yml puts the newest one into the live site.
+# Run by hand: Actions > Habitat data > Run workflow. Runs with no AI.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lat: { description: 'Centre latitude', default: '-33.718' }
+      lng: { description: 'Centre longitude', default: '151.116' }
+      radius_km: { description: 'Radius in km', default: '100' }
+      release: { description: 'Release tag to publish to', default: 'habitat-data' }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: habitat-data
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        run: |
+          python3 -I scripts/habitat/region.py tiles ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }} > tiles.txt
+          echo "$(wc -l < tiles.txt) tiles"
+          # 12 shards, tiles dealt round robin so each gets a mix of busy and empty ones.
+          python3 -c "import json; t=open('tiles.txt').read().split(); print('shards=' + json.dumps([' '.join(t[i::12]) for i in range(12)]))" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        tiles: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install shapely==2.* numpy
+      - name: Build tiles
+        run: python3 -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }}
+      - name: Name the shard
+        id: name
+        run: echo "id=$(echo '${{ matrix.tiles }}' | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ steps.name.outputs.id }}
+          path: out
+          retention-days: 3
+
+  combine:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install shapely==2.* numpy
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: shard-*
+          path: shards
+      - name: Join tiles, check, write the overview
+        run: python3 -I scripts/habitat/combine.py shards habitat ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }}
+      - name: Publish as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+        run: |
+          tar -czf habitat.tar.gz -C habitat .
+          ls -la habitat.tar.gz
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Habitat data" --notes "Built by the Habitat data workflow. The live site deploy unpacks habitat.tar.gz into data/habitat." --latest=false
+          gh release upload "$TAG" habitat.tar.gz habitat/report.json --clobber

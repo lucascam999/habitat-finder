@@ -52,6 +52,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -62,6 +63,17 @@ jobs:
       - uses: actions/configure-pages@v6
       - name: Build the site (app files only, cache-stamped)
         run: scripts/build.sh _site "${GITHUB_SHA::8}"
+      - name: Add the newest habitat data (built by the Habitat data workflow)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download habitat-data -p habitat.tar.gz -D /tmp/habitat; then
+            rm -rf _site/data/habitat && mkdir -p _site/data/habitat
+            tar -xzf /tmp/habitat/habitat.tar.gz -C _site/data/habitat
+            du -sh _site/data/habitat
+          else
+            echo "No habitat-data release yet: keeping the habitat data in the repo."
+          fi
 
       - uses: actions/upload-pages-artifact@v5
         with:
