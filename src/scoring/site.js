@@ -67,9 +67,16 @@ export const TRIP = Object.freeze({
 export const GATE = Object.freeze({ walkKmh: 4, pathFactor: TRIP.roadFactor, harderFromKm: 4 });
 const LEVELS = ['easy', 'moderate', 'hard'];
 
-/** One-way km walked in from outside a locked gate, or null when the parking is not behind one. */
-export function gateWalkInKm(spot, spots = []) {
+/**
+ * One-way km walked in from outside a locked gate, or null when the parking is
+ * not behind one. The built route's afterGate walk (real km along mapped tracks
+ * and roads, the dotted line on the spot map) wins when there is one, so the
+ * score and the spot page agree; otherwise straight line x road circuity.
+ */
+export function gateWalkInKm(spot, spots = [], route = null) {
   if (!spot?.parking?.insideGate) return null;
+  const walked = route?.afterGate?.lengthKm;
+  if (Number.isFinite(walked) && walked > 0) return Math.round(walked * 10) / 10;
   let best = null;
   for (const s of spots) {
     if (s.accessId !== spot.accessId || s.parking?.insideGate || s.openHoursOnly) continue;

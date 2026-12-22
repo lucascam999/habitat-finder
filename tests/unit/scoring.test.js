@@ -404,6 +404,7 @@ test('parking behind a gate that locks: night groups pay for the walk-in, dusk t
   const km = gateWalkInKm(inside, [inside, outside, other]);
   assert.ok(km > 3.3 * GATE.pathFactor && km < 3.4 * GATE.pathFactor, `one-way walk-in from the outside parking of the same park (${km})`);
   assert.equal(gateWalkInKm(outside, [inside, outside]), null);
+  assert.equal(gateWalkInKm(inside, [inside, outside], { afterGate: { lengthKm: 4.23 } }), 4.2, 'the mapped walk-in wins over the straight line');
   const speciesById = new Map([['night-frog', { taxon: 'frog' }], ['dusk-skink', { taxon: 'lizard' }]]);
   const profiles = new Map([['night-frog', { share: 0.01 }], ['dusk-skink', { share: 0.01 }]]);
   const sp = (id, today) => ({ speciesId: id, today, bestDay: today, presenceBasis: 'record' });

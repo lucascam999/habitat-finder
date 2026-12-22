@@ -37,7 +37,9 @@ const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
 const speciesById = new Map(data.species.map((s) => [s.id, s]));
 
-const routeNames = new Map(read('routes').routes.map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
+const routes = read('routes').routes;
+const routesById = new Map(routes.map((r) => [r.id, r]));
+const routeNames = new Map(routes.map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
 const closures = closuresFor(data.spots, read('access').access, read('park-alerts').alerts, routeNames);
 
 // Same spots the app would consider: walk and cruise, night, inside the radius.
@@ -53,7 +55,7 @@ for (const spot of pool.values()) {
     const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null });
     if (state.failed) throw new Error(state.failed);
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
-    const site = siteScore(score, { spot, speciesById, profiles, km, gateWalkKm: gateWalkInKm(spot, data.spots) });
+    const site = siteScore(score, { spot, speciesById, profiles, km, gateWalkKm: gateWalkInKm(spot, data.spots, routesById.get(spot.id)) });
     const pct = (g) => Math.round((score.groups[g]?.today ?? 0) * 100);
     const top = Object.values(score.groups).flatMap((g) => g.species).sort((a, b) => b.today - a.today).slice(0, 3)
       .map((s) => `${names.get(s.speciesId) || s.speciesId} ${Math.round(s.today * 100)}%`);
