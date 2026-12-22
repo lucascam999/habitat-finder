@@ -27,10 +27,15 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
     steps:
       - uses: actions/checkout@v7
-      - run: pip install shapely==2.* numpy
+      # setup-python installs into its own prefix, which python3 -I still sees
+      # (the runner's pip --user site is ignored by -I).
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'shapely==2.*' numpy
       - id: plan
         run: |
-          python3 -I scripts/habitat/region.py tiles ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }} > tiles.txt
+          python -I scripts/habitat/region.py tiles ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }} > tiles.txt
           echo "$(wc -l < tiles.txt) tiles"
           # 12 shards, tiles dealt round robin so each gets a mix of busy and empty ones.
           python3 -c "import json; t=open('tiles.txt').read().split(); print('shards=' + json.dumps([' '.join(t[i::12]) for i in range(12)]))" >> "$GITHUB_OUTPUT"
@@ -46,9 +51,14 @@ jobs:
         tiles: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v7
-      - run: pip install shapely==2.* numpy
+      # setup-python installs into its own prefix, which python3 -I still sees
+      # (the runner's pip --user site is ignored by -I).
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'shapely==2.*' numpy
       - name: Build tiles
-        run: python3 -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }}
+        run: python -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }}
       - name: Name the shard
         id: name
         run: echo "id=$(echo '${{ matrix.tiles }}' | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -64,13 +74,18 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - run: pip install shapely==2.* numpy
+      # setup-python installs into its own prefix, which python3 -I still sees
+      # (the runner's pip --user site is ignored by -I).
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'shapely==2.*' numpy
       - uses: actions/download-artifact@v7
         with:
           pattern: shard-*
           path: shards
       - name: Join tiles, check, write the overview
-        run: python3 -I scripts/habitat/combine.py shards habitat ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }}
+        run: python -I scripts/habitat/combine.py shards habitat ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }}
       - name: Publish as a release asset
         env:
           GH_TOKEN: ${{ github.token }}
