@@ -304,7 +304,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   expect(first.length).toBeGreaterThan(3);
   for (let i = 0; i < 3; i++) {
     // Clear the kept forecast so each reload fetches again, in a new order.
-    await page.evaluate(() => localStorage.removeItem('hf.forecast.v1'));
+    await page.evaluate(() => localStorage.removeItem('hf.forecast.v2'));
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
     expect(await snapshot()).toEqual(first);

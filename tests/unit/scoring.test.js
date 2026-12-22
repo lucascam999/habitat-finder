@@ -385,3 +385,13 @@ test('weather: rain and gusts are read for the hour they fell (Open-Meteo labels
   assert.equal(w.rainDuring, 0);
   assert.equal(w.rain24, 4);
 });
+
+test('a dusk-only spot gets the safety veto too', () => {
+  const spot = {
+    id: 'made-up-basking-road', methods: ['cruise'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'road' },
+    zones: [{ name: 'Road', habitat: 'heath-rock', targets: [{ speciesId: 'lace-monitor', group: 'dusk', likelihood: 'likely' }] }]
+  };
+  const profs = new Map([['lace-monitor', flatProfile('lace-monitor', 0.2)]]);
+  const s = scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups({ ...perfect, gustMax: 55 }), date: '2026-12-15' });
+  assert.deepEqual(s.vetoes.map((v) => v.id), ['gust-veto']);
+});

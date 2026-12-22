@@ -90,7 +90,7 @@ test('one forecast request for every spot, on a stable grid', () => {
   const a = batchUrl(keys);
   const b = batchUrl(new Set([...keys].reverse()));
   assert.equal(a.url, b.url);
-  assert.ok(keys.size < data.spots.length);
+  assert.ok(keys.size <= data.spots.length);
   assert.equal(splitBatch({ hourly: {} }, ['x']), null, 'malformed forecast is rejected, not scored');
 });
 

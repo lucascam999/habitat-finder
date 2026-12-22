@@ -97,6 +97,8 @@ export function nightOf(score) {
     }
   }
   if (wSum > 0) { out.overall = pSum / wSum; out.overallVetoed = vetoedAll; }
+  // A dusk-only spot: its overall night is the dusk group's (audit, 22 Dec).
+  else if (out.groups.dusk) { out.overall = out.groups.dusk.pct; out.overallVetoed = out.groups.dusk.vetoed; }
   return out;
 }
 

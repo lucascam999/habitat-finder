@@ -8,13 +8,16 @@
 // A failed lookup never becomes zero records: the spot keeps its last good
 // record (and its older asOf). The script fails only if no spot could be read.
 //
-//   NODE_USE_ENV_PROXY=1 node scripts/local-records.mjs [YYYY-MM-DD]
+//   NODE_USE_ENV_PROXY=1 node scripts/local-records.mjs [YYYY-MM-DD] [--missing]
+// --missing: only spots with no record yet (for a PR that adds spots).
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { localUrls, parseLocal, since90 } from '../src/scoring/local.js';
 
 const OUT = new URL('../data/local-records.json', import.meta.url);
-const today = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+const args = process.argv.slice(2);
+const onlyMissing = args.includes('--missing');
+const today = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a)) ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
 const spots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url))).spots;
 const species = JSON.parse(readFileSync(new URL('../data/species.json', import.meta.url))).species;
 const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT)) : { spots: [] };
@@ -38,6 +41,7 @@ async function get(url) {
 const out = [];
 let fresh = 0;
 for (const spot of spots) {
+  if (onlyMissing && oldById.has(spot.id)) { out.push(oldById.get(spot.id)); continue; }
   const urls = localUrls(spot, since90(today));
   const allTime = await get(urls.allTime); await wait(1100);
   const recent = await get(urls.recent); await wait(1100);
@@ -60,6 +64,6 @@ for (const spot of spots) {
   fresh++;
   console.log(`${spot.id}: ${herpTotal} herp records, ${Object.keys(local).length} listed species`);
 }
-if (!fresh) throw new Error('no spot could be read from iNaturalist');
+if (!fresh && !(onlyMissing && out.length === spots.length)) throw new Error('no spot could be read from iNaturalist');
 writeFileSync(OUT, `${JSON.stringify({ schemaVersion: 1, spots: out }, null, 2)}\n`);
 console.log(`${fresh} of ${spots.length} spots refreshed`);

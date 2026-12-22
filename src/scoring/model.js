@@ -211,7 +211,8 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     today: anyOf(all.map((s) => s.today)),
     bestDay: anyOf(all.map((s) => s.bestDay)),
     expected: all.reduce((a, s) => a + s.today, 0),
-    vetoes: [...new Map(night.flatMap((g) => g.conditions?.vetoes ?? []).map((v) => [v.id, v])).values()],
+    // Safety vetoes from the night groups, or from dusk for a dusk-only spot (audit, 22 Dec).
+    vetoes: [...new Map((night.length ? night : [groups.dusk].filter(Boolean)).flatMap((g) => g.conditions?.vetoes ?? []).map((v) => [v.id, v])).values()],
     forecast: Boolean(inputs)
   };
 }
