@@ -6,6 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
@@ -267,7 +268,7 @@ export function speciesChanceList(items, first = 6) {
   // Bars fill against a great night for that species (go colours, Lucas 21 Dec).
   const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
     el('div', { class: 'sc-top' },
-      el('span', { class: 'sc-name' }, s.name),
+      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), s.name),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
     el('div', { class: 'sc-bar' }, el('i', { style: `width: ${Math.max(4, Math.round(go.fill * 100))}%` })),
     el('small', {}, [s.kind, s.likelihood, s.recent ? 'recorded nearby lately' : null, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
