@@ -937,8 +937,9 @@ function spotCard(p) {
   const row = scorer?.rows.get(s.id);
   const go = !tonight || !row ? null
     : currentFilter.speciesId ? goFor(p.score, { speciesId: currentFilter.speciesId })
-      : { snakes: 'snakes', frogs: 'frogs' }[currentFilter.group] ? goFor(row.score.groups[currentFilter.group]?.today ?? 0, { group: currentFilter.group })
-        : siteGo(scorer.site(s.id, p.km));
+      : currentFilter.time === 'dusk' ? goFor(row.score.groups.dusk?.today ?? 0, { group: 'dusk' })
+        : { snakes: 'snakes', frogs: 'frogs' }[currentFilter.group] ? goFor(row.score.groups[currentFilter.group]?.today ?? 0, { group: currentFilter.group })
+          : siteGo(scorer.site(s.id, p.km));
   const card = el('button', { type: 'button', class: 'spot-card', 'data-card': s.id },
     el('span', { class: 'rk' }, String(p.rank)),
     el('span', { class: 'body' },
