@@ -271,6 +271,11 @@
                 "note": {
                   "type": "string",
                   "minLength": 1
+                },
+                "confirmedBy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Who confirmed this parking on the ground, and when (first-hand, not an official source)."
                 }
               }
             },
