@@ -56,6 +56,10 @@
           "items": {
             "$ref": "#/$defs/target"
           }
+        },
+        "tidal": {
+          "type": "boolean",
+          "description": "Zone sits on tidal (estuarine, brackish or salt) water: mapped Saline Wetlands (mangrove, saltmarsh) in the Sydney Metro vegetation map, or an estuary or coastal lagoon. Frogs are capped at occasional here (salt-tolerant species excepted) and the zone adds no frog estimates."
         }
       }
     },

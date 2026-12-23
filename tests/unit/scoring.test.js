@@ -484,6 +484,21 @@ test('connected bush: route habitat counts, neighbours share species, threatened
   assert.equal(frog({}).presenceBasis, 'obscured');
 });
 
+test('tidal water: frogs on a tidal zone count as occasional at most, salt-tolerant froglet excepted, and add no frog estimates', () => {
+  // Made-up spot with one tidal zone.
+  const spot = { id: 'made-up-estuary', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+    zones: [{ name: 'Mangrove creek', habitat: 'wetland-creek', tidal: true, targets: [
+      { speciesId: 'tree-frog-a', group: 'frogs', likelihood: 'likely' },
+      { speciesId: 'common-eastern-froglet', group: 'frogs', likelihood: 'likely' }] }] };
+  const profs = new Map([['tree-frog-a', flatProfile('tree-frog-a', 0.3)], ['common-eastern-froglet', flatProfile('common-eastern-froglet', 0.3)]]);
+  const run = (sp) => scoreSpot({ spot: sp, groupModels, profiles: profs, inputs: allGroups(perfect), date: '2026-12-15' }).groups.frogs.species;
+  const tidal = run(spot);
+  const fresh = run({ ...spot, zones: spot.zones.map((z) => ({ ...z, tidal: false })) });
+  const get = (list, id) => list.find((s) => s.speciesId === id);
+  assert.ok(get(tidal, 'tree-frog-a').presence < get(fresh, 'tree-frog-a').presence, 'a tree frog on salt water is capped');
+  assert.equal(get(tidal, 'common-eastern-froglet').presence, get(fresh, 'common-eastern-froglet').presence, 'the froglet breeds in brackish water');
+});
+
 test("Lucas's walks are a light input: a few walks move a rate well under two-fold, and blanks never touch presence", () => {
   const t = (found) => ({ speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.3, exposure: 1, hours: 2, found });
   const four = calibrate([t(false), t(false), t(false), t(false)]);

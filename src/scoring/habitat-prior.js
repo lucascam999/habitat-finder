@@ -51,7 +51,9 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     const o = r.options?.find((x) => x.pick === 'main') ?? r.options?.[0];
     mapped.set(r.id, Object.entries(o?.habitatMix ?? {}).filter(([h, pct]) => h !== 'none' && pct >= ROUTE_SHARE).map(([h]) => h));
   }
-  const habitatsOf = (spot) => [...new Set([...spot.zones.map((z) => z.habitat), ...(mapped.get(spot.id) ?? [])])];
+  // Tidal zones are left out: salt water is not the habitat their type names
+  // (Sydney Metro vegetation map leaves Saline Wetlands out of the zones).
+  const habitatsOf = (spot) => [...new Set([...spot.zones.filter((z) => !z.tidal).map((z) => z.habitat), ...(mapped.get(spot.id) ?? [])])];
   const usable = new Map(species.filter((s) => !s.escapee && !exclude.has(s.id)).map((s) => [s.id, s]));
   const fits = (id, h) => !zones || (zones.get(id) ?? []).includes(h);
   const n = {};

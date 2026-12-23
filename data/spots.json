@@ -1340,8 +1340,25 @@
       },
       "zones": [
         {
-          "name": "Mangrove boardwalk and Cockle Creek",
+          "name": "Mangrove boardwalk and tidal Cockle Creek",
           "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ],
+          "tidal": true
+        },
+        {
+          "name": "Cockle Creek above the tide and its side soaks",
+          "habitat": "wet-forest-gully",
           "targets": [
             {
               "speciesId": "eastern-dwarf-tree-frog",
@@ -1362,16 +1379,6 @@
               "speciesId": "leaf-green-tree-frog",
               "group": "frogs",
               "likelihood": "occasional"
-            },
-            {
-              "speciesId": "eastern-water-skink",
-              "group": "dusk",
-              "likelihood": "possible"
-            },
-            {
-              "speciesId": "water-dragon",
-              "group": "dusk",
-              "likelihood": "possible"
             },
             {
               "speciesId": "red-crowned-toadlet",
@@ -9137,7 +9144,7 @@
             {
               "speciesId": "striped-marsh-frog",
               "group": "frogs",
-              "likelihood": "possible"
+              "likelihood": "occasional"
             },
             {
               "speciesId": "red-bellied-black-snake",
@@ -9164,7 +9171,8 @@
               "group": "dusk",
               "likelihood": "occasional"
             }
-          ]
+          ],
+          "tidal": true
         }
       ],
       "difficulty": {
