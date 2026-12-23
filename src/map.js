@@ -487,9 +487,9 @@ export function mountMap(el, options = {}) {
         className: `hf-spot${ranking === 'tonight' && !p.score && options.scorer.rows.has(s.id) ? ' hf-zero' : ''}`,
         html: '<span class="hf-rank"></span><span class="hf-name"></span>',
         iconSize: null,
-        iconAnchor: [14, 14]
+        iconAnchor: [12, 12]
       });
-      const m = L.marker([s.location.lat, s.location.lng], { icon, title: `${p.rank}. ${s.name}`, keyboard: true });
+      const m = L.marker([s.location.lat, s.location.lng], { icon, title: `${p.rank}. ${s.name}`, keyboard: true, zIndexOffset: (100 - p.rank) * 100 });
       m.on('add', () => {
         const node = m.getElement();
         node.dataset.mapSpot = s.id;
