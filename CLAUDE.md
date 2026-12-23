@@ -8,4 +8,5 @@ Read the project brief (habitat-finder-brief.md in project files) before build w
 - Test fixtures in `tests/fixtures/` are made up. Never put a real spot or real access claim there.
 - Every claim in `data/` needs a source with a URL and a checked date.
 - After every change run `npm test` (unit tests plus headless Chromium). The browser tests fail on any console error. Never call something verified unless the tests actually ran. In the Claude cloud container use `CHROME_PATH=/opt/pw-browsers/chromium npm test`.
+- Every new or changed spot must pass `python3 -I scripts/feasibility/check.py <spotId>`: fix the route or parking, never the limits. If it can't be shown to work, leave the spot out.
 - Hard rules for data (also checked in `src/data.js`): diurnal species are dusk-group targets only; likelihood is likely, possible or occasional; spot coordinates are area level only; parks that close at night allow road cruising only.
