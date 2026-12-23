@@ -297,7 +297,7 @@ export function speciesChanceList(items, first = 6, night = undefined) {
       el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), s.name),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
     el('div', { class: 'sc-bar' }, el('i', { style: `width: ${Math.max(4, Math.round(go.fill * 100))}%` })),
-    el('small', {}, [s.kind, s.likelihood, s.recent ? 'recorded nearby lately' : null, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
+    el('small', {}, [s.kind, s.estimate ? 'estimate: no record here yet, expected from its habitat and similar spots nearby' : s.raised ? `${s.likelihood} (few records here, raised to what its habitat supports)` : s.likelihood, s.recent ? 'recorded nearby lately' : null, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
   const list = el('ul', { class: 'sc-list' }, ...items.slice(0, first).map(row));
   if (items.length <= first) return list;
   const rest = el('details', { class: 'sc-more' }, el('summary', {}, `All ${items.length} potential species`), el('ul', { class: 'sc-list' }, ...items.slice(first).map(row)));

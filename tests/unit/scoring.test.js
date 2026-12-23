@@ -418,3 +418,45 @@ test('parking behind a gate that locks: night groups pay for the walk-in, dusk t
   assert.ok(walked.value > 0, 'the walk is still scored, never dropped');
   assert.equal(siteScore(dusk, { ...opts, gateWalkKm: km }).value, siteScore(dusk, opts).value, 'dusk score unchanged');
 });
+
+test('habitat first, records refine: a quiet spot keeps what its habitat supports; a busy blank lowers it', async () => {
+  const { buildHabitatPrior } = await import('../../src/scoring/habitat-prior.js');
+  // Made-up spots: four well-surveyed gullies, three with the frog recorded.
+  const gully = (id) => ({ id, zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }] });
+  const spots = ['g1', 'g2', 'g3', 'g4'].map(gully);
+  const quiet = { ...gully('quiet'), zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [{ speciesId: 'gully-gecko', group: 'geckos', likelihood: 'occasional' }] }] };
+  const records = new Map([
+    ...['g1', 'g2', 'g3'].map((id) => [id, { herpTotal: 150, local: { 'gully-frog': { allTime: 4, last90: 0 }, 'gully-gecko': { allTime: 1, last90: 0 } } }]),
+    ['g4', { herpTotal: 150, local: { 'gully-gecko': { allTime: 1, last90: 0 } } }],
+    ['quiet', { herpTotal: 4, local: { 'gully-gecko': { allTime: 1, last90: 0 } } }]
+  ]);
+  const species = [{ id: 'gully-frog', group: 'frogs' }, { id: 'gully-gecko', group: 'geckos' }, { id: 'heath-frog', group: 'frogs' }];
+  const zones = new Map([['gully-frog', ['wet-forest-gully']], ['gully-gecko', ['wet-forest-gully']], ['heath-frog', ['heath-rock']]]);
+  const habitat = buildHabitatPrior([...spots, quiet], records, species, { zones });
+  assert.ok(Math.abs(habitat.rate('wet-forest-gully', 'gully-frog') - 3.5 / 6) < 1e-9, 'rate shrunk towards 0');
+  assert.equal(habitat.rate('wet-forest-gully', 'heath-frog'), null, 'only in the habitat its profile names');
+  const profiles = new Map([['gully-frog', flatProfile('gully-frog', 0.5)], ['gully-gecko', flatProfile('gully-gecko', 0.5)]]);
+  const speciesGroup = new Map(species.map((s) => [s.id, s.group]));
+  const run = (spot, herpTotal, local = {}) => scoreSpot({ spot, groupModels, profiles, inputs: allGroups(perfect), date: '2026-12-15', local, herpTotal, habitat, speciesGroup });
+  const q = run(quiet, 4, { 'gully-gecko': { allTime: 1, last90: 0 } });
+  const frog = q.groups.frogs.species.find((s) => s.speciesId === 'gully-frog');
+  assert.equal(frog.presenceBasis, 'habitat-estimate');
+  assert.ok(frog.inferred && frog.presence > 0.3, `added from habitat (${frog.presence})`);
+  const busy = run(quiet, 1000, { 'gully-gecko': { allTime: 1, last90: 0 } });
+  assert.ok(!busy.groups.frogs, 'many blank records nearby: too faint to list');
+  const recorded = run(quiet, 1000, { 'gully-frog': { allTime: 2, last90: 1 }, 'gully-gecko': { allTime: 1, last90: 0 } });
+  assert.ok(recorded.groups.frogs.species[0].presence >= 0.9, 'a recent record still lifts it');
+  assert.equal(run(quiet, 4).groups.frogs.species.length, 1);
+});
+
+test("Lucas's walks are a light input: a few walks move a rate well under two-fold, and blanks never touch presence", () => {
+  const t = (found) => ({ speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.3, exposure: 1, hours: 2, found });
+  const four = calibrate([t(false), t(false), t(false), t(false)]);
+  assert.ok(four.groups.frogs > 0.6, `four blank walks moved the rate to ${four.groups.frogs}`);
+  const spot = { id: 'made-up-gully', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+    zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [{ speciesId: 'frog-a', group: 'frogs', likelihood: 'likely' }] }] };
+  const profs = new Map([['frog-a', flatProfile('frog-a', 0.3)]]);
+  const run = (calibration) => scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups(perfect), date: '2026-12-15', calibration }).groups.frogs.species[0];
+  assert.equal(run(four).presence, run(null).presence, 'presence is never lowered by a walk');
+  assert.ok(run(four).today < run(null).today, 'only the find rate moves');
+});

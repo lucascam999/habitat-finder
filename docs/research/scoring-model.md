@@ -169,3 +169,30 @@ The 15 night species most recorded at Lucas's spots were checked the same way (l
 ### Walks whose parking is behind a locked gate (23 Dec 2026)
 
 Six West Head walks park inside the gate that locks at 8:30pm (`parking.insideGate`). After the gate locks, the night groups' trip part counts the walk-in from the nearest parking outside the gate in the same park: straight-line km x 1.35 for the road's bends, at 4 km/h each way, and a walk-in of 4 km or more in total makes the night one difficulty level harder. These are judgement calls. Dusk targets, searched before the gate locks, are not charged. The walks stay listed and scored. Known limit: the road walk-in is itself good herp ground (West Head Rd), which this counts only as lost time.
+
+## Standing rule: science first, records refine (Lucas, 23 Dec 2026)
+
+Lucas: "the scoring is not just based on where people have seen things.. that helps but that moreso just further informs and backs up the science behind where these species (what habitat, times, etc) are active more generally as well."
+
+So each species' science (habitat, season, time of night, weather) is the base of every score, and sightings support and refine it. Before this, a spot's species list and its presence values came almost entirely from its own iNaturalist records, so quiet bush scored near zero (Long Trail ridge 0.6/10 with 10 records nearby, Gundah Ridge 1.0 with 54) while busy spots scored 5 to 6. Records counted twice: once to put a species on the list, and again in presence.
+
+How it works now (`src/scoring/habitat-prior.js`, `presence()` in `model.js`):
+- **Habitat rate.** For each habitat zone and species, the share of well-surveyed spots (100 or more herp records in the radius) with that habitat where the species has been recorded, shrunk towards 0 (Beta 0.5, 1.5). A species only counts in the zones its profile names (`species-profiles` where.zones): the science gate.
+- **Species added from habitat.** A spot's zone gets every species with a habitat rate of 0.3 or more that its list lacks, at likelihood "possible". They are labelled in the app as estimates ("no record here yet, expected from its habitat and similar spots nearby"). Ones whose presence ends below 0.05 are left off.
+- **Labels from few records are not held against a species.** A listed species marked "occasional" whose habitat rate is 0.3 or more counts as at least "possible", the same as an added estimate, so a record never scores lower than no record. The app says it was raised.
+- **Blanks count only as far as the search behind them.** Without a local record, presence starts from the habitat rate (was an even 0.5) and is lowered by each nearby herp record that could have logged it (the existing effort update). A quiet spot keeps most of its habitat rate; a busy spot with no record of a species drops it.
+- **Records still lift.** A record keeps presence at its likelihood, and a record in the last 90 days lifts it to 0.9. Threatened species' records are obscured, so blanks never lower them.
+
+Checks (23 Dec):
+- Leave one out over the 12 spots with 200 or more records: predicting which species are recorded there from the other spots' habitat rates gave AUC 0.82. Calibration: predicted 0.19 recorded 0.25, 0.40 to 0.53, 0.57 to 0.62, 0.82 to 0.93 (slightly cautious).
+- Hiding all records at those 12 spots: their order stayed similar (Spearman 0.84) and they scored about 1.1 lower on average (3.8 to 2.6; quiet spots now average 3.1), so habitat alone predicts where the good spots are and records add to it. Caveat: their species lists were first built from records, so this check is not fully independent.
+- Known limits: record radius is 2 km at some spots and 1 km at others; one habitat rate covers all of the Sydney basin; the 100-record and 0.3 cut-offs are judgement calls.
+
+## Standing rule: Lucas's walks are a light input (Lucas, 23 Dec 2026)
+
+Lucas: "my data will be sqeued though because im only going to go on good nights to spots i think ill find things and probably not gonna catch every species that could be there.. i wouldnt hold my data about a spot as gospel, my data again can inform some things but it does not prove or disprove a spot necessarily."
+
+`src/scoring/calibrate.js` follows this:
+- Walks only ever adjust find rates (how easily a species is found when active). They never change whether a species is at a spot (presence), so a walk with no find never marks a spot or species as absent.
+- Good-night selection is partly handled because each trial carries that night's season and weather exposure, so a good night is expected to give more finds.
+- Each walk counts as half a trial and the prior is tight (log-normal, sigma 0.35, was 0.7). With his 4 logged walks the frog rate is now 1.32x (it was 2.65x), geckos 1.05x, others unchanged. Judgement calls.
