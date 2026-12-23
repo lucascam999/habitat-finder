@@ -1,5 +1,5 @@
 // Read Lucas's private walk backup, read only. For Claude sessions, scheduled
-// ones too. Usage: node scripts/backup/read.mjs <out-dir> [--since ISO] [--photos]
+// ones too. Usage: NODE_USE_ENV_PROXY=1 node scripts/backup/read.mjs <out-dir> [--since ISO] [--photos]
 // Needs HF_BACKUP_READER in the environment (made in the app, Me > Edit).
 // PRIVATE DATA: the output has exact routes and finds. Write it outside the
 // repo, never commit it, and never run this in GitHub Actions (public logs).

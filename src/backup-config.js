@@ -4,4 +4,4 @@
 // What protects the walks is the sign-in plus scripts/backup/firestore.rules.
 // Never put a password, a reader key or a service account file in this repo.
 // While projectId is empty the backup does not appear in the app.
-export const BACKUP = { projectId: '', apiKey: '' };
+export const BACKUP = { projectId: 'habitat-finder-24ed5', apiKey: 'AIzaSyCeh_kUmyBQKLTvpOnIf7XLkGJx2eE2HSA' };
