@@ -26,6 +26,12 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
    - a target sits in the wrong animal group,
    - its park bans night walk-ins and the spot is not a road cruise.
 
+## Can the walk really be done?
+
+`build.py` draws a route; it does not prove a person can walk it. `scripts/feasibility/check.py` lays every route over a second map (OpenStreetMap) and measures what is under it: main roads, streets, gaps with no track, how far the parking pin is from a road, any gap between the car and the start, turnarounds on a road, and whether a cruise has a public car park. Limits are in `src/feasibility.js`. `tests/unit/feasibility.test.js` fails when a spot breaks one, or when its route or parking changed after its last check.
+
+After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <spotId>`. Fix what it finds. Only add a `reviewed` reason to `data/feasibility.json` when a source or an aerial photo settles it, and take the spot out if nothing does.
+
 ## Recce notes
 
 Parking, roads, gates and notes Lucas adds from the app (`src/recce-ui.js`) are saved on his phone, then sent as a GitHub issue. `.github/workflows/recce.yml` checks issues by the repository owner and writes them to `data/recce.json`. They are never confirmed: they show apart from checked data and change no access rule, gate time or score.
