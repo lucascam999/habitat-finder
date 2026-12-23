@@ -89,15 +89,17 @@ export function candidates(spots, filter = DEFAULT_FILTER) {
 
 /**
  * Filter and rank. `scoreOf(spot, filter)` replaces the habitat ranking with
- * the scoring engine's value; a value of 0 drops the spot (no chance tonight).
+ * the scoring engine's value. A spot worth 0 tonight still shows, below the
+ * others, when `backupOf(spot)` gives it a value to be ordered on (Lucas,
+ * 24 Dec: always show the best spots, even on a terrible night).
  * Returns [{ spot, rank, km, score }], best first.
  */
-export function pickSpots(spots, filter = DEFAULT_FILTER, scoreOf = (s, f) => habitatScore(s, f.time, f.speciesId, f.group)) {
+export function pickSpots(spots, filter = DEFAULT_FILTER, scoreOf = (s, f) => habitatScore(s, f.time, f.speciesId, f.group), backupOf = () => 0) {
   const f = { ...DEFAULT_FILTER, ...filter };
   return candidates(spots, f)
-    .map((s) => ({ spot: s, km: kmBetween(f.origin, s.location), score: scoreOf(s, f) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.km - b.km)
+    .map((s) => ({ spot: s, km: kmBetween(f.origin, s.location), score: scoreOf(s, f), backup: backupOf(s, f) }))
+    .filter((x) => x.score > 0 || x.backup > 0)
+    .sort((a, b) => b.score - a.score || b.backup - a.backup || a.km - b.km)
     .slice(0, f.top)
     .map((x, i) => ({ ...x, rank: i + 1, km: Math.round(x.km * 10) / 10 }));
 }

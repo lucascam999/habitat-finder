@@ -164,10 +164,13 @@ test('best spots are the true best of every matching spot, for each filter', asy
     const f = { ...DEFAULT_FILTER, ...extra };
     const values = scorer.values(candidates(data.spots, f), f);
     assert.ok(candidates(data.spots, f).length > 0, `spots match ${JSON.stringify(extra)}`);
+    const backups = scorer.backups(candidates(data.spots, f), f);
     assert.ok(values, `scored for ${JSON.stringify(extra)}`);
-    const shown = pickSpots(data.spots, f, (s) => values.get(s.id) ?? 0).map((p) => p.spot.id);
+    const shown = pickSpots(data.spots, f, (s) => values.get(s.id) ?? 0, (s) => backups.get(s.id) ?? 0).map((p) => p.spot.id);
     const all = candidates(data.spots, f).map((s) => ({ id: s.id, v: truth(s, f), km: kmBetween(f.origin, s.location) }))
       .filter((x) => x.v > 0).sort((a, b) => b.v - a.v || a.km - b.km).slice(0, f.top).map((x) => x.id);
-    assert.deepEqual(shown, all, `filter ${JSON.stringify(extra)}`);
+    // Spots with a chance come first, in true order; spots at 0 only fill what is left.
+    assert.deepEqual(shown.slice(0, all.length), all, `filter ${JSON.stringify(extra)}`);
+    assert.equal(shown.length, Math.min(f.top, candidates(data.spots, f).length), 'matching spots always show');
   }
 });

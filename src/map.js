@@ -472,7 +472,8 @@ export function mountMap(el, options = {}) {
       return [];
     }
     ranking = 'tonight';
-    return pickSpots(spots, filter, (s) => values.get(s.id) ?? 0);
+    const backups = scorer.backups(cands, filter);
+    return pickSpots(spots, filter, (s) => values.get(s.id) ?? 0, (s) => backups.get(s.id) ?? 0);
   }
 
   function drawSpots() {
@@ -482,7 +483,7 @@ export function mountMap(el, options = {}) {
     for (const p of picked) {
       const s = p.spot;
       const icon = L.divIcon({
-        className: 'hf-spot',
+        className: `hf-spot${ranking === 'tonight' && !p.score && options.scorer.rows.has(s.id) ? ' hf-zero' : ''}`,
         html: '<span class="hf-rank"></span><span class="hf-name"></span>',
         iconSize: null,
         iconAnchor: [14, 14]
