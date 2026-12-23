@@ -45,3 +45,9 @@ test('wind strip is red past the gust veto; a group with no rain curve shows no 
 test('chart colours only use theme variables', () => {
   for (const v of [0, 0.3, 0.5, 0.8, 1]) assert.match(shade(v), /^color-mix\(in oklab, var\(--go-bar-\d\) \d+%, var\(--go-bar-\d\)\)$/);
 });
+
+test('the value at any point matches the squares, and holds at the edges', () => {
+  const m = matrix(speciesConditions(G.frogs, 'red-crowned-toadlet'));
+  assert.ok(Math.abs(m.at(m.temps[5], m.rains[3]) - m.cells[3][5]) < 1e-9);
+  assert.equal(m.at(TEMP.min - 10, 0), m.at(TEMP.min, 0));
+});

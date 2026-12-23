@@ -119,8 +119,29 @@
 .cc-y { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-size: 0.7rem; color: var(--muted); padding-bottom: 20px; }
 .cc-ylab { writing-mode: vertical-rl; transform: rotate(180deg); }
 .cc-grid { display: block; width: 100%; aspect-ratio: 21 / 17; border-radius: 8px; overflow: hidden; }
-.cc-best { fill: var(--go-bar-4); stroke: var(--text); stroke-width: 1.5; }
-.cc-now { fill: none; stroke: var(--text); stroke-width: 2; }
+/* Perfect: thick ring. Tonight: thin, wider ring. Past walks: small solid marks. */
+.cc-best { fill: none; stroke: var(--text); stroke-width: 4; }
+.cc-now { fill: none; stroke: var(--text); stroke-width: 1.3; }
+.cc-walk { fill: var(--text); stroke: var(--panel); stroke-width: 1; }
+.cc-walk.found { fill: var(--panel); stroke: var(--text); stroke-width: 1.5; }
+.cc-walk.away { fill: none; stroke: var(--text); stroke-width: 1; stroke-dasharray: 1.5 1.5; }
+.cc-key { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.82rem; }
+.cc-key li { display: flex; align-items: center; gap: 8px; }
+.cc-key svg { width: 26px; height: 26px; flex: none; }
+.cc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cc-toggle { min-height: 38px; }
+.cc-past:not(:empty) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cc-past p { margin: 0 0 8px; }
+.cc-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
+.cc-count { display: grid; justify-items: center; padding: 8px 4px; border-radius: 10px; background: var(--panel-2); border-top: 4px solid var(--go-bar-2); font-size: 0.78rem; }
+.cc-count.right { border-top-color: var(--go-bar-4); }
+.cc-count.wrong { border-top-color: var(--go-bar-0); }
+.cc-count b { font-size: 1.3rem; }
+.cc-each { margin: 0 0 8px; }
+.cc-each summary { cursor: pointer; color: var(--accent); padding: 8px 0; }
+.cc-each ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.85rem; }
+.cc-each li { display: flex; gap: 10px; }
+.cc-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; margin-top: 4px; }
 .cc-x, .cc-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
 .cc-legend { margin: 10px 0 4px; }
 .cc-ramp { display: block; height: 6px; border-radius: 3px; }
@@ -128,5 +149,6 @@
 .cc-name { font-size: 0.82rem; padding-top: 1px; }
 .cc-strip { position: relative; height: 14px; border-radius: 4px; }
 .cc-tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+.cc-tick-walk { position: absolute; top: 0; bottom: 0; width: 1.5px; margin-left: -0.75px; background: var(--text); }
 .cc-src { grid-column: 2; font-size: 0.72rem; color: var(--muted); }
 .cc-tick.cc-gust { width: 0; background: none; border-left: 3px dashed var(--text); }

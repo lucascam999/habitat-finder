@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { fakeForecastBody } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 
@@ -184,11 +185,67 @@ test('conditions chart: temperature x rain matrix and one strip per condition, w
   const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
   await expect(box).toBeVisible();
   await expect(box.locator('svg.cc-grid rect')).toHaveCount(21 * 17);
-  await expect(box.locator('circle.cc-best')).toHaveCount(1);
+  await expect(box.locator('.cc-grid circle.cc-best')).toHaveCount(1);
   await expect(box.locator('.cc-row')).toHaveCount(4);
   await expect(box).toContainText('Rain 3 days');
   await expect(box).toContainText('fitted for toadlets');
   await expect(box).toContainText('frog group curve');
   await expect(box).toContainText('40 km/h gusts');
   await page.screenshot({ path: 'test-results/intel-conditions.png', fullPage: false });
+});
+
+test('conditions chart: past walks show only while the button is on', async ({ page }) => {
+  await page.route(/(archive-)?api\.open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()) }));
+  // Made-up walks inside the fake forecast's 10 days.
+  await page.addInitScript(() => {
+    const day = (n) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date(Date.now() - n * 86400000));
+    const log = (n, spotId, found) => ({ id: `${day(n)}-${spotId}`, date: day(n), spotId, hours: 2, method: 'walk', found, targets: [], modelVersion: 'pending', source: 'test' });
+    localStorage.setItem('hf.inatUser.v1', '');
+    localStorage.setItem('hf.walkLogs.v1', JSON.stringify([
+      log(2, 'darri-track', [{ speciesId: 'red-crowned-toadlet', how: 'heard' }]), log(3, 'darri-track', []), log(5, 'darri-track', [])
+    ]));
+  });
+  // Tonight's ring needs the forecast in first.
+  await page.goto('/index.html');
+  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await expect(page.locator('#tab-tonight')).toContainText('Forecast from Open-Meteo as of');
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
+  const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
+  const button = box.getByRole('button', { name: 'Show my past walks' });
+  await expect(box.locator('circle.cc-now')).toHaveCount(2); // chart and key
+  const width = (sel) => box.locator(`.cc-grid ${sel}`).evaluate((n) => parseFloat(getComputedStyle(n).strokeWidth));
+  expect(await width('.cc-best')).toBeGreaterThan(2 * await width('.cc-now'));
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(0);
+  await button.click();
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
+  await expect(box.locator('.cc-grid .cc-walk.found')).toHaveCount(1);
+  await expect(box.locator('.cc-past')).toContainText('3 walks where it is listed. Found on 1');
+  const counts = await box.locator('.cc-count b').allTextContents();
+  expect(counts.reduce((a, b) => a + Number(b), 0)).toBe(3);
+  await box.getByText('See each walk').click();
+  await expect(box.locator('[data-walk]')).toHaveCount(3);
+  await expect(box.locator('[data-walk]').first()).toContainText('Heard');
+  await expect(box.locator('.cc-past')).not.toContainText('Could not look up');
+  await button.click();
+  await expect(box.locator('.cc-walk')).toHaveCount(0);
+  await expect(box.locator('.cc-tick-walk')).toHaveCount(0);
+  await expect(box.locator('.cc-past')).toBeEmpty();
+  // Temporary: leaving the species switches it off.
+  await button.click();
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
+  await page.locator('#tab-intel .in-back').click();
+  await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
+  await expect(page.locator('[data-past-walks]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('conditions chart: a failed weather lookup says so and leaves the walk out', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([
+    { id: 'w', date: '2026-01-05', spotId: 'darri-track', hours: 2, method: 'walk', found: [], targets: [], modelVersion: 'pending', source: 'test' }])));
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', ''));
+  await page.route(/archive-api\.open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
+  await openIntel(page, '#species=red-crowned-toadlet');
+  await page.locator('[data-past-walks]').click();
+  await expect(page.locator('.cc-past')).toContainText('Could not look up the weather for 1 walk');
+  await expect(page.locator('.cc-grid .cc-walk')).toHaveCount(0);
 });

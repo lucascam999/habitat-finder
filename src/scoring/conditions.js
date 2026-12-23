@@ -55,7 +55,10 @@ export function matrix(cond, { cols = 21, rows = 17 } = {}) {
   let best = { row: 0, col: 0, v: -1 };
   // Among cells that tie for the top value: the least rain, then the coolest.
   cells.forEach((row, i) => row.forEach((v, j) => { if (v > best.v + 1e-9 || (Math.abs(v - best.v) < 1e-9 && i > best.row)) best = { row: i, col: j, v }; }));
-  return { temps, rains, cells, rain, best: { temp: temps[best.col], rain: rains[best.row], row: best.row, col: best.col } };
+  // The same value for any temperature and rain, held at the edges of the chart.
+  const clamp = (axis, x) => Math.max(axis.min, Math.min(axis.max, x));
+  const at = (t, r) => Math.min(1, (value(ft, clamp(TEMP, t)) * value(fr, clamp(rain, r))) / top);
+  return { temps, rains, cells, rain, at, best: { temp: temps[best.col], rain: rains[best.row], row: best.row, col: best.col } };
 }
 
 /** The strips to show: temperature, every rain curve that applies, humidity, wind. */
