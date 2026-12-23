@@ -52,7 +52,7 @@ function pastDaysFor(date, timezone) {
  * Throws when the forecast or the records could not be fetched: a failed
  * lookup is never scored as a perfect night or as zero records (22 Dec).
  */
-export async function scoreSpotLive({ spot, data, groupModels, profiles, date, recordsDate = date, hours, calibration, fetcher = fetch, records = null }) {
+export async function scoreSpotLive({ spot, data, groupModels, profiles, date, recordsDate = date, hours, calibration, fetcher = fetch, records = null, habitat = null }) {
   const [inputs, ...loc] = await Promise.all([
     fetchInputs({ lat: spot.location.lat, lng: spot.location.lng, date, groupModels, fetcher }),
     ...(records ? [] : Object.values(localUrls(spot, since90(recordsDate))).map((u) => json(u, fetcher)))
@@ -65,5 +65,6 @@ export async function scoreSpotLive({ spot, data, groupModels, profiles, date, r
     rec = parseLocal({ allTime, recent, total }, data.species);
   }
   const threatened = new Set(data.species.filter((s) => s.threatened).map((s) => s.id));
-  return scoreSpot({ spot, groupModels, profiles, inputs, date, local: rec.local, herpTotal: rec.herpTotal, hours, calibration, threatened });
+  const speciesGroup = new Map(data.species.map((s) => [s.id, s.group]));
+  return scoreSpot({ spot, groupModels, profiles, inputs, date, local: rec.local, herpTotal: rec.herpTotal, hours, calibration, threatened, habitat, speciesGroup });
 }

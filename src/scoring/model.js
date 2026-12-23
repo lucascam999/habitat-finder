@@ -24,6 +24,8 @@
 export const HABITAT_USE = { likely: 0.9, possible: 0.6, occasional: 0.3 };
 export const NIGHT_GROUPS = ['frogs', 'snakes', 'geckos'];
 export const DEFAULT_HOURS = 2;
+/** Smallest presence a species added from habitat needs to be listed (judgement call). */
+export const MIN_ESTIMATE = 0.05;
 
 /** Piecewise straight-line curve, flat beyond the ends. */
 export function curve(points, x) {
@@ -101,7 +103,7 @@ export function guildModel(groupModel, guild) {
  * @param {boolean} [obscured] Threatened species: iNaturalist hides their exact
  *                             places, so a blank nearby proves nothing.
  */
-export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false) {
+export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false, rate = null) {
   const h = HABITAT_USE[likelihood] ?? 0;
   const last90 = local.last90 ?? 0;
   const allTime = local.allTime ?? 0;
@@ -111,10 +113,14 @@ export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscu
   }
   if (allTime > 0) return { psi: h, landscape: 1, habitat: h, basis: 'record' };
   if (obscured) return { psi: h, landscape: 1, habitat: h, basis: 'obscured' };
-  // No local record. Each herp record nearby was a chance to log this species
-  // (target-group effort, Phillips et al. 2009). Bayes from an even prior.
+  // No local record. The starting belief is how often the species turns up
+  // near well-surveyed spots with the same habitat (habitat-prior.js), else
+  // even odds. Each herp record nearby was a chance to log this species
+  // (target-group effort, Phillips et al. 2009), so a blank only counts as far
+  // as the search behind it: a quiet spot keeps most of its habitat prior.
+  const prior = rate ?? 0.5;
   const missed = Math.pow(1 - Math.min(0.5, share), herpTotal);
-  const landscape = (0.5 * missed) / (0.5 * missed + 0.5);
+  const landscape = (prior * missed) / (prior * missed + (1 - prior));
   return { psi: h * landscape, landscape, habitat: h, basis: herpTotal ? 'no-record' : 'unsurveyed' };
 }
 
@@ -140,8 +146,10 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {number} [args.hours]         Search hours.
  * @param {object} [args.calibration]   From calibrate(): rate multipliers per group and species.
  * @param {Set<string>} [args.threatened] Species ids whose iNaturalist records are obscured.
+ * @param {object} [args.habitat]       buildHabitatPrior() result: what similar habitat nearby supports.
+ * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set() }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null }) {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
@@ -152,15 +160,42 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       if (spot.openHoursOnly && t.group !== 'dusk') continue;
       const key = `${t.group}:${t.speciesId}`;
       const prev = targets.get(key);
-      if (!prev || HABITAT_USE[t.likelihood] > HABITAT_USE[prev.likelihood]) targets.set(key, { ...t, zone: zone.name });
+      if (!prev || HABITAT_USE[t.likelihood] > HABITAT_USE[prev.likelihood]) targets.set(key, { ...t, zone: zone.name, habitat: zone.habitat });
     }
   }
+  // Species that similar habitat nearby supports but the spot's list lacks
+  // (its list comes from its own few records): added as estimates, likelihood
+  // "possible", then weighed down by however much searching found nothing.
+  if (habitat && speciesGroup) {
+    for (const zone of spot.zones) {
+      for (const x of habitat.pool(zone.habitat)) {
+        const group = speciesGroup.get(x.speciesId);
+        if (!group || (spot.openHoursOnly && group !== 'dusk')) continue;
+        const key = `${group}:${x.speciesId}`;
+        if (!targets.has(key)) targets.set(key, { speciesId: x.speciesId, group, likelihood: 'possible', zone: zone.name, habitat: zone.habitat, inferred: true });
+      }
+    }
+  }
+  // Habitat rate for a target: the best of its zones' habitats.
+  const rateFor = (t) => {
+    if (!habitat) return null;
+    const rs = spot.zones.filter((z) => z.name === t.zone || z.habitat === t.habitat).map((z) => habitat.rate(z.habitat, t.speciesId)).filter((r) => r !== null);
+    return rs.length ? Math.max(...rs) : null;
+  };
 
   const groups = {};
   for (const t of targets.values()) {
     const gm = groupModels.get(t.group);
     const prof = profiles.get(t.speciesId);
     if (!gm || !prof) continue;
+    // A threatened species added from habitat: its records are obscured, so
+    // nearby blanks prove nothing either way and it keeps its habitat rate.
+    const hidden = threatened.has(t.speciesId);
+    const pres = t.inferred && hidden
+      ? presence(t.likelihood, local[t.speciesId], 0, prof.share, false, rateFor(t))
+      : presence(t.likelihood, local[t.speciesId], herpTotal, prof.share, hidden, rateFor(t));
+    // A habitat estimate too faint to matter is left off the list.
+    if (t.inferred && pres.basis !== 'record' && pres.basis !== 'recent-record' && pres.psi < MIN_ESTIMATE) continue;
     if (!groups[t.group]) {
       const cond = inputs?.[t.group] ? groupConditions(gm, inputs[t.group]) : null;
       groups[t.group] = { id: t.group, label: gm.label, conditions: cond, guilds: {}, species: [] };
@@ -173,7 +208,6 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       g.guilds[guild.id] ??= { id: guild.id, label: guild.label, conditions: groupConditions(guildModel(gm, guild), inputs[t.group]) };
       cond = g.guilds[guild.id].conditions;
     }
-    const pres = presence(t.likelihood, local[t.speciesId], herpTotal, prof.share, threatened.has(t.speciesId));
     const season = seasonOn(prof.season, date);
     const k = (calibration?.groups?.[t.group] ?? 1) * (calibration?.species?.[t.speciesId] ?? 1);
     const p2 = 1 - Math.pow(1 - prof.p2, k);
@@ -186,7 +220,8 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       zone: t.zone,
       guild: guild?.id ?? null,
       presence: round2(pres.psi),
-      presenceBasis: pres.basis,
+      presenceBasis: t.inferred && pres.basis !== 'recent-record' && pres.basis !== 'record' ? 'habitat-estimate' : pres.basis,
+      inferred: Boolean(t.inferred),
       p2: round2(p2),
       season: round2(season),
       weather: round2(weather),

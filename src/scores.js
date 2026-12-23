@@ -14,6 +14,7 @@ import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots, scoreSpot } from './scoring/model.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
+import { buildHabitatPrior, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
@@ -47,6 +48,9 @@ export function createScorer(data, opts = {}) {
   const threatened = new Set((data.species || []).filter((s) => s.threatened).map((s) => s.id));
   const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
   const allSpots = data.spots || [];
+  // What similar habitat nearby supports (23 Dec): science first, records refine.
+  const habitat = buildHabitatPrior(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []) });
+  const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const unscored = new Map(); // spot id -> reason it could not be scored
 
   // One forecast snapshot for every spot, fetched once per scorer.
@@ -81,7 +85,7 @@ export function createScorer(data, opts = {}) {
     } catch {
       return { reason: `No forecast for ${day}` };
     }
-    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened }) };
+    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat, speciesGroup }) };
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [] });
 

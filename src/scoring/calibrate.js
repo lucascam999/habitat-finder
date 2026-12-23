@@ -7,10 +7,19 @@
 // starting numbers were right). k is fitted per group, then per species, by
 // maximum a posteriori with a log-normal prior centred on 1 (group) or on the
 // group's k (species), so a handful of walks nudges the numbers and many walks
-// move them a lot. sigma 0.7 means one walk cannot swing a rate by more than
-// about two-fold. This is a judgement call, standard shrinkage practice.
+// move them a lot. This is a judgement call, standard shrinkage practice.
+//
+// Lucas's rule (23 Dec): his walks are one small, biased input. He goes on
+// good nights to spots he expects to be good and misses species that are
+// there, so his logs inform the numbers but never prove or disprove a spot.
+// So: calibration only ever changes find rates (k), never whether a species is
+// at a spot (presence), so a walk with no find never marks it absent; each walk
+// counts as half a trial (WALK_WEIGHT); and the prior is tight (sigma 0.35, a
+// few walks move a rate by well under two-fold).
 
-export const PRIOR_SIGMA = 0.7;
+export const PRIOR_SIGMA = 0.35;
+/** Weight of one logged walk against the prior (judgement call, Lucas 23 Dec). */
+export const WALK_WEIGHT = 0.5;
 const GRID = Array.from({ length: 241 }, (_, i) => -3 + i * 0.025); // log k from -3 to 3
 
 function chance(t, k) {
@@ -22,7 +31,7 @@ function logLik(trials, k) {
   let ll = 0;
   for (const t of trials) {
     const p = Math.min(1 - 1e-6, Math.max(1e-6, chance(t, k)));
-    ll += t.found ? Math.log(p) : Math.log(1 - p);
+    ll += WALK_WEIGHT * (t.found ? Math.log(p) : Math.log(1 - p));
   }
   return ll;
 }
