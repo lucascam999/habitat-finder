@@ -4,7 +4,11 @@ import {
   addTrackFix, coveredKm, findPoints, forecastMisses, gapCount, hourlyRows, lessons, localIso, localTime, metresToPath, nightDate,
   pastWeatherUrl, positionAt, stopsReached, surprises, timingFor, trackRuns, walkTimes, walkWindows
 } from '../../src/walk-core.js';
-import { distText, lookupBox, samplePath } from '../../src/walk-place.js';
+import { readFileSync } from 'node:fs';
+import { sinceSunset, tagText, tap, microExport, microOf } from '../../src/microhabitat.js';
+import { heightText, terrain } from '../../src/terrain.js';
+import { creeksOf, distText, fireAt, lookupBox, samplePath } from '../../src/walk-place.js';
+import { onWalk, slimObs, walkSightings } from '../../src/inat-walks.js';
 import { findPatterns, handover, walkRow } from '../../src/walk-patterns.js';
 import { toGpx, toSchemaRecord } from '../../src/log-core.js';
 import { forecastUrl } from '../../src/scoring/weather.js';
@@ -123,13 +127,58 @@ test('review lines: weather, timing, missed stops, long shots, forecast misses',
   assert.deepEqual(forecastMisses({ tempWindow: 21, gustMax: 20 }, { tempWindow: 18, gustMax: 22 }), ['Cooler than forecast: 18\u00b0, not 21\u00b0']);
 });
 
+test('height contours give elevation, slope, aspect and place on the slope', () => {
+  // A made-up hillside falling east, 2 m of height every 20 m, crest to floor over 300 m.
+  const m = 1 / 111195;
+  const lines = [];
+  for (let k = 0; k <= 15; k++) lines.push({ elevation: 100 - 2 * k, line: [[-300 * m, k * 20 * m], [300 * m, k * 20 * m]] });
+  const t = terrain(lines);
+  const mid = t.at([0, 150 * m]);
+  assert.deepEqual([mid.elevM, mid.slope, mid.faces, mid.land], [85, 6, 'east', 'mid']);
+  assert.equal(t.at([0, 5 * m]).land, 'ridge');
+  assert.equal(t.at([0, 295 * m]).land, 'gully');
+  assert.equal(t.wallM([0, 150 * m]), null);
+  assert.equal(terrain([]).at([0, 0]), null);
+  assert.match(heightText(mid, 'gps'), /about 85 m, give or take 2/);
+  const cliff = terrain([...Array(9)].map((_, k) => ({ elevation: 50 + 2 * k, line: [[-300 * m, k * 2 * m], [300 * m, k * 2 * m]] })));
+  assert.equal(cliff.wallM([0, 5 * m]), 0);
+});
+
+test('creeks carry stream order and tide; a creek outside the file has neither', () => {
+  const f = (id, x) => ({ properties: { topoid: id, hydroname: 'MADE UP', perenniality: 2 }, geometry: { type: 'LineString', coordinates: [[x, -33.7], [x, -33.71]] } });
+  const streams = { box: [150, -34, 152, -33], order: { 3: [2] }, unknown: [3], tidal: [2] };
+  const c = creeksOf({ features: [f(1, 151), f(2, 151.01), f(3, 151.02), f(4, 155)] }, streams);
+  assert.deepEqual(c.map((x) => [x.order, x.kind]), [[1, 'fresh'], [3, 'tidal'], [null, 'fresh'], [null, null]]);
+  assert.equal(c[0].name, 'Made Up');
+  const sq = (y) => ({ properties: { FireYear: y, Label: `${y}` }, geometry: { type: 'Polygon', coordinates: [[[151, -34], [152, -34], [152, -33], [151, -33], [151, -34]]] } });
+  assert.deepEqual(fireAt([sq(1), sq(2)], [-33.5, 151.5]), { last: '2', count: 2 });
+  assert.equal(fireAt([sq(1)], [-33.5, 153]), null);
+  assert.equal(fireAt(null, [0, 0]), undefined);
+});
+
+test('light at a find, and the quick taps', () => {
+  assert.ok(Math.abs(sinceSunset('2026-12-23T11:00:00Z', -33.72, 151.12) - 115) <= 3); // Sydney sunset about 8:05pm
+  assert.ok(sinceSunset('2026-12-23T08:50:00Z', -33.72, 151.12) < 0);
+  assert.equal(sinceSunset('2026-12-23T02:00:00Z', -33.72, 151.12), null);
+  let t = tap({}, 'substrate', 'rock-face');
+  t = tap(tap(t, 'substrate', 'crevice'), 'heightBand', 'under-1m');
+  assert.equal(tagText(t), 'Rock face or wall, Rock crevice, Under 1 m');
+  assert.deepEqual(tap(tap(tap(t, 'heightBand', 'under-1m'), 'substrate', 'rock-face'), 'substrate', 'crevice'), {});
+});
+
+test('real stream file: sizes and tide are filled in', () => {
+  const s = JSON.parse(readFileSync(new URL('../../data/streams.json', import.meta.url)));
+  assert.ok(s.source && s.built && s.box.length === 4);
+  assert.ok(Object.keys(s.order).every((k) => k > 1) && s.order[2].length > 1000 && s.tidal.length > 500);
+});
+
 const walk = (n, extra = {}) => {
   const date = `2026-12-${String(n).padStart(2, '0')}`;
   return {
     id: `w${n}`, date, spotId: 's', method: 'walk', ...walkTimes(date, '20:00', '22:00', later),
     hourly: [{ hour: 20, temp: 20, rh: 80, rain: 0, gust: 10, moonUp: false, moonLit: 5 }], weather: { rain72: 0 },
     found: [{ speciesId: 'g', how: 'seen', count: 1, pts: [[-33.71234, 151.15678, null, 'placed']] }], notes: 'secret place',
-    where: { mix: { 'woodland-ridge': 80, 'heath-rock': 20 }, creekNear: 10, creekMed: 200, roadNear: 0, samples: 40, finds: [{ speciesId: 'g', how: 'seen', at: null, via: 'placed', zone: 'heath-rock', creekM: 20, roadM: 300 }] },
+    where: { mix: { 'woodland-ridge': 80, 'heath-rock': 20 }, creekNear: 10, creekMed: 200, roadNear: 0, samples: 40, finds: [{ speciesId: 'g', how: 'seen', at: null, via: 'placed', zone: 'heath-rock', creekM: 20, roadM: 300, community: 'Rare Heath', land: { elevM: 87, slope: 12, faces: 'east', land: 'gully' } }] },
     ...extra
   };
 };
@@ -153,12 +202,40 @@ test('patterns compare finds with the ground covered, and say how much is behind
 test('nothing that leaves the phone carries a position, a line or a note', () => {
   const log = walk(1, { track: [[-33.71234, 151.15678, at(0)], [-33.713, 151.157, at(60)]], drawn: [{ mode: 'walk', path: [[-33.71234, 151.15678]] }], targets: [], modelVersion: 'v', source: 's' });
   const text = handover([walkRow(log, { groupOf: () => 'geckos' })], { threatened: new Set(['g']) });
+  assert.match(text, /"habitat":"heath-rock"/);
+  assert.doesNotMatch(text, /Rare Heath|elevM|gully"/);
   assert.doesNotMatch(text, /33\.7|151\.1|secret|"creekM"/);
   const schema = loadSchemas()['walk-logs'];
-  const open = toSchemaRecord(log);
+  const micro = (t) => (l, id) => microOf(l, { lat: -33.71, lng: 151.15 }).filter((m) => m.speciesId === id).map((m) => microExport(m, { threatened: t }));
+  const open = toSchemaRecord(log, { micro: micro(false) });
   assert.deepEqual(validate(open, schema.$defs.record, schema), []);
+  assert.deepEqual([open.found[0].micro[0].elevM, open.found[0].micro[0].landform], [85, 'gully']);
   assert.deepEqual([open.startTime, open.found[0].habitat, open.found[0].creekM], ['20:00', 'heath-rock', 20]);
-  const kept = toSchemaRecord(log, { threatened: new Set(['g']) });
+  const kept = toSchemaRecord(log, { threatened: new Set(['g']), micro: micro(true) });
+  assert.deepEqual(validate(kept, schema.$defs.record, schema), []);
+  assert.doesNotMatch(JSON.stringify(kept), /elevM|Rare Heath/);
   assert.equal(kept.found[0].creekM, undefined);
   assert.doesNotMatch(JSON.stringify(kept), /33\.7|151\.1/);
+});
+
+test('own iNaturalist sightings match by time and place, and only notable ones show', () => {
+  const log = { ...walk(1), drawn: [{ mode: 'walk', path: [[-33.71, 151.15], [-33.712, 151.15]] }] };
+  const o = (id, up, x = {}) => ({ id, on: '2026-12-01', at: '2026-12-01T21:00:00+11:00', lat: -33.711, lng: 151.1502, acc: 10, hidden: false, photo: null, ...x, taxon: { id, rank: 'species', name: `T${id}`, common: `T${id}`, up, threatened: false, introduced: false, ...x.taxon } });
+  assert.equal(onWalk(o(1, []), log), 'yes');
+  assert.equal(onWalk(o(1, [], { at: '2026-12-01T12:00:00+11:00' }), log), null);
+  assert.equal(onWalk(o(1, [], { at: null }), log), null);
+  assert.equal(onWalk(o(1, [], { lat: -33.75 }), log), null);
+  assert.equal(onWalk(o(1, [], { lat: -33.75, hidden: true }), log), 'maybe'); // public place is scrambled
+  assert.equal(onWalk(o(1, []), { ...log, startedAt: undefined, endedAt: undefined }), 'maybe');
+  const cache = { counts: { 20: 900, 21: 4, 22: 4 }, obs: [o(10, [500]), o(20, [355675]), o(21, [355675]), o(22, [355675], { taxon: { introduced: true } }), o(23, [], { taxon: { threatened: true } }), o(24, [26036]), o(25, [26036]), o(26, [3])] };
+  const list = [{ taxonId: 500, why: 'Night hunter' }];
+  const species = new Map([[24, 'g'], [25, 'other-gecko']]); // g is already logged
+  const s = walkSightings(log, cache, { list, speciesByTaxon: species });
+  assert.deepEqual(s.others.map((x) => [x.id, x.why]), [[10, 'Night hunter'], [21, 'Only 4 records within 30 km'], [23, 'Threatened species']]);
+  assert.deepEqual(s.herps.map((x) => x.speciesId), ['other-gecko']);
+  assert.deepEqual(s.more.map((x) => x.id), [20, 22, 26]);
+  const again = walkSightings(log, cache, { list, speciesByTaxon: species, picks: { 10: 'remove', 26: 'add', 25: 'remove' } });
+  assert.deepEqual(again.others.map((x) => x.id), [21, 23, 26]);
+  assert.deepEqual(again.herps, []);
+  assert.equal(slimObs({ id: 1, captive: true, taxon: {} }), null);
 });

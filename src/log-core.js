@@ -60,9 +60,10 @@ export function weatherLine(w) {
  * Record in the exact data/walk-logs.json shape (app-only fields removed).
  * The repo is public: tracks, drawn routes and find positions never go in. A
  * find keeps its habitat, and unless threatened its rough distance to a creek
- * and road.
+ * and road. `micro(log, speciesId)` gives the microhabitat of each sighting with
+ * nothing that points to a place (microExport in microhabitat.js).
  */
-export function toSchemaRecord(log, { threatened = new Set() } = {}) {
+export function toSchemaRecord(log, { threatened = new Set(), micro = () => [] } = {}) {
   const place = (f) => {
     const w = (log.where?.finds || []).find((x) => x.speciesId === f.speciesId);
     if (!w) return {};
@@ -76,7 +77,7 @@ export function toSchemaRecord(log, { threatened = new Set() } = {}) {
     spotId: log.spotId,
     hours: log.hours,
     method: log.method,
-    found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.count ? { count: f.count } : {}), ...place(f) })),
+    found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.count ? { count: f.count } : {}), ...place(f), ...(micro(log, f.speciesId).length ? { micro: micro(log, f.speciesId) } : {}) })),
     targets: log.targets || [],
     modelVersion: log.modelVersion || 'none',
     source: log.source || 'Logged in the Habitat Finder app'

@@ -5,6 +5,7 @@
 // an idea to test, never a finding; nothing here changes a score. Finds are
 // compared with the same walks' own ground, because finds alone only show
 // where he goes.
+import { TAPS, microExport, microOf } from './microhabitat.js';
 import { GROUP_NAME, hourText, localTime, minutesInto } from './walk-core.js';
 
 export const ENOUGH_WALKS = 5;
@@ -33,9 +34,11 @@ export function walkRow(log, { spot = null, groupOf = () => null } = {}) {
     moonUp: wx.length ? wx.some((r) => r.moonUp && r.moonLit >= 25) : null, moonLit: wx.length ? wx[0].moonLit : null,
     mix: log.where?.mix ?? null, rock: log.where?.rock ?? null, creekMed: log.where?.creekMed ?? null, creekNear: log.where?.creekNear ?? null,
     roadMed: log.where?.roadMed ?? null, roadNear: log.where?.roadNear ?? null,
+    land: log.where?.land ?? null,
+    micro: microOf(log, spot?.location || log.place).map((m) => ({ ...m, group: groupOf(m.speciesId) })),
     spotHabitats: Object.keys(planned),
     finds: log.found.map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, count: f.count ?? 1 })),
-    placed: (log.where?.finds || []).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, zone: f.zone, rock: f.rock, creekM: f.creekM, roadM: f.roadM, at: f.at ? localTime(f.at) : null, via: f.via, temp: tempAt(log, f.at) }))
+    placed: (log.where?.finds || []).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, zone: f.zone, rock: f.rock, creekM: f.creekM, roadM: f.roadM, land: f.land?.land ?? null, at: f.at ? localTime(f.at) : null, via: f.via, temp: tempAt(log, f.at) }))
   };
 }
 function tempAt(log, iso) {
@@ -107,6 +110,15 @@ export function findPatterns(rows, { targets = [], name = (id) => id, timing = (
       if (got - ground >= 25 && (!best || got - ground > best.gap)) best = { z, got, ground, gap: got - ground };
     }
     if (best) found.push({ text: `${GROUP_NAME[g]}: ${Math.round(best.got)}% of finds were in ${ZONES[best.z]}, which was ${Math.round(best.ground)}% of the ground you covered.`, basis });
+    // High ground or low, the same way.
+    const onLand = fs.filter((f) => f.land);
+    if (onLand.length >= 3 && inG.every((r) => r.land)) {
+      for (const [label, keys] of [['on gully floors and lower slopes', ['gully', 'lower']], ['on upper slopes and ridge tops', ['upper', 'ridge']]]) {
+        const got = (onLand.filter((f) => keys.includes(f.land)).length / onLand.length) * 100;
+        const ground = mean(inG.map((r) => keys.reduce((s, k) => s + (r.land[k] ?? 0), 0)));
+        if (got - ground >= 25) found.push({ text: `${GROUP_NAME[g]}: ${Math.round(got)}% of finds were ${label}, which made up ${Math.round(ground)}% of the ground you covered.`, basis });
+      }
+    }
     const wet = nums(fs.map((f) => f.creekM));
     const base = nums(inG.map((r) => r.creekNear));
     if (wet.length >= 3 && base.length === inG.length) {
@@ -118,6 +130,15 @@ export function findPatterns(rows, { targets = [], name = (id) => id, timing = (
     if (edge.length >= 3 && eBase.length === inG.length) {
       const got = (edge.filter((d) => d <= 50).length / edge.length) * 100;
       if (Math.abs(got - mean(eBase)) >= 25) found.push({ text: `${GROUP_NAME[g]}: ${Math.round(got)}% of finds were within 50 m of a road, against ${Math.round(mean(eBase))}% of the ground.`, basis });
+    }
+  }
+  // What he noted by hand. There is no ground to compare with, so it only says "noted".
+  for (const g of ['frogs', 'geckos', 'snakes', 'dusk']) {
+    const noted = rows.flatMap((r) => r.micro.filter((m) => m.group === g && m.tags.substrate?.length).map((m) => ({ walk: r.id, on: m.tags.substrate })));
+    if (noted.length < 3 || new Set(noted.map((x) => x.walk)).size < 2) continue;
+    for (const [k, label] of Object.entries(TAPS[0].options)) {
+      const n2 = noted.filter((x) => x.on.includes(k)).length;
+      if (n2 / noted.length >= 0.7) found.push({ text: `${GROUP_NAME[g]}: you noted "${label.toLowerCase()}" for ${n2} of ${noted.length}. It may just be where you look.`, basis: `${plural(noted.length, 'find')} with taps` });
     }
   }
   // Good nights against quiet ones, on species per hour.
@@ -148,10 +169,10 @@ export function findPatterns(rows, { targets = [], name = (id) => id, timing = (
  * coordinates. Finds of threatened species keep their habitat only.
  */
 export function handover(rows, { name = (id) => id, threatened = new Set() } = {}) {
-  const safe = rows.map(({ id, startMin, endMin, ...r }) => ({
+  const safe = rows.map(({ id, startMin, endMin, placed, micro, ...r }) => ({
     ...r,
-    finds: r.finds.map((f) => ({ ...f, name: name(f.speciesId) })),
-    placed: r.placed.map((f) => (threatened.has(f.speciesId) ? { speciesId: f.speciesId, group: f.group, how: f.how, zone: f.zone, at: f.at, via: f.via } : f))
+    finds: micro.map((m) => ({ speciesId: m.speciesId, name: name(m.speciesId), group: m.group, how: m.how, count: m.count, habitat: m.place?.zone ?? undefined,
+      ...(threatened.has(m.speciesId) || !m.place ? {} : { creekM: m.place.creekM, roadM: m.place.roadM }), ...microExport(m, { threatened: threatened.has(m.speciesId) }) }))
   }));
   return `Habitat Finder walk data for pattern analysis (${rows.length} walks, no coordinates).\n${JSON.stringify(safe)}`;
 }
