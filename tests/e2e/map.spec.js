@@ -316,7 +316,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(await snapshot()).toEqual(first);
-  await expect(page.locator('#tab-tonight .as-of')).toContainText('Forecast as of');
+  await expect(page.locator('#tab-tonight .as-of')).toContainText('Forecast from Open-Meteo as of');
 });
 
 test('audit: one score everywhere, and filters survive a refresh @site', async ({ page }) => {

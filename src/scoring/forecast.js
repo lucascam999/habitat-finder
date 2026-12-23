@@ -12,7 +12,11 @@
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
 
 export const GRID = 0.001;
-export const MAX_AGE_MIN = 10;
+// Open-Meteo updates its models about hourly, so a load within 30 minutes
+// reuses the kept forecast (fewer requests against the daily limit).
+export const MAX_AGE_MIN = 30;
+/** Where the forecast came from, shown in the app. */
+export const SOURCE = { name: 'Open-Meteo', url: 'https://open-meteo.com/' };
 const KEY = 'hf.forecast.v2';
 
 /** Grid key for a place. */
@@ -68,7 +72,7 @@ export async function getSnapshot({ places, fetcher = fetch, storage = globalThi
     const res = await fetcher(url);
     if (res.ok) {
       const byKey = splitBatch(await res.json(), keys);
-      if (byKey) fresh = { asOf: new Date(now()).toISOString(), byKey };
+      if (byKey) fresh = { asOf: new Date(now()).toISOString(), source: SOURCE.name, byKey };
     }
   } catch { /* fall back below */ }
   if (fresh) { writeStore(storage, fresh); return { ...fresh, stale: false }; }
