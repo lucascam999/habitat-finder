@@ -263,3 +263,32 @@ test('a species page shows what his own walks add', async ({ page }) => {
   await expect(mine).toContainText(/Found on 2 of 3 walks/);
   await expect(mine).toContainText('up about');
 });
+
+test('a rough line snaps to the trail, keeps his own line, and a saved route can be snapped later', async ({ page }) => {
+  const route = await (await page.request.get('/data/routes.json')).json();
+  const path = route.routes.find((r) => r.id === 'darri-track').options.find((o) => o.pick === 'main').path;
+  // A saved drawing about 20 m to one side of the real track.
+  const rough = path.filter((_, i) => i % 3 === 0).map(([a, b]) => [a, b + 0.0002]);
+  await page.addInitScript(([k, date, drawn]) => {
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([{ id: `${date}-darri-track`, date, spotId: 'darri-track', hours: 2, method: 'walk', drawn, found: [], targets: [], modelVersion: 'pending', source: 'x' }]));
+  }, [KEY, yesterday(), [{ mode: 'walk', path: rough }]]);
+  await openLog(page);
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  await page.locator('[data-rv-draw]').click();
+  const snap = page.locator('[data-wk-snap]');
+  await expect(snap).toHaveAttribute('aria-pressed', 'false'); // nothing moves until he asks
+  await expect(page.locator('#map path.hf-trails')).toHaveCount(1);
+  await snap.click();
+  await expect(page.locator('.wk-panel')).toContainText('snapped to the trails');
+  await page.locator('[data-wk-save]').click();
+  const [log] = await logs(page);
+  expect(log.drawn[0].rough).toEqual(rough);
+  expect(log.drawn[0].path).not.toEqual(rough);
+  // And back again.
+  await page.locator('[data-rv-draw]').click();
+  await expect(snap).toHaveAttribute('aria-pressed', 'true');
+  await snap.click();
+  await expect(page.locator('.wk-panel')).not.toContainText('snapped to the trails');
+  await page.locator('[data-wk-save]').click();
+  expect((await logs(page))[0].drawn).toEqual([{ mode: 'walk', path: rough }]);
+});

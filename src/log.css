@@ -149,6 +149,7 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .wk-panel .btn[data-confirm] { border-color: var(--warn); color: var(--warn); }
 .wk-panel button:disabled { opacity: 0.45; }
 .wk-side { position: absolute; right: 12px; bottom: calc(100% + 10px); display: flex; gap: 8px; }
+.wk-side .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); font-weight: 700; }
 .wk-side .chip { min-height: 40px; font: inherit; font-size: 0.82rem; background: var(--panel); color: var(--text); }
 .wk-stats { display: flex; justify-content: space-around; text-align: center; }
 .wk-stats b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
