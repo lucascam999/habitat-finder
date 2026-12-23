@@ -23,13 +23,20 @@ export function since90(date) {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * iNaturalist taxon id to our species id. Counts come grouped by species, so a
+ * species we list as a subspecies (Diamond Python) also answers to its parent.
+ * Within 30 km of Wahroonga 904 of 938 Morelia spilota records are named as
+ * the Diamond Python subspecies and the rest only to species (24 Dec 2026).
+ */
+export const taxonMap = (species) => new Map(species.filter((s) => s.inatTaxonId).flatMap((s) => [[s.inatTaxonId, s.id], ...(s.inatRollupId ? [[s.inatRollupId, s.id]] : [])]));
+
 function countsBySpecies(resp, species) {
   const out = {};
+  const byTaxon = taxonMap(species);
   for (const r of resp?.results ?? []) {
-    const ids = [r.taxon.id, ...(r.taxon.ancestor_ids ?? [])];
-    for (const s of species) {
-      if (ids.includes(s.inatTaxonId)) out[s.id] = (out[s.id] ?? 0) + r.count;
-    }
+    const ours = new Set([r.taxon.id, ...(r.taxon.ancestor_ids ?? [])].map((id) => byTaxon.get(id)).filter(Boolean));
+    for (const id of ours) out[id] = (out[id] ?? 0) + r.count;
   }
   return out;
 }

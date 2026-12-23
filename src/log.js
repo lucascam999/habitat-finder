@@ -6,6 +6,7 @@
 // for calibration. Past walks can be added after the fact. Walks logged here
 // live on this phone (localStorage) next to the walks in data/walk-logs.json.
 
+import { taxonMap } from './scoring/local.js';
 import {
   ACTIVE_KEY, LOGS_KEY, hoursBetween, logId, logsToCsv, nextHow, readStore,
   spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
@@ -582,7 +583,7 @@ export function renderLog(root, data, ctx = {}) {
   }
 
   // His own iNaturalist sightings, asked for once per visit to the Log.
-  const byTaxon = new Map(data.species.filter((x) => x.inatTaxonId).map((x) => [x.inatTaxonId, x.id]));
+  const byTaxon = taxonMap(data.species);
   const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { loc: spots.get(log.spotId)?.location || log.place || null, list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
   let asked = false;
   function loadSightings(force = false) {

@@ -34,6 +34,8 @@ jobs:
           node scripts/local-records.mjs
       - name: Unit and data tests
         run: npm run test:unit
+        env:
+          HF_DAILY_REFRESH: '1'
       - name: Commit if anything changed
         id: commit
         run: |

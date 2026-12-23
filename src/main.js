@@ -639,6 +639,8 @@ function openSpot(id, optionId, fit = true) {
     today: localDate(),
     speciesById: species,
     rockTypes: appData['rock-types'] || [],
+    habitatChecks: appData['spot-habitat'] || [],
+    waterTests: appData['water-tests'] || [],
     scoreView: view,
     night: row?.score.night,
     site: row ? scorer.site(id, kmTo(spot)) : null,

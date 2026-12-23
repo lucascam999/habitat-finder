@@ -499,6 +499,16 @@ test('tidal water: frogs on a tidal zone count as occasional at most, salt-toler
   assert.equal(get(tidal, 'common-eastern-froglet').presence, get(fresh, 'common-eastern-froglet').presence, 'the froglet breeds in brackish water');
 });
 
+test('street runoff holds back the clean-water frogs only', () => {
+  const spot = { id: 'made-up-urban-gully', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+    zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: ['red-crowned-toadlet', 'tree-frog-a'].map((speciesId) => ({ speciesId, group: 'frogs', likelihood: 'likely' })) }] };
+  const profs = new Map(['red-crowned-toadlet', 'tree-frog-a'].map((id) => [id, flatProfile(id, 0.3)]));
+  const run = (runoff) => scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups(perfect), date: '2026-12-15', runoff }).groups.frogs.species;
+  const get = (list, id) => list.find((s) => s.speciesId === id).presence;
+  assert.ok(get(run(true), 'red-crowned-toadlet') < get(run(false), 'red-crowned-toadlet'));
+  assert.equal(get(run(true), 'tree-frog-a'), get(run(false), 'tree-frog-a'));
+});
+
 test("Lucas's walks are a light input: a few walks move a rate well under two-fold, and blanks never touch presence", () => {
   const t = (found) => ({ speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.3, exposure: 1, hours: 2, found });
   const four = calibrate([t(false), t(false), t(false), t(false)]);

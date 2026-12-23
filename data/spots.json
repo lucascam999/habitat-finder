@@ -527,11 +527,6 @@
               "likelihood": "possible"
             },
             {
-              "speciesId": "small-eyed-snake",
-              "group": "snakes",
-              "likelihood": "occasional"
-            },
-            {
               "speciesId": "red-bellied-black-snake",
               "group": "dusk",
               "likelihood": "likely"
@@ -639,7 +634,7 @@
       },
       "howTo": [
         "Park on Rosemead Rd, Hornsby, and start down the Blue Gum Walk into the blue gum forest.",
-        "Work the gully floor slowly. Golden-crowned Snakes and Small-eyed Snakes hunt in leaf litter on warm, humid nights: look along track edges, never turn rocks or logs.",
+        "Work the gully floor slowly. Golden-crowned Snakes hunt in leaf litter on warm, humid nights: look along track edges, never turn rocks or logs.",
         "At Waitara Creek, stop at each cascade and pool to listen before using a torch.",
         "Scan sandstone walls and boulders by headlamp for Broad-tailed Geckos.",
         "Turn back the way you came, or before any crossing that looks high."
@@ -3547,7 +3542,7 @@
         },
         {
           "name": "Swamp mahogany and casuarina forest edges",
-          "habitat": "wet-forest-gully",
+          "habitat": "wetland-creek",
           "targets": [
             {
               "speciesId": "diamond-python",
@@ -6887,7 +6882,8 @@
               "group": "snakes",
               "likelihood": "occasional"
             }
-          ]
+          ],
+          "tidal": true
         },
         {
           "name": "Sheltered forest slopes on the Bungaroo Track",
@@ -10260,7 +10256,8 @@
               "group": "dusk",
               "likelihood": "occasional"
             }
-          ]
+          ],
+          "tidal": true
         }
       ],
       "difficulty": {

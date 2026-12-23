@@ -1,0 +1,43 @@
+# Water and habitat at each spot
+
+Checked 24 Dec 2026, after Lucas asked us to assess everything everywhere, water quality included. Data: `data/spot-habitat.json` (measured), `data/water-tests.json` (published tests). Rules: `src/spot-habitat.js`.
+
+## What is measured, for every route option
+
+| Measure | Source | Used for |
+|---|---|---|
+| Fresh and tidal creek within 100 m | NSW HydroLine, DCCEEW Estuaries | Water card, tidal check |
+| Built-up share of the land draining to each creek | ESA WorldCover 2021 (10 m satellite) added up along the creek lines | Water card, clean-water frogs |
+| Small creeks (order 1 and 2) within 300 m, and how many are clean | same | Clean-water frogs |
+| The 4 habitats within 100 m | the app's vegetation tiles | Habitat check |
+| Sandstone share | NSW Seamless Geology | Rock check |
+| Share burnt in the last 10 years | NPWS Fire History (parks only) | Kept, not scored |
+
+Each piece of land is given to its nearest mapped creek, with no height model, so built-up shares are estimates. Tree cover hides houses from the satellite, so leafy suburbs read low.
+
+## Is the estimate any good?
+
+Compared with council tests (council-creek-tests): every tested creek with 5% or more built up was above pH 6.7, and the clean reference creeks (McCarrs 1.7%, Smugglers in Marramarra) sat at pH 5.5 to 5.7. Tippler et al. 2012 put the same step at 5% effective imperviousness. The exact percentage is a weak guide to how bad a creek is (rank correlation with conductivity 0.44 over 23 creeks), so it is only used as clean or not clean. Rural creeks (Tunks, Colah) also read off the clean range, so 10% or more cleared land counts as not clean too (judgement call).
+
+## What it changes in the scores
+
+- **Red-crowned Toadlet and Giant Burrowing Frog only.** BioNet: the toadlet has never been recorded breeding in even mildly polluted water. Northern Beaches Council: the burrowing frog needs clear, unpolluted, acid water. Where every small creek within 300 m takes runoff, they are occasional at most and habitat estimates do not add them.
+- They breed in small side creeks and soaks, so a polluted main creek alone changes nothing. Lucas heard toadlets on the Darri and STEP tracks, beside urban creeks: the rule leaves both alone.
+- **Common frogs are not marked down.** Lane and Burgin 2008 found more frogs and more species in stormwater creeks than in clean ones. No source was found that ranks the Leaf-green Tree Frog's tolerance, so it is left alone and that is unknown.
+- **Snakes and geckos are unchanged.** No source ties them to creek quality.
+- **Fire is not scored.** Hodgson et al. 2024 (Oryx 58(6)) found burn extent a poor predictor for the Mustard-bellied Snake around Sydney, and no source gives a usable number for our targets.
+
+## Faults this found
+
+- Diamond Python records read as zero at all 59 spots: iNaturalist groups counts by species and we list the subspecies. Fixed with `inatRollupId`.
+- North Arm (Scotts Creek) and Bungaroo (Stepping Stones) listed frogs as if on fresh water; the creek there is tidal.
+- Warriewood's swamp forest was filed as wet gully forest, which added gully species.
+- Small-eyed Snake at Blue Gum Walk had no record within 5 km: removed.
+
+## Known gaps, not checked
+
+Street and house lighting, cats and foxes, frog disease (chytrid), track noise, how long pools hold water, canopy cover, and rock crevices smaller than the maps show. None has a per-spot source yet.
+
+## New spots
+
+`python3 -I scripts/spot-habitat/check.py <cacheDir> <spotId>`, then `node --test tests/unit/spot-habitat.test.js`. Fix the data, never the limits. Add published tests to `data/water-tests.json` only after opening the source.

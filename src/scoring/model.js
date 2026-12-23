@@ -22,6 +22,7 @@
 // its habitat).
 import { ADD_FROM } from './habitat-prior.js';
 import { walkRate } from './learn.js';
+import { CLEAN_WATER_FROGS } from '../spot-habitat.js';
 
 export const HABITAT_USE = { likely: 0.9, possible: 0.6, occasional: 0.3 };
 export const NIGHT_GROUPS = ['frogs', 'snakes', 'geckos'];
@@ -167,9 +168,10 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {object} [args.mix]            Habitat along the spot's route ({zone: percent}), for what his walks say about habitat.
  * @param {Set<string>} [args.threatened] Species ids whose iNaturalist records are obscured.
  * @param {object} [args.habitat]       buildHabitatPrior() result: what similar habitat nearby supports.
+ * @param {boolean} [args.runoff]       Every small creek nearby takes street runoff (spot-habitat.js runoffSpots()).
  * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false }) {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
@@ -179,6 +181,9 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       // water (SALT_TOLERANT).
       if (zone.tidal && t.group === 'frogs' && !SALT_TOLERANT.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
       if (zone.tidal && t.group === 'frogs') t = { ...t, tidal: true };
+      // Clean-water frogs where every small creek takes runoff: occasional at
+      // most, and no habitat rate lifts them.
+      if (runoff && CLEAN_WATER_FROGS.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
       // Cruise roads behind a gate that locks around dark are scored on the
       // dusk group alone, so they never rank for the night. Walks are scored
       // as normal (Lucas, 22 Dec).
@@ -203,6 +208,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
         const group = speciesGroup.get(x.speciesId);
         if (!group || (spot.openHoursOnly && group !== 'dusk')) continue;
         if (group === 'frogs' && !freshHabitats.has(h)) continue;
+        if (runoff && CLEAN_WATER_FROGS.has(x.speciesId)) continue;
         const key = `${group}:${x.speciesId}`;
         if (!targets.has(key)) targets.set(key, { speciesId: x.speciesId, group, likelihood: 'possible', zone, habitat: h, inferred: true });
       }
@@ -211,7 +217,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
   // Prior for a target: the best habitat rate across the spot's habitats, or
   // neighbour evidence from connected bush nearby, whichever is higher.
   const rateFor = (t) => {
-    if (!habitat) return null;
+    if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;
     const rs = habitats.map((h) => habitat.rate(h, t.speciesId)).filter((r) => r !== null);
     const nb = threatened.has(t.speciesId) ? null : habitat.near?.(spot, t.speciesId) ?? null;
     if (nb !== null) rs.push(nb);

@@ -9,6 +9,7 @@
 //
 // Run: node scripts/sightings-feed.mjs [YYYY-MM-DD]
 
+import { taxonMap } from '../src/scoring/local.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -88,7 +89,7 @@ async function main() {
   const today = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
   const read = (f) => JSON.parse(readFileSync(new URL(f, ROOT), 'utf8'));
   const spots = read('data/spots.json').spots;
-  const byTaxon = new Map(read('data/species.json').species.filter((s) => s.inatTaxonId).map((s) => [s.inatTaxonId, s.id]));
+  const byTaxon = taxonMap(read('data/species.json').species);
   const since = daysBack(today, 90);
   const out = [];
   for (const spot of spots) {
