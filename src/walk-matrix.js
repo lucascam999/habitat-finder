@@ -29,8 +29,8 @@ export function blend(conds) {
 }
 
 /** Move bubbles that would cover each other to the nearest free spot beside. */
-export function spread(points, { width, height, gap = R * 2 + 1.2, taken = [] }) {
-  const put = [...taken];
+export function spread(points, { width, height, gap = R * 2 + 1.2 }) {
+  const put = [];
   return points.map((p) => {
     const free = (x, y) => x >= R && x <= width - R && y >= R && y <= height - R && put.every((q) => Math.hypot(q.x - x, q.y - y) >= gap);
     const cx = Math.max(R, Math.min(width - R, p.x));
@@ -90,7 +90,7 @@ export function matrixNodes(rows, name) {
   const py = (r) => (1 - (Math.max(RAIN72.min, Math.min(RAIN72.max, r)) - RAIN72.min) / (RAIN72.max - RAIN72.min)) * (H - CELL) + CELL / 2;
   const night = items.find((r) => r.group !== 'dusk')?.wx;
   const dusk = items.find((r) => r.group === 'dusk')?.wx;
-  const had = [night && { w: night, label: 'Your night' }, dusk && { w: dusk, label: 'Your dusk' }]
+  const had = [night && { w: night }, dusk && { w: dusk }]
     .filter((h) => h && Number.isFinite(h.w.tempWindow) && Number.isFinite(h.w.rain72)).map((h) => ({ ...h, x: px(h.w.tempWindow), y: py(h.w.rain72) }));
   const box = el('div', { class: 'wm', 'data-wm': '' });
 
@@ -101,7 +101,7 @@ export function matrixNodes(rows, name) {
     const flat = shown.filter((r) => r.ideal.rain === null);
     const wet = shown.filter((r) => r.ideal.rain !== null);
     const at = new Map();
-    spread(wet.map((r) => ({ x: px(r.ideal.temp), y: py(r.ideal.rain) })), { width: W, height: H, taken: had }).forEach((p, i) => at.set(wet[i].id, p));
+    spread(wet.map((r) => ({ x: px(r.ideal.temp), y: py(r.ideal.rain) })), { width: W, height: H }).forEach((p, i) => at.set(wet[i].id, p));
     spread(flat.map((r) => ({ x: px(r.ideal.temp), y: LANE / 2 })), { width: W, height: LANE }).forEach((p, i) => at.set(flat[i].id, { x: p.x, y: p.y + H + GAP }));
     const pick = (id) => { focus = focus === id ? null : id; on.add(id); draw(); };
     const bubble = (r) => {
@@ -111,12 +111,9 @@ export function matrixNodes(rows, name) {
       g.addEventListener('click', () => pick(r.id));
       return g;
     };
-    const mark = (h) => {
-      const right = h.x < W - 60;
-      return svg('g', { class: 'wm-you' }, svg('path', { d: `M${h.x} 0V${H}M0 ${h.y}H${W}`, class: 'wm-cross' }),
-        svg('circle', { cx: h.x, cy: h.y, r: 6, class: 'wm-you-out' }), svg('circle', { cx: h.x, cy: h.y, r: 2.6, class: 'wm-you-in' }),
-        svg('text', { x: h.x + (right ? 9 : -9), y: h.y + (h.y > 16 ? -8 : 15), 'text-anchor': right ? 'start' : 'end' }, h.label));
-    };
+    // Lines only: a marker or a label here would hide the bubbles near his night.
+    const mark = (h) => svg('g', { class: `wm-cross${h.w === dusk && night ? ' dusk' : ''}` },
+      svg('path', { d: `M${h.x} 0V${H}M0 ${h.y}H${W}` }), svg('path', { d: `M${h.x} ${H + GAP}v${LANE}`, class: 'wm-cross-lane' }));
     const plot = svg('svg', { class: 'wm-grid', viewBox: `0 0 ${W} ${H + GAP + LANE}`, role: 'img', 'aria-label': `Ideal temperature and rain for ${shown.map((r) => name(r.id)).join(', ')}, and the weather you had` },
       ...cells, svg('rect', { x: 0, y: H + GAP, width: W, height: LANE, rx: 4, class: 'wm-lane' }), svg('text', { x: 5, y: H + GAP + LANE / 2 + 2.6, class: 'wm-lane-text' }, 'Any rain'),
       ...had.map(mark), ...shown.filter((r) => r !== f).map(bubble), f ? bubble(f) : null);
@@ -139,7 +136,7 @@ export function matrixNodes(rows, name) {
         ? [el('b', {}, name(f.id)), `: best from ${Math.round(f.ideal.temp)}\u00b0, ${rainText(f)}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. You had ${Math.round(f.wx.tempWindow)}\u00b0 and ${Math.round(f.wx.rain72)} mm: ${shortfall(f)}.`]
         : ['Tap a species to colour the chart for it. Until then the colours are the average of the ones shown, green for best.'])),
       el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => all || first.has(r.id) || on.has(r.id)).map(chip), items.length > first.size ? more : null),
-      el('p', { class: 'meta' }, 'Each bubble is where that species is at its best. Bubbles wanting the same weather sit side by side.'));
+      el('p', { class: 'meta' }, `${had.length > 1 ? 'Dashed lines are the weather you had after dark, dotted lines at dusk.' : 'The dashed lines cross at the weather you had.'} Each bubble is where that species is at its best. Bubbles wanting the same weather sit side by side.`));
   }
   draw();
   return box;
