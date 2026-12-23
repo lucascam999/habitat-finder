@@ -168,7 +168,7 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   const fit = page.locator('[data-rv="fit"]');
   await expect(fit).toContainText('You had');
   // One chart, a bubble per species: his finds first, tap one to colour it, then the rest.
-  await expect(fit.locator('.wm-you')).toContainText('Your night');
+  await expect(fit.locator('.wm-cross')).toHaveCount(1);
   const few = await fit.locator('[data-bubble]').count();
   expect(few).toBeGreaterThan(0);
   await fit.locator('[data-wm-species]').first().click();

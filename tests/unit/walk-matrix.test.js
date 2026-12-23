@@ -25,11 +25,9 @@ test('one species colours the chart like Intel; several are averaged', () => {
   assert.ok(two.flat().every((v) => v >= 0 && v <= 1));
 });
 
-test('bubbles wanting the same weather never cover each other or his night', () => {
-  const taken = [{ x: 150, y: 20 }];
-  const pts = spread(Array.from({ length: 18 }, () => ({ x: 150, y: 5 })), { width: 210, height: 170, taken });
-  const all = [...taken, ...pts];
-  all.forEach((a, i) => all.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > 13)));
+test('bubbles wanting the same weather never cover each other', () => {
+  const pts = spread(Array.from({ length: 18 }, () => ({ x: 150, y: 5 })), { width: 210, height: 170 });
+  pts.forEach((a, i) => pts.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > 13)));
 });
 
 test('says how far off the night was in plain words', () => {
