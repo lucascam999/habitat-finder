@@ -132,6 +132,7 @@ export function targetsFromScore(score) {
     group: g.id,
     presence: s.presence,
     p2: s.p2,
-    exposure: Math.round(s.season * s.weather * 1000) / 1000
+    exposure: Math.round(s.season * s.weather * 1000) / 1000,
+    ...((s.cruise ?? 1) !== 1 ? { cruise: s.cruise } : {})
   })));
 }

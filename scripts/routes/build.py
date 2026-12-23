@@ -288,6 +288,8 @@ STOP_TEXT = {
 # Tidal water (mangrove or saltmarsh beside the stop): frogs call from fresh
 # soaks, not salt water, so these stops point to snakes on the banks instead.
 TIDAL_TEXT = {
+    'road-crossing': ('Road over a creek{name}',
+                      'The creek is tidal and salty here, so do not expect many frogs on this stretch. Slow right down and watch the road for snakes. Stop only in a signed car park, never on the road.'),
     'crossing': ('Tidal creek crossing{name}',
                  'Tidal water with mangroves or saltmarsh beside it. Scan the banks and the mangrove edge for snakes, and keep frog listening for fresh soaks and side gullies above the tide. Watch the tide: never cross when the water is up.'),
     'creekside': ('Tidal creek edge{name}',
@@ -314,7 +316,10 @@ def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False, 
         for k, d, name in found:
             if all(abs(d - kd) >= 300 for _, kd, _ in kept): kept.append((k, d, name))
         found = kept[:max_stops]
-        return [{'kind': k, 'd': d, 'title': STOP_TEXT[k][0].format(name=f': {name}' if name else ''), 'habitat': STOP_TEXT[k][1], 'text': STOP_TEXT[k][2]} for k, d, name in found]
+        def road_text(d):
+            tidal = saline is not None and not saline.is_empty and saline.distance(line.interpolate(d)) <= TIDAL_M
+            return TIDAL_TEXT['road-crossing'][1] if tidal else STOP_TEXT['road-crossing'][2]
+        return [{'kind': k, 'd': d, 'title': STOP_TEXT[k][0].format(name=f': {name}' if name else ''), 'habitat': STOP_TEXT[k][1], 'text': road_text(d)} for k, d, name in found]
     for f in falls:
         if line.distance(f['geom']) <= 40: found.append(('waterfall', line.project(f['geom']), f['name']))
     # creekside runs, sampled every 20 m

@@ -7,6 +7,7 @@ import { moonIllumination, sunAltitude } from '../../src/scoring/astro.js';
 import { nightInputs, resolveWindow } from '../../src/scoring/weather.js';
 import { checkAll } from '../../src/data.js';
 import { loadFiles, loadSchemas, readJson } from './helpers.js';
+import { walkTrials } from '../../src/scoring/learn.js';
 
 const model = readJson('data/scoring-model.json').groups;
 const groupModels = new Map(model.map((g) => [g.id, g]));
@@ -299,6 +300,37 @@ test('site score: rare species, diversity and snakes count; one common species c
   assert.equal(siteScore(mk({}), opts).value, 0, 'no chance, no score');
   assert.ok(siteScore(mk({ snakes: [sp('snake', 1)] }), opts).ten < 10, '10 is out of reach for one species');
   assert.equal(siteScore({ ...mk({ snakes: [sp('snake', 0, 0.3)] }), vetoes: [{ id: 'gust-veto' }] }, opts).value, 0, 'a vetoed night scores 0');
+});
+
+test('road cruises: a car finds tree frogs less and ground snakes more, walks are unchanged', () => {
+  const evidence = new Set(readJson('data/evidence.json').evidence.map((e) => e.id));
+  const species = new Map(readJson('data/species.json').species.map((s) => [s.id, s.group]));
+  const models = new Map(readJson('data/scoring-model.json').groups.map((g) => [g.id, g]));
+  for (const g of models.values()) {
+    g.cruise.evidence.forEach((id) => assert.ok(evidence.has(id), id));
+    if (!g.cruise.evidence.length) assert.equal(g.cruise.judgementCall, true);
+    const ids = g.cruise.species.flatMap((x) => x.ids);
+    assert.equal(new Set(ids).size, ids.length, `${g.id}: a species is listed twice`);
+    ids.forEach((id) => assert.equal(species.get(id), g.id, id));
+  }
+  const ids = [['perons-tree-frog', 'frogs'], ['giant-burrowing-frog', 'frogs'], ['bandy-bandy', 'snakes']];
+  const profiles = new Map(ids.map(([id]) => [id, flatProfile(id)]));
+  const at = (methods, calibration = null) => {
+    const spot = { id: 'test-road', methods, zones: [{ name: 'Test', habitat: 'heath-rock', targets: ids.map(([speciesId, group]) => ({ speciesId, group, likelihood: 'likely' })) }] };
+    const r = scoreSpot({ spot, groupModels: models, profiles, inputs: null, date: '2026-01-15', calibration });
+    return Object.fromEntries(Object.values(r.groups).flatMap((g) => g.species).map((s) => [s.speciesId, s]));
+  };
+  const walk = at(['trail']);
+  const drive = at(['road-cruise']);
+  const both = at(['trail', 'road-cruise']);
+  assert.ok(drive['perons-tree-frog'].today < walk['perons-tree-frog'].today * 0.4);
+  assert.ok(drive['perons-tree-frog'].bestDay < walk['perons-tree-frog'].bestDay * 0.4);
+  assert.equal(drive['giant-burrowing-frog'].today, walk['giant-burrowing-frog'].today);
+  assert.ok(drive['bandy-bandy'].today > walk['bandy-bandy'].today);
+  assert.deepEqual(both, walk);
+  // Learning takes the same rate back out, so one cruise is judged as a cruise.
+  const [t] = walkTrials({ id: 'x', hours: 2, found: [], targets: [{ speciesId: 'perons-tree-frog', group: 'frogs', presence: 0.9, p2: 0.1, exposure: 1, cruise: 0.15 }] }, () => 0.5);
+  assert.ok(Math.abs(t.p2 - (1 - 0.5 ** 0.15)) < 1e-9);
 });
 
 test('guilds: curves stay between 0 and 1, cite real evidence, name real species once', () => {

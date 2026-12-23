@@ -49,6 +49,28 @@
         "factors": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/factor" } }
       }
     },
+    "cruise": {
+      "description": "How readily the group is found per hour from a slowly driven car, against searching on foot (1 = the same). Multiplies the find rate at cruise-only spots. The first species entry naming a species wins over the group rate.",
+      "type": "object",
+      "required": ["rate", "why", "evidence", "judgementCall", "species"],
+      "additionalProperties": false,
+      "properties": {
+        "rate": { "type": "number", "minimum": 0, "maximum": 3 },
+        "why": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "judgementCall": { "type": "boolean" },
+        "species": { "type": "array", "items": {
+          "type": "object",
+          "required": ["rate", "ids", "why"],
+          "additionalProperties": false,
+          "properties": {
+            "rate": { "type": "number", "minimum": 0, "maximum": 3 },
+            "ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+            "why": { "type": "string", "minLength": 1 }
+          }
+        } }
+      }
+    },
     "record": {
       "type": "object",
       "required": ["id", "label", "window", "why", "windowEvidence", "factors", "vetoes"],
@@ -69,6 +91,7 @@
         "windowEvidence": { "type": "array", "items": { "$ref": "#/$defs/id" } },
         "factors": { "type": "array", "items": { "$ref": "#/$defs/factor" } },
         "vetoes": { "type": "array", "items": { "$ref": "#/$defs/veto" } },
+        "cruise": { "$ref": "#/$defs/cruise" },
         "guilds": { "type": "array", "items": { "$ref": "#/$defs/guild" } }
       }
     }
