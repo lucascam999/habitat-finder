@@ -31,7 +31,8 @@ import { backupCard } from './backup-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
-import { savedMark, targetIcon } from './marks.js';
+import { savedMark, targetIcon, targetMark } from './marks.js';
+import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
 
 const TABS = ['map', 'tonight', 'plan', 'me', 'intel'];
@@ -327,6 +328,20 @@ function eveningLine() {
   return el('div', { class: 'meta evening', 'data-evening': scorer.date }, `${day}, 8 to 11pm`);
 }
 
+// The forecast against each species' ideal (Lucas, 24 Dec), one state per tab
+// so the picked species and order survive a redraw.
+const fitState = { tonight: { open: false }, plan: { open: true } };
+let commonCounts = null;
+function fitCard(data, tab, { spot, scores, groups, day, when, only = null }) {
+  if (!scorer || !spot) return null;
+  const dusk = groups.length === 1 && groups[0] === 'dusk';
+  return forecastCard({
+    ids: only ? [only] : chartSpecies(scores, groups), wx: scorer.weatherAt(spot, day), place: spot.name, when, hours: dusk ? 'around sunset' : '8 to 11pm',
+    speciesById, groupModels: scorer.groupModels, targets: starred, common: (commonCounts ??= recordCounts(data['local-records'])), state: only ? Object.assign(fitState[tab], { focus: only }) : fitState[tab], mark: (id) => targetMark(id, starred)
+  });
+}
+const NIGHT_GROUPS = ['snakes', 'geckos', 'frogs'];
+
 function drawTonight() {
   const root = tonightRoot;
   const data = tonightData;
@@ -415,6 +430,11 @@ function drawTonight() {
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
   const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores tonight: the forecast could not be loaded. Spots below are ranked on habitat only.' : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
   const rough = roughBox(scoredRows);
+  const f = currentFilter;
+  const fit = scoredRows.length ? fitCard(data, 'tonight', {
+    spot: scoredRows[0].spot, scores: scoredRows.map((r) => r.score), day: scorer.date, when: f.time === 'dusk' ? 'at dusk today' : 'tonight', only: f.speciesId || null,
+    groups: f.time === 'dusk' ? ['dusk'] : ['snakes', 'frogs'].includes(f.group) ? [f.group] : NIGHT_GROUPS
+  }) : null;
   const t = tonightSearchBox(data, root);
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
@@ -422,6 +442,7 @@ function drawTonight() {
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
     ...(scored ? [nightVerdict(), goLegend(note)] : []),
     ...(scorer ? [asOfLine()] : []),
+    ...(fit ? [fit] : []),
     el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, savedChip(), ...keepChips())),
     t.wrap,
     t.results,
@@ -588,6 +609,12 @@ async function drawPlanner() {
     shown.length ? list : el('div', { class: 'meta' }, 'No chance at these spots that night.'));
   if (!day.best) list.classList.add('if-calm');
 
+  const group = PLAN_CHIPS.some(([id]) => id === planMetric) && planMetric !== 'all' ? planMetric : null;
+  const fit = fitCard(data, 'plan', {
+    spot: shown[0]?.row.spot ?? spots[0], scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
+    when: planDay === scorer.date ? 'tonight' : `on ${dl.day} ${dl.num}`, only: planMetric === 'all' || group ? null : planMetric, groups: group ? [group] : NIGHT_GROUPS
+  });
+
   // Best outings this week.
   const outs = el('div', { class: 'plan-outings' });
   for (const d of bestOutings(days, 3)) {
@@ -603,7 +630,7 @@ async function drawPlanner() {
   }
   const metricName = PLAN_CHIPS.find(([id]) => id === planMetric)?.[1] || nameOf(planMetric);
   chips.append(...keepChips());
-  root.replaceChildren(...head, goLegend(), chips, strip, dayCard,
+  root.replaceChildren(...head, goLegend(), chips, strip, dayCard, ...(fit ? [fit] : []),
     el('div', { class: 'label' }, `Best nights this week: ${metricName}`),
     outs.childElementCount ? outs : el('div', { class: 'meta' }, 'No good night in the forecast for this.'));
 }

@@ -73,9 +73,9 @@ const val = (x, u) => (Number.isFinite(x) ? `${Math.round(x)}${u}` : '-');
 /**
  * The grid: what each species wants, coloured by how near the night came.
  * @param {{ rows: object[], out: string[] }} fit
- * @param {object} o { name(id), chart(id, wx) -> Node[] }
+ * @param {object} o { name(id), chart(id, wx) -> Node[], common and mark as in matrixNodes() }
  */
-export function fitNodes({ rows, out }, { name, chart }) {
+export function fitNodes({ rows, out }, { name, chart, common, mark }) {
   const line = (r) => {
     const cell = (p) => el('span', { class: 'wf-cell' }, idealText(p), p.axis.input === 'rain24' ? el('small', {}, '24 h') : null,
       el('i', { style: `background:${p.any || p.v === null ? 'var(--line)' : shade(p.v)}` }));
@@ -95,7 +95,7 @@ export function fitNodes({ rows, out }, { name, chart }) {
   const shown = Math.max(SHOWN, rows.filter((r) => r.how || r.target).length);
   const rest = rows.slice(shown);
   return [
-    matrixNodes(rows, name),
+    matrixNodes(rows, name, { common, mark }),
     el('div', { class: 'label rv-gap' }, 'Condition by condition'),
     el('div', { class: 'wf' }, head, night ? yours(dusk ? 'You had, after dark' : 'You had', night.wx) : null, dusk ? yours(night ? 'You had, at dusk' : 'You had', dusk.wx) : null, ...rows.slice(0, shown).map(line)),
     rest.length ? el('details', { class: 'rv-fold' }, el('summary', {}, `${rest.length} more species, closest first`), el('div', { class: 'wf' }, ...rest.map(line))) : null,

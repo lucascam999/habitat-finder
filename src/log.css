@@ -274,9 +274,9 @@ details.wf-row > summary::-webkit-details-marker { display: none; }
 .rv-others .rv-move, .rv-herps .rv-move { display: block; color: var(--accent); background: none; border: 0; padding: 0; text-align: left; }
 
 /* Night review: one temperature and rain chart, a bubble per species. */
-.wm { margin: 8px 0 14px; container-type: inline-size; }
+.wm { margin: 8px 0 14px; container-type: inline-size; --wm-lane: 0.133; }
 .wm-grid { display: block; width: 100%; border-radius: 8px; }
-.cc-y.wm-y { padding-bottom: calc(20px + 12cqw); }
+.cc-y.wm-y { padding-bottom: calc(20px + (100cqw - 44px) * var(--wm-lane)); }
 .wm-grid text { font: 700 7.4px "Space Grotesk", system-ui, sans-serif; text-anchor: middle; fill: var(--bub-ink); pointer-events: none; }
 .wm-bub { cursor: pointer; }
 .wm-bub.dim { opacity: 0.45; }
@@ -292,4 +292,8 @@ details.wf-row > summary::-webkit-details-marker { display: none; }
 .wm-keys .chip { white-space: normal; min-height: 40px; font: inherit; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; text-align: left; line-height: 1.15; cursor: pointer; }
 .wm-keys .chip.off { opacity: 0.6; }
 .wm-keys .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
-.wm-key i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--bub-ink); color: var(--bub-ink); font: 700 0.68rem "Space Grotesk", system-ui, sans-serif; }
+.wm-key > i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--bub-ink); color: var(--bub-ink); font: 700 0.68rem "Space Grotesk", system-ui, sans-serif; }
+.wm-sort { justify-content: flex-start; margin-bottom: 10px; }
+.wm-day > summary { cursor: pointer; min-height: 40px; }
+.wm-day { margin-top: 12px; }
+.wm-day > summary .meta { display: block; margin-top: 3px; }

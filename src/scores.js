@@ -119,6 +119,13 @@ export function createScorer(data, opts = {}) {
     try { return nightInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm.window, best.location); } catch { return null; }
   }
 
+  /** The forecast at one spot on a date, for night and dusk animals; null when there is none. */
+  function weatherAt(spot, day = date) {
+    const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    const at = (id) => { try { return nightInputs(om, day, groupModels.get(id).window, spot.location); } catch { return null; } };
+    return om ? { night: at('snakes'), dusk: at('dusk') } : null;
+  }
+
   /** What is forecast tonight across these spots, in plain lines (rough weather box). */
   function roughWeather(spots, group = 'snakes') {
     const gm = groupModels.get(group);
@@ -344,5 +351,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, roughWeather };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, roughWeather };
 }

@@ -76,34 +76,60 @@ function make(doc, tag, attrs, kids) {
 const el = (tag, attrs = {}, ...kids) => make((t) => document.createElement(t), tag, attrs, kids);
 const svg = (tag, attrs = {}, ...kids) => make((t) => document.createElementNS(SVG, t), tag, attrs, kids);
 
+export const SORTS = [['targets', 'Targets first'], ['common', 'Most common'], ['ideal', 'Closest to ideal']];
+/** Rows in the chosen order. Common = sighting records near the spots, so it leans to what people report. */
+export function sortRows(rows, sort, common = new Map()) {
+  const by = {
+    targets: (r) => (r.how || r.target ? 1 : 0),
+    common: (r) => common.get(r.id) ?? 0,
+    ideal: () => 0
+  }[sort];
+  return [...rows].sort((a, b) => by(b) - by(a) || b.fit - a.fit || a.id.localeCompare(b.id));
+}
+
+const PAST = { had: 'You had', lines: 'the weather you had', x: 'Temperature while you were out' };
+
 /**
- * @param {object[]} rows  nightFit() rows, his targets and finds first.
+ * @param {object[]} rows  nightFit() rows.
  * @param {(id: string) => string} name
+ * @param {object} [o] { words: how to speak of the night, common: Map id -> records, state: { sort, focus, extra } kept by the caller across redraws, mark(id): Node|null }
  */
-export function matrixNodes(rows, name) {
-  const items = rows.map((r, i) => ({ ...r, n: i + 1, colour: colourOf(i), ideal: idealPoint(r.cond) }));
-  const yours = items.filter((r) => r.how || r.target);
-  const first = new Set((yours.length >= 3 ? yours : items.slice(0, Math.max(5, yours.length))).map((r) => r.id));
-  let on = new Set(first);
-  let focus = null;
+export function matrixNodes(rows, name, { words = PAST, common = new Map(), state = {}, mark: markOf = () => null } = {}) {
+  let items = [];
+  let first = new Set();
+  let on = new Set();
+  let focus = rows.some((r) => r.id === state.focus) ? state.focus : null;
+  // Numbers and colours follow the chosen order, so the leading species always have a colour.
+  function order(sort) {
+    state.sort = sort;
+    items = sortRows(rows, sort, common).map((r, i) => ({ ...r, n: i + 1, colour: colourOf(i), ideal: idealPoint(r.cond) }));
+    const yours = items.filter((r) => r.how || r.target);
+    first = new Set((sort !== 'targets' ? items.slice(0, COLOURS) : yours.length >= 3 ? yours : items.slice(0, 5)).map((r) => r.id));
+    on = new Set([...first, ...items.slice(0, state.extra ?? 0).map((r) => r.id), ...(focus ? [focus] : [])]);
+  }
   const px = (t) => ((Math.max(TEMP.min, Math.min(TEMP.max, t)) - TEMP.min) / (TEMP.max - TEMP.min)) * (W - CELL) + CELL / 2;
   const py = (r) => (1 - (Math.max(RAIN72.min, Math.min(RAIN72.max, r)) - RAIN72.min) / (RAIN72.max - RAIN72.min)) * (H - CELL) + CELL / 2;
-  const night = items.find((r) => r.group !== 'dusk')?.wx;
-  const dusk = items.find((r) => r.group === 'dusk')?.wx;
-  const had = [night && { w: night }, dusk && { w: dusk }]
-    .filter((h) => h && Number.isFinite(h.w.tempWindow) && Number.isFinite(h.w.rain72)).map((h) => ({ ...h, x: px(h.w.tempWindow), y: py(h.w.rain72) }));
   const box = el('div', { class: 'wm', 'data-wm': '' });
+  const sorter = el('select', { class: 'q-sort', 'aria-label': 'Which species to show first' }, ...SORTS.filter(([k]) => k !== 'common' || common.size).map(([k, label]) => el('option', { value: k }, label)));
+  sorter.value = state.sort ?? 'targets';
+  if (!sorter.value) sorter.value = 'targets';
+  sorter.addEventListener('change', () => { state.extra = 0; focus = state.focus = null; order(sorter.value); draw(); });
 
   function draw() {
     const shown = items.filter((r) => on.has(r.id));
     const f = items.find((r) => r.id === focus) ?? null;
+    // Dusk animals are judged on the dusk hours, so they get their own lines.
+    const night = shown.find((r) => r.group !== 'dusk')?.wx;
+    const dusk = shown.find((r) => r.group === 'dusk')?.wx;
+    const had = [night, dusk].filter((w) => w && Number.isFinite(w.tempWindow) && Number.isFinite(w.rain72)).map((w) => ({ w, x: px(w.tempWindow), y: py(w.rain72) }));
     const cells = blend((f ? [f] : shown).map((r) => r.cond)).flatMap((row, i) => row.map((v, j) => svg('rect', { x: j * CELL, y: i * CELL, width: CELL + 0.5, height: CELL + 0.5, style: `fill:${shade(v)}` })));
     const flat = shown.filter((r) => r.ideal.rain === null);
     const wet = shown.filter((r) => r.ideal.rain !== null);
+    const lane = LANE * Math.max(1, Math.ceil(flat.length / 11));
     const at = new Map();
     spread(wet.map((r) => ({ x: px(r.ideal.temp), y: py(r.ideal.rain) })), { width: W, height: H }).forEach((p, i) => at.set(wet[i].id, p));
-    spread(flat.map((r) => ({ x: px(r.ideal.temp), y: LANE / 2 })), { width: W, height: LANE }).forEach((p, i) => at.set(flat[i].id, { x: p.x, y: p.y + H + GAP }));
-    const pick = (id) => { focus = focus === id ? null : id; on.add(id); draw(); };
+    spread(flat.map((r) => ({ x: px(r.ideal.temp), y: lane / 2 })), { width: W, height: lane }).forEach((p, i) => at.set(flat[i].id, { x: p.x, y: p.y + H + GAP }));
+    const pick = (id) => { focus = state.focus = focus === id ? null : id; on.add(id); draw(); };
     const bubble = (r) => {
       const p = at.get(r.id);
       const g = svg('g', { class: `wm-bub${f && f !== r ? ' dim' : ''}`, 'data-bubble': r.id, transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})` },
@@ -113,31 +139,41 @@ export function matrixNodes(rows, name) {
     };
     // Lines only: a marker or a label here would hide the bubbles near his night.
     const mark = (h) => svg('g', { class: `wm-cross${h.w === dusk && night ? ' dusk' : ''}` },
-      svg('path', { d: `M${h.x} 0V${H}M0 ${h.y}H${W}` }), svg('path', { d: `M${h.x} ${H + GAP}v${LANE}`, class: 'wm-cross-lane' }));
-    const plot = svg('svg', { class: 'wm-grid', viewBox: `0 0 ${W} ${H + GAP + LANE}`, role: 'img', 'aria-label': `Ideal temperature and rain for ${shown.map((r) => name(r.id)).join(', ')}, and the weather you had` },
-      ...cells, svg('rect', { x: 0, y: H + GAP, width: W, height: LANE, rx: 4, class: 'wm-lane' }), svg('text', { x: 5, y: H + GAP + LANE / 2 + 2.6, class: 'wm-lane-text' }, 'Any rain'),
+      svg('path', { d: `M${h.x} 0V${H}M0 ${h.y}H${W}` }), svg('path', { d: `M${h.x} ${H + GAP}v${lane}`, class: 'wm-cross-lane' }));
+    const plot = svg('svg', { class: 'wm-grid', viewBox: `0 0 ${W} ${H + GAP + lane}`, role: 'img', 'aria-label': `Ideal temperature and rain for ${shown.map((r) => name(r.id)).join(', ')}, and ${words.lines}` },
+      ...cells, svg('rect', { x: 0, y: H + GAP, width: W, height: lane, rx: 4, class: 'wm-lane' }), svg('text', { x: 5, y: H + GAP + lane / 2 + 2.6, class: 'wm-lane-text' }, 'Any rain'),
       ...had.map(mark), ...shown.filter((r) => r !== f).map(bubble), f ? bubble(f) : null);
     const chip = (r) => {
       const b = el('button', { type: 'button', class: `chip wm-key${on.has(r.id) ? '' : ' off'}`, 'data-wm-species': r.id, 'aria-pressed': String(focus === r.id) },
-        el('i', { style: `background:${r.colour}`, 'aria-hidden': 'true' }, String(r.n)), name(r.id));
+        el('i', { style: `background:${r.colour}`, 'aria-hidden': 'true' }, String(r.n)), markOf(r.id), el('span', {}, name(r.id)));
       b.addEventListener('click', () => pick(r.id));
       return b;
     };
+    // A long list comes in steps, so the chart is not buried in bubbles at once.
     const all = on.size === items.length;
-    const more = el('button', { type: 'button', class: 'chip', 'data-wm-all': '' }, all ? 'Show fewer' : `Show all ${items.length}`);
-    more.addEventListener('click', () => { on = all ? new Set(first) : new Set(items.map((r) => r.id)); if (focus && !on.has(focus)) focus = null; draw(); });
+    const next = items.length <= 20 ? items.length : Math.min(items.length, Math.max(first.size, state.extra ?? 0) + COLOURS);
+    const more = el('button', { type: 'button', class: 'chip', 'data-wm-all': '' }, all ? 'Show fewer' : next === items.length ? `Show all ${items.length}` : `Show more (${items.length - on.size})`);
+    more.addEventListener('click', () => {
+      state.extra = all ? 0 : next;
+      on = new Set([...first, ...items.slice(0, state.extra).map((r) => r.id)]);
+      if (focus && !on.has(focus)) focus = state.focus = null;
+      draw();
+    });
     const rainText = (r) => (r.ideal.rain === null ? 'any 3-day rain' : `${Math.round(r.ideal.rain)} mm`);
     const wants24 = f?.parts[1].axis.input === 'rain24' ? f.parts[1] : null;
+    box.style.setProperty('--wm-lane', String((GAP + lane) / W));
     box.replaceChildren(
+      el('label', { class: 'q-sortbar wm-sort' }, el('span', {}, 'Show'), sorter),
       el('div', { class: 'cc-matrix' },
         el('div', { class: 'cc-y wm-y' }, el('span', {}, `${RAIN72.max} mm`), el('span', { class: 'cc-ylab' }, 'Rain, 3 days'), el('span', {}, '0')),
-        el('div', { class: 'cc-plot' }, plot, el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min}\u00b0`), el('span', {}, 'Temperature while you were out'), el('span', {}, `${TEMP.max}\u00b0`)))),
+        el('div', { class: 'cc-plot' }, plot, el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min}\u00b0`), el('span', {}, words.x), el('span', {}, `${TEMP.max}\u00b0`)))),
       el('p', { class: 'wm-say', role: 'status' }, ...(f
-        ? [el('b', {}, name(f.id)), `: best from ${Math.round(f.ideal.temp)}\u00b0, ${rainText(f)}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. You had ${Math.round(f.wx.tempWindow)}\u00b0 and ${Math.round(f.wx.rain72)} mm: ${shortfall(f)}.`]
+        ? [el('b', {}, name(f.id)), `: best from ${Math.round(f.ideal.temp)}\u00b0, ${rainText(f)}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 and ${Math.round(f.wx.rain72)} mm: ${shortfall(f)}.`]
         : ['Tap a species to colour the chart for it. Until then the colours are the average of the ones shown, green for best.'])),
-      el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => all || first.has(r.id) || on.has(r.id)).map(chip), items.length > first.size ? more : null),
-      el('p', { class: 'meta' }, `${had.length > 1 ? 'Dashed lines are the weather you had after dark, dotted lines at dusk.' : 'The dashed lines cross at the weather you had.'} Each bubble is where that species is at its best. Bubbles wanting the same weather sit side by side.`));
+      el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => on.has(r.id)).map(chip), items.length > first.size ? more : null),
+      el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines at dusk.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best.${flat.length ? ' No clear rain preference was found for the ones in the strip underneath, so go by temperature.' : ''} Bubbles that would overlap sit side by side.${state.sort === 'common' ? ' Most common means most sighting records near the spots.' : ''}`));
   }
+  order(sorter.value);
   draw();
   return box;
 }
