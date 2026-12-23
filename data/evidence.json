@@ -1692,6 +1692,35 @@
             "rain",
             "humidity"
           ]
+        },
+        {
+          "text": "Green Tree Frog (Oct to Mar, 118 records): within season, share 0.74 after under 1 mm in 3 days, about 1 after 1 to 15 mm, 1.2 after 15 to 30 mm and 1.57 after 30 mm or more. A curve from this did not beat the tree frog curve on 2023 to 2026 nights (records on the best third of nights 38 vs 26 on the worst, against 44 vs 23), so the tree frog curve is kept.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Screaming Tree Frog (Oct to Mar, 101 records): within season, share 0.79 on dry nights, 0.8 to 0.9 after 1 to 15 mm in 3 days, 1.24 after 15 to 30 mm and 2.1 after 30 mm or more. Check on 2023 to 2026 nights: records on the best third vs worst third 37 vs 18 with its own curve, 32 vs 26 with the tree frog curve.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Verreaux's Tree Frog (17 records) and Red-naped Snake (16 records): too few evening records for a species curve; group curves kept.",
+          "groups": [
+            "frogs",
+            "snakes"
+          ],
+          "factors": [
+            "rain",
+            "temp"
+          ]
         }
       ],
       "caveats": "Relative shares, multiplied by the group curve, then shrunk halfway towards no effect because counts are small: estimates, not field measurements. Most records are from 2023 on, so the curves were fitted on all years and the improvement check (docs/research/species-ratios.txt) is in-sample. Season is only controlled by month window. One weather point stands for all of Sydney. Record counts depend on where and when people look.",
@@ -1757,6 +1786,47 @@
           "url": "https://doi.org/10.2307/1442032",
           "title": "Copeia (Crossref record)",
           "checked": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "frogid-species-pages",
+      "citation": "FrogID (Australian Museum) species pages: Green Tree Frog (Litoria caerulea) and Bleating Tree Frog (Litoria dentata, the former concept that included the Screaming Tree Frog).",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Australia",
+      "findings": [
+        {
+          "text": "Green Tree Frog: breeds during spring and summer; eggs float in flooded ditches and small temporary ponds; calling peaks November to February.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "season"
+          ]
+        },
+        {
+          "text": "Bleating Tree Frog (former concept, includes Screaming Tree Frog): breeds during spring to summer after heavy rain; eggs in temporary ponds.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "season"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-caerulea",
+          "title": "FrogID: Green Tree Frog",
+          "checked": "2026-12-24"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-dentata",
+          "title": "FrogID: Bleating Tree Frog",
+          "checked": "2026-12-24"
         }
       ]
     }
