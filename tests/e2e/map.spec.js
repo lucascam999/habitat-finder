@@ -379,3 +379,13 @@ test('audit: a walk with parking inside the West Head gate says so and links the
   await gate.locator('[data-show-after-gate]').click();
   await page.waitForLoadState('networkidle');
 });
+
+test('cruise: a walk that parks on the road is a numbered stop that opens the walk @site', async ({ page }) => {
+  await page.goto('/index.html#spot=bobbin-head-roads-night-cruise');
+  const stop = page.locator('#tab-spot .sd-stops li[data-kind="walk"]').filter({ hasText: 'Gibberagong' });
+  await expect(stop).toHaveCount(1);
+  await expect(stop).toContainText('Park at Bobbin Head');
+  await expect(page.locator('#map .hf-pin.k-walk')).not.toHaveCount(0);
+  await stop.locator('[data-walk-stop]').click();
+  await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', 'gibberagong-track-bobbin-head');
+});

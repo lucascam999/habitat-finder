@@ -116,7 +116,7 @@ export function speciesByZone(spot, speciesById) {
   });
 }
 
-const STOP_KIND = { crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', note: 'Note' };
+const STOP_KIND = { walk: 'Walk', crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', note: 'Note' };
 
 /**
  * Night targets worth looking for at a stop: the spot's targets in zones of
@@ -151,7 +151,7 @@ export function markStop(root, n, scroll = false) {
   return hit;
 }
 
-const STOP_COUNT = { crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'] };
+const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'] };
 
 /** "2 creek crossings, 3 rock walls": what the route's stops add up to. Notes are left out. */
 export function stopSummary(stops) {
@@ -166,6 +166,17 @@ export function accessLegLine(leg, parking) {
   const where = parking?.name ? ` from ${parking.name}` : '';
   const road = leg.openRoadM ? ` ${leg.openRoadM} m of it is on ${leg.roads.length ? leg.roads.join(' and ') : 'a road'}, open to traffic: hi-vis, headlamp, face oncoming cars, step right off for every car.` : '';
   return `Getting to the start: ${leg.lengthKm} km${where} along the dotted line. This is not part of the walk.${road}`;
+}
+
+/** Tonight's gate line for a walk stop on a cruise, and a link to the walk's page. */
+function walkStopExtra(st, ctx) {
+  const walk = ctx.spotsById?.get(st.walkId);
+  if (!walk) return null;
+  const access = ctx.accessById?.get(walk.accessId);
+  const gate = gateWarning(walk, access, ctx.now || new Date(), null);
+  const btn = el('button', { type: 'button', class: 'sd-walk-link', 'data-walk-stop': walk.id }, 'Open this walk');
+  btn.addEventListener('click', (e) => { e.stopPropagation(); ctx.onOpenSpot?.(walk.id); });
+  return el('div', {}, gate ? el('div', { class: 'sd-walk-gate', 'data-walk-gate': gate.level }, `${gate.title}. ${walk.parking.insideGate ? 'Its parking is inside the gate.' : 'Its parking is outside any gate.'}`) : null, btn);
 }
 
 export function stopKindLabel(kind) {
@@ -499,14 +510,15 @@ export function renderSpotDetail(root, ctx) {
           el('div', {},
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
-            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null));
+            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null,
+            st.walkId ? walkStopExtra(st, ctx) : null));
         if (!said.has(st.text)) said.set(st.text, st.n);
         const pick = () => { markStop(root, st.n); ctx.onStopTap?.(st.n); };
         li.addEventListener('click', pick);
         li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         list.append(li);
       }
-      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, 'Tap a stop to find it on the map. Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.'), list));
+      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.`), list));
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },

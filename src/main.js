@@ -1,3 +1,4 @@
+import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, nightGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
@@ -611,6 +612,8 @@ function openSpot(id, optionId, fit = true) {
     onClose: () => closeSpot(),
     backupSpot: appData.spots.find((x) => x.id === spot.openHoursOnly?.backupSpotId) || null,
     onOpenSpot: (other) => openSpot(other),
+    spotsById: new Map(appData.spots.map((s) => [s.id, s])),
+    accessById: new Map(appData.access.map((a) => [a.id, a])),
     onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
     isSaved: loadSaved().includes(id),
     onToggleSave: () => { toggleSaved(id); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
@@ -1384,7 +1387,7 @@ async function start() {
   }
 
   appData = data;
-  for (const r of data.routes || []) spotRoutes.set(r.id, r);
+  for (const r of data.routes || []) spotRoutes.set(r.id, withWalkStops(r, data.spots.find((s) => s.id === r.id), data.spots));
   recce = createRecce({
     live: data.recce || [],
     species: data.species,
