@@ -22,6 +22,8 @@ import { createTracker } from './gps.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
 import { conditionsChart } from './intel.js';
+import { recordCounts } from './forecast-fit.js';
+import { targetMark } from './marks.js';
 import { walkInputs } from './walk-conditions.js';
 import { fitNodes, nightFit } from './walk-fit.js';
 import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
@@ -606,7 +608,7 @@ export function renderLog(root, data, ctx = {}) {
     const ids = [...listed, ...(spot?.zones || []).flatMap((z) => z.targets.map((t) => t.speciesId)), ...log.found.map((f) => f.speciesId)];
     const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()) });
     if (!fit.rows.length) return null;
-    return fitNodes(fit, { name: speciesName, chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
+    return fitNodes(fit, { name: speciesName, common: recordCounts(data['local-records']), mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
   }
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;

@@ -241,6 +241,16 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await expect(first.locator('.q-g').first()).toContainText('%');
   await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
+  // The forecast against each species' ideal: closed until tapped, then sorted either way.
+  const fit = page.locator('#tab-tonight [data-forecast-fit]');
+  await expect(fit.locator('[data-wm]')).toBeHidden();
+  await fit.locator('summary').click();
+  await expect(fit.locator('.wm-cross')).toHaveCount(1);
+  await fit.locator('.wm-sort select').selectOption('common');
+  await expect(fit.locator('[data-bubble]')).toHaveCount(8);
+  await fit.locator('[data-wm-species]').first().click();
+  await expect(fit.locator('.wm-say')).toContainText('Forecast');
+  await fit.locator('summary').click();
   await first.locator(':scope > summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
   await expect(first.locator('.score-line')).toContainText('hours');
@@ -253,11 +263,11 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
     await expect(rows.nth(1)).not.toHaveAttribute('open', '');
   }
   // Sort by distance puts the nearest first.
-  await page.locator('#tab-tonight .q-sort').selectOption('distance');
+  await page.locator('#tab-tonight .q-tools .q-sort').selectOption('distance');
   const kms = await page.locator('#tab-tonight details.q-item .q-km').allTextContents();
   const nums = kms.map((t) => parseFloat(t));
   expect(nums).toEqual([...nums].sort((a, b) => a - b));
-  await page.locator('#tab-tonight .q-sort').selectOption('site');
+  await page.locator('#tab-tonight .q-tools .q-sort').selectOption('site');
   // The open-spot button still reaches the full spot page.
   await first.locator(':scope > summary').click();
   await first.locator('.q-open').click();
@@ -284,6 +294,15 @@ test('plan: a week of nights, pick a day and a group @site', async ({ page }) =>
   await page.locator('#tab-plan [data-metric="snakes"]').click();
   await expect(page.locator('#tab-plan [data-metric="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
+  // The chart follows the picked night and keeps the chosen species.
+  const fit = page.locator('#tab-plan [data-forecast-fit]');
+  await expect(fit.locator('.wm-cross path').first()).toBeVisible();
+  const id = await fit.locator('[data-wm-species]').first().getAttribute('data-wm-species');
+  await fit.locator('[data-wm-species]').first().click();
+  const at = await fit.locator('.wm-cross path').first().getAttribute('d');
+  await page.locator('#tab-plan .plan-day').nth(5).click();
+  await expect(fit.locator(`[data-wm-species="${id}"]`)).toHaveAttribute('aria-pressed', 'true');
+  expect(await fit.locator('.wm-cross path').first().getAttribute('d')).not.toBe(at);
 });
 
 test('same conditions, same answer: reloads give identical spots, order, scores and colours @site', async ({ page }) => {

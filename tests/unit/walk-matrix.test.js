@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blend, idealPoint, shortfall, spread } from '../../src/walk-matrix.js';
+import { blend, idealPoint, shortfall, sortRows, spread } from '../../src/walk-matrix.js';
 import { nightFit } from '../../src/walk-fit.js';
+import { chartSpecies, recordCounts } from '../../src/forecast-fit.js';
 import { matrix, speciesConditions } from '../../src/scoring/conditions.js';
 import { readJson } from './helpers.js';
 
@@ -37,4 +38,16 @@ test('says how far off the night was in plain words', () => {
   assert.match(say({ tempWindow: 15 }), /\d\u00b0 too cool/);
   assert.doesNotMatch(say({ rain72: 0 }), /rain/);
   assert.match(say({ gustMax: 90 }), /safety limit/);
+});
+
+test('species can lead by targets, by records or by how close the night is', () => {
+  const rows = [{ id: 'a', fit: 0.9 }, { id: 'b', fit: 0.2, target: true }, { id: 'c', fit: 0.5 }];
+  const ids = (s) => sortRows(rows, s, new Map([['c', 40], ['a', 3]])).map((r) => r.id).join('');
+  assert.deepEqual(['targets', 'common', 'ideal'].map(ids), ['bac', 'cab', 'acb']);
+});
+
+test('the forecast chart lists only species of the groups being chased, once each', () => {
+  const score = { groups: { snakes: { species: [{ speciesId: 'x', bestDay: 0.1 }, { speciesId: 'none', bestDay: 0 }] }, dusk: { species: [{ speciesId: 'd', bestDay: 0.4 }] } } };
+  assert.deepEqual(chartSpecies([score, score], ['snakes', 'frogs']), ['x']);
+  assert.equal(recordCounts([{ species: [{ id: 'x', allTime: 2 }] }, { species: [{ id: 'x', allTime: 5 }] }]).get('x'), 7);
 });
