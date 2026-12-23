@@ -1408,6 +1408,7 @@ const RENDERERS = {
   },
   intel(root, data) {
     intelApi = renderIntel(root, data, {
+      routeFor: (id) => spotRoutes.get(id) || null,
       openSpot: (id) => openSpot(id),
       getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || HOME, group) ?? null,
       getTargets: () => starred,

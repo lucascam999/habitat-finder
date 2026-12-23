@@ -11,14 +11,15 @@ import { LOGS_KEY, readStore } from './log-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { speciesFromWalks } from './walk-species.js';
 import {
-  LOCAL_COUNTS_SOURCE, cachedInatLife, cachedLocalCounts, getInatUser, inatLifeRows,
+  LOCAL_COUNTS_SOURCE, cachedFindObs, cachedInatLife, cachedLocalCounts, getInatUser, inatLifeRows,
   refreshInatLife, refreshLocalCounts, repoWalksFor
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 import { targetIcon, targetMark } from './marks.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
-import { RIGHT, WRONG, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
+import { addFinds, fillFindWeather, findSummary, placedFinds } from './inat-finds.js';
+import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
 // night or dusk tag on each species instead of a separate Dusk tab.
@@ -113,7 +114,9 @@ const MARK = {
   now: (x, y) => svg('circle', { class: 'cc-now', cx: x, cy: y, r: 7.5 }),
   walk: (x, y) => svg('circle', { class: 'cc-walk', cx: x, cy: y, r: 3 }),
   found: (x, y) => svg('path', { class: 'cc-walk found', d: `M${x} ${y - 5.5}l5.5 5.5l-5.5 5.5l-5.5 -5.5z` }),
-  away: (x, y) => svg('circle', { class: 'cc-walk away', cx: x, cy: y, r: 2.5 })
+  away: (x, y) => svg('circle', { class: 'cc-walk away', cx: x, cy: y, r: 2.5 }),
+  find: (x, y) => svg('path', { class: 'cc-walk find', d: `M${x} ${y - 6}l6 10.5h-12z` }),
+  dayfind: (x, y) => svg('path', { class: 'cc-walk find day', d: `M${x} ${y - 6}l6 10.5h-12z` })
 };
 const keyItem = (mark, text) => el('li', { 'data-key': mark }, svg('svg', { viewBox: '0 0 18 18', 'aria-hidden': 'true' }, MARK[mark](9, 9)), el('span', {}, text));
 
@@ -121,7 +124,7 @@ const keyItem = (mark, text) => el('li', { 'data-key': mark }, svg('svg', { view
  * Conditions chart (option C): temperature x rain matrix plus one strip per
  * condition, drawn from the same curves as the scores. tonight: that group's
  * inputs for tonight near home, or null. past: the past-walks layer, off until
- * asked for: { on, onToggle(on), load(matrix) -> { rows, missing: { failed, noPlace, notOut } }, where(log), when(date) }.
+ * asked for: { on, onToggle(on), load(matrix) -> { rows, finds, missing: { failed, noPlace, notOut, noTime, noWeather } }, where(log), when(date) }.
  * said: what to call `tonight` when it is a past walk (the night review).
  */
 export function conditionsChart(groupModel, sp, tonight = null, past = null, said = { title: 'Tonight', place: ' near home' }) {
@@ -177,7 +180,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   const notes = [cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate.'].filter(Boolean).join(' ');
   const tickNote = el('p', { class: 'meta' });
-  const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where it is listed.' : null].filter(Boolean).join(' '); };
+  const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where we expect it, and your finds.' : null].filter(Boolean).join(' '); };
   sayTicks(false);
 
   // ---- Past walks, only while the button is on ----
@@ -187,51 +190,68 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
     showing++;
     walkLayer.replaceChildren();
     walksOut.replaceChildren();
-    key.querySelectorAll('[data-key="walk"], [data-key="found"], [data-key="away"]').forEach((x) => x.remove());
+    key.querySelectorAll('[data-past]').forEach((x) => x.remove());
     for (const bar of strips.values()) bar.querySelectorAll('.cc-tick-walk').forEach((x) => x.remove());
     sayTicks(false);
   }
   async function showWalks() {
     hideWalks();
     const turn = showing;
-    walksOut.replaceChildren(el('p', { class: 'meta' }, 'Looking up the weather on your walks...'));
-    const { rows: list, missing } = await past.load(m);
+    walksOut.replaceChildren(el('p', { class: 'meta' }, 'Looking up the weather on your walks and finds...'));
+    const { rows: list, finds = [], missing } = await past.load(m);
     if (turn !== showing) return; // switched off while loading
     const kind = (r) => (r.how ? 'found' : r.lives ? 'walk' : 'away');
     const order = { away: 0, walk: 1, found: 2 };
-    walkLayer.replaceChildren(...[...list].sort((a, b) => order[kind(a)] - order[kind(b)]).map((r) => put(kind(r), r.wx, 6.5)));
+    // iNaturalist finds with no walk behind them. The colours are for this
+    // animal's search hours, so a daytime find is shown but not rated.
+    const rated = finds.filter((f) => !f.day);
+    const byDay = finds.filter((f) => f.day);
+    walkLayer.replaceChildren(...byDay.map((f) => put('dayfind', f.wx, 7)), ...rated.map((f) => put('find', f.wx, 7)), ...[...list].sort((a, b) => order[kind(a)] - order[kind(b)]).map((r) => put(kind(r), r.wx, 6.5)));
     const has = (k) => list.some((r) => kind(r) === k);
-    if (has('walk')) key.append(keyItem('walk', 'Past walk, not found'));
-    if (has('found')) key.append(keyItem('found', 'Past walk, found it'));
-    if (has('away')) key.append(keyItem('away', 'Past walk where it is not listed (not counted)'));
+    const addKey = (on, mark, text) => { if (on) { const k = keyItem(mark, text); k.dataset.past = ''; key.append(k); } };
+    addKey(has('found'), 'found', 'Past walk, found it');
+    addKey(has('walk'), 'walk', 'Past walk, not found');
+    addKey(has('away'), 'away', 'Past walk at a spot where we do not expect it (not counted)');
+    addKey(rated.length, 'find', 'Your iNaturalist find, no walk logged');
+    addKey(byDay.length, 'dayfind', 'Your iNaturalist find, by day (not rated)');
     const here = list.filter((r) => r.lives);
     for (const [axis, bar] of strips) for (const r of here) if (Number.isFinite(r.wx[axis.input])) bar.prepend(tickAt(axis, r.wx[axis.input], 'cc-tick-walk', `${past.when(r.date)} ${fmt(r.wx[axis.input], axis.unit)}`));
-    sayTicks(here.length > 0);
+    for (const [axis, bar] of strips) for (const f of finds) if (Number.isFinite(f.wx[axis.input])) bar.prepend(tickAt(axis, f.wx[axis.input], 'cc-tick-walk', `${past.when(f.date)} ${fmt(f.wx[axis.input], axis.unit)}`));
+    sayTicks(here.length + finds.length > 0);
     const t = tally(list);
     const FIT = { right: 'Right', between: 'In between', wrong: 'Poor' };
     const gaps = [
       missing.failed ? `Could not look up the weather for ${plural(missing.failed, 'walk')}. Try again with a connection.` : null,
       missing.noPlace ? `${plural(missing.noPlace, 'walk')} left out: no place saved.` : null,
-      missing.notOut ? `${plural(missing.notOut, 'walk')} left out: you were not out in this species' hours.` : null
+      missing.notOut ? `${plural(missing.notOut, 'walk')} left out: you were not out in this species' hours.` : null,
+      missing.noTime ? `${plural(missing.noTime, 'iNaturalist find')} left out: no time on the observation.` : null,
+      missing.noWeather ? `${plural(missing.noWeather, 'iNaturalist find')} left out: no public position, or the weather has not been looked up yet.` : null
     ].filter(Boolean).join(' ');
     const lost = gaps ? el('p', { class: 'meta' }, gaps) : null;
-    if (!list.length) { walksOut.replaceChildren(lost ?? el('p', {}, 'No walks logged yet.')); return; }
+    if (!list.length && !finds.length) { walksOut.replaceChildren(lost ?? el('p', {}, 'No walks or finds yet.')); return; }
     const count = (fit) => el('div', { class: `cc-count ${fit}`, 'data-fit': fit }, el('b', {}, String(t[fit])), el('span', {}, FIT[fit]));
     walksOut.replaceChildren(...[
-      t.walks ? el('p', {}, `${plural(t.walks, 'walk')} where it is listed. ${t.found ? `Found on ${t.found}, ${t.foundRight} of them in the right conditions.` : 'Not found yet.'}`) : el('p', {}, 'None of your walks were at a spot where it is listed.'),
+      t.walks ? el('p', {}, `${plural(t.walks, 'walk')} where we expect it. ${t.found ? `Found on ${t.found}, ${t.foundRight} of them in the right conditions.` : 'Not found yet.'}`) : list.length ? el('p', {}, 'None of your logged walks were at a spot where we expect this animal, so they are not counted.') : null,
       t.walks ? el('div', { class: 'cc-counts' }, count('right'), count('between'), count('wrong')) : null,
-      el('details', { class: 'cc-each' }, el('summary', {}, 'See each walk'), el('ul', {}, ...list.map((r) => el('li', { 'data-walk': r.id },
+      rated.length ? el('p', { 'data-finds': '' }, `${plural(rated.length, 'more iNaturalist find')} with no walk logged: ${['right', 'between', 'wrong'].map((k) => [rated.filter((f) => f.fit === k).length, FIT[k].toLowerCase()]).filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(', ')}.`) : null,
+      byDay.length ? el('p', { 'data-day-finds': '' }, `${plural(byDay.length, 'iNaturalist find')} by day. The colours are for ${groupModel.id === 'dusk' ? 'around sunset' : 'after dark'}, so these are shown but not rated.`) : null,
+      finds.length ? el('details', { class: 'cc-each' }, el('summary', {}, 'See each iNaturalist find'), el('ul', {}, ...finds.map((f) => el('li', { 'data-find-id': f.id },
+        el('i', { class: 'cc-dot', style: f.day ? false : `background: ${shade(f.v)}`, 'aria-hidden': 'true' }),
+        el('div', {}, el('b', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener' }, `${past.when(f.at)}, ${past.clock(f.at)}`)),
+          el('div', { class: 'meta' }, [fmt(f.wx.tempWindow, 'C'), `${fmt(f.wx[m.rain.input], 'mm')} ${rainWord}`, `${fmt(f.wx.rhWindow, '%')} humidity`, `gusts ${fmt(f.wx.gustMax, 'km/h')}`].join(', ')),
+          el('div', { class: 'meta' }, [f.hidden ? 'Position hidden by iNaturalist, so the weather is for the wider area' : f.spot?.id ? `At ${past.spotName(f.spot.id)}` : f.spot?.near ? `Could be ${f.spot.near.map(past.spotName).join(' or ')}` : 'Not at one of our spots', f.day ? 'by day' : `${FIT[f.fit].toLowerCase()} conditions`].join(', '))))))) : null,
+      list.length ? el('details', { class: 'cc-each' }, el('summary', {}, 'See each walk'), el('ul', {}, ...list.map((r) => el('li', { 'data-walk': r.id },
         el('i', { class: 'cc-dot', style: `background: ${shade(r.v)}`, 'aria-hidden': 'true' }),
         el('div', {}, el('b', {}, `${past.when(r.date)}, ${past.where(r.log)}`),
           el('div', { class: 'meta' }, [fmt(r.wx.tempWindow, 'C'), `${fmt(r.wx[m.rain.input], 'mm')} ${rainWord}`, `${fmt(r.wx.rhWindow, '%')} humidity`, `gusts ${fmt(r.wx.gustMax, 'km/h')}`].join(', ')),
-          el('div', { class: 'meta' }, [r.how ? `${r.how === 'seen' ? 'Seen' : 'Heard'}` : r.lives ? 'Not found' : 'Not listed at this spot', r.lives ? `${FIT[r.fit].toLowerCase()} conditions` : null, r.timed ? null : 'usual hours used, no times logged'].filter(Boolean).join(', '))))))),
-      el('p', { class: 'meta' }, `Right is ${RIGHT * 100}% of perfect or better on temperature and rain, poor is under ${WRONG * 100}%. Those cut-offs are our own judgement. Weather is modelled for the area, not measured on the track.`),
+          el('div', { class: 'meta' }, [r.how ? `${r.how === 'seen' ? 'Seen' : 'Heard'}${r.inat ? ' (iNaturalist)' : ''}` : r.lives ? 'Not found' : 'Not expected at this spot, so not counted', r.lives ? `${FIT[r.fit].toLowerCase()} conditions` : null, r.findTime ? `weather at the time you found it, ${past.clock(r.findTime)}` : r.timed ? null : 'usual hours used, no times logged'].filter(Boolean).join(', '))))))) : null,
+      el('p', { class: 'meta' }, `Right is ${RIGHT * 100}% of perfect or better on temperature and rain, poor is under ${WRONG * 100}%. Those cut-offs are our own judgement. Weather is modelled for the area, not measured on the track. Finds show where you had luck, not how often you looked.`),
       lost
     ].filter(Boolean));
   }
   let toggle = null;
   if (past) {
-    toggle = el('button', { type: 'button', class: 'chip cc-toggle', 'aria-pressed': String(past.on), 'data-past-walks': '' }, 'Show my past walks');
+    toggle = el('button', { type: 'button', class: 'chip cc-toggle', 'aria-pressed': String(past.on), 'data-past-walks': '' }, 'Show my walks and finds');
     toggle.addEventListener('click', () => {
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
@@ -358,8 +378,13 @@ export function renderIntel(root, data, ctx = {}) {
   // Refresh from iNaturalist in the background; redraw if anything changed.
   const syncInat = (force = false) => refreshInatLife({ store, force }).then((c) => {
     if (c && JSON.stringify(inatLifeRows(c.observations, byTaxon)) !== JSON.stringify(inatRows.last)) draw();
+    if (!c) return;
+    globalThis.dispatchEvent?.(new Event('hf-finds')); // the Log's "To assign" list
+    fillFinds();
   });
   syncInat();
+  // The app is often left open for days: look for new sightings on coming back to it.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncInat(); });
   inatRows.last = inatRows();
   const lifeWhere = (l) => (l.firstFrom === 'inat' ? 'iNaturalist' : l.placeName || spotName(l.spotId));
   const lifeCounts = (l) => [l.walks ? `${l.walks} walk${l.walks === 1 ? '' : 's'}` : null, l.inat ? `${l.inat} iNaturalist observation${l.inat === 1 ? '' : 's'}` : null].filter(Boolean).join(', ');
@@ -533,6 +558,19 @@ export function renderIntel(root, data, ctx = {}) {
   }
   const para = (text) => (text ? el('p', {}, text) : null);
 
+  // His whole iNaturalist history, worked through in the background after each
+  // refresh. One run at a time: the chart waits for the one under way.
+  let filling = null;
+  function fillFinds() {
+    filling ??= fillFindWeather(cachedFindObs(store), { today: localDate(), store }).finally(() => { filling = null; });
+    return filling;
+  }
+  function myFinds() {
+    const paths = (id) => (ctx.routeFor?.(id)?.options || []).map((o) => o.path);
+    const walks = readLogs().map((log) => ({ log, loc: data.spots.find((s) => s.id === log.spotId)?.location || log.place || null, trails: paths(log.spotId) }));
+    return placedFinds({ speciesByTaxon: byTaxon, spots: data.spots.map((s) => ({ id: s.id, paths: paths(s.id) })), walks, store });
+  }
+
   // Past walks on the conditions chart. Off by default, and off again as soon
   // as another species or the list is opened.
   function pastWalks(sp) {
@@ -543,7 +581,10 @@ export function renderIntel(root, data, ctx = {}) {
       on: state.walksFor === sp.id,
       onToggle: (on) => { state.walksFor = on ? sp.id : null; },
       where: (log) => log.place?.name || spotName(log.spotId),
-      when: (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }),
+      spotName,
+      // The clock where the sighting was made, as iNaturalist wrote it.
+      clock: (at) => { const [h, m] = at.slice(11, 16).split(':'); return `${h % 12 || 12}:${m}${h < 12 ? 'am' : 'pm'}`; },
+      when: (d) => new Date(`${d.slice(0, 10)}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }),
       load: async (m) => {
         const logs = readLogs();
         const weather = await loadWalkWeather(logs, { locOf, usual, today: localDate(), store });
@@ -552,7 +593,9 @@ export function renderIntel(root, data, ctx = {}) {
           listedAt: (log) => Boolean(spotsFor.get(sp.id)?.has(log.spotId))
         });
         const noPlace = logs.filter((l) => !locOf(l)).length;
-        return { rows, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - rows.length } };
+        await fillFinds();
+        const all = addFinds(rows, myFinds(), { speciesId: sp.id, rainInput: m.rain.input, valueAt: m.at, fitOf });
+        return { rows: all.rows, finds: all.finds, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - rows.length, noTime: all.noTime, noWeather: all.noWeather } };
       }
     };
   }
@@ -647,6 +690,7 @@ export function renderIntel(root, data, ctx = {}) {
       sort.append(b);
     }
     const seen = entries.filter(([, l]) => l.seen).length;
+    const worked = findSummary(myFinds());
     const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
     const list = el('ul', { class: 'in-list in-lifelist' }, ...entries.map(([id, l]) => {
       const sp = byId.get(id);
@@ -671,8 +715,9 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
       el('div', { class: 'in-sort' }, sort),
       entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
+      worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Best conditions on each species.`) : null,
       el('p', { class: 'meta in-foot' }, getInatUser(store)
-        ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, refreshed twice a day. Only the species and date are used.`
+        ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, checked again every 6 hours when you open the app. Times and places stay on this phone. The weather lookup gets a place rounded to about 1 km.`
         : 'Add your iNaturalist username in Me (tap Edit) to include your iNaturalist observations.')
     ];
   }
