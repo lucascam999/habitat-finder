@@ -30,6 +30,13 @@ export function walkNote(s) {
   return a === b ? null : `${b > a ? 'up' : 'down'} from ${a}% from your walks`;
 }
 
+/** Why a road cruise moves a species' chance, in a few words. Null on a walk or when it does not. */
+export function driveNote(s) {
+  const r = s.cruise ?? 1;
+  if (r === 1) return null;
+  return r > 1 ? 'easier to find by road (estimate)' : 'harder to find from a car (estimate)';
+}
+
 /**
  * @param {object} score  scoreSpot() result.
  * @param {Map<string, object>} speciesById  species.json records.
@@ -52,6 +59,7 @@ export function spotView(score, speciesById, top = 5) {
     estimate: s.presenceBasis === 'habitat-estimate',
     raised: Boolean(s.raised),
     walks: walkNote(s),
+    drive: driveNote(s),
     threatened: Boolean(speciesById.get(s.speciesId)?.threatened),
     chance: s.today,
     best: s.bestDay,

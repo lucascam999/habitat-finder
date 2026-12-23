@@ -713,7 +713,45 @@
             }
           ]
         }
-      ]
+      ],
+      "cruise": {
+        "rate": 0.15,
+        "evidence": [
+          "survey-guidelines-frogs-2010-road"
+        ],
+        "judgementCall": true,
+        "why": "Most frogs are found by call, and small or tree-dwelling frogs are the ones road drives miss (national frog survey guidelines). On a drive you only really listen when stopped with the engine off, taken here as about 15% of the time.",
+        "species": [
+          {
+            "rate": 1,
+            "ids": [
+              "giant-burrowing-frog",
+              "ornate-burrowing-frog",
+              "eastern-banjo-frog",
+              "coastal-banjo-frog",
+              "great-barred-frog",
+              "giant-barred-frog",
+              "cane-toad"
+            ],
+            "why": "Big ground frogs that roam on wet nights: slow road drives are a recommended way to find the Giant Burrowing Frog, alongside searching on foot, so they are not marked down."
+          },
+          {
+            "rate": 0.3,
+            "ids": [
+              "striped-marsh-frog",
+              "spotted-marsh-frog",
+              "fletchers-frog",
+              "tusked-frog",
+              "lesueurs-stony-creek-frog",
+              "eastern-stony-creek-frog",
+              "broad-palmed-rocket-frog",
+              "wallum-rocket-frog",
+              "striped-rocket-frog"
+            ],
+            "why": "Medium ground frogs: some are seen crossing, but most are still found by call at water."
+          }
+        ]
+      }
     },
     {
       "id": "snakes",
@@ -1149,7 +1187,35 @@
             }
           ]
         }
-      ]
+      ],
+      "cruise": {
+        "rate": 1.5,
+        "evidence": [
+          "hartmann-2009-road-vs-foot"
+        ],
+        "judgementCall": true,
+        "why": "A car covers far more ground, and snakes show up on open road. In Brazilian forest, driving works out at about 3 times as many snakes an hour as searching on foot (our sum from the paper's per-km rate). Set well below that because it is another country and road-killed snakes may be in the count.",
+        "species": [
+          {
+            "rate": 1,
+            "ids": [
+              "brown-tree-snake",
+              "stephens-banded-snake",
+              "pale-headed-snake",
+              "blackish-blind-snake",
+              "dwarf-crowned-snake"
+            ],
+            "why": "Tree snakes and very small snakes gain less from a car: no lift."
+          },
+          {
+            "rate": 0.3,
+            "ids": [
+              "broad-headed-snake"
+            ],
+            "why": "Lives on rock ledges and in tree hollows, which a drive does not search."
+          }
+        ]
+      }
     },
     {
       "id": "geckos",
@@ -1598,7 +1664,23 @@
             }
           ]
         }
-      ]
+      ],
+      "cruise": {
+        "rate": 0.15,
+        "evidence": [],
+        "judgementCall": true,
+        "why": "Rock and bark geckos are found by torch on rock faces and trunks, which a car passes. Only short looks around car parks count. No study found that measures it.",
+        "species": [
+          {
+            "rate": 0.4,
+            "ids": [
+              "thick-tailed-gecko",
+              "eastern-stone-gecko"
+            ],
+            "why": "Ground geckos do cross roads, but are small and easy to miss from a car."
+          }
+        ]
+      }
     },
     {
       "id": "dusk",
@@ -1714,7 +1796,42 @@
           "evidence": [],
           "judgementCall": true
         }
-      ]
+      ],
+      "cruise": {
+        "rate": 0.2,
+        "evidence": [],
+        "judgementCall": true,
+        "why": "Small skinks and dragons are hard to see from a moving car. No study found that measures it.",
+        "species": [
+          {
+            "rate": 1,
+            "ids": [
+              "red-bellied-black-snake",
+              "eastern-brown-snake",
+              "tiger-snake",
+              "common-tree-snake",
+              "yellow-faced-whipsnake",
+              "highlands-copperhead",
+              "white-lipped-snake",
+              "mustard-bellied-snake",
+              "rough-scaled-snake",
+              "lace-monitor",
+              "heath-monitor",
+              "sand-monitor",
+              "water-dragon",
+              "eastern-bearded-dragon",
+              "eastern-blue-tongue",
+              "blotched-blue-tongue",
+              "land-mullet",
+              "common-scaly-foot",
+              "burtons-legless-lizard",
+              "eastern-snake-necked-turtle",
+              "eastern-short-necked-turtle"
+            ],
+            "why": "Big or long reptiles that bask on or cross roads: as easy to see from a slow car as on foot."
+          }
+        ]
+      }
     }
   ]
 }
