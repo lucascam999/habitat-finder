@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { sinceSunset, tagText, tap, microExport, microOf } from '../../src/microhabitat.js';
 import { heightText, terrain } from '../../src/terrain.js';
 import { creeksOf, distText, fireAt, lookupBox, samplePath } from '../../src/walk-place.js';
-import { onWalk, slimObs, walkSightings } from '../../src/inat-walks.js';
+import { onWalk, slimObs, walkOf, walkSightings } from '../../src/inat-walks.js';
 import { findPatterns, handover, walkRow } from '../../src/walk-patterns.js';
 import { toGpx, toSchemaRecord } from '../../src/log-core.js';
 import { forecastUrl } from '../../src/scoring/weather.js';
@@ -238,4 +238,34 @@ test('own iNaturalist sightings match by time and place, and only notable ones s
   assert.deepEqual(again.others.map((x) => x.id), [21, 23, 26]);
   assert.deepEqual(again.herps, []);
   assert.equal(slimObs({ id: 1, captive: true, taxon: {} }), null);
+});
+
+test('two walks the same night: GPS settles it, then the times, else it waits on both', () => {
+  // Made-up trails 2 km apart that meet at the south end.
+  const base = { date: '2026-12-01', found: [], targets: [], hours: 2 };
+  const west = { log: { ...base, id: 'west' }, loc: { lat: -33.70, lng: 151.15 }, trails: [[[-33.69, 151.15], [-33.71, 151.15], [-33.72, 151.16]]] };
+  const east = { log: { ...base, id: 'east' }, loc: { lat: -33.70, lng: 151.17 }, trails: [[[-33.69, 151.17], [-33.71, 151.17], [-33.72, 151.16]]] };
+  const o = (x) => ({ id: 1, at: '2026-12-01T21:00:00+11:00', lat: -33.70, lng: 151.1501, acc: 10, hidden: false, taxon: { id: 1, up: [3], common: 'Owl' }, ...x });
+  const both = [west, east];
+  assert.equal(walkOf(o(), both).id, 'west');
+  assert.equal(walkOf(o({ lng: 151.1698 }), both).id, 'east');
+  // Where the trails meet, or with a scrambled position, nobody can tell.
+  assert.deepEqual(walkOf(o({ lat: -33.7199, lng: 151.16 }), both).pending.sort(), ['east', 'west']);
+  assert.deepEqual(walkOf(o({ hidden: true }), both).pending.sort(), ['east', 'west']);
+  // Unless both walks have times and only one was under way.
+  const timed = [{ ...west, log: { ...west.log, startedAt: '2026-12-01T19:30:00+11:00', endedAt: '2026-12-01T20:40:00+11:00' } }, { ...east, log: { ...east.log, startedAt: '2026-12-01T20:50:00+11:00', endedAt: '2026-12-01T22:00:00+11:00' } }];
+  assert.equal(walkOf(o({ hidden: true }), timed).id, 'east');
+  // One walk that night, but well off its trails: ask rather than assume.
+  assert.deepEqual(walkOf(o({ lng: 151.17 }), [west]), { pending: ['west'] });
+  // His choice wins, and "neither" clears it. A deleted walk's choice is forgotten.
+  assert.equal(walkOf(o(), both, 'east').id, 'east');
+  assert.equal(walkOf(o(), both, 'none'), null);
+  assert.equal(walkOf(o(), both, 'gone').id, 'west');
+
+  const cache = { counts: {}, obs: [o({ lat: -33.7199, lng: 151.16 })] };
+  const list = [{ taxonId: 3, why: 'Night hunter' }];
+  const see = (w, walkOf = {}) => walkSightings(w.log, cache, { walks: both, walkOf, list });
+  for (const w of both) { assert.equal(see(w).others.length, 0); assert.equal(see(w).pending.length, 1); }
+  assert.equal(see(east, { 1: 'east' }).others.length, 1);
+  assert.deepEqual([see(west, { 1: 'east' }).others.length, see(west, { 1: 'east' }).pending.length], [0, 0]);
 });
