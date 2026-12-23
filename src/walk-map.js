@@ -1,0 +1,363 @@
+// The walk on the map (layout A, "map first", mockups/walk-tracking, 24 Dec
+// 2026): the live walk with a GPS dot, track, trail and stops, and the drawer
+// for marking where a walk went and dropping species pins. Both sit over the
+// app's own map, so habitat colours and the offline tiles come with it.
+import * as L from '../vendor/leaflet/leaflet.esm.js';
+import { simplify } from './recce-core.js';
+import { ROUTE_COLOURS, PICK_LABEL, defaultOption } from './spot-detail.js';
+import { covered, coveredKm, findPoints, gapCount, pathMetres, stopsReached, trackPieces } from './walk-core.js';
+import { metresBetween } from './log-core.js';
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v === true ? '' : v);
+  for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+const button = (text, attrs, fn) => { const b = el('button', { type: 'button', ...attrs }, text); b.addEventListener('click', fn); return b; };
+const LINE = { walk: 'var(--walk-line)', drive: 'var(--drive-line)' };
+const PIN = { frogs: 'F', snakes: 'S', geckos: 'G', dusk: 'D' };
+
+/** A tap that needs a second tap to go through, so a pocket cannot end a walk. */
+function twice(b, ask, fn) {
+  const was = b.textContent;
+  b.addEventListener('click', () => {
+    if (b.dataset.confirm) { fn(); return; }
+    b.dataset.confirm = '1';
+    b.textContent = ask;
+    setTimeout(() => { if (b.isConnected) { delete b.dataset.confirm; b.textContent = was; } }, 4000);
+  });
+  return b;
+}
+
+// Track points carry a time and a gap mark: Leaflet takes only the position.
+const pos = (path) => path.map((p) => [p[0], p[1]]);
+
+function line(layer, renderer, points, mode, { drawn = false } = {}) {
+  const path = pos(points);
+  L.polyline(path, { renderer, color: 'var(--route-case)', weight: 9, opacity: drawn ? 0.35 : 0.75, interactive: false, lineCap: 'round' }).addTo(layer);
+  // Drawn by hand is dashed: an estimate never looks like a GPS track.
+  L.polyline(path, { renderer, color: LINE[mode], weight: 5, dashArray: drawn ? '10 7' : null, lineCap: drawn ? 'butt' : 'round', interactive: false, className: `hf-${mode}${drawn ? ' drawn' : ''}` }).addTo(layer);
+}
+
+/** A find pin: solid for GPS, dashed for one placed by hand. */
+function findPin(f, group, name, opts = {}) {
+  const placed = f.via === 'placed';
+  return L.marker([f.lat, f.lng], {
+    title: `${name}, ${f.how}${placed ? ' (placed by hand)' : ''}`, keyboard: false, zIndexOffset: 600, ...opts,
+    icon: L.divIcon({ className: `hf-find${placed ? ' placed' : ''}`, html: `<span>${PIN[group] || '?'}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] })
+  });
+}
+
+/** Draw a walk's track, drawn route and finds into a layer. Returns its bounds, or null. */
+export function drawWalk(layer, log, { renderer, speciesById, finds = true, runs = covered(log) }) {
+  const all = [];
+  for (const r of runs) { line(layer, renderer, r.path, r.mode, { drawn: r.via === 'drawn' }); all.push(...r.path); }
+  // Where GPS dropped out: a thin dotted line, not counted as ground covered.
+  const pieces = trackPieces(log.track);
+  for (let i = 1; i < pieces.length; i++) {
+    L.polyline(pos([pieces[i - 1].at(-1), pieces[i][0]]), { renderer, color: LINE.walk, weight: 2, opacity: 0.8, dashArray: '2 7', interactive: false, className: 'hf-gap' }).addTo(layer);
+  }
+  if (finds) {
+    for (const f of findPoints(log)) {
+      const sp = speciesById.get(f.speciesId);
+      findPin(f, sp?.group, sp?.commonName ?? f.speciesId).bindTooltip(sp?.commonName ?? f.speciesId).addTo(layer);
+      all.push([f.lat, f.lng]);
+    }
+  }
+  return all.length ? L.latLngBounds(all.map((p) => [p[0], p[1]])) : null;
+}
+
+/** Small map for the night review. Call after the box is in the page. */
+export function miniMap(box, log, { route = null, speciesById, centre }) {
+  const map = L.map(box, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomSnap: 0.5 });
+  map.attributionControl.setPrefix(false);
+  const renderer = L.svg({ padding: 0.5 });
+  const layer = L.layerGroup();
+  const o = defaultOption(route);
+  if (o) L.polyline(o.path, { renderer, color: ROUTE_COLOURS[o.pick], weight: 3, opacity: 0.6, interactive: false }).addTo(layer);
+  let bounds = drawWalk(layer, log, { renderer, speciesById });
+  if (!bounds && o) bounds = L.latLngBounds(o.path);
+  if (bounds) map.fitBounds(bounds, { padding: [22, 22], maxZoom: 17 }); else map.setView(centre, 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  layer.addTo(map);
+  return map;
+}
+
+/**
+ * @param {object} o { getMap() -> mapCtl or null, routeFor(spotId), speciesById, onEnter(), onLeave() }
+ */
+export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {}, onLeave = () => {} }) {
+  let close = null;
+  let live = null;
+
+  /** Common frame: hide the app, show the site, float a top bar and a panel. */
+  function open(kind, { spot, place, title, label }) {
+    close?.();
+    const ctl = getMap();
+    if (!ctl) return null;
+    onEnter();
+    document.body.dataset.walk = kind;
+    const { map } = ctl;
+    const route = spot ? routeFor(spot.id) : null;
+    let option = defaultOption(route);
+    const show = (fit) => { if (spot) ctl.showSite(spot, route, option?.id, ROUTE_COLOURS, (id) => pick(id), fit); };
+    let onPick = () => {};
+    const pick = (id) => { option = route.options.find((x) => x.id === id) || option; show(false); onPick(); };
+    show(true);
+    if (!spot && place) map.setView([place.lat, place.lng], 16, { animate: false });
+    const layer = L.layerGroup().addTo(map);
+    const renderer = L.svg({ padding: 0.5 }).addTo(map);
+    const head = el('div', { class: 'wk-top' });
+    const panel = el('section', { class: 'wk-panel', 'aria-label': label });
+    document.body.append(head, panel);
+    map.invalidateSize();
+    // The part of the map left showing between the top bar and the panel.
+    const strip = () => {
+      const m = map.getContainer().getBoundingClientRect();
+      const top = head.getBoundingClientRect().bottom - m.top;
+      const bottom = panel.getBoundingClientRect().top - m.top;
+      return { top, bottom, mid: L.point(m.width / 2, (top + bottom) / 2), height: m.height };
+    };
+    const centreOn = (ll) => map.panBy(map.latLngToContainerPoint(ll).subtract(strip().mid), { animate: false });
+    const fit = (b) => { const s = strip(); map.fitBounds(b, { paddingTopLeft: [28, s.top + 20], paddingBottomRight: [28, s.height - s.bottom + 20], maxZoom: 17, animate: false }); };
+    const undo = [];
+    close = () => {
+      close = null;
+      live = null;
+      for (const f of undo) f();
+      layer.remove(); renderer.remove(); head.remove(); panel.remove();
+      delete document.body.dataset.walk;
+      if (spot) ctl.clearSite();
+      onLeave();
+    };
+    return { map, layer, renderer, head, panel, title, route, get option() { return option; }, set onPick(f) { onPick = f; }, centreOn, fit, onClose: (f) => undo.push(f) };
+  }
+
+  // ---- Live walk ----
+
+  /**
+   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], onGps(), onFinish(), onList() }
+   */
+  function openLive(w) {
+    const f = open('live', { spot: w.spot, title: w.title, label: 'Live walk' });
+    if (!f) return false;
+    const { map, layer, renderer, panel } = f;
+    let view = 'main';
+    let follow = true;
+    let zoomed = false;
+    const dot = L.layerGroup().addTo(map);
+    const onDrag = () => { follow = false; paint(); };
+    map.on('dragstart', onDrag);
+    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); });
+    const stops = () => (f.option?.stops || []).filter((s) => s.kind !== 'note');
+
+    function paint() {
+      const walk = w.walk();
+      if (!walk) return;
+      const st = w.tracker.state();
+      const fix = st.fix;
+      layer.clearLayers();
+      drawWalk(layer, { track: walk.track, found: w.found() }, { renderer, speciesById });
+      dot.clearLayers();
+      if (fix) {
+        L.circle([fix.lat, fix.lng], { renderer, radius: fix.accuracy, color: 'var(--walk-line)', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(dot);
+        L.marker([fix.lat, fix.lng], { keyboard: false, interactive: false, zIndexOffset: 900, icon: L.divIcon({ className: 'hf-me', html: `<i${fix.heading === null ? '' : ` class="go" style="transform:rotate(${Math.round(fix.heading)}deg)"`}></i>`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(dot);
+        if (follow) {
+          // Close enough to see the track underfoot, once; after that his own zoom stays.
+          if (!zoomed && map.getZoom() < 16.5) map.setZoom(17, { animate: false });
+          zoomed = true;
+          f.centreOn([fix.lat, fix.lng]);
+        }
+      }
+      const gaps = gapCount(walk.track);
+      const status = !w.tracker.available ? 'No GPS on this device'
+        : !walk.gps ? 'GPS paused'
+          : st.error || (fix ? `Tracking, good to ${Math.round(fix.accuracy)} m${gaps ? `, ${gaps} gap${gaps === 1 ? '' : 's'}` : ''}` : 'Waiting for GPS...');
+      f.head.replaceChildren(
+        button('\u2039', { class: 'wk-back', 'aria-label': 'Back to the log' }, () => { close(); w.onList(); }),
+        el('div', { class: 'wk-title' }, el('b', {}, f.title), el('small', { id: 'wk-gps', role: 'status' }, status)),
+        el('span', { class: 'lg-clock' }, el('i', { class: 'lg-dot', 'aria-hidden': 'true' }), w.elapsed()));
+      if (view !== 'main') return;
+      const km = coveredKm({ track: walk.track });
+      const runs = covered({ track: walk.track });
+      const todo = stopsReached(stops(), fix ? [...runs, { path: [[fix.lat, fix.lng]] }] : runs).missed;
+      const near = fix && todo.length ? todo.map((s) => ({ s, m: metresBetween([fix.lat, fix.lng], s.at) })).sort((a, b) => a.m - b.m)[0] : null;
+      const far = near && (near.m >= 1000 ? `${(near.m / 1000).toFixed(1)} km` : `${Math.round(near.m / 10) * 10} m`);
+      const stat = (v, label) => el('div', {}, el('b', {}, v), el('span', {}, label));
+      const n = w.found().length;
+      panel.replaceChildren(
+        el('div', { class: 'wk-side' },
+          fix && !follow ? button('Follow me', { class: 'chip' }, () => { follow = true; paint(); }) : null,
+          button('Whole route', { class: 'chip' }, () => { const b = f.option ? L.latLngBounds(f.option.path) : L.latLngBounds([]); for (const p of walk.track || []) b.extend([p[0], p[1]]); if (b.isValid()) { follow = false; f.fit(b); paint(); } })),
+        el('div', { class: 'wk-stats' }, stat(String(km.walk), 'km walked'), km.drive ? stat(String(km.drive), 'km driven') : null, stat(String(n), 'species'),
+          stops().length ? stat(near ? far : todo.length ? '?' : 'All', near ? `to stop ${near.s.n}` : todo.length ? 'to next stop' : 'stops done') : null),
+        button('Log a find', { class: 'btn pri', 'data-wk-find': '' }, () => go('finds')),
+        el('div', { class: 'wk-row' }, button('Photo or note', { class: 'btn' }, () => go('extras')),
+          w.tracker.available ? button(walk.gps ? 'Pause GPS' : 'Start GPS', { class: 'btn', 'data-wk-gps': '' }, () => { w.onGps(); paint(); }) : null,
+          twice(button('Finish', { class: 'btn', 'data-wk-finish': '' }, () => {}), 'Tap again', () => { close(); w.onFinish(); })),
+        el('p', { class: 'meta' }, walk.gps ? `${st.awake ? 'Screen kept on while this is open.' : 'Keep this page open and the screen on.'} GPS stops if you lock the phone or switch apps, and the gap is marked.` : 'Finds are only pinned to the map while GPS is on.'));
+    }
+    function go(v) { view = v; drawView(); }
+    function drawView() {
+      panel.classList.toggle('tall', view !== 'main');
+      if (view === 'main') { paint(); return; }
+      const top = panel.scrollTop;
+      panel.replaceChildren(
+        el('div', { class: 'wk-panel-head' }, el('b', {}, view === 'finds' ? 'What did you find?' : 'Photo or note'), button('Done', { class: 'btn pri', 'data-wk-done': '' }, () => go('main'))),
+        ...(view === 'finds' ? [el('p', { class: 'meta' }, w.tracker.here() ? 'Once for heard, twice for seen. Pinned where you are standing.' : 'Once for heard, twice for seen. No GPS fix, so it will not be pinned: you can place it later.'), ...w.finds()] : w.extras()));
+      panel.scrollTop = top;
+    }
+    drawView();
+    live = { update: () => paint(), redraw: () => { drawView(); paint(); } };
+    return true;
+  }
+
+  // ---- Route and pin drawer ----
+
+  /**
+   * @param {object} d { log, spot, title, onSave(drawn, pins), onCancel() }  pins: Map speciesId -> [[lat, lng, null, 'placed']]
+   */
+  function openDraw(d) {
+    const f = open('draw', { spot: d.spot, place: d.log.place, title: d.title, label: 'Draw where you went' });
+    if (!f) return false;
+    const { map, layer, renderer, panel } = f;
+    const box = map.getContainer();
+    const drawn = (d.log.drawn || []).map((r) => ({ mode: r.mode, path: r.path }));
+    const pins = new Map(d.log.found.map((x) => [x.speciesId, (x.pts || []).filter((p) => p[3] === 'placed')]));
+    const fixed = { ...d.log, drawn: [], found: d.log.found.map((x) => ({ ...x, pts: (x.pts || []).filter((p) => p[3] !== 'placed') })) };
+    const steps = []; // undo functions, newest last
+    let tool = drawn.length || d.log.track?.length > 1 ? 'move' : 'walk';
+    let species = d.log.found[0]?.speciesId ?? null;
+    let stroke = null;
+    const did = (undo) => { steps.push(undo); paint(); };
+
+    function paintMap() {
+      layer.clearLayers();
+      drawWalk(layer, { ...fixed, drawn }, { renderer, speciesById });
+      if (stroke?.path.length > 1) line(layer, renderer, stroke.path, tool, { drawn: true });
+      for (const [id, list] of pins) {
+        const sp = speciesById.get(id);
+        list.forEach((p, i) => {
+          const how = d.log.found.find((x) => x.speciesId === id)?.how;
+          const m = findPin({ lat: p[0], lng: p[1], how, via: 'placed' }, sp?.group, sp?.commonName ?? id, { draggable: true }).addTo(layer);
+          m.on('dragend', () => { const ll = m.getLatLng(); const was = list[i]; list[i] = [ll.lat, ll.lng, null, 'placed']; did(() => { list[i] = was; }); });
+          m.on('click', (e) => { L.DomEvent.stopPropagation(e); const was = [...list]; list.splice(i, 1); did(() => { list.splice(0, list.length, ...was); }); });
+        });
+      }
+    }
+    // One finger draws, two fingers still move and zoom the map.
+    const at = (e) => { const r = box.getBoundingClientRect(); const ll = map.containerPointToLatLng([e.clientX - r.left, e.clientY - r.top]); return [ll.lat, ll.lng]; };
+    const fingers = new Set();
+    const down = (e) => {
+      fingers.add(e.pointerId);
+      if (tool !== 'walk' && tool !== 'drive') return;
+      if (fingers.size > 1) { stroke = null; paintMap(); return; }
+      if (e.button || e.target.closest?.('.leaflet-control')) return;
+      stroke = { id: e.pointerId, path: [at(e)], x: e.clientX, y: e.clientY };
+    };
+    const move = (e) => {
+      if (stroke?.id !== e.pointerId || Math.hypot(e.clientX - stroke.x, e.clientY - stroke.y) < 5) return;
+      stroke.path.push(at(e)); stroke.x = e.clientX; stroke.y = e.clientY;
+      paintMap();
+    };
+    const up = (e) => {
+      fingers.delete(e.pointerId);
+      if (stroke?.id !== e.pointerId) return;
+      const { path } = stroke;
+      stroke = null;
+      if (e.type === 'pointercancel' || path.length < 2 || pathMetres(path) < 5) { paintMap(); return; }
+      const run = { mode: tool, path: simplify(path, 200).map(([a, b]) => [Math.round(a * 1e5) / 1e5, Math.round(b * 1e5) / 1e5]) };
+      drawn.push(run);
+      did(() => drawn.splice(drawn.indexOf(run), 1));
+    };
+    const tap = (e) => {
+      if (tool !== 'pins' || !species) return;
+      const list = pins.get(species);
+      const p = [Math.round(e.latlng.lat * 1e5) / 1e5, Math.round(e.latlng.lng * 1e5) / 1e5, null, 'placed'];
+      list.push(p);
+      did(() => list.splice(list.indexOf(p), 1));
+    };
+    box.addEventListener('pointerdown', down, true);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    map.on('click', tap);
+    const touch = box.style.touchAction;
+    box.style.touchAction = 'none';
+    map.doubleClickZoom.disable();
+    f.onClose(() => {
+      box.removeEventListener('pointerdown', down, true);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      map.off('click', tap);
+      map.dragging.enable(); map.doubleClickZoom.enable();
+      box.style.touchAction = touch;
+      delete box.dataset.tool;
+    });
+
+    const HELP = {
+      move: 'Slide and zoom the map. Pick a brush to draw.',
+      walk: 'Draw with one finger where you walked. Two fingers move the map.',
+      drive: 'Draw with one finger where you drove. Two fingers move the map.',
+      pins: 'Pick an animal, then tap the map where it was. Tap a pin to remove it, or drag it.'
+    };
+    function paint() {
+      if (tool === 'walk' || tool === 'drive') map.dragging.disable(); else map.dragging.enable();
+      box.dataset.tool = tool;
+      const cancel = steps.length ? twice(button('Close', { class: 'linkish', 'data-wk-close': '' }, () => {}), 'Discard?', () => { close(); d.onCancel?.(); })
+        : button('Close', { class: 'linkish', 'data-wk-close': '' }, () => { close(); d.onCancel?.(); });
+      f.head.replaceChildren(el('div', { class: 'wk-title' }, el('b', {}, 'Where you went'), el('small', {}, f.title)), cancel);
+      const tools = el('div', { class: 'wk-tools', role: 'group', 'aria-label': 'Tool' },
+        ...[['move', 'Move map'], ['walk', 'Walked'], ['drive', 'Drove'], ['pins', 'Animals']].map(([k, label]) => button(label, { 'data-tool': k, 'aria-pressed': String(k === tool) }, () => { tool = k; paint(); })));
+      const km = coveredKm({ track: fixed.track, drawn });
+      const o = f.option;
+      const mode = o?.mode === 'cruise' ? 'drive' : 'walk';
+      const rows = [tools, el('p', { class: 'meta', role: 'status' }, HELP[tool])];
+      if (tool === 'pins') {
+        const scroll = panel.querySelector('.wk-species')?.scrollLeft ?? 0;
+        const chips = el('div', { class: 'wk-species', role: 'group', 'aria-label': 'Animal to place' }, ...d.log.found.map((x) => {
+          const n = pins.get(x.speciesId).length + findPoints({ ...fixed, found: fixed.found.filter((y) => y.speciesId === x.speciesId) }).length;
+          return button(`${speciesById.get(x.speciesId)?.commonName ?? x.speciesId}${n ? ` (${n})` : ''}`, { class: 'chip', 'data-pin-species': x.speciesId, 'aria-pressed': String(x.speciesId === species) }, () => { species = x.speciesId; paint(); });
+        }));
+        rows.push(d.log.found.length ? chips : el('p', { class: 'meta' }, 'No animals on this walk yet. Add them with Edit, then come back to place them.'));
+        requestAnimationFrame(() => { chips.scrollLeft = scroll; });
+      } else if (o) {
+        rows.push(button(`Fill in the mapped route: ${PICK_LABEL[o.pick]}, ${o.label}`, { class: 'btn', 'data-wk-fill': '' }, () => {
+          const run = { mode, path: o.path.map((p) => [p[0], p[1]]) };
+          drawn.push(run);
+          did(() => drawn.splice(drawn.indexOf(run), 1));
+        }));
+      }
+      const undo = button('Undo', { class: 'btn', 'data-wk-undo': '' }, () => { steps.pop()?.(); paint(); });
+      undo.disabled = !steps.length;
+      const wipe = button('Clear drawing', { class: 'btn', 'data-wk-clear': '' }, () => { const was = drawn.splice(0); did(() => { drawn.push(...was); }); });
+      wipe.disabled = !drawn.length;
+      rows.push(el('div', { class: 'wk-row' }, undo, wipe, button('Save', { class: 'btn pri', 'data-wk-save': '' }, () => {
+        const out = [drawn, pins];
+        close();
+        d.onSave(...out);
+      })));
+      rows.push(el('p', { class: 'meta' }, `${[km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'Nothing drawn yet'}. Dashed lines and pins are your estimate. They stay on this phone.`));
+      panel.replaceChildren(...rows);
+      paintMap();
+    }
+    f.onPick = paint;
+    paint();
+    const seen = drawWalk(L.layerGroup(), { ...d.log }, { renderer, speciesById });
+    if (seen) f.fit(seen);
+    else if (f.option) f.fit(L.latLngBounds(f.option.path));
+    return true;
+  }
+
+  return {
+    openLive, openDraw,
+    close: () => close?.(),
+    isOpen: () => close !== null,
+    /** New GPS fix or clock tick. */
+    update: () => live?.update(),
+    /** Finds changed: redraw the panel as well. */
+    redraw: () => live?.redraw()
+  };
+}

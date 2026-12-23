@@ -4,6 +4,9 @@
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates } from './spot-filter.js';
+import { TILE_ZOOM, tilesFor } from './tiles.js';
+
+export { tilesFor };
 
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
 export const ZONE_MIN_ZOOM = 13;
@@ -11,8 +14,6 @@ export const ZONE_MIN_ZOOM = 13;
 // The research file (data/habitat-zones.json) ties upland heath swamps and soaks
 // to Giant Burrowing Frog breeding seeps. Outlined from zoom 13.
 export const SWAMP_COMMUNITY = /upland swamp|heath swamps|cliff-face soak|seepage|button grass/i;
-// Zone tiles are cut on the standard web map grid at this zoom.
-const TILE_ZOOM = 12;
 
 export const ZONES = {
   'wet-forest-gully': 'Wet forest / gully',
@@ -103,21 +104,6 @@ function fetchEarly(url) {
   const p = early.get(url);
   early.delete(url);
   return p || fetchJson(url);
-}
-
-// Keys of the zone tiles that cover a bounding box.
-export function tilesFor(bounds, z = TILE_ZOOM) {
-  const n = 2 ** z;
-  const x = (lng) => Math.floor(((lng + 180) / 360) * n);
-  const y = (lat) => {
-    const r = (lat * Math.PI) / 180;
-    return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n);
-  };
-  const keys = [];
-  for (let tx = x(bounds.west); tx <= x(bounds.east); tx++) {
-    for (let ty = y(bounds.north); ty <= y(bounds.south); ty++) keys.push(`${tx}_${ty}`);
-  }
-  return keys;
 }
 
 /**
@@ -273,6 +259,7 @@ export function mountMap(el, options = {}) {
   }
 
   zones.on('click', async (e) => {
+    if (el.dataset.tool) return; // the route drawer wants the tap (walk-map.js)
     L.DomEvent.stopPropagation(e);
     if (!insideRadius(e.latlng)) {
       select(null);
@@ -371,7 +358,7 @@ export function mountMap(el, options = {}) {
       radius: 5, color: ink.unverified, weight: 1.5, dashArray: '2 2', fillOpacity: 0.1
     });
     dot.bindTooltip(`Unverified: ${c.name}`, { direction: 'top', className: 'hf-unverified-tip' });
-    dot.on('click', (e) => { L.DomEvent.stopPropagation(e); dot.openTooltip(); });
+    dot.on('click', (e) => { if (el.dataset.tool) return; L.DomEvent.stopPropagation(e); dot.openTooltip(); });
     unverifiedLayer.addLayer(dot);
   }
   el.dataset.unverifiedCount = String(unverified.length);

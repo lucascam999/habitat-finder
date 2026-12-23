@@ -7,7 +7,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { watchTheme } from './theme.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
-import { LOGS_KEY, readStore } from './log-core.js';
+import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { repoWalksFor } from './inat-life.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -21,6 +21,7 @@ import { createRecce } from './recce-ui.js';
 import { cruiseCard, showLoop } from './cruise-ui.js';
 import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
+import { createWalkMap } from './walk-map.js';
 import { renderIntel } from './intel.js';
 import { renderMe } from './me.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
@@ -574,6 +575,8 @@ async function drawPlanner() {
 let appData = null;
 let openSpotId = null;
 let recce = null;
+// Live walk and route drawer, over the same map (src/walk-map.js).
+let walkMap = null;
 let spotReturnTab = 'tonight';
 const spotRoutes = new Map();
 
@@ -1320,7 +1323,10 @@ const RENDERERS = {
   // life list and the iNaturalist username.
   me(root, data) {
     meApi = renderMe(root, data, {
-      renderWalks: (box) => { logApi = renderLog(box, data, { getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id }); },
+      renderWalks: (box) => { logApi = renderLog(box, data, {
+        getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
+        getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null
+      }); },
       getScorer: () => scorer,
       kmTo,
       getTargets: () => starred,
@@ -1388,6 +1394,12 @@ async function start() {
 
   appData = data;
   for (const r of data.routes || []) spotRoutes.set(r.id, withWalkStops(r, data.spots.find((s) => s.id === r.id), data.spots));
+  walkMap = createWalkMap({
+    getMap: () => mapCtl,
+    routeFor: (id) => spotRoutes.get(id) || null,
+    speciesById: new Map(data.species.map((s) => [s.id, s])),
+    onEnter: () => { recce?.clear(); if (document.body.dataset.view !== 'me') showTab('me'); }
+  });
   recce = createRecce({
     live: data.recce || [],
     species: data.species,
@@ -1415,8 +1427,9 @@ async function start() {
       filter: currentFilter,
       unverified: data.candidates || [],
       scorer,
-      onSpotTap: (spot) => openSpot(spot.id),
+      onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
       onZoneTap: (info) => {
+        if (walkMap?.isOpen()) return;
         if (document.body.dataset.view === 'spot') { zoneToast(info); return; }
         if (info && document.body.dataset.view !== 'map') showTab('map');
         if (info) setSheet('half');
@@ -1451,6 +1464,11 @@ async function start() {
   }
   const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
   if (deep) openSpot(deep[1]);
+  // A reload in the middle of a walk goes straight back to the live map.
+  // It must never stop the app from starting.
+  if (mapCtl && readStore(localStorage, ACTIVE_KEY, null)) {
+    try { meApi?.showPane('walks'); logApi?.resume(); } catch (err) { console.warn('[habitat-finder] could not reopen the walk', err); walkMap?.close(); }
+  }
   document.body.dataset.ready = 'true';
 }
 

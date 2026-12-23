@@ -35,6 +35,9 @@
             "lng": { "type": "number", "minimum": 112, "maximum": 154 }
           }
         },
+        "startTime": { "description": "Local start time, HH:MM. Before 05:00 is after midnight on the night of date.", "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "endTime": { "description": "Local finish time, HH:MM.", "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "habitatMix": { "description": "Percent of the ground covered in each habitat zone (none is unmapped or cleared). From GPS, or drawn by hand and so an estimate.", "type": "object", "additionalProperties": false, "properties": { "wet-forest-gully": { "type": "number", "minimum": 0, "maximum": 100 }, "woodland-ridge": { "type": "number", "minimum": 0, "maximum": 100 }, "heath-rock": { "type": "number", "minimum": 0, "maximum": 100 }, "wetland-creek": { "type": "number", "minimum": 0, "maximum": 100 }, "none": { "type": "number", "minimum": 0, "maximum": 100 } } },
         "hours": { "type": "number", "minimum": 0.1, "maximum": 12 },
         "method": { "enum": ["walk", "cruise"] },
         "found": {
@@ -46,7 +49,10 @@
             "properties": {
               "speciesId": { "$ref": "#/$defs/id" },
               "how": { "enum": ["seen", "heard"] },
-              "count": { "type": "integer", "minimum": 1 }
+              "count": { "type": "integer", "minimum": 1 },
+              "habitat": { "description": "Mapped habitat zone where it was found. Never coordinates.", "enum": ["wet-forest-gully", "woodland-ridge", "heath-rock", "wetland-creek"] },
+              "creekM": { "description": "Rough metres to the nearest mapped creek (400 means 400 or more). Left out for threatened species.", "type": "integer", "minimum": 0, "maximum": 400 },
+              "roadM": { "description": "Rough metres to the nearest road, as creekM.", "type": "integer", "minimum": 0, "maximum": 400 }
             }
           }
         },
