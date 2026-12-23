@@ -38,7 +38,8 @@ export function metricValue(row, metric, siteFor) {
  * days ahead rest on forecasts that often change.
  */
 export function withoutVeto(score) {
-  if (!score.vetoes?.length) return score;
+  const hit = score.vetoes?.length || Object.values(score.groups).some((g) => g.conditions?.vetoes?.length);
+  if (!hit) return score;
   const groups = {};
   for (const [id, g] of Object.entries(score.groups)) {
     const species = g.species.map((s) => ({ ...s, today: findChance(s.presence, s.p2, s.season * s.weather, score.hours) }));
@@ -46,6 +47,20 @@ export function withoutVeto(score) {
   }
   const night = ['frogs', 'snakes', 'geckos'].filter((id) => groups[id]).flatMap((id) => groups[id].species);
   return { ...score, groups, vetoes: [], today: anyOf(night.map((s) => s.today)), expected: night.reduce((a, s) => a + s.today, 0) };
+}
+
+/** The safety limits that zero what is being chased: a group, a species, or (neither) the night. */
+export function vetoesFor(score, { group, speciesId } = {}) {
+  if (speciesId) return Object.values(score.groups).filter((g) => g.species.some((s) => s.speciesId === speciesId)).flatMap((g) => g.conditions?.vetoes ?? []);
+  return (group ? score.groups[group]?.conditions?.vetoes : score.vetoes) ?? [];
+}
+
+/** A tripped safety limit in a few words, with the forecast figure. */
+export function vetoText(v) {
+  if (/gust/i.test(v.id) && Number.isFinite(v.value)) return `gusts to ${Math.round(v.value)} km/h`;
+  if (/storm/i.test(v.id)) return 'thunderstorms forecast';
+  if (/flood/i.test(v.id) && Number.isFinite(v.value)) return `${Math.round(v.value)} mm of rain in an hour`;
+  return v.label.toLowerCase();
 }
 
 /**

@@ -510,3 +510,20 @@ test("Lucas's walks are a light input: a few walks move a rate well under two-fo
   assert.equal(run(four).presence, run(null).presence, 'presence is never lowered by a walk');
   assert.ok(run(four).today < run(null).today, 'only the find rate moves');
 });
+
+test('rough weather box: gust range, storm and rain hours, read for the hour they fall', async () => {
+  const { windowHours, roughLines } = await import('../../src/scoring/weather.js');
+  const time = Array.from({ length: 24 }, (_, h) => `2026-12-24T${String(h).padStart(2, '0')}:00`);
+  const om = (gust, code, rain) => ({
+    hourly: { time, wind_gusts_10m: time.map((_, h) => (h === 22 ? gust : 20)), precipitation: time.map((_, h) => (h === 21 ? rain : 0)), weather_code: time.map((_, h) => (h === 20 ? code : 1)) },
+    daily: { time: ['2026-12-24'], sunset: ['2026-12-24T20:06'] }
+  });
+  const hours = (o) => windowHours(o, '2026-12-24', { start: '20:00', end: '23:00' });
+  assert.deepEqual(roughLines([hours(om(43, 1, 0)), hours(om(68, 95, 4))], 40), [
+    "Wind: gusts of 43 to 68 km/h, strongest 9pm to 10pm. The app's safety limit is 40.",
+    'Storms: thunderstorms forecast 8pm to 9pm.',
+    'Rain: up to 4 mm an hour, 8pm to 9pm.'
+  ]);
+  assert.deepEqual(roughLines([hours(om(20, 1, 0))], 40).at(-1), 'Rain: little or none.');
+  assert.deepEqual(roughLines([], 40), []);
+});
