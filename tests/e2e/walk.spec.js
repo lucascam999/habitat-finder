@@ -164,6 +164,13 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   await page.locator('[data-rv="weather"] summary').click();
   await expect(page.locator('[data-rv="weather"] table')).toBeVisible();
 
+  // Each listed species' ideal weather against the night, with its chart on tap.
+  const fit = page.locator('[data-rv="fit"]');
+  await expect(fit).toContainText('You had');
+  await expect(fit.locator('details.wf-row').first()).toContainText(/seen|heard|target/);
+  await fit.locator('details.wf-row summary').first().click();
+  await expect(fit.locator('.cc-key').first()).toContainText('This walk:');
+
   // The calibration export never carries a position or a drawn line.
   await page.getByRole('button', { name: 'Back to the log' }).click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export for calibration' }).click()]);

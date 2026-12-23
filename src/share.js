@@ -77,7 +77,8 @@ function wrap(ctx, text, maxW) {
 /** Draw the card. Resolves to a PNG Blob. */
 export async function cardImage(c) {
   const C = cardColours();
-  try { await document.fonts?.load('600 40px "Space Grotesk"'); } catch { /* system font */ }
+  // A slow font never holds up the share sheet: the system font will do.
+  try { await Promise.race([document.fonts?.load('600 40px "Space Grotesk"'), new Promise((r) => setTimeout(r, 1500))]); } catch { /* system font */ }
   const W = 1080;
   const H = 1350;
   const cv = document.createElement('canvas');

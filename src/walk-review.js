@@ -83,7 +83,7 @@ function findItem(m, { name, open, onOpen, onTags, onAt, log }) {
 /**
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
  *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
- *   loc {lat, lng}, openFinds Set, sightings, onPick(obsId, pick), onAddFind(row), onTags(speciesId, tags) }
+ *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsId, pick), onAddFind(row), onTags(speciesId, tags) }
  */
 export function reviewNodes(o) {
   const { log, spot, route, name, speciesById } = o;
@@ -166,6 +166,8 @@ export function reviewNodes(o) {
   } else if (o.busy || log.weather || log.weatherNote) {
     out.push(card('weather', 'Weather', el('p', { class: 'meta' }, o.busy ? 'Getting the weather for that night...' : o.weatherText || 'Add start and finish times for the hourly weather.')));
   }
+
+  if (o.fit) out.push(card('fit', 'How close to ideal weather', ...o.fit));
 
   // ---- Where the finds were ----
   const place = log.where;

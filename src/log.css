@@ -241,3 +241,22 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .rv-other { flex: 1; min-width: 0; }
 .rv-other a { color: var(--text); font-weight: 600; }
 .rv-others button, .rv-herps button { min-height: 40px; font: inherit; font-size: 0.82rem; cursor: pointer; flex: none; }
+
+/* Night review: each species' ideal weather against the night (24 Dec 2026). */
+.wf-row, .wf-row > summary { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 2.9rem) 2.5rem; gap: 4px; align-items: center; }
+details.wf-row { display: block; border-bottom: 1px solid var(--line); }
+details.wf-row > summary { cursor: pointer; min-height: 48px; list-style: none; padding: 4px 0; }
+details.wf-row > summary::-webkit-details-marker { display: none; }
+.wf-head { font-size: 0.7rem; color: var(--muted); }
+.wf-now { background: var(--panel-2); border-radius: 10px; margin: 6px -6px 4px; padding: 8px 6px; }
+.wf-name { font-size: 0.82rem; line-height: 1.2; }
+.wf-name b { font-weight: 600; }
+.wf-name small { display: block; font-size: 0.7rem; color: var(--muted); }
+.wf-cell { text-align: center; font-size: 0.76rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wf-head .wf-cell { font-size: 0.7rem; }
+.wf-now .wf-cell { font-weight: 700; }
+.wf-cell small { font-size: 0.62rem; color: var(--muted); margin-left: 2px; }
+.wf-cell i { display: block; height: 5px; border-radius: 3px; margin-top: 3px; }
+.wf-fit { text-align: right; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wf-head .wf-fit { font-size: 0.7rem; font-weight: 400; }
+.wf-more { padding: 4px 0 12px; }

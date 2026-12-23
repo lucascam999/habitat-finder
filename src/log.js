@@ -20,6 +20,9 @@ import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
+import { conditionsChart } from './intel.js';
+import { walkInputs } from './walk-conditions.js';
+import { fitNodes, nightFit } from './walk-fit.js';
 import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
@@ -299,7 +302,7 @@ export function renderLog(root, data, ctx = {}) {
   function staleParts(log) {
     const timed = Boolean(log.startedAt && log.endedAt);
     const weather = !log.weatherAt && !(log.weatherNote && !timed)
-      ? true : Boolean(log.weatherAt) && log.weatherSettled === false && Date.now() > settledBy(log);
+      ? true : Boolean(log.weatherAt) && (!log.nightWx || (log.weatherSettled === false && Date.now() > settledBy(log)));
     return {
       weather,
       score: spots.has(log.spotId) && Boolean(getScorer()) && (!log.after || weather),
@@ -331,6 +334,7 @@ export function renderLog(root, data, ctx = {}) {
           const windows = timed ? walkWindows(log.date, log.startedAt, log.endedAt, sunsetMinutes(om, log.date)) : null;
           const frogs = (data['scoring-model'] || []).find((g) => g.id === 'frogs')?.window || { start: '20:00', end: '23:00' };
           patch.weather = (windows && windowInputs(om, log.date, windows.night || windows.dusk, loc)) || nightInputs(om, log.date, frogs, loc);
+          patch.nightWx = walkInputs(om, log, loc, { night: frogs, dusk: groupModels.get('dusk')?.window ?? { start: 'sunset-60', end: 'sunset+30' } });
           patch.weatherAt = nowTime();
           patch.weatherFrom = url.includes('archive-api') ? 'archive' : 'forecast';
           patch.weatherSettled = Date.now() > settledBy(log);
@@ -408,7 +412,7 @@ export function renderLog(root, data, ctx = {}) {
     const moved = next.spotId !== base.spotId || next.date !== base.date;
     // A different night or place makes the old scores and predictions wrong.
     if (moved) { for (const k of ['before', 'targets', 'oldScore', 'weatherNote', 'where']) delete next[k]; next.targets = []; next.modelVersion = 'pending'; }
-    if (moved || next.startedAt !== base.startedAt || next.endedAt !== base.endedAt) for (const k of ['weather', 'weatherAt', 'weatherTried', 'weatherSettled', 'hourly', 'after']) delete next[k];
+    if (moved || next.startedAt !== base.startedAt || next.endedAt !== base.endedAt) for (const k of ['nightWx', 'weather', 'weatherAt', 'weatherTried', 'weatherSettled', 'hourly', 'after']) delete next[k];
     if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
     if (notes) next.notes = notes; else delete next.notes;
     if (i >= 0) logs[i] = next; else logs.push(next);
@@ -590,6 +594,16 @@ export function renderLog(root, data, ctx = {}) {
     asked = true;
     refreshWalkObs(allLogs(), { store: storage, home: { lat: HOME[0], lng: HOME[1] }, force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
+  // Every species listed at the spot, or found, against the weather he had.
+  const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
+  function fitFor(log, spot) {
+    if (!log.nightWx) return null;
+    const listed = Object.keys((log.after?.own ?? log.after?.standard)?.species || {});
+    const ids = [...listed, ...(spot?.zones || []).flatMap((z) => z.targets.map((t) => t.speciesId)), ...log.found.map((f) => f.speciesId)];
+    const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()) });
+    if (!fit.rows.length) return null;
+    return fitNodes(fit, { name: speciesName, chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
+  }
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
   function reviewView(log) {
@@ -598,6 +612,7 @@ export function renderLog(root, data, ctx = {}) {
     return [
       flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
       ...reviewNodes({
+        fit: fitFor(log, spot),
         log, spot, route, name: speciesName, speciesById: species, profiles, targets: targets(), busy,
         title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
         onBack: () => { view = 'home'; flashMsg = null; draw({ top: true }); },
@@ -607,7 +622,7 @@ export function renderLog(root, data, ctx = {}) {
           const t = walkTimes(log.date, start, end);
           if (t.error) return t.error;
           if (!t.startedAt) return 'Add a start and a finish time.';
-          patchWalk(log.id, { ...t, weather: undefined, weatherAt: undefined, hourly: undefined, after: undefined });
+          patchWalk(log.id, { ...t, weather: undefined, nightWx: undefined, weatherAt: undefined, hourly: undefined, after: undefined });
           flashMsg = null;
           draw();
           refreshReview(log.id);
