@@ -613,6 +613,11 @@ export function mountMap(el, options = {}) {
       if (on) bounds.extend(line.getBounds());
       if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
     }
+    // Access leg: from the car to where the walk starts (a gate), not part of the walk.
+    if (sel?.accessLeg) {
+      site.addLayer(L.polyline(sel.accessLeg.path, { renderer: siteRenderer, color: 'var(--route-case)', weight: 6, opacity: 0.5, interactive: false }));
+      site.addLayer(L.polyline(sel.accessLeg.path, { renderer: siteRenderer, color: '#f4f1e8', weight: 3, opacity: 0.95, dashArray: '1 8', lineCap: 'round', interactive: false, className: 'hf-access' }));
+    }
     for (const st of sel?.stops || []) {
       const pin = L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false, riseOnHover: true });
       pin.on('click', (e) => { L.DomEvent.stopPropagation(e); focusStop(st.n, false); onStopTap(st.n); });

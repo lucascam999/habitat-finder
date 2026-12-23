@@ -1216,15 +1216,11 @@
      "mode": "walk",
      "pick": "main",
      "roadWalk": true,
-     "summary": "West Head Rd from Duckholes 5 km north through the heath, back the same way.",
+     "summary": "West Head Rd from the gate 5 km north through the heath, back the same way. Only the stretch behind the locked gate.",
      "waypoints": [
       [
-       151.2538,
-       -33.66334
-      ],
-      [
-       151.2591,
-       -33.65372
+       151.25935,
+       -33.65363
       ],
       [
        151.26186,
@@ -1251,22 +1247,24 @@
        "habitat": "heath-rock",
        "text": "Turn back here, or carry on toward the Head on a good night."
       }
-     ]
+     ],
+     "parking": {
+      "name": "Centre Trail pull-off, Liberator General San Martin Dr",
+      "lat": -33.65234,
+      "lng": 151.25568
+     },
+     "accessLeg": true
     },
     {
      "id": "road",
      "label": "Up West Head Rd",
      "mode": "walk",
      "pick": "short",
-     "summary": "From Duckholes up West Head Rd into the sandstone heath, after the gate locks, back the same way.",
+     "summary": "From the gate up West Head Rd into the sandstone heath, back the same way. Only the stretch behind the locked gate.",
      "waypoints": [
       [
-       151.2538,
-       -33.66334
-      ],
-      [
-       151.2591,
-       -33.65372
+       151.25935,
+       -33.65363
       ],
       [
        151.26186,
@@ -1282,7 +1280,13 @@
        "text": "Turn back here and walk the heath stretch again on the way down."
       }
      ],
-     "roadWalk": true
+     "roadWalk": true,
+     "parking": {
+      "name": "Centre Trail pull-off, Liberator General San Martin Dr",
+      "lat": -33.65234,
+      "lng": 151.25568
+     },
+     "accessLeg": true
     },
     {
      "id": "willunga",
@@ -1290,15 +1294,11 @@
      "mode": "walk",
      "pick": "long",
      "roadWalk": true,
-     "summary": "The long walk: West Head Rd from Duckholes to the Willunga Trig track, back the same way.",
+     "summary": "The long walk: West Head Rd from the gate to the Willunga Trig track, back the same way.",
      "waypoints": [
       [
-       151.2538,
-       -33.66334
-      ],
-      [
-       151.2591,
-       -33.65372
+       151.25935,
+       -33.65363
       ],
       [
        151.26186,
@@ -1320,7 +1320,13 @@
        151.26418,
        -33.61868
       ]
-     ]
+     ],
+     "parking": {
+      "name": "Centre Trail pull-off, Liberator General San Martin Dr",
+      "lat": -33.65234,
+      "lng": 151.25568
+     },
+     "accessLeg": true
     }
    ]
   },
@@ -1909,7 +1915,8 @@
        151.2728,
        -33.71117
       ]
-     ]
+     ],
+     "openRoadOk": "The only way from Tumburra St to the trail is across Mona Vale Rd (about 100 m beside it to the crossing point); the spot's howTo says to cross only at a safe point."
     }
    ]
   },
@@ -2162,6 +2169,26 @@
     }
    ],
    "confirmedBy": "Lucas, first-hand (23 Dec 2026): a decent, safe pull-off"
+  }
+ ],
+ "closedAtNight": [
+  {
+   "road": "WEST HEAD",
+   "gate": [
+    151.25935,
+    -33.65363
+   ],
+   "beyond": [
+    151.26186,
+    -33.64326
+   ],
+   "bbox": [
+    151.24,
+    -33.67,
+    151.31,
+    -33.57
+   ],
+   "note": "West Head Rd past the gate just beyond the Liberator General San Martin Dr junction (gate from OpenStreetMap; Lucas confirmed the pull-off beside it, 23 Dec). Shut to cars 8:30pm to 6am in daylight saving, 6pm to 6am otherwise."
   }
  ]
 }

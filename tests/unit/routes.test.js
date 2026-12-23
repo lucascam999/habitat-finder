@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, gateClock, sydneyDst } from '../../src/spot-detail.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock, sydneyDst } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -24,8 +24,13 @@ test('walking routes start near their parking and stay near their spot', () => {
   for (const r of data.routes) {
     const spot = spots.get(r.id);
     for (const o of r.options) {
-      const [lat, lng] = o.path[0];
+      // A walk that starts at a gate is reached by its access leg, which starts at the parking.
+      const [lat, lng] = o.accessLeg ? o.accessLeg.path[0] : o.path[0];
       const park = o.parking || spot.parking;
+      if (o.accessLeg) {
+        const [elat, elng] = o.accessLeg.path[o.accessLeg.path.length - 1];
+        assert.ok(kmBetween({ lat: elat, lng: elng }, { lat: o.path[0][0], lng: o.path[0][1] }) < 0.1, `${r.id}/${o.id}: access leg does not reach the walk`);
+      }
       if (o.mode === 'walk') assert.ok(kmBetween({ lat, lng }, park) < 0.3, `${r.id}/${o.id} starts ${kmBetween({ lat, lng }, park).toFixed(2)} km from parking`);
       for (const [plat, plng] of o.path) {
         assert.ok(kmBetween({ lat: plat, lng: plng }, spot.location) < 12, `${r.id}/${o.id} wanders off`);
@@ -202,5 +207,24 @@ test('every spot whose parking is described as inside a gate carries the insideG
       assert.equal(s.parking.insideGate, true, `${s.id}: parking.insideGate missing`);
       assert.ok(outsideParking(s, spots), `${s.id}: no parking outside the gate in the data`);
     }
+  }
+});
+
+test('access leg line names the open road and says it is not part of the walk', () => {
+  const t = accessLegLine({ lengthKm: 0.41, openRoadM: 360, roads: ['General San Martin Drive'], path: [[1, 2]] }, { name: 'Pull-off' });
+  assert.match(t, /0\.41 km from Pull-off/);
+  assert.match(t, /not part of the walk/);
+  assert.match(t, /360 m of it is on General San Martin Drive, open to traffic/);
+  assert.equal(accessLegLine(null), '');
+});
+
+test('no walk follows a road open to night traffic: only the West Head Rd stretch behind the gate', () => {
+  const r = data.routes.find((x) => x.id === 'west-head-rd-night-walk');
+  assert.ok(r, 'night walk has routes');
+  for (const o of r.options) {
+    // Every walk starts at the gate (north of the Liberator General San Martin Dr junction), never at Duckholes.
+    assert.ok(o.path[0][0] > -33.655, `${o.id} starts on the open road below the gate`);
+    for (const st of o.stops || []) assert.ok(st.at[0] > -33.655, `${o.id} stop ${st.n} is on the open road`);
+    assert.ok(o.accessLeg && o.accessLeg.openRoadM > 0, `${o.id} access leg must carry its open-road metres`);
   }
 });

@@ -160,6 +160,14 @@ export function stopSummary(stops) {
   return Object.keys(STOP_COUNT).filter((k) => n.has(k)).map((k) => `${n.get(k)} ${STOP_COUNT[k][n.get(k) === 1 ? 0 : 1]}`).join(', ');
 }
 
+/** One line on getting from the car to where the walk starts, and how much of it is on open road. */
+export function accessLegLine(leg, parking) {
+  if (!leg) return '';
+  const where = parking?.name ? ` from ${parking.name}` : '';
+  const road = leg.openRoadM ? ` ${leg.openRoadM} m of it is on ${leg.roads.length ? leg.roads.join(' and ') : 'a road'}, open to traffic: hi-vis, headlamp, face oncoming cars, step right off for every car.` : '';
+  return `Getting to the start: ${leg.lengthKm} km${where} along the dotted line. This is not part of the walk.${road}`;
+}
+
 export function stopKindLabel(kind) {
   return STOP_KIND[kind] || 'Stop';
 }
@@ -331,7 +339,7 @@ function gateBackup(ctx) {
 export function outsideParking(spot, spots = [], route = null) {
   if (!spot.parking?.insideGate) return null;
   // Built route: the real walk along mapped tracks and roads (the dotted line on the map).
-  if (route?.afterGate) return { parking: route.afterGate.parking, km: route.afterGate.lengthKm, walked: true, unconfirmed: !!route.afterGate.parking.unconfirmed, note: route.afterGate.parking.note };
+  if (route?.afterGate) return { parking: route.afterGate.parking, km: route.afterGate.lengthKm, walked: true, openRoadM: route.afterGate.openRoadM || 0, unconfirmed: !!route.afterGate.parking.unconfirmed, note: route.afterGate.parking.note };
   let best = null;
   for (const s of spots) {
     if (s.accessId !== spot.accessId || s.parking.insideGate || s.openHoursOnly) continue;
@@ -368,7 +376,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
           : `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
@@ -464,6 +472,7 @@ export function renderSpotDetail(root, ctx) {
     const stats = el('div', { class: 'sd-stats' });
     for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
     parts.push(el('p', { class: 'sd-summary' }, o.summary), stats);
+    if (o.accessLeg) parts.push(el('div', { class: `gate-warn note sd-access${o.accessLeg.openRoadM ? ' road' : ''}`, role: 'note', 'data-access-leg': '' }, accessLegLine(o.accessLeg, o.parking)));
     if (o.parking) {
       parts.push(el('div', { class: 'card sd-note' }, `Starts from ${o.parking.name}, not the main spot parking.`));
     }

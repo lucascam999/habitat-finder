@@ -205,6 +205,41 @@
             "type": "string"
           },
           "description": "National parks the route passes through, checked against their night access records."
+        },
+        "accessLeg": {
+          "type": "object",
+          "required": [
+            "lengthKm",
+            "openRoadM",
+            "roads",
+            "path"
+          ],
+          "additionalProperties": false,
+          "description": "Walk from the option's parking to where the herping walk starts (a gate). Not part of the walk: drawn dotted, with its metres on roads open to night traffic.",
+          "properties": {
+            "lengthKm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "openRoadM": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "roads": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "path": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/latlng"
+              }
+            }
+          }
         }
       }
     },
@@ -292,6 +327,11 @@
             },
             "sources": {
               "$ref": "#/$defs/sources"
+            },
+            "openRoadM": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Metres of the walk in on roads open to traffic at night."
             }
           }
         }

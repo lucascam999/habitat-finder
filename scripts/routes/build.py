@@ -21,7 +21,7 @@ Requires shapely 2.
 import heapq, json, math, os, sys, time, urllib.parse, urllib.request
 from datetime import date
 from shapely.geometry import LineString, Point, shape
-from shapely.ops import unary_union, substring
+from shapely.ops import unary_union, substring, linemerge
 from shapely.strtree import STRtree
 
 RECIPES, CACHE, OUT = sys.argv[1:4]
@@ -373,6 +373,37 @@ def best_habitat_end(g, start, budget, edge_value):
     best = max(score, key=lambda n: score[n])
     return best, score[best], dist[best]
 
+CLOSED = []  # metric buffers of road stretches shut to cars at night (behind a locked gate)
+
+def load_closed(entries):
+    """Road stretches behind a gate that locks at night: from the gate along the
+    named road toward the 'beyond' point. Walking there after close is fine
+    (Lucas, 19 Dec); every other road with cars on it is open road."""
+    for e in entries:
+        bx = e['bbox']
+        roads = query(ROADS, bx, f"roadnamebase='{e['road']}'", 'roadnamebase,functionhierarchy', f"closed_{e['road'].replace(' ', '_')}_{'_'.join(map(str, bx))}.json")
+        lines = [LineString([m(c) for c in ln]) for f in roads['features'] for ln in lines_of(f) if len(ln) > 1]
+        merged = linemerge(unary_union(lines))
+        parts = [merged] if merged.geom_type == 'LineString' else list(merged.geoms)
+        gate, beyond = Point(m(e['gate'])), Point(m(e['beyond']))
+        ln = min(parts, key=lambda l: l.distance(gate))
+        if ln.distance(gate) > 30: raise SystemExit(f"closedAtNight: gate is {ln.distance(gate):.0f} m from {e['road']}")
+        g, b = ln.project(gate), ln.project(beyond)
+        piece = substring(ln, g, ln.length) if b > g else substring(ln, 0, g)
+        CLOSED.append(piece.buffer(15))
+
+def open_road(parts):
+    """Metres of the route on roads open to cars at night: (main roads 2-5, streets 6-7)."""
+    main_m = street_m = 0.0
+    for e in parts:
+        fh = e['props'].get('functionhierarchy')
+        if fh not in (2, 3, 4, 5, 6, 7): continue
+        mid = LineString(e['pts']).interpolate(0.5, normalized=True)
+        if any(c.contains(mid) for c in CLOSED): continue
+        if fh in (2, 3, 4, 5): main_m += e['len']
+        else: street_m += e['len']
+    return main_m, street_m
+
 NEVER_WALK = {'MCCARRS CREEK'}  # no verge, 80 km/h: never a walk-in (project rule)
 
 def after_gate(spot, spots, access, extra=()):
@@ -384,6 +415,10 @@ def after_gate(spot, spots, access, extra=()):
     acc = {a['id']: a for a in access}
     target = (spot['parking']['lng'], spot['parking']['lat'])
     cands, seen = [], set()
+    # Hand-checked pull-offs from recipes.json first, for this spot's access record.
+    for pk in extra:
+        if pk.get('accessId') == spot['accessId'] and math.dist(m((pk['lng'], pk['lat'])), m(target)) <= 7000:
+            cands.append(pk); seen.add((round(pk['lat'], 4), round(pk['lng'], 4)))
     for s in spots.values():
         pk = s['parking']
         a = acc.get(s['accessId'])
@@ -392,9 +427,6 @@ def after_gate(spot, spots, access, extra=()):
         if key in seen: continue
         if math.dist(m((pk['lng'], pk['lat'])), m(target)) > 7000: continue
         seen.add(key); cands.append(pk)
-    # Hand-checked pull-offs from recipes.json, for this spot's access record.
-    for pk in extra:
-        if pk.get('accessId') == spot['accessId'] and math.dist(m((pk['lng'], pk['lat'])), m(target)) <= 7000: cands.append(pk)
     best = None
     for pk in cands:
         a_ll = (pk['lng'], pk['lat'])
@@ -408,15 +440,21 @@ def after_gate(spot, spots, access, extra=()):
         s0, d0 = nearest(g, m(a_ll)); s1, d1 = nearest(g, m(target))
         if d0 > 150 or d1 > 150: continue
         try:
-            pts, _ = stitch(dijkstra(g, s0, s1))
+            pts, parts = stitch(dijkstra(g, s0, s1))
         except SystemExit:
             continue
         km = (LineString(pts).length + d0 + d1) / 1000
-        if best is None or km < best['lengthKm']:
+        main_m, street_m = open_road(parts)
+        open_m = main_m + street_m
+        cost = km + 4 * open_m / 1000  # each metre on an open road counts as 5 metres of walk
+        if best is None or cost < best['_cost']:
             path = [[round(ll(q)[1], 5), round(ll(q)[0], 5)] for q in [m(a_ll)] + pts + [m(target)]]
-            best = {'parking': {k: pk[k] for k in ('name', 'lat', 'lng', 'unconfirmed', 'note', 'confirmedBy') if k in pk}, 'lengthKm': round(km, 1), 'path': path}
+            best = {'parking': {k: pk[k] for k in ('name', 'lat', 'lng', 'unconfirmed', 'note', 'confirmedBy') if k in pk}, 'lengthKm': round(km, 1), 'path': path,
+                    'openRoadM': int(round(open_m / 10) * 10), '_cost': cost}
             if pk.get('sources'): best['sources'] = pk['sources']
-    if best: print(f"{spot['id']}: after the gate, park at {best['parking']['name']}, walk {best['lengthKm']} km")
+    if best:
+        best.pop('_cost')
+        print(f"{spot['id']}: after the gate, park at {best['parking']['name']}, walk {best['lengthKm']} km, {best['openRoadM']} m on open road")
     else: print(f"{spot['id']}: after the gate, no outside parking found within 7 km")
     return best
 
@@ -435,6 +473,7 @@ def main():
             g = shape(f['geometry'])
             if 'z' not in f['properties']: continue  # park-fill shapes with no zone
             all_zones.append((g, g.bounds, f['properties']['z']))
+    load_closed(recipes.get('closedAtNight', []))
     out = []
     for r in recipes['routes']:
         spot = spots[r['spotId']]
@@ -486,6 +525,13 @@ def main():
                 fh = e['props'].get('functionhierarchy')
                 seg = LineString(e['pts'])
                 val = 0.0
+                if fh in (2, 3, 4, 5, 6, 7):
+                    # A road open to cars at night is never part of a herping route;
+                    # only a stretch behind a locked gate is (closedAtNight).
+                    mid = seg.interpolate(0.5, normalized=True)
+                    if not any(c.contains(mid) for c in CLOSED):
+                        ev_cache[k] = None
+                        return None
                 if fh in (8, 9):
                     if seg.difference(bush_local).length > 0.5 * e['len']:
                         val = 0.0  # off public land: worth nothing (and the run check limits it to short links)
@@ -531,14 +577,40 @@ def main():
                     pts = list(line.coords)
                 one_way = line.length
                 start_gap = math.dist(pts[0], park) if not o.get('parking') else math.dist(pts[0], m((o['parking']['lng'], o['parking']['lat'])))
+                leg = None
+                if o.get('accessLeg') and o['mode'] == 'walk':
+                    # The herping walk starts at a gate; reaching it from the car is
+                    # a separate access leg, drawn dotted, with its open-road metres.
+                    pk = m((o['parking']['lng'], o['parking']['lat']))
+                    a0, ad = nearest(g, pk)
+                    apts, aparts = stitch(dijkstra(g, a0, ids[0])) if a0 != ids[0] else ([g.xy[a0]], [])
+                    alen = LineString([pk] + apts).length if len(apts) > 0 else ad
+                    if alen > 800: raise SystemExit(f"{r['spotId']}/{o['id']}: access leg {alen:.0f} m is too long")
+                    amain, astreet = open_road(aparts)
+                    anames = []
+                    for e in aparts:
+                        nm = e['props'].get('roadnamebase')
+                        if nm and e['props'].get('functionhierarchy') in (2, 3, 4, 5, 6, 7):
+                            full = tidy_name(nm, e['props'].get('roadnametype'))
+                            if full not in anames: anames.append(full)
+                    leg = {'lengthKm': round(alen / 1000, 2), 'openRoadM': int(round((amain + astreet) / 10) * 10), 'roads': anames,
+                              'path': [[round(ll(q)[1], 5), round(ll(q)[0], 5)] for q in [pk] + apts]}
+                    start_gap = 0
                 if o['mode'] == 'walk' and start_gap > 250: raise SystemExit(f"{r['spotId']}/{o['id']}: route starts {start_gap:.0f} m from parking")
                 # public land check for walking stretches
                 off = 0.0
-                busy = sum(e['len'] for e in parts if e['props'].get('functionhierarchy') in (2, 3, 4, 5))
-                # roadWalk: a recipe may walk a park road that is shut to cars at
-                # night (Lucas, 19 Dec: West Head Rd after the gate locks).
-                if o['mode'] == 'walk' and busy > 300 and not o.get('roadWalk'):
-                    raise SystemExit(f"{r['spotId']}/{o['id']}: {busy:.0f} m of the walk is along a main road")
+                # Roads open to cars at night. Only a stretch behind a gate that locks
+                # (recipes closedAtNight) is walkable road (Lucas, 23 Dec: never walk
+                # the open part of West Head Rd).
+                busy, streets = open_road(parts)
+                if o['mode'] == 'walk' and busy > 100 and o.get('openRoadOk'):
+                    print(f"FLAG {r['spotId']}/{o['id']}: {busy:.0f} m on a main road, allowed: {o['openRoadOk']}")
+                if o['mode'] == 'walk' and busy > (150 if o.get('openRoadOk') else 100):
+                    raise SystemExit(f"{r['spotId']}/{o['id']}: {busy:.0f} m of the walk is along a main road open to night traffic")
+                if o.get('auto') and streets > 200:
+                    raise SystemExit(f"{r['spotId']}/{o['id']}: {streets:.0f} m along streets open to traffic")
+                if o['mode'] == 'walk' and streets > 400:
+                    print(f"FLAG {r['spotId']}/{o['id']}: {streets:.0f} m along streets open to traffic")
                 if o['mode'] == 'walk':
                     # Runs of consecutive track pieces off public bushland. A run
                     # ends at a public road or when the track is back on bushland.
@@ -612,6 +684,7 @@ def main():
                     'profile': [[dd, z] for dd, z in profile][:400]
                 }
                 if o.get('parking'): opt['parking'] = o['parking']
+                if leg: opt['accessLeg'] = leg
                 if o.get('nearbySpotId'): opt['nearbySpotId'] = o['nearbySpotId']
                 stops = []
                 stops = find_stops(line, creeks, falls, contours, ctree, cruise=o['mode'] == 'cruise')
