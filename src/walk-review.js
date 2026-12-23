@@ -1,7 +1,9 @@
 // Night review and patterns pages in the Log (scorecard, layout A,
 // mockups/walk-tracking, 24 Dec 2026). Draws what walk-core.js and
 // walk-patterns.js work out; log.js owns the data.
-import { clockText, coveredKm, forecastMisses, gapCount, groupRows, hourText, lessons, scoreFromTargets, surprises } from './walk-core.js';
+import { clockText, coveredKm, forecastMisses, gapCount, groupRows, hourText, lessons, localTime, scoreFromTargets, surprises } from './walk-core.js';
+import { TAPS, microOf, tagText, tap } from './microhabitat.js';
+import { LAND, heightText, pinError } from './terrain.js';
 import { distText } from './walk-place.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -15,15 +17,79 @@ const card = (name, title, ...kids) => el('section', { class: 'card tile rv-card
 const pct = (p) => (p <= 0 ? '0%' : p < 0.01 ? 'under 1%' : p > 0.99 ? '99%' : `${Math.round(p * 100)}%`);
 const ZONE = { 'wet-forest-gully': 'Wet forest, gully', 'woodland-ridge': 'Woodland, ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland, creek', none: 'Unmapped or cleared' };
 
+const fold = (summary, ...kids) => el('details', { class: 'rv-fold' }, el('summary', {}, summary), ...kids);
+const dl = (rows) => el('dl', { class: 'rv-dl' }, ...rows.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const clean = (name) => name.replace(/,? ?(eastern |central |western )?Sydney Basin Bioregion.*$/i, '');
+
+/** Quick tap chips for a find: `onChange(tags)` gets the new set. */
+export function tapChips(tags, onChange) {
+  return el('div', { class: 'rv-taps' }, ...TAPS.map((t) => el('div', { class: 'rv-tap', role: 'group', 'aria-label': t.label }, el('span', { class: 'meta' }, t.label),
+    ...Object.entries(t.options).map(([v, label]) => button(label, { class: 'chip', 'data-tap': `${t.key}:${v}`, 'aria-pressed': String([tags?.[t.key] ?? []].flat().includes(v)) }, () => onChange(tap(tags, t.key, v)))))));
+}
+
+function sunsetText(m) {
+  if (m === null) return null;
+  const n = Math.abs(m);
+  const t = n < 60 ? `${n} min` : `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}`;
+  return m < 0 ? `${t} before sunset` : `${t} after sunset`;
+}
+function wxLine(h) {
+  const of = (k) => h.map((x) => x[k]).filter((v) => typeof v === 'number');
+  const span = (k, unit) => { const v = of(k); if (!v.length) return null; const [a, b] = [Math.round(Math.min(...v)), Math.round(Math.max(...v))]; return a === b ? `${a}${unit}` : `${a}${unit} to ${b}${unit}`; };
+  const rain = Math.round(of('rain').reduce((a, b) => a + b, 0) * 10) / 10;
+  const up = h.filter((x) => x.moonUp);
+  return `${[span('temp', '\u00b0'), span('rh', '%') && `${span('rh', '%')} humidity`, rain ? `${rain} mm of rain` : 'no rain', of('gust').length ? `gusts to ${Math.round(Math.max(...of('gust')))} km/h` : null, up.length ? `moon up, ${up[0].moonLit}% lit` : 'moon down'].filter(Boolean).join(', ')}.`;
+}
+/** One find: a line that says the main thing, the rest behind a tap. */
+function findItem(m, { name, open, onOpen, onTags, onAt, log }) {
+  const p = m.place;
+  const w = p?.water;
+  const zone = p && p.zone !== undefined ? (p.zone ? ZONE[p.zone] : 'Unmapped or cleared ground') : null;
+  const creek = p && typeof p.creekM === 'number' ? (p.creekM === 0 ? 'at mapped water' : `${distText(p.creekM, m.via)} from ${w?.kind === 'tidal' ? 'tidal water' : w?.kind === 'fresh' ? 'a fresh creek' : 'mapped water'}`) : null;
+  const line = [p?.land ? LAND[p.land.land] : null, zone, creek].filter(Boolean).join(', ') || (m.at ? 'Not on the map' : 'Not on the map yet');
+  const off = m.via ? `within about ${pinError(m.via)} m` : null;
+  const rows = [
+    ['When', [m.at ? clockText(m.at) : null, sunsetText(m.sunset)].filter(Boolean).join(', ')],
+    ['Weather then', m.wx ? `${Math.round(m.wx.temp)}\u00b0, ${Math.round(m.wx.rh)}% humidity, gusts ${Math.round(m.wx.gust ?? 0)} km/h${m.wx.rain ? `, ${m.wx.rain.toFixed(1)} mm of rain` : ', dry'}` : null],
+    ['Rain before', typeof log.weather?.rain24 === 'number' ? `${log.weather.rain24} mm in 24 hours, ${log.weather.rain72} mm in 3 days` : null],
+    ['Moon', m.moon ? (m.moon.up ? `Up, ${m.moon.lit}% lit${m.wx?.cloud >= 70 ? ', mostly behind cloud' : ''}` : 'Down') : null],
+    ['Elevation', p?.land ? heightText(p.land, m.via) : null],
+    ['Position', p?.land ? `${LAND[p.land.land]}${p.land.land === 'flat' ? '' : `, ${Math.round(p.land.position * 100)}% of the way up a ${p.land.relief} m rise`}` : null],
+    ['Slope', p?.land ? `${p.land.slope < 4 ? 'Nearly flat' : `${p.land.slope}\u00b0`}${p.land.faces ? `, facing ${p.land.faces}` : ''}` : null],
+    ['Cliff or ledge', p && typeof p.wallM === 'number' ? (p.wallM === 0 ? 'Right beside one' : `Within about ${p.wallM} m`) : p?.land ? 'None mapped within 100 m' : null],
+    ['Rock', p?.rock ? cap(p.rock) : null],
+    ['Plants', p?.community ? clean(p.community) : zone],
+    ['Nearest water', p && typeof p.creekM === 'number' ? cap(creek) : null],
+    ['That creek', w ? [w.name ? `${w.name} Creek`.replace(/Creek Creek$/, 'Creek') : 'Unnamed', w.kind === 'tidal' ? 'tidal and salty' : w.kind, w.kind !== 'tidal' && w.order ? `stream order ${w.order}${w.order === 1 ? ' (headwater)' : ''}` : null, w.flows ? `flows ${w.flows}` : null, w.kind !== 'tidal' && w.above > 1 ? `about ${w.above} m below the find` : null].filter(Boolean).join(', ') : null],
+    ['Nearest road', p && typeof p.roadM === 'number' ? cap(distText(p.roadM, m.via)) : null],
+    ['Last fire', p && p.fire !== undefined ? (p.fire ? `${p.fire.last}${p.fire.count > 1 ? `, ${p.fire.count} on record` : ''}` : 'None in the national park records') : null],
+    ['Pin', m.via ? `${m.via === 'gps' ? 'From GPS' : 'Placed by hand'}, probably ${off}` : null]
+  ];
+  let time = null;
+  if (onAt) {
+    const input = el('input', { type: 'time', class: 'lg-input', 'aria-label': `Time you found ${name(m.speciesId)}`, value: m.at ? localTime(m.at) : false });
+    input.addEventListener('change', () => onAt(input.value));
+    time = el('label', { class: 'rv-at' }, el('span', { class: 'meta' }, 'Roughly what time?'), input);
+  }
+  const box = el('details', { class: 'rv-find', 'data-find': m.speciesId, open },
+    el('summary', {}, el('b', {}, name(m.speciesId)), ` ${m.how}${m.count > 1 ? ` x${m.count}` : ''}${m.at ? ` ${clockText(m.at)}` : ''}${m.via === 'placed' ? ', placed by hand' : ''}`,
+      el('div', { class: 'meta' }, [line, tagText(m.tags)].filter(Boolean).join('. '))),
+    dl(rows), time, el('div', { class: 'label rv-gap' }, 'What you saw (tap any that fit)'), tapChips(m.tags, onTags));
+  box.addEventListener('toggle', () => onOpen(box.open));
+  return el('li', {}, box);
+}
+
 /**
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
- *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box) }
+ *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
+ *   loc {lat, lng}, openFinds Set, sightings, onPick(obsId, pick), onAddFind(row), onTags(speciesId, tags) }
  */
 export function reviewNodes(o) {
   const { log, spot, route, name, speciesById } = o;
   const after = log.after?.own ?? null;
   const usual = log.after?.standard ?? null;
-  const saved = log.before ?? scoreFromTargets(log.targets, log.hours);
+  const saved = log.before ?? (log.targetsLater ? null : scoreFromTargets(log.targets, log.hours));
   const score = after ?? usual ?? saved;
   const out = [];
   const km = coveredKm(log);
@@ -74,7 +140,11 @@ export function reviewNodes(o) {
     out.push(card('score', 'Scores against what you found', table,
       unlikely.length ? el('p', {}, el('b', {}, 'Long shots that came off: '), unlikely.map((u) => `${name(u.id)}${u.chance === null ? ' (not on this spot\u2019s list)' : ` (${pct(u.chance)})`}`).join(', ')) : null,
       missed.length ? el('p', {}, el('b', {}, 'Likely but not found: '), missed.slice(0, 5).map((m) => `${name(m.id)} (${pct(m.chance)})`).join(', ')) : null,
-      el('p', { class: 'meta' }, src.join(' '))));
+      Object.keys(score.species || {}).length ? fold('Every species, with its chance', el('ul', { class: 'rv-species' }, ...Object.entries(score.species).sort((a, b) => b[1].chance - a[1].chance).map(([id, x]) => {
+        const f = log.found.find((y) => y.speciesId === id);
+        return el('li', { class: f ? 'hit' : '' }, el('span', {}, name(id)), el('span', {}, f ? f.how : ''), el('span', {}, pct(x.chance)));
+      }))) : null,
+      fold('How this was worked out', el('p', { class: 'meta' }, src.join(' ')))));
   } else {
     out.push(card('score', 'Scores against what you found', el('p', { class: 'meta' }, o.busy ? 'Working out the score for that night...' : spot ? 'No score yet. It needs a connection to fetch that night\u2019s weather.' : 'This walk was not at one of the app\u2019s spots, so there is no score to compare.')));
   }
@@ -87,9 +157,10 @@ export function reviewNodes(o) {
     const misses = forecastMisses(log.before?.weather, log.after?.weather);
     const w = log.weather || {};
     out.push(card('weather', 'Weather while you were out',
-      el('div', { class: 'rv-scroll', tabindex: '0', role: 'region', 'aria-label': 'Hourly weather' }, el('table', { class: 'rv-wx' },
+      el('p', {}, wxLine(h)),
+      fold('Hour by hour', el('div', { class: 'rv-scroll', tabindex: '0', role: 'region', 'aria-label': 'Hourly weather' }, el('table', { class: 'rv-wx' },
         el('thead', {}, el('tr', {}, el('td', {}), ...h.map((x) => el('th', { scope: 'col' }, hourText(x.hour))))),
-        el('tbody', {}, row('Temp', (x) => `${n(x.temp)}\u00b0`), row('Humidity', (x) => `${n(x.rh)}%`), row('Rain mm', (x) => n(x.rain, 1)), row('Wind km/h', (x) => n(x.wind)), row('Gusts km/h', (x) => n(x.gust)), row('Cloud', (x) => `${n(x.cloud)}%`), row('Moon', (x) => (x.moonUp ? `${x.moonLit}% lit` : 'down'))))),
+        el('tbody', {}, row('Temp', (x) => `${n(x.temp)}\u00b0`), row('Humidity', (x) => `${n(x.rh)}%`), row('Rain mm', (x) => n(x.rain, 1)), row('Wind km/h', (x) => n(x.wind)), row('Gusts km/h', (x) => n(x.gust)), row('Cloud', (x) => `${n(x.cloud)}%`), row('Moon', (x) => (x.moonUp ? `${x.moonLit}% lit` : 'down')))))),
       el('p', { class: 'meta' }, [typeof w.rain24 === 'number' ? `Rain before: ${w.rain24} mm in 24 hours, ${w.rain72} mm in 3 days.` : null, misses.length ? misses.join('. ') + '.' : null].filter(Boolean).join(' ')),
       el('p', { class: 'meta' }, `From ${log.weatherFrom === 'archive' ? 'the Open-Meteo weather archive' : 'Open-Meteo'}, a weather model for this area, not a reading on the track.${log.weatherSettled === false ? ' The last hours may still shift: it is checked again when you open this tomorrow.' : ''}`)));
   } else if (o.busy || log.weather || log.weatherNote) {
@@ -98,20 +169,40 @@ export function reviewNodes(o) {
 
   // ---- Where the finds were ----
   const place = log.where;
-  if (place) {
-    const items = place.finds.map((f) => el('li', {},
-      el('b', {}, name(f.speciesId)), ` ${f.how}${f.at ? ` ${clockText(f.at)}` : ''}${f.via === 'placed' ? ', placed by hand' : ''}`,
-      el('div', { class: 'meta' }, [f.zone === undefined ? null : f.zone ? ZONE[f.zone] : 'Unmapped or cleared ground', f.community, f.rock ? `on ${f.rock === 'alluvium' || f.rock === 'sand' ? f.rock : `${f.rock} rock`}` : null].filter(Boolean).join(', ')),
-      typeof f.creekM === 'number' || typeof f.roadM === 'number' ? el('div', { class: 'meta' }, [typeof f.creekM === 'number' ? (f.creekM === 0 ? 'At mapped water' : `Nearest mapped creek ${distText(f.creekM, f.via)}`) : null, typeof f.roadM === 'number' ? `nearest road ${distText(f.roadM, f.via)}` : null].filter(Boolean).join(', ')) : null));
-    const mix = Object.entries(place.mix || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 3);
-    out.push(card('where', 'Habitat of your finds',
-      items.length ? el('ul', { class: 'rv-finds' }, ...items) : el('p', { class: 'meta' }, log.found.length ? 'None of your finds are on the map yet. Drop pins for them with the button above.' : 'No finds to place on this walk.'),
+  const finds = microOf(log, o.loc);
+  if (place || finds.length) {
+    const mix = Object.entries(place?.mix || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 3);
+    const some = (xs, label) => Object.entries(xs || {}).sort((a, b) => b[1] - a[1]).filter(([k, v]) => v >= 3 && k !== 'none').map(([k, v]) => `${label(k)} ${v}%`).join(', ');
+    out.push(card('where', 'Your finds, up close',
+      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { name, log, open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
+      o.busy ? el('p', { class: 'meta', role: 'status' }, 'Looking up the ground, creeks, rock and plants...') : finds.some((m) => !m.via) ? el('p', { class: 'meta' }, 'Drop pins for the ones not on the map with the button above, and the ground, water and plants fill in.') : null,
       mix.length ? el('div', { class: 'label rv-gap' }, 'Ground you covered') : null,
       mix.length ? el('div', { class: 'sd-mix' }, ...mix.map(([z, v]) => el('i', { style: `width:${v}%;background:${z === 'none' ? 'var(--line)' : `var(--zone-${z})`}` }))) : null,
-      mix.length ? el('div', { class: 'meta' }, `${mix.map(([z, v]) => `${ZONE[z]} ${v}%`).join(', ')}.${typeof place.creekNear === 'number' ? ` ${place.creekNear}% was within 50 m of a mapped creek.` : ''}`) : null,
-      el('p', { class: 'meta' }, `Measured on maps from your ${km.estimate || place.finds.some((f) => f.via === 'placed') ? 'drawing and pins, so treat distances as rough' : 'GPS, which can be out by 5 to 20 m in a gully'}. Small creeks are often missing from the maps.${place.part ? ' Some map data could not be loaded: open this again with a connection.' : ''}`)));
-  } else if (o.busy && (covering || log.found.some((f) => f.pts?.length))) {
-    out.push(card('where', 'Habitat of your finds', el('p', { class: 'meta' }, 'Looking up the habitat, creeks and roads...')));
+      mix.length ? el('div', { class: 'meta' }, `${mix.map(([z, v]) => `${ZONE[z]} ${v}%`).join(', ')}.`) : null,
+      place?.samples ? fold('More on the ground you covered', dl([
+        ['Position', some(place.land, (k) => LAND[k])],
+        ['Elevation', place.heights ? `${place.heights[0]} to ${place.heights[1]} m` : null],
+        ['Rock', some(place.rock, cap)],
+        ['Near water', typeof place.creekNear === 'number' ? `${place.creekNear}% within 50 m of a mapped creek` : null],
+        ['Near roads', typeof place.roadNear === 'number' ? `${place.roadNear}% within 50 m of a road` : null]])) : null,
+      place ? fold('Where this comes from, and how far to trust it', el('p', { class: 'meta' }, 'Heights, creeks and roads: NSW Spatial Services. Fires: NPWS Fire History, national parks only. Rock: NSW Seamless Geology. Plants: NSW vegetation maps. Slope and position are worked out from height contours, and stream order from how the mapped creeks join.'),
+        el('p', { class: 'meta' }, 'A GPS pin is typically out by 5 to 20 m in a gully and a hand-placed one by more, so nothing here can say which side of a boulder it was on. Small creeks and ledges are often missing from the maps. The taps are what makes it a true microhabitat.')) : null,
+      place?.part ? el('p', { class: 'meta' }, 'Some map data could not be loaded. Open this again with a connection.') : null));
+  }
+
+  // ---- His own iNaturalist sightings ----
+  const s = o.sightings;
+  if (s && (s.others.length || s.herps.length || s.more.length || log.otherFinds)) {
+    const row = (x, ...kids) => el('li', {}, x.photo ? el('img', { src: x.photo, alt: '', width: '44', height: '44', loading: 'lazy' }) : null,
+      el('div', { class: 'rv-other' }, el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name),
+        el('div', { class: 'meta' }, [clockText(x.at), x.why, x.hidden ? 'place hidden by iNaturalist, matched on time' : x.sure ? null : 'matched on the night, not the exact hours'].filter(Boolean).join(', '))), ...kids);
+    out.push(card('others', 'Other animals seen',
+      log.otherFinds ? el('p', {}, log.otherFinds) : null,
+      s.others.length ? el('ul', { class: 'rv-others' }, ...s.others.map((x) => row(x, button('Remove', { class: 'linkish', 'aria-label': `Remove ${x.name}` }, () => o.onPick(x.id, 'remove'))))) : null,
+      s.herps.length ? el('div', { class: 'label rv-gap' }, 'Yours on iNaturalist, not in this log') : null,
+      s.herps.length ? el('ul', { class: 'rv-herps' }, ...s.herps.map((x) => row(x, button('Add', { class: 'chip', 'aria-label': `Add ${x.name} as a find` }, () => o.onAddFind(x)), button('Not this walk', { class: 'linkish', 'aria-label': `${x.name} is not from this walk` }, () => o.onPick(x.id, 'remove'))))) : null,
+      s.more.length ? fold(`${s.more.length} more from iNaturalist that night`, el('ul', { class: 'rv-herps' }, ...s.more.map((x) => row(x, button('Add', { class: 'chip', 'aria-label': `Add ${x.name}` }, () => o.onPick(x.id, 'add')))))) : null,
+      el('p', { class: 'meta' }, 'Matched from your iNaturalist sightings by time and place. Only notable ones show by themselves.')));
   }
 
   // ---- What to take from it ----

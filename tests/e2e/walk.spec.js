@@ -18,9 +18,12 @@ test.beforeEach(async ({ page }, testInfo) => {
   // One made-up creek running north to south through the box, and no roads.
   await page.route(/portal\.spatial\.nsw\.gov\.au/, (r) => {
     asked.push(r.request().url());
-    const features = r.request().url().includes('NSW_Water_Theme/MapServer/5') ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[151.151, -33.74], [151.151, -33.69]] } }] : [];
+    // A made-up slope falling east, 2 m every 20 m or so.
+    const slope = [...Array(200)].map((_, k) => ({ type: 'Feature', properties: { elevation: 420 - 2 * k }, geometry: { type: 'LineString', coordinates: [[151.13 + k * 0.0002, -33.74], [151.13 + k * 0.0002, -33.69]] } }));
+    const features = r.request().url().includes('Elevation') ? slope : r.request().url().includes('NSW_Water_Theme/MapServer/5') ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[151.151, -33.74], [151.151, -33.69]] } }] : [];
     return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ type: 'FeatureCollection', features }) });
   });
+  await page.route(/mapprod3\.environment\.nsw\.gov\.au/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }); });
   testInfo.errors_ = errors;
 });
 test.afterEach(async ({}, testInfo) => { expect(testInfo.errors_, 'console and page errors').toEqual([]); });
@@ -79,7 +82,7 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await page.locator('[data-wk-finish]').click();
   await expect(page.locator('[data-rv="score"] .rv-g')).not.toHaveCount(0);
   await expect(page.locator('[data-rv="score"]')).toContainText('when you set out');
-  await expect(page.locator('[data-rv="where"]')).toContainText('Nearest mapped creek');
+  await expect(page.locator('[data-rv="where"]')).toContainText('from mapped water');
   await expect(page.locator('.dock')).toBeVisible();
   const [log] = await logs(page);
   expect(log.found[0].pts[0]).toEqual([-33.71918, 151.1502, expect.any(String), 'gps']);
@@ -101,6 +104,8 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   await page.locator('[data-rv-times]').click();
   await expect(page.locator('[data-rv="weather"] thead th')).toHaveText(['9pm', '10pm', '11pm']);
   await expect(page.locator('[data-rv="score"]')).toContainText('worked out afterwards');
+
+  await expect(page.locator('[data-rv="score"] .rv-g').first()).not.toContainText('at the time');
 
   // Draw with the walking brush, then the driving one.
   await page.locator('[data-rv-draw]').click();
@@ -141,12 +146,54 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   expect(log).toMatchObject({ notes: 'old note', hours: 2.5, drawn: [{ mode: 'walk' }, { mode: 'drive' }] });
   expect(log.found.find((f) => f.speciesId === 'broad-tailed-gecko')).toMatchObject({ how: 'seen', count: 1, pts: [expect.anything(), expect.anything()] });
 
+  // Up close: a drop-down per find, with a time and quick taps that stick.
+  const gecko = page.locator('[data-find="red-crowned-toadlet"]');
+  await gecko.locator('summary').click();
+  await expect(gecko).toContainText('Elevation');
+  await expect(gecko).toContainText('facing east');
+  await gecko.locator('[data-tap="substrate:leaf-litter"]').click();
+  await gecko.locator('[data-tap="behaviour:calling"]').click();
+  await expect(gecko).toHaveAttribute('open', '');
+  await gecko.locator('input[type="time"]').fill('22:15');
+  await expect(gecko).toContainText('after sunset');
+  await expect(gecko.locator('summary')).toContainText('Leaf litter, Calling');
+  expect((await logs(page))[0].found.find((f) => f.speciesId === 'red-crowned-toadlet')).toMatchObject({ tags: { substrate: ['leaf-litter'], behaviour: 'calling' } });
+  await page.locator('[data-rv="weather"] summary').click();
+  await expect(page.locator('[data-rv="weather"] table')).toBeVisible();
+
   // The calibration export never carries a position or a drawn line.
   await page.getByRole('button', { name: 'Back to the log' }).click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export for calibration' }).click()]);
   const text = Buffer.concat(await (await dl.createReadStream()).toArray()).toString();
   expect(JSON.parse(text).logs[0]).toMatchObject({ startTime: '21:10', endTime: '23:40' });
   expect(text).not.toMatch(/drawn|"pts"|"track"|-33\.|151\./);
+});
+
+test('my iNaturalist sightings land on the walk, and a deleted one stays gone', async ({ page }) => {
+  await seedOldLog(page);
+  const date = yesterday();
+  const obs = (id, name, up, extra = {}) => ({ id, observed_on: date, time_observed_at: `${date}T21:30:00+11:00`, location: '-33.7192,151.1502', positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'research', taxon: { id: id * 10, rank: 'species', name, preferred_common_name: name, ancestor_ids: up }, ...extra });
+  const results = [obs(1, 'Made-up Owl', [19350]), obs(2, 'Made-up Moth', [47157]), obs(3, 'Far Owl', [19350, 7], { location: '-33.9,151.2' })];
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?.*d1=/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results }) }));
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));
+  await openLog(page);
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  const card = page.locator('[data-rv="others"]');
+  await expect(card.locator('.rv-others > li')).toHaveCount(1);
+  await expect(card).toContainText('Made-up Owl');
+  await expect(card).not.toContainText('Far Owl');
+  await card.getByRole('button', { name: 'Remove Made-up Owl' }).click();
+  await expect(card.locator('.rv-others > li')).toHaveCount(0);
+  await card.locator('summary').click();
+  await card.getByRole('button', { name: 'Add Made-up Moth' }).click();
+  await expect(card.locator('.rv-others > li')).toHaveCount(1);
+  await page.reload();
+  await ready(page);
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="walks"]').click();
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  await expect(card.locator('.rv-others > li')).toHaveCount(1);
+  await expect(card.locator('.rv-others > li')).toContainText('Made-up Moth');
 });
 
 test('closing the drawer with changes asks first and leaves the walk alone', async ({ page }) => {

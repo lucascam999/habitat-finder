@@ -11,17 +11,19 @@ import {
   spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import {
-  clockText, coveredKm, findPoints, hourlyRows, localTime, nightDate, pastWeatherUrl, slimScore, sunsetMinutes,
+  addDays, clockText, coveredKm, findPoints, hourlyRows, localIso, localTime, nightDate, pastWeatherUrl, slimScore, sunsetMinutes,
   timingFor, walkTimes, walkWindows, windowInputs
 } from './walk-core.js';
+import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
-import { lookupPlace, placeKey } from './walk-place.js';
+import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
-import { patternNodes, reviewNodes } from './walk-review.js';
+import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { repoWalksFor } from './inat-life.js';
+import { cachedWalkObs, readPicks, refreshWalkObs, setPick, walkSightings } from './inat-walks.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
@@ -159,6 +161,8 @@ export function renderLog(root, data, ctx = {}) {
     return p ? [[Math.round(p.lat * 1e6) / 1e6, Math.round(p.lng * 1e6) / 1e6, nowTime(), 'gps']] : null;
   }
 
+  // The animal last tapped gets the quick microhabitat taps under it.
+  let shown = null;
   // Species tiles: tap cycles not found, heard, seen. Seen tiles get a count.
   function findsGrid(spotId, finds, onChange, { stamp = false } = {}) {
     const ids = spotTargets(spots.get(spotId)).map((t) => t.speciesId);
@@ -175,7 +179,8 @@ export function renderLog(root, data, ctx = {}) {
       tile.addEventListener('click', () => {
         const how = nextHow(f?.how);
         const pts = f?.pts || (stamp ? herePoint() : null);
-        if (how) finds[id] = { how, count: how === 'seen' ? 1 : undefined, ...(stamp || f?.at ? { at: f?.at || nowTime() } : {}), ...(pts ? { pts } : {}) };
+        shown = how ? id : null;
+        if (how) finds[id] = { ...(f?.tags ? { tags: f.tags } : {}), how, count: how === 'seen' ? 1 : undefined, ...(stamp || f?.at ? { at: f?.at || nowTime() } : {}), ...(pts ? { pts } : {}) };
         else delete finds[id];
         onChange();
       });
@@ -186,6 +191,10 @@ export function renderLog(root, data, ctx = {}) {
         cell.append(plus);
       }
       grid.append(cell);
+      if (stamp && f && shown === id) {
+        grid.append(el('div', { class: 'lg-micro', 'data-micro': id }, el('div', { class: 'meta' }, 'Optional: tap any that fit. Look, don\u2019t move anything.'),
+          tapChips(f.tags, (tags) => { if (Object.keys(tags).length) f.tags = tags; else delete f.tags; onChange(); })));
+      }
     }
     return grid;
   }
@@ -292,7 +301,7 @@ export function renderLog(root, data, ctx = {}) {
     return {
       weather,
       score: spots.has(log.spotId) && Boolean(getScorer()) && (!log.after || weather),
-      place: Boolean(findPoints(log).length || log.drawn?.length || log.track?.length > 1) && (log.where?.key !== placeKey(log) || log.where.part)
+      place: Boolean(findPoints(log).length || log.drawn?.length || log.track?.length > 1) && (log.where?.key !== placeKey(log) || log.where.part || log.where.v !== PLACE_V)
     };
   }
 
@@ -332,6 +341,7 @@ export function renderLog(root, data, ctx = {}) {
                 const row = log.date === scorer.date ? scorer.rows.get(spot.id) : null;
                 patch.targets = calib.targetsFromScore(row?.score || past.standard);
                 patch.modelVersion = calib.MODEL_VERSION;
+                patch.targetsLater = !row; // worked out afterwards, so never shown as "at the time"
               }
             }
           }
@@ -381,7 +391,7 @@ export function renderLog(root, data, ctx = {}) {
     return id;
   }
 
-  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts?.length ? { pts: f.pts } : {}) }));
+  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts?.length ? { pts: f.pts } : {}), ...(f.tags && Object.keys(f.tags).length ? { tags: f.tags } : {}) }));
 
   // Save changes to an earlier walk. Walks from the repo are copied onto this
   // phone with the change (editsRepo), so they export for calibration.
@@ -547,6 +557,8 @@ export function renderLog(root, data, ctx = {}) {
     walkMap()?.close();
     view = 'review';
     reviewId = id;
+    openFinds.clear();
+    loadSightings();
     draw({ top: true });
     refreshReview(id);
   }
@@ -567,6 +579,16 @@ export function renderLog(root, data, ctx = {}) {
     });
   }
 
+  // His own iNaturalist sightings, asked for once per visit to the Log.
+  const byTaxon = new Map(data.species.filter((x) => x.inatTaxonId).map((x) => [x.inatTaxonId, x.id]));
+  const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { loc: spots.get(log.spotId)?.location || log.place || null, list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
+  let asked = false;
+  function loadSightings(force = false) {
+    if (asked && !force) return;
+    asked = true;
+    refreshWalkObs(allLogs(), { store: storage, home: { lat: HOME[0], lng: HOME[1] }, force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
+  }
+  const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
   function reviewView(log) {
     const spot = spots.get(log.spotId) || null;
@@ -606,6 +628,24 @@ export function renderLog(root, data, ctx = {}) {
             }
           });
         },
+        loc: spot?.location || log.place || null, openFinds,
+        onAt: (id, time) => {
+          const day = Number(time.slice(0, 2)) < 5 ? addDays(log.date, 1) : log.date;
+          patchWalk(log.id, { found: log.found.map((f) => (f.speciesId === id ? { ...f, at: time ? localIso(day, time) : undefined } : f)) });
+          draw();
+          refreshReview(log.id);
+        },
+        sightings: sightingsFor(log),
+        onPick: (obsId, pick) => { setPick(obsId, pick, storage); draw(); },
+        onAddFind: (x) => {
+          patchWalk(log.id, { found: [...log.found, { speciesId: x.speciesId, how: 'seen', count: 1, at: new Date(x.at).toISOString(), ...(x.pt ? { pts: [[...x.pt, new Date(x.at).toISOString(), 'gps']] } : {}) }] });
+          draw();
+          refreshReview(log.id);
+        },
+        onTags: (id, tags) => {
+          patchWalk(log.id, { found: log.found.map((f) => (f.speciesId === id ? { ...f, tags: Object.keys(tags).length ? tags : undefined } : f)) });
+          draw();
+        },
         mapReady: (box) => { reviewMap = miniMap(box, log, { route, speciesById: species, centre: spot?.location || log.place || HOME }); }
       })
     ];
@@ -639,7 +679,7 @@ export function renderLog(root, data, ctx = {}) {
 
   function pastForm(existing = null) {
     const state = { finds: {} };
-    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts ? { pts: f.pts } : {}) };
+    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts ? { pts: f.pts } : {}), ...(f.tags ? { tags: f.tags } : {}) };
     const startSel = existing ? (existing.place ? `place:${existing.place.name}` : existing.spotId) : lastSpotId || data.spots[0]?.id;
     const spotSel = spotPicker(startSel, { places: true });
     if (existing?.place && !spotSel.querySelector(`option[value="place:${CSS.escape(existing.place.name)}"]`)) {
@@ -757,7 +797,8 @@ export function renderLog(root, data, ctx = {}) {
     const meta = [log.startedAt && log.endedAt ? `${clockText(log.startedAt)} to ${clockText(log.endedAt)}` : null, `${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${kmText}`, count].filter(Boolean).join(' \u00b7 ');
     const review = el('button', { type: 'button', class: 'btn lg-review', 'data-review': log.id, 'aria-label': `Review of ${whereName(log)} on ${longDate(log.date)}` }, 'Night review');
     review.addEventListener('click', () => { flashMsg = null; openReview(log.id); });
-    const extra = [log.found.length ? chips : null, log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
+    const also = [log.otherFinds, ...sightingsFor(log).others.map((x) => x.name)].filter(Boolean).join(', ');
+    const extra = [log.found.length ? chips : null, also ? el('div', { class: 'meta' }, `Also: ${also}`) : null,
       weather ? el('div', { class: 'meta' }, weather) : null, log.notes ? el('p', {}, log.notes) : null].filter(Boolean);
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
@@ -800,6 +841,7 @@ export function renderLog(root, data, ctx = {}) {
   const retried = new Set();
   function retryWeather() {
     if (globalThis.navigator?.onLine === false) return;
+    loadSightings();
     for (const l of localLogs()) {
       if (!l.weather && !l.weatherNote && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
     }
@@ -853,7 +895,7 @@ export function renderLog(root, data, ctx = {}) {
       // Walks at Lucas's own places are not spots yet: they export as spot
       // leads (name, pin, date, finds) for the spot research to follow up.
       const placeLeads = local.filter((l) => l.place).map((l) => ({ name: l.place.name, lat: l.place.lat, lng: l.place.lng, date: l.date, found: l.found.map((f) => ({ speciesId: f.speciesId, how: f.how })), ...(l.notes ? { notes: l.notes } : {}) }));
-      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map((l) => toSchemaRecord(l, { threatened })), placeLeads }, null, 2) + '\n', 'application/json');
+      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map((l) => toSchemaRecord(withDerived(l), { threatened, micro: (log, id) => microOf(log, spots.get(log.spotId)?.location || log.place).filter((m) => m.speciesId === id).map((m) => microExport(m, { threatened: threatened.has(id) })).filter((m) => Object.keys(m).length) })), placeLeads }, null, 2) + '\n', 'application/json');
     });
     const finds = logs.reduce((n, l) => n + l.found.length, 0);
     const speciesSeen = new Set(logs.flatMap((l) => l.found.map((f) => f.speciesId))).size;

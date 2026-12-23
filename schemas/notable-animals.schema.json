@@ -1,0 +1,43 @@
+{
+  "$id": "notable-animals",
+  "title": "Notable animals",
+  "description": "Animal groups that always count as worth keeping when Lucas's own iNaturalist sightings are matched to a walk (24 Dec 2026). Which groups are exciting is our judgement, made to be edited: add or remove a line. Threatened species and native vertebrates with few local records get in without being listed (src/inat-walks.js).",
+  "file": {
+    "key": "animals"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "taxonId",
+        "name",
+        "why",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "taxonId": {
+          "description": "iNaturalist taxon; everything below it counts.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "description": "Two or three words shown beside the sighting.",
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    }
+  }
+}

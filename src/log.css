@@ -207,3 +207,33 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .rv-list.good li::marker { content: "\2713  "; color: var(--accent); }
 .rv-card textarea { margin-top: 10px; }
 .rv-intro { margin: 0 2px 10px; }
+
+/* Microhabitat drop-downs and quick taps */
+.rv-fold { margin-top: 10px; border-top: 1px solid var(--line); }
+.rv-fold > summary, .rv-find > summary { cursor: pointer; }
+.rv-fold > summary { padding: 11px 0; min-height: 44px; box-sizing: border-box; font-size: 0.86rem; color: var(--accent); }
+.rv-find > summary { list-style: none; position: relative; padding-right: 26px; min-height: 44px; }
+.rv-find > summary::-webkit-details-marker { display: none; }
+.rv-find > summary::after { content: "\203a"; position: absolute; right: 6px; top: 8px; font-size: 1.3rem; line-height: 1; color: var(--muted); transform: rotate(90deg); transition: transform 0.15s; }
+.rv-find[open] > summary::after { transform: rotate(-90deg); }
+.rv-dl { display: grid; grid-template-columns: 6.6em 1fr; gap: 7px 10px; margin: 8px 0 0; font-size: 0.84rem; line-height: 1.4; }
+.rv-dl dt { color: var(--muted); }
+.rv-dl dd { margin: 0; }
+.rv-at { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.rv-at .lg-input { width: 8.5em; }
+.rv-tap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.rv-tap > .meta { flex: 0 0 100%; }
+.rv-tap .chip { min-height: 40px; font: inherit; font-size: 0.8rem; cursor: pointer; }
+.rv-tap .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
+.lg-micro { grid-column: 1 / -1; padding: 4px 2px 10px; }
+.rv-species { list-style: none; margin: 0; padding: 0; font-size: 0.84rem; }
+.rv-species li { display: grid; grid-template-columns: 1fr auto 4.6em; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.rv-species li span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.rv-species li.hit { color: var(--accent); }
+.rv-others, .rv-herps { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.88rem; }
+.rv-others li, .rv-herps li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rv-others li:last-child, .rv-herps li:last-child { border-bottom: 0; }
+.rv-others img, .rv-herps img { border-radius: 8px; object-fit: cover; flex: none; }
+.rv-other { flex: 1; min-width: 0; }
+.rv-other a { color: var(--text); font-weight: 600; }
+.rv-others button, .rv-herps button { min-height: 40px; font: inherit; font-size: 0.82rem; cursor: pointer; flex: none; }
