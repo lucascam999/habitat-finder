@@ -375,6 +375,16 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   await expect(card.locator('.pct.go-0')).toHaveText('0%');
   await expect(card.locator('[data-unsafe]')).toContainText('% if it eases');
   await page.evaluate(() => window.__hfMap.setFilter({ group: 'all' }));
+  // Intel's wind strip marks gusts too, so it agrees with the map.
+  const wind = await page.evaluate(async () => {
+    const { conditionsChart } = await import('./src/intel.js');
+    const { groups } = await (await fetch('data/scoring-model.json')).json();
+    const box = document.createElement('div');
+    box.append(...conditionsChart(groups.find((g) => g.id === 'snakes'), { id: 'bandy-bandy' }, { tempWindow: 14, rain72: 17, rhWindow: 85, windMax: 23, gustMax: 45 }));
+    return { text: box.textContent, left: box.querySelector('.cc-gust').style.left };
+  });
+  expect(wind.text).toContain('steady 23 km/h, gusts 45 km/h (dashed), over the safety limit');
+  expect(wind.left).toBe('90%');
   await page.getByRole('tab', { name: 'Plan' }).click();
   await expect(page.locator('#tab-plan .plan-spots .q-pct.go-0').first()).toContainText('if it eases', { timeout: 15000 });
   await expect(page.locator('#tab-plan .plan-day .sc').first()).toHaveText('0.0');
