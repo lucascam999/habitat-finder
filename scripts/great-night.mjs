@@ -34,7 +34,7 @@ const fileRecords = new Map(read('local-records').spots.map((r) => [r.id, record
 const groupModels = new Map(read('scoring-model').groups.map((g) => [g.id, g]));
 const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]));
 const calibration = calibrate(trialsFromLogs(read('walk-logs').logs));
-const habitat = buildHabitatPrior(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles) });
+const habitat = buildHabitatPrior(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
 const speciesById = new Map(data.species.map((s) => [s.id, s]));
