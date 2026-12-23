@@ -139,7 +139,7 @@ test('a friend sets their own iNaturalist username in Me: their list, not Lucas\
   await page.getByRole('tab', { name: 'Me' }).click();
   const me = page.locator('#tab-me');
   // A new phone opens Personalise straight away, with nothing of Lucas's.
-  await expect(me.locator('.me-edit')).toBeVisible();
+  await expect(me.getByLabel('Personalise', { exact: true })).toBeVisible();
   await expect(me.locator('.me-head')).toContainText('Add your iNaturalist username · 0 species · 0 walks');
   const input = page.getByLabel('iNaturalist username');
   await input.fill('nosuchperson');
