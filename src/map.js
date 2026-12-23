@@ -172,6 +172,7 @@ export function mountMap(el, options = {}) {
   // and again by refreshTheme() when the theme changes.
   let ink = {};
   const zoneColour = {};
+  let zoneFade = null; // set while a walk is on the map, so the trails show through
   function readTheme() {
     for (const k of Object.keys(ZONES)) zoneColour[k] = cssVar(`--zone-${k}`, '#3d6b4c');
     ink = {
@@ -188,7 +189,7 @@ export function mountMap(el, options = {}) {
   // same woodland), plus outline-only swamp and soak shapes ({ s: 1 }).
   const zoneStyle = (f) => (f.properties.s
     ? { stroke: true, color: ink.swamp, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: false }
-    : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: ink.zoneOpacity });
+    : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: zoneFade ?? ink.zoneOpacity });
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   // Habitat draws only inside the search radius, so the map shows a clean circle
@@ -650,12 +651,20 @@ export function mountMap(el, options = {}) {
     map.fitBounds(radiusBounds(filter), FIT);
   }
 
-  // Light or dark theme changed: redraw everything painted on canvas.
-  function refreshTheme() {
-    readTheme();
+  /** Fade the habitat colours to this opacity, or null for normal. */
+  function setZoneFade(opacity) {
+    zoneFade = opacity;
+    restyleZones();
+  }
+  function restyleZones() {
     zones.eachLayer((tile) => tile.eachLayer(restyle));
     bushland.setStyle(zoneStyle);
     overview.eachLayer((tile) => tile.setStyle(zoneStyle));
+  }
+  // Light or dark theme changed: redraw everything painted on canvas.
+  function refreshTheme() {
+    readTheme();
+    restyleZones();
     rockLayer.setStyle({ color: cssVar('--rock-line', '#0e1411') });
     unverifiedLayer.eachLayer((dot) => dot.setStyle({ color: ink.unverified }));
     ring.setStyle({ color: ink.accent });
@@ -672,6 +681,8 @@ export function mountMap(el, options = {}) {
     map,
     ready,
     setBasemap,
+    getBasemap: () => el.dataset.basemap,
+    setZoneFade,
     setFilter,
     getFilter: () => filter,
     picked: () => picked,

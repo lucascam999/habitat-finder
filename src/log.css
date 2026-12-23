@@ -133,6 +133,9 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 /* Live walk map and route drawer (24 Dec 2026, layout A): over the app's map. */
 body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[data-walk] .zone-toast, body[data-walk] #map-cards, body[data-walk] .map-tools { display: none; }
 .wk-top { position: fixed; z-index: 5; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 8px 14px; }
+.wk-maps { position: fixed; z-index: 5; top: calc(78px + env(safe-area-inset-top)); left: 12px; display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.wk-maps button { font: inherit; font-size: 0.8rem; min-height: 40px; padding: 0 13px; background: none; border: 0; color: var(--text); cursor: pointer; }
+.wk-maps button[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); font-weight: 700; }
 .wk-title { flex: 1; min-width: 0; }
 .wk-title b, .wk-title small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wk-title small { font-size: 0.78rem; color: var(--muted); }

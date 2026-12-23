@@ -6,7 +6,8 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { simplify } from './recce-core.js';
 import { ROUTE_COLOURS, PICK_LABEL, defaultOption } from './spot-detail.js';
 import { covered, coveredKm, findPoints, gapCount, pathMetres, stopsReached, trackPieces } from './walk-core.js';
-import { metresBetween } from './log-core.js';
+import { metresBetween, readStore, writeStore } from './log-core.js';
+import { BASEMAPS } from './map.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -16,6 +17,10 @@ function el(tag, attrs = {}, ...children) {
 }
 const button = (text, attrs, fn) => { const b = el('button', { type: 'button', ...attrs }, text); b.addEventListener('click', fn); return b; };
 const LINE = { walk: 'var(--walk-line)', drive: 'var(--drive-line)' };
+// Faint enough to read the trails under the habitat (Lucas, 24 Dec 2026).
+const ZONE_FADE = 0.16;
+const MAP_KEY = 'hf.walkMap.v1';
+const MAPS = ['dark', 'topo', 'satellite'];
 const PIN = { frogs: 'F', snakes: 'S', geckos: 'G', dusk: 'D' };
 
 /** A tap that needs a second tap to go through, so a pocket cannot end a walk. */
@@ -110,12 +115,23 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     const renderer = L.svg({ padding: 0.5 }).addTo(map);
     const head = el('div', { class: 'wk-top' });
     const panel = el('section', { class: 'wk-panel', 'aria-label': label });
-    document.body.append(head, panel);
+    // Its own map choice, remembered; the main map gets its own back on close.
+    const was = ctl.getBasemap();
+    const kept = readStore(localStorage, MAP_KEY, 'dark');
+    const maps = el('div', { class: 'wk-maps', role: 'group', 'aria-label': 'Map' });
+    const useMap = (key) => {
+      if (ctl.getBasemap() !== key) ctl.setBasemap(key);
+      for (const b of maps.children) b.setAttribute('aria-pressed', String(b.dataset.map === key));
+    };
+    maps.append(...MAPS.map((key) => button(BASEMAPS[key].label, { 'data-map': key }, () => { writeStore(localStorage, MAP_KEY, key); useMap(key); })));
+    useMap(MAPS.includes(kept) ? kept : 'dark');
+    ctl.setZoneFade(ZONE_FADE);
+    document.body.append(head, maps, panel);
     map.invalidateSize();
     // The part of the map left showing between the top bar and the panel.
     const strip = () => {
       const m = map.getContainer().getBoundingClientRect();
-      const top = head.getBoundingClientRect().bottom - m.top;
+      const top = maps.getBoundingClientRect().bottom - m.top;
       const bottom = panel.getBoundingClientRect().top - m.top;
       return { top, bottom, mid: L.point(m.width / 2, (top + bottom) / 2), height: m.height };
     };
@@ -126,7 +142,9 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
       close = null;
       live = null;
       for (const f of undo) f();
-      layer.remove(); renderer.remove(); head.remove(); panel.remove();
+      layer.remove(); renderer.remove(); head.remove(); maps.remove(); panel.remove();
+      ctl.setZoneFade(null);
+      if (ctl.getBasemap() !== was) ctl.setBasemap(was);
       delete document.body.dataset.walk;
       if (spot) ctl.clearSite();
       onLeave();

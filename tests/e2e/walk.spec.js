@@ -109,6 +109,8 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
 
   // Draw with the walking brush, then the driving one.
   await page.locator('[data-rv-draw]').click();
+  await page.locator('[data-map="satellite"]').click();
+  await expect(page.locator('#map')).toHaveAttribute('data-basemap', 'satellite');
   const box = await page.locator('#map').boundingBox();
   const drag = async (y) => {
     await page.mouse.move(box.width / 2 - 60, y);
@@ -138,6 +140,7 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   await expect(page.locator('#map .hf-find.placed')).toHaveCount(3);
   await expect(page.locator('[data-pin-species="broad-tailed-gecko"]')).toContainText('(2)');
   await page.locator('[data-wk-save]').click();
+  await expect(page.locator('#map')).toHaveAttribute('data-basemap', 'dark'); // the main map keeps its own
 
   await expect(page.locator('[data-rv="where"] .rv-finds li')).toHaveCount(3);
   await expect(page.locator('[data-rv="where"]')).toContainText('placed by hand');
