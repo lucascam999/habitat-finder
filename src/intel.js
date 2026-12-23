@@ -14,6 +14,8 @@ import {
 import { loadTargets, saveTargets } from './targets.js';
 import { targetIcon, targetMark } from './marks.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
+import { localDate } from './scoring/live.js';
+import { RIGHT, WRONG, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
 // night or dusk tag on each species instead of a separate Dusk tab.
@@ -99,12 +101,26 @@ function svg(tag, attrs = {}, ...children) {
 const GROUP_NAME = { frogs: 'frog', snakes: 'night snake', geckos: 'gecko', dusk: 'dusk' };
 const fmt = (x, unit) => `${Math.round(x)}${unit === '%' ? '%' : ` ${unit}`}`;
 
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+// Chart marks, drawn the same on the chart and in its key. Perfect is a thick
+// ring, tonight a thin one, so they read apart by weight and not by colour.
+const MARK = {
+  best: (x, y) => svg('circle', { class: 'cc-best', cx: x, cy: y, r: 5 }),
+  now: (x, y) => svg('circle', { class: 'cc-now', cx: x, cy: y, r: 7.5 }),
+  walk: (x, y) => svg('circle', { class: 'cc-walk', cx: x, cy: y, r: 3 }),
+  found: (x, y) => svg('path', { class: 'cc-walk found', d: `M${x} ${y - 5.5}l5.5 5.5l-5.5 5.5l-5.5 -5.5z` }),
+  away: (x, y) => svg('circle', { class: 'cc-walk away', cx: x, cy: y, r: 2.5 })
+};
+const keyItem = (mark, text) => el('li', { 'data-key': mark }, svg('svg', { viewBox: '0 0 18 18', 'aria-hidden': 'true' }, MARK[mark](9, 9)), el('span', {}, text));
+
 /**
  * Conditions chart (option C): temperature x rain matrix plus one strip per
  * condition, drawn from the same curves as the scores. tonight: that group's
- * inputs for tonight near home, or null.
+ * inputs for tonight near home, or null. past: the past-walks layer, off until
+ * asked for: { on, onToggle(on), load(matrix) -> { rows, missing: { failed, noPlace, notOut } }, where(log), when(date) }.
  */
-export function conditionsChart(groupModel, sp, tonight = null) {
+export function conditionsChart(groupModel, sp, tonight = null, past = null) {
   const cond = speciesConditions(groupModel, sp.id);
   const m = matrix(cond);
   const cw = 10; const ch = 10;
@@ -112,42 +128,112 @@ export function conditionsChart(groupModel, sp, tonight = null) {
   const cells = m.cells.flatMap((row, i) => row.map((v, j) => svg('rect', { x: j * cw, y: i * ch, width: cw + 0.5, height: ch + 0.5, style: `fill: ${shade(v)}` })));
   const px = (t) => ((Math.max(TEMP.min, Math.min(TEMP.max, t)) - TEMP.min) / (TEMP.max - TEMP.min)) * (W - cw) + cw / 2;
   const py = (r) => (1 - (Math.max(m.rain.min, Math.min(m.rain.max, r)) - m.rain.min) / (m.rain.max - m.rain.min)) * (H - ch) + ch / 2;
-  const inside = (v, max) => Math.max(5, Math.min(max - 5, v));
-  const best = svg('circle', { class: 'cc-best', cx: inside(px(m.best.temp), W), cy: inside(py(m.best.rain), H), r: 5 });
+  // Marks near an edge move in just enough to show whole.
+  const inside = (v, max, r) => Math.max(r, Math.min(max - r, v));
+  const put = (mark, wx, r) => MARK[mark](inside(px(wx[TEMP.input]), W, r), inside(py(wx[m.rain.input]), H, r));
+  const best = put('best', { [TEMP.input]: m.best.temp, [m.rain.input]: m.best.rain }, 8.5);
   const tv = tonight && Number.isFinite(tonight[TEMP.input]) && Number.isFinite(tonight[m.rain.input]) ? tonight : null;
-  const ring = tv ? svg('circle', { class: 'cc-now', cx: inside(px(tv[TEMP.input]), W), cy: inside(py(tv[m.rain.input]), H), r: 6 }) : null;
-  const grid = svg('svg', { class: 'cc-grid', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `Chance by ${TEMP.label.toLowerCase()} and ${m.rain.label.toLowerCase()}` }, ...cells, best, ring);
+  const ring = tv ? put('now', tv, 8.5) : null;
+  const walkLayer = svg('g', { class: 'cc-walks' });
+  const grid = svg('svg', { class: 'cc-grid', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `Chance by ${TEMP.label.toLowerCase()} and ${m.rain.label.toLowerCase()}` }, ...cells, walkLayer, best, ring);
   const rainShort = m.rain.input === 'rain24' ? 'Rain, 24 h' : 'Rain, 3 days';
   const matrixBox = el('div', { class: 'cc-matrix' },
     el('div', { class: 'cc-y' }, el('span', {}, `${m.rain.max} mm`), el('span', { class: 'cc-ylab' }, rainShort), el('span', {}, '0')),
     el('div', { class: 'cc-plot' }, grid,
-      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
+      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, groupModel.id === 'dusk' ? 'Temperature around sunset' : 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
   const legend = el('div', { class: 'cc-legend' }, el('i', { class: 'cc-ramp', style: `background: linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})` }),
     el('div', { class: 'cc-ends' }, el('span', {}, 'Not worth going'), el('span', {}, 'Perfect')));
   const rainWord = m.rain.input === 'rain24' ? 'in 24 hours' : 'in 3 days';
-  const caption = el('p', { class: 'meta' }, `Green dot: best (${fmt(m.best.temp, 'C')}${cond.factor(m.rain.input) ? `, ${fmt(m.best.rain, 'mm')} ${rainWord}` : ', any rain'}).`,
-    tv ? ` Ring: tonight near home (${fmt(tv[TEMP.input], 'C')}, ${fmt(tv[m.rain.input], 'mm')}).` : '');
+  const key = el('ul', { class: 'cc-key' },
+    keyItem('best', `Perfect: ${fmt(m.best.temp, 'C')}, ${cond.factor(m.rain.input) ? `${fmt(m.best.rain, 'mm')} ${rainWord}` : 'any rain'}`),
+    tv ? keyItem('now', `Tonight near home: ${fmt(tv[TEMP.input], 'C')}, ${fmt(tv[m.rain.input], 'mm')}`) : null);
 
   const group = GROUP_NAME[groupModel.id] || groupModel.id;
   const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : `no effect found for the ${group} group`);
   const NAMES = { tempWindow: 'Temp', rain72: 'Rain 3 days', rain24: 'Rain 24 h', rhWindow: 'Humidity', windMax: 'Wind' };
-  const rows = stripAxes(cond).map((axis) => [axis, NAMES[axis.input]]).map(([axis, name]) => {
+  const strips = new Map();
+  const tickAt = (axis, x, cls, title) => el('i', { class: cls, style: `left: ${Math.max(0, Math.min(100, ((x - axis.min) / (axis.max - axis.min)) * 100))}%`, title });
+  const rows = stripAxes(cond).map((axis) => {
     const pts = strip(cond, axis);
     const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${shade(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
     const now = tonight && Number.isFinite(tonight[axis.input]) ? tonight[axis.input] : null;
-    const tick = now === null ? null : el('i', { class: 'cc-tick', style: `left: ${Math.max(0, Math.min(100, ((now - axis.min) / (axis.max - axis.min)) * 100))}%`, title: `Tonight ${fmt(now, axis.unit)}` });
+    const bar = el('div', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `Tonight ${fmt(now, axis.unit)}`));
+    strips.set(axis, bar);
     return el('div', { class: 'cc-row' },
-      el('span', { class: 'cc-name' }, name),
-      el('div', { class: 'cc-track' }, el('div', { class: 'cc-strip', style: `background: ${bg}` }, tick),
+      el('span', { class: 'cc-name' }, NAMES[axis.input]),
+      el('div', { class: 'cc-track' }, bar,
         el('div', { class: 'cc-ends' }, el('span', {}, fmt(axis.min, axis.unit)), el('span', {}, fmt(axis.max, axis.unit)))),
       el('span', { class: 'cc-src' }, source(axis.input)));
   });
   const notes = [cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate: see the months above.'].filter(Boolean).join(' ');
+  const tickNote = el('p', { class: 'meta' });
+  const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: tonight near home.` : null, walks ? 'Thin ticks: your past walks where it is listed.' : null].filter(Boolean).join(' '); };
+  sayTicks(false);
+
+  // ---- Past walks, only while the button is on ----
+  const walksOut = el('div', { class: 'cc-past', role: 'status' });
+  let showing = 0;
+  function hideWalks() {
+    showing++;
+    walkLayer.replaceChildren();
+    walksOut.replaceChildren();
+    key.querySelectorAll('[data-key="walk"], [data-key="found"], [data-key="away"]').forEach((x) => x.remove());
+    for (const bar of strips.values()) bar.querySelectorAll('.cc-tick-walk').forEach((x) => x.remove());
+    sayTicks(false);
+  }
+  async function showWalks() {
+    hideWalks();
+    const turn = showing;
+    walksOut.replaceChildren(el('p', { class: 'meta' }, 'Looking up the weather on your walks...'));
+    const { rows: list, missing } = await past.load(m);
+    if (turn !== showing) return; // switched off while loading
+    const kind = (r) => (r.how ? 'found' : r.lives ? 'walk' : 'away');
+    const order = { away: 0, walk: 1, found: 2 };
+    walkLayer.replaceChildren(...[...list].sort((a, b) => order[kind(a)] - order[kind(b)]).map((r) => put(kind(r), r.wx, 6.5)));
+    const has = (k) => list.some((r) => kind(r) === k);
+    if (has('walk')) key.append(keyItem('walk', 'Past walk, not found'));
+    if (has('found')) key.append(keyItem('found', 'Past walk, found it'));
+    if (has('away')) key.append(keyItem('away', 'Past walk where it is not listed (not counted)'));
+    const here = list.filter((r) => r.lives);
+    for (const [axis, bar] of strips) for (const r of here) if (Number.isFinite(r.wx[axis.input])) bar.prepend(tickAt(axis, r.wx[axis.input], 'cc-tick-walk', `${past.when(r.date)} ${fmt(r.wx[axis.input], axis.unit)}`));
+    sayTicks(here.length > 0);
+    const t = tally(list);
+    const FIT = { right: 'Right', between: 'In between', wrong: 'Poor' };
+    const gaps = [
+      missing.failed ? `Could not look up the weather for ${plural(missing.failed, 'walk')}. Try again with a connection.` : null,
+      missing.noPlace ? `${plural(missing.noPlace, 'walk')} left out: no place saved.` : null,
+      missing.notOut ? `${plural(missing.notOut, 'walk')} left out: you were not out in this species' hours.` : null
+    ].filter(Boolean).join(' ');
+    const lost = gaps ? el('p', { class: 'meta' }, gaps) : null;
+    if (!list.length) { walksOut.replaceChildren(lost ?? el('p', {}, 'No walks logged yet.')); return; }
+    const count = (fit) => el('div', { class: `cc-count ${fit}`, 'data-fit': fit }, el('b', {}, String(t[fit])), el('span', {}, FIT[fit]));
+    walksOut.replaceChildren(...[
+      t.walks ? el('p', {}, `${plural(t.walks, 'walk')} where it is listed. ${t.found ? `Found on ${t.found}, ${t.foundRight} of them in the right conditions.` : 'Not found yet.'}`) : el('p', {}, 'None of your walks were at a spot where it is listed.'),
+      t.walks ? el('div', { class: 'cc-counts' }, count('right'), count('between'), count('wrong')) : null,
+      el('details', { class: 'cc-each' }, el('summary', {}, 'See each walk'), el('ul', {}, ...list.map((r) => el('li', { 'data-walk': r.id },
+        el('i', { class: 'cc-dot', style: `background: ${shade(r.v)}`, 'aria-hidden': 'true' }),
+        el('div', {}, el('b', {}, `${past.when(r.date)}, ${past.where(r.log)}`),
+          el('div', { class: 'meta' }, [fmt(r.wx.tempWindow, 'C'), `${fmt(r.wx[m.rain.input], 'mm')} ${rainWord}`, `${fmt(r.wx.rhWindow, '%')} humidity`, `gusts ${fmt(r.wx.gustMax, 'km/h')}`].join(', ')),
+          el('div', { class: 'meta' }, [r.how ? `${r.how === 'seen' ? 'Seen' : 'Heard'}` : r.lives ? 'Not found' : 'Not listed at this spot', r.lives ? `${FIT[r.fit].toLowerCase()} conditions` : null, r.timed ? null : 'usual hours used, no times logged'].filter(Boolean).join(', '))))))),
+      el('p', { class: 'meta' }, `Right is ${RIGHT * 100}% of perfect or better on temperature and rain, poor is under ${WRONG * 100}%. Those cut-offs are our own judgement. Weather is modelled for the area, not measured on the track.`),
+      lost
+    ].filter(Boolean));
+  }
+  let toggle = null;
+  if (past) {
+    toggle = el('button', { type: 'button', class: 'chip cc-toggle', 'aria-pressed': String(past.on), 'data-past-walks': '' }, 'Show my past walks');
+    toggle.addEventListener('click', () => {
+      const on = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(on));
+      past.onToggle(on);
+      if (on) showWalks(); else hideWalks();
+    });
+    if (past.on) showWalks();
+  }
   return [
-    el('div', { class: 'cc-box' }, el('div', { class: 'label in-sub' }, `Temperature x rain`), matrixBox, legend, caption),
-    el('div', { class: 'cc-box' }, el('div', { class: 'label in-sub' }, 'Each condition on its own'), ...rows,
-      tonight ? el('p', { class: 'meta' }, 'Tick: tonight near home.') : null, el('p', { class: 'meta' }, notes))
+    el('div', { class: 'cc-box' }, el('div', { class: 'cc-head' }, el('div', { class: 'label in-sub' }, `Temperature x rain`), toggle), matrixBox, legend, key, walksOut),
+    el('div', { class: 'cc-box' }, el('div', { class: 'label in-sub' }, 'Each condition on its own'), ...rows, tickNote, el('p', { class: 'meta' }, notes))
   ];
 }
 
@@ -428,6 +514,30 @@ export function renderIntel(root, data, ctx = {}) {
   }
   const para = (text) => (text ? el('p', {}, text) : null);
 
+  // Past walks on the conditions chart. Off by default, and off again as soon
+  // as another species or the list is opened.
+  function pastWalks(sp) {
+    const spotOf = (log) => data.spots.find((s) => s.id === log.spotId) ?? null;
+    const locOf = (log) => log.place ?? spotOf(log)?.location ?? null;
+    const usual = { night: groupModels.get(sp.group === 'dusk' ? 'frogs' : sp.group)?.window ?? { start: '20:00', end: '23:00' }, dusk: groupModels.get('dusk')?.window ?? { start: 'sunset-60', end: 'sunset+30' } };
+    return {
+      on: state.walksFor === sp.id,
+      onToggle: (on) => { state.walksFor = on ? sp.id : null; },
+      where: (log) => log.place?.name || spotName(log.spotId),
+      when: (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }),
+      load: async (m) => {
+        const logs = readLogs();
+        const weather = await loadWalkWeather(logs, { locOf, usual, today: localDate(), store });
+        const rows = walkRows(logs, weather, {
+          speciesId: sp.id, dusk: sp.group === 'dusk', rainInput: m.rain.input, valueAt: m.at,
+          listedAt: (log) => Boolean(spotsFor.get(sp.id)?.has(log.spotId))
+        });
+        const noPlace = logs.filter((l) => !locOf(l)).length;
+        return { rows, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - rows.length } };
+      }
+    };
+  }
+
   function detailView(id) {
     const sp = byId.get(id);
     const p = profiles.get(id) || {};
@@ -486,7 +596,7 @@ export function renderIntel(root, data, ctx = {}) {
       months,
       section('How to find it', methods, para(p.how?.text)),
       section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
-      groupModels.get(sp.group) ? section('Best conditions to find it', ...conditionsChart(groupModels.get(sp.group), sp, ctx.getTonight?.(sp.group) ?? null)) : null,
+      groupModels.get(sp.group) ? section('Best conditions to find it', ...conditionsChart(groupModels.get(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
       section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
       section('Identification', para(p.identification?.features), look ? el('div', { class: 'label in-sub' }, 'Look-alikes') : null, look),
@@ -551,6 +661,7 @@ export function renderIntel(root, data, ctx = {}) {
     targets = getTargets();
     inatRows.last = inatRows();
     life = lifeList(readLogs(), inatRows.last);
+    if (state.walksFor !== state.open) state.walksFor = null;
     const sheet = root.closest('.sheet');
     if (state.open && byId.has(state.open)) {
       root.replaceChildren(...detailView(state.open).filter(Boolean));
