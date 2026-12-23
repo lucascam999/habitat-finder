@@ -21,6 +21,16 @@ function fmt(v, input) {
 }
 
 /**
+ * "up from 8% from your walks", when his own walks move the shown percent for
+ * a species he has looked for. Null otherwise.
+ */
+export function walkNote(s) {
+  if (!s.walkEvidence?.looked || s.without === undefined) return null;
+  const [a, b] = [pct(s.without), pct(s.today)];
+  return a === b ? null : `${b > a ? 'up' : 'down'} from ${a}% from your walks`;
+}
+
+/**
  * @param {object} score  scoreSpot() result.
  * @param {Map<string, object>} speciesById  species.json records.
  * @param {number} [top]  How many likely species to list.
@@ -41,6 +51,7 @@ export function spotView(score, speciesById, top = 5) {
     recent: s.presenceBasis === 'recent-record',
     estimate: s.presenceBasis === 'habitat-estimate',
     raised: Boolean(s.raised),
+    walks: walkNote(s),
     threatened: Boolean(speciesById.get(s.speciesId)?.threatened),
     chance: s.today,
     best: s.bestDay,

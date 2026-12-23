@@ -11,7 +11,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { scoreSpotLive, localDate } from '../src/scoring/live.js';
-import { calibrate, trialsFromLogs } from '../src/scoring/calibrate.js';
+import { learnFromWalks, spotMix } from '../src/scoring/learn.js';
 import { siteScore, gateWalkInKm } from '../src/scoring/site.js';
 import { DEFAULT_FILTER, candidates } from '../src/spot-filter.js';
 import { kmBetween } from '../src/data.js';
@@ -33,7 +33,8 @@ const data = { species: read('species').species, spots: read('spots').spots };
 const fileRecords = new Map(read('local-records').spots.map((r) => [r.id, recordsFromFile(r)]));
 const groupModels = new Map(read('scoring-model').groups.map((g) => [g.id, g]));
 const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]));
-const calibration = calibrate(trialsFromLogs(read('walk-logs').logs));
+// Only the walks in the repo: the ones on Lucas's phone stay there.
+const calibration = learnFromWalks(read('walk-logs').logs, { baseP2: (id) => profiles.get(id)?.p2 ?? null });
 const habitat = buildHabitatPrior(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
@@ -54,7 +55,7 @@ const rows = [];
 for (const spot of pool.values()) {
   try {
     const { run: fetcher, state } = strictFetcher();
-    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat });
+    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat, mix: spotMix(spot, routesById.get(spot.id)) });
     if (state.failed) throw new Error(state.failed);
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
     const site = siteScore(score, { spot, speciesById, profiles, km, gateWalkKm: gateWalkInKm(spot, data.spots, routesById.get(spot.id)) });

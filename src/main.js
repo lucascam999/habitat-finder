@@ -3,6 +3,7 @@ import { goFor, siteGo, nightGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
+import { LEARN_KEY } from './scoring/learn.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { watchTheme } from './theme.js';
@@ -1417,7 +1418,7 @@ async function start() {
     }
   }
   try {
-    if (dataDir() === 'data') scorer = createScorer(data);
+    if (dataDir() === 'data') scorer = createScorer(data, { repoWalks: repoWalksFor(data, localStorage), walks: readStore(localStorage, LOGS_KEY, []), learn: readStore(localStorage, LEARN_KEY, 'on') !== 'off' });
     if (currentFilter.speciesId && !speciesById.has(currentFilter.speciesId)) currentFilter = { ...currentFilter, speciesId: null };
     if (currentFilter.unseen || currentFilter.targetsOnly) applyKeep(currentFilter);
     meApi?.refresh(); // Me renders before Intel and the scorer exist

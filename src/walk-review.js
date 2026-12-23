@@ -220,16 +220,21 @@ export function reviewNodes(o) {
   return out;
 }
 
-/** @param {object} o { p: findPatterns() result, busy, onBack(), onCopy(button) } */
-export function patternNodes({ p, busy, onBack, onCopy }) {
+/** @param {object} o { p: findPatterns() result, learning { on, walks, shifts, name(id), onToggle() }, busy, onBack(), onCopy(button) } */
+export function patternNodes({ p, learning, busy, onBack, onCopy }) {
   const items = (xs) => el('ul', { class: 'rv-pat' }, ...xs.map((x) => el('li', {}, x.text, el('div', { class: 'meta' }, `From ${x.basis}`))));
   return [
     el('div', { class: 'rv-head' }, button('\u2039', { class: 'sd-back', 'aria-label': 'Back to the log' }, onBack),
       el('div', {}, el('h2', {}, 'Patterns'), el('div', { class: 'meta' }, `${p.walks} walk${p.walks === 1 ? '' : 's'}, ${p.finds} species logged${busy ? '. Filling in older walks...' : ''}`))),
-    p.enough ? el('p', { class: 'meta rv-intro' }, 'Ideas to test, not proof. None of this changes your scores.')
+    p.enough ? el('p', { class: 'meta rv-intro' }, 'Ideas to test, not proof. The more walks agree, the more they count in your scores.')
       : el('p', { class: 'lg-flash', 'data-rv-early': '' }, 'Too few walks to trust a pattern yet. Treat anything below as an idea to test.'),
     card('habits', 'What your walks have in common', p.habits.length ? items(p.habits) : el('p', { class: 'meta' }, 'Nothing stands out yet. It takes at least 3 walks with times, weather or a route.')),
     card('found', 'Where finds differ from the ground you covered', p.found.length ? items(p.found) : el('p', { class: 'meta' }, 'Nothing yet. It takes at least 3 placed finds of one group over 2 walks with a route.')),
+    learning ? card('scores', 'What your walks do to your scores',
+      el('p', {}, learning.on ? `${learning.walks} walk${learning.walks === 1 ? '' : 's'} count${learning.walks === 1 ? 's' : ''} so far, finds and blanks both. Each is a half vote against the research, so it takes many to move a score far.` : 'Switched off. Scores use the research and public sightings only.'),
+      learning.on && learning.shifts.length ? fold('Biggest shifts', el('ul', { class: 'rv-pat' }, ...learning.shifts.map((x) => el('li', {}, `${learning.name(x.id)}: find rate ${x.move}`, el('div', { class: 'meta' }, `Found on ${x.found} of ${x.looked} walks, about ${x.expected.toFixed(1)} expected${x.withGroup ? '. This one moves with the rest of its group' : ''}`))))) : null,
+      el('p', { class: 'meta' }, 'They change how easily an animal is found and which habitat it favours, never whether it lives at a spot. New walks count from the next time you open the app, and it all happens on this phone.'),
+      button(learning.on ? 'Leave my walks out of the scores' : 'Use my walks in the scores', { class: 'btn', 'data-rv-learn': '' }, learning.onToggle)) : null,
     p.needs.length ? card('needs', 'What would sharpen this', el('ul', { class: 'rv-list try' }, ...p.needs.map((t) => el('li', {}, `${t}.`)))) : null,
     card('hand', 'Dig deeper with Claude', el('p', { class: 'meta' }, 'Copies the times, weather, habitat and distances for every walk. It leaves out all coordinates, tracks and notes. Paste it into the project chat.'),
       button('Copy walk data', { class: 'btn', 'data-rv-copy': '' }, (e) => onCopy(e.currentTarget)))

@@ -21,6 +21,7 @@
 // spot's best-day chance (Lucas's rule: a good night cannot lift a spot above
 // its habitat).
 import { ADD_FROM } from './habitat-prior.js';
+import { walkRate } from './learn.js';
 
 export const HABITAT_USE = { likely: 0.9, possible: 0.6, occasional: 0.3 };
 export const NIGHT_GROUPS = ['frogs', 'snakes', 'geckos'];
@@ -162,12 +163,13 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {Record<string, {allTime: number, last90: number}>} [args.local]  Local records per species.
  * @param {number} [args.herpTotal]     All local herp records (same radius).
  * @param {number} [args.hours]         Search hours.
- * @param {object} [args.calibration]   From calibrate(): rate multipliers per group and species.
+ * @param {object} [args.calibration]   From learnFromWalks(): find rate multipliers from Lucas's own walks.
+ * @param {object} [args.mix]            Habitat along the spot's route ({zone: percent}), for what his walks say about habitat.
  * @param {Set<string>} [args.threatened] Species ids whose iNaturalist records are obscured.
  * @param {object} [args.habitat]       buildHabitatPrior() result: what similar habitat nearby supports.
  * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null }) {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
@@ -243,7 +245,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       cond = g.guilds[guild.id].conditions;
     }
     const season = seasonOn(prof.season, date);
-    const k = (calibration?.groups?.[t.group] ?? 1) * (calibration?.species?.[t.speciesId] ?? 1);
+    const k = walkRate(calibration, t.group, t.speciesId, mix);
     const p2 = 1 - Math.pow(1 - prof.p2, k);
     const vetoed = cond?.vetoes.length > 0;
     const weather = cond ? cond.activity * cond.detection : 1;
@@ -258,6 +260,10 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       inferred: Boolean(t.inferred),
       raised: Boolean(t.raised),
       p2: round2(p2),
+      // Shown as "from your walks": the find rate they set, and the chance without them.
+      walkRate: round2(k),
+      walkEvidence: calibration?.evidence?.[t.speciesId] ?? null,
+      without: findChance(pres.psi, prof.p2, exposure, hours),
       season: round2(season),
       weather: round2(weather),
       today: findChance(pres.psi, p2, exposure, hours),

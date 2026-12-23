@@ -98,7 +98,7 @@ Golden-crowned Snake (21 Dec, after Lucas asked why it scored so low on a 19 C n
 
 1. **Every load** pulls tonight's forecast (Open-Meteo) and the last 90 days of local records (iNaturalist), and rescores every spot. So the picture changes day to day.
 2. **Every week** a scheduled job reruns `scripts/refit-profiles.mjs` on the newest iNaturalist records (season, hours, base rates) and commits the result when the tests pass.
-3. **Every walk log** stores the chances the model gave each target species that night. [`src/scoring/calibrate.js`](../../src/scoring/calibrate.js) fits a rate multiplier per group, then per species, by maximum a posteriori with a log-normal prior (sigma 0.7, **judgement call**), so one blank night cannot crush a rate, but a season of walks can. The Brier score (0 perfect, 0.25 a coin toss) is tracked so we can see whether the model is getting better.
+3. **Every walk log** stores the chances the model gave each target species that night. [`src/scoring/calibrate.js`](../../src/scoring/calibrate.js) fits a rate multiplier per group, then per species, by maximum a posteriori with a log-normal prior (sigma 0.35, **judgement call**), so one blank night cannot crush a rate, but a season of walks can. The Brier score (0 perfect, 0.25 a coin toss) is tracked so we can see whether the model is getting better.
 4. **New evidence** goes into `data/evidence.json` and the curves cite it; a test fails if a curve cites evidence that does not exist or has no evidence without being marked a judgement call.
 
 ## Known limits
@@ -215,3 +215,15 @@ Lucas: "my data will be sqeued though because im only going to go on good nights
 - Walks only ever adjust find rates (how easily a species is found when active). They never change whether a species is at a spot (presence), so a walk with no find never marks a spot or species as absent.
 - Good-night selection is partly handled because each trial carries that night's season and weather exposure, so a good night is expected to give more finds.
 - Each walk counts as half a trial and the prior is tight (log-normal, sigma 0.35, was 0.7). With his 4 logged walks the frog rate is now 1.32x (it was 2.65x), geckos 1.05x, others unchanged. Judgement calls.
+
+## What his walks teach the scores (Lucas, 24 Dec 2026)
+
+Lucas asked for the patterns in his walks to be used in the scoring and in how each species is understood, not only shown to him. This replaces the earlier rule that patterns never change scores. The standing rule above still holds: they inform, they do not prove. [`src/scoring/learn.js`](../../src/scoring/learn.js):
+
+- **Runs on the phone.** His logs stay there. The nightly GitHub alert only knows the walks in this repo, so its numbers can differ a little from his phone.
+- **Rate.** The same calibration as above, now over the walks on his phone too, and always restarted from the published base rate (`activity-profiles.json`), so nothing learnt is counted twice. A group counts only if he was out while it was active: a walk begun after dark is not a blank for dusk reptiles.
+- **Habitat.** Finds in each habitat are compared with the finds expected from the ground he covered there. Expected search is each walk's own model chance (`-log(1 - p)`) split over its habitat mix, so blank walks count as ground covered. Finds are one per species per walk, however many pins. The lift is `(8 + 0.5 x finds) / (8 + 0.5 x expected)`, held between 0.67 and 1.5. A species starts from the lift of the rest of its group. The 8, the half weight and the limits are **judgement calls**: one find moves a habitat by about 5%.
+- **Where it applies.** Only the find rate at a spot, by the habitat mix of its main route. Never presence, never the season or weather curves, which stay with the 10 years of public records.
+- **Labelled.** A spot's species list says "up from 8% from your walks" whenever the shown percent moves. The species page has a "From your walks" section beside the research. The patterns page shows the biggest shifts and has an off switch.
+- **Stable.** Learnt once when the app opens. The same logs always give the same numbers.
+- **Not circular.** When a walk is reviewed, its chances are worked out without its own finds.
