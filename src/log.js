@@ -28,7 +28,7 @@ import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { repoWalksFor } from './inat-life.js';
-import { cachedWalkObs, readPicks, refreshWalkObs, setPick, walkSightings } from './inat-walks.js';
+import { cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
@@ -587,7 +587,8 @@ export function renderLog(root, data, ctx = {}) {
 
   // His own iNaturalist sightings, asked for once per visit to the Log.
   const byTaxon = new Map(data.species.filter((x) => x.inatTaxonId).map((x) => [x.inatTaxonId, x.id]));
-  const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { loc: spots.get(log.spotId)?.location || log.place || null, list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
+  const placeOf = (log) => ({ log, loc: spots.get(log.spotId)?.location || log.place || null, trails: (ctx.routeFor?.(log.spotId)?.options || []).map((o) => o.path) });
+  const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { walks: allLogs().map(placeOf), walkOf: readWalkOf(storage), list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
   let asked = false;
   function loadSightings(force = false) {
     if (asked && !force) return;
@@ -654,6 +655,22 @@ export function renderLog(root, data, ctx = {}) {
         },
         sightings: sightingsFor(log),
         onPick: (obsId, pick) => { setPick(obsId, pick, storage); draw(); },
+        otherWalks: allLogs().filter((l) => l.id !== log.id && l.date === log.date).map((l) => ({ id: l.id, name: whereName(l) })),
+        walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
+        onWalkOf: (ids, walkId) => { setWalkOf(ids, walkId, storage); draw(); },
+        // A find logged on the wrong walk, with its pin, time and taps.
+        onMoveFind: (speciesId, walkId) => {
+          const to = getLog(walkId);
+          const f = log.found.find((x) => x.speciesId === speciesId);
+          if (!to || !f) return;
+          const had = to.found.find((x) => x.speciesId === speciesId);
+          const joined = had ? { ...f, ...had, how: had.how === 'seen' || f.how === 'seen' ? 'seen' : had.how, ...(had.count || f.count ? { count: (had.count || 1) + (f.count || 1) } : {}), ...(had.pts || f.pts ? { pts: [...(had.pts || []), ...(f.pts || [])] } : {}) } : f;
+          if (!patchWalk(walkId, { found: [...to.found.filter((x) => x.speciesId !== speciesId), joined] })) return;
+          patchWalk(log.id, { found: log.found.filter((x) => x.speciesId !== speciesId) });
+          flash(`${speciesName(speciesId)} moved to ${whereName(to)}.`);
+          draw();
+          refreshReview(log.id);
+        },
         onAddFind: (x) => {
           patchWalk(log.id, { found: [...log.found, { speciesId: x.speciesId, how: 'seen', count: 1, at: new Date(x.at).toISOString(), ...(x.pt ? { pts: [[...x.pt, new Date(x.at).toISOString(), 'gps']] } : {}) }] });
           draw();

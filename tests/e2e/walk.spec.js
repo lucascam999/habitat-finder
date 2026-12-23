@@ -299,3 +299,40 @@ test('a rough line snaps to the trail, keeps his own line, and a saved route can
   await page.locator('[data-wk-save]').click();
   expect((await logs(page))[0].drawn).toEqual([{ mode: 'walk', path: rough }]);
 });
+
+test('two walks in one night: a sighting that fits both waits on both until he picks', async ({ page }) => {
+  const date = yesterday();
+  await page.addInitScript(([k, d]) => {
+    localStorage.setItem('hf.inatUser.v1', 'lucascameron');
+    const w = (spotId, found = []) => ({ id: `${d}-${spotId}`, date: d, spotId, hours: 2, method: 'walk', found, targets: [], modelVersion: 'pending', source: 'x' });
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([w('gibberagong-track-bobbin-head', [{ speciesId: 'broad-tailed-gecko', how: 'seen' }]), w('murrua-fire-trail-ku-ring-gai')]));
+  }, [KEY, date]);
+  const route = (await (await page.request.get('/data/routes.json')).json()).routes.find((r) => r.id === 'gibberagong-track-bobbin-head').options[0].path;
+  const murrua = (await (await page.request.get('/data/routes.json')).json()).routes.find((r) => r.id === 'murrua-fire-trail-ku-ring-gai').options.flatMap((o) => o.path);
+  const far = [...route].sort((a, b) => Math.min(...murrua.map((m) => Math.hypot(m[0] - b[0], m[1] - b[1]))) - Math.min(...murrua.map((m) => Math.hypot(m[0] - a[0], m[1] - a[1]))))[0];
+  const obs = (id, name, extra) => ({ id, observed_on: date, time_observed_at: `${date}T21:30:00+11:00`, location: `${far[0]},${far[1]}`, positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'research', taxon: { id: id * 10, rank: 'species', name, preferred_common_name: name, ancestor_ids: [19350] }, ...extra });
+  const results = [obs(1, 'Clear Owl'), obs(2, 'Hidden Owl', { obscured: true })];
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?.*d1=/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results }) }));
+  await openLog(page);
+  const card = page.locator('[data-rv="others"]');
+  const open = async (id) => { await page.locator(`[data-review$="${id}"]`).first().click(); };
+  const back = () => page.getByRole('button', { name: 'Back to the log' }).click();
+  await open('murrua-fire-trail-ku-ring-gai');
+  await expect(card.locator('[data-rv-pending] li')).toHaveCount(1);
+  await expect(card).toContainText('Hidden Owl');
+  await expect(card).not.toContainText('Clear Owl'); // its GPS is on the other track
+  await back();
+  await open('gibberagong-track-bobbin-head');
+  await expect(card.locator('.rv-others')).toContainText('Clear Owl');
+  await card.locator('[data-rv-pending] [data-walk-of$="gibberagong-track-bobbin-head"]').click();
+  await expect(card.locator('[data-rv-pending]')).toHaveCount(0);
+  await expect(card.locator('.rv-others > li')).toHaveCount(2);
+  // A find logged on the wrong walk can go too.
+  await page.locator('[data-find="broad-tailed-gecko"] summary').click();
+  await page.locator('[data-move-find$="murrua-fire-trail-ku-ring-gai"]').click();
+  await expect(page.locator('[data-find="broad-tailed-gecko"]')).toHaveCount(0);
+  await back();
+  await open('murrua-fire-trail-ku-ring-gai');
+  await expect(page.locator('[data-find="broad-tailed-gecko"]')).toHaveCount(1);
+  await expect(card).toHaveCount(0);
+});

@@ -260,3 +260,10 @@ details.wf-row > summary::-webkit-details-marker { display: none; }
 .wf-fit { text-align: right; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .wf-head .wf-fit { font-size: 0.7rem; font-weight: 400; }
 .wf-more { padding: 4px 0 12px; }
+
+/* Sightings that could be from another walk the same night. */
+.rv-pending { border: 1px solid var(--warn); border-radius: 14px; padding: 12px; margin: 8px 0 12px; }
+.rv-pending p { margin: 6px 0; }
+.rv-which { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rv-which .chip { min-height: 40px; font: inherit; font-size: 0.8rem; text-align: left; cursor: pointer; }
+.rv-others .rv-move, .rv-herps .rv-move { display: block; color: var(--accent); background: none; border: 0; padding: 0; text-align: left; }
