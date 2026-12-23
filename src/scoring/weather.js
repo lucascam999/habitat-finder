@@ -85,8 +85,11 @@ export function roughLines(spots, gustLimit = null) {
   if (peaks.length) {
     const lo = Math.min(...peaks);
     const hi = Math.max(...peaks);
-    const top = all.reduce((a, b) => ((b.gust ?? -1) > (a.gust ?? -1) ? b : a));
-    lines.push(`Wind: gusts of ${lo === hi ? hi : `${lo} to ${hi}`} km/h, strongest ${span([top])}${gustLimit !== null && hi > gustLimit ? `. The app's safety limit is ${gustLimit}` : ''}.`);
+    // The worst spot's gust in each hour, so an evening that eases shows it.
+    const byHour = new Map();
+    for (const h of all) if (h.gust !== null) byHour.set(h.hour, Math.max(byHour.get(h.hour) ?? 0, Math.round(h.gust)));
+    const hourly = [...byHour].sort((a, b) => a[0] - b[0]).map(([h, g]) => `${g} from ${clock(h)}`).join(', ');
+    lines.push(`Wind: gusts of ${lo === hi ? hi : `${lo} to ${hi}`} km/h${gustLimit !== null && hi > gustLimit ? ` (safety limit ${gustLimit})` : ''}. Strongest by hour: ${hourly}.`);
   }
   const storm = all.filter((h) => h.thunder);
   if (storm.length) lines.push(`Storms: thunderstorms forecast ${span(storm)}.`);

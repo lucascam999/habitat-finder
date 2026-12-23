@@ -520,7 +520,7 @@ test('rough weather box: gust range, storm and rain hours, read for the hour the
   });
   const hours = (o) => windowHours(o, '2026-12-24', { start: '20:00', end: '23:00' });
   assert.deepEqual(roughLines([hours(om(43, 1, 0)), hours(om(68, 95, 4))], 40), [
-    "Wind: gusts of 43 to 68 km/h, strongest 9pm to 10pm. The app's safety limit is 40.",
+    "Wind: gusts of 43 to 68 km/h (safety limit 40). Strongest by hour: 20 from 8pm, 68 from 9pm, 20 from 10pm.",
     'Storms: thunderstorms forecast 8pm to 9pm.',
     'Rain: up to 4 mm an hour, 8pm to 9pm.'
   ]);
