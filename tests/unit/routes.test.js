@@ -228,3 +228,22 @@ test('no walk follows a road open to night traffic: only the West Head Rd stretc
     assert.ok(o.accessLeg && o.accessLeg.openRoadM > 0, `${o.id} access leg must carry its open-road metres`);
   }
 });
+
+test('cruise routes get walk stops where a walk parks on the road, in driving order', async () => {
+  const { withWalkStops } = await import('../../src/cruise-stops.js');
+  const cruise = { id: 'c', methods: ['road-cruise'] };
+  const near = { id: 'w1', name: 'Near Walk', methods: ['trail'], parking: { name: 'Car park', lat: -33.0, lng: 151.0021 }, walkInKm: 2 };
+  const far = { id: 'w2', name: 'Far Walk', methods: ['trail'], parking: { name: 'Far park', lat: -33.05, lng: 151.0 } };
+    const route = { id: 'c', options: [{ id: 'road', mode: 'cruise', path: [[-33, 151], [-33, 151.002], [-33, 151.004], [-33, 151.006]], stops: [{ n: 1, at: [-33, 151.005], kind: 'crossing', title: 'Creek' }] }] };
+  const out = withWalkStops(route, cruise, [near, far]);
+  const stops = out.options[0].stops;
+  assert.deepEqual(stops.map((s) => [s.n, s.kind]), [[1, 'walk'], [2, 'crossing']]);
+  assert.equal(stops[0].walkId, 'w1');
+  assert.match(stops[0].text, /Park at Car park \(beside the road\)/);
+  assert.equal(route.options[0].stops.length, 1, 'input left alone');
+  // The real Bobbin Head cruise passes the Gibberagong Track parking.
+  const r = data.routes.find((x) => x.id === 'bobbin-head-roads-night-cruise');
+  const s = data.spots.find((x) => x.id === r.id);
+  const real = withWalkStops(r, s, data.spots);
+  assert.ok(real.options.some((o) => (o.stops || []).some((st) => st.walkId === 'gibberagong-track-bobbin-head')));
+});
