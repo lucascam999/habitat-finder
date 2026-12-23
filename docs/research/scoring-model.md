@@ -198,6 +198,15 @@ Four fixes, so a spot in the same bush as its neighbours scores like them unless
 
 Checks (23 Dec, forecast for that night): leave one out over the 12 spots with 200 or more records, AUC 0.95 (was 0.82). Calibration: predicted 0.03 recorded 0.01, 0.18 to 0.06, 0.38 to 0.22, 0.60 to 0.43, 0.76 to 0.79, so the middle is still optimistic by about 0.15. Hiding all records at those 12 spots: Spearman 0.87, mean 4.56 real against 4.61 hidden; quiet spots (under 100 records) now average 4.5, the same as busy ones.
 
+### Tidal water (24 Dec 2026, after Lucas asked whether Bobbin Head's estuary should count as frog habitat)
+
+Frogs need fresh water to breed: most tadpoles die at a fraction of seawater salinity (kearney-2012-salinity), and the few Australian frogs known to breed in brackish water manage about 5 ppt against seawater's 35 (hopkins-2020-crinia-salinity). So:
+- A zone on tidal water carries `tidal: true` (schema first). Frogs listed there count as occasional at most, except Common Eastern Froglet and Green and Golden Bell Frog (SALT_TOLERANT in model.js), and a tidal zone adds no frog estimates or habitat rate.
+- Which routes touch tidal water was checked against Saline Wetlands (mangrove, saltmarsh, seagrass) in the Sydney Metro vegetation map v3.1 plus open water over 2 ha. Share of the main route within 100 m: Narrabeen Lagoon 100%, Gore Cove 67%, Gibberagong 58%, North Arm 43%, Magazine Track 24%, Smiths Creek 8%, Bobbin Head cruise 5%. Gore Cove, North Arm and Magazine Track list their frogs on fresh gully zones (Berry Creek, Scotts Creek, fern gullies), so they keep them.
+- Gibberagong: frogs moved from the mangrove zone to "Cockle Creek above the tide and its side soaks" (the fresh upper creek and gullies the track climbs, 53% of the route is mapped wet forest). The 35 Eastern Dwarf Tree Frog records within 1.2 km of Bobbin Head all sit 200 to 550 m from tidal water at Mount Colah, so they come from fresh water.
+- Narrabeen: the lagoon fringe is a brackish coastal lagoon, so its Striped Marsh Frog drops to occasional.
+- Snakes and geckos keep their scores: Sydney's night snake targets (Golden-crowned, Bandy-bandy, Death Adder, Broad-headed) live on sandstone and eat lizards and blind snakes, not frogs.
+
 ## Standing rule: Lucas's walks are a light input (Lucas, 23 Dec 2026)
 
 Lucas: "my data will be sqeued though because im only going to go on good nights to spots i think ill find things and probably not gonna catch every species that could be there.. i wouldnt hold my data about a spot as gospel, my data again can inform some things but it does not prove or disprove a spot necessarily."

@@ -101,6 +101,7 @@ export function speciesByZone(spot, speciesById) {
     return {
       name: z.name,
       habitat: z.habitat,
+      tidal: !!z.tidal,
       habitatLabel: ZONE_LABEL[z.habitat],
       night: targets.filter((t) => t.group !== 'dusk').length,
       dusk: targets.filter((t) => t.group === 'dusk').length,
@@ -555,7 +556,7 @@ export function renderSpotDetail(root, ctx) {
     zones.append(el('details', { class: 'sd-zone' },
       el('summary', {},
         el('i', { class: 'sw', style: `background: var(--zone-${z.habitat})` }),
-        el('span', { class: 'name' }, z.name),
+        el('span', { class: 'name' }, z.name, z.tidal ? el('em', {}, ' tidal water: frogs keep to fresh soaks') : null),
         el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} dusk` : ''}`)),
       list));
   }

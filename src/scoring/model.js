@@ -96,6 +96,15 @@ export function guildModel(groupModel, guild) {
 }
 
 /**
+ * Frogs shown to breed in brackish water, so tidal edges are not held against
+ * them. Common Eastern Froglet: eggs laid in brackish water, tadpoles reach
+ * metamorphosis at up to 5 ppt (Hopkins et al. 2020). Green and Golden Bell
+ * Frog: tadpoles survive 16% seawater (Kearney et al. 2012). Seawater is about
+ * 35 ppt, so open mangrove creeks are still poor even for these.
+ */
+export const SALT_TOLERANT = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
+
+/**
  * Chance the species uses the habitat this spot's walk covers.
  * @param {string} likelihood  Best zone likelihood for the species at the spot.
  * @param {{allTime?: number, last90?: number}} local  Local research-grade records of the species.
@@ -162,7 +171,12 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
-    for (const t of zone.targets) {
+    for (let t of zone.targets) {
+      // Tidal water: frogs need fresh water, so a frog listed on a tidal zone
+      // counts as occasional at most, unless it is shown to breed in brackish
+      // water (SALT_TOLERANT).
+      if (zone.tidal && t.group === 'frogs' && !SALT_TOLERANT.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
+      if (zone.tidal && t.group === 'frogs') t = { ...t, tidal: true };
       // Cruise roads behind a gate that locks around dark are scored on the
       // dusk group alone, so they never rank for the night. Walks are scored
       // as normal (Lucas, 22 Dec).
@@ -177,12 +191,16 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
   // zones and the habitat mapped along its route, then weighed down by however
   // much searching nearby found nothing.
   const habitats = habitat?.habitatsOf ? habitat.habitatsOf(spot) : spot.zones.map((z) => z.habitat);
+  // Habitats a frog estimate can come from: every one except those that only
+  // appear on tidal zones.
+  const freshHabitats = new Set(habitats.filter((h) => !spot.zones.some((z) => z.habitat === h) || spot.zones.some((z) => z.habitat === h && !z.tidal)));
   if (habitat && speciesGroup) {
     for (const h of habitats) {
       const zone = spot.zones.find((z) => z.habitat === h)?.name ?? 'Mapped along the route';
       for (const x of habitat.pool(h)) {
         const group = speciesGroup.get(x.speciesId);
         if (!group || (spot.openHoursOnly && group !== 'dusk')) continue;
+        if (group === 'frogs' && !freshHabitats.has(h)) continue;
         const key = `${group}:${x.speciesId}`;
         if (!targets.has(key)) targets.set(key, { speciesId: x.speciesId, group, likelihood: 'possible', zone, habitat: h, inferred: true });
       }
@@ -206,7 +224,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     // A listed species marked "occasional" from few local records, where its
     // habitat supports it as well as an added estimate: at least "possible".
     const r = rateFor(t);
-    if (!t.inferred && r !== null && r >= ADD_FROM && HABITAT_USE[t.likelihood] < HABITAT_USE.possible) t = { ...t, likelihood: 'possible', raised: true };
+    if (!t.inferred && !t.tidal && r !== null && r >= ADD_FROM && HABITAT_USE[t.likelihood] < HABITAT_USE.possible) t = { ...t, likelihood: 'possible', raised: true };
     // The habitat rate already is a presence rate, so an added species is not
     // discounted again by a label.
     const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, threatened.has(t.speciesId), r);
