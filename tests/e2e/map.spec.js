@@ -349,7 +349,8 @@ test('audit: a spot opened straight from a link gets its score @site', async ({ 
 });
 
 test('audit: a gusty night never looks like a go, and says why @site', async ({ page }) => {
-  // Gusts over the limit everywhere: nothing ranks, the reason is shown, no green zeros.
+  // Gusts over the limit everywhere: the best spots still show at 0 in red, with
+  // the reason and what they would score if it eased (Lucas, 24 Dec).
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
     const { fakeForecastBody } = await import('./fake-forecast.js');
     const body = JSON.parse(fakeForecastBody(route.request().url()));
@@ -358,9 +359,42 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   });
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '10');
+  await expect(page.locator('#map .hf-zero')).toHaveCount(10);
+  await expect(page.locator('#map-cards .spot-card')).toHaveCount(10);
+  await expect(page.locator('#map-cards [data-rough]')).toContainText('Rough weather tonight');
+  await expect(page.locator('#map-cards [data-rough]')).toContainText('gusts of 60 km/h');
+  await expect(page.locator('#map-cards [data-rough] a')).toHaveAttribute('href', /bom\.gov\.au/);
+  const card = page.locator('#map-cards .spot-card').first();
+  await expect(card.locator('.pct.go-0')).toHaveText('0.0/10');
+  await expect(card.locator('[data-unsafe]')).toHaveText(/^Unsafe: gusts to 60 km\/h\. \d\.\d\/10 if it eases\.$/);
+  const order = await page.locator('#map-cards .spot-card').evaluateAll((c) => c.map((x) => Number(/([\d.]+)\/10 if/.exec(x.textContent)[1])));
+  expect(order).toEqual([...order].sort((a, b) => b - a));
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/map.png` });
+  await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes' }));
+  await expect(card.locator('.pct.go-0')).toHaveText('0%');
+  await expect(card.locator('[data-unsafe]')).toContainText('% if it eases');
+  await page.evaluate(() => window.__hfMap.setFilter({ group: 'all' }));
+  // Intel's wind strip marks gusts too, so it agrees with the map.
+  const wind = await page.evaluate(async () => {
+    const { conditionsChart } = await import('./src/intel.js');
+    const { groups } = await (await fetch('data/scoring-model.json')).json();
+    const box = document.createElement('div');
+    box.append(...conditionsChart(groups.find((g) => g.id === 'snakes'), { id: 'bandy-bandy' }, { tempWindow: 14, rain72: 17, rhWindow: 85, windMax: 23, gustMax: 45 }));
+    return { text: box.textContent, left: box.querySelector('.cc-gust').style.left };
+  });
+  expect(wind.text).toContain('steady 23 km/h, gusts 45 km/h (dashed), over the safety limit');
+  expect(wind.left).toBe('90%');
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await expect(page.locator('#tab-plan .plan-spots .q-pct.go-0').first()).toContainText('if it eases', { timeout: 15000 });
+  await expect(page.locator('#tab-plan .plan-day .sc').first()).toHaveText('0.0');
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/plan.png` });
   await page.getByRole('tab', { name: 'Tonight' }).click();
-  await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('left out tonight');
-  await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(0);
+  await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('over a safety limit tonight');
+  await expect(page.locator('#tab-tonight [data-rough]')).toContainText('Rough weather tonight');
+  await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(10);
+  await expect(page.locator('#tab-tonight details.q-item [data-unsafe]')).toHaveCount(10);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tonight.png` });
   await expect(page.locator('#tab-tonight .q-pct.go-2, #tab-tonight .q-pct.go-3, #tab-tonight .q-pct.go-4')).toHaveCount(0);
 });
 

@@ -8,17 +8,25 @@
 //   perfect night or as zero records), and says why.
 // Display stays elsewhere: this only returns rows.
 import { localDate } from './scoring/live.js';
-import { nightInputs } from './scoring/weather.js';
+import { nightInputs, windowHours, roughLines } from './scoring/weather.js';
 import { getSnapshot, gridKey } from './scoring/forecast.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
 import { rankSpots, scoreSpot } from './scoring/model.js';
+import { withoutVeto } from './planner.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
 import { buildHabitatPrior, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 
 const CONCURRENCY = 4;
+
+/** The same score with every species at its best-night chance. */
+const bestNight = (score) => ({
+  ...score,
+  today: score.bestDay,
+  groups: Object.fromEntries(Object.entries(score.groups).map(([id, g]) => [id, { ...g, today: g.bestDay, species: g.species.map((s) => ({ ...s, today: s.bestDay })) }]))
+});
 
 /** Local records from the daily file, as scoreSpot() wants them. */
 export function recordsFromFile(rec) {
@@ -106,6 +114,14 @@ export function createScorer(data, opts = {}) {
     try { return nightInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm.window, best.location); } catch { return null; }
   }
 
+  /** What is forecast tonight across these spots, in plain lines (rough weather box). */
+  function roughWeather(spots, group = 'snakes') {
+    const gm = groupModels.get(group);
+    if (!snap || !gm) return [];
+    const hours = spots.map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean).map((om) => windowHours(om, date, gm.window)).filter((h) => h.length);
+    return roughLines(hours, gm.vetoes.find((v) => v.input === 'gustMax')?.above ?? null);
+  }
+
   const routesById = new Map((data.routes || []).map((r) => [r.id, r]));
   const gateWalks = new Map();
   const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
@@ -114,7 +130,10 @@ export function createScorer(data, opts = {}) {
   function site(spotId, km = null) {
     const row = rows.get(spotId);
     if (!row) return null;
-    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km, gateWalkKm: gateWalk(row.spot) }), night: row.score.night };
+    const of = (score) => siteScore(score, { spot: row.spot, speciesById, profiles, km, gateWalkKm: gateWalk(row.spot) });
+    const now = of(row.score);
+    // Over a safety limit the score is 0; ifCalm is what it would be without it.
+    return { ...now, night: row.score.night, ifCalm: now.vetoed ? of(withoutVeto(row.score)) : null };
   }
   const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
   const raw = new Map(); // spot id -> { spot, score } as scored
@@ -194,7 +213,7 @@ export function createScorer(data, opts = {}) {
    * Ranking value per spot id for a map filter, from the scoring engine.
    * Returns null until every given spot has a score.
    */
-  function values(spots, filter) {
+  function values(spots, filter, scoreOf = (s) => rows.get(s.id).score, siteValue = (st) => st.value) {
     if (!resolved() || !spots.every((s) => rows.has(s.id) || unscored.has(s.id))) return null;
     if (spots.length && !spots.some((s) => rows.has(s.id))) return null;
     spots = spots.filter((s) => rows.has(s.id));
@@ -203,20 +222,33 @@ export function createScorer(data, opts = {}) {
       // Snakes or Frogs only: chance of any of that taxon's species in tonight's (or dusk's) groups.
       const groups = filter.time === 'dusk' ? ['dusk'] : ['frogs', 'snakes', 'geckos'];
       return new Map(spots.map((s) => {
-        const sp = groups.flatMap((g) => rows.get(s.id).score.groups[g]?.species || []).filter((x) => taxonOf.get(x.speciesId) === taxon);
+        const sp = groups.flatMap((g) => scoreOf(s).groups[g]?.species || []).filter((x) => taxonOf.get(x.speciesId) === taxon);
         return [s.id, 1 - sp.reduce((miss, x) => miss * (1 - x.today), 1)];
       }));
     }
     if (!filter.speciesId && filter.time !== 'dusk') {
       // Overall: the site score, so travel, track and Lucas's targets count.
-      return new Map(spots.map((s) => [s.id, site(s.id, filter.origin ? kmBetween(filter.origin, s.location) : null).value]));
+      return new Map(spots.map((s) => [s.id, siteValue(site(s.id, filter.origin ? kmBetween(filter.origin, s.location) : null))]));
     }
-    const ranked = rankSpots(spots.map((s) => rows.get(s.id)), {
+    const ranked = rankSpots(spots.map((s) => ({ ...rows.get(s.id), score: scoreOf(s) })), {
       speciesId: filter.speciesId || undefined,
       kind: filter.time === 'dusk' ? 'dusk' : 'night',
       limit: Infinity
     });
     return new Map(ranked.map((r) => [r.spot.id, r.value]));
+  }
+
+  /**
+   * Order for spots that score 0 tonight, so the best of a bad night still
+   * show (Lucas, 24 Dec): what each would score without the safety limit,
+   * else (out of season) far below that, its best night. A spot that could not
+   * be scored comes last. Null when values() is null.
+   */
+  function backups(spots, filter) {
+    const calm = values(spots, filter, (s) => withoutVeto(rows.get(s.id).score), (st) => (st.ifCalm ?? st).value);
+    if (!calm) return null;
+    const best = values(spots, filter, (s) => bestNight(rows.get(s.id).score), (st) => st.parts.place);
+    return new Map(spots.map((s) => [s.id, rows.has(s.id) ? calm.get(s.id) || (best.get(s.id) ?? 0) * 1e-3 : 1e-9]));
   }
 
   // Planner: the next nights for a set of spots. Weather comes from the same
@@ -303,5 +335,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, roughWeather };
 }
