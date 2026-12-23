@@ -832,56 +832,6 @@
       "checked": "2026-12-19"
     },
     {
-      "id": "auto-smiths-creek-east-trail-general-san-martin-drive",
-      "name": "Smiths Creek East Trail from General San Martin Drive",
-      "tier": "unverified",
-      "location": {
-        "lat": -33.666,
-        "lng": 151.226,
-        "precision": "area"
-      },
-      "distanceKm": 11.7,
-      "tenure": {
-        "kind": "npws-open-at-night",
-        "park": "Ku-ring-gai Chase National Park",
-        "accessId": "kcnp",
-        "source": {
-          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
-          "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
-          "checked": "2026-12-20"
-        }
-      },
-      "sightings": {
-        "radiusKm": 1,
-        "allTime": 9,
-        "last90Days": 0,
-        "source": {
-          "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.226&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-          "title": "iNaturalist: research-grade herp records within 1 km",
-          "checked": "2026-12-20"
-        }
-      },
-      "score": 6.9,
-      "habitatMix": {
-        "wet-forest-gully": 20,
-        "woodland-ridge": 40,
-        "heath-rock": 40
-      },
-      "checks": [
-        "Trail in the NSW road network (fire trail), 0.9 km",
-        "In Ku-ring-gai Chase National Park, open at night per its access record",
-        "Starts within 120 m of a public road (General San Martin Drive)",
-        "Habitat along the track: wet-forest-gully 20%, woodland-ridge 40%, heath-rock 40%",
-        "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-      ],
-      "origin": {
-        "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-        "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-        "checked": "2026-12-20"
-      },
-      "checked": "2026-12-20"
-    },
-    {
       "id": "auto-showground-trail-unnamed-road",
       "name": "Showground Trail from unnamed road",
       "tier": "unverified",
