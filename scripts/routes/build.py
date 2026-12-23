@@ -32,6 +32,9 @@ WATER = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Water_Theme/
 ZONING = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2'
 PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
 ESTATE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0'
+# Sydney Metro vegetation map: Saline Wetlands (mangrove, saltmarsh) mark tidal water.
+VEG = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2'
+TIDAL_M = 60  # a creek stop this close to saline wetland is treated as tidal (stops sit on the line, banks are wider)
 LAT0 = math.radians(-33.75)
 KX, KY = 111320 * math.cos(LAT0), 110574
 SNAP_M = 4
@@ -282,9 +285,17 @@ STOP_TEXT = {
     'rock': ('Rock walls and ledges', 'heath-rock',
              'Steep sandstone beside the track (from the 2 m contours). Scan rock faces, crevices and overhang edges by headlamp for geckos and small snakes. Look only: never lift or flip rocks.'),
 }
+# Tidal water (mangrove or saltmarsh beside the stop): frogs call from fresh
+# soaks, not salt water, so these stops point to snakes on the banks instead.
+TIDAL_TEXT = {
+    'crossing': ('Tidal creek crossing{name}',
+                 'Tidal water with mangroves or saltmarsh beside it. Scan the banks and the mangrove edge for snakes, and keep frog listening for fresh soaks and side gullies above the tide. Watch the tide: never cross when the water is up.'),
+    'creekside': ('Tidal creek edge{name}',
+                  'The track runs beside tidal water here. Walk slowly and scan the banks, mangrove edge and leaf litter for snakes. Frogs call from fresh soaks above the tide, not the salt water.'),
+}
 STOP_RANK = {'road-crossing': 0, 'crossing': 0, 'waterfall': 1, 'note': 2, 'creekside': 3, 'rock': 4}
 
-def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False):
+def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False, saline=None):
     """Microhabitat stops along a walking route, from mapped data only:
     creek crossings (route meets a mapped watercourse), waterfalls (mapped
     hydro points within 40 m), creekside stretches (100 m or more within 30 m
@@ -338,6 +349,8 @@ def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False):
     out = []
     for k, d, name in kept:
         title, habitat, text = STOP_TEXT[k]
+        if k in TIDAL_TEXT and saline is not None and not saline.is_empty and saline.distance(line.interpolate(d)) <= TIDAL_M:
+            title, text = TIDAL_TEXT[k]
         out.append({'kind': k, 'd': d, 'title': title.format(name=f': {name}' if name else ''), 'habitat': habitat, 'text': text})
     return out
 
@@ -493,6 +506,9 @@ def main():
                    'geom': LineString([m(c) for c in line])} for f in hl['features'] for line in lines_of(f) if len(line) > 1]
         hp = query(WATER + '/1', bbox, 'ancillaryhydrotype=6', 'generalname,ancillaryhydrotype', f'falls_{key}.json')
         falls = [{'name': (f['properties'].get('generalname') or '').title(), 'geom': Point(m(f['geometry']['coordinates']))} for f in hp['features'] if f['geometry']]
+        sal = query(VEG, bbox, "StateForm='Saline Wetlands'", 'OBJECTID,StateForm', f'saline_{key}.json')
+        saline = unary_union([affinity.scale(shape(f['geometry']), xfact=KX, yfact=KY, origin=(0, 0)).buffer(0)
+                              for f in sal['features'] if f['geometry']]) if sal['features'] else None
         # habitat zones touching the bbox, for the habitat mix along the route
         from shapely.geometry import box as _box
         bush_local = bush_m.intersection(_box(lo * KX, la * KY, hi * KX, ha * KY))
@@ -687,7 +703,7 @@ def main():
                 if leg: opt['accessLeg'] = leg
                 if o.get('nearbySpotId'): opt['nearbySpotId'] = o['nearbySpotId']
                 stops = []
-                stops = find_stops(line, creeks, falls, contours, ctree, cruise=o['mode'] == 'cruise')
+                stops = find_stops(line, creeks, falls, contours, ctree, cruise=o['mode'] == 'cruise', saline=saline)
                 for st in o.get('stops', []):  # hand-written notes, e.g. where to turn back
                     want = min(st['atM'], one_way) if 'atM' in st else st['atFrac'] * one_way
                     stops.append({'kind': 'note', 'd': want, 'title': st['title'], 'habitat': st['habitat'], 'text': st['text']})
