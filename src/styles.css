@@ -345,6 +345,9 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-pin.k-crossing, .sd-pin.k-road-crossing, .sd-pin.k-waterfall, .sd-pin.k-creekside,
 .hf-pin.k-crossing span, .hf-pin.k-road-crossing span, .hf-pin.k-waterfall span, .hf-pin.k-creekside span { color: var(--water); border-color: var(--water); }
 .sd-pin.k-rock, .hf-pin.k-rock span { color: var(--accent-2); border-color: var(--accent-2); }
+.sd-pin.k-walk, .hf-pin.k-walk span { color: var(--accent); border-color: var(--accent); background: var(--panel); font-weight: 700; }
+.sd-walk-gate { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+.sd-walk-link { margin-top: 6px; font: inherit; font-size: 0.82rem; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 4px 12px; }
 .sd-pin.k-note, .hf-pin.k-note span { color: var(--text); border-color: var(--muted); }
 .sd-look { font-size: 0.78rem; color: var(--accent); margin-top: 3px; }
 /* Stop list and map pins point at each other: tap one, the other lights up. */
