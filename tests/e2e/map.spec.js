@@ -370,7 +370,13 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   await expect(card.locator('[data-unsafe]')).toHaveText(/^Unsafe: gusts to 60 km\/h\. \d\.\d\/10 if it eases\.$/);
   const order = await page.locator('#map-cards .spot-card').evaluateAll((c) => c.map((x) => Number(/([\d.]+)\/10 if/.exec(x.textContent)[1])));
   expect(order).toEqual([...order].sort((a, b) => b - a));
-  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/map.png` });
+  if (process.env.SHOTS) {
+    await page.screenshot({ path: `${process.env.SHOTS}/map.png` });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `${process.env.SHOTS}/map-dark.png` });
+    await page.emulateMedia({ colorScheme: 'light' });
+  }
   await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes' }));
   await expect(card.locator('.pct.go-0')).toHaveText('0%');
   await expect(card.locator('[data-unsafe]')).toContainText('% if it eases');

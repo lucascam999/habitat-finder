@@ -97,6 +97,19 @@ export function guildModel(groupModel, guild) {
   return { ...groupModel, factors };
 }
 
+/** A spot searched only from the car. */
+export const cruiseOnly = (spot) => Boolean(spot.methods?.length) && spot.methods.every((m) => m === 'road-cruise');
+
+/**
+ * How readily a species is found per hour from a slow car, against on foot
+ * (1 = the same). From the group's `cruise` block in data/scoring-model.json;
+ * 1 for a walk or a group without one.
+ */
+export function cruiseRate(groupModel, speciesId, spot) {
+  if (!groupModel?.cruise || !cruiseOnly(spot)) return 1;
+  return (groupModel.cruise.species.find((x) => x.ids.includes(speciesId)) ?? groupModel.cruise).rate;
+}
+
 /**
  * Frogs shown to breed in brackish water, so tidal edges are not held against
  * them. Common Eastern Froglet: eggs laid in brackish water, tadpoles reach
@@ -252,7 +265,11 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     }
     const season = seasonOn(prof.season, date);
     const k = walkRate(calibration, t.group, t.speciesId, mix);
-    const p2 = 1 - Math.pow(1 - prof.p2, k);
+    // Base rates are for searching on foot; a drive finds some species less
+    // readily and some more.
+    const drive = cruiseRate(gm, t.speciesId, spot);
+    const base = 1 - Math.pow(1 - prof.p2, drive);
+    const p2 = 1 - Math.pow(1 - base, k);
     const vetoed = cond?.vetoes.length > 0;
     const weather = cond ? cond.activity * cond.detection : 1;
     const exposure = vetoed ? 0 : season * weather;
@@ -265,11 +282,13 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       presenceBasis: t.inferred && pres.basis !== 'recent-record' && pres.basis !== 'record' ? 'habitat-estimate' : pres.basis,
       inferred: Boolean(t.inferred),
       raised: Boolean(t.raised),
-      p2: round2(p2),
+      // Four decimals: a tree frog's rate from a car is small, and saved nights are rebuilt from this.
+      p2: Math.round(p2 * 1e4) / 1e4,
+      cruise: drive,
       // Shown as "from your walks": the find rate they set, and the chance without them.
       walkRate: round2(k),
       walkEvidence: calibration?.evidence?.[t.speciesId] ?? null,
-      without: findChance(pres.psi, prof.p2, exposure, hours),
+      without: findChance(pres.psi, base, exposure, hours),
       season: round2(season),
       weather: round2(weather),
       today: findChance(pres.psi, p2, exposure, hours),

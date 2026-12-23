@@ -5,9 +5,11 @@
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { simplify } from './recce-core.js';
 import { ROUTE_COLOURS, PICK_LABEL, defaultOption } from './spot-detail.js';
+import { createTrails, snapPath } from './trail-snap.js';
 import { covered, coveredKm, findPoints, gapCount, pathMetres, stopsReached, trackPieces } from './walk-core.js';
 import { metresBetween, readStore, writeStore } from './log-core.js';
 import { BASEMAPS } from './map.js';
+import { backupOn } from './backup.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -19,6 +21,7 @@ const button = (text, attrs, fn) => { const b = el('button', { type: 'button', .
 const LINE = { walk: 'var(--walk-line)', drive: 'var(--drive-line)' };
 // Faint enough to read the trails under the habitat (Lucas, 24 Dec 2026).
 const ZONE_FADE = 0.16;
+const TRAIL_CREDIT = 'trails &copy; OpenStreetMap contributors';
 const MAP_KEY = 'hf.walkMap.v1';
 const MAPS = ['dark', 'topo', 'satellite'];
 const PIN = { frogs: 'F', snakes: 'S', geckos: 'G', dusk: 'D' };
@@ -95,6 +98,7 @@ export function miniMap(box, log, { route = null, speciesById, centre }) {
 export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {}, onLeave = () => {} }) {
   let close = null;
   let live = null;
+  const trailsNear = createTrails();
 
   /** Common frame: hide the app, show the site, float a top bar and a panel. */
   function open(kind, { spot, place, title, label }) {
@@ -138,7 +142,9 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     const centreOn = (ll) => map.panBy(map.latLngToContainerPoint(ll).subtract(strip().mid), { animate: false });
     const fit = (b) => { const s = strip(); map.fitBounds(b, { paddingTopLeft: [28, s.top + 20], paddingBottomRight: [28, s.height - s.bottom + 20], maxZoom: 17, animate: false }); };
     const undo = [];
+    let shut = false;
     close = () => {
+      shut = true;
       close = null;
       live = null;
       for (const f of undo) f();
@@ -149,7 +155,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
       if (spot) ctl.clearSite();
       onLeave();
     };
-    return { map, layer, renderer, head, panel, title, route, get option() { return option; }, set onPick(f) { onPick = f; }, centreOn, fit, onClose: (f) => undo.push(f) };
+    return { map, layer, renderer, head, panel, title, route, get option() { return option; }, set onPick(f) { onPick = f; }, centreOn, fit, isOpen: () => !shut, onClose: (f) => undo.push(f) };
   }
 
   // ---- Live walk ----
@@ -241,17 +247,65 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     if (!f) return false;
     const { map, layer, renderer, panel } = f;
     const box = map.getContainer();
-    const drawn = (d.log.drawn || []).map((r) => ({ mode: r.mode, path: r.path }));
+    const drawn = (d.log.drawn || []).map((r) => ({ ...r }));
     const pins = new Map(d.log.found.map((x) => [x.speciesId, (x.pts || []).filter((p) => p[3] === 'placed')]));
     const fixed = { ...d.log, drawn: [], found: d.log.found.map((x) => ({ ...x, pts: (x.pts || []).filter((p) => p[3] !== 'placed') })) };
     const steps = []; // undo functions, newest last
     let tool = drawn.length || d.log.track?.length > 1 ? 'move' : 'walk';
     let species = d.log.found[0]?.speciesId ?? null;
     let stroke = null;
+    // Snapping (Lucas, 24 Dec 2026): a snapped run keeps his own line as `rough`,
+    // so it can always be put back. A route saved before this waits for a tap.
+    let snap = !drawn.length || drawn.some((r) => r.rough);
+    let snapNote = null;
+    let trails = null; // the walking trails around here, shown while drawing
+    const isMapped = (run) => (f.route?.options || []).some((o) => o.path.length === run.path.length && o.path.every((p, i) => p[0] === run.path[i][0] && p[1] === run.path[i][1]));
+    async function snapRuns(runs, reachM = 60) {
+      const todo = runs.filter((r) => !r.rough && !isMapped(r));
+      if (!todo.length) return;
+      snapNote = 'Finding the trails...';
+      paint();
+      let missed = 0;
+      let failed = false;
+      for (const run of todo) {
+        const from = run.path;
+        try {
+          const lines = await trailsNear(from);
+          const got = lines && snapPath(from, lines, run.mode, reachM);
+          if (!f.isOpen()) return;
+          // He may have undone it or switched snapping off while it loaded.
+          if (!snap || run.path !== from || !drawn.includes(run)) continue;
+          if (got) { run.rough = from; run.path = got.path; }
+          if (!got || got.share < 0.9) missed += 1;
+        } catch { failed = true; }
+      }
+      if (!f.isOpen()) return;
+      snapNote = !snap ? null : failed ? 'Could not load the trails, so that line stays as you drew it. Tap Snap to trails twice to try again.'
+        : missed ? 'Snapped where there is a mapped trail close by. The rest stays as you drew it.' : null;
+      paint();
+    }
+    const unsnap = (runs) => { for (const r of runs) if (r.rough) { r.path = r.rough; delete r.rough; } };
+    function toggleSnap() {
+      const was = drawn.map((r) => ({ ...r }));
+      const wasSnap = snap;
+      snap = !snap;
+      snapNote = null;
+      if (!snap) unsnap(drawn);
+      did(() => {
+        snap = wasSnap;
+        snapNote = null;
+        drawn.forEach((r, i) => { if (was[i]) { delete r.rough; Object.assign(r, was[i]); } });
+      });
+      if (snap) snapRuns([...drawn]);
+    }
     const did = (undo) => { steps.push(undo); paint(); };
 
     function paintMap() {
       layer.clearLayers();
+      if (trails) {
+        L.polyline(trails, { renderer, color: 'var(--route-case)', weight: 4, opacity: 0.8, interactive: false }).addTo(layer);
+        L.polyline(trails, { renderer, color: 'var(--trail-hint)', weight: 1.8, opacity: 1, interactive: false, className: 'hf-trails' }).addTo(layer);
+      }
       drawWalk(layer, { ...fixed, drawn }, { renderer, speciesById });
       if (stroke?.path.length > 1) line(layer, renderer, stroke.path, tool, { drawn: true });
       for (const [id, list] of pins) {
@@ -283,11 +337,14 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
       fingers.delete(e.pointerId);
       if (stroke?.id !== e.pointerId) return;
       const { path } = stroke;
+      // Zoomed out, the same wobble of a finger covers more ground.
+      const fingerM = Math.min(90, Math.max(45, 24 * metresBetween(at({ clientX: 0, clientY: 200 }), at({ clientX: 100, clientY: 200 })) / 100));
       stroke = null;
       if (e.type === 'pointercancel' || path.length < 2 || pathMetres(path) < 5) { paintMap(); return; }
       const run = { mode: tool, path: simplify(path, 200).map(([a, b]) => [Math.round(a * 1e5) / 1e5, Math.round(b * 1e5) / 1e5]) };
       drawn.push(run);
       did(() => drawn.splice(drawn.indexOf(run), 1));
+      if (snap) snapRuns([run], fingerM);
     };
     const tap = (e) => {
       if (tool !== 'pins' || !species) return;
@@ -332,7 +389,9 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
       const km = coveredKm({ track: fixed.track, drawn });
       const o = f.option;
       const mode = o?.mode === 'cruise' ? 'drive' : 'walk';
-      const rows = [tools, el('p', { class: 'meta', role: 'status' }, HELP[tool])];
+      const rows = [
+        el('div', { class: 'wk-side' }, button('Snap to trails', { class: 'chip', 'data-wk-snap': '', 'aria-pressed': String(snap) }, toggleSnap)),
+        tools, el('p', { class: 'meta', role: 'status' }, (tool !== 'pins' && snapNote) || HELP[tool])];
       if (tool === 'pins') {
         const scroll = panel.querySelector('.wk-species')?.scrollLeft ?? 0;
         const chips = el('div', { class: 'wk-species', role: 'group', 'aria-label': 'Animal to place' }, ...d.log.found.map((x) => {
@@ -357,7 +416,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
         close();
         d.onSave(...out);
       })));
-      rows.push(el('p', { class: 'meta' }, `${[km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'Nothing drawn yet'}. Dashed lines and pins are your estimate. They stay on this phone.`));
+      rows.push(el('p', { class: 'meta' }, `${[km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'Nothing drawn yet'}. Dashed lines and pins are your estimate${drawn.some((r) => r.rough) ? ', snapped to the trails' : ''}. ${backupOn() ? 'They are saved here and in your private backup.' : 'They stay on this phone.'}`));
       panel.replaceChildren(...rows);
       paintMap();
     }
@@ -366,6 +425,15 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     const seen = drawWalk(L.layerGroup(), { ...d.log }, { renderer, speciesById });
     if (seen) f.fit(seen);
     else if (f.option) f.fit(L.latLngBounds(f.option.path));
+    // Trails within about a kilometre of the walk or the spot, to draw along.
+    const b = seen || (f.option ? L.latLngBounds(f.option.path) : map.getBounds());
+    trailsNear([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], 0.01).then((lines) => {
+      if (!lines || !f.isOpen()) return;
+      map.attributionControl.addAttribution(TRAIL_CREDIT);
+      f.onClose(() => map.attributionControl.removeAttribution(TRAIL_CREDIT));
+      trails = lines.filter((l) => l.kind < 2).map((l) => l.path);
+      paintMap();
+    }).catch(() => {}); // only a guide: drawing works without it
     return true;
   }
 

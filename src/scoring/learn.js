@@ -44,7 +44,11 @@ export function walkTrials(log, baseP2 = () => null) {
   const duskSeen = log.targets.some((t) => t.group === 'dusk' && found.has(t.speciesId));
   return trialsFromLogs([{ ...log, hours: own?.hours || log.hours }])
     .filter((t) => (own?.groups ? Boolean(own.groups[t.group]) || t.found : NIGHT.has(t.group) || duskSeen))
-    .map((t) => ({ ...t, p2: baseP2(t.speciesId) ?? t.p2, walk: log.id }));
+    .map((t) => {
+      // A blank from the car says less about a species a car rarely finds.
+      const base = baseP2(t.speciesId);
+      return { ...t, p2: base === null || base === undefined ? t.p2 : t.cruise ? 1 - Math.pow(1 - base, t.cruise) : base, walk: log.id };
+    });
 }
 
 const mixOf = (log) => log.where?.mix ?? log.habitatMix ?? null;

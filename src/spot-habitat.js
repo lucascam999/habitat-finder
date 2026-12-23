@@ -65,7 +65,7 @@ export function waterView(check, optionId, tests = []) {
   }));
   const dirty = noCleanHeadwater(check);
   const frogs = dirty
-    ? 'Every small creek near this walk drains streets or cleared land, so Red-crowned Toadlets and Giant Burrowing Frogs are held to occasional at most. Common frogs cope with this water and are not marked down.'
+    ? 'Every small creek near here drains streets or cleared land, so Red-crowned Toadlets and Giant Burrowing Frogs are held to occasional at most. Common frogs cope with this water and are not marked down.'
     : runoff ? 'At least one small side creek still drains clean bush. That is where Red-crowned Toadlets and Giant Burrowing Frogs could be, not the main creek.' : null;
   return { kind, headline, creeks, frogs, tests: tests.filter((t) => t.spots.includes(check.id)) };
 }

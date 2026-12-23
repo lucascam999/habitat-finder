@@ -94,6 +94,19 @@ Judgement calls: banjo and Ornate Burrowing frogs share the Giant Burrowing Frog
 
 Golden-crowned Snake (21 Dec, after Lucas asked why it scored so low on a 19 C night): `scripts/fit-guilds.mjs --group snakes` found its share of night snake records 1.7 to 4.4 times higher on 16 to 22 C evenings than on 24 C ones, so it now has its own temperature curve (0.75 at 20 C, full from 21.5 C, versus the group's 0.33 and 0.51). Death adders, marsh snakes and blind snakes pooled leaned the other way, towards hot nights; not changed yet (116 records across three species).
 
+## Road cruises (24 Dec 2026)
+
+Lucas asked why the Bobbin Head cruise showed about 89% for frogs. The find rates are for searching on foot, and cruises used them unchanged. Each group now has a `cruise` block in `data/scoring-model.json`: the find rate per hour from a slow car against on foot. It applies only at spots whose one method is a road cruise, to tonight's chance and the best-day chance alike.
+
+| Group | From a car, against on foot | Exceptions |
+|---|---|---|
+| Frogs | 0.15 | Big roaming ground frogs 1, medium ground frogs 0.3 |
+| Snakes | 1.5 | Tree snakes and tiny snakes 1, Broad-headed Snake 0.3 |
+| Geckos | 0.15 | Ground geckos 0.4 |
+| Dusk reptiles | 0.2 | Snakes, monitors, large lizards, legless lizards and turtles 1 |
+
+The direction for frogs comes from the national frog survey guidelines (road drives suit big mobile frogs and miss tree frogs and small ones) and for snakes from Hartmann et al. 2009. **Every size is a judgement call**: no Australian study found compares driving with walking per hour. Lucas's logged cruises carry the rate, so a blank drive counts less against a species a car rarely finds.
+
 ## How it keeps learning
 
 1. **Every load** pulls tonight's forecast (Open-Meteo) and the last 90 days of local records (iNaturalist), and rescores every spot. So the picture changes day to day.
