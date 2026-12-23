@@ -10303,6 +10303,145 @@
           }
         ]
       }
+    },
+    {
+      "id": "smiths-creek-east-trail-terrey-hills",
+      "name": "Smiths Creek East Trail, from General San Martin Dr (Terrey Hills)",
+      "subareaId": "terrey-hills-smiths-creek",
+      "location": {
+        "lat": -33.666,
+        "lng": 151.224,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Roadside pull-off on General San Martin Dr, just north of McCarrs Creek Rd (Centre Trail parking area)",
+        "lat": -33.6662,
+        "lng": 151.2308,
+        "note": "The west shoulder where cars park for Centre Trail (NSW aerial imagery shows cars parked there). Outside the West Head gate, usable all night. Pull well off the road, check signs, and walk the last few metres on the shoulder, not the road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "kcnp",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Smiths Creek East Trail",
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Spatial Services road network: Smiths Creek East Trail (fire trail, Ku-ring-gai Chase NP)",
+          "checked": "2026-12-24"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS: Ku-ring-gai Chase National Park (always open)",
+          "checked": "2026-12-23"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.224&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-23"
+        },
+        "radiusKm": 1,
+        "allTime": 9,
+        "last90Days": 0,
+        "checked": "2026-12-23"
+      },
+      "zones": [
+        {
+          "name": "Sandstone heath and rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.7,
+        "ascentM": null,
+        "surface": "Sandy fire trail"
+      },
+      "howTo": [
+        "Park on the west shoulder of General San Martin Dr just north of the McCarrs Creek Rd junction. The Smiths Creek East Trail leaves the road a few metres south, on the same side: no road crossing.",
+        "Follow the sandy fire trail west through sandstone heath and ridge woodland to its end (about 0.8 km), and back the same way. Ku-ring-gai Chase NP is open at night here, outside the West Head gate.",
+        "Few records here (quiet fire trail, few observers), but Death Adder, Golden-crowned Snake and Diamond Python are recorded close by. Walk slowly on warm nights and scan the trail edges and rock by headlamp. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Busy road at the trailhead: stay off the carriageway"
+      ],
+      "verified": {
+        "date": "2026-12-23",
+        "sources": [
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Spatial Services road network: Smiths Creek East Trail (fire trail, Ku-ring-gai Chase NP)",
+            "checked": "2026-12-24"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS: Ku-ring-gai Chase National Park (always open)",
+            "checked": "2026-12-23"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.224&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
     }
   ]
 }
