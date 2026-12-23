@@ -188,6 +188,16 @@ Checks (23 Dec):
 - Hiding all records at those 12 spots: their order stayed similar (Spearman 0.84) and they scored about 1.1 lower on average (3.8 to 2.6; quiet spots now average 3.1), so habitat alone predicts where the good spots are and records add to it. Caveat: their species lists were first built from records, so this check is not fully independent.
 - Known limits: record radius is 2 km at some spots and 1 km at others; one habitat rate covers all of the Sydney basin; the 100-record and 0.3 cut-offs are judgement calls.
 
+### Connected bush scores alike (23 Dec 2026, after Lucas asked why Long Trail, Duffys Wharf and Smiths Creek sat low among well rated spots)
+
+Four fixes, so a spot in the same bush as its neighbours scores like them unless something real (a breeding soak, a creek) sets it apart:
+- **Mapped habitat along the route counts.** A spot's habitats are its zones plus every habitat making up 10% or more of its main mapped route (`data/routes.json` habitatMix). 48 of 57 spots had route habitat missing from their zones; Long Trail runs 100% along woodland ridge but had no ridge zone.
+- **Connected bush shares evidence.** A species recorded at another spot within 3 km gives a starting rate of 0.7, within 5 km 0.35. Measured: at well-surveyed spots a neighbour record within 2 to 3 km meant the species was recorded there 71 to 76% of the time, against 10 to 14% without one. The 5 km step was set at 0.35 (measured 62%) because a held-out check over-predicted at 0.6 (judgement call). Not used for threatened species.
+- **Threatened species' records are ignored locally.** iNaturalist shifts obscured records by up to tens of km, so a count inside a 1 to 2 km circle says nothing about that spot. For every threatened species in `data/species.json`, local counts neither lift nor lower presence: the researched label or the habitat rate decides (`presence()` obscured branch). Before, one shifted Giant Burrowing Frog record lifted Centre Trail and Gibberagong to 0.9 while Long Trail and Duffys Wharf sat at 0.23.
+- **No double discount.** The habitat rate already is a presence rate, so an added species is not multiplied by a "possible" label again. A species with a record keeps the higher of its label and its habitat rate.
+
+Checks (23 Dec, forecast for that night): leave one out over the 12 spots with 200 or more records, AUC 0.95 (was 0.82). Calibration: predicted 0.03 recorded 0.01, 0.18 to 0.06, 0.38 to 0.22, 0.60 to 0.43, 0.76 to 0.79, so the middle is still optimistic by about 0.15. Hiding all records at those 12 spots: Spearman 0.87, mean 4.56 real against 4.61 hidden; quiet spots (under 100 records) now average 4.5, the same as busy ones.
+
 ## Standing rule: Lucas's walks are a light input (Lucas, 23 Dec 2026)
 
 Lucas: "my data will be sqeued though because im only going to go on good nights to spots i think ill find things and probably not gonna catch every species that could be there.. i wouldnt hold my data about a spot as gospel, my data again can inform some things but it does not prove or disprove a spot necessarily."

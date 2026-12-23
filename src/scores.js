@@ -49,7 +49,7 @@ export function createScorer(data, opts = {}) {
   const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
   const allSpots = data.spots || [];
   // What similar habitat nearby supports (23 Dec): science first, records refine.
-  const habitat = buildHabitatPrior(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []) });
+  const habitat = buildHabitatPrior(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened });
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const unscored = new Map(); // spot id -> reason it could not be scored
 

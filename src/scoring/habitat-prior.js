@@ -9,9 +9,22 @@
 // Well-surveyed: at least WELL_SURVEYED herp records in the spot's radius. The
 // rate is shrunk towards 0 with a Beta(0.5, 1.5) prior so a species seen at one
 // of two spots does not read as 50%. These are estimates and are labelled so.
+import { kmBetween } from '../data.js';
+
 
 /** Herp records in a spot's radius for its blanks to count as surveyed (judgement call). */
 export const WELL_SURVEYED = 100;
+/** Share of a spot's main route in a mapped habitat for that habitat to count at the spot. */
+export const ROUTE_SHARE = 10;
+/**
+ * Neighbour evidence (23 Dec): at well-surveyed spots, a species recorded at
+ * another spot within 3 km was also recorded there 71% of the time (within
+ * 5 km 62%), against 10 to 12% without. Measured on data/local-records.json;
+ * connected bush shares its species. The 3 to 5 km step is set lower (0.35)
+ * because a held-out check over-predicted at 0.6. Threatened species are left out: their
+ * public iNaturalist positions are shifted, so a nearby record means little.
+ */
+export const NEIGHBOUR = [{ km: 3, rate: 0.7 }, { km: 5, rate: 0.35 }];
 /** Habitat rate a species needs before it is added to a spot that lacks it. */
 export const ADD_FROM = 0.3;
 /** Beta prior on the rate: a pseudo-presences, b pseudo-absences. */
@@ -22,12 +35,23 @@ const PRIOR = { a: 0.5, b: 1.5 };
  * @param {object[]} spots           data/spots.json spots.
  * @param {Map<string, {local: object, herpTotal: number}>} records  Spot id to records.
  * @param {object[]} species         data/species.json species.
- * @param {{skip?: Set<string>, exclude?: Set<string>, zones?: Map<string, string[]>}} [opts]  skip: spot ids to leave out (validation).
+ * @param {{skip?: Set<string>, exclude?: Set<string>, zones?: Map<string, string[]>, routes?: object[], hidden?: Set<string>}} [opts]
+ *   routes: data/routes.json routes (mapped habitat along each main route). hidden: threatened species (obscured records).
+ *    skip: spot ids to leave out (validation).
  *   exclude: species that are not field targets. zones: species id to the habitat zones its profile
  *   says it uses (species-profiles where.zones): the science gate, so a species is only expected in its own habitat.
  * @returns {{rate: (habitat: string, speciesId: string) => number|null, pool: (habitat: string) => {speciesId: string, group: string, rate: number}[], n: Record<string, number>}}
  */
-export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null } = {}) {
+export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set() } = {}) {
+  // A spot's habitats: its researched zones plus what the vegetation map shows
+  // along its main route (the map misses soaks and rock; the zones can miss
+  // whole ridges, as at Long Trail).
+  const mapped = new Map();
+  for (const r of routes ?? []) {
+    const o = r.options?.find((x) => x.pick === 'main') ?? r.options?.[0];
+    mapped.set(r.id, Object.entries(o?.habitatMix ?? {}).filter(([h, pct]) => h !== 'none' && pct >= ROUTE_SHARE).map(([h]) => h));
+  }
+  const habitatsOf = (spot) => [...new Set([...spot.zones.map((z) => z.habitat), ...(mapped.get(spot.id) ?? [])])];
   const usable = new Map(species.filter((s) => !s.escapee && !exclude.has(s.id)).map((s) => [s.id, s]));
   const fits = (id, h) => !zones || (zones.get(id) ?? []).includes(h);
   const n = {};
@@ -36,7 +60,7 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     if (skip.has(spot.id)) continue;
     const rec = records.get(spot.id);
     if (!rec || rec.herpTotal < WELL_SURVEYED) continue;
-    const habitats = new Set(spot.zones.map((z) => z.habitat));
+    const habitats = new Set(habitatsOf(spot));
     for (const h of habitats) {
       n[h] = (n[h] ?? 0) + 1;
       k[h] ??= {};
@@ -50,7 +74,24 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
       .filter((x) => x.rate >= ADD_FROM)
       .sort((a, b) => b.rate - a.rate);
   }
-  return { rate, pool: (h) => pools[h] ?? [], n };
+  // Neighbour evidence: the best rate from a recorded spot nearby (not for
+  // threatened species, and never the spot itself).
+  const where = new Map();
+  for (const spot of spots) {
+    if (skip.has(spot.id)) continue;
+    for (const [id, r] of Object.entries(records.get(spot.id)?.local ?? {})) if (!hidden.has(id) && (r.allTime ?? 0) > 0) (where.get(id) ?? where.set(id, []).get(id)).push(spot);
+  }
+  const near = (spot, id) => {
+    let best = null;
+    if (!spot.location) return best;
+    for (const other of where.get(id) ?? []) {
+      if (other.id === spot.id || !other.location) continue;
+      const km = kmBetween(other.location, spot.location);
+      for (const nb of NEIGHBOUR) if (km <= nb.km && (best === null || nb.rate > best)) best = nb.rate;
+    }
+    return best;
+  };
+  return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near };
 }
 
 /** Species that are not field targets (strays, pets, marine), from species-profiles. */
