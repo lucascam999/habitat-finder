@@ -629,7 +629,6 @@
             "perons-tree-frog",
             "leaf-green-tree-frog",
             "green-tree-frog",
-            "screaming-tree-frog",
             "verreauxs-tree-frog"
           ],
           "why": "Common tree frogs barely change with recent rain: their share of night frog records fell as rain rose, almost cancelling the frog group's rise, so warm nights matter more than wet ones for them.",
@@ -662,6 +661,54 @@
               "evidence": [
                 "lemckert-penman-mahony-2013",
                 "inat-sydney-guild-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "screaming-tree-frog",
+          "label": "Screaming Tree Frog",
+          "species": [
+            "screaming-tree-frog"
+          ],
+          "why": "A heavy-rain breeder: FrogID says it breeds in spring and summer after heavy rain. Within the same season its share of evening frog records was 0.79 on dry nights and 2.1 after 30 mm or more in 3 days.",
+          "evidence": [
+            "inat-sydney-target-fit",
+            "frogid-species-pages"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.29
+                ],
+                [
+                  3,
+                  0.37
+                ],
+                [
+                  10,
+                  0.44
+                ],
+                [
+                  22,
+                  0.69
+                ],
+                [
+                  35,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney fit within season (101 records): share of evening frog records by 3-day rain, multiplied by the frog group rain curve, shrunk halfway towards no effect and scaled so the best is 1. Estimate from records, not a field study.",
+              "evidence": [
+                "inat-sydney-target-fit",
+                "frogid-species-pages"
               ]
             }
           ]

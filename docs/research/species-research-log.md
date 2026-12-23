@@ -22,6 +22,15 @@ Check (species records on the best third of nights vs the worst third, earlier c
 
 Night bands refitted.
 
+## 24 Dec 2026 (overnight, 4 species)
+Every night species with records at Lucas's spots is now done, so this run took the next most-recorded Sydney night species: Green Tree Frog, Screaming Tree Frog, Verreaux's Tree Frog and Red-naped Snake.
+
+- **Screaming Tree Frog: own curve.** A heavy-rain breeder (FrogID: breeds in spring and summer after heavy rain). Within season its share of evening frog records was 0.79 on dry nights and 2.1 after 30 mm or more in 3 days. New 3-day rain curve 0.29 dry to 1 after 35 mm (estimate, shrunk halfway). Check on 2023 to 2026 nights: records on the best third of nights against the worst third, 37 vs 18 with its own curve, 32 vs 26 before.
+- **Green Tree Frog: checked, tree frog curve kept.** Its share rose after big rain (1.57 after 30 mm or more), but a curve from that did not beat the tree frog curve on 2023 to 2026 nights (38 vs 26, against 44 vs 23).
+- **Verreaux's Tree Frog (17 records) and Red-naped Snake (16): too few evening records for a species curve; group curves kept.**
+
+Night bands refitted.
+
 ## Next
 1. Intel conditions chart (matrix plus strips) for every species.
 2. Weekly: recheck the curves as records grow; small-count species first (stone gecko, Marsh Snake, Small-eyed Snake).
