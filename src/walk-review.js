@@ -42,7 +42,7 @@ function wxLine(h) {
   return `${[span('temp', '\u00b0'), span('rh', '%') && `${span('rh', '%')} humidity`, rain ? `${rain} mm of rain` : 'no rain', of('gust').length ? `gusts to ${Math.round(Math.max(...of('gust')))} km/h` : null, up.length ? `moon up, ${up[0].moonLit}% lit` : 'moon down'].filter(Boolean).join(', ')}.`;
 }
 /** One find: a line that says the main thing, the rest behind a tap. */
-function findItem(m, { name, open, onOpen, onTags, onAt, log }) {
+function findItem(m, { name, open, onOpen, onTags, onAt, log, otherWalks = [], onMove }) {
   const p = m.place;
   const w = p?.water;
   const zone = p && p.zone !== undefined ? (p.zone ? ZONE[p.zone] : 'Unmapped or cleared ground') : null;
@@ -75,7 +75,8 @@ function findItem(m, { name, open, onOpen, onTags, onAt, log }) {
   const box = el('details', { class: 'rv-find', 'data-find': m.speciesId, open },
     el('summary', {}, el('b', {}, name(m.speciesId)), ` ${m.how}${m.count > 1 ? ` x${m.count}` : ''}${m.at ? ` ${clockText(m.at)}` : ''}${m.via === 'placed' ? ', placed by hand' : ''}`,
       el('div', { class: 'meta' }, [line, tagText(m.tags)].filter(Boolean).join('. '))),
-    dl(rows), time, el('div', { class: 'label rv-gap' }, 'What you saw (tap any that fit)'), tapChips(m.tags, onTags));
+    dl(rows), time, el('div', { class: 'label rv-gap' }, 'What you saw (tap any that fit)'), tapChips(m.tags, onTags),
+    otherWalks.length ? el('div', { class: 'rv-which' }, ...otherWalks.map((w) => button(`Move to ${w.name}`, { class: 'chip', 'data-move-find': w.id }, () => onMove(w.id)))) : null);
   box.addEventListener('toggle', () => onOpen(box.open));
   return el('li', {}, box);
 }
@@ -83,7 +84,8 @@ function findItem(m, { name, open, onOpen, onTags, onAt, log }) {
 /**
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
  *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
- *   loc {lat, lng}, openFinds Set, sightings, onPick(obsId, pick), onAddFind(row), onTags(speciesId, tags) }
+ *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsId, pick), onAddFind(row),
+ *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags) }
  */
 export function reviewNodes(o) {
   const { log, spot, route, name, speciesById } = o;
@@ -167,6 +169,8 @@ export function reviewNodes(o) {
     out.push(card('weather', 'Weather', el('p', { class: 'meta' }, o.busy ? 'Getting the weather for that night...' : o.weatherText || 'Add start and finish times for the hourly weather.')));
   }
 
+  if (o.fit) out.push(card('fit', 'How close to ideal weather', ...o.fit));
+
   // ---- Where the finds were ----
   const place = log.where;
   const finds = microOf(log, o.loc);
@@ -174,7 +178,7 @@ export function reviewNodes(o) {
     const mix = Object.entries(place?.mix || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 3);
     const some = (xs, label) => Object.entries(xs || {}).sort((a, b) => b[1] - a[1]).filter(([k, v]) => v >= 3 && k !== 'none').map(([k, v]) => `${label(k)} ${v}%`).join(', ');
     out.push(card('where', 'Your finds, up close',
-      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { name, log, open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
+      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { name, log, otherWalks: o.otherWalks, onMove: (to) => o.onMoveFind(m.speciesId, to), open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
       o.busy ? el('p', { class: 'meta', role: 'status' }, 'Looking up the ground, creeks, rock and plants...') : finds.some((m) => !m.via) ? el('p', { class: 'meta' }, 'Drop pins for the ones not on the map with the button above, and the ground, water and plants fill in.') : null,
       mix.length ? el('div', { class: 'label rv-gap' }, 'Ground you covered') : null,
       mix.length ? el('div', { class: 'sd-mix' }, ...mix.map(([z, v]) => el('i', { style: `width:${v}%;background:${z === 'none' ? 'var(--line)' : `var(--zone-${z})`}` }))) : null,
@@ -192,17 +196,28 @@ export function reviewNodes(o) {
 
   // ---- His own iNaturalist sightings ----
   const s = o.sightings;
-  if (s && (s.others.length || s.herps.length || s.more.length || log.otherFinds)) {
+  const others = o.otherWalks || [];
+  const moves = (x) => others.map((w) => button(`Move to ${w.name}`, { class: 'linkish rv-move', 'data-move-to': w.id, 'aria-label': `Move ${x.name} to ${w.name}` }, () => o.onWalkOf([x.id], w.id)));
+  if (s && (s.pending.length || s.others.length || s.herps.length || s.more.length || log.otherFinds)) {
     const row = (x, ...kids) => el('li', {}, x.photo ? el('img', { src: x.photo, alt: '', width: '44', height: '44', loading: 'lazy' }) : null,
       el('div', { class: 'rv-other' }, el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name),
-        el('div', { class: 'meta' }, [clockText(x.at), x.why, x.hidden ? 'place hidden by iNaturalist, matched on time' : x.sure ? null : 'matched on the night, not the exact hours'].filter(Boolean).join(', '))), ...kids);
+        el('div', { class: 'meta' }, [clockText(x.at), x.why, x.hidden ? 'place hidden by iNaturalist, matched on time' : x.sure ? null : 'matched on the night, not the exact hours'].filter(Boolean).join(', ')), x.walks ? null : moves(x)), ...kids);
+    const choices = (ids, walks, what) => el('div', { class: 'rv-which', role: 'group', 'aria-label': `Which walk: ${what}` },
+      ...walks.map((id) => button(id === log.id ? 'This walk' : o.walkName(id), { class: 'chip', 'data-walk-of': id }, () => o.onWalkOf(ids, id))),
+      button(walks.length > 1 ? 'Neither' : 'Not this walk', { class: 'chip', 'data-walk-of': 'none' }, () => o.onWalkOf(ids, 'none')));
+    const both = s.pending.length > 1 && s.pending.every((x) => x.walks.join() === s.pending[0].walks.join());
     out.push(card('others', 'Other animals seen',
+      s.pending.length ? el('div', { class: 'rv-pending', 'data-rv-pending': '' }, el('div', { class: 'label' }, 'Which walk were these from?'),
+        el('p', { class: 'meta' }, 'The time and place fit more than one walk, or sit off this one\u2019s trails. They count nowhere until you choose, and choosing here clears them from the other walk.'),
+        el('ul', { class: 'rv-herps' }, ...s.pending.map((x) => el('li', { class: 'rv-pend' }, x.photo ? el('img', { src: x.photo, alt: '', width: '44', height: '44', loading: 'lazy' }) : null,
+          el('div', { class: 'rv-other' }, el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name), el('div', { class: 'meta' }, [clockText(x.at), x.hidden ? 'place hidden by iNaturalist' : null].filter(Boolean).join(', ')), choices([x.id], x.walks, x.name))))),
+        both ? el('div', {}, el('div', { class: 'meta' }, `All ${s.pending.length} at once`), choices(s.pending.map((x) => x.id), s.pending[0].walks, 'all of them')) : null) : null,
       log.otherFinds ? el('p', {}, log.otherFinds) : null,
       s.others.length ? el('ul', { class: 'rv-others' }, ...s.others.map((x) => row(x, button('Remove', { class: 'linkish', 'aria-label': `Remove ${x.name}` }, () => o.onPick(x.id, 'remove'))))) : null,
       s.herps.length ? el('div', { class: 'label rv-gap' }, 'Yours on iNaturalist, not in this log') : null,
       s.herps.length ? el('ul', { class: 'rv-herps' }, ...s.herps.map((x) => row(x, button('Add', { class: 'chip', 'aria-label': `Add ${x.name} as a find` }, () => o.onAddFind(x)), button('Not this walk', { class: 'linkish', 'aria-label': `${x.name} is not from this walk` }, () => o.onPick(x.id, 'remove'))))) : null,
       s.more.length ? fold(`${s.more.length} more from iNaturalist that night`, el('ul', { class: 'rv-herps' }, ...s.more.map((x) => row(x, button('Add', { class: 'chip', 'aria-label': `Add ${x.name}` }, () => o.onPick(x.id, 'add')))))) : null,
-      el('p', { class: 'meta' }, 'Matched from your iNaturalist sightings by time and place. Only notable ones show by themselves.')));
+      el('p', { class: 'meta' }, 'Matched from your iNaturalist sightings by time, and by which walk\u2019s route or trails are nearest. Only notable ones show by themselves.')));
   }
 
   // ---- What to take from it ----

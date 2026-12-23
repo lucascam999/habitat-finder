@@ -20,12 +20,15 @@ import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
+import { conditionsChart } from './intel.js';
+import { walkInputs } from './walk-conditions.js';
+import { fitNodes, nightFit } from './walk-fit.js';
 import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { repoWalksFor } from './inat-life.js';
-import { cachedWalkObs, readPicks, refreshWalkObs, setPick, walkSightings } from './inat-walks.js';
+import { cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
@@ -299,7 +302,7 @@ export function renderLog(root, data, ctx = {}) {
   function staleParts(log) {
     const timed = Boolean(log.startedAt && log.endedAt);
     const weather = !log.weatherAt && !(log.weatherNote && !timed)
-      ? true : Boolean(log.weatherAt) && log.weatherSettled === false && Date.now() > settledBy(log);
+      ? true : Boolean(log.weatherAt) && (!log.nightWx || (log.weatherSettled === false && Date.now() > settledBy(log)));
     return {
       weather,
       score: spots.has(log.spotId) && Boolean(getScorer()) && (!log.after || weather),
@@ -331,6 +334,7 @@ export function renderLog(root, data, ctx = {}) {
           const windows = timed ? walkWindows(log.date, log.startedAt, log.endedAt, sunsetMinutes(om, log.date)) : null;
           const frogs = (data['scoring-model'] || []).find((g) => g.id === 'frogs')?.window || { start: '20:00', end: '23:00' };
           patch.weather = (windows && windowInputs(om, log.date, windows.night || windows.dusk, loc)) || nightInputs(om, log.date, frogs, loc);
+          patch.nightWx = walkInputs(om, log, loc, { night: frogs, dusk: groupModels.get('dusk')?.window ?? { start: 'sunset-60', end: 'sunset+30' } });
           patch.weatherAt = nowTime();
           patch.weatherFrom = url.includes('archive-api') ? 'archive' : 'forecast';
           patch.weatherSettled = Date.now() > settledBy(log);
@@ -408,7 +412,7 @@ export function renderLog(root, data, ctx = {}) {
     const moved = next.spotId !== base.spotId || next.date !== base.date;
     // A different night or place makes the old scores and predictions wrong.
     if (moved) { for (const k of ['before', 'targets', 'oldScore', 'weatherNote', 'where']) delete next[k]; next.targets = []; next.modelVersion = 'pending'; }
-    if (moved || next.startedAt !== base.startedAt || next.endedAt !== base.endedAt) for (const k of ['weather', 'weatherAt', 'weatherTried', 'weatherSettled', 'hourly', 'after']) delete next[k];
+    if (moved || next.startedAt !== base.startedAt || next.endedAt !== base.endedAt) for (const k of ['nightWx', 'weather', 'weatherAt', 'weatherTried', 'weatherSettled', 'hourly', 'after']) delete next[k];
     if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
     if (notes) next.notes = notes; else delete next.notes;
     if (i >= 0) logs[i] = next; else logs.push(next);
@@ -583,12 +587,23 @@ export function renderLog(root, data, ctx = {}) {
 
   // His own iNaturalist sightings, asked for once per visit to the Log.
   const byTaxon = new Map(data.species.filter((x) => x.inatTaxonId).map((x) => [x.inatTaxonId, x.id]));
-  const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { loc: spots.get(log.spotId)?.location || log.place || null, list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
+  const placeOf = (log) => ({ log, loc: spots.get(log.spotId)?.location || log.place || null, trails: (ctx.routeFor?.(log.spotId)?.options || []).map((o) => o.path) });
+  const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { walks: allLogs().map(placeOf), walkOf: readWalkOf(storage), list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
   let asked = false;
   function loadSightings(force = false) {
     if (asked && !force) return;
     asked = true;
     refreshWalkObs(allLogs(), { store: storage, home: { lat: HOME[0], lng: HOME[1] }, force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
+  }
+  // Every species listed at the spot, or found, against the weather he had.
+  const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
+  function fitFor(log, spot) {
+    if (!log.nightWx) return null;
+    const listed = Object.keys((log.after?.own ?? log.after?.standard)?.species || {});
+    const ids = [...listed, ...(spot?.zones || []).flatMap((z) => z.targets.map((t) => t.speciesId)), ...log.found.map((f) => f.speciesId)];
+    const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()) });
+    if (!fit.rows.length) return null;
+    return fitNodes(fit, { name: speciesName, chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
   }
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
@@ -598,6 +613,7 @@ export function renderLog(root, data, ctx = {}) {
     return [
       flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
       ...reviewNodes({
+        fit: fitFor(log, spot),
         log, spot, route, name: speciesName, speciesById: species, profiles, targets: targets(), busy,
         title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
         onBack: () => { view = 'home'; flashMsg = null; draw({ top: true }); },
@@ -607,7 +623,7 @@ export function renderLog(root, data, ctx = {}) {
           const t = walkTimes(log.date, start, end);
           if (t.error) return t.error;
           if (!t.startedAt) return 'Add a start and a finish time.';
-          patchWalk(log.id, { ...t, weather: undefined, weatherAt: undefined, hourly: undefined, after: undefined });
+          patchWalk(log.id, { ...t, weather: undefined, nightWx: undefined, weatherAt: undefined, hourly: undefined, after: undefined });
           flashMsg = null;
           draw();
           refreshReview(log.id);
@@ -639,6 +655,22 @@ export function renderLog(root, data, ctx = {}) {
         },
         sightings: sightingsFor(log),
         onPick: (obsId, pick) => { setPick(obsId, pick, storage); draw(); },
+        otherWalks: allLogs().filter((l) => l.id !== log.id && l.date === log.date).map((l) => ({ id: l.id, name: whereName(l) })),
+        walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
+        onWalkOf: (ids, walkId) => { setWalkOf(ids, walkId, storage); draw(); },
+        // A find logged on the wrong walk, with its pin, time and taps.
+        onMoveFind: (speciesId, walkId) => {
+          const to = getLog(walkId);
+          const f = log.found.find((x) => x.speciesId === speciesId);
+          if (!to || !f) return;
+          const had = to.found.find((x) => x.speciesId === speciesId);
+          const joined = had ? { ...f, ...had, how: had.how === 'seen' || f.how === 'seen' ? 'seen' : had.how, ...(had.count || f.count ? { count: (had.count || 1) + (f.count || 1) } : {}), ...(had.pts || f.pts ? { pts: [...(had.pts || []), ...(f.pts || [])] } : {}) } : f;
+          if (!patchWalk(walkId, { found: [...to.found.filter((x) => x.speciesId !== speciesId), joined] })) return;
+          patchWalk(log.id, { found: log.found.filter((x) => x.speciesId !== speciesId) });
+          flash(`${speciesName(speciesId)} moved to ${whereName(to)}.`);
+          draw();
+          refreshReview(log.id);
+        },
         onAddFind: (x) => {
           patchWalk(log.id, { found: [...log.found, { speciesId: x.speciesId, how: 'seen', count: 1, at: new Date(x.at).toISOString(), ...(x.pt ? { pts: [[...x.pt, new Date(x.at).toISOString(), 'gps']] } : {}) }] });
           draw();
