@@ -40,6 +40,7 @@ export function spotView(score, speciesById, top = 5) {
     likelihood: s.likelihood,
     recent: s.presenceBasis === 'recent-record',
     estimate: s.presenceBasis === 'habitat-estimate',
+    raised: Boolean(s.raised),
     threatened: Boolean(speciesById.get(s.speciesId)?.threatened),
     chance: s.today,
     best: s.bestDay,

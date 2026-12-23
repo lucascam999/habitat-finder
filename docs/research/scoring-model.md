@@ -179,12 +179,13 @@ So each species' science (habitat, season, time of night, weather) is the base o
 How it works now (`src/scoring/habitat-prior.js`, `presence()` in `model.js`):
 - **Habitat rate.** For each habitat zone and species, the share of well-surveyed spots (100 or more herp records in the radius) with that habitat where the species has been recorded, shrunk towards 0 (Beta 0.5, 1.5). A species only counts in the zones its profile names (`species-profiles` where.zones): the science gate.
 - **Species added from habitat.** A spot's zone gets every species with a habitat rate of 0.3 or more that its list lacks, at likelihood "possible". They are labelled in the app as estimates ("no record here yet, expected from its habitat and similar spots nearby"). Ones whose presence ends below 0.05 are left off.
+- **Labels from few records are not held against a species.** A listed species marked "occasional" whose habitat rate is 0.3 or more counts as at least "possible", the same as an added estimate, so a record never scores lower than no record. The app says it was raised.
 - **Blanks count only as far as the search behind them.** Without a local record, presence starts from the habitat rate (was an even 0.5) and is lowered by each nearby herp record that could have logged it (the existing effort update). A quiet spot keeps most of its habitat rate; a busy spot with no record of a species drops it.
 - **Records still lift.** A record keeps presence at its likelihood, and a record in the last 90 days lifts it to 0.9. Threatened species' records are obscured, so blanks never lower them.
 
 Checks (23 Dec):
 - Leave one out over the 12 spots with 200 or more records: predicting which species are recorded there from the other spots' habitat rates gave AUC 0.82. Calibration: predicted 0.19 recorded 0.25, 0.40 to 0.53, 0.57 to 0.62, 0.82 to 0.93 (slightly cautious).
-- Hiding all records at those 12 spots: their order stayed similar (Spearman 0.89) and they scored about 1.1 lower on average, so habitat alone predicts where the good spots are and records add to it. Caveat: their species lists were first built from records, so this check is not fully independent.
+- Hiding all records at those 12 spots: their order stayed similar (Spearman 0.84) and they scored about 1.1 lower on average (3.8 to 2.6; quiet spots now average 3.1), so habitat alone predicts where the good spots are and records add to it. Caveat: their species lists were first built from records, so this check is not fully independent.
 - Known limits: record radius is 2 km at some spots and 1 km at others; one habitat rate covers all of the Sydney basin; the 100-record and 0.3 cut-offs are judgement calls.
 
 ## Standing rule: Lucas's walks are a light input (Lucas, 23 Dec 2026)

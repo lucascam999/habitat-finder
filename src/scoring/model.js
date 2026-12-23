@@ -20,6 +20,7 @@
 // Because activity and detection never exceed 1, tonight can never beat the
 // spot's best-day chance (Lucas's rule: a good night cannot lift a spot above
 // its habitat).
+import { ADD_FROM } from './habitat-prior.js';
 
 export const HABITAT_USE = { likely: 0.9, possible: 0.6, occasional: 0.3 };
 export const NIGHT_GROUPS = ['frogs', 'snakes', 'geckos'];
@@ -184,16 +185,21 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
   };
 
   const groups = {};
-  for (const t of targets.values()) {
+  for (let t of targets.values()) {
     const gm = groupModels.get(t.group);
     const prof = profiles.get(t.speciesId);
     if (!gm || !prof) continue;
     // A threatened species added from habitat: its records are obscured, so
     // nearby blanks prove nothing either way and it keeps its habitat rate.
+    // A listed species marked "occasional" from few local records, where its
+    // habitat supports it as well as an added estimate: at least "possible",
+    // so a record never scores lower than no record.
+    const r = rateFor(t);
+    if (!t.inferred && r !== null && r >= ADD_FROM && HABITAT_USE[t.likelihood] < HABITAT_USE.possible) t = { ...t, likelihood: 'possible', raised: true };
     const hidden = threatened.has(t.speciesId);
     const pres = t.inferred && hidden
-      ? presence(t.likelihood, local[t.speciesId], 0, prof.share, false, rateFor(t))
-      : presence(t.likelihood, local[t.speciesId], herpTotal, prof.share, hidden, rateFor(t));
+      ? presence(t.likelihood, local[t.speciesId], 0, prof.share, false, r)
+      : presence(t.likelihood, local[t.speciesId], herpTotal, prof.share, hidden, r);
     // A habitat estimate too faint to matter is left off the list.
     if (t.inferred && pres.basis !== 'record' && pres.basis !== 'recent-record' && pres.psi < MIN_ESTIMATE) continue;
     if (!groups[t.group]) {
@@ -222,6 +228,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       presence: round2(pres.psi),
       presenceBasis: t.inferred && pres.basis !== 'recent-record' && pres.basis !== 'record' ? 'habitat-estimate' : pres.basis,
       inferred: Boolean(t.inferred),
+      raised: Boolean(t.raised),
       p2: round2(p2),
       season: round2(season),
       weather: round2(weather),
