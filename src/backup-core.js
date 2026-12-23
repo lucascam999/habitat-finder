@@ -5,8 +5,8 @@
 // nothing newer is overwritten, a clash keeps both versions, an edit beats a
 // delete, and a delete online is only a mark, so any walk can be brought back.
 
-/** Fields the app works out by itself. A change in these is not an edit. */
-export const DERIVED = new Set(['weather', 'weatherAt', 'weatherTried', 'weatherFrom', 'weatherSettled', 'hourly', 'after', 'where', 'targets', 'modelVersion', 'targetsLater', 'editedAt']);
+/** Fields the app works out by itself. A change in these is not an edit. Add any new one enrich() in log.js saves. */
+export const DERIVED = new Set(['weather', 'weatherAt', 'weatherTried', 'weatherFrom', 'weatherSettled', 'hourly', 'nightWx', 'after', 'where', 'targets', 'modelVersion', 'targetsLater', 'editedAt']);
 
 function stable(v) {
   if (Array.isArray(v)) return `[${v.map(stable).join(',')}]`;

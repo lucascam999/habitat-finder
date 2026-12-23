@@ -121,8 +121,10 @@ const keyItem = (mark, text) => el('li', { 'data-key': mark }, svg('svg', { view
  * condition, drawn from the same curves as the scores. tonight: that group's
  * inputs for tonight near home, or null. past: the past-walks layer, off until
  * asked for: { on, onToggle(on), load(matrix) -> { rows, missing: { failed, noPlace, notOut } }, where(log), when(date) }.
+ * said: what to call `tonight` when it is a past walk (the night review).
  */
-export function conditionsChart(groupModel, sp, tonight = null, past = null) {
+export function conditionsChart(groupModel, sp, tonight = null, past = null, said = { title: 'Tonight', place: ' near home' }) {
+  const nowWord = said.title.toLowerCase();
   const cond = speciesConditions(groupModel, sp.id);
   const m = matrix(cond);
   const cw = 10; const ch = 10;
@@ -142,13 +144,13 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null) {
   const matrixBox = el('div', { class: 'cc-matrix' },
     el('div', { class: 'cc-y' }, el('span', {}, `${m.rain.max} mm`), el('span', { class: 'cc-ylab' }, rainShort), el('span', {}, '0')),
     el('div', { class: 'cc-plot' }, grid,
-      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, groupModel.id === 'dusk' ? 'Temperature around sunset' : 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
+      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, said.past ? 'Temperature while you were out' : groupModel.id === 'dusk' ? 'Temperature around sunset' : 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
   const legend = el('div', { class: 'cc-legend' }, el('i', { class: 'cc-ramp', style: `background: linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})` }),
     el('div', { class: 'cc-ends' }, el('span', {}, 'Not worth going'), el('span', {}, 'Perfect')));
   const rainWord = m.rain.input === 'rain24' ? 'in 24 hours' : 'in 3 days';
   const key = el('ul', { class: 'cc-key' },
     keyItem('best', `Perfect: ${fmt(m.best.temp, 'C')}, ${cond.factor(m.rain.input) ? `${fmt(m.best.rain, 'mm')} ${rainWord}` : 'any rain'}`),
-    tv ? keyItem('now', `Tonight near home: ${fmt(tv[TEMP.input], 'C')}, ${fmt(tv[m.rain.input], 'mm')}`) : null);
+    tv ? keyItem('now', `${said.title}${said.place}: ${fmt(tv[TEMP.input], 'C')}, ${fmt(tv[m.rain.input], 'mm')}`) : null);
 
   const group = GROUP_NAME[groupModel.id] || groupModel.id;
   const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : `no effect found for the ${group} group`);
@@ -159,22 +161,22 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null) {
     const pts = strip(cond, axis);
     const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${shade(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
     const now = tonight && Number.isFinite(tonight[axis.input]) ? tonight[axis.input] : null;
-    const bar = el('div', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `Tonight ${fmt(now, axis.unit)}`));
+    const bar = el('div', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `${said.title} ${fmt(now, axis.unit)}`));
     // The red end of the wind strip is a gust limit, so gusts get their own tick
     // (24 Dec: a steady 23 km/h looked fine on a night gusts ruled out).
     const gust = axis.input === 'windMax' && now !== null && Number.isFinite(tonight.gustMax) ? tonight.gustMax : null;
-    if (gust !== null) bar.append(tickAt(axis, gust, 'cc-tick cc-gust', `Tonight's gusts ${fmt(gust, axis.unit)}`));
+    if (gust !== null) bar.append(tickAt(axis, gust, 'cc-tick cc-gust', `${said.title}, gusts ${fmt(gust, axis.unit)}`));
     strips.set(axis, bar);
     return el('div', { class: 'cc-row' },
       el('span', { class: 'cc-name' }, NAMES[axis.input]),
       el('div', { class: 'cc-track' }, bar,
         el('div', { class: 'cc-ends' }, el('span', {}, fmt(axis.min, axis.unit)), el('span', {}, fmt(axis.max, axis.unit)))),
-      el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `tonight: steady ${fmt(now, axis.unit)}, gusts ${fmt(gust, axis.unit)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
+      el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `${nowWord}: steady ${fmt(now, axis.unit)}, gusts ${fmt(gust, axis.unit)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
   });
   const notes = [cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
-    'Curves are estimates from Sydney records and papers. Season is separate: see the months above.'].filter(Boolean).join(' ');
+    'Curves are estimates from Sydney records and papers. Season is separate.'].filter(Boolean).join(' ');
   const tickNote = el('p', { class: 'meta' });
-  const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: tonight near home.` : null, walks ? 'Thin ticks: your past walks where it is listed.' : null].filter(Boolean).join(' '); };
+  const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where it is listed.' : null].filter(Boolean).join(' '); };
   sayTicks(false);
 
   // ---- Past walks, only while the button is on ----

@@ -77,7 +77,8 @@ function wrap(ctx, text, maxW) {
 /** Draw the card. Resolves to a PNG Blob. */
 export async function cardImage(c) {
   const C = cardColours();
-  try { await document.fonts?.load('600 40px "Space Grotesk"'); } catch { /* system font */ }
+  // A slow font never holds up the share sheet: the system font will do.
+  try { await Promise.race([document.fonts?.load('600 40px "Space Grotesk"'), new Promise((r) => setTimeout(r, 1500))]); } catch { /* system font */ }
   const W = 1080;
   const H = 1350;
   const cv = document.createElement('canvas');
@@ -127,7 +128,10 @@ export async function cardImage(c) {
   x.fillStyle = C.muted;
   x.font = font(26, 400);
   x.fillText('Potential, never a guarantee.', L, H - 70);
-  return new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
+  // Not toBlob: Chrome encodes that when the page is idle, which on a busy map
+  // can take over 5 seconds, longer than a tap is allowed to open the share sheet.
+  const bytes = atob(cv.toDataURL('image/png').split(',')[1]);
+  return new Blob([Uint8Array.from(bytes, (ch) => ch.charCodeAt(0))], { type: 'image/png' });
 }
 
 /**

@@ -11,6 +11,7 @@ import { metresBetween } from './log-core.js';
 
 const KEY = 'hf.inatWalks.v1';
 const PICKS_KEY = 'hf.inatWalkPicks.v1';
+const WALK_OF_KEY = 'hf.inatWalkOf.v1';
 const MAX_AGE_MS = 6 * 3600000;
 const PLANTS_ETC = '47126,47170,48222'; // plants, fungi, kelps
 const HERPS = [26036, 20978]; // reptiles, amphibians
@@ -19,6 +20,8 @@ const EARLY = 20; // minutes either side of the walk
 const LATE = 40;
 const NEAR_ROUTE_M = 400;
 const NEAR_SPOT_M = 3000;
+const NEAR_TRAIL_M = 1000; // of the spot's mapped trails, when no route is drawn
+const CLEAR_M = 150; // this much nearer to one walk than any other settles it
 /** A native mammal, bird or fish with fewer research-grade records than this within 30 km counts as notable. Judgement. */
 export const RARE_BELOW = 50;
 
@@ -120,34 +123,88 @@ export function notable(o, list, counts = {}) {
   return typeof n === 'number' && n < RARE_BELOW ? (n ? `Only ${n} records within 30 km` : 'No other records within 30 km') : null;
 }
 
+/** Metres from a sighting to where a walk went: its route, else the spot's mapped trails, else the spot. */
+function metresOff(p, log, loc, trails) {
+  const runs = covered(log).map((r) => r.path);
+  const lines = runs.length ? runs : trails;
+  if (lines.length) return { m: Math.min(...lines.map((l) => metresToPath(p, l))), near: runs.length ? NEAR_ROUTE_M : NEAR_TRAIL_M };
+  return { m: loc ? metresBetween(p, [loc.lat, loc.lng]) : Infinity, near: NEAR_SPOT_M };
+}
+
+/**
+ * Which walk a sighting is from (Lucas, 24 Dec 2026: sightings from one walk
+ * landed on another 3 km away the same night). His own choice comes first,
+ * then the position, then the times.
+ * @param {object[]} walks  [{ log, loc, trails: [[lat, lng]][] }]
+ * @param {string} [chosen]  A walk's id, or 'none'.
+ * @returns {{ id: string, match: string } | { pending: string[] } | null}
+ */
+export function walkOf(o, walks, chosen = null) {
+  if (chosen === 'none') return null;
+  if (chosen && walks.some((w) => w.log.id === chosen)) return { id: chosen, match: 'yes' };
+  const fits = walks.map((w) => ({ ...w, id: w.log.id, match: onWalk(o, w.log, w.loc) })).filter((w) => w.match);
+  if (!fits.length) return null;
+  if (!o.hidden) {
+    const acc = Math.min(o.acc ?? 100, 500);
+    for (const w of fits) Object.assign(w, metresOff([o.lat, o.lng], w.log, w.loc, w.trails || []));
+    fits.sort((a, b) => a.m - b.m);
+    const [a, b] = fits;
+    if (a.m <= a.near + acc && (!b || b.m - a.m > Math.max(CLEAR_M, acc * 2))) return { id: a.id, match: a.match };
+    // Only one walk that night, but off its trails: ask, it may be from elsewhere.
+    if (!b) return { pending: [a.id] };
+  } else if (fits.length === 1) return { id: fits[0].id, match: fits[0].match };
+  // Position cannot say. He can only be on one walk at a time, so real times can.
+  if (fits.every((w) => w.log.startedAt && w.log.endedAt)) {
+    const t = Date.parse(o.at);
+    const during = fits.filter((w) => t >= Date.parse(w.log.startedAt) && t <= Date.parse(w.log.endedAt));
+    if (during.length === 1) return { id: during[0].id, match: during[0].match };
+  }
+  return { pending: fits.map((w) => w.id) };
+}
+
+/** The walk he put a sighting on by hand ('none' for neither), kept for good. */
+export const readWalkOf = (store = globalThis.localStorage) => read(store, WALK_OF_KEY) || {};
+export function setWalkOf(ids, walkId, store = globalThis.localStorage) { return write(store, WALK_OF_KEY, { ...readWalkOf(store), ...Object.fromEntries(ids.map((id) => [id, walkId])) }); }
+
 /** 'add' or 'remove' for a sighting, kept for good. */
 export const readPicks = (store = globalThis.localStorage) => read(store, PICKS_KEY) || {};
 export function setPick(id, pick, store = globalThis.localStorage) { return write(store, PICKS_KEY, { ...readPicks(store), [id]: pick }); }
 
 /**
  * A walk's own iNaturalist sightings, one line per kind of animal:
- * { others: shown, herps: frogs and reptiles not logged yet, more: the rest }.
+ * { others: shown, herps: frogs and reptiles not logged yet, more: the rest,
+ * pending: could be from another walk, each with `walks` it could be }.
+ * `walks` are all of his walks, as for walkOf(). Pending ones count nowhere.
  */
-export function walkSightings(log, cache, { loc, list = [], picks = {}, speciesByTaxon = new Map() } = {}) {
-  const out = { others: [], herps: [], more: [] };
+export function walkSightings(log, cache, { loc, trails = [], walks = null, walkOf: chosen = {}, list = [], picks = {}, speciesByTaxon = new Map() } = {}) {
+  const out = { others: [], herps: [], more: [], pending: [] };
+  const night = (walks || [{ log, loc, trails }]).filter((w) => Math.abs(Date.parse(w.log.date) - Date.parse(log.date)) <= 86400000);
   const seen = new Set();
   const logged = new Set((log.found || []).map((f) => f.speciesId));
   for (const o of cache?.obs || []) {
-    const match = onWalk(o, log, loc);
-    if (!match) continue;
+    const whose = walkOf(o, night, chosen[o.id]);
+    if (!whose || (whose.id !== log.id && !whose.pending?.includes(log.id))) continue;
+    const { match } = whose;
     const t = o.taxon;
     const ours = speciesByTaxon.get(t.id) ?? t.up.map((a) => speciesByTaxon.get(a)).filter(Boolean).at(-1) ?? null;
     const key = ours || t.id;
-    if (seen.has(key)) continue;
+    if (!whose.pending && seen.has(key)) continue;
     const row = { id: o.id, name: t.common, at: o.at, sure: match === 'yes', hidden: o.hidden, photo: o.photo, url: `https://www.inaturalist.org/observations/${o.id}` };
     if (HERPS.some((h) => t.up.includes(h))) {
-      if (!ours || logged.has(ours) || picks[o.id] === 'remove') continue;
+      if (!ours || picks[o.id] === 'remove') continue;
+      if (whose.pending) { out.pending.push({ ...row, walks: whose.pending }); continue; }
+      if (logged.has(ours)) continue;
       seen.add(key);
       out.herps.push({ ...row, speciesId: ours, pt: !o.hidden && o.lat !== null && (o.acc ?? 0) <= 50 ? [o.lat, o.lng] : null });
       continue;
     }
-    seen.add(key);
     const why = notable(o, list, cache.counts);
+    if (whose.pending) {
+      if (picks[o.id] === 'add' || (why && picks[o.id] !== 'remove')) out.pending.push({ ...row, why, walks: whose.pending });
+      else out.more.push(row);
+      continue;
+    }
+    seen.add(key);
     if (picks[o.id] === 'add' || (why && picks[o.id] !== 'remove')) out.others.push({ ...row, why });
     else out.more.push(row);
   }
