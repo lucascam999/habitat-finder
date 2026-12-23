@@ -26,6 +26,7 @@ import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { repoWalksFor } from './inat-life.js';
 import { cachedWalkObs, readPicks, refreshWalkObs, setPick, walkSightings } from './inat-walks.js';
+import { backupOn, logsChanged } from './backup.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
@@ -107,7 +108,8 @@ export function renderLog(root, data, ctx = {}) {
   const geo = ctx.geolocation === undefined ? globalThis.navigator?.geolocation : ctx.geolocation;
 
   const localLogs = () => readStore(storage, LOGS_KEY, []).map((l) => (Array.isArray(l.found) ? l : { ...l, found: [] }));
-  const saveLocal = (logs) => writeStore(storage, LOGS_KEY, logs);
+  const saveLocal = (logs) => { const ok = writeStore(storage, LOGS_KEY, logs); if (ok) logsChanged(); return ok; };
+  const backedUp = () => backupOn(storage);
   const active = () => readStore(storage, ACTIVE_KEY, null);
   const setActive = (w) => writeStore(storage, ACTIVE_KEY, w);
   const walkMap = () => ctx.walkMap?.() ?? null;
@@ -478,7 +480,7 @@ export function renderLog(root, data, ctx = {}) {
       finds: walk.finds, otherFinds: '', notes: walk.note || '', startedAt: walk.startedAt, endedAt, track: walk.track, before: walk.before
     });
     if (id) {
-      photoStore.reassign('active', id).then((n) => { if (n) draw(); }).catch(() => {});
+      photoStore.reassign('active', id).then((n) => { if (n) { logsChanged(); draw(); } }).catch(() => {});
       setActive(null);
       const n = Object.keys(walk.finds).length;
       flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved as a blank night. Blanks teach the scores too.');
@@ -624,7 +626,7 @@ export function renderLog(root, data, ctx = {}) {
                 const all = [...(pts || []).filter((p) => p[3] !== 'placed'), ...(pins.get(f.speciesId) || [])];
                 return { ...f, ...(all.length ? { pts: all } : {}) };
               });
-              if (patchWalk(log.id, { drawn: drawn.length ? drawn : undefined, found })) flash('Route and pins saved on this phone.');
+              if (patchWalk(log.id, { drawn: drawn.length ? drawn : undefined, found })) flash(backedUp() ? 'Route and pins saved.' : 'Route and pins saved on this phone.');
               draw({ top: true });
               refreshReview(log.id);
             }
@@ -753,7 +755,7 @@ export function renderLog(root, data, ctx = {}) {
         if (id) {
           flash('Changes saved.');
           editing = null;
-          if (pending.length) photoStore.addPhotos(id, pending).then(() => draw()).catch(() => {});
+          if (pending.length) photoStore.addPhotos(id, pending).then(() => { logsChanged(); draw(); }).catch(() => {});
           openReview(id);
           return;
         }
@@ -765,7 +767,7 @@ export function renderLog(root, data, ctx = {}) {
       const id = saveWalk({ before, ...at, ...when, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
       if (id) {
         flash('Walk saved.');
-        if (pending.length) photoStore.addPhotos(id, pending).then(() => draw()).catch(() => {});
+        if (pending.length) photoStore.addPhotos(id, pending).then(() => { logsChanged(); draw(); }).catch(() => {});
         openReview(id);
         return;
       }
@@ -817,7 +819,7 @@ export function renderLog(root, data, ctx = {}) {
     if (log.origin === 'edited') {
       const undo = el('button', { type: 'button', class: 'lg-del' }, 'Undo edits');
       undo.addEventListener('click', () => { saveLocal(localLogs().filter((l) => l.id !== log.id)); draw(); });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Edited on this phone'), el('span', { class: 'lg-foot-btns' }, edit, undo)));
+      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Edited' : 'Edited on this phone'), el('span', { class: 'lg-foot-btns' }, edit, undo)));
     }
     if (log.origin === 'phone') {
       card.append(photoStrip(log.id));
@@ -838,7 +840,7 @@ export function renderLog(root, data, ctx = {}) {
         photoStore.removePhotos(log.id).catch(() => {});
         draw();
       });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, 'Saved on this phone'), el('span', { class: 'lg-foot-btns' }, edit, del)));
+      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Saved' : 'Saved on this phone'), el('span', { class: 'lg-foot-btns' }, edit, del)));
     }
     return card;
   }
@@ -913,7 +915,7 @@ export function renderLog(root, data, ctx = {}) {
         select, method, start, el('div', { class: 'lg-past-link' }, past)),
       logs.length > 1 ? patterns : null,
       logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet. Start one at a spot, or add a past walk.'),
-      el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
+      el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, backedUp() ? 'Walks you log here are kept on this phone and in your private online backup. See Me, Edit.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
     ];
   }
 

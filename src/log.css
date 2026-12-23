@@ -240,3 +240,8 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .rv-other { flex: 1; min-width: 0; }
 .rv-other a { color: var(--text); font-weight: 600; }
 .rv-others button, .rv-herps button { min-height: 40px; font: inherit; font-size: 0.82rem; cursor: pointer; flex: none; }
+.me-edit .btn { margin-top: 8px; }
+.me-edit .linkish { display: block; margin-top: 10px; }
+.me-edit p .linkish { display: inline; margin: 0; }
+.me-edit .me-row { align-items: center; justify-content: space-between; }
+.me-edit .me-row .btn { margin-top: 0; }

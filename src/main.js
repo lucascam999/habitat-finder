@@ -25,6 +25,9 @@ import { renderLog } from './log.js';
 import { createWalkMap } from './walk-map.js';
 import { renderIntel } from './intel.js';
 import { renderMe } from './me.js';
+import * as photoStore from './photo-store.js';
+import { backupReady, createBackup, watchBackup } from './backup.js';
+import { backupCard } from './backup-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
@@ -1114,6 +1117,31 @@ function refreshWalked(data) {
   return new Set(ids).size;
 }
 
+// Online backup of the walk logs (src/backup.js). Nothing is sent until he signs in.
+let backup = null;
+let backupBox = null;
+function walkLabel(data, id) {
+  const [, date, spotId] = id.match(/^(\d{4}-\d\d-\d\d)-(.+?)$/) || [null, '', id];
+  const name = data.spots.find((s) => s.id === spotId)?.name || spotId.replace(/^place-/, '').replace(/-/g, ' ');
+  return date ? `${name}, ${date}` : name;
+}
+function startBackup(data) {
+  if (!backupReady() || dataDir() !== 'data') return;
+  backup = createBackup({
+    photos: photoStore,
+    // Never swap a walk under an open edit form or route drawer.
+    canApply: () => !document.querySelector('#tab-log .lg-field, .wk-panel'),
+    onApplied: () => { refreshWalked(data); if (!document.querySelector('#tab-log .lg-field, .wk-panel')) logApi?.redraw(); meApi?.refresh(); }
+  });
+  // The Log says where walks are kept, so redraw it when backup goes on or off.
+  let on = backup.status().on;
+  backup.onChange(() => {
+    if (backup.status().on === on) return;
+    on = !on;
+    if (!document.querySelector('#tab-log .lg-field, .wk-panel')) logApi?.redraw();
+  });
+}
+
 // Fill the map tile with the tapped zone, or the default text when nothing is tapped.
 const LEVEL = { easy: 'easy', moderate: 'moderate', hard: 'hard' };
 
@@ -1361,6 +1389,7 @@ const RENDERERS = {
   // life list and the iNaturalist username.
   me(root, data) {
     meApi = renderMe(root, data, {
+      backupCard: () => (backup ? (backupBox ||= backupCard(backup, (id) => walkLabel(data, id))) : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null
@@ -1443,6 +1472,7 @@ async function start() {
     species: data.species,
     onChange: (id) => { if (openSpotId === id) openSpot(id, document.getElementById('tab-spot').dataset.route || undefined, false); }
   });
+  startBackup(data);
   for (const name of VIEWS) {
     if (!RENDERERS[name]) continue;
     const root = document.getElementById(`tab-${name}`);
@@ -1508,6 +1538,7 @@ async function start() {
     try { meApi?.showPane('walks'); logApi?.resume(); } catch (err) { console.warn('[habitat-finder] could not reopen the walk', err); walkMap?.close(); }
   }
   document.body.dataset.ready = 'true';
+  if (backup) watchBackup(backup);
 }
 
 start();
