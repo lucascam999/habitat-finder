@@ -167,6 +167,15 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   // Each listed species' ideal weather against the night, with its chart on tap.
   const fit = page.locator('[data-rv="fit"]');
   await expect(fit).toContainText('You had');
+  // One chart, a bubble per species: his finds first, tap one to colour it, then the rest.
+  await expect(fit.locator('.wm-you')).toContainText('Your night');
+  const few = await fit.locator('[data-bubble]').count();
+  expect(few).toBeGreaterThan(0);
+  await fit.locator('[data-wm-species]').first().click();
+  await expect(fit.locator('[data-wm-species]').first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(fit.locator('.wm-say')).toContainText('You had');
+  await fit.locator('[data-wm-all]').click();
+  expect(await fit.locator('[data-bubble]').count()).toBeGreaterThan(few);
   await expect(fit.locator('details.wf-row').first()).toContainText(/seen|heard|target/);
   await fit.locator('details.wf-row summary').first().click();
   await expect(fit.locator('.cc-key').first()).toContainText('This walk:');
