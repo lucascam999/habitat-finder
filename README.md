@@ -47,3 +47,10 @@ npm test                 # unit tests, then browser tests
 The browser tests download Playwright's Chromium on first use (`npx playwright install chromium`). To use a Chromium you already have instead, set `CHROME_PATH=/path/to/chromium`.
 
 Every push and pull request runs the full suite on GitHub Actions. A push to `main` that passes is deployed to GitHub Pages.
+
+## Online backup of walk logs
+
+- Private Firebase database (Firestore, Sydney). `src/backup-config.js` names the project; while it is empty the backup is hidden.
+- `src/backup-core.js` decides what syncs, `src/backup.js` does it, `scripts/backup/firestore.rules` is the access control (paste into the Firebase console after any change).
+- `scripts/backup/read.mjs` lets a Claude session read the walks with a read-only key in `HF_BACKUP_READER`. Never run it in GitHub Actions or save its output in this public repo.
+- `tests/emulator/run.sh` tests the sync and the rules against Google's local emulator (not part of `npm test`).

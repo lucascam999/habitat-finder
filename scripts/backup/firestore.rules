@@ -1,0 +1,16 @@
+rules_version = '2';
+// Walk backup. Each person can only reach their own space. A reader (Claude)
+// can look at walks and photos but never write. Nothing can be deleted from the
+// app: a deleted walk is only marked, so it can always be brought back.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /users/{uid} {
+      function owner() { return request.auth != null && request.auth.uid == uid; }
+      function reader() { return request.auth != null && exists(/databases/$(db)/documents/users/$(uid)/readers/$(request.auth.uid)); }
+      match /walks/{id} { allow read: if owner() || reader(); allow create, update: if owner(); }
+      match /versions/{id} { allow read: if owner() || reader(); allow create, update: if owner(); }
+      match /photos/{id} { allow read: if owner() || reader(); allow create: if owner(); }
+      match /readers/{id} { allow read, create, delete: if owner(); }
+    }
+  }
+}

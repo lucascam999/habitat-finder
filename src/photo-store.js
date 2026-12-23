@@ -29,15 +29,15 @@ async function tx(mode, fn) {
 }
 
 /** Shrink an image file to a JPEG blob. */
-export async function shrink(file) {
+export async function shrink(file, maxSide = MAX_SIDE, quality = 0.82) {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close?.();
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('could not encode photo'))), 'image/jpeg', 0.82));
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('could not encode photo'))), 'image/jpeg', quality));
 }
 
 /** Save photos for a log (or for the walk in progress, logId 'active'). Returns their ids. */
@@ -70,4 +70,31 @@ export async function removePhotos(logId) {
 
 export function removePhoto(id) {
   return tx('readwrite', (s) => s.delete(id));
+}
+
+// ---- For the online backup (src/backup.js) ----
+
+export function allPhotos() {
+  return tx('readonly', (s) => s.getAll()).then((r) => r || []);
+}
+
+export function putPhoto(photo) {
+  return tx('readwrite', (s) => s.put(photo));
+}
+
+/** A photo as base64, squeezed further only if it is over maxBytes. */
+export async function toBase64(blob, maxBytes) {
+  let b = blob;
+  for (const [side, quality] of [[MAX_SIDE, 0.7], [MAX_SIDE, 0.5], [900, 0.5]]) {
+    if (b.size <= maxBytes) break;
+    b = await shrink(blob, side, quality);
+  }
+  const bytes = new Uint8Array(await b.arrayBuffer());
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(s);
+}
+
+export function fromBase64(text, type) {
+  return new Blob([Uint8Array.from(atob(text), (c) => c.charCodeAt(0))], { type });
 }

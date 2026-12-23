@@ -9,6 +9,7 @@ import { createTrails, snapPath } from './trail-snap.js';
 import { covered, coveredKm, findPoints, gapCount, pathMetres, stopsReached, trackPieces } from './walk-core.js';
 import { metresBetween, readStore, writeStore } from './log-core.js';
 import { BASEMAPS } from './map.js';
+import { backupOn } from './backup.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -415,7 +416,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
         close();
         d.onSave(...out);
       })));
-      rows.push(el('p', { class: 'meta' }, `${[km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'Nothing drawn yet'}. Dashed lines and pins are your estimate${drawn.some((r) => r.rough) ? ', snapped to the trails' : ''}. They stay on this phone.`));
+      rows.push(el('p', { class: 'meta' }, `${[km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'Nothing drawn yet'}. Dashed lines and pins are your estimate${drawn.some((r) => r.rough) ? ', snapped to the trails' : ''}. ${backupOn() ? 'They are saved here and in your private backup.' : 'They stay on this phone.'}`));
       panel.replaceChildren(...rows);
       paintMap();
     }

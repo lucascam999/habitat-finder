@@ -98,15 +98,15 @@ export function renderMe(root, data, ctx = {}) {
       const remove = el('button', { type: 'button', class: 'linkish' }, 'Remove username');
       remove.addEventListener('click', () => {
         setInatUser('', store);
-        note = 'Removed. The life list now only uses walks logged on this phone.';
+        note = 'Removed. The life list now only uses walks you logged here.';
         ctx.onUserChange?.(false);
         draw();
       });
       parts.push(el('p', { class: 'meta' }, el('a', { href: `https://www.inaturalist.org/people/${encodeURIComponent(user)}`, target: '_blank', rel: 'noopener' }, 'Open profile'), ' \u00b7 ', remove));
     }
-    parts.push(el('p', { class: 'meta' }, 'Saved on this phone only. Your public reptile and frog observations on iNaturalist fill your life list (species and date only). No account or password needed.'));
+    parts.push(el('p', { class: 'meta' }, 'Your username is saved on this phone only. Your public reptile and frog observations on iNaturalist fill your life list (species and date only). No account or password needed.'));
     parts.push(themePicker());
-    return el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts);
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts), ctx.backupCard?.());
   }
 
   // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).
