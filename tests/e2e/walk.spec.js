@@ -243,4 +243,20 @@ test('patterns page is honest about few walks and copies data without coordinate
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain('no coordinates');
   expect(text).not.toMatch(/-33\.\d|151\.\d|old note/);
+  expect(text).toContain('against what the scores expected');
+  // His walks feed the scores, with a way to switch that off.
+  const card = page.locator('[data-rv="scores"]');
+  await expect(card).toContainText('count so far');
+  await card.locator('summary').click();
+  await expect(card).toContainText('Red-crowned Toadlet: find rate up about');
+  await page.locator('[data-rv-learn]').click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('hf.walkLearning.v1'))).toBe('"off"');
+});
+
+test('a species page shows what his own walks add', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));
+  await page.goto('/#species=red-crowned-toadlet');
+  const mine = page.locator('.in-sec', { hasText: 'From your walks' });
+  await expect(mine).toContainText(/Found on 2 of 3 walks/);
+  await expect(mine).toContainText('up about');
 });

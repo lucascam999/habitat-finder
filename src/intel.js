@@ -7,6 +7,8 @@
 // without a network the app falls back to a coloured initial.
 
 import { LOGS_KEY, readStore } from './log-core.js';
+import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
+import { speciesFromWalks } from './walk-species.js';
 import {
   LOCAL_COUNTS_SOURCE, cachedInatLife, cachedLocalCounts, getInatUser, inatLifeRows,
   refreshInatLife, refreshLocalCounts, repoWalksFor
@@ -336,6 +338,16 @@ export function renderIntel(root, data, ctx = {}) {
     const ids = new Set(local.map((l) => l.id)); // phone edits replace repo walks
     return [...repoWalksFor(data, ctx.storage || globalThis.localStorage).filter((l) => !ids.has(l.id)), ...local];
   };
+  // His own walks beside the research, worked out on the phone.
+  function fromWalks(sp, p) {
+    const logs = readLogs();
+    const learnt = readStore(store, LEARN_KEY, 'on') === 'off' ? null : learnFromWalks(mergeLogs([], logs), { baseP2: (id) => baseP2.get(id) ?? null });
+    const w = speciesFromWalks(sp.id, mergeLogs([], logs), { learnt, locOf: (l) => data.spots.find((x) => x.id === l.spotId)?.location || l.place || null, profileZones: p.where?.zones || [] });
+    if (!w) return [];
+    return [section('From your walks', el('p', {}, w.summary), w.rows.length ? el('dl', { class: 'rv-dl' }, ...w.rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])) : null,
+      w.differs ? el('p', {}, w.differs) : null, el('p', { class: 'meta' }, w.effect))];
+  }
+  const baseP2 = new Map((data['activity-profiles'] || []).map((x) => [x.id, x.p2]));
   const byTaxon = new Map(data.species.filter((sp) => sp.inatTaxonId).map((sp) => [sp.inatTaxonId, sp.id]));
   const store = ctx.storage || globalThis.localStorage;
   const inatRows = () => inatLifeRows(cachedInatLife(store)?.observations, byTaxon);
@@ -602,6 +614,7 @@ export function renderIntel(root, data, ctx = {}) {
       section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
       groupModels.get(sp.group) ? section('Best conditions to find it', ...conditionsChart(groupModels.get(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
+      ...fromWalks(sp, p),
       section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
       section('Identification', para(p.identification?.features), look ? el('div', { class: 'label in-sub' }, 'Look-alikes') : null, look),
       section('Call', para(p.call)),

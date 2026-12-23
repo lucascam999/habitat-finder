@@ -11,7 +11,7 @@ import { localDate } from './scoring/live.js';
 import { nightInputs, windowHours, roughLines } from './scoring/weather.js';
 import { getSnapshot, gridKey } from './scoring/forecast.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
-import { calibrate, trialsFromLogs } from './scoring/calibrate.js';
+import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
 import { rankSpots, scoreSpot } from './scoring/model.js';
 import { withoutVeto } from './planner.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
@@ -36,7 +36,7 @@ export function recordsFromFile(rec) {
 
 /**
  * @param {object} data   Loaded datasets (needs scoring-model, activity-profiles, walk-logs, species).
- * @param {object} [opts] { fetcher, date }
+ * @param {object} [opts] { fetcher, date, walks: walks logged on this phone, repoWalks: which of the app's own walks count here (all by default), learn: false to leave walks out }
  */
 export function createScorer(data, opts = {}) {
   const date = opts.date || localDate();
@@ -45,9 +45,12 @@ export function createScorer(data, opts = {}) {
   const now = opts.now || (() => Date.now());
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
+  // Learnt once when the app opens, so scores hold still while it is in use.
+  const walkLogs = opts.learn === false ? [] : mergeLogs(opts.repoWalks ?? data['walk-logs'] ?? [], opts.walks);
+  const learn = (skip = null) => learnFromWalks(walkLogs, { baseP2: (id) => profiles.get(id)?.p2 ?? null, skip });
   let calibration = null;
   try {
-    calibration = calibrate(trialsFromLogs(data['walk-logs'] || []));
+    calibration = learn();
   } catch (err) {
     console.warn('[habitat-finder] calibration skipped', err);
   }
@@ -93,7 +96,7 @@ export function createScorer(data, opts = {}) {
     } catch {
       return { reason: `No forecast for ${day}` };
     }
-    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat, speciesGroup }) };
+    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat, speciesGroup, mix: mixFor(spot) }) };
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [] });
 
@@ -123,6 +126,7 @@ export function createScorer(data, opts = {}) {
   }
 
   const routesById = new Map((data.routes || []).map((r) => [r.id, r]));
+  const mixFor = (spot) => spotMix(spot, routesById.get(spot.id));
   const gateWalks = new Map();
   const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
 
@@ -313,12 +317,15 @@ export function createScorer(data, opts = {}) {
    * shown before the walk; `own` covers only the hours he was out. Records are
    * today's, so label the result as worked out afterwards. Null when the
    * records or the weather are missing: never a guess.
-   * @param {object} o { spot, om, date, windows, km }  windows from walkWindows(), or null; km from home
+   * @param {object} o { spot, om, date, windows, km }  windows from walkWindows(), or null; km from home; walkId of the walk being judged
    */
-  async function scorePast({ spot, om, date: day, windows = null, km = null }) {
+  async function scorePast({ spot, om, date: day, windows = null, km = null, walkId = null }) {
     const rec = await recordsFor(spot);
     if (!rec) return null;
-    const run = (inputs, hours) => scoreSpot({ spot, groupModels: new Map([...groupModels].filter(([id]) => inputs[id])), profiles, inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat, speciesGroup });
+    // Judged by what the other walks taught, never by its own finds.
+    let others = calibration;
+    if (walkId && calibration) try { others = learn(walkId); } catch { others = null; }
+    const run = (inputs, hours) => scoreSpot({ spot, groupModels: new Map([...groupModels].filter(([id]) => inputs[id])), profiles, inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat, speciesGroup, mix: mixFor(spot) });
     const usual = {};
     for (const gm of groupModels.values()) usual[gm.id] = nightInputs(om, day, gm.window, spot.location);
     const standard = run(usual);

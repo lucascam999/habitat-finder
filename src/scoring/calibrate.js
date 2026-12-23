@@ -22,7 +22,8 @@ export const PRIOR_SIGMA = 0.35;
 export const WALK_WEIGHT = 0.5;
 const GRID = Array.from({ length: 241 }, (_, i) => -3 + i * 0.025); // log k from -3 to 3
 
-function chance(t, k) {
+/** The model's chance for a trial with its find rate multiplied by k. */
+export function chance(t, k) {
   const p2 = 1 - Math.pow(1 - Math.min(0.999, t.p2), k);
   return t.presence * (1 - Math.pow(1 - p2, (t.exposure * t.hours) / 2));
 }

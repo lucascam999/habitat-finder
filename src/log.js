@@ -14,6 +14,8 @@ import {
   addDays, clockText, coveredKm, findPoints, hourlyRows, localIso, localTime, nightDate, pastWeatherUrl, slimScore, sunsetMinutes,
   timingFor, walkTimes, walkWindows, windowInputs
 } from './walk-core.js';
+import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
+import { biggestShifts } from './walk-species.js';
 import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
@@ -334,7 +336,7 @@ export function renderLog(root, data, ctx = {}) {
           patch.weatherSettled = Date.now() > settledBy(log);
           if (timed) patch.hourly = hourlyRows(om, log.date, log.startedAt, log.endedAt, loc);
           if (spot && scorer) {
-            const past = await scorer.scorePast({ spot, om, date: log.date, windows, km: log.before?.km ?? ctx.kmTo?.(spot) ?? null });
+            const past = await scorer.scorePast({ spot, om, date: log.date, windows, km: log.before?.km ?? ctx.kmTo?.(spot) ?? null, walkId: log.id });
             if (past) {
               patch.after = { at: nowTime(), ten: past.ten, weather: past.weather, standard: slimScore(past.standard), own: slimScore(past.own) };
               if (!log.targets?.length) {
@@ -652,14 +654,18 @@ export function renderLog(root, data, ctx = {}) {
   }
 
   const rowsNow = () => allLogs().map(withDerived).map((l) => walkRow(l, { spot: spots.get(l.spotId), groupOf: (id) => species.get(id)?.group ?? null }));
+  const learnt = () => learnFromWalks(mergeLogs(repoLogs, allLogs().map(withDerived)), { baseP2: (id) => profiles.get(id)?.p2 ?? null });
   function patternsView() {
+    const on = readStore(storage, LEARN_KEY, 'on') !== 'off';
+    const l = learnt();
     const threatened = new Set(data.species.filter((x) => x.threatened).map((x) => x.id));
     return patternNodes({
       p: findPatterns(rowsNow(), { targets: targets(), name: speciesName, timing: (id) => timingFor(profiles.get(id), 20 * 60, 22 * 60) }),
       busy,
+      learning: { on, walks: l.walks, shifts: biggestShifts(l, (id) => species.get(id)?.group), name: speciesName, onToggle: () => { writeStore(storage, LEARN_KEY, on ? 'off' : 'on'); location.reload(); } },
       onBack: () => { view = 'home'; draw({ top: true }); },
       onCopy: async (b) => {
-        const text = handover(rowsNow(), { name: speciesName, threatened });
+        const text = handover(rowsNow(), { name: speciesName, threatened, learnt: l });
         try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Paste it into the project chat'; } catch { download(`walk-patterns-${localDate()}.txt`, text, 'text/plain'); b.textContent = 'Saved as a file instead'; }
       }
     });
