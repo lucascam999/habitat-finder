@@ -7,6 +7,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
   await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com|server\.arcgisonline/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/portal\.spatial\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   // These tests are Lucas's phone: his iNat username, so his walks from the data show.
   await page.addInitScript(() => {
@@ -29,6 +30,15 @@ async function openLog(page) {
   await expect(page.locator('#tab-log')).toBeVisible();
 }
 
+/** Start, then go from the live map back to the Log page. */
+async function startWalk(page) {
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await expect(page.locator('.wk-panel')).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the log' }).click();
+  await expect(page.locator('.wk-panel')).toHaveCount(0);
+}
+const toLog = (page) => page.getByRole('button', { name: 'Back to the log' }).click();
+
 test('log shows the walks already in the data', async ({ page }) => {
   await openLog(page);
   await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(4);
@@ -40,7 +50,7 @@ test('log shows the walks already in the data', async ({ page }) => {
 test('live walk: tap species, survives a reload, finish saves it', async ({ page }) => {
   await openLog(page);
   await page.locator('#tab-log select').selectOption('darri-track');
-  await page.getByRole('button', { name: 'Start walk' }).click();
+  await startWalk(page);
   const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
   await tile.click();
   await expect(tile).toContainText('heard');
@@ -50,10 +60,13 @@ test('live walk: tap species, survives a reload, finish saves it', async ({ page
   await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('x2');
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
+  // A walk in progress reopens on its live map.
+  await toLog(page);
   await expect(page.locator('#tab-log [data-species="red-crowned-toadlet"]')).toContainText('seen x2');
   await page.getByRole('button', { name: 'Finish walk' }).click();
   await expect(page.locator('#tab-log .lg-flash')).toContainText('1 find');
+  await expect(page.locator('[data-rv="score"]')).toBeVisible();
+  await toLog(page);
   await expect(page.locator('#tab-log [data-log-id]')).toHaveCount(5);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));
   expect(stored[0].found).toEqual([expect.objectContaining({ speciesId: 'red-crowned-toadlet', how: 'seen', count: 2 })]);
@@ -67,6 +80,7 @@ test('past walk form validates, saves a blank night, and delete needs two taps',
   await expect(page.locator('#tab-log .lg-error')).toContainText('between 0.25 and 12');
   await page.getByLabel('Hours').fill('1.5');
   await page.getByRole('button', { name: 'Save walk' }).click();
+  await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' });
   await expect(card).toContainText(/blank night/i);
   const del = card.getByRole('button', { name: /Delete walk/ });
@@ -89,19 +103,18 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   await context.setGeolocation({ latitude: -33.700, longitude: 151.100, accuracy: 5 });
   await openLog(page);
   await page.locator('#tab-log select').selectOption('darri-track');
-  await page.getByRole('button', { name: 'Start walk' }).click();
-  await page.getByRole('button', { name: 'Record track' }).click();
+  await startWalk(page);
   await expect(page.locator('#lg-gps-state')).toContainText('1 point');
   await context.setGeolocation({ latitude: -33.709, longitude: 151.100, accuracy: 5 });
-  await expect(page.locator('#lg-gps-state')).toContainText('1 km, 2 points');
+  await expect(page.locator('#lg-gps-state')).toContainText('2 points');
   await page.locator('#tab-log input[type=file]').setInputFiles({ name: 'frog.png', mimeType: 'image/png', buffer: BLANK_PNG });
   await expect(page.locator('#tab-log [data-photos-for="active"] img')).toHaveCount(1);
   // Tapping a species redraws the view; the track must survive it.
   await page.locator('#tab-log [data-species="red-crowned-toadlet"]').click();
   await expect(page.locator('#lg-gps-state')).toContainText('2 points');
   await page.getByRole('button', { name: 'Finish walk' }).click();
+  await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' }).first();
-  await expect(card).toContainText('1 km');
   await expect(card.locator('.lg-photos img')).toHaveCount(1);
   const download = page.waitForEvent('download');
   await card.getByRole('button', { name: /GPX/ }).click();
@@ -119,6 +132,7 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   // Edits add the find to the walk without stamping a time.
   await expect(tile.locator('.lg-sp-state')).toHaveText('seen');
   await page.getByRole('button', { name: 'Save changes' }).click();
+  await toLog(page);
   const card = page.locator(`#tab-log [data-log-id="${id}"]`);
   await expect(card).toHaveCount(1);
   await expect(card).toContainText('Red-crowned Toadlet seen');
@@ -147,6 +161,7 @@ test('past walk at another place: name, pin, saved and offered again', async ({ 
   await page.getByRole('combobox', { name: 'Add another species' }).fill('Bandy-bandy');
   await page.getByRole('combobox', { name: 'Add another species' }).dispatchEvent('change');
   await page.getByRole('button', { name: 'Save walk' }).click();
+  await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Test Creek crossing' });
   await expect(card).toContainText('Bandy-bandy');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));

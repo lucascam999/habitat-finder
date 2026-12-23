@@ -5,6 +5,8 @@
 // app-only fields (times of finds, the weather snapshot), which the
 // calibration export strips so the file drops straight into data/.
 
+import { localTime } from './sydney-time.js';
+
 export const LOGS_KEY = 'hf.walkLogs.v1';
 export const ACTIVE_KEY = 'hf.activeWalk.v1';
 
@@ -54,19 +56,33 @@ export function weatherLine(w) {
   return parts.join(', ');
 }
 
-/** Record in the exact data/walk-logs.json shape (app-only fields removed). */
-export function toSchemaRecord(log) {
+/**
+ * Record in the exact data/walk-logs.json shape (app-only fields removed).
+ * The repo is public: tracks, drawn routes and find positions never go in. A
+ * find keeps its habitat, and unless threatened its rough distance to a creek
+ * and road.
+ */
+export function toSchemaRecord(log, { threatened = new Set() } = {}) {
+  const place = (f) => {
+    const w = (log.where?.finds || []).find((x) => x.speciesId === f.speciesId);
+    if (!w) return {};
+    const near = (m) => (typeof m === 'number' ? Math.round(m / 20) * 20 : undefined);
+    const extra = { habitat: w.zone || undefined, ...(threatened.has(f.speciesId) ? {} : { creekM: near(w.creekM), roadM: near(w.roadM) }) };
+    return Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined));
+  };
   const out = {
     id: log.id,
     date: log.date,
     spotId: log.spotId,
     hours: log.hours,
     method: log.method,
-    found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.count ? { count: f.count } : {}) })),
+    found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.count ? { count: f.count } : {}), ...place(f) })),
     targets: log.targets || [],
     modelVersion: log.modelVersion || 'none',
     source: log.source || 'Logged in the Habitat Finder app'
   };
+  if (Date.parse(log.startedAt) && Date.parse(log.endedAt)) { out.startTime = localTime(log.startedAt); out.endTime = localTime(log.endedAt); }
+  if (log.where?.mix) out.habitatMix = log.where.mix;
   if (log.place) out.place = { name: log.place.name, lat: log.place.lat, lng: log.place.lng };
   if (log.otherFinds) out.otherFinds = log.otherFinds;
   const weather = log.weatherNote || weatherLine(log.weather);
@@ -128,7 +144,8 @@ export function metresBetween(a, b) {
 /** Track length in km, one decimal. Points are [lat, lng, isoTime]. */
 export function trackKm(points = []) {
   let m = 0;
-  for (let i = 1; i < points.length; i++) m += metresBetween(points[i - 1], points[i]);
+  // A point marked with a 4th value came after a GPS gap: that jump is not counted.
+  for (let i = 1; i < points.length; i++) if (!points[i][3]) m += metresBetween(points[i - 1], points[i]);
   return Math.round(m / 100) / 10;
 }
 
@@ -148,7 +165,7 @@ const xml = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt
 
 /** GPX 1.1 file for a walk's track. */
 export function toGpx(log, name) {
-  const pts = (log.track || []).map(([lat, lng, t]) => `      <trkpt lat="${lat}" lon="${lng}">${t ? `<time>${xml(t)}</time>` : ''}</trkpt>`).join('\n');
+  const pts = (log.track || []).map(([lat, lng, t, gap], i) => `${gap && i ? '    </trkseg>\n    <trkseg>\n' : ''}      <trkpt lat="${lat}" lon="${lng}">${t ? `<time>${xml(t)}</time>` : ''}</trkpt>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Habitat Finder" xmlns="http://www.topografix.com/GPX/1/1">
   <trk>

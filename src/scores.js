@@ -275,8 +275,33 @@ export function createScorer(data, opts = {}) {
     return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles, km, gateWalkKm: gateWalk(row.spot) }), night: row.score.night };
   }
 
+  /**
+   * Score a night that has been, from the weather as it turned out (night
+   * review). `standard` is the usual 2-hour score, so it compares with the one
+   * shown before the walk; `own` covers only the hours he was out. Records are
+   * today's, so label the result as worked out afterwards. Null when the
+   * records or the weather are missing: never a guess.
+   * @param {object} o { spot, om, date, windows, km }  windows from walkWindows(), or null; km from home
+   */
+  async function scorePast({ spot, om, date: day, windows = null, km = null }) {
+    const rec = await recordsFor(spot);
+    if (!rec) return null;
+    const run = (inputs, hours) => scoreSpot({ spot, groupModels: new Map([...groupModels].filter(([id]) => inputs[id])), profiles, inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat, speciesGroup });
+    const usual = {};
+    for (const gm of groupModels.values()) usual[gm.id] = nightInputs(om, day, gm.window, spot.location);
+    const standard = run(usual);
+    let own = null;
+    if (windows) {
+      const at = (win) => nightInputs(om, day, { start: win.start, end: win.end }, spot.location);
+      const night = windows.night && run(Object.fromEntries([...groupModels.keys()].filter((id) => id !== 'dusk').map((id) => [id, at(windows.night)])), windows.night.hours);
+      const dusk = windows.dusk && groupModels.has('dusk') && run({ dusk: at(windows.dusk) }, windows.dusk.hours);
+      if (night || dusk) own = { ...(night || dusk), groups: { ...(night?.groups), ...(dusk?.groups) } };
+    }
+    return { standard, own, ten: siteFor({ spot, score: standard }, km).ten, weather: usual.frogs ?? null };
+  }
+
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, inputsNear };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear };
 }

@@ -8,8 +8,18 @@
 
 import {
   ACTIVE_KEY, LOGS_KEY, hoursBetween, logId, logsToCsv, nextHow, readStore,
-  addFix, spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
+  spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
+import {
+  clockText, coveredKm, findPoints, hourlyRows, localTime, nightDate, pastWeatherUrl, slimScore, sunsetMinutes,
+  timingFor, walkTimes, walkWindows, windowInputs
+} from './walk-core.js';
+import { createTracker } from './gps.js';
+import { lookupPlace, placeKey } from './walk-place.js';
+import { miniMap } from './walk-map.js';
+import { patternNodes, reviewNodes } from './walk-review.js';
+import { findPatterns, handover, walkRow } from './walk-patterns.js';
+import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { repoWalksFor } from './inat-life.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
@@ -17,7 +27,7 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 const OTHER = '__other';
 const HOME = [-33.718, 151.117]; // Wahroonga, the default start point
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'place';
-import { fetchInputs, localDate, scoreSpotLive } from './scoring/live.js';
+import { localDate } from './scoring/live.js';
 import * as calib from './scoring/calibrate.js';
 
 const trackLabel = (t) => `${trackKm(t)} km, ${t.length} point${t.length === 1 ? '' : 's'}`;
@@ -67,7 +77,8 @@ function download(name, text, type) {
  * Mount the Log tab.
  * @param {HTMLElement} root
  * @param {object} data   Loaded datasets.
- * @param {{getScorer?: () => object|null, storage?: Storage}} ctx
+ * @param {object} ctx  { getScorer(), storage, walkMap() -> createWalkMap() result, kmTo(spot),
+ *   getTargets(), routeFor(spotId) }
  */
 export function renderLog(root, data, ctx = {}) {
   const storage = ctx.storage || window.localStorage;
@@ -85,15 +96,23 @@ export function renderLog(root, data, ctx = {}) {
   const speciesName = (id) => species.get(id)?.commonName || id;
   const repoLogs = repoWalksFor(data, storage).map((l) => ({ ...l, origin: 'repo' }));
   let timer = null;
-  let view = 'home'; // home | past
+  let view = 'home'; // home | past | review | patterns
+  let reviewId = null;
+  let busy = false;
   let lastSpotId = null;
-  let watchId = null;
   const geo = ctx.geolocation === undefined ? globalThis.navigator?.geolocation : ctx.geolocation;
 
-  const localLogs = () => readStore(storage, LOGS_KEY, []);
+  const localLogs = () => readStore(storage, LOGS_KEY, []).map((l) => (Array.isArray(l.found) ? l : { ...l, found: [] }));
   const saveLocal = (logs) => writeStore(storage, LOGS_KEY, logs);
   const active = () => readStore(storage, ACTIVE_KEY, null);
   const setActive = (w) => writeStore(storage, ACTIVE_KEY, w);
+  const walkMap = () => ctx.walkMap?.() ?? null;
+  const targets = () => [...(ctx.getTargets?.() || [])];
+  const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
+
+  // Resumes by itself after a reload: the walk in progress is in storage.
+  let onFix = () => {};
+  const tracker = createTracker({ geo, get: active, set: setActive, onUpdate: () => onFix() });
 
   function allLogs() {
     const local = localLogs().map((l) => ({ ...l, origin: l.editsRepo ? 'edited' : 'phone' }));
@@ -105,11 +124,6 @@ export function renderLog(root, data, ctx = {}) {
   function stopTimer() {
     if (timer) clearInterval(timer);
     timer = null;
-  }
-
-  function stopGps() {
-    if (watchId !== null && geo) geo.clearWatch(watchId);
-    watchId = null;
   }
 
   // Photo strip: thumbnails for a log (or the walk in progress, 'active'),
@@ -139,6 +153,12 @@ export function renderLog(root, data, ctx = {}) {
     return el('label', { class: 'chip lg-photo-btn' }, input, el('span', { 'aria-hidden': 'true' }, label));
   }
 
+  // Where the phone is now, as the first point of a find. Null without a good fix.
+  function herePoint() {
+    const p = tracker.here();
+    return p ? [[Math.round(p.lat * 1e6) / 1e6, Math.round(p.lng * 1e6) / 1e6, nowTime(), 'gps']] : null;
+  }
+
   // Species tiles: tap cycles not found, heard, seen. Seen tiles get a count.
   function findsGrid(spotId, finds, onChange, { stamp = false } = {}) {
     const ids = spotTargets(spots.get(spotId)).map((t) => t.speciesId);
@@ -154,14 +174,15 @@ export function renderLog(root, data, ctx = {}) {
       el('span', { class: 'lg-sp-state' }, f ? `${HOW_LABEL[f.how]}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : 'tap: heard, seen'));
       tile.addEventListener('click', () => {
         const how = nextHow(f?.how);
-        if (how) finds[id] = { how, count: how === 'seen' ? 1 : undefined, ...(stamp || f?.at ? { at: f?.at || nowTime() } : {}) };
+        const pts = f?.pts || (stamp ? herePoint() : null);
+        if (how) finds[id] = { how, count: how === 'seen' ? 1 : undefined, ...(stamp || f?.at ? { at: f?.at || nowTime() } : {}), ...(pts ? { pts } : {}) };
         else delete finds[id];
         onChange();
       });
       const cell = el('div', { class: 'lg-cell' }, tile);
       if (f?.how === 'seen') {
         const plus = el('button', { type: 'button', class: 'lg-count', 'aria-label': `One more ${speciesName(id)}` }, '+1');
-        plus.addEventListener('click', () => { f.count = (f.count || 1) + 1; onChange(); });
+        plus.addEventListener('click', () => { f.count = (f.count || 1) + 1; const pts = stamp && herePoint(); if (pts) f.pts = [...(f.pts || []), ...pts]; onChange(); });
         cell.append(plus);
       }
       grid.append(cell);
@@ -176,7 +197,8 @@ export function renderLog(root, data, ctx = {}) {
     const pick = () => {
       const s = [...species.values()].find((x) => x.commonName.toLowerCase() === input.value.trim().toLowerCase());
       if (s && !finds[s.id]) {
-        finds[s.id] = { how: 'seen', count: 1, ...(stamp ? { at: nowTime() } : {}) };
+        const pts = stamp && herePoint();
+        finds[s.id] = { how: 'seen', count: 1, ...(stamp ? { at: nowTime() } : {}), ...(pts ? { pts } : {}) };
         onChange();
       }
     };
@@ -235,43 +257,108 @@ export function renderLog(root, data, ctx = {}) {
     return { el: el('div', { class: 'lg-place' }, name, box, el('div', { class: 'lg-gps-row' }, where, locate)), state };
   }
 
-  // Weather snapshot and model predictions, added after saving so a slow
-  // network never holds up the save.
-  async function enrich(id) {
-    const logs = localLogs();
-    const log = logs.find((l) => l.id === id);
-    const spot = spots.get(log?.spotId);
-    const loc = spot?.location || (log?.place ? { lat: log.place.lat, lng: log.place.lng } : null);
-    if (!log || !loc) return;
-    const scorer = getScorer();
-    const groupModels = scorer?.groupModels || new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
-    try {
-      const inputs = await fetchInputs({ lat: loc.lat, lng: loc.lng, date: log.date, groupModels });
-      const w = inputs && (inputs.frogs || inputs.snakes || Object.values(inputs).find(Boolean));
-      if (w) log.weather = w;
-    } catch (err) {
-      console.warn('[habitat-finder] log weather skipped', err);
-    }
-    if (spot && scorer && typeof calib.targetsFromScore === 'function') {
-      try {
-        const row = log.date === scorer.date ? scorer.rows.get(spot.id) : null;
-        const score = row?.score || await scoreSpotLive({ spot, data, groupModels: scorer.groupModels, profiles: scorer.profiles, date: log.date, calibration: scorer.calibration });
-        log.targets = calib.targetsFromScore(score);
-        if (calib.MODEL_VERSION) log.modelVersion = calib.MODEL_VERSION;
-      } catch (err) {
-        console.warn('[habitat-finder] log targets skipped', err);
-      }
-    }
+  // Everything worked out about a saved walk: weather, scores, surroundings.
+  // Walks that came with the app are read only, so theirs is kept in memory.
+  const derived = new Map();
+  function withDerived(log) {
+    return derived.has(log.id) ? { ...log, ...derived.get(log.id) } : log;
+  }
+  function keepDerived(id, patch) {
     const fresh = localLogs();
     const i = fresh.findIndex((l) => l.id === id);
-    if (i >= 0) {
-      fresh[i] = { ...fresh[i], weather: log.weather, weatherTried: true, targets: log.targets || fresh[i].targets, modelVersion: log.modelVersion || fresh[i].modelVersion };
-      saveLocal(fresh);
-      if (view === 'home' && !active()) draw();
-    }
+    if (i < 0) { derived.set(id, { ...derived.get(id), ...patch }); return; }
+    fresh[i] = { ...fresh[i], ...patch };
+    saveLocal(fresh);
+  }
+  const getLog = (id) => { const l = allLogs().find((x) => x.id === id); return l ? withDerived(l) : null; };
+
+  // What the app was showing for a spot, saved so a later review compares with
+  // the score as it stood, not one worked out in hindsight.
+  function scoreNow(spotId, kind) {
+    const scorer = getScorer();
+    const row = scorer?.rows.get(spotId);
+    if (!row) return null;
+    const spot = spots.get(spotId);
+    const km = ctx.kmTo?.(spot) ?? null;
+    return { kind, savedAt: nowTime(), date: scorer.date, forecastAsOf: scorer.status().forecastAsOf, km, ...slimScore(row.score, scorer.site(spotId, km)?.ten ?? null), weather: scorer.inputsNear(spot.location, 'frogs') };
   }
 
-  function saveWalk({ spotId, place, date, hours, method, finds, otherFinds, notes, startedAt, endedAt, track }) {
+  // The weather for the last hours is still a forecast until the next day.
+  const settledBy = (log) => Date.parse(log.endedAt || `${log.date}T13:00:00Z`) + 12 * 3600000;
+  function staleParts(log) {
+    const timed = Boolean(log.startedAt && log.endedAt);
+    const weather = !log.weatherAt && !(log.weatherNote && !timed)
+      ? true : Boolean(log.weatherAt) && log.weatherSettled === false && Date.now() > settledBy(log);
+    return {
+      weather,
+      score: spots.has(log.spotId) && Boolean(getScorer()) && (!log.after || weather),
+      place: Boolean(findPoints(log).length || log.drawn?.length || log.track?.length > 1) && (log.where?.key !== placeKey(log) || log.where.part)
+    };
+  }
+
+  // Added after saving, so a slow network never holds up the save.
+  const working = new Map();
+  function enrich(id) {
+    if (!working.has(id)) working.set(id, enrichNow(id).finally(() => working.delete(id)));
+    return working.get(id);
+  }
+  async function enrichNow(id) {
+    const log = getLog(id);
+    if (!log) return;
+    const spot = spots.get(log.spotId);
+    const loc = spot?.location || (log.place ? { lat: log.place.lat, lng: log.place.lng } : null);
+    const need = staleParts(log);
+    const scorer = getScorer();
+    const patch = {};
+    if (loc && (need.weather || need.score)) {
+      try {
+        const url = pastWeatherUrl(forecastUrl(loc.lat, loc.lng), log.date, localDate());
+        const res = await fetch(url);
+        const om = res.ok ? await res.json() : null;
+        if (om?.hourly?.time && om.daily?.time) {
+          const timed = log.startedAt && log.endedAt;
+          const windows = timed ? walkWindows(log.date, log.startedAt, log.endedAt, sunsetMinutes(om, log.date)) : null;
+          const frogs = (data['scoring-model'] || []).find((g) => g.id === 'frogs')?.window || { start: '20:00', end: '23:00' };
+          patch.weather = (windows && windowInputs(om, log.date, windows.night || windows.dusk, loc)) || nightInputs(om, log.date, frogs, loc);
+          patch.weatherAt = nowTime();
+          patch.weatherFrom = url.includes('archive-api') ? 'archive' : 'forecast';
+          patch.weatherSettled = Date.now() > settledBy(log);
+          if (timed) patch.hourly = hourlyRows(om, log.date, log.startedAt, log.endedAt, loc);
+          if (spot && scorer) {
+            const past = await scorer.scorePast({ spot, om, date: log.date, windows, km: log.before?.km ?? ctx.kmTo?.(spot) ?? null });
+            if (past) {
+              patch.after = { at: nowTime(), ten: past.ten, weather: past.weather, standard: slimScore(past.standard), own: slimScore(past.own) };
+              if (!log.targets?.length) {
+                const row = log.date === scorer.date ? scorer.rows.get(spot.id) : null;
+                patch.targets = calib.targetsFromScore(row?.score || past.standard);
+                patch.modelVersion = calib.MODEL_VERSION;
+              }
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('[habitat-finder] log weather skipped', err);
+      }
+      patch.weatherTried = true;
+    }
+    if (need.place) {
+      try {
+        const where = await lookupPlace(log);
+        if (where) patch.where = where;
+      } catch (err) {
+        console.warn('[habitat-finder] habitat of finds skipped', err);
+      }
+    }
+    // The walk may have been edited while this was loading: then leave it, the
+    // edit starts its own lookup.
+    const now = getLog(id);
+    if (!now || now.date !== log.date || now.spotId !== log.spotId || now.startedAt !== log.startedAt || now.endedAt !== log.endedAt) return;
+    if (patch.where && placeKey(now) !== patch.where.key) delete patch.where;
+    keepDerived(id, patch);
+    if (view === 'home' && !active()) draw();
+  }
+
+  function saveWalk({ spotId, place, date, hours, method, finds, otherFinds, notes, startedAt, endedAt, track, before }) {
     const logs = localLogs();
     const taken = new Set([...repoLogs, ...logs].map((l) => l.id));
     // Walks at Lucas's own places keep a made-up spotId plus place (schema, PR 49).
@@ -279,12 +366,12 @@ export function renderLog(root, data, ctx = {}) {
     const id = logId(date, sid, taken);
     logs.push({
       id, date, spotId: sid, ...(place ? { place } : {}), hours, method,
-      found: Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}) })),
+      found: foundFrom(finds),
       ...(otherFinds ? { otherFinds } : {}),
       ...(notes ? { notes } : {}),
       targets: [], modelVersion: 'pending', source: 'Logged in the Habitat Finder app',
       ...(startedAt ? { startedAt } : {}), ...(endedAt ? { endedAt } : {}),
-      ...(track?.length > 1 ? { track, km: trackKm(track) } : {})
+      ...(track?.length > 1 ? { track, km: trackKm(track) } : {}), ...(before ? { before } : {})
     });
     if (!saveLocal(logs)) {
       flash('Could not save on this phone. Storage may be full or blocked.', 'error');
@@ -294,22 +381,42 @@ export function renderLog(root, data, ctx = {}) {
     return id;
   }
 
-  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}) }));
+  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts?.length ? { pts: f.pts } : {}) }));
 
   // Save changes to an earlier walk. Walks from the repo are copied onto this
   // phone with the change (editsRepo), so they export for calibration.
-  function updateWalk(original, { spotId, place, date, hours, method, finds, otherFinds, notes }) {
+  function updateWalk(original, { spotId, place, date, hours, method, finds, otherFinds, notes, startedAt, endedAt }) {
     const logs = localLogs();
     const i = logs.findIndex((l) => l.id === original.id);
     const base = i >= 0 ? logs[i] : { ...original, editsRepo: true };
     delete base.origin;
     const next = { ...base, spotId: spotId || `place-${slug(place.name)}`, date, hours, method, found: foundFrom(finds), editedAt: nowTime() };
+    if (startedAt && endedAt) Object.assign(next, { startedAt, endedAt }); else { delete next.startedAt; delete next.endedAt; }
     if (place) next.place = place; else delete next.place;
+    const moved = next.spotId !== base.spotId || next.date !== base.date;
+    // A different night or place makes the old scores and predictions wrong.
+    if (moved) { for (const k of ['before', 'targets', 'oldScore', 'weatherNote', 'where']) delete next[k]; next.targets = []; next.modelVersion = 'pending'; }
+    if (moved || next.startedAt !== base.startedAt || next.endedAt !== base.endedAt) for (const k of ['weather', 'weatherAt', 'weatherTried', 'weatherSettled', 'hourly', 'after']) delete next[k];
     if (otherFinds) next.otherFinds = otherFinds; else delete next.otherFinds;
     if (notes) next.notes = notes; else delete next.notes;
     if (i >= 0) logs[i] = next; else logs.push(next);
     if (!saveLocal(logs)) { flash('Could not save on this phone. Storage may be full or blocked.', 'error'); return null; }
+    derived.delete(next.id);
+    enrich(next.id);
     return next.id;
+  }
+
+  // Change a few fields of a saved walk, copying one that came with the app
+  // onto the phone first.
+  function patchWalk(id, patch) {
+    const logs = localLogs();
+    const i = logs.findIndex((l) => l.id === id);
+    const { origin, ...base } = i >= 0 ? logs[i] : { ...getLog(id), editsRepo: true };
+    const next = { ...base, ...patch, editedAt: nowTime() };
+    if (i >= 0) logs[i] = next; else logs.push(next);
+    if (!saveLocal(logs)) { flash('Could not save on this phone. Storage may be full or blocked.', 'error'); return false; }
+    derived.delete(id);
+    return true;
   }
 
   let editing = null;
@@ -320,98 +427,219 @@ export function renderLog(root, data, ctx = {}) {
 
   // ---- Views ----
 
-  function liveView(walk) {
-    const finds = walk.finds;
+  // The parts of a live walk that both the map panel and the Log page show.
+  function liveParts(walk, persist) {
     // The GPS watcher writes points straight to storage, so pick them up
-    // before saving anything else from this view.
-    const keep = () => { const cur = active(); if (cur?.track) walk.track = cur.track; setActive(walk); };
-    const persist = () => { keep(); draw(); };
-    const head = el('div', { class: 'lg-live-head' },
-      el('div', {}, el('div', { class: 'label' }, 'Walking'), el('h2', { class: 'lg-title' }, spotName(walk.spotId))),
-      el('div', { class: 'lg-clock', 'aria-label': 'Time walking' }, el('i', { class: 'lg-dot', 'aria-hidden': 'true' }), el('span', { id: 'lg-elapsed' }, elapsed(walk.startedAt))));
+    // before saving anything else.
+    const keep = () => { const cur = active(); if (cur?.track) walk.track = cur.track; if (cur?.before) walk.before = cur.before; setActive(walk); };
+    const changed = () => { keep(); persist(); };
     const note = el('textarea', { class: 'lg-input lg-note', rows: '2', placeholder: 'Quick note: other animals, conditions', 'aria-label': 'Quick note' });
     note.value = walk.note || '';
     note.addEventListener('input', () => { walk.note = note.value; keep(); });
-    // GPS track: optional, only while this page is open and the screen is on.
-    const gpsState = el('span', { class: 'meta', id: 'lg-gps-state' }, walk.track?.length ? trackLabel(walk.track) : 'Off');
-    const gpsBtn = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!walk.gps) }, walk.gps ? 'Stop track' : 'Record track');
-    const startGps = () => {
-      if (!geo || watchId !== null) return;
-      watchId = geo.watchPosition((pos) => {
-        const w = active();
-        if (!w || !w.gps) { stopGps(); return; }
-        w.track = w.track || [];
-        if (addFix(w.track, pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, nowTime())) {
-          walk.track = w.track;
-          setActive(w);
-          const t = document.getElementById('lg-gps-state');
-          if (t) t.textContent = trackLabel(w.track);
-        }
-      }, (err) => {
-        const t = document.getElementById('lg-gps-state');
-        if (t) t.textContent = err.code === 1 ? 'Location blocked. Allow it in your browser settings.' : 'No GPS fix yet';
-      }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+    return {
+      keep,
+      finds: () => [findsGrid(walk.spotId, walk.finds, changed, { stamp: true }), addSpeciesField(walk.finds, changed, { stamp: true })],
+      extras: () => [
+        el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
+        el('div', { class: 'card tile' },
+          el('div', { class: 'lg-gps-row' }, el('div', { class: 'label' }, 'Photos'),
+            photoButton((files) => photoStore.addPhotos('active', files).then(persist).catch(() => flash('Could not save that photo on this phone.', 'error')))),
+          photoStrip('active', { removable: true }))]
     };
-    gpsBtn.addEventListener('click', () => {
-      walk.gps = !walk.gps;
-      if (!walk.gps) stopGps();
-      keep();
-      draw();
-    });
-    if (walk.gps) startGps(); else stopGps();
-    const gpsCard = geo ? el('div', { class: 'card tile lg-gps' },
-      el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'GPS track'), gpsState), gpsBtn),
-      walk.gps ? el('p', { class: 'meta' }, 'Keep this page open. Most phones pause GPS when the screen locks.') : null) : null;
+  }
 
-    const photoBox = el('div', { class: 'card tile' },
-      el('div', { class: 'lg-gps-row' }, el('div', { class: 'label' }, 'Photos'),
-        photoButton((files) => photoStore.addPhotos('active', files).then(() => draw()).catch(() => flash('Could not save that photo on this phone.', 'error')))),
-      photoStrip('active', { removable: true }));
+  function toggleGps() {
+    const w = active();
+    if (!w) return;
+    w.gps = !w.gps;
+    setActive(w);
+    if (w.gps) tracker.start(); else tracker.stop();
+  }
 
-    const finish = el('button', { type: 'button', class: 'btn pri' }, 'Finish walk');
-    finish.addEventListener('click', () => {
-      const endedAt = nowTime();
-      stopGps();
-      const id = saveWalk({
-        spotId: walk.spotId, date: walk.date, hours: hoursBetween(walk.startedAt, endedAt), method: walk.method,
-        finds, otherFinds: '', notes: walk.note || '', startedAt: walk.startedAt, endedAt, track: active()?.track || walk.track
-      });
-      if (id) {
-        photoStore.reassign('active', id).then((n) => { if (n) draw(); }).catch(() => {});
-        setActive(null);
-        const n = Object.keys(finds).length;
-        flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}. Adding the weather...` : 'Walk saved as a blank night. Blanks teach the scores too.');
-      }
-      draw({ top: true });
+  function finishWalk() {
+    const walk = active();
+    if (!walk) return;
+    const endedAt = nowTime();
+    tracker.stop();
+    const id = saveWalk({
+      spotId: walk.spotId, date: walk.date, hours: hoursBetween(walk.startedAt, endedAt), method: walk.method,
+      finds: walk.finds, otherFinds: '', notes: walk.note || '', startedAt: walk.startedAt, endedAt, track: walk.track, before: walk.before
     });
+    if (id) {
+      photoStore.reassign('active', id).then((n) => { if (n) draw(); }).catch(() => {});
+      setActive(null);
+      const n = Object.keys(walk.finds).length;
+      flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved as a blank night. Blanks teach the scores too.');
+      openReview(id);
+      return;
+    }
+    if (walk.gps) tracker.start();
+    draw({ top: true });
+  }
+
+  /** The live walk on the full-screen map. False when there is no map to show. */
+  function openLiveMap() {
+    const walk = active();
+    const m = walkMap();
+    if (!walk || !m) return false;
+    let shared = liveParts(walk, () => m.redraw());
+    return m.openLive({
+      walk: active, spot: spots.get(walk.spotId), title: spotName(walk.spotId), tracker,
+      elapsed: () => elapsed(walk.startedAt),
+      found: () => foundFrom(active()?.finds || {}),
+      finds: () => shared.finds(), extras: () => shared.extras(),
+      onGps: () => { toggleGps(); const w = active(); if (w) Object.assign(walk, { gps: w.gps }); },
+      onFinish: finishWalk,
+      onList: () => { shared = null; draw({ top: true }); }
+    });
+  }
+
+  function liveView(walk) {
+    const parts = liveParts(walk, () => draw());
+    const st = tracker.state();
+    const gpsText = () => { const w = active(); const t = tracker.state(); return !w?.gps ? (w?.track?.length ? `Paused, ${trackLabel(w.track)}` : 'Off') : t.error || (w.track?.length ? trackLabel(w.track) : 'Waiting for GPS...'); };
+    onFix = () => {
+      const t = document.getElementById('lg-gps-state');
+      if (t) t.textContent = gpsText();
+      walkMap()?.update();
+    };
+    const gpsBtn = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!walk.gps) }, walk.gps ? 'Pause GPS' : 'Record track');
+    gpsBtn.addEventListener('click', () => { toggleGps(); draw(); });
+    if (walk.gps && !st.on) tracker.start();
+    const open = el('button', { type: 'button', class: 'btn pri', 'data-open-live': '' }, 'Open live map');
+    open.addEventListener('click', () => openLiveMap());
+    const finish = el('button', { type: 'button', class: 'btn' }, 'Finish walk');
+    finish.addEventListener('click', finishWalk);
     const cancel = el('button', { type: 'button', class: 'btn ghost' }, 'Discard walk');
     cancel.addEventListener('click', () => {
-      if (cancel.dataset.confirm) { stopGps(); photoStore.removePhotos('active').catch(() => {}); setActive(null); draw({ top: true }); return; }
+      if (cancel.dataset.confirm) { tracker.stop(); photoStore.removePhotos('active').catch(() => {}); setActive(null); draw({ top: true }); return; }
       cancel.dataset.confirm = '1';
       cancel.textContent = 'Tap again to discard';
       setTimeout(() => { if (cancel.isConnected) { delete cancel.dataset.confirm; cancel.textContent = 'Discard walk'; } }, 4000);
     });
     stopTimer();
     timer = setInterval(() => {
+      const w = active();
+      if (!w) { stopTimer(); return; }
       const t = document.getElementById('lg-elapsed');
-      if (t) t.textContent = elapsed(walk.startedAt); else stopTimer();
+      if (t) t.textContent = elapsed(w.startedAt);
+      walkMap()?.update();
     }, 15000);
     return [
-      head,
+      el('div', { class: 'lg-live-head' },
+        el('div', {}, el('div', { class: 'label' }, walk.method === 'cruise' ? 'Cruising' : 'Walking'), el('h2', { class: 'lg-title' }, spotName(walk.spotId))),
+        el('div', { class: 'lg-clock', 'aria-label': 'Time walking' }, el('i', { class: 'lg-dot', 'aria-hidden': 'true' }), el('span', { id: 'lg-elapsed' }, elapsed(walk.startedAt)))),
+      walkMap() ? open : null,
+      tracker.available ? el('div', { class: 'card tile lg-gps' },
+        el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'GPS track'), el('span', { class: 'meta', id: 'lg-gps-state' }, gpsText())), gpsBtn),
+        walk.gps ? el('p', { class: 'meta' }, 'Keep this page open. Phones pause GPS when the screen locks.') : null) : null,
       el('p', { class: 'meta lg-help' }, 'Tap a species when you find it: once for heard, twice for seen. Anything not tapped counts as a blank when you finish.'),
-      findsGrid(walk.spotId, finds, persist, { stamp: true }),
-      addSpeciesField(finds, persist, { stamp: true }),
-      el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
-      photoBox,
-      gpsCard,
+      ...parts.finds(),
+      ...parts.extras(),
       finish,
       cancel
     ];
   }
 
+  // ---- Night review and patterns ----
+
+  function openReview(id) {
+    walkMap()?.close();
+    view = 'review';
+    reviewId = id;
+    draw({ top: true });
+    refreshReview(id);
+  }
+  function refreshReview(id) {
+    const log = getLog(id);
+    if (!log) return;
+    const need = staleParts(log);
+    busy = need.weather || need.score || need.place;
+    if (!busy) return;
+    if (view === 'review') draw();
+    enrich(id).then(() => {
+      // Something changed while it was working (a new route or times): once more.
+      const again = getLog(id);
+      const left = again && staleParts(again);
+      const redo = left && again.where?.key !== placeKey(again) && left.place && !again.where?.part && globalThis.navigator?.onLine !== false && again.editedAt !== log.editedAt;
+      busy = false;
+      if (view === 'review' && reviewId === id) { if (redo) refreshReview(id); else draw(); }
+    });
+  }
+
+  let reviewMap = null;
+  function reviewView(log) {
+    const spot = spots.get(log.spotId) || null;
+    const route = spot ? ctx.routeFor?.(spot.id) ?? null : null;
+    return [
+      flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
+      ...reviewNodes({
+        log, spot, route, name: speciesName, speciesById: species, profiles, targets: targets(), busy,
+        title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
+        onBack: () => { view = 'home'; flashMsg = null; draw({ top: true }); },
+        onEdit: () => { editing = getLog(log.id); view = 'past'; flashMsg = null; draw({ top: true }); },
+        onNote: (text) => { patchWalk(log.id, { lessons: text || undefined }); },
+        onTimes: (start, end) => {
+          const t = walkTimes(log.date, start, end);
+          if (t.error) return t.error;
+          if (!t.startedAt) return 'Add a start and a finish time.';
+          patchWalk(log.id, { ...t, weather: undefined, weatherAt: undefined, hourly: undefined, after: undefined });
+          flashMsg = null;
+          draw();
+          refreshReview(log.id);
+          return null;
+        },
+        onDraw: () => {
+          const m = walkMap();
+          if (!m) return;
+          m.openDraw({
+            log, spot, title: whereName(log),
+            onCancel: () => draw(),
+            onSave: (drawn, pins) => {
+              const found = log.found.map(({ pts, ...f }) => {
+                const all = [...(pts || []).filter((p) => p[3] !== 'placed'), ...(pins.get(f.speciesId) || [])];
+                return { ...f, ...(all.length ? { pts: all } : {}) };
+              });
+              if (patchWalk(log.id, { drawn: drawn.length ? drawn : undefined, found })) flash('Route and pins saved on this phone.');
+              draw({ top: true });
+              refreshReview(log.id);
+            }
+          });
+        },
+        mapReady: (box) => { reviewMap = miniMap(box, log, { route, speciesById: species, centre: spot?.location || log.place || HOME }); }
+      })
+    ];
+  }
+
+  const rowsNow = () => allLogs().map(withDerived).map((l) => walkRow(l, { spot: spots.get(l.spotId), groupOf: (id) => species.get(id)?.group ?? null }));
+  function patternsView() {
+    const threatened = new Set(data.species.filter((x) => x.threatened).map((x) => x.id));
+    return patternNodes({
+      p: findPatterns(rowsNow(), { targets: targets(), name: speciesName, timing: (id) => timingFor(profiles.get(id), 20 * 60, 22 * 60) }),
+      busy,
+      onBack: () => { view = 'home'; draw({ top: true }); },
+      onCopy: async (b) => {
+        const text = handover(rowsNow(), { name: speciesName, threatened });
+        try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Paste it into the project chat'; } catch { download(`walk-patterns-${localDate()}.txt`, text, 'text/plain'); b.textContent = 'Saved as a file instead'; }
+      }
+    });
+  }
+  // Older walks get their weather and habitat one at a time, once per visit.
+  async function fillPatterns() {
+    if (busy) return;
+    busy = true;
+    for (const l of allLogs()) {
+      const need = staleParts(withDerived(l));
+      if (need.weather || need.score || need.place) { await enrich(l.id); if (view === 'patterns') draw(); }
+      if (view !== 'patterns') break;
+    }
+    busy = false;
+    if (view === 'patterns') draw();
+  }
+
   function pastForm(existing = null) {
     const state = { finds: {} };
-    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}) };
+    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts ? { pts: f.pts } : {}) };
     const startSel = existing ? (existing.place ? `place:${existing.place.name}` : existing.spotId) : lastSpotId || data.spots[0]?.id;
     const spotSel = spotPicker(startSel, { places: true });
     if (existing?.place && !spotSel.querySelector(`option[value="place:${CSS.escape(existing.place.name)}"]`)) {
@@ -442,6 +670,15 @@ export function renderLog(root, data, ctx = {}) {
     };
     const date = el('input', { type: 'date', class: 'lg-input', value: existing?.date || localDate(), max: localDate(), 'aria-label': 'Date' });
     const hours = el('input', { type: 'number', class: 'lg-input', min: '0.25', max: '12', step: '0.25', value: String(existing?.hours ?? 2), inputmode: 'decimal', 'aria-label': 'Hours' });
+    const start = el('input', { type: 'time', class: 'lg-input', 'aria-label': 'Start time', value: existing?.startedAt ? localTime(existing.startedAt) : '' });
+    const end = el('input', { type: 'time', class: 'lg-input', 'aria-label': 'Finish time', value: existing?.endedAt ? localTime(existing.endedAt) : '' });
+    // Both times in: the hours follow from them.
+    const syncHours = () => {
+      const t = walkTimes(date.value, start.value, end.value, Infinity);
+      hours.readOnly = Boolean(t.hours);
+      if (t.hours) hours.value = String(t.hours);
+    };
+    for (const x of [start, end, date]) x.addEventListener('input', syncHours);
     const method = el('select', { class: 'lg-input', 'aria-label': 'Method' }, el('option', { value: 'walk' }, 'Walk'), el('option', { value: 'cruise', selected: existing?.method === 'cruise' }, 'Road cruise'));
     const other = el('input', { type: 'text', class: 'lg-input', placeholder: 'Birds, mammals, anything else', 'aria-label': 'Other animals', value: existing?.otherFinds || '' });
     const notes = el('textarea', { class: 'lg-input', rows: '3', placeholder: 'How it went', 'aria-label': 'Notes' });
@@ -460,25 +697,31 @@ export function renderLog(root, data, ctx = {}) {
       const h = Number(hours.value);
       if (!date.value || date.value > localDate()) { error.textContent = 'Pick a date that is today or earlier.'; error.hidden = false; return; }
       if (!(h >= 0.25 && h <= 12)) { error.textContent = 'Hours must be between 0.25 and 12.'; error.hidden = false; return; }
+      const t = walkTimes(date.value, start.value, end.value);
+      if (t.error) { error.textContent = t.error; error.hidden = false; return; }
+      const when = t.startedAt ? { startedAt: t.startedAt, endedAt: t.endedAt } : {};
       const at = whereNow();
       if (at.error) { error.textContent = at.error; error.hidden = false; return; }
       if (existing) {
-        const id = updateWalk(existing, { ...at, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
+        const id = updateWalk(existing, { ...at, ...when, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
         if (id) {
           flash('Changes saved.');
-          view = 'home';
           editing = null;
           if (pending.length) photoStore.addPhotos(id, pending).then(() => draw()).catch(() => {});
+          openReview(id);
+          return;
         }
         draw({ top: true });
         return;
       }
       for (const f of Object.values(state.finds)) delete f.at;
-      const id = saveWalk({ ...at, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
+      const before = date.value === getScorer()?.date && at.spotId ? scoreNow(at.spotId, 'logged') : null;
+      const id = saveWalk({ before, ...at, ...when, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
       if (id) {
-        flash('Walk saved. Adding the weather for that night...');
-        view = 'home';
+        flash('Walk saved.');
         if (pending.length) photoStore.addPhotos(id, pending).then(() => draw()).catch(() => {});
+        openReview(id);
+        return;
       }
       draw({ top: true });
     });
@@ -488,7 +731,9 @@ export function renderLog(root, data, ctx = {}) {
     return [
       el('h2', {}, existing ? 'Edit walk' : 'Add a past walk'),
       existing ? el('p', { class: 'meta lg-help' }, 'Tap a species to switch between heard, seen and not found.') : null,
-      el('div', { class: 'card tile' }, field('Where', spotSel), placeBox, el('div', { class: 'lg-row3' }, field('Date', date), field('Hours', hours), field('Method', method))),
+      el('div', { class: 'card tile' }, field('Where', spotSel), placeBox, el('div', { class: 'lg-row2' }, field('Date', date), field('Method', method)),
+        el('div', { class: 'lg-row3' }, field('Start', start), field('Finish', end), field('Hours', hours)),
+        el('p', { class: 'meta' }, 'Times are optional, but they give you the exact weather and a better review. Past midnight is fine: keep the date you set out.')),
       el('div', { class: 'label lg-sec' }, 'What did you find?'),
       existing ? null : el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
       gridBox,
@@ -507,14 +752,18 @@ export function renderLog(root, data, ctx = {}) {
     const count = log.found.length
       ? `${log.found.length} species${seen ? `, ${seen} seen` : ''}`
       : 'blank night';
-    const meta = [`${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${log.km ? `, ${log.km} km` : ''}`, count].join(' \u00b7 ');
+    const dist = coveredKm(log);
+    const kmText = dist.walk || dist.drive ? `, ${[dist.walk ? `${dist.walk} km${dist.drive ? ' walked' : ''}` : null, dist.drive ? `${dist.drive} km driven` : null].filter(Boolean).join(' and ')}${dist.estimate ? ' drawn' : ''}` : log.km ? `, ${log.km} km` : '';
+    const meta = [log.startedAt && log.endedAt ? `${clockText(log.startedAt)} to ${clockText(log.endedAt)}` : null, `${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${kmText}`, count].filter(Boolean).join(' \u00b7 ');
+    const review = el('button', { type: 'button', class: 'btn lg-review', 'data-review': log.id, 'aria-label': `Review of ${whereName(log)} on ${longDate(log.date)}` }, 'Night review');
+    review.addEventListener('click', () => { flashMsg = null; openReview(log.id); });
     const extra = [log.found.length ? chips : null, log.otherFinds ? el('div', { class: 'meta' }, `Also: ${log.otherFinds}`) : null,
       weather ? el('div', { class: 'meta' }, weather) : null, log.notes ? el('p', {}, log.notes) : null].filter(Boolean);
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
       el('div', { class: 'meta' }, meta),
       log.origin === 'phone' && !weather ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
-      extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null);
+      extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null, review);
     const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${whereName(log)} on ${longDate(log.date)}` }, 'Edit');
     edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
     if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot slim' }, el('span', { class: 'meta' }, ''), edit));
@@ -552,7 +801,7 @@ export function renderLog(root, data, ctx = {}) {
   function retryWeather() {
     if (globalThis.navigator?.onLine === false) return;
     for (const l of localLogs()) {
-      if (!l.weather && !l.weatherNote && l.weatherTried && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
+      if (!l.weather && !l.weatherNote && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
     }
   }
 
@@ -570,13 +819,21 @@ export function renderLog(root, data, ctx = {}) {
     start.addEventListener('click', () => {
       lastSpotId = select.value;
       photoStore.removePhotos('active').catch(() => {});
-      setActive({ spotId: select.value, date: localDate(), startedAt: nowTime(), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
+      const startedAt = nowTime();
+      const spotId = select.value;
+      const before = scoreNow(spotId, 'start');
+      setActive({ spotId, date: nightDate(startedAt), startedAt, gps: tracker.available, ...(before ? { before } : {}), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
       flashMsg = null;
+      // Scores still loading: save the one from tonight as soon as it is in.
+      if (!before) getScorer()?.whenAll().then(() => { const w = active(); const b = w?.startedAt === startedAt && !w.before && scoreNow(spotId, 'start'); if (b) { w.before = b; setActive(w); } }, () => {});
       draw({ top: true });
+      openLiveMap();
     });
     const past = el('button', { type: 'button', class: 'linkish' }, 'or add a past walk');
     past.addEventListener('click', () => { lastSpotId = select.value; view = 'past'; flashMsg = null; draw({ top: true }); });
 
+    const patterns = el('button', { type: 'button', class: 'btn', 'data-patterns': '' }, 'Patterns across your walks');
+    patterns.addEventListener('click', () => { view = 'patterns'; flashMsg = null; draw({ top: true }); fillPatterns(); });
     const logs = allLogs();
     const list = el('div', { class: 'lg-list' });
     let month = '';
@@ -592,10 +849,11 @@ export function renderLog(root, data, ctx = {}) {
     const json = el('button', { type: 'button', class: 'chip' }, 'Export for calibration');
     json.addEventListener('click', () => {
       const local = localLogs();
+      const threatened = new Set(data.species.filter((x) => x.threatened).map((x) => x.id));
       // Walks at Lucas's own places are not spots yet: they export as spot
       // leads (name, pin, date, finds) for the spot research to follow up.
       const placeLeads = local.filter((l) => l.place).map((l) => ({ name: l.place.name, lat: l.place.lat, lng: l.place.lng, date: l.date, found: l.found.map((f) => ({ speciesId: f.speciesId, how: f.how })), ...(l.notes ? { notes: l.notes } : {}) }));
-      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map(toSchemaRecord), placeLeads }, null, 2) + '\n', 'application/json');
+      download(`walk-logs-from-phone-${localDate()}.json`, JSON.stringify({ schemaVersion: 1, logs: local.map((l) => toSchemaRecord(l, { threatened })), placeLeads }, null, 2) + '\n', 'application/json');
     });
     const finds = logs.reduce((n, l) => n + l.found.length, 0);
     const speciesSeen = new Set(logs.flatMap((l) => l.found.map((f) => f.speciesId))).size;
@@ -605,6 +863,7 @@ export function renderLog(root, data, ctx = {}) {
       el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         select, method, start, el('div', { class: 'lg-past-link' }, past)),
+      logs.length > 1 ? patterns : null,
       logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet. Start one at a spot, or add a past walk.'),
       el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
     ];
@@ -614,8 +873,15 @@ export function renderLog(root, data, ctx = {}) {
     const walk = active();
     let parts;
     if (walk && spots.has(walk.spotId)) parts = liveView(walk);
-    else if (view === 'past') { stopTimer(); stopGps(); parts = pastForm(editing); }
-    else { stopTimer(); stopGps(); parts = home(); }
+    else {
+      stopTimer();
+      tracker.stop();
+      const log = view === 'review' ? getLog(reviewId) : null;
+      if (view === 'review' && !log) view = 'home';
+      parts = view === 'past' ? pastForm(editing) : log ? reviewView(log) : view === 'patterns' ? patternsView() : home();
+    }
+    reviewMap?.remove();
+    reviewMap = null;
     root.replaceChildren(...parts.filter(Boolean));
     if (top) {
       const sheet = root.closest('.sheet');
@@ -627,6 +893,13 @@ export function renderLog(root, data, ctx = {}) {
   draw();
   return {
     redraw: draw,
+    /** The map is ready: a walk in progress goes straight back to it. */
+    resume() {
+      const w = active();
+      if (!w || !spots.has(w.spotId)) return false;
+      draw();
+      return openLiveMap();
+    },
     /** Open the Log home with this spot picked (from the spot detail view). */
     pickSpot(id) {
       if (!spots.has(id)) return;
