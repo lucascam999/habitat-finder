@@ -175,7 +175,7 @@ export function renderMe(root, data, ctx = {}) {
       const view = row ? spotView(row.score, species) : null;
       return { spot, km, site, view };
     });
-    rows.sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1));
+    rows.sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0));
     const cards = rows.map(({ spot, km, site, view }) => {
       const method = spot.methods.includes('road-cruise') ? METHOD['road-cruise'] : METHOD[spot.methods[0]] || 'Walk';
       const unstar = el('button', { type: 'button', class: 'me-star', 'aria-label': `Remove ${spot.name} from saved spots` }, '\u2605');

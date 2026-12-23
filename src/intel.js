@@ -137,12 +137,17 @@ export function conditionsChart(groupModel, sp, tonight = null) {
     const pts = strip(cond, axis);
     const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${shade(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
     const now = tonight && Number.isFinite(tonight[axis.input]) ? tonight[axis.input] : null;
-    const tick = now === null ? null : el('i', { class: 'cc-tick', style: `left: ${Math.max(0, Math.min(100, ((now - axis.min) / (axis.max - axis.min)) * 100))}%`, title: `Tonight ${fmt(now, axis.unit)}` });
+    const at = (v) => `left: ${Math.max(0, Math.min(100, ((v - axis.min) / (axis.max - axis.min)) * 100))}%`;
+    // The red end of the wind strip is a gust limit, so gusts get their own tick
+    // (24 Dec: a steady 23 km/h looked fine on a night gusts ruled out).
+    const gust = axis.input === 'windMax' && now !== null && Number.isFinite(tonight.gustMax) ? tonight.gustMax : null;
+    const gustTick = gust === null ? null : el('i', { class: 'cc-tick cc-gust', style: at(gust), title: `Tonight's gusts ${fmt(gust, axis.unit)}` });
+    const tick = now === null ? null : el('i', { class: 'cc-tick', style: at(now), title: `Tonight ${fmt(now, axis.unit)}` });
     return el('div', { class: 'cc-row' },
       el('span', { class: 'cc-name' }, name),
-      el('div', { class: 'cc-track' }, el('div', { class: 'cc-strip', style: `background: ${bg}` }, tick),
+      el('div', { class: 'cc-track' }, el('div', { class: 'cc-strip', style: `background: ${bg}` }, tick, gustTick),
         el('div', { class: 'cc-ends' }, el('span', {}, fmt(axis.min, axis.unit)), el('span', {}, fmt(axis.max, axis.unit)))),
-      el('span', { class: 'cc-src' }, source(axis.input)));
+      el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `tonight: steady ${fmt(now, axis.unit)}, gusts ${fmt(gust, axis.unit)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
   });
   const notes = [cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate: see the months above.'].filter(Boolean).join(' ');

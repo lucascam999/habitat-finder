@@ -53,6 +53,53 @@ export function resolveWindow(window, sunsetMin) {
 }
 
 /**
+ * Gusts, rain and thunder hour by hour through a window. Gusts and rain carry
+ * the label of the hour after (see nightInputs), so they are read one later.
+ * @returns {{hour: number, gust: number|null, rain: number|null, thunder: boolean}[]}
+ */
+export function windowHours(om, date, window) {
+  const sunset = om.daily.sunset[om.daily.time.indexOf(date)];
+  const win = resolveWindow(window, sunset ? hhmmToMin(sunset.slice(11, 16)) : 20 * 60);
+  const out = [];
+  for (let hour = Math.floor(win.start / 60); hour * 60 < win.end; hour++) {
+    const i = om.hourly.time.indexOf(`${date}T${String(hour).padStart(2, '0')}:00`);
+    if (i < 0) continue;
+    out.push({ hour, gust: om.hourly.wind_gusts_10m[i + 1] ?? null, rain: om.hourly.precipitation[i + 1] ?? null, thunder: om.hourly.weather_code[i] >= 95 });
+  }
+  return out;
+}
+
+const clock = (h) => `${((h + 11) % 12) + 1}${h % 24 < 12 ? 'am' : 'pm'}`;
+
+/**
+ * Plain lines on what is forecast across several spots, for the rough weather
+ * box: the gust range, storms and rain, each with its hours.
+ * @param {object[][]} spots  windowHours() per spot
+ * @param {number|null} gustLimit  the app's gust limit, km/h
+ */
+export function roughLines(spots, gustLimit = null) {
+  const all = spots.flat();
+  const span = (xs) => `${clock(Math.min(...xs.map((x) => x.hour)))} to ${clock(Math.max(...xs.map((x) => x.hour)) + 1)}`;
+  const lines = [];
+  const peaks = spots.map((s) => Math.max(...s.map((h) => h.gust ?? -1))).filter((g) => g >= 0).map(Math.round);
+  if (peaks.length) {
+    const lo = Math.min(...peaks);
+    const hi = Math.max(...peaks);
+    // The worst spot's gust in each hour, so an evening that eases shows it.
+    const byHour = new Map();
+    for (const h of all) if (h.gust !== null) byHour.set(h.hour, Math.max(byHour.get(h.hour) ?? 0, Math.round(h.gust)));
+    const hourly = [...byHour].sort((a, b) => a[0] - b[0]).map(([h, g]) => `${g} from ${clock(h)}`).join(', ');
+    lines.push(`Wind: gusts of ${lo === hi ? hi : `${lo} to ${hi}`} km/h${gustLimit !== null && hi > gustLimit ? ` (safety limit ${gustLimit})` : ''}. Strongest by hour: ${hourly}.`);
+  }
+  const storm = all.filter((h) => h.thunder);
+  if (storm.length) lines.push(`Storms: thunderstorms forecast ${span(storm)}.`);
+  const wet = all.filter((h) => h.rain >= 0.5);
+  if (wet.length) lines.push(`Rain: up to ${Math.round(Math.max(...wet.map((h) => h.rain)) * 10) / 10} mm an hour, ${span(wet)}.`);
+  else if (all.some((h) => h.rain !== null)) lines.push('Rain: little or none.');
+  return lines;
+}
+
+/**
  * Inputs for one night and one search window.
  * @param {object} om      Open-Meteo JSON (hourly times are local, "YYYY-MM-DDTHH:MM").
  * @param {string} date    Local date "YYYY-MM-DD" of the evening scored.

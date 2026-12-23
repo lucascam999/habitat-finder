@@ -129,3 +129,4 @@
 .cc-strip { position: relative; height: 14px; border-radius: 4px; }
 .cc-tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
 .cc-src { grid-column: 2; font-size: 0.72rem; color: var(--muted); }
+.cc-tick.cc-gust { width: 0; background: none; border-left: 3px dashed var(--text); }
