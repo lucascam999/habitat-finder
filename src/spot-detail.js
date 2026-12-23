@@ -10,6 +10,7 @@ import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
+import { waterView } from './spot-habitat.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
 export const ROUTE_COLOURS = { main: 'var(--route-main)', short: 'var(--route-short)', long: 'var(--route-long)', flat: 'var(--route-flat)', habitat: 'var(--route-habitat)' };
@@ -560,6 +561,26 @@ export function renderSpotDetail(root, ctx) {
         el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} dusk` : ''}`)),
       list));
   }
+  // Water beside the chosen route: fresh or tidal, what drains into it, and
+  // any published test.
+  const water = waterView((ctx.habitatChecks || []).find((c) => c.id === spot.id), o?.id, ctx.waterTests);
+  if (water) {
+    parts.push(el('div', { class: 'card sd-section', 'data-water': water.kind },
+      el('div', { class: 'label' }, 'Water'),
+      el('p', { class: 'sd-water-head' }, water.headline),
+      water.frogs ? el('p', { class: 'meta' }, water.frogs) : null,
+      el('div', { class: 'sd-zones' },
+        ...water.tests.map((t) => el('details', { class: 'sd-zone' },
+          el('summary', {}, el('span', { class: 'name' }, `Tested: ${t.creek}`), el('span', { class: 'meta' }, t.result === 'clean' ? 'natural' : 'affected')),
+          el('div', { class: 'meta' }, `${t.summary} ${[t.ph ? `pH ${t.ph}` : '', t.conductivity ? `salts ${t.conductivity} µS/cm` : ''].filter(Boolean).join(', ')}`.trim()),
+          el('div', { class: 'meta' }, `${t.where}. ${t.when}. `, ...t.sources.map((x) => el('a', { href: x.url, target: '_blank', rel: 'noopener' }, `${x.title} `))))),
+        water.creeks.length ? el('details', { class: 'sd-zone' },
+          el('summary', {}, el('span', { class: 'name' }, 'What drains into it'), el('span', { class: 'meta' }, 'estimate')),
+          el('ul', { class: 'sd-rock-notes' }, ...water.creeks.map((c) => el('li', {}, `${c.name}: ${c.text}`))),
+          el('div', { class: 'meta' }, 'Worked out from NSW creek maps and satellite land cover (ESA WorldCover 2021).')) : null),
+      water.tests.length || water.kind === 'none' ? null : el('p', { class: 'meta' }, 'Pollution: unknown. No published water test found for this creek yet.')));
+  }
+
   // Rock underfoot along the chosen route (or at the spot), from NSW Seamless
   // Geology, with what the research says each rock means for herps.
   const rockBox = el('div', { class: 'card sd-section sd-rock', 'data-rock': 'loading' },

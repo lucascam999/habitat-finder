@@ -6,6 +6,7 @@
 // tap. Photos come from iNaturalist with their licence and observer shown;
 // without a network the app falls back to a coloured initial.
 
+import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { speciesFromWalks } from './walk-species.js';
@@ -350,7 +351,7 @@ export function renderIntel(root, data, ctx = {}) {
       w.differs ? el('p', {}, w.differs) : null, el('p', { class: 'meta' }, w.effect))];
   }
   const baseP2 = new Map((data['activity-profiles'] || []).map((x) => [x.id, x.p2]));
-  const byTaxon = new Map(data.species.filter((sp) => sp.inatTaxonId).map((sp) => [sp.inatTaxonId, sp.id]));
+  const byTaxon = taxonMap(data.species);
   const store = ctx.storage || globalThis.localStorage;
   const inatRows = () => inatLifeRows(cachedInatLife(store)?.observations, byTaxon);
   let life = lifeList(readLogs(), inatRows());

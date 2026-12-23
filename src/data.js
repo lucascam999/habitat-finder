@@ -8,7 +8,7 @@ import { validate } from './validate.js';
 import { recordProblems } from './recce-core.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce', 'notable-animals'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce', 'notable-animals', 'spot-habitat', 'water-tests'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {

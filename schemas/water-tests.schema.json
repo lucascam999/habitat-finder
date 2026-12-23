@@ -1,0 +1,25 @@
+{
+  "$id": "water-tests",
+  "title": "Published water tests",
+  "description": "Water quality results a council or agency has published for a creek at a spot. One record per creek and source. A spot with no record here shows as unknown. Open the source before adding one: a lead is not a result.",
+  "file": { "key": "tests" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "spots", "creek", "where", "when", "result", "summary", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "spots": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "creek": { "type": "string", "minLength": 1 },
+        "where": { "type": "string", "minLength": 1, "description": "Where the sample was taken, in the publisher's words." },
+        "when": { "type": "string", "minLength": 4, "description": "Sampling date or period." },
+        "result": { "enum": ["clean", "affected"], "description": "clean: inside the natural sandstone creek range. affected: outside it, or the publisher says it is degraded." },
+        "summary": { "type": "string", "minLength": 1 },
+        "ph": { "type": "number", "minimum": 0, "maximum": 14 },
+        "conductivity": { "type": "number", "minimum": 0, "description": "Microsiemens per cm. Clean sandstone creeks here read about 140 to 210." },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

@@ -97,6 +97,7 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   // Rock underfoot from the rock map: Darri Track runs on Hawkesbury Sandstone.
   await expect(detail.locator('.sd-rock')).toHaveAttribute('data-rock', 'ready');
   await expect(detail.locator('.sd-rock')).toContainText('Hawkesbury Sandstone');
+  await expect(detail.locator('[data-water] .sd-water-head')).not.toBeEmpty();
 });
 
 test('spot detail: Log a walk opens Me > Walks with that spot picked', async ({ page }) => {
