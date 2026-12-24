@@ -1835,59 +1835,6 @@
       "method": "walk"
     },
     {
-      "id": "auto-kurrajong-street-track-blackbutt-avenue",
-      "name": "Kurrajong Street Track from Blackbutt Avenue",
-      "tier": "unverified",
-      "location": {
-        "lat": -33.75,
-        "lng": 151.084,
-        "precision": "area"
-      },
-      "distanceKm": 4.6,
-      "tenure": {
-        "kind": "npws-closes-at-night",
-        "park": "Lane Cove National Park",
-        "accessId": "lane-cove-np",
-        "source": {
-          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
-          "title": "NPWS Estate layer: Lane Cove National Park",
-          "checked": "2026-12-22"
-        }
-      },
-      "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-      "sightings": {
-        "radiusKm": 1,
-        "allTime": 158,
-        "last90Days": 50,
-        "source": {
-          "url": "https://www.inaturalist.org/observations?lat=-33.75&lng=151.084&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-          "title": "iNaturalist: research-grade herp records within 1 km",
-          "checked": "2026-12-22"
-        }
-      },
-      "score": 6.6,
-      "habitatMix": {
-        "none": 20,
-        "woodland-ridge": 40,
-        "wetland-creek": 20,
-        "wet-forest-gully": 20
-      },
-      "checks": [
-        "Track in the NSW road network (path), 0.8 km",
-        "Hours: Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-        "Starts within 120 m of a public road (Blackbutt Avenue)",
-        "Habitat along the track: none 20%, woodland-ridge 40%, wetland-creek 20%, wet-forest-gully 20%",
-        "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-      ],
-      "origin": {
-        "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-        "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-        "checked": "2026-12-22"
-      },
-      "checked": "2026-12-22",
-      "method": "walk"
-    },
-    {
       "id": "auto-kitchener-east-trail-whitehaven-street",
       "name": "Kitchener East Trail from Whitehaven Street",
       "tier": "unverified",

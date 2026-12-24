@@ -815,6 +815,104 @@
         "last90Days": 2,
         "checked": "2026-12-19"
       }
+    },
+    {
+      "id": "test-cruise-in-sunset-reserve",
+      "name": "Test Park Cruise",
+      "subareaId": "test-subarea",
+      "location": {
+        "lat": -33.7,
+        "lng": 151.1,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Test car park",
+        "lat": -33.7,
+        "lng": 151.1
+      },
+      "walkInKm": 0.5,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "test-sunset-reserve",
+      "roadGate": {
+        "status": "none",
+        "note": "Made-up test road with no gate.",
+        "source": {
+          "url": "https://example.org/test-road",
+          "title": "Made-up test source",
+          "checked": "2026-01-01"
+        }
+      },
+      "zones": [
+        {
+          "name": "Creek line",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "test-night-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "test-day-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.0,
+        "ascentM": null,
+        "surface": "bush track"
+      },
+      "howTo": [
+        "Walk the creek line slowly and listen."
+      ],
+      "hazards": [
+        "Test hazard"
+      ],
+      "verified": {
+        "date": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://example.org/fixture",
+            "title": "Test fixture",
+            "checked": "2026-12-19"
+          }
+        ]
+      },
+      "route": {
+        "kind": "public-road",
+        "name": "Test route",
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "tenure": {
+        "landManager": "Test Parks",
+        "publicLand": true,
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        },
+        "radiusKm": 1,
+        "allTime": 10,
+        "last90Days": 2,
+        "checked": "2026-12-19"
+      }
     }
   ]
 }

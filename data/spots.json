@@ -10434,6 +10434,392 @@
           }
         ]
       }
+    },
+    {
+      "id": "browns-forest-loop-st-ives",
+      "name": "Browns Forest Loop, Dalrymple-Hay Nature Reserve (St Ives, dusk walk)",
+      "subareaId": "garigal-upper-middle-harbour",
+      "location": {
+        "lat": -33.737,
+        "lng": 151.156,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Southern end of Rosedale Rd, St Ives (street parking)",
+        "lat": -33.7366,
+        "lng": 151.1593,
+        "note": "NPWS says to park at the southern end of Rosedale Rd and walk in. Residential street: park off driveways and check signs."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "dalrymple-hay-nr",
+      "route": {
+        "kind": "walking-track",
+        "name": "Browns Forest Loop Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/browns-forest-loop-trail",
+          "title": "NPWS: Browns Forest Loop Trail (1.3 km loop, blue gum and blackbutt forest, signposted)",
+          "checked": "2026-12-24"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS nature reserve (Dalrymple-Hay Nature Reserve and Browns Forest)",
+          "checked": "2026-12-24"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.737&lng=151.156&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-24"
+        },
+        "radiusKm": 1,
+        "allTime": 33,
+        "last90Days": 1,
+        "checked": "2026-12-24"
+      },
+      "zones": [
+        {
+          "name": "Blue gum and blackbutt forest and drainage lines",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "gully-shadeskink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 1.4,
+        "ascentM": null,
+        "surface": "Signposted bush track and boardwalk (NPWS grade 3)"
+      },
+      "howTo": [
+        "A short dusk walk. Park at the southern end of Rosedale Rd and walk into Dalrymple-Hay Nature Reserve, then do the Browns Forest loop (about 1.4 km) through blue gum and blackbutt forest and back to Rosedale Rd.",
+        "The reserve is open sunrise to sunset only (NPWS), so walk it in the last hour of light and leave by sunset.",
+        "A 2011 to 2012 government fauna survey found the reserves’ first Golden-crowned Snake, plus Three-toed Skinks and Eastern Water Skinks, and tree frogs calling along the drainage lines. Search slowly along the gully sections and boardwalk at dusk. Look, never touch or lift anything."
+      ],
+      "hazards": [
+        "Ticks (NPWS)",
+        "Reserve closes at sunset"
+      ],
+      "verified": {
+        "date": "2026-12-24",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/browns-forest-loop-trail",
+            "title": "NPWS: Browns Forest Loop Trail (1.3 km loop, blue gum and blackbutt forest, signposted)",
+            "checked": "2026-12-24"
+          },
+          {
+            "url": "https://www.environment.nsw.gov.au/resources/nature/surveys/120762VertFaunDalHay.pdf",
+            "title": "OEH vertebrate fauna survey of Dalrymple-Hay NR and Browns Forest (Oct 2011 to May 2012): first Golden-crowned Snake record for the reserves, plus Three-toed Skink, Eastern Water Skink, Leaf-green Tree Frog and Peron's Tree Frog",
+            "checked": "2026-12-24"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS nature reserve (Dalrymple-Hay Nature Reserve and Browns Forest)",
+            "checked": "2026-12-24"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.737&lng=151.156&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "devlins-creek-kurrajong-st-dusk",
+      "name": "Kurrajong Street Track to Devlins Creek, Lane Cove NP (Pennant Hills, dusk walk)",
+      "subareaId": "lane-cove-headwaters",
+      "location": {
+        "lat": -33.752,
+        "lng": 151.085,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Kurrajong St at Blackbutt Ave, Pennant Hills (street parking)",
+        "lat": -33.7474,
+        "lng": 151.0798,
+        "note": "Residential street at the trackhead, outside the park (no gate). Park off driveways and check signs."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "lane-cove-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Kurrajong Street Track and Devlins Creek Trail",
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Spatial Services road network: Kurrajong Street Track (path) and Devlins Creek Trail, Lane Cove National Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS: Lane Cove National Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.752&lng=151.085&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 1000 m",
+          "checked": "2026-12-24"
+        },
+        "radiusKm": 1,
+        "allTime": 169,
+        "last90Days": 56,
+        "checked": "2026-12-24"
+      },
+      "zones": [
+        {
+          "name": "Ridge woodland on the way down",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Devlins Creek gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "eastern-short-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Devlins Creek banks and pools",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.9,
+        "ascentM": null,
+        "surface": "Bush track down to the creek, then creekside trail"
+      },
+      "howTo": [
+        "A dusk walk. From the end of Kurrajong St at Blackbutt Ave, take the Kurrajong Walking Track down through woodland into Lane Cove National Park to Devlins Creek, then follow the creek downstream to the Day Road Fire Trail junction, back the same way (about 2.9 km return).",
+        "Lane Cove NP closes at 7pm in daylight saving (6pm otherwise), so treat this as a dusk walk.",
+        "One of the busier record areas nearby: Diamond Pythons, Broad-tailed Geckos and Golden-crowned Snakes are recorded close by, and frogs call along the creek. Scan rock faces and the creek banks slowly by headlamp. Look, never touch or lift."
+      ],
+      "hazards": [
+        "Lane Cove NP closes at 7pm in daylight saving (6pm otherwise)",
+        "Slippery creek rocks; creek rises after rain"
+      ],
+      "verified": {
+        "date": "2026-12-24",
+        "sources": [
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Spatial Services road network: Kurrajong Street Track (path) and Devlins Creek Trail, Lane Cove National Park",
+            "checked": "2026-12-24"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS: Lane Cove National Park",
+            "checked": "2026-12-24"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.752&lng=151.085&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 1000 m",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
     }
   ]
 }

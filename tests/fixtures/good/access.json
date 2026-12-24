@@ -51,6 +51,35 @@
           "checked": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "test-sunset-reserve",
+      "name": "Test Sunset Reserve",
+      "landManager": "Test Council",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "17:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking outside the reserve."
+      },
+      "sources": [
+        {
+          "url": "https://example.org/fixture",
+          "title": "Test fixture",
+          "checked": "2026-12-19"
+        }
+      ],
+      "notes": "Made-up reserve that closes at sunset, for tests."
     }
   ]
 }

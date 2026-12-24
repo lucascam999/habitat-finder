@@ -20,7 +20,7 @@ test('every schema record definition is usable by the validator', () => {
 test('good fixture: every record survives', () => {
   const { data, issues } = checkAll(loadFiles('tests/fixtures/good'), schemas);
   assert.deepEqual(issues, []);
-  assert.deepEqual(data.spots.map((s) => s.id), ['test-gully-walk', 'test-park-cruise']);
+  assert.deepEqual(data.spots.map((s) => s.id), ['test-gully-walk', 'test-park-cruise', 'test-sunset-walk']);
 });
 
 test('broken fixture: bad spots are dropped one by one, the good one survives', () => {
@@ -36,6 +36,7 @@ test('broken fixture: bad spots are dropped one by one, the good one survives', 
   assert.match(byId('test-cruise-off-road'), /road-cruise-only spot must have a public-road route/);
   assert.match(byId('test-private-land'), /must be true/);
   assert.match(byId('test-open-bush'), /walking-track/);
+  assert.match(byId('test-cruise-in-sunset-reserve'), /allows no road cruise/);
 });
 
 test('corrupt fixture: an unreadable file loses only its own records', () => {
