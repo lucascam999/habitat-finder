@@ -322,3 +322,27 @@ test('conditions chart: iNaturalist finds are plotted with the weather at their 
   await page.getByRole('button', { name: 'Show my walks and finds' }).click();
   await expect(page.locator('.cc-walk')).toHaveCount(0);
 });
+
+test('peaking this month: shut at first, targets first with their stage, opens a species', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-24T09:00:00Z'));
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['golden-crowned-snake', 'giant-burrowing-frog'])));
+  await openIntel(page);
+  const card = page.locator('#tab-intel .pk-card');
+  await expect(card.locator('summary')).toContainText('Peaking in December');
+  await expect(card.locator('summary')).toContainText('Your targets at their best: Giant Burrowing Frog');
+  await expect(card.locator('[data-peak-id]').first()).toBeHidden();
+  await card.locator('summary').click();
+  const rows = card.locator('[data-peak-id]');
+  await expect(rows.nth(0)).toContainText('At its best now');
+  await expect(rows.nth(1)).toHaveAttribute('data-peak-id', 'golden-crowned-snake');
+  await expect(rows.nth(1)).toContainText('of its February best, building');
+  // Day animals sit only in the dusk part, and no species is listed twice.
+  await expect(card.locator('h3:has-text("at dusk") + ul [data-peak-id="lace-monitor"]')).toBeVisible();
+  await expect(card.locator('h3:has-text("by night") + ul [data-peak-id="lace-monitor"]')).toHaveCount(0);
+  const ids = await rows.evaluateAll((n) => n.map((x) => x.dataset.peakId));
+  expect(new Set(ids).size).toBe(ids.length);
+  await rows.nth(1).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Golden-crowned Snake');
+  await page.goBack();
+  await expect(rows.first()).toBeVisible();
+});

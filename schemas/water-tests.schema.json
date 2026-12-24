@@ -17,7 +17,7 @@
         "result": { "enum": ["clean", "affected"], "description": "clean: inside the natural sandstone creek range. affected: outside it, or the publisher says it is degraded." },
         "summary": { "type": "string", "minLength": 1 },
         "ph": { "type": "number", "minimum": 0, "maximum": 14 },
-        "conductivity": { "type": "number", "minimum": 0, "description": "Microsiemens per cm. Clean sandstone creeks here read about 140 to 210." },
+        "conductivity": { "type": "number", "minimum": 0, "description": "Microsiemens per cm. Clean sandstone creeks here read about 85 to 210." },
         "sources": { "$ref": "#/$defs/sources" }
       }
     }
