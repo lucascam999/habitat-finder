@@ -85,8 +85,10 @@ export function checkCrossRules(data) {
       });
     });
     const acc = access.get(spot.accessId);
-    if (acc && !acc.nightWalkInLegal && !acc.roadCruiseLegal) {
-      problems.push(`access "${acc.id}" allows neither a night walk-in nor a road cruise`);
+    // Walks in reserves that shut at sunset stay listed as dusk walks with the
+    // closing-time warning (Lucas, 22 Dec). A cruise needs a road open at night.
+    if (acc && !acc.nightWalkInLegal && !acc.roadCruiseLegal && spot.methods.includes('road-cruise')) {
+      problems.push(`access "${acc.id}" allows no road cruise, so this cruise can't be listed`);
     }
     // Walks stay listed after closing time (Lucas, 22 Dec): the app shows a
     // yellow warning from the access record. Only cruises use openHoursOnly.

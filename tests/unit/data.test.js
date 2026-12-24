@@ -23,6 +23,18 @@ test('good fixture: every record survives', () => {
   assert.deepEqual(data.spots.map((s) => s.id), ['test-gully-walk', 'test-park-cruise']);
 });
 
+test('a walk in a reserve that shuts at sunset stays listed; a cruise there does not', () => {
+  const files = loadFiles('tests/fixtures/good');
+  const access = JSON.parse(JSON.stringify(files.access));
+  access.access.push({ ...access.access[0], id: 'test-sunset-reserve', closure: 'whole-park', nightWalkInLegal: false, roadCruiseLegal: false });
+  const spots = JSON.parse(JSON.stringify(files.spots));
+  const walk = spots.spots.find((s) => s.id === 'test-gully-walk');
+  spots.spots = [{ ...walk, id: 'test-sunset-walk', accessId: 'test-sunset-reserve' }];
+  const { data, issues } = checkAll({ ...files, access, spots }, schemas);
+  assert.deepEqual(issues.filter((i) => i.id === 'test-sunset-walk'), []);
+  assert.ok(data.spots.some((s) => s.id === 'test-sunset-walk'));
+});
+
 test('broken fixture: bad spots are dropped one by one, the good one survives', () => {
   const { data, issues } = checkAll(loadFiles('tests/fixtures/broken'), schemas);
   assert.deepEqual(data.spots.map((s) => s.id), ['test-gully-walk']);
@@ -36,6 +48,7 @@ test('broken fixture: bad spots are dropped one by one, the good one survives', 
   assert.match(byId('test-cruise-off-road'), /road-cruise-only spot must have a public-road route/);
   assert.match(byId('test-private-land'), /must be true/);
   assert.match(byId('test-open-bush'), /walking-track/);
+  assert.match(byId('test-cruise-in-sunset-reserve'), /allows no road cruise/);
 });
 
 test('corrupt fixture: an unreadable file loses only its own records', () => {
