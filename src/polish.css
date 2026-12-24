@@ -79,3 +79,40 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .sc-more > summary, .show-all > summary { padding-top: 10px; padding-bottom: 10px; }
 .q-gate { display: block; margin-top: 6px; font-size: 0.76rem; color: var(--warn); }
 .gate-warn a[data-outside-parking] { display: inline-block; padding: 10px 0 4px; color: var(--accent); font-weight: 600; }
+
+/* Best times chart on Tonight (Lucas's sketch, 24 Dec 2026). */
+.bt { margin: 8px 0 4px; padding: 12px; }
+.bt-head > * { display: block; }
+.bt-head > b { font-size: 1.15em; margin: 2px 0; }
+.bt-warn { color: var(--alert-text); }
+.bt-chips { margin: 8px 0 2px; }
+.bt-plot { position: relative; margin-top: 6px; }
+.bt-svg { display: block; width: 100%; height: auto; }
+.bt-grid { stroke: var(--line); stroke-width: 1; }
+.bt-tick { font-size: 9.5px; fill: var(--muted); }
+.bt-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bt-calm { stroke: var(--muted); stroke-dasharray: 3 5; }
+.bt-area { fill: var(--accent); opacity: 0.14; }
+.bt-best { fill: var(--accent); opacity: 0.1; }
+.bt-unsafe { fill: var(--alert-tint); }
+.bt-sun, .bt-now line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.bt-cursor { stroke: var(--text); stroke-width: 1; opacity: 0.5; }
+.bt-dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+/* The slider covers the plot (PAD in src/best-times.js); its thumb is about one step wide so the ends line up. */
+.bt-slide { position: absolute; top: 0; bottom: 0; left: 7.06%; width: 90.59%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.bt-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 100px; }
+.bt-slide::-moz-range-thumb { width: 28px; height: 100px; border: 0; }
+.bt-plot:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.bt-plot:has(.bt-slide:not(:focus-visible)) { outline: none; }
+.bt-read { margin-top: 4px; min-height: 4.6em; }
+.bt-now-row { display: flex; gap: 10px; align-items: baseline; }
+.bt-bad { color: var(--alert-text); font-size: 0.86rem; }
+.bt-more > summary { cursor: pointer; padding: 11px 0; font-size: 0.86rem; }
+.bt-list { list-style: none; margin: 0; padding: 0; }
+.bt-list li { padding: 5px 0; }
+.bt-sp { display: flex; justify-content: space-between; gap: 8px; font-size: 0.84rem; align-items: baseline; }
+.bt-sp small { color: var(--muted); text-align: right; flex: none; max-width: 58%; }
+.bt-strip { display: flex; gap: 1px; height: 8px; margin-top: 3px; }
+.bt-strip i { flex: 1; background: var(--accent); border-radius: 2px; }
+.bt-ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+.bt-note { font-size: 0.72rem; margin: 6px 0 0; }

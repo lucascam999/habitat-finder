@@ -14,6 +14,7 @@ import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
 import { rankSpots, scoreSpot } from './scoring/model.js';
 import { withoutVeto } from './planner.js';
+import { evening } from './scoring/times.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
 import { buildHabitatPrior, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
@@ -124,6 +125,13 @@ export function createScorer(data, opts = {}) {
     const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
     const at = (id) => { try { return nightInputs(om, day, groupModels.get(id).window, spot.location); } catch { return null; } };
     return om ? { night: at('snakes'), dusk: at('dusk') } : null;
+  }
+
+  /** Tonight at a scored spot, half hour by half hour (scoring/times.js); null without a score. */
+  function eveningAt(spot, dusk = false) {
+    const row = rows.get(spot.id);
+    const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    return row && om ? evening(row.score, { om, date, place: spot.location, groupModels, profiles, dusk }) : null;
   }
 
   /**
@@ -368,5 +376,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, roughWeather, stormHours };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

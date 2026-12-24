@@ -49,6 +49,21 @@ export function sunAltitude(date, lat, lng) {
   return altitude(H, lat * RAD, c.dec) / RAD;
 }
 
+/**
+ * Sunset (UTC ms) on a local date: when the sun's centre passes 0.833 degrees
+ * below the horizon (refraction and the disc's radius), found by halving
+ * between local solar noon and midnight.
+ */
+export function sunsetUtc(date, lat, lng) {
+  let lo = Date.parse(`${date}T12:00:00Z`) - (lng / 15) * 3600000;
+  let hi = lo + 12 * 3600000;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (sunAltitude(new Date(mid), lat, lng) > -0.833) lo = mid; else hi = mid;
+  }
+  return Math.round(lo);
+}
+
 /** Moon altitude in degrees at a time and place. */
 export function moonAltitude(date, lat, lng) {
   const d = toDays(date);

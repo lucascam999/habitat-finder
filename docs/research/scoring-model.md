@@ -247,3 +247,16 @@ Lucas asked for the patterns in his walks to be used in the scoring and in how e
 - **Labelled.** A spot's species list says "up from 8% from your walks" whenever the shown percent moves. The species page has a "From your walks" section beside the research. The patterns page shows the biggest shifts and has an off switch.
 - **Stable.** Learnt once when the app opens. The same logs always give the same numbers.
 - **Not circular.** When a walk is reviewed, its chances are worked out without its own finds.
+
+## Best times (Lucas, 24 Dec 2026)
+
+The chart on Tonight scores the top listed spot again for every half hour from an hour before sunset to 1am. Each point answers "what if the whole 2-hour search were like this moment", so it reads on the same scale as the score in the list. Code: `src/scoring/times.js`, `src/scoring/night-clock.js`, `src/best-times.js`.
+
+- **Weather at that time.** The same curves and safety limits as the night's score, fed that half hour's temperature, humidity and wind (read between the hourly values), and that hour's gusts, rain, storms and moon.
+- **Time of night per species.** `afterSunset` in `data/activity-profiles.json`: Sydney iNaturalist records since 2015 by hours after that day's sunset, divided by everyone's records at the same hours (the season method, Phillips et al. 2009), smoothed, and leaning on the group's curve when records are few (weight n / (n + 60)). Sunset rather than the clock, because a clock curve mixes June evenings with December ones. Rebuilt by the weekly refit.
+- **Scale.** The find rates behind the scores are averages over an evening's search, so the time of night is set to average 1 over the usual window (8 to 11pm, or around sunset for dusk). A better hour goes above it, but exposure is capped at 1, so no hour beats the spot's best-day chance.
+- **Dusk animals** are left out of the night chart (never night targets). With the dusk filter they get their own, around sunset, and count only until their window shuts 30 minutes after it. So the peak here can sit under the list's score, which counts both.
+- **Unsafe hours** score 0. The dashed line is the score without the limit. When the night itself is over a limit the headline says when it is not safe and never names a best time.
+- **Judgement calls:** "best" means within 10% of the peak, measured above the score the place earns with nothing active; the season words (peak from 0.8, in season from 0.5, quiet from 0.25); stopping at 1am, where records thin out.
+- **What it shows (24 Dec, 48,740 records).** Most night species peak 1 to 3 hours after sunset. Later ones: Broad-headed Snake (about 3 to 5 hours), Brown Tree Snake and Green and Golden Bell Frog (about 3 to 4).
+- **Limits.** Records show when people find animals, not only when animals move. Late at night many of the other records come from moth lights, which may make the late fall look steeper than it is. Not corrected, because no size for it was found.
