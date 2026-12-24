@@ -17,6 +17,7 @@ import {
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 import { targetIcon, targetMark } from './marks.js';
+import { PEAK_AT, peakingList } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
 import { addFinds, fillFindWeather, findSummary, placedFinds } from './inat-finds.js';
@@ -350,6 +351,7 @@ export function renderIntel(root, data, ctx = {}) {
     return [section('From your walks', el('p', {}, w.summary), w.rows.length ? el('dl', { class: 'rv-dl' }, ...w.rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])) : null,
       w.differs ? el('p', {}, w.differs) : null, el('p', { class: 'meta' }, w.effect))];
   }
+  const seasons = new Map((data['activity-profiles'] || []).map((x) => [x.id, x]));
   const baseP2 = new Map((data['activity-profiles'] || []).map((x) => [x.id, x.p2]));
   const byTaxon = taxonMap(data.species);
   const store = ctx.storage || globalThis.localStorage;
@@ -439,6 +441,49 @@ export function renderIntel(root, data, ctx = {}) {
     return el('li', {}, btn);
   }
 
+  // What is at its best this month, his targets first (Lucas, 24 Dec). Shut
+  // until tapped so the list stays uncluttered; the summary has the answer.
+  function peakCard() {
+    const list = peakingList(all, seasons, {
+      month: nowMonth, targets, atSpots: spotsFor,
+      skip: (sp) => (profiles.get(sp.id)?.how?.methods || []).includes('not-a-field-target')
+    });
+    if (!list.targets.length && !list.night.length && !list.dusk.length) return null;
+    const month = MONTH_NAMES[nowMonth];
+    const stageText = (r) => {
+      if (r.stage === 'peak') return 'At its best now';
+      const pct = `${Math.round(r.now * 100)}% of its ${MONTH_NAMES[r.best]} best`;
+      return `${pct}, ${r.stage === 'quiet' ? 'quiet now' : r.stage}`;
+    };
+    const bars = (r) => el('span', { class: 'in-months', role: 'img', 'aria-label': `Best months: ${r.rel.map((v, i) => (v >= PEAK_AT ? MONTH_NAMES[i] : null)).filter(Boolean).join(', ')}` },
+      ...r.rel.map((v, i) => el('i', { class: `${v >= PEAK_AT ? 'on' : v >= 0.5 ? 'mid' : ''}${i === nowMonth ? ' now' : ''}` })));
+    // Only targets need a status line: the other parts are all at their best.
+    const item = (r) => {
+      const b = el('button', { type: 'button', class: 'in-row pk-row', 'data-peak-id': r.sp.id },
+        thumb(r.sp, photosFor.get(r.sp.id)?.[0]),
+        el('span', { class: 'in-row-body' },
+          el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName),
+          targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (dusk only)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
+          bars(r)));
+      b.addEventListener('click', () => open(r.sp.id));
+      return el('li', {}, b);
+    };
+    const part = (title, rows) => (rows.length ? [el('h3', { class: 'label' }, title), el('ul', { class: 'in-list' }, ...rows.map(item))] : []);
+    const best = list.targets.filter((r) => r.stage === 'peak');
+    const others = list.night.length + list.dusk.length;
+    const lead = !list.targets.length ? 'No targets picked yet'
+      : best.length ? `Your targets at their best: ${best.map((r) => r.sp.commonName).join(', ')}`
+        : `None of your ${plural(list.targets.length, 'target')} at its best`;
+    const card = el('details', { class: 'card pk-card', open: state.peakOpen },
+      el('summary', {}, el('b', {}, `Peaking in ${month}`), el('span', { class: 'meta' }, `${lead}. ${others} other species peaking.`)),
+      ...part('Your targets', list.targets),
+      ...part('Also at their best, by night', list.night),
+      ...part('Also at their best, at dusk', list.dusk),
+      el('p', { class: 'meta' }, 'Best means within 10% of a species\' own best month. Estimated from Sydney records, corrected for how many people were out looking, and the same season curve the scores use. Season only, not tonight\'s weather. Other species are ones found at the app\'s spots with at least 20 records. The bars in the list below use uncorrected counts, so they can differ.'));
+    card.addEventListener('toggle', () => { state.peakOpen = card.open; });
+    return card;
+  }
+
   let listEl = null;
   let countEl = null;
   function fillList() {
@@ -516,7 +561,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      search, groups, filters, sort, sortNote,
+      peakCard(), search, groups, filters, sort, sortNote,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each species page.')
     ];
@@ -706,7 +751,7 @@ export function renderIntel(root, data, ctx = {}) {
       root.replaceChildren(...lifeView());
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else {
-      root.replaceChildren(...listView());
+      root.replaceChildren(...listView().filter(Boolean));
       if (sheet && focus) sheet.scrollTop = state.listScroll;
     }
   }
