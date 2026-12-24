@@ -184,3 +184,14 @@
 .cc-tick-walk { position: absolute; top: 0; bottom: 0; width: 1.5px; margin-left: -0.75px; background: var(--text); }
 .cc-src { grid-column: 2; font-size: 0.72rem; color: var(--muted); }
 .cc-tick.cc-gust { width: 0; background: none; border-left: 3px dashed var(--text); }
+
+/* Peaking this month: shut until tapped, targets first (24 Dec 2026) */
+.pk-card { margin: 10px 0 4px; padding: 10px 12px; }
+.pk-card > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; cursor: pointer; list-style: none; min-height: 44px; }
+.pk-card > summary::-webkit-details-marker { display: none; }
+.pk-card > summary .meta { grid-column: 1; }
+.pk-card > summary::after { content: '\203A'; color: var(--muted); transition: transform 0.15s; grid-column: 2; grid-row: 1 / span 2; }
+.pk-card[open] > summary::after { transform: rotate(90deg); }
+.pk-card > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.pk-card > .label { margin: 12px 0 0; }
+.pk-row .pk-now { color: var(--accent); font-weight: 600; }
