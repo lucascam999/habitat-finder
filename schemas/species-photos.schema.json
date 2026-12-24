@@ -1,0 +1,101 @@
+{
+  "$id": "species-photos",
+  "title": "Species ID photos",
+  "description": "At least three openly licensed iNaturalist photos per species, each showing something different (Lucas, 24 Dec 2026). The first is the main photo and the list thumbnail. Chosen by eye; scripts/species-photos.py gathers the candidates. Every licence here allows sharing with credit; NC ones not for profit, ND ones not as altered copies.",
+  "file": {
+    "key": "photos"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "checked",
+        "photos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "checked": {
+          "description": "When the photos, credits and licences were read from iNaturalist.",
+          "type": "string",
+          "format": "date"
+        },
+        "photos": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/photo"
+          }
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "required": [
+        "photoId",
+        "ext",
+        "view",
+        "by",
+        "licence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "photoId": {
+          "description": "iNaturalist photo id: the source is https://www.inaturalist.org/photos/<photoId>.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "ext": {
+          "enum": [
+            "jpg",
+            "jpeg",
+            "png",
+            "JPG"
+          ]
+        },
+        "view": {
+          "enum": [
+            "whole",
+            "side",
+            "front",
+            "above",
+            "head",
+            "belly",
+            "pattern",
+            "marking",
+            "colour",
+            "juvenile",
+            "calling",
+            "pair",
+            "defensive",
+            "another"
+          ]
+        },
+        "by": {
+          "description": "Photographer, as iNaturalist credits them.",
+          "type": "string",
+          "minLength": 1
+        },
+        "licence": {
+          "enum": [
+            "cc0",
+            "cc-by",
+            "cc-by-sa",
+            "cc-by-nd",
+            "cc-by-nc",
+            "cc-by-nc-sa",
+            "cc-by-nc-nd"
+          ]
+        },
+        "observationId": {
+          "description": "iNaturalist observation the photo is from. Never given for a threatened species.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

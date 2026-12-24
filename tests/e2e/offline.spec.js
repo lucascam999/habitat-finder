@@ -12,7 +12,7 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   // With no signal, unsaved map tiles fail to load; anything else is a bug.
   page.on('console', (msg) => { if (msg.type() === 'error' && !(offline && /Failed to load resource|ERR_INTERNET_DISCONNECTED|ERR_FAILED/.test(msg.text()))) errors.push(`console.error: ${msg.text()}`); });
-  await context.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
   await context.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));
@@ -43,7 +43,7 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
 });
 
 test('offline cloud: off by default, one tap downloads and turns it green, panel turns it off', async ({ page, context }) => {
-  await context.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
   await context.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));

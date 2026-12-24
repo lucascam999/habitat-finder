@@ -8,7 +8,7 @@ import { validate } from './validate.js';
 import { recordProblems } from './recce-core.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce', 'notable-animals', 'spot-habitat', 'water-tests'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce', 'notable-animals', 'spot-habitat', 'water-tests', 'species-photos'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {
@@ -152,7 +152,19 @@ export function checkCrossRules(data) {
     return problems.length === 0;
   });
 
-  return { data: { ...data, spots, routes, recce }, issues };
+  // ID photos belong to a species. A threatened species carries no observation
+  // link, so its photos never lead to a place.
+  const speciesPhotos = (data['species-photos'] || []).filter((r) => {
+    const sp = species.get(r.id);
+    let message = null;
+    if (!sp) message = `species "${r.id}" not found`;
+    else if (sp.threatened && r.photos.some((p) => p.observationId)) message = 'threatened species photos must not link to an observation';
+    else if (new Set(r.photos.map((p) => p.photoId)).size < r.photos.length) message = 'the same photo is listed twice';
+    if (message) issues.push({ dataset: 'species-photos', id: r.id, path: '$', message });
+    return !message;
+  });
+
+  return { data: { ...data, spots, routes, recce, 'species-photos': speciesPhotos }, issues };
 }
 
 /**
