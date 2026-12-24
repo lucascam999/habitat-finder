@@ -31,6 +31,12 @@ Every night species with records at Lucas's spots is now done, so this run took 
 
 Night bands refitted.
 
+## 25 Dec 2026 (overnight, 3 species, light run)
+Next most-recorded Sydney species after the 24 Dec run. No curve changed.
+- **Broad-palmed Rocket Frog (27 evening records):** shares bounce between rain bins (2.1 after 1 to 5 mm in 3 days, 0.25 after 15 to 30 mm) with 1 to 17 records a bin: too few for a curve. Group frog curve kept.
+- **Lesueur's Stony Creek Frog (30 records):** 24 of the 30 fall on hot, dry, windy evenings, which looks like one or two nights of bulk uploads rather than a weather response. Group frog curve kept.
+- **Tiger Snake (14 records, dusk group):** too few evening records; it stays a dusk target on the dusk curve (diurnal, Butler et al. 2005).
+
 ## Next
 1. Intel conditions chart (matrix plus strips) for every species.
 2. Weekly: recheck the curves as records grow; small-count species first (stone gecko, Marsh Snake, Small-eyed Snake).
