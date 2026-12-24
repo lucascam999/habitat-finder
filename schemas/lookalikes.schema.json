@@ -1,0 +1,62 @@
+{
+  "$id": "lookalikes",
+  "title": "Lookalike pairs",
+  "description": "Two species that get mixed up, compared feature by feature. One record serves both species pages, so the two can never disagree.",
+  "file": {
+    "key": "pairs"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "a", "b", "named", "byEye", "tell", "compare", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "a": { "$ref": "#/$defs/side" },
+        "b": { "$ref": "#/$defs/side" },
+        "named": {
+          "description": "True when a source itself says the two are confused or similar. False when we chose the pair and only the features are sourced.",
+          "type": "boolean"
+        },
+        "byEye": {
+          "description": "hard: a careful look may still not settle it.",
+          "enum": ["yes", "hard"]
+        },
+        "tell": {
+          "description": "The quickest check. Must read correctly from either species' page.",
+          "type": "string",
+          "minLength": 1
+        },
+        "compare": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["part", "a", "b"],
+            "additionalProperties": false,
+            "properties": {
+              "part": { "type": "string", "minLength": 1 },
+              "a": { "type": "string", "minLength": 1 },
+              "b": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "note": { "type": "string", "minLength": 1 },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    },
+    "side": {
+      "type": "object",
+      "required": ["speciesId", "photoId"],
+      "additionalProperties": false,
+      "properties": {
+        "speciesId": { "$ref": "#/$defs/id" },
+        "photoId": {
+          "description": "The species' photo in species-photos.json that best shows the difference.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

@@ -41,6 +41,7 @@ function el(tag, attrs = {}, ...kids) {
   return node;
 }
 const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+export const credit = (p) => `Photo: ${p.by}, ${LICENCE[p.licence][0]}, via iNaturalist`;
 const altFor = (photo, sp) => `${sp.commonName}: ${VIEW[photo.view].toLowerCase()}`;
 
 const shownIndex = new Map(); // species id -> photo last picked, so a redraw keeps it
@@ -68,7 +69,7 @@ export function photoGallery(sp, photos) {
     shownIndex.set(sp.id, i);
     const p = photos[i];
     label.textContent = VIEW[p.view];
-    caption.textContent = `Photo: ${p.by}, ${LICENCE[p.licence][0]}, via iNaturalist`;
+    caption.textContent = credit(p);
     [...dots.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
   }
   track.addEventListener('scroll', () => {
