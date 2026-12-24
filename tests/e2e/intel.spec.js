@@ -53,7 +53,7 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
   await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
   await expect(page.locator('#tab-intel')).toContainText('How to find it');
-  await expect(page.locator('#tab-intel')).toContainText('Calling records by month');
+  await expect(page.locator('#tab-intel')).toContainText('Best months');
   await expect(page.locator('#tab-intel')).toContainText('Sources');
   expect(page.url()).toContain('#species=red-crowned-toadlet');
   await page.goBack();
@@ -312,6 +312,14 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   await expect(card.locator('summary')).toContainText('Peaking in December');
   await expect(card.locator('summary')).toContainText('Your targets at their best: Giant Burrowing Frog');
   await expect(card.locator('[data-peak-id]').first()).toBeHidden();
+  // One season answer everywhere: list bars, the filter and the species page agree with the card.
+  const bars = (sel) => page.locator(`${sel} .in-months`).first().getAttribute('aria-label');
+  const adder = await bars('#tab-intel [data-species-id="southern-death-adder"]');
+  expect(adder).toBe('Best months: January, February');
+  await page.getByRole('button', { name: 'Peaking now' }).click();
+  await expect(page.locator('#tab-intel [data-species-id="giant-burrowing-frog"]')).toBeVisible();
+  await expect(page.locator('#tab-intel [data-species-id="southern-death-adder"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Peaking now' }).click();
   await card.locator('summary').click();
   const rows = card.locator('[data-peak-id]');
   await expect(rows.nth(0)).toContainText('At its best now');
