@@ -18,7 +18,7 @@ import {
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 import { targetIcon, targetMark } from './marks.js';
-import { PEAK_AT, peakingList } from './peaking.js';
+import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
 import { addFinds, fillFindWeather, findSummary, placedFinds } from './inat-finds.js';
@@ -43,7 +43,7 @@ const FAMILY_NAME = {
   Pygopodidae: 'Legless lizards', Bufonidae: 'Toads', Typhlopidae: 'Blind snakes', Dermochelyidae: 'Leatherback turtle',
   Emydidae: 'Pond turtles'
 };
-const SORTS = [['az', 'A to Z'], ['season', 'Active this month'], ['rare', 'Rarest first'], ['common', 'Most recorded'], ['family', 'Family and genus']];
+const SORTS = [['az', 'A to Z'], ['season', 'Peaking this month'], ['rare', 'Rarest first'], ['common', 'Most recorded'], ['family', 'Family and genus']];
 const genus = (sp) => sp.scientificName.split(' ')[0];
 
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
@@ -52,7 +52,7 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // Extra filters, combined with AND. Lucas asked for group, active tonight
 // and "as many other relevant filters" (19 Dec 2026).
 const FILTERS = [
-  ['active', 'Active now'], ['targets', 'My targets'], ['life', 'On my life list'],
+  ['active', 'Peaking now'], ['targets', 'My targets'], ['life', 'On my life list'],
   ['notseen', 'Not seen'], ['spots', 'In my spots'], ['threatened', 'Threatened']
 ];
 
@@ -269,30 +269,21 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   ];
 }
 
-/** Month strength 0 to 1 for each month: calling counts when we have them, else peak months. */
-export function monthStrength(profile) {
-  const counts = profile?.callingRecordsByMonth?.counts;
-  if (counts?.length === 12) {
-    const top = Math.max(...counts);
-    return counts.map((c) => (top ? c / top : 0));
-  }
-  const peak = new Set(profile?.when?.peakMonths || []);
-  return MONTHS.map((_, i) => (peak.has(i + 1) ? 1 : 0));
-}
-
-function monthStrip(strength, { large = false, current = null } = {}) {
-  const known = strength.some((v) => v > 0);
-  const strip = el('div', { class: `in-months${large ? ' large' : ''}`, role: 'img', 'aria-label': known ? `Active months: ${strength.map((v, i) => (v >= 0.5 ? MONTH_NAMES[i] : null)).filter(Boolean).join(', ')}` : 'Active months not known' });
-  strength.forEach((v, i) => {
-    const cell = el('i', { class: `${v >= 0.5 ? 'on' : v > 0.15 ? 'mid' : ''}${current === i ? ' now' : ''}` });
+/**
+ * A species' year as 12 bars: bright near its own best month, mid at half or
+ * more. The one season answer in Intel, from seasonStage() in peaking.js.
+ */
+function monthStrip(stage, month, { large = false } = {}) {
+  if (!stage) return null;
+  const best = stage.rel.map((v, i) => (v >= PEAK_AT ? MONTH_NAMES[i] : null)).filter(Boolean).join(', ');
+  const strip = el('span', { class: `in-months${large ? ' large' : ''}`, role: 'img', 'aria-label': `Best months: ${best}` });
+  stage.rel.forEach((v, i) => {
+    const cell = el('i', { class: `${v >= PEAK_AT ? 'on' : v >= 0.5 ? 'mid' : ''}${i === month ? ' now' : ''}` });
     if (large) cell.style.setProperty('--h', `${Math.max(8, Math.round(v * 100))}%`);
     strip.append(cell);
   });
-  if (large) {
-    const labels = el('div', { class: 'in-month-labels', 'aria-hidden': 'true' }, ...MONTHS.map((m, i) => el('span', { class: current === i ? 'now' : '' }, m)));
-    return el('div', {}, strip, labels);
-  }
-  return strip;
+  if (!large) return strip;
+  return el('div', {}, strip, el('div', { class: 'in-month-labels', 'aria-hidden': 'true' }, ...MONTHS.map((m, i) => el('span', { class: i === month ? 'now' : '' }, m))));
 }
 
 // Offline or blocked photo: fall back to the coloured initial.
@@ -353,6 +344,8 @@ export function renderIntel(root, data, ctx = {}) {
       w.differs ? el('p', {}, w.differs) : null, el('p', { class: 'meta' }, w.effect))];
   }
   const seasons = new Map((data['activity-profiles'] || []).map((x) => [x.id, x]));
+  const stageOf = (id) => seasonStage(seasons.get(id), nowMonth);
+  const peakingNow = (sp) => { const s = stageOf(sp.id); return s?.stage === 'peak' && !s.borrowed; };
   const baseP2 = new Map((data['activity-profiles'] || []).map((x) => [x.id, x.p2]));
   const byTaxon = taxonMap(data.species);
   const store = ctx.storage || globalThis.localStorage;
@@ -381,7 +374,7 @@ export function renderIntel(root, data, ctx = {}) {
   function matches(sp) {
     if (state.group !== 'all' && sp.taxon !== state.group) return false;
     const f = state.filters;
-    if (f.has('active') && monthStrength(profiles.get(sp.id))[nowMonth] < 0.5) return false;
+    if (f.has('active') && !peakingNow(sp)) return false;
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
@@ -395,7 +388,8 @@ export function renderIntel(root, data, ctx = {}) {
   function sorted(list) {
     const byName = (a, b) => a.commonName.localeCompare(b.commonName);
     if (state.sort === 'season') {
-      const score = (sp) => monthStrength(profiles.get(sp.id))[nowMonth];
+      // Species with too few records for their own curve go last: theirs is mostly borrowed.
+      const score = (sp) => { const s = stageOf(sp.id); return s ? s.now - (s.borrowed ? 1 : 0) : -2; };
       return [...list].sort((a, b) => score(b) - score(a) || byName(a, b));
     }
     if (state.sort === 'rare' || state.sort === 'common') {
@@ -437,7 +431,7 @@ export function renderIntel(root, data, ctx = {}) {
           notTarget ? el('span', { class: 'in-when nt' }, 'Not a target') : null,
           el('span', { class: 'meta' }, tags.slice(0, 2).join(' · ')),
           (state.sort === 'rare' || state.sort === 'common') && localCounts ? el('span', { class: 'meta in-recs' }, `${localCounts.counts[sp.id] || 0} local records`) : null),
-        monthStrip(monthStrength(p), { current: nowMonth })));
+        monthStrip(stageOf(sp.id), nowMonth)));
     btn.addEventListener('click', () => open(sp.id));
     return el('li', {}, btn);
   }
@@ -456,8 +450,6 @@ export function renderIntel(root, data, ctx = {}) {
       const pct = `${Math.round(r.now * 100)}% of its ${MONTH_NAMES[r.best]} best`;
       return `${pct}, ${r.stage === 'quiet' ? 'quiet now' : r.stage}`;
     };
-    const bars = (r) => el('span', { class: 'in-months', role: 'img', 'aria-label': `Best months: ${r.rel.map((v, i) => (v >= PEAK_AT ? MONTH_NAMES[i] : null)).filter(Boolean).join(', ')}` },
-      ...r.rel.map((v, i) => el('i', { class: `${v >= PEAK_AT ? 'on' : v >= 0.5 ? 'mid' : ''}${i === nowMonth ? ' now' : ''}` })));
     // Only targets need a status line: the other parts are all at their best.
     const item = (r) => {
       const b = el('button', { type: 'button', class: 'in-row pk-row', 'data-peak-id': r.sp.id },
@@ -465,7 +457,7 @@ export function renderIntel(root, data, ctx = {}) {
         el('span', { class: 'in-row-body' },
           el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName),
           targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (dusk only)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
-          bars(r)));
+          monthStrip(r, nowMonth)));
       b.addEventListener('click', () => open(r.sp.id));
       return el('li', {}, b);
     };
@@ -480,7 +472,7 @@ export function renderIntel(root, data, ctx = {}) {
       ...part('Your targets', list.targets),
       ...part('Also at their best, by night', list.night),
       ...part('Also at their best, at dusk', list.dusk),
-      el('p', { class: 'meta' }, 'Best means within 10% of a species\' own best month. Estimated from Sydney records, corrected for how many people were out looking, and the same season curve the scores use. Season only, not tonight\'s weather. Other species are ones found at the app\'s spots with at least 20 records. The bars in the list below use uncorrected counts, so they can differ.'));
+      el('p', { class: 'meta' }, 'Best means within 10% of a species\' own best month. Estimated from Sydney records, corrected for how many people were out looking, and the same season curve the scores use. Season only, not tonight\'s weather. Other species are ones found at the app\'s spots with at least 20 records.'));
     card.addEventListener('toggle', () => { state.peakOpen = card.open; });
     return card;
   }
@@ -523,7 +515,7 @@ export function renderIntel(root, data, ctx = {}) {
       groups.append(b);
     }
     const sortSel = el('select', { class: 'q-sort', 'aria-label': 'Sort species by' },
-      ...SORTS.map(([id, label]) => el('option', { value: id, selected: state.sort === id }, id === 'season' ? `Active in ${MONTH_NAMES[nowMonth]}` : label)));
+      ...SORTS.map(([id, label]) => el('option', { value: id, selected: state.sort === id }, id === 'season' ? `Peaking in ${MONTH_NAMES[nowMonth]}` : label)));
     const sortNote = el('p', { class: 'meta in-sortnote' });
     const note = () => {
       sortNote.textContent = state.sort === 'rare' || state.sort === 'common'
@@ -564,7 +556,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
       peakCard(), search, groups, filters, sort, sortNote,
       listEl,
-      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each species page.')
+      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the season for each species: bright within 10% of its best month, dimmer at half or more. Estimated from Sydney records corrected for how many people were out looking. Photos from iNaturalist, credited on each species page.')
     ];
   }
 
@@ -637,11 +629,12 @@ export function renderIntel(root, data, ctx = {}) {
     fact({ nocturnal: 'Night', crepuscular: 'Dusk', diurnal: 'Day' }[sp.activity], sp.activity === 'diurnal' ? 'dusk group only' : 'active');
     fact(p.triggers?.rain ? 'Rain' : null, p.triggers?.rain);
     fact(TAXON[sp.taxon], sp.group === 'dusk' ? 'dusk group' : `${sp.group} group`);
-    const strength = monthStrength(p);
-    const months = strength.some((v) => v > 0)
-      ? section(p.callingRecordsByMonth ? 'Calling records by month' : 'Peak months', monthStrip(strength, { large: true, current: nowMonth }),
-        el('p', { class: 'meta' }, p.callingRecordsByMonth ? `${p.callingRecordsByMonth.region}. Raw counts from the source, not a probability.` : 'Months with the most local records.'))
-      : null;
+    const stage = stageOf(id);
+    const months = stage ? section('Best months', monthStrip(stage, nowMonth, { large: true }),
+      el('p', { class: 'meta' }, [
+        `Estimated from Sydney records, corrected for how many people were out looking${p.callingRecordsByMonth ? `, averaged with calling records (${p.callingRecordsByMonth.region})` : ''}. The scores use the same curve.`,
+        stage.borrowed ? 'Few records here, so most of it is borrowed from similar species.' : null
+      ].filter(Boolean).join(' '))) : null;
     const spots = [...(spotsFor.get(id)?.values() || [])];
     const spotList = spots.length ? el('ul', { class: 'in-spots' }, ...spots.map((s) => {
       const b = el('button', { type: 'button', class: 'linkish' }, s.name);
