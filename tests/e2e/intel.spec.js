@@ -47,6 +47,25 @@ test('lists every species with search and group filters', async ({ page }) => {
   await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Dusk');
 });
 
+test('lookalikes: side by side, open the other one, and back again', async ({ page }) => {
+  await openIntel(page);
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
+  await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
+  const card = page.locator('[data-lookalike="dwarf-crowned-snake"]');
+  await expect(card).toHaveAttribute('open', '');
+  await expect(card.locator('figure img')).toHaveCount(2);
+  await expect(card.locator('thead th').first()).toHaveText('Golden-crowned Snake');
+  await expect(card).toContainText('Pink');
+  await card.getByRole('button', { name: 'Open Southern Dwarf Crowned Snake' }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Southern Dwarf Crowned Snake');
+  // The species whose page it is always comes first.
+  await expect(page.locator('[data-lookalike="golden-crowned-snake"] thead th').first()).toHaveText('Southern Dwarf Crowned Snake');
+  await page.getByRole('button', { name: 'Back to Golden-crowned Snake' }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Golden-crowned Snake');
+  await page.getByRole('button', { name: 'Back to all species' }).click();
+  await expect(page.locator('#tab-intel [data-species-id="golden-crowned-snake"]')).toBeVisible();
+});
+
 test('tap opens the full overview, back returns to the list', async ({ page }) => {
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Red-crowned');

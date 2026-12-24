@@ -8,7 +8,7 @@ import { validate } from './validate.js';
 import { recordProblems } from './recce-core.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce', 'notable-animals', 'spot-habitat', 'water-tests', 'species-photos'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'recce', 'notable-animals', 'spot-habitat', 'water-tests', 'species-photos', 'lookalikes'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {
@@ -164,7 +164,25 @@ export function checkCrossRules(data) {
     return !message;
   });
 
-  return { data: { ...data, spots, routes, recce, 'species-photos': speciesPhotos }, issues };
+  // A lookalike pair joins two known species, each with a photo we hold for it.
+  const photoIds = new Map(speciesPhotos.map((r) => [r.id, new Set(r.photos.map((p) => p.photoId))]));
+  const pairsSeen = new Set();
+  const lookalikes = (data.lookalikes || []).filter((r) => {
+    const ids = [r.a.speciesId, r.b.speciesId];
+    const key = [...ids].sort().join(' ');
+    let message = null;
+    if (ids[0] === ids[1]) message = 'a species cannot be its own lookalike';
+    else if (pairsSeen.has(key)) message = 'the same pair is listed twice';
+    for (const s of [r.a, r.b]) {
+      if (!species.has(s.speciesId)) message = `species "${s.speciesId}" not found`;
+      else if (!photoIds.get(s.speciesId)?.has(s.photoId)) message = `photo ${s.photoId} is not one of ${s.speciesId}'s photos`;
+    }
+    pairsSeen.add(key);
+    if (message) issues.push({ dataset: 'lookalikes', id: r.id, path: '$', message });
+    return !message;
+  });
+
+  return { data: { ...data, spots, routes, recce, 'species-photos': speciesPhotos, lookalikes }, issues };
 }
 
 /**
