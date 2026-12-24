@@ -34,6 +34,17 @@ Compared with council tests (council-creek-tests): every tested creek with 5% or
 - Warriewood's swamp forest was filed as wet gully forest, which added gully species.
 - Small-eyed Snake at Blue Gum Walk had no record within 5 km: removed.
 
+## Duet's creek research, checked 24 Dec 2026
+
+Each lead was opened at its source through a page reader before use.
+
+- Ku-ring-gai's newer file (to October 2026) replaced the older readings for six creeks. McCarrs Creek read pH 6.99 on 10 September 2026, against 5.72 in March 2024, so one pH reading does not settle clean or polluted: salts, bacteria and water bugs still did.
+- Duet put the 4 May 2026 Cowan Creek reading at Timbarra Road. The file has it at the Warrimoo Track branch (site 25). Not used.
+- Warringah Council's 2014/15 creek report card (which Duet had not opened) rates Smiths and Curl Curl Creeks excellent, and Frenchs and Kierans Creeks average. It rates a stretch and does not say exactly where, so it changes no score. Manly Dam's small side creeks still take runoff by our estimate, so its cap stays.
+- Tidal limits: 17 surveyed limits (Manly Hydraulics Laboratory report MHL1286, GDA94 grid references) were laid over our creek lines. Along the live routes the change from fresh to tidal sits within about 400 m of the survey. At Bungaroo the limit is inside the zone, about 50 m from the track, so it stays marked tidal.
+- Estuary report grades (Middle Harbour, Narrabeen Lagoon, Patonga) cover whole estuaries, not the creek at a spot, so they are not shown as creek tests.
+- Nothing published was found for the creeks at Bobbin Head, Lyrebird Gully, Blue Gum Creek, Berry Creek, Mullet Creek, Twin Creeks, Scotts Creek or Jerusalem Bay. They stay unknown.
+
 ## Known gaps, not checked
 
 Street and house lighting, cats and foxes, frog disease (chytrid), track noise, how long pools hold water, canopy cover, and rock crevices smaller than the maps show. None has a per-spot source yet.
