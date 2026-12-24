@@ -220,6 +220,13 @@ Frogs need fresh water to breed: most tadpoles die at a fraction of seawater sal
 - Narrabeen: the lagoon fringe is a brackish coastal lagoon, so its Striped Marsh Frog drops to occasional.
 - Snakes and geckos keep their scores: Sydney's night snake targets (Golden-crowned, Bandy-bandy, Death Adder, Broad-headed) live on sandstone and eat lizards and blind snakes, not frogs.
 
+### Forecast sources and storm warnings (24 Dec 2026)
+
+- **Main:** Open-Meteo, one batch request for every spot, reused for 30 minutes (was 10; Open-Meteo updates about hourly). Tonight says which source and when.
+- **Backup:** MET Norway Locationforecast 2.0 (api.met.no), an independent forecast (ECMWF model), free, no key, browser requests allowed (CORS checked 24 Dec), CC BY 4.0. It has no past weather, so it refreshes the hours ahead inside the last good Open-Meteo forecast (up to 48 hours old), whose past rain and temperatures stay. One request per 5 km cell at its spots' average position, 3 decimals (terms allow 4). Without an earlier Open-Meteo forecast on the phone nothing is scored. MET Norway gives no gusts here, so gusts are sustained wind times 1.6 (judgement call, overland gust factors about 1.4 to 1.8) and Tonight says so.
+- **Great-night alert:** stays on Open-Meteo with 3 tries; it runs on GitHub with no earlier forecast to lean on, so a failed fetch is reported as not scored.
+- **Storms:** thunderstorm hours (weather code 95 or more) from 3pm to midnight at any spot are named on Tonight even outside the search window, with a link to the official BOM warnings. BOM's warnings feed is not pulled into the app: its terms allow personal use only, no supplying content to others and no automated extraction (bom.gov.au/copyright, checked 24 Dec), and this site is public.
+
 ## Standing rule: Lucas's walks are a light input (Lucas, 23 Dec 2026)
 
 Lucas: "my data will be sqeued though because im only going to go on good nights to spots i think ill find things and probably not gonna catch every species that could be there.. i wouldnt hold my data about a spot as gospel, my data again can inform some things but it does not prove or disprove a spot necessarily."

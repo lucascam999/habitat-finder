@@ -55,11 +55,21 @@ function network(seed, fail = null) {
     calls.push(url);
     await wait(Math.floor(rand() * 15));
     if (url.includes('open-meteo')) {
-      if (fail === 'forecast') throw new Error('offline');
+      if (fail === 'forecast' || fail === 'forecast-metno-up') throw new Error('offline');
       const u = new URL(url);
       const lat = u.searchParams.get('latitude').split(',');
       const lng = u.searchParams.get('longitude').split(',');
       return okJson(lat.map((a, i) => fakePlace(`${a},${lng[i]}`)));
+    }
+    if (url.includes('api.met.no')) {
+      if (fail !== 'forecast-metno-up') return { ok: false, json: async () => null };
+      // Made-up MET Norway answer: 48 calm, mild, dry hours from 7pm Sydney.
+      const timeseries = Array.from({ length: 48 }, (_, i) => ({
+        time: new Date(NOW + i * 3600000).toISOString().replace('.000', ''),
+        data: { instant: { details: { air_temperature: 21, relative_humidity: 80, wind_speed: 2, cloud_area_fraction: 50 } },
+          next_1_hours: { summary: { symbol_code: 'cloudy' }, details: { precipitation_amount: 0 } } }
+      }));
+      return okJson({ properties: { timeseries } });
     }
     if (fail === 'records') return { ok: false, json: async () => null };
     return okJson({ results: [], total_results: 0 });
@@ -127,6 +137,25 @@ test('a failed forecast scores nothing (never a perfect night); a kept snapshot 
   const soon = await load(11, { storage, now: NOW + 5 * 60000 });
   assert.equal(soon.calls.filter((u) => u.includes('open-meteo')).length, 0);
   assert.deepEqual(soon.snap, good.snap);
+});
+
+test('Open-Meteo down: MET Norway refreshes the hours ahead of the last good forecast, labelled, never without past weather', async () => {
+  const storage = memStorage();
+  const good = await load(3, { storage });
+  // Three hours later Open-Meteo fails and MET Norway answers.
+  const backup = await load(7, { storage, fail: 'forecast-metno-up', now: NOW + 3 * 3600000 });
+  assert.equal(backup.scorer.rows.size, data.spots.length, 'every spot scored');
+  const st = backup.scorer.status();
+  assert.equal(st.forecastSource, 'MET Norway');
+  assert.match(st.forecastNote, /past rain and temperatures from Open-Meteo/);
+  assert.match(st.forecastNote, /gusts estimated/);
+  assert.notDeepEqual(backup.snap, good.snap, 'tonight now follows the backup forecast');
+  const cells = new Set(backup.calls.filter((u) => u.includes('api.met.no')));
+  assert.ok(cells.size < data.spots.length * 0.75, `one request per 5 km cell (${cells.size})`);
+  for (const u of cells) assert.match(u, /lat=-?\d+\.\d{1,4}&lon=\d+\.\d{1,4}$/, 'at most 4 decimals');
+  // A phone with no earlier Open-Meteo forecast: MET Norway alone has no past rain, so nothing is scored.
+  const fresh = await load(9, { fail: 'forecast-metno-up' });
+  assert.equal(fresh.scorer.rows.size, 0);
 });
 
 test('a spot with no stored records is looked up once; a failed lookup is not scored as zero', async () => {

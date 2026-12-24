@@ -169,8 +169,12 @@ function asOfLine() {
   const st = scorer.status();
   const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
   const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
-  const text = t ? `Forecast from ${st.forecastSource} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}. Scores only change when these do.` : 'No forecast loaded.';
-  return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text);
+  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}. Scores only change when these do.` : 'No forecast loaded.';
+  const storms = scorer.stormHours();
+  const clock = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text,
+    storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}.`) : null,
+    ' ', el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
 /** Tonight as a night, before any spot: overall and per group. */
 function nightVerdict() {

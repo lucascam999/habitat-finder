@@ -126,6 +126,23 @@ export function createScorer(data, opts = {}) {
     return om ? { night: at('snakes'), dusk: at('dusk') } : null;
   }
 
+  /**
+   * Hours from 3pm to midnight tonight when any spot's forecast has a
+   * thunderstorm (weather code 95 or more), even outside the search window,
+   * so a storm before or after it is never hidden. Our forecast, not a warning.
+   */
+  function stormHours(day = date) {
+    if (!snap) return [];
+    const hours = new Set();
+    for (const om of Object.values(snap.byKey)) {
+      for (let h = 15; h < 24; h++) {
+        const i = om.hourly.time.indexOf(`${day}T${String(h).padStart(2, '0')}:00`);
+        if (i >= 0 && om.hourly.weather_code[i] >= 95) hours.add(h);
+      }
+    }
+    return [...hours].sort((a, b) => a - b);
+  }
+
   /** What is forecast tonight across these spots, in plain lines (rough weather box). */
   function roughWeather(spots, group = 'snakes') {
     const gm = groupModels.get(group);
@@ -349,7 +366,7 @@ export function createScorer(data, opts = {}) {
   }
 
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
-  const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
+  const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, roughWeather };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, roughWeather, stormHours };
 }
