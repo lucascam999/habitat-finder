@@ -6,6 +6,7 @@ import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
+import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
@@ -32,6 +33,7 @@ import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { savedMark, targetIcon, targetMark } from './marks.js';
+import { bestTimesCard } from './best-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
 
@@ -173,7 +175,7 @@ function asOfLine() {
   const storms = scorer.stormHours();
   const clock = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
   return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text,
-    storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}.`) : null,
+    storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}.`) : '',
     ' ', el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
 /** Tonight as a night, before any spot: overall and per group. */
@@ -346,6 +348,23 @@ function fitCard(data, tab, { spot, scores, groups, day, when, only = null }) {
 }
 const NIGHT_GROUPS = ['snakes', 'geckos', 'frogs'];
 
+// Best times through the evening at the top listed spot (Lucas, 24 Dec), for
+// whatever the filter chases. What he picks on it survives a redraw.
+const timesState = {};
+function timesCard({ spot, km, score }) {
+  const f = currentFilter;
+  // Dusk animals are charted around sunset: the dusk filter, a dusk species, or a spot with nothing else.
+  const dusk = f.speciesId ? Boolean(score.groups.dusk?.species.some((s) => s.speciesId === f.speciesId)) : f.time === 'dusk' || !NIGHT_GROUPS.some((g) => score.groups[g]);
+  const evening = scorer.eveningAt(spot, dusk);
+  const metric = f.speciesId || (dusk ? 'dusk' : f.group === 'all' ? 'all' : f.group);
+  const now = Math.round((Date.now() - Date.parse(localIso(scorer.date, '00:00'))) / 60000);
+  return bestTimesCard({
+    evening, place: spot.name, metric, choose: metric === 'all', siteFor: (s) => scorer.siteFor({ spot, score: s }, km),
+    name: (id) => speciesById.get(id)?.commonName ?? id, profiles: scorer.profiles, targets: starred, mark: (id) => targetMark(id, starred),
+    nowMin: now, nightUnsafe: vetoesFor(score, f.speciesId ? { speciesId: f.speciesId } : dusk ? { group: 'dusk' } : {}).length > 0, state: timesState
+  });
+}
+
 function drawTonight() {
   const root = tonightRoot;
   const data = tonightData;
@@ -439,12 +458,14 @@ function drawTonight() {
     spot: scoredRows[0].spot, scores: scoredRows.map((r) => r.score), day: scorer.date, when: f.time === 'dusk' ? 'at dusk today' : 'tonight', only: f.speciesId || null,
     groups: f.time === 'dusk' ? ['dusk'] : ['snakes', 'frogs'].includes(f.group) ? [f.group] : NIGHT_GROUPS
   }) : null;
+  let times = null;
+  try { times = scoredRows.length ? timesCard(scoredRows[0]) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
   const t = tonightSearchBox(data, root);
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
     ...(scorer ? [eveningLine()] : []),
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
-    ...(scored ? [nightVerdict(), goLegend(note)] : []),
+    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend(note)] : []),
     ...(scorer ? [asOfLine()] : []),
     ...(fit ? [fit] : []),
     el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, savedChip(), ...keepChips())),

@@ -15,7 +15,13 @@
 //    some nights are short, so this undercounts. Group floors in FLOORS are
 //    judgement calls until Lucas's walk logs calibrate them.
 
+// 5. Time of night (afterSunset): the same effort-corrected method as 2, by
+//    hours after that day's sunset instead of by the clock, so a December
+//    evening is not judged by June records. Feeds the best times chart.
+
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { sunsetUtc } from '../src/scoring/astro.js';
+import { AFTER_SUNSET_FROM, AFTER_SUNSET_HOURS } from '../src/scoring/night-clock.js';
 
 const ROOT = new URL('../', import.meta.url);
 const BOX = { nelat: -33.4, nelng: 151.4, swlat: -34.2, swlng: 150.6 };
@@ -60,15 +66,43 @@ async function monthHistogram(taxonIds) {
   return Array.from({ length: 12 }, (_, i) => d.results.month_of_year[String(i + 1)] ?? 0);
 }
 
-async function allTaxaHours() {
-  // Hourly time series in UTC since 2015, folded into Sydney local hours.
+// Hourly time series of every record in UTC since 2015.
+async function hourlyEffort() {
   const d = await get(`/v1/observations/histogram?${box}&verifiable=true&date_field=observed&interval=hour&d1=2015-01-01`);
+  return Object.entries(d.results.hour).filter(([, n]) => n);
+}
+
+/** Folded into Sydney local hours. */
+function allTaxaHours(effort) {
   const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hourCycle: 'h23' });
   const hours = new Array(24).fill(0);
-  for (const [iso, n] of Object.entries(d.results.hour)) {
-    if (n) hours[Number(fmt.format(new Date(iso)))] += n;
-  }
+  for (const [iso, n] of effort) hours[Number(fmt.format(new Date(iso)))] += n;
   return hours;
+}
+
+// Sunset in the middle of the box, by local date.
+const MID = { lat: (BOX.nelat + BOX.swlat) / 2, lng: (BOX.nelng + BOX.swlng) / 2 };
+const sunsets = new Map();
+const EVENING = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** Hours from the evening's sunset to a UTC time in ms (mornings count from the evening before). */
+function sinceSunset(ms) {
+  const date = EVENING.format(new Date(ms - 9 * 3600000)); // up to 9am belongs to the night before
+  if (!sunsets.has(date)) sunsets.set(date, sunsetUtc(date, MID.lat, MID.lng));
+  return (ms - sunsets.get(date)) / 3600000;
+}
+const nightBins = () => new Array(AFTER_SUNSET_HOURS).fill(0);
+
+/** Effort per hour after sunset: each clock hour is shared between the two bins it straddles. */
+function effortAfterSunset(effort) {
+  const bins = nightBins();
+  for (const [iso, n] of effort) {
+    const from = sinceSunset(Date.parse(iso)) - AFTER_SUNSET_FROM;
+    const i = Math.floor(from);
+    const f = from - i;
+    if (i >= 0 && i < bins.length) bins[i] += n * (1 - f);
+    if (i + 1 >= 0 && i + 1 < bins.length) bins[i + 1] += n * f;
+  }
+  return bins;
 }
 
 async function herpRecords(cache, save) {
@@ -99,6 +133,8 @@ async function herpRecords(cache, save) {
 }
 
 const smooth = (xs) => xs.map((_, i) => 0.25 * xs[(i + xs.length - 1) % xs.length] + 0.5 * xs[i] + 0.25 * xs[(i + 1) % xs.length]);
+/** Smoothing for a run of hours that does not wrap round. */
+const smoothRun = (xs) => xs.map((x, i) => 0.25 * (xs[i - 1] ?? x) + 0.5 * x + 0.25 * (xs[i + 1] ?? x));
 const norm = (xs) => {
   const m = Math.max(...xs);
   return m > 0 ? xs.map((x) => x / m) : xs.map(() => 1);
@@ -137,7 +173,7 @@ async function main() {
   const cache = cachePath && existsSync(cachePath) ? JSON.parse(readFileSync(cachePath)) : {};
   const save = () => { if (cachePath) writeFileSync(cachePath, JSON.stringify(cache)); };
   cache.allMonths ??= await monthHistogram(null);
-  cache.allHours ??= await allTaxaHours();
+  cache.effort ??= await hourlyEffort();
   cache.months ??= {};
   for (const s of species) {
     if (!cache.months[s.id]) cache.months[s.id] = await monthHistogram(s.inatTaxonId);
@@ -149,11 +185,14 @@ async function main() {
     save();
   }
 
-  const { allMonths, allHours, herps } = cache;
+  const { allMonths, herps } = cache;
+  const allHours = allTaxaHours(cache.effort);
+  const allNight = effortAfterSunset(cache.effort);
   const groupOf = (s) => (s.activity === 'diurnal' ? 'dusk' : s.group);
 
   // Per species: hour counts, present cells; per visit: herp-night sets.
   const hours = new Map(species.map((s) => [s.id, new Array(24).fill(0)]));
+  const nights = new Map(species.map((s) => [s.id, nightBins()]));
   const cells = new Map(species.map((s) => [s.id, new Set()]));
   const visits = new Map();
   const cellOf = (loc) => {
@@ -164,9 +203,11 @@ async function main() {
     const hits = species.filter((s) => r.taxa.includes(s.inatTaxonId));
     const cell = r.loc ? cellOf(r.loc) : null;
     const lp = r.time ? localParts(r.time) : null;
+    const bin = lp ? Math.floor(sinceSunset(Date.parse(r.time)) - AFTER_SUNSET_FROM) : -1;
     for (const s of hits) {
       if (cell) cells.get(s.id).add(cell);
       if (lp) hours.get(s.id)[lp.hour]++;
+      if (bin >= 0 && bin < AFTER_SUNSET_HOURS && r.time >= '2015') nights.get(s.id)[bin]++;
     }
     // Night visits (6pm to 3am) for night groups; late-afternoon visits
     // (3pm to 8pm) for the dusk group.
@@ -196,7 +237,9 @@ async function main() {
       n: m.reduce((a, b) => a + b, 0),
       nTimed: h.reduce((a, b) => a + b, 0),
       season: norm(smooth(perEffort(m, allMonths))),
-      hour: norm(smooth(perEffort(h, allHours)))
+      hour: norm(smooth(perEffort(h, allHours))),
+      nNight: nights.get(s.id).reduce((a, b) => a + b, 0),
+      night: norm(smoothRun(perEffort(nights.get(s.id), allNight)))
     });
   }
   const pooled = {};
@@ -204,11 +247,13 @@ async function main() {
     const members = species.filter((s) => groupOf(s) === g);
     const m = new Array(12).fill(0);
     const h = new Array(24).fill(0);
+    const e = nightBins();
     for (const s of members) {
       cache.months[s.id].forEach((v, i) => { m[i] += v; });
       hours.get(s.id).forEach((v, i) => { h[i] += v; });
+      nights.get(s.id).forEach((v, i) => { e[i] += v; });
     }
-    pooled[g] = { season: norm(smooth(perEffort(m, allMonths))), hour: norm(smooth(perEffort(h, allHours))) };
+    pooled[g] = { season: norm(smooth(perEffort(m, allMonths))), hour: norm(smooth(perEffort(h, allHours))), night: norm(smoothRun(perEffort(e, allNight))) };
   }
 
   const profiles = species.map((s) => {
@@ -225,6 +270,8 @@ async function main() {
     }
     season = norm(season).map((v) => Math.max(0.02, r2(v)));
     const hour = norm(r.hour.map((v, i) => wh * v + (1 - wh) * pooled[g].hour[i])).map(r2);
+    const wn = r.nNight / (r.nNight + SHRINK);
+    const afterSunset = norm(r.night.map((v, i) => wn * v + (1 - wn) * pooled[g].night[i])).map(r2);
 
     const present = cells.get(s.id);
     const kind = g === 'dusk' ? 'dusk' : 'night';
@@ -239,9 +286,10 @@ async function main() {
       id: s.id,
       season,
       hour,
+      afterSunset,
       share: r4(r.n / Math.max(1, totalHerps)),
       p2: r2(p2),
-      records: { total: r.n, timed: r.nTimed, herpNights: nightsHere.length, nightsWithSpecies: withS },
+      records: { total: r.n, timed: r.nTimed, evening: r.nNight, herpNights: nightsHere.length, nightsWithSpecies: withS },
       basis: basis.join('; '),
       updated: today
     };

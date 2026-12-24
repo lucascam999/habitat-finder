@@ -241,6 +241,23 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await expect(first.locator('.q-g').first()).toContainText('%');
   await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
+  // Best times chart: sits above the ideal weather card, and a tap reads out that time.
+  const times = page.locator('#tab-tonight [data-best-times]');
+  await expect(times.locator('[data-bt-title]')).toContainText(/Best|Much the same/);
+  expect(await times.evaluate((n) => Boolean(n.compareDocumentPosition(document.querySelector('#tab-tonight [data-forecast-fit]')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(times.locator('[data-bt-read]')).toContainText('/10');
+  const slide = times.locator('.bt-slide');
+  await expect(page.locator('#tab-tonight .as-of')).not.toContainText('null');
+  await slide.press('Home');
+  const early = await times.locator('[data-bt-read] b').first().textContent();
+  await slide.press('End');
+  await expect(times.locator('[data-bt-read] b').first()).toHaveText('12:30am');
+  expect(early).toMatch(/pm$/);
+  await times.locator('[data-bt-metric="snakes"]').click();
+  await expect(times.locator('.bt-val')).toContainText('%');
+  await expect(times.locator('[data-bt-row]').first()).toBeHidden();
+  await times.locator('[data-bt-species] > summary').click();
+  await expect(times.locator('[data-bt-row]').first()).toContainText('season');
   // The forecast against each species' ideal: closed until tapped, then sorted either way.
   const fit = page.locator('#tab-tonight [data-forecast-fit]');
   await expect(fit.locator('[data-wm]')).toBeHidden();
@@ -417,6 +434,8 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   await page.getByRole('tab', { name: 'Tonight' }).click();
   await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('over a safety limit tonight');
   await expect(page.locator('#tab-tonight [data-rough]')).toContainText('Rough weather tonight');
+  await expect(page.locator('#tab-tonight [data-bt-title]')).toContainText(/^(No safe time|Not safe)/);
+  await expect(page.locator('#tab-tonight .bt-calm')).not.toHaveCount(0);
   await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(10);
   await expect(page.locator('#tab-tonight details.q-item [data-unsafe]')).toHaveCount(10);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tonight.png` });
