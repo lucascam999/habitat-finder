@@ -7,6 +7,7 @@
 // without a network the app falls back to a coloured initial.
 
 import { photoGallery, photoUrl } from './species-photos.js';
+import { lookalikeCards } from './lookalikes.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
@@ -619,7 +620,8 @@ export function renderIntel(root, data, ctx = {}) {
   function detailView(id) {
     const sp = byId.get(id);
     const p = profiles.get(id) || {};
-    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '‹ All species');
+    const from = state.pushed && history.state?.species === id ? byId.get(history.state.from) : null;
+    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': `Back to ${from ? from.commonName : 'all species'}` }, `‹ ${from ? from.commonName : 'All species'}`);
     back.addEventListener('click', () => {
       if (state.pushed) { history.back(); return; }
       history.replaceState(null, '', location.pathname + location.search);
@@ -649,6 +651,7 @@ export function renderIntel(root, data, ctx = {}) {
     const look = (p.identification?.lookAlikes || []).length
       ? el('ul', { class: 'in-look' }, ...p.identification.lookAlikes.map((l) => el('li', {}, el('b', {}, l.name), ` ${l.howToTell}`)))
       : null;
+    const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
     const sources = el('ul', { class: 'in-sources' }, ...(p.sources || sp.sources || []).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
@@ -677,7 +680,8 @@ export function renderIntel(root, data, ctx = {}) {
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
       ...fromWalks(sp, p),
       section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
-      section('Identification', para(p.identification?.features), look ? el('div', { class: 'label in-sub' }, 'Look-alikes') : null, look),
+      section('Identification', para(p.identification?.features)),
+      pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
       section('Call', para(p.call)),
       section('Diet', para(p.diet)),
       section('Conservation', para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
@@ -758,9 +762,10 @@ export function renderIntel(root, data, ctx = {}) {
 
   function open(id) {
     const sheet = root.closest('.sheet');
-    state.listScroll = sheet?.scrollTop || 0;
+    const from = state.open; // set when a lookalike is opened from another species
+    if (!from) state.listScroll = sheet?.scrollTop || 0;
     state.open = id;
-    history.pushState({ species: id }, '', `#species=${id}`);
+    history.pushState({ species: id, from }, '', `#species=${id}`);
     state.pushed = true;
     draw({ focus: true });
   }
