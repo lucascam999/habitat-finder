@@ -7,6 +7,7 @@ export function fakeForecastBody(url) {
   const lngs = (u.searchParams.get('longitude') || '151.1').split(',');
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
   const t0 = Date.parse(`${today}T00:00:00Z`) - 10 * 86400000;
+  const utc = u.searchParams.get('timezone') === 'GMT';
   const one = (key) => {
     let h = 0;
     for (const c of key) h = (h * 31 + c.charCodeAt(0)) % 9973;
@@ -19,7 +20,7 @@ export function fakeForecastBody(url) {
       for (let hr = 0; hr < 24; hr++) time.push(`${day}T${String(hr).padStart(2, '0')}:00`);
     }
     return {
-      utc_offset_seconds: 39600,
+      utc_offset_seconds: utc ? 0 : 39600,
       hourly: {
         time,
         temperature_2m: time.map((_, i) => 16 + 8 * r(i)),
@@ -30,7 +31,7 @@ export function fakeForecastBody(url) {
         cloud_cover: time.map((_, i) => 100 * r(i + 6)),
         weather_code: time.map(() => 1)
       },
-      daily: { time: days, temperature_2m_min: days.map((_, i) => 13 + 5 * r(i + 7)), sunset: days.map((d) => `${d}T20:05`) }
+      daily: { time: days, temperature_2m_min: days.map((_, i) => 13 + 5 * r(i + 7)), sunset: days.map((d) => `${d}T${utc ? '09' : '20'}:05`) }
     };
   };
   const list = lats.map((a, i) => one(`${a},${lngs[i]}`));

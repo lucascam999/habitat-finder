@@ -154,6 +154,10 @@
 .cc-walk { fill: var(--text); stroke: var(--panel); stroke-width: 1; }
 .cc-walk.found { fill: var(--panel); stroke: var(--text); stroke-width: 1.5; }
 .cc-walk.away { fill: none; stroke: var(--text); stroke-width: 1; stroke-dasharray: 1.5 1.5; }
+/* iNaturalist finds with no walk: triangles. By day: outline only. */
+.cc-walk.find { fill: var(--panel); stroke: var(--text); stroke-width: 1.5; }
+.cc-walk.find.day { fill: none; stroke-width: 1; }
+.cc-each a { color: inherit; }
 .cc-key { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.82rem; }
 .cc-key li { display: flex; align-items: center; gap: 8px; }
 .cc-key svg { width: 26px; height: 26px; flex: none; }

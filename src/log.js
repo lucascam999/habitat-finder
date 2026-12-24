@@ -31,6 +31,8 @@ import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { repoWalksFor } from './inat-life.js';
+import { assign, assignCard, toAssign } from './inat-assign.js';
+import { placedFinds } from './inat-finds.js';
 import { cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
 import { backupOn, logsChanged } from './backup.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
@@ -83,6 +85,8 @@ function download(name, text, type) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+const latest = new WeakMap(); // the Log now showing in each place
 
 /**
  * Mount the Log tab.
@@ -600,6 +604,27 @@ export function renderLog(root, data, ctx = {}) {
     asked = true;
     refreshWalkObs(allLogs(), { store: storage, home: { lat: HOME[0], lng: HOME[1] }, force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
+  // Sightings that could be from more than one walk or spot, in one list.
+  let lastAssigned = null;
+  function assignBox() {
+    const walks = allLogs().map(placeOf);
+    const finds = placedFinds({ speciesByTaxon: byTaxon, walks, spots: data.spots.map((s) => ({ id: s.id, paths: (ctx.routeFor?.(s.id)?.options || []).map((o) => o.path) })), store: storage });
+    const rows = toAssign(finds, walks.flatMap((w) => sightingsFor(w.log).pending), { name: speciesName, spotOfWalk: (id) => getLog(id)?.spotId ?? null });
+    return assignCard(rows, {
+      when: (at) => `${longDate(nightDate(at))}, ${clockText(at)}`, spotName, last: lastAssigned,
+      walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
+      onPick: (r, pick, to) => { assign(r.ids, pick, storage); lastAssigned = { ids: r.ids, name: r.name, to }; draw(); },
+      onUndo: () => { assign(lastAssigned.ids, { undo: true }, storage); lastAssigned = null; draw(); }
+    });
+  }
+  // A new username mounts the Log again in the same place: the old one goes quiet.
+  const mounted = {};
+  latest.set(root, mounted);
+  globalThis.addEventListener?.('hf-finds', () => {
+    if (!root.isConnected || latest.get(root) !== mounted) return;
+    loadSightings(true);
+    if (view === 'home' && !active()) draw();
+  });
   // Every species listed at the spot, or found, against the weather he had.
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   function fitFor(log, spot) {
@@ -948,6 +973,7 @@ export function renderLog(root, data, ctx = {}) {
       el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         select, method, start, el('div', { class: 'lg-past-link' }, past)),
+      assignBox(),
       logs.length > 1 ? patterns : null,
       logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet. Start one at a spot, or add a past walk.'),
       el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, backedUp() ? 'Walks you log here are kept on this phone and in your private online backup. See Me, Edit.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))

@@ -212,7 +212,7 @@ test('conditions chart: past walks show only while the button is on', async ({ p
   await page.getByRole('tab', { name: 'Intel' }).click();
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
   const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
-  const button = box.getByRole('button', { name: 'Show my past walks' });
+  const button = box.getByRole('button', { name: 'Show my walks and finds' });
   await expect(box.locator('circle.cc-now')).toHaveCount(2); // chart and key
   const width = (sel) => box.locator(`.cc-grid ${sel}`).evaluate((n) => parseFloat(getComputedStyle(n).strokeWidth));
   expect(await width('.cc-best')).toBeGreaterThan(2 * await width('.cc-now'));
@@ -220,7 +220,7 @@ test('conditions chart: past walks show only while the button is on', async ({ p
   await button.click();
   await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
   await expect(box.locator('.cc-grid .cc-walk.found')).toHaveCount(1);
-  await expect(box.locator('.cc-past')).toContainText('3 walks where it is listed. Found on 1');
+  await expect(box.locator('.cc-past')).toContainText('3 walks where we expect it. Found on 1');
   const counts = await box.locator('.cc-count b').allTextContents();
   expect(counts.reduce((a, b) => a + Number(b), 0)).toBe(3);
   await box.getByText('See each walk').click();
@@ -269,5 +269,33 @@ test('ID photos: labelled views, full screen, back closes it', async ({ page }) 
   await page.getByRole('button', { name: 'Close photos' }).click();
   await expect(viewer).toHaveCount(0);
   await page.goBack();
-  await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
+  await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();});
+
+test('conditions chart: iNaturalist finds are plotted with the weather at their own time', async ({ page }) => {
+  const asked = [];
+  await page.route(/(archive-)?api\.open-meteo\.com/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()) }); });
+  const day = (n) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date(Date.now() - n * 86400000));
+  // Made-up sightings: one at night, one by day, one hidden, one with no time.
+  const ob = (id, at, extra = {}) => ({ id, observed_on: at.slice(0, 10), time_observed_at: at.length > 10 ? at : null, location: '-33.51234,151.51234', positional_accuracy: 5, obscured: false, quality_grade: 'research', taxon: { id: 1, rank: 'species', name: 'x', ancestor_ids: [1] }, ...extra });
+  const taxon = await (await page.request.get('/data/species.json')).json();
+  const own = taxon.species.find((s) => s.id === 'broad-tailed-gecko').inatTaxonId;
+  const list = [ob(1, `${day(3)}T21:30:00+11:00`), ob(2, `${day(4)}T12:10:00+11:00`), ob(3, `${day(5)}T20:30:00+11:00`, { obscured: true }), ob(4, day(6))].map((o) => ({ ...o, taxon: { ...o.taxon, id: own } }));
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: list }) }));
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'a_friend'));
+  await openIntel(page, '#species=broad-tailed-gecko');
+  await page.getByRole('button', { name: 'Show my walks and finds' }).click();
+  const past = page.locator('.cc-past');
+  await expect(past.locator('[data-finds]')).toContainText('2 more iNaturalist finds with no walk logged');
+  await expect(past.locator('[data-day-finds]')).toContainText('1 iNaturalist find by day');
+  await expect(past).toContainText('1 iNaturalist find left out: no time');
+  await expect(page.locator('.cc-grid .cc-walk.find')).toHaveCount(3);
+  await past.getByText('See each iNaturalist find').click();
+  await expect(past.locator('[data-find-id="1"]')).toContainText('9:30pm');
+  await expect(past.locator('[data-find-id="3"]')).toContainText('Position hidden');
+  // Never the sighting's own position.
+  const single = asked.filter((u) => !new URL(u).searchParams.get('latitude').includes(','));
+  expect(single.length).toBeGreaterThan(0);
+  for (const u of single) expect(['-33.510', '-33.500']).toContain(new URL(u).searchParams.get('latitude'));
+  await page.getByRole('button', { name: 'Show my walks and finds' }).click();
+  await expect(page.locator('.cc-walk')).toHaveCount(0);
 });

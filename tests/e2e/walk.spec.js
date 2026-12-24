@@ -345,3 +345,28 @@ test('two walks in one night: a sighting that fits both waits on both until he p
   await expect(page.locator('[data-find="broad-tailed-gecko"]')).toHaveCount(1);
   await expect(card).toHaveCount(0);
 });
+
+test('To assign: a sighting that fits two walks waits in one list until he picks', async ({ page }) => {
+  const date = yesterday();
+  const taxon = (await (await page.request.get('/data/species.json')).json()).species.find((s) => s.id === 'broad-tailed-gecko').inatTaxonId;
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [
+    { id: 77, observed_on: date, time_observed_at: `${date}T21:30:00+11:00`, location: '-33.7,151.1', obscured: true, quality_grade: 'research', taxon: { id: taxon, rank: 'species', name: 'x', ancestor_ids: [20978, 26036, taxon] } }] }) }));
+  await page.addInitScript(([k, d]) => {
+    localStorage.setItem('hf.inatUser.v1', 'a_friend');
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(['darri-track', 'step-track-bradley-reserve'].map((spotId) => ({ id: `${d}-${spotId}`, date: d, spotId, hours: 1, method: 'walk', found: [], targets: [], modelVersion: 'pending', source: 'test' }))));
+  }, [KEY, date]);
+  await openLog(page);
+  const card = page.locator('[data-assign-card]');
+  await expect(card).toContainText('To assign (1)');
+  await expect(card.locator('[data-to-walk]')).toHaveCount(2);
+  await card.locator(`[data-to-walk="${date}-darri-track"]`).click();
+  await expect(card).toContainText('All done');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf.inatWalkOf.v1')))).toEqual({ 77: `${date}-darri-track` });
+  await card.locator('[data-assign-undo]').click();
+  await expect(card).toContainText('To assign (1)');
+  await card.locator('[data-to-none]').click();
+  await page.reload();
+  await openLog(page);
+  await expect(page.locator('#tab-log h2').first()).toBeVisible();
+  await expect(page.locator('[data-assign-card]')).toHaveCount(0);
+});

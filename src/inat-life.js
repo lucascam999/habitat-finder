@@ -1,14 +1,17 @@
 // Life list entries from the phone owner's public iNaturalist observations
-// (reptiles and amphibians only). Only taxon and date are kept: never the
-// observation's place, so nothing precise is stored or shown.
+// (reptiles and amphibians only). The life list keeps only taxon and date. The
+// time and public position go in a second list (inat-finds.js works out the
+// weather and spot from it), which stays on this phone and is never shown as
+// a place.
 //
 // Each phone keeps its own iNaturalist username (Intel > Personalise), so a
 // friend who opens the app gets their own life list, not Lucas's.
 
 export const OWNER_INAT_USER = 'lucascameron'; // Lucas's iNaturalist username (given 19 Dec 2026)
 const KEY = 'hf.inatLife.v1';
+const FINDS_KEY = 'hf.inatFinds.v1';
 const USER_KEY = 'hf.inatUser.v1';
-const MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const LOGIN_RE = /^[A-Za-z0-9_-]{1,40}$/;
 
 /** Tidy what someone typed: trims spaces, a leading @ and a pasted profile link. */
@@ -43,6 +46,8 @@ export function setInatUser(login, store = globalThis.localStorage) {
   try {
     store?.setItem(USER_KEY, login || '');
     store?.removeItem(KEY);
+    store?.removeItem(FINDS_KEY);
+    store?.removeItem('hf.findWeather.v1');
   } catch { /* no storage */ }
 }
 
@@ -105,6 +110,24 @@ export function cachedInatLife(store = globalThis.localStorage) {
   } catch { return null; }
 }
 
+/** The parts of an observation needed to work out its weather and spot. Captive animals are left out. */
+function slimFind(o) {
+  const t = o.taxon;
+  if (!t || o.captive) return null;
+  const [lat, lng] = o.location ? o.location.split(',').map(Number) : [];
+  const ok = Number.isFinite(lat) && Number.isFinite(lng);
+  return { id: o.id, on: o.observed_on, at: o.time_observed_at || null, lat: ok ? lat : null, lng: ok ? lng : null, acc: (o.obscured ? null : o.positional_accuracy) ?? null, hidden: Boolean(o.obscured), taxon: { id: t.id, up: t.ancestor_ids || [] } };
+}
+
+/** This phone's user's sightings with times and positions, or an empty list. */
+export function cachedFindObs(store = globalThis.localStorage) {
+  try {
+    const c = JSON.parse(store?.getItem(FINDS_KEY) || 'null');
+    return c && c.user?.toLowerCase() === getInatUser(store).toLowerCase() && Array.isArray(c.obs) ? c.obs : [];
+  } catch { return []; }
+}
+const hasFinds = (store) => { try { return Boolean(store?.getItem(FINDS_KEY)); } catch { return true; } };
+
 /**
  * Fetch the user's herp observations (up to 1000) unless the cache is fresh.
  * Resolves to the cache object { fetchedAt, observations } or null offline.
@@ -113,8 +136,9 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
   const user = getInatUser(store);
   if (!user) return null;
   const cached = cachedInatLife(store);
-  if (!force && cached && Date.now() - cached.fetchedAt < MAX_AGE_MS) return cached;
+  if (!force && cached && hasFinds(store) && Date.now() - cached.fetchedAt < MAX_AGE_MS) return cached;
   const keep = [];
+  const finds = [];
   try {
     for (let page = 1; page <= 5; page++) {
       const res = await fetcher(`https://api.inaturalist.org/v1/observations?user_login=${encodeURIComponent(user)}&iconic_taxa=Reptilia,Amphibia&per_page=200&page=${page}&order_by=observed_on&order=asc&verifiable=any`);
@@ -123,6 +147,8 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
       const results = body?.results || [];
       for (const o of results) {
         const t = o.taxon;
+        const f = slimFind(o);
+        if (f) finds.push(f);
         if (t) keep.push({ observed_on: o.observed_on, taxon: { id: t.id, rank: t.rank, name: t.name, preferred_common_name: t.preferred_common_name, ancestor_ids: t.ancestor_ids, min_species_taxon_id: t.min_species_taxon_id } });
       }
       if (results.length < 200) break;
@@ -133,6 +159,7 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
   if (getInatUser(store) !== user) return null; // username changed while loading
   const out = { fetchedAt: Date.now(), user, observations: keep };
   try { store?.setItem(KEY, JSON.stringify(out)); } catch { /* storage full: use in memory */ }
+  try { store?.setItem(FINDS_KEY, JSON.stringify({ user, obs: finds })); } catch { /* full: no weather for finds */ }
   return out;
 }
 
