@@ -149,6 +149,8 @@ export function markStop(root, n, scroll = false) {
     li.classList.toggle('hot', on);
     if (on) hit = li;
   }
+  const box = hit?.closest('details');
+  if (box && !box.open) box.open = true;
   if (hit && scroll) hit.scrollIntoView({ block: 'center', behavior: 'smooth' });
   return hit;
 }
@@ -494,7 +496,7 @@ export function renderSpotDetail(root, ctx) {
     const bar = el('div', { class: 'sd-mix' });
     for (const m of mix) bar.append(el('i', { style: `width: ${m.pct}%; background: var(--zone-${m.zone})` }));
     parts.push(
-      el('div', { class: 'card' },
+      el('div', { class: 'card sd-section', 'data-section': 'climb' },
         el('div', { class: 'label' }, o.return === 'same-way' ? 'Climb profile, there and back' : 'Climb profile'),
         profileSvg(o, ROUTE_COLOURS[o.pick]),
         el('div', { class: 'label sd-gap' }, 'Habitat along this route'),
@@ -520,7 +522,7 @@ export function renderSpotDetail(root, ctx) {
         li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         list.append(li);
       }
-      parts.push(el('div', { class: 'card' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.`), list));
+      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Creek stops come from mapped watercourses, rock stops from steep ground on the 2 m contours. Check on the night.`), list));
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },
@@ -532,7 +534,7 @@ export function renderSpotDetail(root, ctx) {
   // How to herp it: the spot's own sourced steps.
   const how = el('ol', { class: 'sd-how' });
   for (const step of spot.howTo) how.append(el('li', {}, step));
-  parts.push(el('details', { class: 'card sd-section', open: '' }, el('summary', { class: 'label' }, 'How to herp it'), how));
+  parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'How to herp it'), how));
 
   // Most likely tonight: every potential species with its chance.
   if (scoreView?.allSpecies?.length) {
@@ -583,16 +585,16 @@ export function renderSpotDetail(root, ctx) {
 
   // Rock underfoot along the chosen route (or at the spot), from NSW Seamless
   // Geology, with what the research says each rock means for herps.
+  const rockBody = el('div', {}, el('div', { class: 'meta' }, 'Loading the rock map...'));
   const rockBox = el('div', { class: 'card sd-section sd-rock', 'data-rock': 'loading' },
-    el('div', { class: 'label' }, 'Rock underfoot'),
-    el('div', { class: 'meta' }, 'Loading the rock map...'));
+    el('div', { class: 'label' }, 'Rock underfoot'), rockBody);
   parts.push(rockBox);
   const points = o?.path?.length ? o.path : [[spot.location.lat, spot.location.lng]];
   loadRock().then((fc) => {
     const mix = rockMix(fc, points);
-    rockBox.dataset.rock = mix.length ? 'ready' : 'none';
+    (rockBox.fold || rockBox).dataset.rock = mix.length ? 'ready' : 'none';
     if (!mix.length) {
-      rockBox.lastChild.textContent = 'No rock type mapped here.';
+      rockBody.textContent = 'No rock type mapped here.';
       return;
     }
     const rows = mix.map((m) => {
@@ -606,7 +608,7 @@ export function renderSpotDetail(root, ctx) {
         el('div', { class: 'meta' }, r?.ground || ''),
         notes.length ? el('ul', { class: 'sd-rock-notes' }, ...notes) : el('div', { class: 'meta' }, 'No herp research found tied to this rock type yet.'));
     });
-    rockBox.replaceChildren(el('div', { class: 'label' }, 'Rock underfoot'),
+    rockBody.replaceChildren(
       el('div', { class: 'meta' }, points.length > 1 ? 'Share of the route on each rock type. Potential, never a guarantee.' : 'Rock at the spot. Potential, never a guarantee.'),
       el('div', { class: 'sd-zones' }, ...rows));
   });
@@ -622,8 +624,8 @@ export function renderSpotDetail(root, ctx) {
     : 'No closing hours listed.';
   const hazards = el('ul', { class: 'sd-hazards' });
   for (const h of spot.hazards) hazards.append(el('li', {}, h));
-  parts.push(el('details', { class: 'card sd-section' },
-    el('summary', { class: 'label' }, 'Access, parking and hazards'),
+  parts.push(el('div', { class: 'card sd-section' },
+    el('div', { class: 'label' }, 'Access, parking and hazards'),
     el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}. ${hours}`),
     el('div', { class: 'meta' }, `Park: ${spot.parking.name}. ${spot.parking.note ?? ''}`),
     access?.parking?.rule ? el('div', { class: 'meta' }, access.parking.rule) : null,
@@ -641,5 +643,45 @@ export function renderSpotDetail(root, ctx) {
     parts.push(el('div', { class: 'meta sd-sources' }, 'Route data: ',
       ...route.sources.flatMap((s, i) => [i ? '; ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
   }
-  root.replaceChildren(...parts);
+  root.replaceChildren(...foldSections(parts, spot.id));
+}
+
+// Folded sections (Lucas, 24 Dec): every information card on a spot page is a
+// heading that drops down, all closed when a spot opens, with one switch to open
+// or close them all. What is open stays open while you switch routes on the same spot.
+const openSections = { spot: null, names: new Set() };
+
+/** Turn each `.card.sd-section` (a label then its content) into a closed dropdown. */
+export function foldSections(parts, spotId) {
+  if (openSections.spot !== spotId) { openSections.spot = spotId; openSections.names = new Set(); }
+  const allBtn = el('button', { type: 'button', class: 'sd-open-all', 'data-open-all': '' });
+  const folded = [];
+  const boxes = [];
+  const syncAll = () => {
+    const all = boxes.length > 0 && boxes.every((b) => b.open);
+    allBtn.textContent = all ? 'Close all sections' : 'Open all sections';
+    allBtn.setAttribute('aria-pressed', String(all));
+  };
+  for (const part of parts) {
+    if (!(part instanceof Element) || !part.matches('.card.sd-section') || !part.firstElementChild?.matches('.label')) { folded.push(part); continue; }
+    const name = part.firstElementChild.textContent;
+    const box = el('details', { class: part.className, 'data-fold': name });
+    for (const a of part.attributes) if (a.name !== 'class') box.setAttribute(a.name, a.value);
+    if (openSections.names.has(name)) box.open = true;
+    box.append(el('summary', { class: 'label' }, name), el('div', { class: 'sd-body' }, ...[...part.childNodes].slice(1)));
+    box.addEventListener('toggle', () => {
+      if (box.open) openSections.names.add(name); else openSections.names.delete(name);
+      syncAll();
+    });
+    part.fold = box; // later updates (the rock map loads after) reach the dropdown
+    if (!boxes.length) folded.push(allBtn);
+    boxes.push(box);
+    folded.push(box);
+  }
+  allBtn.addEventListener('click', () => {
+    const open = !boxes.every((b) => b.open);
+    for (const b of boxes) b.open = open; // each toggle event updates the label
+  });
+  syncAll();
+  return folded;
 }
