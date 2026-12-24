@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
-  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com|server\.arcgisonline/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com|server\.arcgisonline/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/portal\.spatial\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   // These tests are Lucas's phone: his iNat username, so his walks from the data show.

@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
-  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   // These tests are Lucas's phone: his iNat username, so his walks from the data show.
   await page.addInitScript(() => {
@@ -249,6 +249,27 @@ test('conditions chart: a failed weather lookup says so and leaves the walk out'
   await expect(page.locator('.cc-past')).toContainText('Could not look up the weather for 1 walk');
   await expect(page.locator('.cc-grid .cc-walk')).toHaveCount(0);
 });
+
+test('ID photos: labelled views, full screen, back closes it', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('#tab-intel [data-species-id="bandy-bandy"]').click();
+  const strip = page.locator('#tab-intel .ph-thumb');
+  expect(await strip.count()).toBeGreaterThanOrEqual(3);
+  await strip.filter({ hasText: 'Head' }).click();
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Head.*Photo: .+, CC.*via iNaturalist/);
+  await page.locator('#tab-intel .ph-open').click();
+  const viewer = page.getByRole('dialog', { name: 'Bandy-bandy photos' });
+  await expect(viewer).toContainText('2 of');
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer).toContainText('3 of');
+  await page.goBack();
+  await expect(viewer).toHaveCount(0);
+  await expect(page.locator('#tab-intel h2')).toHaveText('Bandy-bandy');
+  await page.locator('#tab-intel .ph-open').click();
+  await page.getByRole('button', { name: 'Close photos' }).click();
+  await expect(viewer).toHaveCount(0);
+  await page.goBack();
+  await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();});
 
 test('conditions chart: iNaturalist finds are plotted with the weather at their own time', async ({ page }) => {
   const asked = [];

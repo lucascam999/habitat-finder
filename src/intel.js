@@ -6,6 +6,7 @@
 // tap. Photos come from iNaturalist with their licence and observer shown;
 // without a network the app falls back to a coloured initial.
 
+import { photoGallery, photoUrl } from './species-photos.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
@@ -292,26 +293,6 @@ function monthStrip(strength, { large = false, current = null } = {}) {
   return strip;
 }
 
-// iNaturalist photos, fetched in batches of up to 30 taxa per request.
-const photoCache = new Map(); // taxon id -> photo or null
-async function loadPhotos(ids, fetcher = fetch) {
-  const todo = ids.filter((id) => id && !photoCache.has(id));
-  for (let i = 0; i < todo.length; i += 30) {
-    const batch = todo.slice(i, i + 30);
-    batch.forEach((id) => photoCache.set(id, null));
-    try {
-      const res = await fetcher(`https://api.inaturalist.org/v1/taxa?id=${batch.join(',')}&per_page=30`);
-      const body = res.ok ? await res.json() : null;
-      for (const t of body?.results || []) {
-        const p = t.default_photo;
-        if (p?.square_url) photoCache.set(t.id, { square: p.square_url, medium: p.medium_url || p.square_url, attribution: p.attribution || 'iNaturalist' });
-      }
-    } catch {
-      // Offline or blocked: the coloured initial stays.
-    }
-  }
-}
-
 // Offline or blocked photo: fall back to the coloured initial.
 function thumbImg(src, letter) {
   const img = el('img', { src, alt: '', loading: 'lazy', decoding: 'async' });
@@ -319,10 +300,9 @@ function thumbImg(src, letter) {
   return img;
 }
 
-function thumb(sp) {
-  const photo = photoCache.get(sp.inatTaxonId);
-  const box = el('span', { class: `in-thumb g-${sp.group}`, 'aria-hidden': 'true', 'data-taxon': sp.inatTaxonId || '' });
-  if (photo) box.append(thumbImg(photo.square, sp.commonName[0]));
+function thumb(sp, photo) {
+  const box = el('span', { class: `in-thumb g-${sp.group}`, 'aria-hidden': 'true' });
+  if (photo) box.append(thumbImg(photoUrl(photo, 'square'), sp.commonName[0]));
   else box.textContent = sp.commonName[0];
   return box;
 }
@@ -335,6 +315,7 @@ function thumb(sp) {
  */
 export function renderIntel(root, data, ctx = {}) {
   const profiles = new Map((data['species-profiles'] || []).map((p) => [p.id, p]));
+  const photosFor = new Map((data['species-photos'] || []).map((r) => [r.id, r.photos]));
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   // Escaped or released pets are hidden (Lucas, 19 Dec): no wild population here.
   const all = data.species.filter((sp) => !sp.escapee).sort((a, b) => a.commonName.localeCompare(b.commonName));
@@ -348,7 +329,6 @@ export function renderIntel(root, data, ctx = {}) {
     }
   }
   const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set() };
-  let photosAsked = false;
   const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
 
   // Targets are shared with the map's target picker through ctx when mounted
@@ -442,7 +422,7 @@ export function renderIntel(root, data, ctx = {}) {
     if (notTarget) tags.push('not a target');
     const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, sp.threatened ? 'threatened' : null].filter(Boolean);
     const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${status.length ? `, ${status.join(', ')}` : ''}. Open overview.` },
-      thumb(sp),
+      thumb(sp, photosFor.get(sp.id)?.[0]),
       el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' },
           el('span', { class: 'name' }, targetMark(sp.id, [...targets]), sp.commonName),
@@ -481,15 +461,6 @@ export function renderIntel(root, data, ctx = {}) {
       empty.append(' ', clear);
     }
     listEl.replaceChildren(...(shown.length ? rows : [empty]));
-    if (!photosAsked) {
-      photosAsked = true;
-      loadPhotos(all.map((s) => s.inatTaxonId)).then(() => {
-        root.querySelectorAll('.in-thumb[data-taxon]').forEach((t) => {
-          const photo = photoCache.get(Number(t.dataset.taxon));
-          if (photo && !t.querySelector('img')) { const letter = t.textContent; t.textContent = ''; t.append(thumbImg(photo.square, letter)); }
-        });
-      });
-    }
   }
 
   function listView() {
@@ -547,7 +518,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
       search, groups, filters, sort, sortNote,
       listEl,
-      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each overview.')
+      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the months each species is most often recorded, from the sources in its overview. Photos from iNaturalist, credited on each species page.')
     ];
   }
 
@@ -603,7 +574,6 @@ export function renderIntel(root, data, ctx = {}) {
   function detailView(id) {
     const sp = byId.get(id);
     const p = profiles.get(id) || {};
-    const photo = photoCache.get(sp.inatTaxonId);
     const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '‹ All species');
     back.addEventListener('click', () => {
       if (state.pushed) { history.back(); return; }
@@ -611,8 +581,8 @@ export function renderIntel(root, data, ctx = {}) {
       state.open = null;
       draw({ focus: true });
     });
-    const hero = photo
-      ? el('figure', { class: 'in-hero' }, el('img', { src: photo.medium, alt: `${sp.commonName}`, decoding: 'async' }), el('figcaption', {}, `Photo: ${photo.attribution}, via iNaturalist`))
+    const hero = photosFor.has(id)
+      ? photoGallery(sp, photosFor.get(id))
       : el('div', { class: `in-hero none g-${sp.group}`, 'aria-hidden': 'true' }, el('span', {}, sp.commonName[0]));
     const facts = el('div', { class: 'in-facts' });
     const fact = (value, label) => value && facts.append(el('div', {}, el('b', {}, value), el('span', {}, label)));
@@ -706,7 +676,7 @@ export function renderIntel(root, data, ctx = {}) {
         return el('li', {}, el('a', { class: 'in-row', href: `https://www.inaturalist.org/taxa/${l.taxonId}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
           el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, name[0]), body));
       }
-      const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp), body);
+      const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp, photosFor.get(sp.id)?.[0]), body);
       b.addEventListener('click', () => open(id));
       return el('li', {}, b);
     }));
@@ -747,7 +717,6 @@ export function renderIntel(root, data, ctx = {}) {
     state.open = id;
     history.pushState({ species: id }, '', `#species=${id}`);
     state.pushed = true;
-    loadPhotos([byId.get(id)?.inatTaxonId]).then(() => { if (state.open === id) draw(); });
     draw({ focus: true });
   }
 

@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
-  await page.route(/tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   testInfo.errors_ = errors;
 });
