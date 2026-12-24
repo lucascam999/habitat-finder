@@ -45,37 +45,41 @@ const altFor = (photo, sp) => `${sp.commonName}: ${VIEW[photo.view].toLowerCase(
 
 const shownIndex = new Map(); // species id -> photo last picked, so a redraw keeps it
 
-/** Main photo with a labelled strip of the other views. Tap the main photo for full screen. */
+/** Swipe between views, dots underneath (Lucas picked this, 24 Dec). Tap for full screen. */
 export function photoGallery(sp, photos) {
   let index = Math.min(shownIndex.get(sp.id) || 0, photos.length - 1);
-  const img = el('img', { decoding: 'async' });
   const caption = el('span', { class: 'ph-credit' });
   const label = el('b', {});
-  const open = el('button', { type: 'button', class: 'ph-open' }, img);
-  const figure = el('figure', { class: 'in-hero' }, open, el('figcaption', {}, label, caption));
-  img.addEventListener('error', () => figure.classList.add('failed'));
-  img.addEventListener('load', () => figure.classList.remove('failed'));
-  const strip = el('div', { class: 'ph-strip', role: 'group', 'aria-label': 'Photo views' }, ...photos.map((p, i) => {
-    const thumb = el('img', { src: photoUrl(p, 'small'), alt: '', decoding: 'async' });
-    thumb.addEventListener('error', () => thumb.remove());
-    const b = el('button', { type: 'button', class: 'ph-thumb' }, el('span', { class: 'ph-pic' }, thumb), el('span', { class: 'ph-label' }, VIEW[p.view]));
-    b.addEventListener('click', () => show(i));
+  const track = el('div', { class: 'ph-track' }, ...photos.map((p, i) => {
+    const img = el('img', { src: photoUrl(p, 'medium'), alt: altFor(p, sp), decoding: 'async', loading: i === index ? 'eager' : 'lazy' });
+    const open = el('button', { type: 'button', class: 'ph-open', 'aria-label': `${altFor(p, sp)}. Open full screen` }, img);
+    img.addEventListener('error', () => open.classList.add('failed'));
+    open.addEventListener('click', () => openViewer(sp, photos, i, (n) => go(n, 'instant')));
+    return open;
+  }));
+  const dots = el('div', { class: 'ph-dots', role: 'group', 'aria-label': 'Photo views' }, ...photos.map((p, i) => {
+    const b = el('button', { type: 'button', class: 'ph-dot', 'aria-label': `${VIEW[p.view]}, photo ${i + 1} of ${photos.length}` });
+    b.addEventListener('click', () => go(i));
     return b;
   }));
-  function show(i) {
+  const go = (i, behavior = 'smooth') => track.scrollTo({ left: i * track.clientWidth, behavior });
+  function mark(i) {
     index = i;
     shownIndex.set(sp.id, i);
     const p = photos[i];
-    img.src = photoUrl(p, 'medium');
-    img.alt = altFor(p, sp);
-    open.setAttribute('aria-label', `${altFor(p, sp)}. Open full screen`);
     label.textContent = VIEW[p.view];
     caption.textContent = `Photo: ${p.by}, ${LICENCE[p.licence][0]}, via iNaturalist`;
-    [...strip.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    [...dots.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
   }
-  open.addEventListener('click', () => openViewer(sp, photos, index, show));
-  show(index);
-  return el('div', { class: 'ph' }, figure, strip);
+  track.addEventListener('scroll', () => {
+    if (!track.clientWidth) return;
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== index && photos[i]) mark(i);
+  });
+  mark(index);
+  // A redraw keeps the photo he was on; the track has no width until it is on the page.
+  if (index) { const at = index; requestAnimationFrame(() => go(at, 'instant')); }
+  return el('div', { class: 'ph' }, el('figure', { class: 'in-hero' }, track, el('figcaption', {}, label, caption)), dots);
 }
 
 /** Full screen, uncropped, swipe between views. The phone's back button closes it. */
