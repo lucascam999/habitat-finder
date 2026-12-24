@@ -38,6 +38,17 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await expect(detail.locator('.sd-chips button')).toHaveCount(2);
   await expect(detail.locator('[data-route="main"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(detail.locator('.sd-stats')).toContainText('2 km');
+  // Sections open closed; one switch opens them all (Lucas, 24 Dec).
+  const folds = detail.locator('details[data-fold]');
+  expect(await folds.count()).toBeGreaterThan(3);
+  await expect(detail.locator('details[data-fold][open]')).toHaveCount(0);
+  await expect(detail.locator('.sd-stops li').first()).toBeHidden();
+  await detail.locator('details[data-fold="Stops along this route"] > summary').click();
+  await expect(detail.locator('.sd-stops li').first()).toBeVisible();
+  await expect(detail.locator('details[data-fold][open]')).toHaveCount(1);
+  await detail.locator('[data-open-all]').click();
+  await expect(detail.locator('details[data-fold]:not([open])')).toHaveCount(0);
+  await expect(detail.locator('[data-open-all]')).toHaveText('Close all sections');
   await expect(detail.locator('.sd-stops li')).toHaveCount(1);
   await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
   await expect(page.locator('#map .hf-route')).toHaveCount(2);
@@ -55,6 +66,10 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await detail.locator('[data-route="short"]').click();
   await expect(detail.locator('[data-route="short"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(detail.locator('.sd-stats')).toContainText('0.8 km');
+  // Open sections stay open when the route changes.
+  await expect(detail.locator('details[data-fold]:not([open])')).toHaveCount(0);
+  await detail.locator('[data-open-all]').click();
+  await expect(detail.locator('details[data-fold][open]')).toHaveCount(0);
   await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'short');
   await expect(detail.locator('[data-directions]')).toHaveAttribute('href', /google\.com\/maps\/dir\/\?api=1&destination=-33\.7,151\.1/);
 
@@ -69,6 +84,7 @@ test('spot detail: a spot with no route says so and still shows species and acce
   const detail = page.locator('#tab-spot');
   await expect(detail).toBeVisible();
   await expect(detail.locator('[data-no-route]')).toContainText('No mapped route yet');
+  await detail.locator('[data-open-all]').click();
   // Park with closing hours: red warning first thing on the page.
   await expect(detail.locator('.gate-warn[data-gate="whole-park"][data-level="warn"]')).toContainText('Whole park closed');
   await expect(detail.locator('.sd-zone').first()).toBeVisible();
@@ -84,6 +100,7 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   // Herping route, short, main, long and the flatter one nearby.
   await expect(detail.locator('.sd-chips button')).toHaveCount(5);
   await expect(detail.locator('[data-route="creek"]')).toHaveAttribute('aria-pressed', 'true');
+  await detail.locator('[data-open-all]').click();
   // Every stop has a kind, and creek and rock stops say what to look for.
   const stops = detail.locator('.sd-stops li');
   expect(await stops.count()).toBeGreaterThan(2);
@@ -214,6 +231,7 @@ test('share a night: with no share sheet, a preview to copy or save', async ({ p
 test('spot detail: live sightings feed, night species first, tap for records', async ({ page }) => {
   await ready(page, '?data=tests/fixtures/good');
   await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  await page.locator('#tab-spot [data-open-all]').click();
   const card = page.locator('#tab-spot [data-sightings]');
   await expect(card).toBeVisible();
   await expect(card).toContainText('4 records within 2 km in 90 days, 2 this week. Refreshed 2026-12-20.');
