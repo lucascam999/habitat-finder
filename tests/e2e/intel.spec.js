@@ -250,14 +250,14 @@ test('conditions chart: a failed weather lookup says so and leaves the walk out'
   await expect(page.locator('.cc-grid .cc-walk')).toHaveCount(0);
 });
 
-test('ID photos: labelled views, full screen, back closes it', async ({ page }) => {
+test('ID photos: swipe between views, full screen, back closes it', async ({ page }) => {
   await openIntel(page);
   await page.locator('#tab-intel [data-species-id="bandy-bandy"]').click();
-  const strip = page.locator('#tab-intel .ph-thumb');
+  const strip = page.locator('#tab-intel .ph-dot');
   expect(await strip.count()).toBeGreaterThanOrEqual(3);
-  await strip.filter({ hasText: 'Head' }).click();
+  await page.getByRole('button', { name: /^Head, photo 2 of/ }).click();
   await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Head.*Photo: .+, CC.*via iNaturalist/);
-  await page.locator('#tab-intel .ph-open').click();
+  await page.locator('#tab-intel .ph-open').nth(1).click();
   const viewer = page.getByRole('dialog', { name: 'Bandy-bandy photos' });
   await expect(viewer).toContainText('2 of');
   await page.keyboard.press('ArrowRight');
@@ -265,7 +265,11 @@ test('ID photos: labelled views, full screen, back closes it', async ({ page }) 
   await page.goBack();
   await expect(viewer).toHaveCount(0);
   await expect(page.locator('#tab-intel h2')).toHaveText('Bandy-bandy');
-  await page.locator('#tab-intel .ph-open').click();
+  // The page follows to the photo he was on.
+  await expect(page.locator('#tab-intel .ph-dot').nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#tab-intel .ph-track').evaluate((t) => t.scrollTo({ left: 0, behavior: 'instant' }));
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText('Whole animal');
+  await page.locator('#tab-intel .ph-open').first().click();
   await page.getByRole('button', { name: 'Close photos' }).click();
   await expect(viewer).toHaveCount(0);
   await page.goBack();
