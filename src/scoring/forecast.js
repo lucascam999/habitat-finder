@@ -10,11 +10,14 @@
 // weather is never treated as a good night.
 
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
+import { METNO, cellKey, metnoUrl, mergeMetno } from './metno.js';
 
 export const GRID = 0.001;
 // Open-Meteo updates its models about hourly, so a load within 30 minutes
 // reuses the kept forecast (fewer requests against the daily limit).
 export const MAX_AGE_MIN = 30;
+/** An Open-Meteo forecast up to this old can carry a MET Norway refresh. */
+export const BACKUP_BASE_H = 48;
 /** Where the forecast came from, shown in the app. */
 export const SOURCE = { name: 'Open-Meteo', url: 'https://open-meteo.com/' };
 const KEY = 'hf.forecast.v2';
@@ -76,7 +79,51 @@ export async function getSnapshot({ places, fetcher = fetch, storage = globalThi
     }
   } catch { /* fall back below */ }
   if (fresh) { writeStore(storage, fresh); return { ...fresh, stale: false }; }
+  // Open-Meteo failed. Backup: MET Norway refreshes the hours ahead inside the
+  // last good Open-Meteo forecast (it has no past weather of its own).
+  const base = kept?.base ?? kept;
+  if (covers(base) && now() - Date.parse(base.asOf) < BACKUP_BASE_H * 3600000) {
+    const backup = await metnoSnapshot(base, need, fetcher, now, timezone);
+    if (backup) { writeStore(storage, backup); return { ...backup, stale: false }; }
+  }
   // Refresh failed: the last good snapshot, if it covers these places and is from the last 12 hours.
   if (covers(kept) && now() - Date.parse(kept.asOf) < 12 * 3600000) return { ...kept, stale: true };
   return null;
+}
+
+/**
+ * MET Norway backup: one request per 0.05 degree cell (at the cell's spots), each merged into the
+ * Open-Meteo forecast of the grid points inside it. Null if any cell fails,
+ * so a spot is never scored on part of a forecast.
+ */
+async function metnoSnapshot(base, need, fetcher, now, timezone) {
+  const cells = new Map();
+  for (const k of need) {
+    const [lat, lng] = k.split(',').map(Number);
+    const c = cellKey(lat, lng);
+    (cells.get(c) ?? cells.set(c, []).get(c)).push(k);
+  }
+  const byKey = {};
+  let estimatedGusts = false;
+  for (const [c, keys] of cells) {
+    let body = null;
+    try {
+      const res = await fetcher(metnoUrl(keys.map((k) => { const [lat, lng] = k.split(',').map(Number); return { lat, lng }; })));
+      if (res.ok) body = await res.json();
+    } catch { /* fall through */ }
+    if (!body) return null;
+    for (const k of keys) {
+      const m = mergeMetno(base.byKey[k], body, timezone);
+      if (!m.hours) return null;
+      estimatedGusts ||= m.estimatedGusts;
+      byKey[k] = m.om;
+    }
+  }
+  return {
+    asOf: new Date(now()).toISOString(),
+    source: METNO.name,
+    note: `hours ahead from ${METNO.name} (CC BY 4.0); past rain and temperatures from Open-Meteo as of ${base.asOf}${estimatedGusts ? '; gusts estimated from wind' : ''}`,
+    base: { asOf: base.asOf, source: base.source, byKey: base.byKey },
+    byKey
+  };
 }
