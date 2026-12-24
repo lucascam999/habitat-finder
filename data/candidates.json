@@ -1583,56 +1583,6 @@
       "method": "walk"
     },
     {
-      "id": "auto-lane-cove-valley-walk-gloucester-avenue",
-      "name": "Lane Cove Valley Walk from Gloucester Avenue",
-      "tier": "unverified",
-      "location": {
-        "lat": -33.761,
-        "lng": 151.117,
-        "precision": "area"
-      },
-      "distanceKm": 4.7,
-      "tenure": {
-        "kind": "public-bushland",
-        "source": {
-          "url": "https://github.com/lucascam999/habitat-finder/blob/main/data/habitat/bushland.json",
-          "title": "Mapped public bushland (data/habitat/bushland.json)",
-          "checked": "2026-12-22"
-        }
-      },
-      "hoursNote": "Lane Cove National Park closes at 19:00 in daylight saving (18:00 otherwise). NPWS treats entering after close as an offence.",
-      "sightings": {
-        "radiusKm": 1,
-        "allTime": 716,
-        "last90Days": 67,
-        "source": {
-          "url": "https://www.inaturalist.org/observations?lat=-33.761&lng=151.117&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-          "title": "iNaturalist: research-grade herp records within 1 km",
-          "checked": "2026-12-22"
-        }
-      },
-      "score": 9.3,
-      "habitatMix": {
-        "wet-forest-gully": 86,
-        "woodland-ridge": 11,
-        "none": 3
-      },
-      "checks": [
-        "Walk in the NSW road network (path), 16.0 km",
-        "On mapped public bushland",
-        "Starts within 120 m of a public road (Gloucester Avenue)",
-        "Habitat along the track: wet-forest-gully 86%, woodland-ridge 11%, none 3%",
-        "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-      ],
-      "origin": {
-        "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-        "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-        "checked": "2026-12-22"
-      },
-      "checked": "2026-12-22",
-      "method": "walk"
-    },
-    {
       "id": "auto-koolewong-track-west-head-road",
       "name": "Koolewong Track from West Head Road",
       "tier": "unverified",
