@@ -3,8 +3,8 @@
 // where people look as much as what lives there (project rule: record density
 // is observer bias, not abundance). So a spot's species list and presence lean
 // on how often each species turns up near well-surveyed spots with the same
-// habitat, and a spot's own blank only counts against a species in proportion
-// to the search effort behind it (the no-record update in model.js presence()).
+// habitat, across the whole region. A spot's own sightings barely move it
+// (Lucas, 25 Dec; see presence() in model.js).
 //
 // Well-surveyed: at least WELL_SURVEYED herp records in the spot's radius. The
 // rate is shrunk towards 0 with a Beta(0.5, 1.5) prior so a species seen at one
@@ -17,14 +17,12 @@ export const WELL_SURVEYED = 100;
 /** Share of a spot's main route in a mapped habitat for that habitat to count at the spot. */
 export const ROUTE_SHARE = 10;
 /**
- * Neighbour evidence (23 Dec): at well-surveyed spots, a species recorded at
- * another spot within 3 km was also recorded there 71% of the time (within
- * 5 km 62%), against 10 to 12% without. Measured on data/local-records.json;
- * connected bush shares its species. The 3 to 5 km step is set lower (0.35)
- * because a held-out check over-predicted at 0.6. Threatened species are left out: their
- * public iNaturalist positions are shifted, so a nearby record means little.
+ * A record at another spot this close says the species lives in this bush. It
+ * no longer sets how likely it is (25 Dec: sightings follow people, so habitat
+ * decides). Threatened species are left out: their public iNaturalist
+ * positions are shifted, so a nearby record means little.
  */
-export const NEIGHBOUR = [{ km: 3, rate: 0.7 }, { km: 5, rate: 0.35 }];
+export const NEAR_KM = 5;
 /** Habitat rate a species needs before it is added to a spot that lacks it. */
 export const ADD_FROM = 0.3;
 /** Beta prior on the rate: a pseudo-presences, b pseudo-absences. */
@@ -76,23 +74,14 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
       .filter((x) => x.rate >= ADD_FROM)
       .sort((a, b) => b.rate - a.rate);
   }
-  // Neighbour evidence: the best rate from a recorded spot nearby (not for
-  // threatened species, and never the spot itself).
+  // Which spots each species is recorded at (not for threatened species).
   const where = new Map();
   for (const spot of spots) {
     if (skip.has(spot.id)) continue;
     for (const [id, r] of Object.entries(records.get(spot.id)?.local ?? {})) if (!hidden.has(id) && (r.allTime ?? 0) > 0) (where.get(id) ?? where.set(id, []).get(id)).push(spot);
   }
-  const near = (spot, id) => {
-    let best = null;
-    if (!spot.location) return best;
-    for (const other of where.get(id) ?? []) {
-      if (other.id === spot.id || !other.location) continue;
-      const km = kmBetween(other.location, spot.location);
-      for (const nb of NEIGHBOUR) if (km <= nb.km && (best === null || nb.rate > best)) best = nb.rate;
-    }
-    return best;
-  };
+  const near = (spot, id) => Boolean(spot.location) && (where.get(id) ?? [])
+    .some((other) => other.id !== spot.id && other.location && kmBetween(other.location, spot.location) <= NEAR_KM);
   return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near };
 }
 
