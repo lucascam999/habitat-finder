@@ -2603,7 +2603,7 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 37747,
-      "notes": "Activity class is a judgement call from local records, not a source; to be checked. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "notes": "Activity call: diurnal (Ecolinc).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37747",
@@ -2646,7 +2646,7 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 38360,
-      "notes": "Activity call (research thread, 19 Dec): diurnal, a judgement call: Museums Victoria does not state activity time; it hides in leaf litter. Only 1 local record.",
+      "notes": "Activity class is a judgement call: no source read states activity time. It lives mostly underground and is never used as a night target.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/38360",
@@ -2670,7 +2670,7 @@
       "activity": "crepuscular",
       "threatened": false,
       "inatTaxonId": 37611,
-      "notes": "Activity class is a judgement call from local records, not a source; to be checked. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "notes": "Activity class is a judgement call: no source read states its activity time.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37611",
@@ -2689,7 +2689,7 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 35273,
-      "notes": "Activity call (research thread, 19 Dec): diurnal, a judgement call: no source read states activity time; its close relative the White-lipped Snake is treated as diurnal here. Only 1 local record.",
+      "notes": "Activity call: mostly diurnal, sometimes active at night (peer-reviewed study, Oryx 2024).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/35273",
@@ -2732,7 +2732,7 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 37248,
-      "notes": "Out-of-range record, probably a stray. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Activity class is a judgement call: diurnal, as for its close relatives. On the Greater Blue Mountains checklist as the Tussock Rainbow-skink, so a native resident at the edge of its range.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37248",
@@ -2751,7 +2751,7 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 104900,
-      "notes": "Out-of-range record, probably a stray. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Activity class is a judgement call: diurnal, as for its close relatives. On the Greater Blue Mountains checklist, so it is a native resident here, not a stray as first thought.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/104900",
@@ -3111,9 +3111,8 @@
       "family": "Scincidae",
       "activity": "diurnal",
       "threatened": false,
-      "escapee": true,
       "inatTaxonId": 37460,
-      "notes": "Escaped, released or translocated animal. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Activity call: diurnal (Australian Museum). Native west of the Great Dividing Range, which is inside the 100 km around Mount Wilson; animals in Sydney itself are escaped or released pets.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37460",
@@ -3204,6 +3203,587 @@
           "url": "https://www.inaturalist.org/taxa/73887",
           "title": "iNaturalist taxon: Pantherophis guttatus",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "booroolong-frog",
+      "commonName": "Booroolong Frog",
+      "scientificName": "Rhyaconastes booroolongensis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 1633174,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633174",
+          "title": "iNaturalist taxon: Rhyaconastes booroolongensis",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10484",
+          "title": "NSW BioNet profile: Booroolong Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-booroolongensis",
+          "title": "FrogID: Booroolong Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "beeping-froglet",
+      "commonName": "Beeping Froglet",
+      "scientificName": "Crinia parinsignifera",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25224,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). Often calls by day as well (Frogs of Australia).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25224",
+          "title": "iNaturalist taxon: Crinia parinsignifera",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/crinia-parinsignifera",
+          "title": "FrogID: Beeping Froglet",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "barking-marsh-frog",
+      "commonName": "Barking Marsh Frog",
+      "scientificName": "Limnodynastes fletcheri",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 22033,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22033",
+          "title": "iNaturalist taxon: Limnodynastes fletcheri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-fletcheri",
+          "title": "FrogID: Barking Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "sudells-frog",
+      "commonName": "Sudell's Frog",
+      "scientificName": "Neobatrachus sudelli",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 134952,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/134952",
+          "title": "iNaturalist taxon: Neobatrachus sudelli",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/neobatrachus-sudellae",
+          "title": "FrogID: Sudell's Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wrinkled-toadlet",
+      "commonName": "Wrinkled Toadlet",
+      "scientificName": "Uperoleia rugosa",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25282,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25282",
+          "title": "iNaturalist taxon: Uperoleia rugosa",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-rugosa",
+          "title": "FrogID: Wrinkled Toadlet",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "commonName": "Southern Brown Tree Frog",
+      "scientificName": "Rawlinsonia ewingii",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633164,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633164",
+          "title": "iNaturalist taxon: Rawlinsonia ewingii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-ewingii",
+          "title": "FrogID: Brown Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8360",
+          "title": "Museums Victoria: Southern Brown Tree Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "southern-heath-frog",
+      "commonName": "Southern Heath Frog",
+      "scientificName": "Rawlinsonia watsoni",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 1633170,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). At the edge of the area: the northern limit is Budderoo National Park or near Wollongong.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633170",
+          "title": "iNaturalist taxon: Rawlinsonia watsoni",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-watsoni",
+          "title": "FrogID: Watson's Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://environment.nsw.gov.au/sites/default/files/final-determination-watsons-treefrog-e.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Watson's Tree Frog (2022)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "dwyers-snake",
+      "commonName": "Dwyer's Snake",
+      "scientificName": "Suta dwyeri",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1127947,
+      "notes": "Activity call: nocturnal (Canberra Nature Map).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1127947",
+          "title": "iNaturalist taxon: Suta dwyeri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://canberra.naturemapr.org/species/9737",
+          "title": "Canberra Nature Map: Dwyer's Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Suta_dwyeri",
+          "title": "Australian Faunal Directory: Suta dwyeri",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "proximus-blind-snake",
+      "commonName": "Proximus Blind Snake",
+      "scientificName": "Anilios proximus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Typhlopidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 539295,
+      "notes": "Activity call: mostly nocturnal (SWIFFT).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539295",
+          "title": "iNaturalist taxon: Anilios proximus",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.swifft.net.au/cb_pages/sp_woodland_blind_snake.php",
+          "title": "SWIFFT: Woodland Blind Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "brown-snouted-blind-snake",
+      "commonName": "Brown-snouted Blind Snake",
+      "scientificName": "Anilios wiedii",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Typhlopidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 539304,
+      "notes": "Activity call: nocturnal (Australian Faunal Directory).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539304",
+          "title": "iNaturalist taxon: Anilios wiedii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Anilios_wiedii",
+          "title": "Australian Faunal Directory: Anilios wiedii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Brown-snouted_blind_snake",
+          "title": "Wikipedia: Brown-snouted blind snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "trunk-climbing-skink",
+      "commonName": "Trunk-climbing Skink",
+      "scientificName": "Pseudemoia spenceri",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37745,
+      "notes": "Activity call: diurnal (Museums Victoria).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37745",
+          "title": "iNaturalist taxon: Pseudemoia spenceri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/6455",
+          "title": "Museums Victoria: Trunk-climbing Cool-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "southern-forest-coolskink",
+      "commonName": "Southern Forest Coolskink",
+      "scientificName": "Carinascincus coventryi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 552262,
+      "notes": "Activity call: diurnal (Australian Faunal Directory).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/552262",
+          "title": "iNaturalist taxon: Carinascincus coventryi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Carinascincus_coventryi",
+          "title": "Australian Faunal Directory: Carinascincus coventryi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Carinascincus_coventryi",
+          "title": "Wikipedia: Carinascincus coventryi (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "boulengers-skink",
+      "commonName": "Boulenger's Skink",
+      "scientificName": "Morethia boulengeri",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37920,
+      "notes": "Activity call: diurnal (Australian Faunal Directory).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37920",
+          "title": "iNaturalist taxon: Morethia boulengeri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://canberra.naturemapr.org/species/8657",
+          "title": "Canberra Nature Map: Boulenger's Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Morethia_boulengeri",
+          "title": "Australian Faunal Directory: Morethia boulengeri",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "tree-skink",
+      "commonName": "Tree Skink",
+      "scientificName": "Egernia striolata",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38591,
+      "notes": "Activity call: diurnal (Chapple 2003, for the genus Egernia, via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38591",
+          "title": "iNaturalist taxon: Egernia striolata",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://canberra.naturemapr.org/species/4617",
+          "title": "Canberra Nature Map: Tree Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Tree-crevice_skink",
+          "title": "Wikipedia: Tree-crevice skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bougainvilles-skink",
+      "commonName": "Bougainville's Skink",
+      "scientificName": "Lerista bougainvillii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "crepuscular",
+      "threatened": false,
+      "inatTaxonId": 104403,
+      "notes": "Activity class is a judgement call: no source read states its activity time. It lives under stones and litter, so it is placed with the burrowing skinks and never used as a night target.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/104403",
+          "title": "iNaturalist taxon: Lerista bougainvillii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/3233",
+          "title": "Museums Victoria: Bougainville's Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/node/4173",
+          "title": "Ecolinc Victorian grasslands: Bougainville's Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "two-clawed-worm-skink",
+      "commonName": "Two-clawed Worm-skink",
+      "scientificName": "Anomalopus leuckartii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "crepuscular",
+      "threatened": false,
+      "inatTaxonId": 37614,
+      "notes": "Activity class is a judgement call: no source read states its activity time. A burrower, so never used as a night target.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37614",
+          "title": "iNaturalist taxon: Anomalopus leuckartii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10055",
+          "title": "NSW BioNet profile: Five-clawed Worm-skink (comparison with this species)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "pink-tailed-worm-lizard",
+      "commonName": "Pink-tailed Worm-lizard",
+      "scientificName": "Aprasia parapulchella",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Pygopodidae",
+      "activity": "crepuscular",
+      "threatened": true,
+      "inatTaxonId": 36957,
+      "notes": "Activity class: placed at the ends of the day because NSW surveys look for it in the 2 hours after sunrise and before sunset. No source read states when it is active above ground.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/36957",
+          "title": "iNaturalist taxon: Aprasia parapulchella",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10061",
+          "title": "NSW BioNet profile: Pink-tailed Legless Lizard",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
+          "title": "NSW survey guide for threatened reptiles (2022)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bathurst-grassland-earless-dragon",
+      "commonName": "Bathurst Grassland Earless Dragon",
+      "scientificName": "Tympanocryptis mccartneyi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "inatTaxonId": 965993,
+      "noOpenPhotos": true,
+      "notes": "Activity class is a judgement call: diurnal, as for other dragons; the BioNet profile does not state activity time.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/965993",
+          "title": "iNaturalist taxon: Tympanocryptis mccartneyi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20379",
+          "title": "NSW BioNet profile: Bathurst Grassland Earless Dragon",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
+          "title": "NSW survey guide for threatened reptiles (2022)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "nobbi-dragon",
+      "commonName": "Nobbi Dragon",
+      "scientificName": "Diporiphora nobbi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 31628,
+      "notes": "Activity class is a judgement call: diurnal, as for other dragons; the sources read do not state activity time.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/31628",
+          "title": "iNaturalist taxon: Diporiphora nobbi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8369",
+          "title": "Museums Victoria: Nobbi Dragon",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "leaden-delma",
+      "commonName": "Leaden Delma",
+      "scientificName": "Delma plebeia",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Pygopodidae",
+      "activity": "crepuscular",
+      "threatened": false,
+      "inatTaxonId": 36928,
+      "notes": "Activity class is a judgement call: no source read states activity for this species. The related Hunter Valley Delma is thought to be active by day, at dusk and at night (NSW Scientific Committee 2024).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/36928",
+          "title": "iNaturalist taxon: Delma plebeia",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Leaden_Delma",
+          "title": "Australian Faunal Directory: Delma plebeia",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
         }
       ]
     }
