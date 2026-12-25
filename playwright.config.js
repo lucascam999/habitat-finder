@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4173',
     trace: 'retain-on-failure',
+    // Tests run as a phone that has used the app before. tests/e2e/new-phone.spec.js starts blank.
+    storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:4173', localStorage: [{ name: 'hf.phone.v1', value: 'before' }] }] },
     // The offline service worker would answer requests the tests mock.
     // tests/e2e/offline.spec.js turns it back on.
     serviceWorkers: 'block'

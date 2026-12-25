@@ -10,7 +10,10 @@ import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { HOME, TRIPS, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
-import { repoWalksFor } from './inat-life.js';
+import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
+import { home, saveHome, setUpPhone } from './home.js';
+import { mountHelp } from './help.js';
+import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
@@ -28,7 +31,7 @@ import { renderIntel } from './intel.js';
 import { renderMe } from './me.js';
 import * as photoStore from './photo-store.js';
 import { backupReady, createBackup, watchBackup } from './backup.js';
-import { backupCard } from './backup-ui.js';
+import { accountCard } from './backup-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
@@ -36,6 +39,9 @@ import { savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
+
+// Before anything reads or writes storage: is this phone new to the app?
+const askWelcome = setUpPhone();
 
 const TABS = ['map', 'tonight', 'plan', 'me', 'intel'];
 // Views without a tab button, opened from the header.
@@ -171,7 +177,7 @@ function asOfLine() {
   const st = scorer.status();
   const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
   const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
-  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}. Scores only change when these do.` : 'No forecast loaded.';
+  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}.` : 'No forecast loaded.';
   const storms = scorer.stormHours();
   const clock = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
   return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text,
@@ -187,12 +193,11 @@ function nightVerdict() {
     el('div', { class: 'meta' }, `${all.why}, for the animals at these spots.`),
     el('div', { class: 'nv-groups' }, ...['snakes', 'geckos', 'frogs'].map(part)));
 }
-/** Colour key: shown on Tonight and Plan (Lucas, 22 Dec). */
-function goLegend(note) {
+/** Colour key on Tonight and Plan. What the numbers mean is behind the question mark. */
+function goLegend() {
   return el('div', { class: 'go-legend', role: 'note' },
     el('div', { class: 'go-legend-bar' }, ...GO_LEVELS.map((_, i) => el('i', { class: `go-${i}` }))),
-    el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)),
-    el('details', { class: 'go-legend-more' }, el('summary', {}, 'What the numbers and colours mean'), ...(note ? [el('small', {}, note)] : []), el('small', {}, 'Numbers are the chance of a find. Colours say if it is worth going: green needs a good night (tonight against 10 years of Sydney nights for those animals) and a good spot (against the other spots in range for them), so a rare snake can be green at 5% at its best spots. Green held up on past nights for snakes and geckos; frogs only weakly.')));
+    el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)));
 }
 
 
@@ -451,7 +456,7 @@ function drawTonight() {
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS tonight`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
-  const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores tonight: the forecast could not be loaded. Spots below are ranked on habitat only.' : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
+  const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores tonight: the forecast could not be loaded. Spots below are ranked on habitat only.' : '';
   const rough = roughBox(scoredRows);
   const f = currentFilter;
   const fit = scoredRows.length ? fitCard(data, 'tonight', {
@@ -465,7 +470,7 @@ function drawTonight() {
     el('h2', {}, 'Tonight'),
     ...(scorer ? [eveningLine()] : []),
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
-    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend(note)] : []),
+    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend()] : []),
     ...(scorer ? [asOfLine()] : []),
     ...(fit ? [fit] : []),
     el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, savedChip(), ...keepChips())),
@@ -562,7 +567,7 @@ async function drawPlanner() {
   const spots = data.spots.filter((s) => !isClosed(s.id) && fits(s));
   const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
   const shutN = data.spots.filter((s) => isClosed(s.id)).length;
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for all ${spots.length} verified spots. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights, all ${spots.length} spots.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
@@ -788,7 +793,7 @@ function loadFilter() {
     const trip = TRIPS.find((t) => t.name === o?.name);
     if (trip) return { ...DEFAULT_FILTER, origin: trip };
   } catch { /* private mode or an old shape: defaults */ }
-  return DEFAULT_FILTER;
+  return { ...DEFAULT_FILTER, origin: home() };
 }
 function keepFilter(f) {
   try { localStorage.setItem(FILTER_KEY, JSON.stringify({ date: localDate(), filter: f })); } catch { /* private mode */ }
@@ -872,10 +877,6 @@ const TIME_TEXT = { night: 'night', dusk: 'dusk' };
 const GROUP_TEXT = { all: '', snakes: 'snakes, ', frogs: 'frogs, ' };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
-function placeLabel(f) {
-  return `${f.origin.name.replace(/^Home, /, '')}, ${f.radiusKm} km`;
-}
-
 // Start point and radius: the place button in the top pill opens this panel.
 function startPanel() {
   const place = document.getElementById('place-btn');
@@ -888,9 +889,12 @@ function startPanel() {
     b.addEventListener('click', () => { mapCtl?.setFilter({ radiusKm: km }); close(); });
     radius.append(b);
   }
-  const home = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home, Wahroonga');
+  const homeBtn = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, home().name);
+  // Shown once the start point is somewhere else: makes that place home.
+  const setHome = el('button', { type: 'button', class: 'linkish', 'data-start': 'save-home' }, '');
+  setHome.addEventListener('click', () => { mapCtl?.setFilter({ origin: saveHome(currentFilter.origin) }); close(); });
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
-  home.addEventListener('click', () => { mapCtl?.setFilter({ origin: HOME }); close(); });
+  homeBtn.addEventListener('click', () => { mapCtl?.setFilter({ origin: home() }); close(); });
   const trips = TRIPS.map((t) => {
     const b = el('button', { type: 'button', class: 'chip', 'data-start': 'trip' }, t.name);
     b.addEventListener('click', () => { mapCtl?.setFilter({ origin: t }); close(); });
@@ -908,7 +912,7 @@ function startPanel() {
   });
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
-    el('div', { class: 'chips' }, home, ...trips, gps),
+    el('div', { class: 'chips' }, homeBtn, ...trips, gps), setHome,
     el('div', { class: 'label' }, 'Radius (or drag the ring on the map)'), radius);
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
@@ -919,7 +923,13 @@ function startPanel() {
     closeFilters();
     panel.hidden = !panel.hidden;
     place.setAttribute('aria-expanded', String(!panel.hidden));
-    if (!panel.hidden) input.focus();
+    if (!panel.hidden) {
+      const [o, h] = [currentFilter.origin, home()];
+      homeBtn.textContent = h.name;
+      setHome.hidden = kmBetween(o, h) < 0.1;
+      setHome.textContent = o.name === 'My location' ? 'Make my location home' : `Make ${o.name.split(',')[0]} home`;
+      input.focus();
+    }
   });
   let timer = null;
   input.addEventListener('input', () => {
@@ -1096,6 +1106,10 @@ function applyKeep(f) {
 }
 
 function setKeep(key, on) {
+  if (key === 'targetsOnly' && on && !starred.length) {
+    if (!currentFilter.targetsOnly) { mapNote('No targets yet. Tap the target symbol beside a species in Intel first.', 5000); return; }
+    on = false; // the last target was just removed
+  }
   const f = { ...currentFilter, [key]: on };
   document.getElementById('unseen-only')?.setAttribute('aria-pressed', String(!!f.unseen));
   document.getElementById('targets-only')?.setAttribute('aria-pressed', String(!!f.targetsOnly));
@@ -1190,7 +1204,7 @@ function refreshWalked(data) {
 
 // Online backup of the walk logs (src/backup.js). Nothing is sent until he signs in.
 let backup = null;
-let backupBox = null;
+let accountBox = null;
 function walkLabel(data, id) {
   const [, date, spotId] = id.match(/^(\d{4}-\d\d-\d\d)-(.+?)$/) || [null, '', id];
   const name = data.spots.find((s) => s.id === spotId)?.name || spotId.replace(/^place-/, '').replace(/-/g, ' ');
@@ -1202,8 +1216,15 @@ function startBackup(data) {
     photos: photoStore,
     // Never swap a walk under an open edit form or route drawer.
     canApply: () => !document.querySelector('#tab-log .lg-field, .wk-panel'),
-    onApplied: () => { refreshWalked(data); if (!document.querySelector('#tab-log .lg-field, .wk-panel')) logApi?.redraw(); meApi?.refresh(); }
+    onApplied: () => { refreshWalked(data); if (!document.querySelector('#tab-log .lg-field, .wk-panel')) logApi?.redraw(); meApi?.refresh(); },
+    onProfile: () => profileChanged(data),
+    // Another person's things are on the phone now: start again, on Me.
+    onSwitch: () => {
+      try { sessionStorage.setItem(REOPEN_KEY, 'me'); } catch { /* private mode */ }
+      location.reload();
+    }
   });
+  backup.settle().catch((err) => console.warn('[habitat-finder] photos', err));
   // The Log says where walks are kept, so redraw it when backup goes on or off.
   let on = backup.status().on;
   backup.onChange(() => {
@@ -1211,6 +1232,18 @@ function startBackup(data) {
     on = !on;
     if (!document.querySelector('#tab-log .lg-field, .wk-panel')) logApi?.redraw();
   });
+}
+
+// Settings from the account changed on another phone: show them here too.
+function profileChanged(data) {
+  starred = loadTargets();
+  recce?.reload();
+  fillTargets();
+  refreshWalked(data);
+  if (currentFilter.targetsOnly || currentFilter.unseen) setKeep('targetsOnly', !!currentFilter.targetsOnly);
+  drawTonight();
+  intelApi?.userChanged()?.then(() => meApi?.refresh());
+  meApi?.refresh();
 }
 
 // Fill the map tile with the tapped zone, or the default text when nothing is tapped.
@@ -1463,10 +1496,12 @@ const RENDERERS = {
   // life list and the iNaturalist username.
   me(root, data) {
     meApi = renderMe(root, data, {
-      backupCard: () => (backup ? (backupBox ||= backupCard(backup, (id) => walkLabel(data, id))) : null),
+      accountCard: () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { ownerTools: () => isOwner(getInatUser()) })) : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
-        getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null
+        getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null,
+        // Walks belong to an account (Lucas, 25 Dec). Looking around needs none.
+        needsLogin: () => Boolean(backup) && !backup.status().on
       }); },
       getScorer: () => scorer,
       kmTo,
@@ -1542,6 +1577,7 @@ async function start() {
     onEnter: () => { recce?.clear(); if (document.body.dataset.view !== 'me') showTab('me'); }
   });
   recce = createRecce({
+    canSend: () => isOwner(getInatUser()),
     live: data.recce || [],
     species: data.species,
     onChange: (id) => { if (openSpotId === id) openSpot(id, document.getElementById('tab-spot').dataset.route || undefined, false); }
@@ -1584,7 +1620,7 @@ async function start() {
         currentFilter = f;
         keepFilter(f);
         const place = document.getElementById('place-btn');
-        if (place) place.textContent = placeLabel(f);
+        if (place) place.replaceChildren(f.origin.name.replace(/^Home, /, '').split(',')[0], el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
         document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.radius) === f.radiusKm)));
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
@@ -1614,6 +1650,15 @@ async function start() {
   }
   document.body.dataset.ready = 'true';
   if (backup) watchBackup(backup);
+  mountHelp({ spotCount: data.spots.length, speciesCount: data.species.filter((s) => !s.escapee).length });
+  if (askWelcome && dataDir() === 'data' && mapCtl) {
+    showWelcome({
+      search: searchPlaces,
+      locate: () => mapCtl.locate(),
+      here: () => currentFilter.origin,
+      onPick: (place) => { mapCtl.setFilter({ origin: saveHome(place) }); mapNote('Start point saved. Tap ? at the top for a quick guide.', 6000); }
+    });
+  }
 }
 
 start();

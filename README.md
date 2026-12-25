@@ -48,9 +48,11 @@ The browser tests download Playwright's Chromium on first use (`npx playwright i
 
 Every push and pull request runs the full suite on GitHub Actions. A push to `main` that passes is deployed to GitHub Pages.
 
-## Online backup of walk logs
+## Accounts and online backup
 
-- Private Firebase database (Firestore, Sydney). `src/backup-config.js` names the project; while it is empty the backup is hidden.
-- `src/backup-core.js` decides what syncs, `src/backup.js` does it, `scripts/backup/firestore.rules` is the access control (paste into the Firebase console after any change).
+- Looking around needs no account. Recording walks does. Private Firebase database (Firestore, Sydney); `src/backup-config.js` names the project, and while it is empty accounts are hidden and walks stay on the phone.
+- `src/account-data.js` says what on a phone belongs to a person and moves it aside or clears it. `clearPersonal()` is the one place that clears an account off a phone. A new storage key counts as personal and not backed up until it is listed there, so log out keeps it rather than dropping it.
+- `src/backup-core.js` decides what syncs, `src/backup.js` does it, `scripts/backup/firestore.rules` is the access control (paste into the Firebase console after any change). Targets, saved spots, the iNaturalist username and recce notes are one record, `versions/profile`.
 - `scripts/backup/read.mjs` lets a Claude session read the walks with a read-only key in `HF_BACKUP_READER`. Never run it in GitHub Actions or save its output in this public repo.
-- `tests/emulator/run.sh` tests the sync and the rules against Google's local emulator (not part of `npm test`).
+- `tests/fake-firebase.js` stands in for Firebase in `npm test`. `tests/emulator/run.sh` tests the sync and the real rules against Google's local emulator (not part of `npm test`).
+- `src/home.js` tells a new phone from one already in use, `src/welcome.js` asks where trips start, `src/help.js` is the question mark page.

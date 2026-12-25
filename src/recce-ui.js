@@ -23,9 +23,9 @@ const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australi
 const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 /**
- * @param {object} o { live, species, onChange(spotId) }  live: checked data/recce.json records
+ * @param {object} o { live, species, onChange(spotId), canSend() -> may this phone send notes to the live app }  live: checked data/recce.json records
  */
-export function createRecce({ live, species, onChange }) {
+export function createRecce({ live, species, onChange, canSend = () => true }) {
   const store = tidyStore(live, loadRecce(localStorage));
   saveRecce(localStorage, store);
   const listFor = (spotId) => mergeRecce(live, store).filter((x) => x.rec.spotId === spotId);
@@ -70,7 +70,7 @@ export function createRecce({ live, species, onChange }) {
       el('div', { class: 'rc-title' }, 'Added on a recce, not confirmed'),
       items.length ? el('ul', {}, ...items.map(row)) : null,
       el('div', { class: 'meta' }, "Habitat Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores."));
-    if (waiting.length || removedLive) box.append(sendRow());
+    if (canSend() && (waiting.length || removedLive)) box.append(sendRow());
     return box;
   }
 
@@ -273,5 +273,8 @@ export function createRecce({ live, species, onChange }) {
     if (d.path.length && !edit) say(`Picked up your unsaved road: ${pathKm(d.path)} km.`);
   }
 
-  return { draw, clear() { stop?.(); clear(); }, card, start, isOpen: () => stop !== null };
+  /** The notes on the phone changed under us (another device, same account). */
+  function reload() { Object.assign(store, tidyStore(live, loadRecce(localStorage))); }
+
+  return { reload, draw, clear() { stop?.(); clear(); }, card, start, isOpen: () => stop !== null };
 }

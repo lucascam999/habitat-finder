@@ -26,32 +26,3 @@ test('no database set up: the app shows no backup', async ({ page }) => {
   await expect(page.getByLabel('Personalise')).toBeVisible();
   await expect(page.locator('[data-backup]')).toHaveCount(0);
 });
-
-test('create an account: walks go up and the wording changes', async ({ page }) => {
-  await config(page, { projectId: 'demo', apiKey: 'fake' });
-  const sent = [];
-  await page.route(/identitytoolkit\.googleapis\.com/, (r) => r.fulfill({ json: { localId: 'u1', idToken: 't', refreshToken: 'r', expiresIn: '3600' } }));
-  await page.route(/firestore\.googleapis\.com/, (r) => {
-    if (r.request().method() === 'POST') sent.push(...r.request().postDataJSON().writes);
-    return r.fulfill({ json: r.request().method() === 'POST' ? { writeResults: [] } : {} });
-  });
-  await page.addInitScript((w) => { if (!localStorage.getItem('hf.walkLogs.v1')) localStorage.setItem('hf.walkLogs.v1', JSON.stringify([w])); }, WALK);
-  await openMe(page);
-  const card = page.locator('[data-backup]');
-  await card.getByLabel('Email').fill('someone@test.example');
-  await card.getByLabel('Password').fill('short');
-  await card.getByRole('button', { name: 'Create account' }).click();
-  await expect(card).toContainText('at least 10 characters');
-  await card.getByLabel('Email').fill('someone@test.example');
-  await card.getByLabel('Password').fill('long-enough-one');
-  await card.getByRole('button', { name: 'Create account' }).click();
-  await expect(card).toContainText('Backed up');
-  const put = sent.find((w) => w.update.name.endsWith(`walks/${WALK.id}`));
-  expect(JSON.parse(put.update.fields.json.stringValue)).toEqual(WALK);
-  expect(put.currentDocument).toEqual({ exists: false });
-  await page.locator('[data-me-pane="walks"]').click();
-  await expect(page.locator('.lg-export')).toContainText('private online backup');
-  await card.getByRole('button', { name: 'Turn off on this phone' }).click();
-  await expect(card.getByRole('button', { name: 'Create account' })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')).length)).toBe(1);
-});

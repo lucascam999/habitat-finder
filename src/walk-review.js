@@ -251,7 +251,7 @@ export function patternNodes({ p, learning, busy, onBack, onCopy }) {
       el('p', { class: 'meta' }, 'They change how easily an animal is found and which habitat it favours, never whether it lives at a spot. New walks count from the next time you open the app, and it all happens on this phone.'),
       button(learning.on ? 'Leave my walks out of the scores' : 'Use my walks in the scores', { class: 'btn', 'data-rv-learn': '' }, learning.onToggle)) : null,
     p.needs.length ? card('needs', 'What would sharpen this', el('ul', { class: 'rv-list try' }, ...p.needs.map((t) => el('li', {}, `${t}.`)))) : null,
-    card('hand', 'Dig deeper with Claude', el('p', { class: 'meta' }, 'Copies the times, weather, habitat and distances for every walk. It leaves out all coordinates, tracks and notes. Paste it into the project chat.'),
-      button('Copy walk data', { class: 'btn', 'data-rv-copy': '' }, (e) => onCopy(e.currentTarget)))
+    onCopy ? card('hand', 'Dig deeper with Claude', el('p', { class: 'meta' }, 'Copies the times, weather, habitat and distances for every walk. It leaves out all coordinates, tracks and notes. Paste it into the project chat.'),
+      button('Copy walk data', { class: 'btn', 'data-rv-copy': '' }, (e) => onCopy(e.currentTarget))) : null
   ].filter(Boolean);
 }

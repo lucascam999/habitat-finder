@@ -60,6 +60,12 @@ export function createApi(config, fetcher = (...a) => fetch(...a)) {
       return out;
     },
     get: (idToken, path) => call(fetcher, `${store}/${path}`, { headers: { Authorization: `Bearer ${idToken}` } }).then(readDoc),
+    /** One record, or null when there is none yet (no 404 in the console). */
+    async find(idToken, path) {
+      const body = await call(fetcher, `${store}:batchGet`, json({ documents: [`${root}/${path}`] }, { Authorization: `Bearer ${idToken}` }));
+      const hit = Array.isArray(body) ? body.find((x) => x.found) : null;
+      return hit ? readDoc(hit.found) : null;
+    },
     /**
      * Write records together: all or none.
      * Each is { path, fields, when } or { path, remove: true }. `when` is

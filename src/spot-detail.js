@@ -540,7 +540,7 @@ export function renderSpotDetail(root, ctx) {
   if (scoreView?.allSpecies?.length) {
     parts.push(el('div', { class: 'card sd-section sd-likely' },
       el('div', { class: 'label' }, 'Most likely tonight'),
-      el('div', { class: 'meta' }, 'Chance of finding each in 2 hours tonight. Bars and colours show how good tonight and this spot are for that species. Potential, never a guarantee.'),
+      el('div', { class: 'meta' }, 'Chance of finding each in 2 hours. Potential, never a guarantee.'),
       speciesChanceList(scoreView.allSpecies, 6, ctx.night)));
   }
 
@@ -609,7 +609,7 @@ export function renderSpotDetail(root, ctx) {
         notes.length ? el('ul', { class: 'sd-rock-notes' }, ...notes) : el('div', { class: 'meta' }, 'No herp research found tied to this rock type yet.'));
     });
     rockBody.replaceChildren(
-      el('div', { class: 'meta' }, points.length > 1 ? 'Share of the route on each rock type. Potential, never a guarantee.' : 'Rock at the spot. Potential, never a guarantee.'),
+      el('div', { class: 'meta' }, points.length > 1 ? 'Share of the route on each rock type.' : 'Rock at the spot.'),
       el('div', { class: 'sd-zones' }, ...rows));
   });
 
