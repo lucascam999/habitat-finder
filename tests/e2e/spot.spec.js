@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { recordFailedRequests } from './request-errors.js';
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -7,7 +8,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
-  page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
+  recordFailedRequests(page, errors);
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>

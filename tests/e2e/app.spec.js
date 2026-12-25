@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { recordFailedRequests } from './request-errors.js';
 import { readFileSync } from 'node:fs';
 
 const BLANK_PNG = Buffer.from(
@@ -15,7 +16,7 @@ test.beforeEach(async ({ page }, testInfo) => {
     // Playwright's own notice that it blocked the offline service worker (playwright.config.js).
     if (msg.type() === 'warning' && !/Service Worker registration blocked by Playwright/.test(msg.text())) warnings.push(msg.text());
   });
-  page.on('requestfailed', (req) => errors.push(`request failed: ${req.url()}`));
+  recordFailedRequests(page, errors);
   // Map tiles come from outside hosts. Serve a blank tile so tests never need the network.
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
