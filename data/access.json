@@ -565,6 +565,172 @@
           "checked": "2026-12-25"
         }
       ]
+    },
+    {
+      "id": "illawarra-escarpment-sca",
+      "name": "Illawarra Escarpment State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Illawarra Escarpment State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park at the track's own car park, clear of any gate. Byarong Park at Mount Keira is only open sunrise to sunset."
+      },
+      "notes": "NPWS lists the area as always open but recommends walking in daylight because of steep ground. It may close for poor weather or fire danger. Old mine entrances are closed: keep out. The land west of the ridge is a no-entry water catchment.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/illawarra-escarpment-state-conservation-area/visitor-info",
+          "title": "NPWS: Illawarra Escarpment State Conservation Area visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "thirlmere-lakes-np",
+      "name": "Thirlmere Lakes National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Thirlmere Lakes National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "05:30",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "05:30",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park outside the park gates in the evening. The Slades Road and Pumphouse Road entries lead to car parks inside the park."
+      },
+      "notes": "NPWS gives the hours as 5:30am to 8pm in daylight saving and 5:30am to 6pm for the rest of the year. Pumphouse Road has been closed to cars since 3 April 2026.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+          "title": "NPWS: Thirlmere Lakes National Park visitor info (5:30am to 8pm daylight saving, 6pm otherwise)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/local-alerts",
+          "title": "NPWS alert: Pumphouse Road closed to vehicles from 3 April 2026",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "garawarra-sca",
+      "name": "Garawarra State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Garawarra State Conservation Area",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "17:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking in Helensburgh, outside the reserve."
+      },
+      "notes": "NPWS gives the hours as sunrise to sunset, so the clock times here are approximate (Sydney sunset is about 8pm in summer and 5pm in winter).",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garawarra-state-conservation-area/visitor-info",
+          "title": "NPWS: Garawarra State Conservation Area visitor info (open sunrise to sunset)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "heathcote-np",
+      "name": "Heathcote National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Heathcote National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "17:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking in Waterfall or Heathcote, outside the park."
+      },
+      "notes": "NPWS gives the hours as sunrise to sunset, so the clock times here are approximate (Sydney sunset is about 8pm in summer and 5pm in winter). The Woronora water catchment to the west is no-entry.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+          "title": "NPWS: Heathcote National Park visitor info (open sunrise to sunset)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "dharawal-np",
+      "name": "Dharawal National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Dharawal National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the marked bays at the end of Victoria Road, Wedderburn, outside the management gate."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. Minerva Pool is a sacred women's place: do not go there.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info",
+          "title": "NPWS: Dharawal National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "campbelltown-council-bushland",
+      "name": "Campbelltown City Council bushland reserves",
+      "landManager": "Campbelltown City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the reserve car park clear of the gate, or on the street, and check signs on the night."
+      },
+      "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+          "title": "Campbelltown City Council: Freres Crossing reserve and walking trail",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

@@ -67,7 +67,7 @@ def fetch(bbox):
 def no_cars(r):
     for a in r['access_restrictions'] or []:
         when = a.get('when') or {}
-        if a['access_type'] == 'denied' and not when.get('heading') and not when.get('during') and (not when.get('mode') or 'motor_vehicle' in when['mode']): return True
+        if a['access_type'] == 'denied' and not when.get('heading') and not when.get('during') and not when.get('vehicle') and (not when.get('mode') or 'motor_vehicle' in when['mode']): return True
     return False
 
 class Map:

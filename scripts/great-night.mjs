@@ -36,7 +36,7 @@ const groupModels = new Map(read('scoring-model').groups.map((g) => [g.id, g]));
 const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]));
 // Only the walks in the repo: the ones on Lucas's phone stay there.
 const calibration = learnFromWalks(read('walk-logs').logs, { baseP2: (id) => profiles.get(id)?.p2 ?? null });
-const habitatFor = regionalPriors(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
+const habitatFor = regionalPriors(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, regions: read('regional-profiles').regions, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
 const runoff = runoffSpots(read('spot-habitat').checks);
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
