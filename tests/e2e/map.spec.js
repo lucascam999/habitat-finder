@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   // Live scoring sources: empty answers, so tests never need the network.
-  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) =>
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com|api\.met\.no/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}' }));
   await routeFakeForecast(page);
   testInfo.errors_ = errors;
@@ -369,9 +369,10 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   }
   // Forecast down inside the hour: the kept snapshot answers, so nothing changes (stale fallback: unit test).
   await page.unrouteAll({ behavior: 'ignoreErrors' });
-  // Dropping every route also drops the made-up answers, so put them back: no test may reach the real services.
-  await page.route(/api\.inaturalist\.org|firestore\.googleapis\.com/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, (route) => route.abort());
+  // unrouteAll dropped the no-network answers too: put them back, so nothing
+  // here reaches a live server (accounts, sightings, the backup forecast).
+  await page.route(/api\.inaturalist\.org|firestore\.googleapis\.com|api\.met\.no/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');

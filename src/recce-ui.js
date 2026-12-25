@@ -90,13 +90,12 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
 
   // ---- The recce panel ----
   let stop = null;
-  /** edit: one to change. preset: { kind, name } to begin a new one with. */
-  function start(map, spot, edit = null, preset = null) {
+  function start(map, spot, edit = null) {
     stop?.();
     draw(map, spot.id, edit?.id);
     document.body.dataset.recce = 'on';
-    const d = { kind: (edit || preset)?.kind || 'parking', name: (edit || preset)?.name || '', signs: edit?.signs || 'not-checked', via: edit?.via || 'map', path: edit?.path ? edit.path.map((p) => [...p]) : [] };
-    if (!edit && !preset) {
+    const d = { kind: edit?.kind || 'parking', name: edit?.name || '', signs: edit?.signs || 'not-checked', via: edit?.via || 'map', path: edit?.path ? edit.path.map((p) => [...p]) : [] };
+    if (!edit) {
       try {
         const kept = JSON.parse(localStorage.getItem(DRAFT_KEY));
         if (kept?.spotId === spot.id && kept.path?.length) Object.assign(d, { kind: 'road', path: kept.path, via: kept.via, name: kept.name || '' });
@@ -131,7 +130,7 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     const keepDraft = () => {
       try {
         if (d.kind === 'road' && d.path.length && !edit) localStorage.setItem(DRAFT_KEY, JSON.stringify({ spotId: spot.id, path: d.path, via: d.via, name: d.name }));
-        else if (!edit && !preset) localStorage.removeItem(DRAFT_KEY);
+        else if (!edit) localStorage.removeItem(DRAFT_KEY);
       } catch { /* full or private: the drawing still works, just not kept over a reload */ }
     };
     const latLngs = () => d.path.map((p) => [p[0], p[1]]);
