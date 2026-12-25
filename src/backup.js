@@ -57,6 +57,7 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
   let again = false;
   let photosListed = null; // ids online, listed once per app open
   const listeners = new Set();
+  let afterSync = async () => {};
   const status = { busy: false, error: '', needsSignIn: false };
   const tell = () => { for (const f of listeners) f(); };
 
@@ -238,6 +239,8 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
     if (running) { again = true; return running; }
     const locks = globalThis.navigator?.locks;
     running = (locks ? locks.request('hf-backup', run) : run()).finally(() => { running = null; });
+    // Shared walks follow on their own, so they never hold up or fail a backup.
+    running.then(() => (status.error ? null : afterSync())).catch((err) => console.info('[habitat-finder] shared walks', err.code || err.message));
     return running;
   }
 
@@ -297,6 +300,9 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
     status: () => ({ ...status, uid: account()?.uid, email: account()?.email, on: Boolean(account()?.refreshToken), lastOk: readState().lastOk, reader: Boolean(account()?.reader), clashes: Boolean(readState().clashes) }),
     onChange: (f) => { listeners.add(f); return () => listeners.delete(f); },
     sync,
+    /** A login for src/sharing.js to use: { api, token, uid }. */
+    async session() { const token = await idToken(); return { api, token, uid: account().uid }; },
+    onSynced(fn) { afterSync = fn; },
     signUp: (email, password) => enter('signUp', email, password),
     signIn: (email, password, how) => enter('signIn', email, password, how),
     guestWalks,
@@ -327,6 +333,8 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
       storage.removeItem(ACCOUNT_KEY);
       Object.assign(status, { error: '', needsSignIn: false });
       if (clean && photos) for (const id of ids) await photos.removePhotos(id);
+      // Photos of walks they joined are only copies.
+      if (photos) for (const id of new Set((await photos.allPhotos()).map((p) => p.logId).filter((x) => x.startsWith('joined-')))) await photos.removePhotos(id);
       bringBack(storage, GUEST);
       await photos?.bringBack(GUEST);
       tell();

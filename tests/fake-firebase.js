@@ -29,18 +29,26 @@ export function fakeFirebase() {
       return { status: 200, body: { user_id: uid, id_token: `id:${uid}`, refresh_token: `refresh:${uid}`, expires_in: '3600' } };
     }
     const uid = auth.replace('Bearer id:', '');
-    const mine = (path) => path.startsWith(`users/${uid}/`);
+    // Only roughly the real rules: enough for the app to work against.
+    const field = (path, k) => docs.get(path)?.fields[k]?.stringValue;
+    const mine = (path, write = false) => {
+      const [top, id, sub, who] = path.split('/');
+      if (top === 'users') return id === uid || (write && sub === 'asks' && docs.get(`users/${id}/people/${uid}`)?.fields.blocked.booleanValue === false);
+      if (top === 'invites') return true;
+      if (top !== 'shares') return false;
+      return !docs.has(`shares/${id}`) || field(`shares/${id}`, 'owner') === uid || (sub === 'members' && who === uid) || (!write && docs.has(`shares/${id}/members/${uid}`));
+    };
     const denied = bad(403, 'Missing or insufficient permissions.', 'PERMISSION_DENIED');
     if (url.endsWith(':batchGet')) {
       const names = JSON.parse(text).documents.map(rel);
-      if (!names.every(mine)) return denied;
+      if (!names.every((n) => mine(n))) return denied;
       return { status: 200, body: names.map((p) => (docs.has(p) ? { found: out(p, docs.get(p)) } : { missing: p })) };
     }
     if (url.endsWith(':commit')) {
       const { writes } = JSON.parse(text);
       for (const w of writes) {
         const path = rel(w.update?.name || w.delete);
-        if (!mine(path)) return denied;
+        if (!mine(path, true)) return denied;
         if (fake.failPhotos && path.includes('/photos/')) return bad(503, 'busy', 'UNAVAILABLE');
         const now = docs.get(path);
         if (w.currentDocument?.exists === false && now) return bad(409, 'exists', 'ALREADY_EXISTS');
@@ -49,7 +57,7 @@ export function fakeFirebase() {
       for (const w of writes) {
         if (w.delete) docs.delete(rel(w.delete)); else docs.set(rel(w.update.name), { fields: w.update.fields, updateTime: `t${tick += 1}` });
       }
-      return { status: 200, body: { writeResults: [] } };
+      return { status: 200, body: { writeResults: writes.map((w) => ({ updateTime: docs.get(rel(w.update?.name || w.delete))?.updateTime })) } };
     }
     const path = decodeURIComponent(new URL(url).pathname.split('/documents/')[1]);
     if (!mine(`${path}/`)) return denied;

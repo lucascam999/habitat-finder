@@ -1,9 +1,21 @@
 rules_version = '2';
-// Walk backup. Each person can only reach their own space. A reader (Claude)
-// can look at walks and photos but never write. Nothing can be deleted from the
-// app: a deleted walk is only marked, so it can always be brought back.
+// Walk backup and shared walks. Each person can only reach their own space. A
+// reader (Claude) can look at walks and photos but never write. Nothing in the
+// backup can be deleted from the app: a deleted walk is only marked, so it can
+// always be brought back.
+//
+// A shared walk is a separate copy under /shares that only its owner can
+// write and only its members can read. A person becomes a member by saying
+// yes, either to a link made for one person or to an ask from someone they
+// have already shared a walk with. Nobody can list accounts, shares or links.
 service cloud.firestore {
   match /databases/{db}/documents {
+    function me() { return request.auth != null ? request.auth.uid : ''; }
+    function signedIn() { return request.auth != null; }
+    function words(x, n) { return x is string && x.size() <= n; }
+    function shareOwner(sid) { return get(/databases/$(db)/documents/shares/$(sid)).data.owner; }
+    function shareOwnerAfter(sid) { return getAfter(/databases/$(db)/documents/shares/$(sid)).data.owner; }
+
     match /users/{uid} {
       function owner() { return request.auth != null && request.auth.uid == uid; }
       function reader() { return request.auth != null && exists(/databases/$(db)/documents/users/$(uid)/readers/$(request.auth.uid)); }
@@ -11,6 +23,71 @@ service cloud.firestore {
       match /versions/{id} { allow read: if owner() || reader(); allow create, update: if owner(); }
       match /photos/{id} { allow read: if owner() || reader(); allow create: if owner(); }
       match /readers/{id} { allow read, create, delete: if owner(); }
+
+      // Which of my walks are shared, which I joined, and who may ask me.
+      match /sharing/{id} { allow read, write: if owner(); }
+      match /joined/{sid} { allow read, write: if owner(); }
+      match /people/{id} { allow read, write: if owner(); }
+      // "Were you on this walk?" Only from someone I have let ask, about a walk of theirs.
+      match /asks/{sid} {
+        allow read: if owner();
+        allow delete: if owner() || (signedIn() && (resource == null || resource.data.from == me()));
+        allow create, update: if signedIn() && !owner()
+          && (resource == null || resource.data.from == me())
+          && request.resource.data.keys().hasOnly(['from', 'fromName', 'place', 'date', 'hours', 'species'])
+          && request.resource.data.from == me()
+          && words(request.resource.data.fromName, 40) && words(request.resource.data.place, 200) && words(request.resource.data.date, 10)
+          && words(request.resource.data.hours, 10) && words(request.resource.data.species, 10)
+          && get(/databases/$(db)/documents/users/$(uid)/people/$(me())).data.blocked == false
+          && shareOwnerAfter(sid) == me();
+      }
+    }
+
+    match /shares/{sid} {
+      function member() { return signedIn() && exists(/databases/$(db)/documents/shares/$(sid)/members/$(me())); }
+      function mine() { return signedIn() && shareOwner(sid) == me(); }
+      allow get: if signedIn() && (resource.data.owner == me() || member());
+      allow create: if signedIn() && request.resource.data.owner == me();
+      allow update: if signedIn() && resource.data.owner == me() && request.resource.data.owner == me();
+      allow delete: if signedIn() && resource.data.owner == me();
+
+      match /photos/{id} { allow read: if member() || mine(); allow write: if mine(); }
+
+      match /members/{uid} {
+        allow get: if signedIn() && me() == uid;
+        allow read: if mine();
+        allow delete: if (signedIn() && me() == uid) || mine();
+        // Joining uses up the link or the ask in the same step, so neither works twice.
+        allow create: if signedIn() && me() == uid && shareOwner(sid) != uid
+          && request.resource.data.keys().hasOnly(['name', 'code', 'joinedAt'])
+          && words(request.resource.data.name, 40) && words(request.resource.data.joinedAt, 30)
+          && (byLink(request.resource.data.code) || (request.resource.data.code == '' && byAsk()));
+        function byLink(code) {
+          return code.matches('^[0-9a-f]{32}$')
+            && get(/databases/$(db)/documents/invites/$(code)).data.usedBy == ''
+            && getAfter(/databases/$(db)/documents/invites/$(code)).data.usedBy == uid
+            && get(/databases/$(db)/documents/invites/$(code)).data.sid == sid
+            && get(/databases/$(db)/documents/invites/$(code)).data.owner == shareOwner(sid);
+        }
+        function byAsk() {
+          return get(/databases/$(db)/documents/users/$(uid)/asks/$(sid)).data.from == shareOwner(sid)
+            && !existsAfter(/databases/$(db)/documents/users/$(uid)/asks/$(sid));
+        }
+      }
+    }
+
+    // A link for one person. Its name is a random secret, so having it is the proof.
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && code.matches('^[0-9a-f]{32}$')
+        && request.resource.data.owner == me() && request.resource.data.usedBy == ''
+        && int(request.resource.data.expires) <= request.time.toMillis() + 8 * 86400000
+        && shareOwnerAfter(request.resource.data.sid) == me();
+      allow update: if signedIn() && resource.data.owner != me() && resource.data.usedBy == ''
+        && request.resource.data.usedBy == me()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy'])
+        && request.time.toMillis() < int(resource.data.expires);
+      allow delete: if signedIn() && (resource == null || resource.data.owner == me());
     }
   }
 }

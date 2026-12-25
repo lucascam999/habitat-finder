@@ -34,6 +34,7 @@ function sections({ spotCount, speciesCount }) {
       ['Save a spot?', 'Open it and tap the star.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
+      ['Add someone to a walk?', 'Me, then Log. Open Night review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Use it with no signal?', 'Tap the cloud at the top before you leave. Green tick means saved.'],
       ['Add my iNaturalist finds?', 'Me, then Edit. Type your username, no password needed.']])]],
@@ -68,7 +69,7 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.'))]],
     ['privacy', 'Your information', () => [
       p('You can look around without an account. Your start point stays on this phone.'),
-      p('Recording walks needs an account. Your walks, photos, targets and saved spots go with it. Logging out clears them from the phone. Other users cannot see them, but the person who runs the app can reach the online copy.')]]
+      p('Recording walks needs an account. Your walks, photos, targets and saved spots go with it. Logging out clears them from the phone. Other users cannot see them, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
   ];
 }
 

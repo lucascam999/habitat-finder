@@ -32,6 +32,9 @@ import { renderMe } from './me.js';
 import * as photoStore from './photo-store.js';
 import { backupReady, createBackup, watchBackup } from './backup.js';
 import { accountCard } from './backup-ui.js';
+import { readJoined } from './shared-core.js';
+import { createSharing } from './sharing.js';
+import { shareCard, takeJoinLink } from './sharing-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
@@ -1197,7 +1200,7 @@ function targetPanel(data) {
 // Spots already walked: imported logs plus walks logged on this phone.
 function refreshWalked(data) {
   const phone = readStore(globalThis.localStorage, LOGS_KEY, []);
-  const ids = [...repoWalksFor(data), ...(Array.isArray(phone) ? phone : [])].map((l) => l?.spotId).filter(Boolean);
+  const ids = [...repoWalksFor(data), ...(Array.isArray(phone) ? phone : []), ...readJoined()].map((l) => l?.spotId).filter(Boolean);
   useWalked(ids);
   return new Set(ids).size;
 }
@@ -1205,6 +1208,8 @@ function refreshWalked(data) {
 // Online backup of the walk logs (src/backup.js). Nothing is sent until he signs in.
 let backup = null;
 let accountBox = null;
+let sharing = null;
+let shareBox = null;
 function walkLabel(data, id) {
   const [, date, spotId] = id.match(/^(\d{4}-\d\d-\d\d)-(.+?)$/) || [null, '', id];
   const name = data.spots.find((s) => s.id === spotId)?.name || spotId.replace(/^place-/, '').replace(/-/g, ' ');
@@ -1224,6 +1229,21 @@ function startBackup(data) {
       location.reload();
     }
   });
+  const free = () => !document.querySelector('#tab-log .lg-field, .wk-panel, #tab-log [data-share-name]');
+  sharing = createSharing({
+    backup, photos: photoStore, canApply: free,
+    titleOf: (l) => l.place?.name || data.spots.find((s) => s.id === l.spotId)?.name || l.spotId,
+    onChange: () => {
+      const badge = document.querySelector('[data-tab="me"]');
+      if (badge) badge.dataset.asks = String(sharing.asks().length);
+      intelApi?.lifeNodes?.(); // works the life list out again before Me shows its count
+      shareBox?.draw();
+      if (free()) logApi?.redraw();
+      if (document.body.dataset.view === 'me' && !document.activeElement?.closest?.('input, textarea')) meApi?.refresh();
+    }
+  });
+  backup.onSynced(() => sharing.sync());
+  document.querySelector('[data-tab="me"]')?.setAttribute('data-asks', String(sharing.asks().length));
   backup.settle().catch((err) => console.warn('[habitat-finder] photos', err));
   // The Log says where walks are kept, so redraw it when backup goes on or off.
   let on = backup.status().on;
@@ -1497,9 +1517,11 @@ const RENDERERS = {
   me(root, data) {
     meApi = renderMe(root, data, {
       accountCard: () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { ownerTools: () => isOwner(getInatUser()) })) : null),
+      shareCard: () => (sharing ? (shareBox ||= shareCard(sharing, backup)).node : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null,
+        get sharing() { return backup?.status().on ? sharing : null; },
         // Walks belong to an account (Lucas, 25 Dec). Looking around needs none.
         needsLogin: () => Boolean(backup) && !backup.status().on
       }); },
@@ -1550,6 +1572,8 @@ async function start() {
   });
   let first = 'map'; // Lucas 21 Dec: open on the map
   try { first = sessionStorage.getItem(REOPEN_KEY) || first; sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
+  if (takeJoinLink()) first = 'me';
+  window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(location.hash.startsWith('#species=') ? 'intel' : first);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
 

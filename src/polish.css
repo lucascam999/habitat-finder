@@ -154,3 +154,25 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .me-acc-row .meta { display: block; overflow-wrap: anywhere; }
 .me-acc-row .btn { flex: none; }
 .me-account details > .btn, .me-account details > .linkish { display: block; margin: 8px 0; }
+/* Adding people to a walk */
+.sh-people { display: grid; }
+.sh-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.sh-row:first-child { border-top: 0; }
+.sh-row:disabled { opacity: 0.6; }
+.sh-who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sh-who .meta { display: block; }
+.sh-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--accent-soft); color: var(--on-accent-soft); }
+.sh-tick { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--accent-mid); display: grid; place-items: center; font-weight: 700; }
+.sh-row[aria-pressed="true"] .sh-tick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.sh-head { display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.sh-walk { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); overflow-wrap: anywhere; }
+.sh-card { border-color: var(--accent); margin-bottom: 10px; }
+.sh-status { margin: 0 4px 10px; }
+.lg-joined { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.lg-joined .chip { background: var(--accent-soft); color: var(--on-accent-soft); padding: 2px 9px; }
+[data-tab="me"] { position: relative; }
+[data-tab="me"][data-asks]:not([data-asks="0"])::after { content: ""; position: absolute; top: 6px; right: calc(50% - 18px); width: 9px; height: 9px; border-radius: 50%; background: var(--alert); }
+#tab-log [data-rv="people"] .me-row .btn { width: auto; margin: 0; }
+[data-rv="people"] .linkish { color: var(--accent); text-decoration: underline; }
+[data-leave-walk] { min-height: 40px; }
+.sh-card .me-row { margin-top: 10px; }

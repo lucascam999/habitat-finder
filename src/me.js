@@ -10,6 +10,7 @@ import { cleanInatLogin, getInatUser, lookupInatUser, repoWalksFor, setInatUser 
 import { loadSaved, toggleSaved } from './saved.js';
 import { kmBetween } from './data.js';
 import { home } from './home.js';
+import { readJoined } from './shared-core.js';
 import { spotView } from './scoring/view.js';
 import { targetMark } from './marks.js';
 
@@ -68,7 +69,7 @@ export function renderMe(root, data, ctx = {}) {
   const walkCount = () => {
     const local = readStore(store, LOGS_KEY, []);
     const ids = new Set(local.map((l) => l.id));
-    return repoWalksFor(data, store).filter((l) => !ids.has(l.id)).length + local.length;
+    return repoWalksFor(data, store).filter((l) => !ids.has(l.id)).length + local.length + readJoined(store).length;
   };
 
   function personalise() {
@@ -235,7 +236,7 @@ export function renderMe(root, data, ctx = {}) {
     const fill = { saved: fillSaved, targets: fillTargets, life: fillLife }[pane];
     fill?.();
     for (const [id, p] of Object.entries(paneEls)) p.hidden = id !== pane;
-    root.replaceChildren(...[head(), ctx.accountCard?.(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
+    root.replaceChildren(...[head(), ctx.accountCard?.(), ctx.shareCard?.(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
   }
 
   draw();
