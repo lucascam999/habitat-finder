@@ -12,7 +12,7 @@
 // with a bonus for snakes:
 //
 //   novelty = log(COMMON / share) / log(COMMON / RARE), clamped 0.1 to 1
-//   worth   = novelty, snakes max(novelty, 0.6) x 5, dusk species x 0.5
+//   worth   = novelty, snakes max(novelty, 0.6) x 5
 //
 // share is the species' share of all Sydney herp records (activity-profiles,
 // refreshed weekly). Records are biased toward conspicuous species, so this is
@@ -27,6 +27,10 @@
 //   Trip    = search time left after the drive, slowed on harder tracks
 //   score   = (70% Tonight + 30% Place) x (75% + 25% Trip)
 //
+// Day and night are two outings, each with its own score out of 10 from its
+// own animals (Lucas, 26 Dec 2026). Until then day reptiles added half their
+// worth to the night score.
+//
 // SCALE (1.5) puts the best verified spot on a perfect night (20 Dec 2026,
 // interest about 2.4) at Place 0.8, leaving room above it for nights when the
 // snakes are out too. With a target species filter, the app ranks on that
@@ -34,6 +38,7 @@
 // All of this is a set of judgement calls, written down in
 // docs/research/scoring-model.md, "Site score".
 import { kmBetween } from '../data.js';
+import { PART_GROUPS, partVetoes } from './day.js';
 
 /** Parts of the score. */
 export const PARTS = Object.freeze({ tonight: 0.7, place: 0.3, tripFloor: 0.75 });
@@ -41,11 +46,13 @@ export const PARTS = Object.freeze({ tonight: 0.7, place: 0.3, tripFloor: 0.75 }
 /** Record share bounds for novelty: at or above COMMON is everyday, at or below RARE is top worth. */
 export const NOVELTY = Object.freeze({ common: 0.05, rare: 0.001, min: 0.1 });
 
-/** Snake bonus and dusk discount. */
-export const BONUS = Object.freeze({ snakeFloor: 0.6, snake: 5, dusk: 0.5 });
+/** Snake bonus. */
+export const BONUS = Object.freeze({ snakeFloor: 0.6, snake: 5 });
 
 /** Interest that gives a part of 1 - 1/e (about 0.63). */
 export const SCALE = 1.5;
+/** The same for a day outing, set by the same rule: the best spot on a perfect day at Place 0.8. */
+export const DAY_SCALE = 1.5;
 
 /** Trip time assumptions (judgement calls). */
 export const TRIP = Object.freeze({
@@ -96,13 +103,11 @@ export function searchHours(km, level, walkInKm = 0) {
 }
 
 /** How much a find of this species is worth, 0.05 to 5. */
-export function worthOf(sp, profile, groupId) {
+export function worthOf(sp, profile) {
   const share = profile?.share ?? 0;
   const { common, rare, min } = NOVELTY;
   const novelty = share <= rare ? 1 : Math.min(1, Math.max(min, Math.log(common / share) / Math.log(common / rare)));
-  let w = sp?.taxon === 'snake' ? Math.max(novelty, BONUS.snakeFloor) * BONUS.snake : novelty;
-  if (groupId === 'dusk') w *= BONUS.dusk;
-  return w;
+  return sp?.taxon === 'snake' ? Math.max(novelty, BONUS.snakeFloor) * BONUS.snake : novelty;
 }
 
 /**
@@ -112,38 +117,36 @@ export function worthOf(sp, profile, groupId) {
  * @param {Map<string, object>} opts.speciesById
  * @param {Map<string, object>} opts.profiles  activity-profiles by species id
  * @param {number|null} [opts.km]  Straight-line km from the start location.
- * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); night groups only.
+ * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); nights only.
+ * @param {'night'|'day'} [opts.part]  Which outing.
  */
-export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null }) {
+export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night' }) {
   let tonightI = 0;
-  let duskI = 0;
   let placeI = 0;
   const parts = [];
-  for (const g of Object.values(score.groups)) {
-    for (const s of g.species) {
-      const w = worthOf(speciesById.get(s.speciesId), profiles.get(s.speciesId), g.id);
+  for (const id of PART_GROUPS[part]) {
+    const g = score.groups[id];
+    for (const s of g?.species ?? []) {
+      const w = worthOf(speciesById.get(s.speciesId), profiles.get(s.speciesId));
       tonightI += w * s.today;
-      if (g.id === 'dusk') duskI += w * s.today;
       placeI += w * s.bestDay;
       parts.push({ speciesId: s.speciesId, group: g.id, worth: w, today: s.today, adds: w * s.today });
     }
   }
   parts.sort((a, b) => b.adds - a.adds);
-  const tonight = 1 - Math.exp(-tonightI / SCALE);
-  const place = 1 - Math.exp(-placeI / SCALE);
-  // Dusk targets are searched before the gate locks, so only the night
-  // groups pay for a walk-in; the trip part mixes the two by tonight's interest.
-  const day = searchHours(km, spot?.difficulty?.level);
-  const night = gateWalkKm ? searchHours(km, spot?.difficulty?.level, gateWalkKm) : day;
-  const duskShare = tonightI > 0 ? duskI / tonightI : 0;
-  const trip = (duskShare * day.hours + (1 - duskShare) * night.hours) / TRIP.maxSearchHours;
-  const { drive } = day;
-  const hours = duskShare < 1 ? night.hours : day.hours;
+  const scale = part === 'day' ? DAY_SCALE : SCALE;
+  const tonight = 1 - Math.exp(-tonightI / scale);
+  const place = 1 - Math.exp(-placeI / scale);
+  // By day the gate is open, so only a night out pays for a walk-in.
+  const gateWalk = part === 'night' ? gateWalkKm : null;
+  const { drive, walk, hours, level } = searchHours(km, spot?.difficulty?.level, gateWalk ?? 0);
+  const trip = hours / TRIP.maxSearchHours;
   // A safety veto (gusts, storm, heavy rain) makes it a no-go night: 0, not
   // a score carried by the spot's potential alone.
-  const vetoed = score.vetoes?.length > 0;
+  const vetoed = partVetoes(score, part).length > 0;
   const value = vetoed ? 0 : (PARTS.tonight * tonight + PARTS.place * place) * (PARTS.tripFloor + (1 - PARTS.tripFloor) * trip);
   return {
+    part,
     ten: Math.floor(value * 100 + 1e-9) / 10,
     value,
     parts: { tonight, place, trip },
@@ -152,6 +155,6 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
     hours: Math.round(hours * 10) / 10,
     drive: Math.round(drive * 10) / 10,
     vetoed,
-    gateWalk: gateWalkKm ? { km: gateWalkKm, hours: Math.round(night.walk * 10) / 10, level: night.level } : null
+    gateWalk: gateWalk ? { km: gateWalk, hours: Math.round(walk * 10) / 10, level } : null
   };
 }

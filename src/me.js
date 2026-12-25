@@ -157,8 +157,8 @@ export function renderMe(root, data, ctx = {}) {
     return bar;
   }
 
-  // Saved spots with tonight's site score and the chance of any find tonight
-  // against the best night (same numbers as Tonight).
+  // Saved spots with today's site score and the chance of any find, against
+  // the best day or night (same numbers as Today).
   let scoring = false;
   function fillSaved() {
     const box = paneEls.saved;
@@ -177,8 +177,8 @@ export function renderMe(root, data, ctx = {}) {
       const spot = spots.get(id);
       const km = ctx.kmTo?.(spot) ?? Math.round(kmBetween(home(), spot.location) * 10) / 10;
       const row = scorer?.rows.get(id);
-      const site = row ? scorer.site(id, km) : null;
-      const view = row ? spotView(row.score, species) : null;
+      const site = row ? scorer.site(id, km, ctx.getTime?.() ?? 'all') : null;
+      const view = row ? spotView(row.score, species, { part: site.part }) : null;
       return { spot, km, site, view };
     });
     rows.sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0));
@@ -193,18 +193,18 @@ export function renderMe(root, data, ctx = {}) {
       });
       const scoreLine = site
         ? el('div', { class: 'me-score' },
-          el('span', { class: `go-${siteGo(site).level}` }, el('b', {}, site.ten.toFixed(1)), el('small', {}, ` /10 tonight, ${siteGo(site).word.toLowerCase()}`)),
-          el('span', { class: 'meta go-text' }, 'any find ', el('b', { class: `go-${siteGo(site).level}` }, `${view.pct}%`), ` \u00b7 best night ${view.bestPct}%`))
-        : el('div', { class: 'me-score meta' }, scorer ? 'Working out tonight\u2019s score...' : 'Scores load on the live data.');
+          el('span', { class: `go-${siteGo(site).level}` }, el('b', {}, site.ten.toFixed(1)), el('small', {}, ` /10 ${site.part === 'day' ? 'by day' : 'tonight'}, ${siteGo(site).word.toLowerCase()}`)),
+          el('span', { class: 'meta go-text' }, 'any find ', el('b', { class: `go-${siteGo(site).level}` }, `${view.pct}%`), ` \u00b7 best ${view.part} ${view.bestPct}%`))
+        : el('div', { class: 'me-score meta' }, scorer ? 'Working out today\u2019s score...' : 'Scores load on the live data.');
       const bar = site ? el('div', { class: `me-bar go-${siteGo(site).level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
-      const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 tonight` : ''}. Open spot.` },
+      const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 ${site.part === 'day' ? 'by day' : 'tonight'}` : ''}. Open spot.` },
         el('b', {}, spot.name),
         el('span', { class: 'meta' }, `${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km away`));
       open.addEventListener('click', () => ctx.openSpot?.(spot.id));
       return el('li', { class: 'card me-saved' }, el('div', { class: 'me-saved-top' }, open, unstar), scoreLine, bar);
     });
     box.replaceChildren(
-      el('p', { class: 'meta me-note' }, `${ids.length} saved spot${ids.length === 1 ? '' : 's'}, best tonight first.`),
+      el('p', { class: 'meta me-note' }, `${ids.length} saved spot${ids.length === 1 ? '' : 's'}, best first.`),
       el('ul', { class: 'me-list' }, ...cards));
   }
 

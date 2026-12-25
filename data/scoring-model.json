@@ -1686,10 +1686,11 @@
     },
     {
       "id": "dusk",
-      "label": "Dusk lizards and snakes",
+      "label": "Day reptiles",
       "window": {
-        "start": "sunset-60",
-        "end": "sunset+30"
+        "start": "sunrise+30",
+        "end": "sunset+0",
+        "best": 3
       },
       "why": "Diurnal species are only dusk targets (Lucas's rule). Their Sydney records fall away after 7pm.",
       "windowEvidence": [
@@ -1733,7 +1734,7 @@
         {
           "key": "sun",
           "label": "Daytime cloud",
-          "input": "cloudDay",
+          "input": "cloudWindow",
           "points": [
             [
               0,

@@ -5,7 +5,10 @@
 // score in the list. Pure functions, no DOM. docs/research/scoring-model.md,
 // "Best times".
 import { anyOf, findChance, groupConditions, guildModel, guildOf, NIGHT_GROUPS } from './model.js';
-import { nightInputs, resolveWindow } from './weather.js';
+import { daylight, nightInputs, resolveWindow } from './weather.js';
+import { partOfGroup } from './day.js';
+
+export { clockText, spanText } from './clock-text.js';
 import { clockFactor } from './night-clock.js';
 
 export const STEP = 30; // minutes; the forecast is hourly, so finer would be false precision
@@ -36,7 +39,9 @@ export function inputsAt(om, date, min, place) {
     if (a === null || a === undefined) return null;
     return Math.round((b === null || b === undefined ? a : a + (b - a) * f) * 10) / 10;
   };
-  return { ...w, tempWindow: between('temperature_2m'), rhWindow: between('relative_humidity_2m'), windMax: between('wind_speed_10m') };
+  const light = daylight(om, date, place);
+  const dayPart = Math.round(((min + STEP / 2 - light.sunrise) / Math.max(1, light.sunset - light.sunrise)) * 100) / 100;
+  return { ...w, dayPart, tempWindow: between('temperature_2m'), rhWindow: between('relative_humidity_2m'), windMax: between('wind_speed_10m') };
 }
 
 /**
@@ -73,38 +78,47 @@ export function scoreAt(score, { inputs, groupModels, clock }) {
   const ids = NIGHT_GROUPS.filter((id) => groups[id]);
   const night = ids.flatMap((id) => groups[id].species);
   const vetoes = [...new Map((ids.length ? ids : Object.keys(groups)).flatMap((id) => groupVetoes[id]).map((v) => [v.id, v])).values()];
-  return { score: { ...score, groups, vetoes: [], today: anyOf(night.map((s) => s.today)), expected: night.reduce((a, s) => a + s.today, 0) }, vetoes, groupVetoes, active };
+  return { score: { ...score, groups, vetoes: [], dayVetoes: [], today: anyOf(night.map((s) => s.today)), expected: night.reduce((a, s) => a + s.today, 0) }, vetoes, groupVetoes, active };
 }
 
+/** Night animals are charted from this long before sunset, day animals to this long after it (minutes). */
+const NIGHT_FROM = -60;
+const DAY_TO = 30;
+const NIGHT_END = 25 * 60;
+
 /**
- * The evening in half hours: night animals from an hour before sunset to 1am,
- * or the dusk animals alone around sunset.
- * @returns {{ sunset: number, points: {min: number, inputs: object, score: object, vetoes: object[], groupVetoes: object, active: Map}[] } | null}
+ * The day in half hours: day animals from sunrise to half an hour after
+ * sunset, night animals from an hour before sunset to 1am. Each point holds
+ * only the groups out at that hour, so the two never lend each other a score.
+ * @param {('day'|'night')[]} o.parts
+ * @returns {{ sunrise: number, sunset: number, points: {min: number, inputs: object, score: object, vetoes: object[], groupVetoes: object, active: Map}[] } | null}
  */
-export function evening(score, { om, date, place, groupModels, profiles, dusk = false }) {
-  const sunset = sunsetOf(om, date);
-  if (sunset === null) return null;
-  // Diurnal animals are never night targets, so the two are charted apart.
-  score = { ...score, groups: Object.fromEntries(Object.entries(score.groups).filter(([id]) => (id === 'dusk') === dusk)) };
+export function evening(score, { om, date, place, groupModels, profiles, parts = ['night'] }) {
+  if (sunsetOf(om, date) === null) return null;
+  const { sunrise, sunset } = daylight(om, date, place);
   const floor = (m) => Math.floor(m / STEP) * STEP;
-  const from = floor(sunset - (dusk ? 120 : 60));
-  const to = dusk ? floor(sunset + 60) : 25 * 60;
-  const wins = new Map([...groupModels].map(([id, gm]) => [id, resolveWindow(gm.window, sunset)]));
+  const has = (part) => parts.includes(part) && Object.keys(score.groups).some((id) => partOfGroup(id) === part);
+  const hours = { day: [floor(sunrise), sunset + DAY_TO], night: [floor(sunset + NIGHT_FROM), NIGHT_END] };
+  const on = parts.filter(has);
+  if (!on.length) return null;
+  const from = Math.min(...on.map((p) => hours[p][0]));
+  const to = Math.max(...on.map((p) => hours[p][1]));
+  const wins = new Map([...groupModels].map(([id, gm]) => [id, resolveWindow(gm.window, sunset, sunrise)]));
+  // Day animals carry their time of day in the group's own curve (dayPart).
   const points = [];
   for (let min = from; min < to; min += STEP) {
     const mid = min + STEP / 2;
-    const clock = (id, group) => {
-      // Diurnal animals are dusk targets only: none once their window shuts.
-      if (group === 'dusk' && mid > wins.get('dusk').end) return 0;
-      return clockFactor(profiles.get(id), mid, sunset, wins.get(group));
-    };
+    const out = on.filter((p) => mid >= hours[p][0] && mid <= hours[p][1]);
+    if (!out.length) continue;
+    const groups = Object.fromEntries(Object.entries(score.groups).filter(([id]) => out.includes(partOfGroup(id))));
+    const clock = (id, group) => (partOfGroup(group) === 'day' ? 1 : clockFactor(profiles.get(id), mid, sunset, wins.get(group)));
     try {
       const inputs = inputsAt(om, date, min, place);
       if (inputs.tempWindow === null) continue; // a gap in the forecast is left out, not guessed
-      points.push({ min, inputs, ...scoreAt(score, { inputs, groupModels, clock }) });
+      points.push({ min, inputs, ...scoreAt({ ...score, groups }, { inputs, groupModels, clock }) });
     } catch { /* past the end of the forecast */ }
   }
-  return points.length > 2 ? { sunset, points } : null;
+  return points.length > 2 ? { sunrise, sunset, points } : null;
 }
 
 /** Runs of neighbouring points that pass `test`, as { from, to } in minutes. */
@@ -130,18 +144,4 @@ export function bestStretch(points, floor = 0) {
   if (!top) return null;
   const run = runs(points, (p) => p.value > 0 && p.value - floor >= (top.value - floor) * NEAR_PEAK - 1e-9).find((r) => top.min >= r.from && top.min < r.to);
   return { ...run, peak: top, flat: run.from === points[0].min && run.to === points.at(-1).min + STEP };
-}
-
-/** 20:30 as "8:30pm", 24:00 as "midnight". */
-export function clockText(min) {
-  const m = ((min % 1440) + 1440) % 1440;
-  if (m === 0) return 'midnight';
-  const h = Math.floor(m / 60);
-  return `${((h + 11) % 12) + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${h < 12 ? 'am' : 'pm'}`;
-}
-
-/** "8:30 to 10pm", "11pm to 12:30am". */
-export function spanText({ from, to }) {
-  const [a, b] = [clockText(from), clockText(to)];
-  return a.slice(-2) === b.slice(-2) && /[ap]m$/.test(a) ? `${a.slice(0, -2)} to ${b}` : `${a} to ${b}`;
 }

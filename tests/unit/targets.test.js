@@ -22,11 +22,11 @@ const SPOTS = [
   spot('far', [t('rare-gecko', 'geckos')], { location: { lat: -34.3, lng: 151.0, precision: 'area' } })
 ];
 
-test('diurnal species switch the map to dusk, night species to night', () => {
-  assert.equal(targetTime(SPECIES[1]), 'dusk');
+test('diurnal species switch the map to day, night species to night', () => {
+  assert.equal(targetTime(SPECIES[1]), 'day');
   assert.equal(targetTime(SPECIES[0]), 'night');
-  assert.equal(targetTime({ group: 'dusk', activity: 'crepuscular' }), 'dusk');
-  assert.equal(describe(SPECIES[1]), 'Snake, dusk only');
+  assert.equal(targetTime({ group: 'dusk', activity: 'crepuscular' }), 'day');
+  assert.equal(describe(SPECIES[1]), 'Snake, day');
   assert.match(describe(SPECIES[2]), /threatened, area level only/);
 });
 

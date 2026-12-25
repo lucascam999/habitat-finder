@@ -1,26 +1,30 @@
-// Planner (Lucas, 20 Dec): the next 7 nights from the forecast, scored by the
-// same engine as Tonight. Pure functions here; drawing lives in main.js.
+// Planner (Lucas, 20 Dec): the next 7 days from the forecast, scored by the
+// same engine as Today. Pure functions here; drawing lives in main.js.
 // Layout chosen 20 Dec: a day strip on top with the best outings underneath.
 
 import { goFor, siteGo } from './scoring/go.js';
 import { findChance } from './scoring/model.js';
 import { pct } from './scoring/view.js';
+import { DAY_GROUP, partVetoes } from './scoring/day.js';
+import { spanText } from './scoring/clock-text.js';
 
 const GROUPS = ['snakes', 'frogs', 'geckos', 'dusk'];
+/** Things to chase that are scored out of 10, not as a chance. */
+export const TIMES = ['all', 'day', 'night'];
 
 const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
 
 /**
  * Value of one spot-night for what is being chased.
  * @param {object} row  { spot, date, score }
- * @param {string} metric  'all' | a group id | a species id
- * @param {(row) => object} siteFor  site score for the row
+ * @param {string} metric  'all' | 'day' | 'night' | a group id | a species id
+ * @param {(row, time) => object} siteFor  site score for the row and Day / Night / All
  * @returns {{ value: number, label: string }}  value 0 to 1, label for display
  */
 export function metricValue(row, metric, siteFor) {
-  if (metric === 'all') {
-    const s = siteFor(row);
-    return { value: s.value, label: s.ten.toFixed(1), go: siteGo(s) };
+  if (TIMES.includes(metric)) {
+    const s = siteFor(row, metric);
+    return { value: s.value, label: s.ten.toFixed(1), go: siteGo(s), part: s.part };
   }
   if (GROUPS.includes(metric)) {
     const p = row.score.groups[metric]?.today ?? 0;
@@ -46,13 +50,13 @@ export function withoutVeto(score) {
     groups[id] = { ...g, species, today: anyOf(species.map((s) => s.today)), expected: species.reduce((a, s) => a + s.today, 0) };
   }
   const night = ['frogs', 'snakes', 'geckos'].filter((id) => groups[id]).flatMap((id) => groups[id].species);
-  return { ...score, groups, vetoes: [], today: anyOf(night.map((s) => s.today)), expected: night.reduce((a, s) => a + s.today, 0) };
+  return { ...score, groups, vetoes: [], dayVetoes: [], today: anyOf(night.map((s) => s.today)), expected: night.reduce((a, s) => a + s.today, 0) };
 }
 
 /** The safety limits that zero what is being chased: a group, a species, or (neither) the night. */
-export function vetoesFor(score, { group, speciesId } = {}) {
+export function vetoesFor(score, { group, speciesId, part = 'night' } = {}) {
   if (speciesId) return Object.values(score.groups).filter((g) => g.species.some((s) => s.speciesId === speciesId)).flatMap((g) => g.conditions?.vetoes ?? []);
-  return (group ? score.groups[group]?.conditions?.vetoes : score.vetoes) ?? [];
+  return (group ? score.groups[group]?.conditions?.vetoes : partVetoes(score, part)) ?? [];
 }
 
 /** A tripped safety limit in a few words, with the forecast figure. */
@@ -76,7 +80,7 @@ export function planDays(rows, dates, metric, siteFor) {
       .sort((a, b) => b.value - a.value);
     // A vetoed night scores 0. Keep what it would be if the forecast eases,
     // greyed, so a windy forecast days out does not hide a good night.
-    const vetoes = [...new Map(night.flatMap((r) => r.score.vetoes || []).map((v) => [v.id, v])).values()];
+    const vetoes = [...new Map(night.flatMap((r) => (metric === 'day' || metric === DAY_GROUP ? partVetoes(r.score, 'day') : r.score.vetoes || [])).map((v) => [v.id, v])).values()];
     const ifCalm = ranked.length || !vetoes.length ? [] : night
       .map((r) => ({ row: { ...r, score: withoutVeto(r.score) } }))
       .map((x) => ({ ...x, ...metricValue(x.row, metric, siteFor) }))
@@ -94,10 +98,14 @@ export function bestOutings(days, n = 3) {
     .slice(0, n);
 }
 
-/** Night window text for what is being chased. */
-export function windowText(metric) {
-  return metric === 'dusk' ? 'around sunset' : '8 to 11pm';
+/** The best hours by day for a scored spot, eg "9am to 12pm". */
+export function daySpan(score) {
+  const w = score?.groups?.[DAY_GROUP]?.window;
+  return w ? spanText({ from: w.startMin, to: w.endMin }) : 'by day';
 }
+
+/** Search hours for a day or a night out. */
+export const windowText = (part, score = null) => (part === 'day' ? daySpan(score) : '8 to 11pm');
 
 /** Short weather line for a night, from nightInputs (frogs window). */
 export function weatherLine(w) {
@@ -113,7 +121,7 @@ export function weatherLine(w) {
 
 /** Day label like "Wed 23". */
 export function dayLabel(date, today) {
-  if (date === today) return { day: 'Tonight', num: '' };
+  if (date === today) return { day: 'Today', num: '' };
   const d = new Date(`${date}T12:00:00Z`);
   return { day: d.toLocaleDateString('en-AU', { weekday: 'short', timeZone: 'UTC' }), num: String(d.getUTCDate()) };
 }

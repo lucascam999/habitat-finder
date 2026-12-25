@@ -6,7 +6,7 @@
 // relative_humidity_2m, precipitation, wind_speed_10m, wind_gusts_10m,
 // cloud_cover, weather_code. Daily: temperature_2m_min, sunset.
 
-import { moonlight } from './astro.js';
+import { dayLengthMin, moonlight } from './astro.js';
 
 export const OPEN_METEO_HOURLY = [
   'temperature_2m', 'relative_humidity_2m', 'precipitation', 'wind_speed_10m',
@@ -41,15 +41,22 @@ function hhmmToMin(s) {
 
 /**
  * Resolve a window like {start: "20:00", end: "23:00"} or
- * {start: "sunset-60", end: "sunset+30"} into minutes after local midnight.
+ * {start: "sunrise+30", end: "sunset+0"} into minutes after local midnight.
  */
-export function resolveWindow(window, sunsetMin) {
+export function resolveWindow(window, sunsetMin, sunriseMin = null) {
   const one = (s) => {
-    const m = /^sunset([+-]\d+)$/.exec(s);
-    if (m) return sunsetMin + Number(m[1]);
+    const m = /^(sunset|sunrise)([+-]\d+)$/.exec(s);
+    if (m) return (m[1] === 'sunset' ? sunsetMin : sunriseMin) + Number(m[2]);
     return hhmmToMin(s);
   };
   return { start: one(window.start), end: one(window.end) };
+}
+
+/** Sunrise and sunset on a date, in minutes after local midnight. */
+export function daylight(om, date, place) {
+  const iso = om.daily.sunset[om.daily.time.indexOf(date)];
+  const sunset = iso ? hhmmToMin(iso.slice(11, 16)) : 20 * 60;
+  return { sunset, sunrise: sunset - Math.round(dayLengthMin(date, place.lat, place.lng)) };
 }
 
 /**
@@ -59,7 +66,7 @@ export function resolveWindow(window, sunsetMin) {
  */
 export function windowHours(om, date, window) {
   const sunset = om.daily.sunset[om.daily.time.indexOf(date)];
-  const win = resolveWindow(window, sunset ? hhmmToMin(sunset.slice(11, 16)) : 20 * 60);
+  const win = 'startMin' in window ? { start: window.startMin, end: window.endMin } : resolveWindow(window, sunset ? hhmmToMin(sunset.slice(11, 16)) : 20 * 60);
   const out = [];
   for (let hour = Math.floor(win.start / 60); hour * 60 < win.end; hour++) {
     const i = om.hourly.time.indexOf(`${date}T${String(hour).padStart(2, '0')}:00`);
@@ -111,9 +118,8 @@ export function nightInputs(om, date, window, place) {
   const idx = (iso) => t.indexOf(iso);
   const dayIdx = om.daily.time.indexOf(date);
   if (dayIdx < 0) throw new Error(`no daily data for ${date}`);
-  const sunsetIso = om.daily.sunset[dayIdx];
-  const sunsetMin = sunsetIso ? hhmmToMin(sunsetIso.slice(11, 16)) : 20 * 60;
-  const win = resolveWindow(window, sunsetMin);
+  const light = daylight(om, date, place);
+  const win = resolveWindow(window, light.sunset, light.sunrise);
 
   // Hours inside the window: each hourly value stands for its whole hour.
   const hours = [];
@@ -167,6 +173,9 @@ export function nightInputs(om, date, window, place) {
     rain72: round1(rainBack(72)),
     meanMin10: mins.length >= 5 ? round1(mean(mins)) : null,
     cloudDay: round1(mean(day)),
+    cloudWindow: round1(mean(pick('cloud_cover'))),
+    // Where the middle of the window sits between sunrise (0) and sunset (1).
+    dayPart: Math.round((((win.start + win.end) / 2 - light.sunrise) / Math.max(1, light.sunset - light.sunrise)) * 100) / 100,
     moonlight: Math.round(mean(moon) * 100) / 100
   };
 }

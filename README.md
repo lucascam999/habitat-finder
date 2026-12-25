@@ -1,6 +1,6 @@
 # Habitat Finder
 
-A personal field web app for finding herps (frogs, nocturnal snakes, geckos, dusk lizards) at night, starting around Wahroonga, Sydney.
+A personal field web app for finding herps (frogs, nocturnal snakes, geckos, day reptiles) by day or night, starting around Wahroonga, Sydney.
 
 Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is switched on).
 
@@ -22,7 +22,7 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 3. Cross-file rules then run. A spot is skipped if:
    - its access record or subarea is missing,
    - a target species is missing,
-   - a diurnal species is listed as a night target (diurnal species are allowed in the dusk group only),
+   - a diurnal species is listed as a night target (diurnal species are allowed in the day group, id `dusk`, only),
    - a target sits in the wrong animal group,
    - its park bans night walk-ins and the spot is not a road cruise.
 
