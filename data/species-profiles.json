@@ -217,6 +217,204 @@
       ]
     },
     {
+      "id": "barking-marsh-frog",
+      "summary": "Inland marsh frog with a call like a distant dog. Comes in along the northern and western edge of the area.",
+      "when": {
+        "text": "Breeds mainly spring to autumn, or any time after rain (FrogID). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Breeds in newly flooded grassy edges and roadside ditches after rain (FrogID, NSW Government).",
+        "basis": "species",
+        "rain": "After rain, when edges flood."
+      },
+      "where": {
+        "text": "Woodland, grassland and floodplain west of the ranges, in dams, swamps, claypans and slow rivers (NSW Government, FrogID).",
+        "microhabitat": "Floating or emergent plants in shallow, still water.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at dams and flooded ditches on the inland side. It often calls hidden among floating plants."
+      },
+      "call": "One short bark, \"whrup\" or \"rup\", repeated every few seconds (Frogs of Australia, NSW Government).",
+      "identification": {
+        "features": "Beige or grey-brown with large, ragged-edged brown to olive blotches, often a pink, red or orange patch on the upper eyelid, white belly (FrogID, Frogs of Australia).",
+        "size": "Up to 5.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Spotted Marsh Frog",
+            "howToTell": "Its blotches have neat edges, it often has a stripe down the back, and it very rarely has the coloured eyelid. The call is the surest check (Frogs of Australia, FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-fletcheri",
+          "title": "FrogID: Barking Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://frogs.org.au/frogs/species/Limnodynastes/fletcheri",
+          "title": "Frogs of Australia: Limnodynastes fletcheri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=22033&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Barking Marsh Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bathurst-grassland-earless-dragon",
+      "summary": "One of Australia's rarest reptiles: a small grassland dragon known only from the plains around Bathurst. Critically endangered.",
+      "when": {
+        "text": "Torpid in winter, roughly May to September (BioNet). NSW surveys run October to April. No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific trigger found. Inactive in the cold months (BioNet).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Treeless or sparsely treed native grassland and open country on the plains around Bathurst, up to about 1,200 m (BioNet).",
+        "microhabitat": "Tussocks, partly buried rocks, and spider and insect holes, with small patches of bare ground between.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Not a field target. If you ever photograph one, report it to the NSW Government rather than posting where it was."
+      },
+      "identification": {
+        "features": "Three thin white lines from the neck down the body and tail over uneven brown cross-bands, and no ear openings (BioNet).",
+        "size": "About 7 cm head and body, 16 cm in all",
+        "lookAlikes": [
+          {
+            "name": "Mountain Dragon and young Jacky Dragon",
+            "howToTell": "Both have visible ear openings; earless dragons do not."
+          }
+        ]
+      },
+      "diet": "Small invertebrates, including ants, beetles, spiders and moths (BioNet).",
+      "conservation": "Critically endangered in NSW and nationally (BioNet). Area-level locations only.",
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20379",
+          "title": "NSW BioNet profile: Bathurst Grassland Earless Dragon",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
+          "title": "NSW survey guide for threatened reptiles (2022)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=965993&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Bathurst Grassland Earless Dragon",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "beeping-froglet",
+      "summary": "Tiny inland froglet, near identical to the Common Eastern Froglet until it calls. Also called the Eastern Sign-bearing or Plains Froglet.",
+      "when": {
+        "text": "Can breed at any time of year, peaking late winter to spring (NSW Government). Calls all year, often by day as well (Frogs of Australia). Only 2 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          8,
+          9,
+          10
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific weather threshold found; breeds in almost any still or seeping water. Group frog evidence applies.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forest, heath, grassland and cleared pasture, breeding in ponds, dams, swamps, soaks and flooded grass (NSW Government, Frogs of Australia). Records in this area sit west of the Divide, around Bathurst and Oberon (Atlas of Living Australia).",
+        "microhabitat": "Grassy or muddy pond edges; shelters under logs and debris near water.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen at farm-country ponds and roadside ditches west of the mountains. The call is what separates it, so record it."
+      },
+      "call": "A single long, harsh, squelching \"eeeeeeeek\", repeated every few seconds (Frogs of Australia).",
+      "identification": {
+        "features": "Grey, brown or sandy with darker patches or stripes, often a dark triangle between the eyes and barred legs; belly cream to light grey with fine flecks (FrogID, Frogs of Australia).",
+        "size": "Up to 2.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Common Eastern Froglet",
+            "howToTell": "Told by call: one long squelching \"eeeeek\" here, against the \"crick-crick-crick\" of the Common Eastern Froglet."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/crinia-parinsignifera",
+          "title": "FrogID: Beeping Froglet",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://frogs.org.au/frogs/species/Crinia/parinsignifera/",
+          "title": "Frogs of Australia: Crinia parinsignifera",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=25224&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Beeping Froglet",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "black-rock-skink",
       "summary": "Large, very dark rock skink living in family groups. Only 2 records within 30 km; more common inland.",
       "when": {
@@ -489,6 +687,219 @@
       ]
     },
     {
+      "id": "booroolong-frog",
+      "summary": "Warty grey-brown frog of rocky, west-flowing streams on the far side of the Great Divide. Endangered.",
+      "when": {
+        "text": "Breeds in spring and early summer (BioNet). NSW surveys run October to December, in the first two to three hours after sunset (NSW threatened frog survey guide). In summer it sometimes basks by day on rocks beside flowing water (BioNet). Only 17 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "NSW survey guidance says to avoid dry, windy or cold nights and heavy rain.",
+        "basis": "species",
+        "rain": "Not heavy rain."
+      },
+      "where": {
+        "text": "Permanent streams with cobble banks or bedrock and fringing ferns, sedges or grasses, mostly west-flowing (BioNet). In the Blue Mountains reserves it is recorded from Kanangra-Boyd (1998) and Wollemi (1980).",
+        "microhabitat": "On or near cobble banks and rock at the water's edge.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "creek-search"
+        ],
+        "text": "Scan rocky stream edges with a torch from the bank. The survey guide says sound recorders rarely work beside noisy streams, so looking beats listening. Leave rocks alone, stay off the cobbles where you can, and clean boots between creeks because of chytrid. Log it at area level only."
+      },
+      "call": "A soft purring \"craww craww craww\" (BioNet).",
+      "identification": {
+        "features": "Grey, olive, brown or reddish-brown with indistinct darker markings, slightly warty skin, white belly, toes nearly fully webbed (BioNet, FrogID).",
+        "size": "Up to 5.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Lesueur's Stony-creek Frog",
+            "howToTell": "Less toe webbing (FrogID). The NSW survey guide says stony-creek frogs often need a close check to separate."
+          },
+          {
+            "name": "Broad-palmed Rocket Frog",
+            "howToTell": "Less toe webbing (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Endangered in NSW and nationally (BioNet). Lost from much of its range to chytrid, sediment, willows, stock and introduced fish. Area-level locations only.",
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10484",
+          "title": "NSW BioNet profile: Booroolong Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-booroolongensis",
+          "title": "FrogID: Booroolong Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area frog checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1633174&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Booroolong Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bougainvilles-skink",
+      "summary": "Slender sand-swimming skink with tiny legs. Also called the South-eastern Slider.",
+      "when": {
+        "text": "No activity time found in the sources read; it spends most of its time hidden under litter, loose sand and flat stones (via Wikipedia). Only 1 research-grade iNaturalist record within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No species-specific trigger found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Loose soil under large stones in dry forest, woodland and heath (Museums Victoria). On the Gardens of Stone, Wollemi and Yengo checklists.",
+        "microhabitat": "Under rocks and litter in loose soil.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Chance find only. It lives under rocks, and rocks should stay where they are."
+      },
+      "identification": {
+        "features": "Grey-brown with cream sides, a dark stripe from the snout to the tail base, very small legs, and an orange or speckled tail, reddish when young (Museums Victoria, Ecolinc).",
+        "size": "Up to 7 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Yellow-bellied Three-toed Skink",
+            "howToTell": "Brown with an orange-yellow belly, and no dark side stripe running from the snout."
+          }
+        ]
+      },
+      "diet": "Small invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/3233",
+          "title": "Museums Victoria: Bougainville's Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/node/4173",
+          "title": "Ecolinc Victorian grasslands: Bougainville's Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bougainville%27s_skink",
+          "title": "Wikipedia: Bougainville's skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=104403&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Bougainville's Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "boulengers-skink",
+      "summary": "Small inland skink with a crisp white side stripe and an orange tail when young. Common on the dry slopes, absent from the high country.",
+      "when": {
+        "text": "Active by day (Australian Faunal Directory). Mates in spring and summer (via Wikipedia, citing Henle 1989). Only 4 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12,
+          1
+        ]
+      },
+      "triggers": {
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Woodland, open forest and shrubland with litter and fallen timber (Australian Faunal Directory, Wikipedia citing Cogger 2014). In north-western Wollemi it is common on dry rubble slopes and very rare on sandstone (NSW National Parks).",
+        "microhabitat": "Litter and fallen branches in dry woodland.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch litter and fallen branches in dry box woodland on a warm morning."
+      },
+      "identification": {
+        "features": "Grey or brown with darker flecks in lines, a thin white stripe from mouth to groin with a thicker black stripe above it. Young have a red-orange tinge on the tail (Canberra Nature Map).",
+        "size": "About 5 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Pale-flecked Garden Sunskink",
+            "howToTell": "No crisp white stripe from mouth to groin."
+          }
+        ]
+      },
+      "diet": "Insects, spiders and snails (via Wikipedia, citing Hoser 1989).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://canberra.naturemapr.org/species/8657",
+          "title": "Canberra Nature Map: Boulenger's Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Morethia_boulengeri",
+          "title": "Australian Faunal Directory: Morethia boulengeri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Morethia_boulengeri",
+          "title": "Wikipedia: Morethia boulengeri (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37920&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Boulenger's Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "broad-headed-snake",
       "summary": "Endangered sandstone specialist: under rock slabs on cliff edges in cooler months, up in tree hollows near escarpments in summer. Hunts velvet geckos at night.",
       "when": {
@@ -690,6 +1101,76 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=109465&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: broad-tailed-gecko",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "brown-snouted-blind-snake",
+      "summary": "Small, worm-like burrowing snake of inland NSW and Queensland, on the edge of its range here.",
+      "when": {
+        "text": "Nocturnal (Australian Faunal Directory). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. A close relative, the Proximus Blind Snake, is usually seen after heavy rain or on warm, damp nights (SWIFFT).",
+        "basis": "related-species"
+      },
+      "where": {
+        "text": "Lives in the soil (Australian Faunal Directory), in forest and savanna (IUCN 2018, via Wikipedia). On the Wollemi (1995) and Yengo (1975) checklists.",
+        "microhabitat": "Underground in soil; on the surface on warm, wet nights.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Watch quiet roads and tracks on warm, wet nights. Easily overlooked. Blind snakes are very hard to tell apart; one Victorian guide says a microscope is needed, so photograph the snout from above and the side."
+      },
+      "identification": {
+        "features": "Brownish above and yellowish below, with a very prominent, rounded snout and 20 scale rows around the body (Boulenger 1893, via Wikipedia).",
+        "size": "About 20 cm, up to 30 cm",
+        "lookAlikes": [
+          {
+            "name": "Blackish Blind Snake",
+            "howToTell": "Grows much larger, to 75 cm (Australian Museum)."
+          }
+        ]
+      },
+      "diet": "Mainly ant and termite larvae and pupae (Australian Faunal Directory).",
+      "conservation": "Not listed. Harmless.",
+      "sources": [
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Anilios_wiedii",
+          "title": "Australian Faunal Directory: Anilios wiedii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Brown-snouted_blind_snake",
+          "title": "Wikipedia: Brown-snouted blind snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Typhlopidae/Anilios/wiedii/",
+          "title": "Australian Reptile Online Database: Brown-snouted Blind Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=539304&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Brown-snouted Blind Snake",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -1631,6 +2112,91 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=35047&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: dwarf-crowned-snake",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dwyers-snake",
+      "summary": "Small, secretive night snake of the inland slopes with a solid black cap. Also called the Black-naped Hooded Snake.",
+      "when": {
+        "text": "Nocturnal (Canberra Nature Map). Females of this group of small snakes ovulate in late spring and give birth in summer (Shine 1988). Only 3 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Group evidence: NSW survey guidance for related nocturnal elapids wants air above 18 C, ideally 1 to 2 days after rain on a humid night (evidence: nsw-reptile-survey-guide-2022).",
+        "basis": "group",
+        "minTempC": 18
+      },
+      "where": {
+        "text": "Open woodland and grassland, mostly west of the Divide (Canberra Nature Map, Australian Faunal Directory). On the Gardens of Stone, Wollemi and Yengo checklists.",
+        "microhabitat": "Shelters under rocks, debris and litter, and in old burrows (Canberra Nature Map).",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Look on warm nights along quiet roads and tracks in dry western woodland. Do not turn rocks or logs. Never handle."
+      },
+      "identification": {
+        "features": "Tan to brown with an unbroken black cap from the nape to between the nostrils (Canberra Nature Map).",
+        "size": "About 35 cm, up to 60 cm",
+        "lookAlikes": [
+          {
+            "name": "Red-naped Snake",
+            "howToTell": "Has a red or orange patch on the nape, behind a black head and neck."
+          },
+          {
+            "name": "Juvenile Eastern Brown Snake",
+            "howToTell": "Also has black on the head, with a separate dark band on the neck. Treat any small snake with a black head as dangerous."
+          }
+        ]
+      },
+      "diet": "Small lizards, mainly skinks and geckos (Canberra Nature Map, Wikipedia citing published sources).",
+      "conservation": "Not listed. Venomous; look, do not handle.",
+      "sources": [
+        {
+          "url": "https://canberra.naturemapr.org/species/9737",
+          "title": "Canberra Nature Map: Dwyer's Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Suta_dwyeri",
+          "title": "Australian Faunal Directory: Suta dwyeri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.vic.gov.au/__data/assets/pdf_file/0026/664433/Frogs-and-Reptiles-NE-Vic-2023_2.pdf",
+          "title": "Victorian Government: Frogs and reptiles of north-east Victoria (2023)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/food-habits-and-reproductive-biology-of-small-australian-snakes-o/",
+          "title": "Shine 1988: Food habits and reproductive biology of small Australian snakes",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Suta_dwyeri",
+          "title": "Wikipedia: Dwyer's snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1127947&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Dwyer's Snake",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -3332,6 +3898,78 @@
       ]
     },
     {
+      "id": "leaden-delma",
+      "summary": "Plain grey-brown legless lizard, rare here at the southern end of its range.",
+      "when": {
+        "text": "No activity time found for this species; the related Hunter Valley Delma has been seen active by day and is probably also out at dusk or at night (NSW Scientific Committee). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No species-specific trigger found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open forest (Australian Faunal Directory). Rare in the region, mostly in the Hunter Valley, and likely in dry northern valleys and lower slopes of Wollemi (NSW National Parks). Also on the Yengo checklist.",
+        "microhabitat": "Under rocks, logs, litter or grass tussocks (NSW National Parks, for legless lizards generally).",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Chance find only, usually crossing a track. Do not turn rocks or logs. If it looks like a small brown snake, treat it as one and keep back."
+      },
+      "identification": {
+        "features": "A legless, snake-like lizard with small flaps where back legs would be. The sources read do not describe its pattern in detail, so compare photos.",
+        "size": "About 12 cm snout to vent, plus a long tail",
+        "lookAlikes": [
+          {
+            "name": "Burton's Legless Lizard",
+            "howToTell": "Has a long, sharply pointed, wedge-shaped snout."
+          },
+          {
+            "name": "Common Scaly-foot",
+            "howToTell": "Much larger, with keeled scales and bigger back-leg flaps."
+          }
+        ]
+      },
+      "conservation": "Not listed. The similar Hunter Valley Delma is endangered.",
+      "sources": [
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Leaden_Delma",
+          "title": "Australian Faunal Directory: Delma plebeia",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Delma/plebeia/",
+          "title": "Australian Reptile Online Database: Leaden Delma",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/delma-vescolineata-final-determination.pdf",
+          "title": "NSW Scientific Committee: Hunter Valley Delma (2024)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=36928&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Leaden Delma",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "leaf-green-tree-frog",
       "callingRecordsByMonth": {
         "counts": [
@@ -3548,28 +4186,33 @@
     },
     {
       "id": "lively-rainbow-skink",
-      "summary": "Skink from further north; one record within 100 km, likely a stray.",
+      "summary": "Small northern skink, also called the Tussock Rainbow-skink, at the southern edge of its range in Yengo and Wollemi.",
       "when": {
         "text": "Seasonal pattern from local records only. Only 1 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
-        "text": "Not assessed: not a field target.",
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
         "basis": "group"
       },
       "where": {
-        "text": "One research-grade record within 100 km (iNaturalist).",
+        "text": "On the Yengo and Wollemi (1984) checklists. One research-grade iNaturalist record within 100 km.",
         "zones": [
           "woodland-ridge"
         ]
       },
       "how": {
         "methods": [
-          "not-a-field-target"
+          "dusk-scan"
         ],
-        "text": "Not a field target: a record outside the normal range. Report any sighting to iNaturalist."
+        "text": "Chance find only, in dry grassy woodland in the north of the area."
       },
       "sources": [
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=37248&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: lively-rainbow-skink",
@@ -3910,9 +4553,9 @@
     },
     {
       "id": "mustard-bellied-snake",
-      "summary": "Small brown snake with a yellow-orange nape band, endemic to south-east NSW. Recorded once within 50 km.",
+      "summary": "Small brown snake with a yellow-orange nape band, found only in NSW and most often recorded in the upper Blue Mountains.",
       "when": {
-        "text": "Only 1 local record. Only 1 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
+        "text": "Mostly active by day, though also seen at night, and most active in the warmer months (Oryx 2024). 102 research-grade iNaturalist records within 100 km of Mount Wilson.",
         "peakMonths": []
       },
       "triggers": {
@@ -3920,7 +4563,8 @@
         "basis": "group"
       },
       "where": {
-        "text": "South-eastern NSW only (Australian Reptile Online Database, cited via Wikipedia).",
+        "text": "Dry forest, heath and woodland. North of 34 degrees south it is predicted only above about 250 m, which fits the upper mountains (Oryx 2024).",
+        "microhabitat": "Litter, low heath and ground timber.",
         "zones": [
           "heath-rock",
           "woodland-ridge"
@@ -3930,7 +4574,7 @@
         "methods": [
           "dusk-scan"
         ],
-        "text": "Chance find only. Never handle."
+        "text": "Watch sunny track edges in upper mountains heath and dry forest on warm days. It is hard to detect even in good habitat (Oryx 2024). Never handle."
       },
       "identification": {
         "features": "Brown to grey with a darker head and a yellow to orange band over the nape (ARod, via Wikipedia).",
@@ -3942,9 +4586,19 @@
           }
         ]
       },
-      "diet": "Mainly lizards (ARod, via Wikipedia).",
+      "diet": "Mainly small skinks (Oryx 2024).",
       "conservation": "Not listed; IUCN Least Concern (Shea et al. 2018, via Wikipedia). Venomous.",
       "sources": [
+        {
+          "url": "https://www.cambridge.org/core/product/EC50DB912B60F0FDC330FF9FCD903769/core-reader",
+          "title": "Oryx (2024): A cryptic elapid snake persists in the wake of catastrophic wildfires",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://en.wikipedia.org/wiki/Drysdalia_rhodogaster",
           "title": "Wikipedia: Mustard-bellied snake (used only for statements it cites to a named source)",
@@ -4005,6 +4659,81 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1632586&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: narrow-fringed-frog",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "nobbi-dragon",
+      "summary": "Slim dragon of dry inland woodland with two pale stripes down the back. Often confused with the Jacky Dragon.",
+      "when": {
+        "text": "A sun-loving dragon; the sources read give no season for this area. No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry woodland and scrub (Museums Victoria). In north-western Wollemi it was seen at two places on slopes in dry box and cypress woodland (NSW National Parks).",
+        "microhabitat": "Perches on fallen logs and trunks (Museums Victoria).",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan fallen logs and low branches in dry western woodland on a warm morning. It runs off on its back legs when disturbed."
+      },
+      "identification": {
+        "features": "Brown, usually plain, with two broad pale stripes, one each side of the spine, a row of spines behind the ear, and a pink mouth lining. Some have a reddish or yellow tail base (Museums Victoria; Wikipedia).",
+        "size": "About 8.4 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Jacky Dragon",
+            "howToTell": "Bright yellow mouth lining and dark patches along the back; the Nobbi has a pink mouth (Museums Victoria; Wikipedia citing Wilson and Swan 2003)."
+          }
+        ]
+      },
+      "diet": "Mainly insects and other invertebrates (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8369",
+          "title": "Museums Victoria: Nobbi Dragon",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://reptilesofaustralia.com/lizards/agamids/Diporiphora_nobbi.htm",
+          "title": "Reptiles of Australia: Nobbi Dragon",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Diporiphora/nobbi/",
+          "title": "Australian Reptile Online Database: Nobbi Dragon",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=31628&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Nobbi Dragon",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -4382,6 +5111,64 @@
       "conservation": "Least Concern."
     },
     {
+      "id": "pink-tailed-worm-lizard",
+      "summary": "Tiny legless lizard that lives in ant burrows under rocks in native grassland. Vulnerable.",
+      "when": {
+        "text": "NSW surveys run September to November, in the two hours after sunrise and before sunset on sunny days. Above 25 C it moves deeper underground (NSW survey guide). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Close to the surface on mild, sunny spring days; it goes deeper above 25 C (NSW survey guide).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Sloping, open, grassy woodland with scattered, partly buried rocks, often with Kangaroo Grass. BioNet describes populations near Bathurst (the nearest to here), Yass, Canberra, Cooma and Albury.",
+        "microhabitat": "Burrows of small black ants and termites beneath partly buried rocks.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Not a field target. The only way to find it is by lifting rocks, which harms its home: removing or shifting rocks is one of its main threats (BioNet). Learn it, and leave it alone."
+      },
+      "identification": {
+        "features": "Worm-like, with a dark brown head and nape fading to a pale grey-brown body and a pink or reddish-brown tail; no ear openings; a broad, unforked tongue (BioNet).",
+        "size": "Up to 25 cm",
+        "lookAlikes": [
+          {
+            "name": "Blind snakes and young snakes",
+            "howToTell": "Snakes have a forked tongue. This lizard has a broad, flat one and tiny flaps where back legs would be (BioNet)."
+          }
+        ]
+      },
+      "diet": "Eggs and larvae of the ants it lives with (BioNet).",
+      "conservation": "Vulnerable in NSW and nationally (BioNet). Area-level locations only.",
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10061",
+          "title": "NSW BioNet profile: Pink-tailed Legless Lizard",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
+          "title": "NSW survey guide for threatened reptiles (2022)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=36957&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Pink-tailed Worm-lizard",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "pink-tongued-skink",
       "summary": "Slender banded skink with a pink tongue that specialises in snails and slugs; out on warm, humid evenings.",
       "when": {
@@ -4479,8 +5266,70 @@
       ]
     },
     {
+      "id": "proximus-blind-snake",
+      "summary": "Larger, dark, glossy blind snake of inland woodland, rarely seen above ground. Also called the Woodland Blind Snake.",
+      "when": {
+        "text": "Mostly nocturnal, and usually seen after heavy rain or on warm, damp nights (SWIFFT). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Sightings usually follow heavy rain or come on warm, damp nights (SWIFFT).",
+        "basis": "species",
+        "rain": "After heavy rain.",
+        "humidity": "Warm, damp nights."
+      },
+      "where": {
+        "text": "Woodland with deep litter, big old trees and fallen logs (SWIFFT). On the Wollemi checklist (1995).",
+        "microhabitat": "Underground, in ant and termite nests, or deep in litter.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Watch quiet roads and tracks on warm, wet nights. Easily overlooked. Blind snakes are very hard to tell apart; one Victorian guide says a microscope is needed, so photograph the snout from above and the side."
+      },
+      "identification": {
+        "features": "Dark brown and shiny, no obvious head, tiny eyes under scales, snout bluntly three-lobed from above, 20 scale rows around the body (SWIFFT).",
+        "size": "About 50 cm, up to 75 cm",
+        "lookAlikes": [
+          {
+            "name": "Blackish Blind Snake",
+            "howToTell": "Very similar; scale counts are needed to be sure."
+          }
+        ]
+      },
+      "diet": "Termites, and ant eggs, larvae and pupae (SWIFFT).",
+      "conservation": "Not listed. Harmless.",
+      "sources": [
+        {
+          "url": "https://www.swifft.net.au/cb_pages/sp_woodland_blind_snake.php",
+          "title": "SWIFFT: Woodland Blind Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=539295&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Proximus Blind Snake",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "punctate-worm-skink",
-      "summary": "Worm-skink recorded within 100 km; few local records. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "summary": "Completely legless burrowing skink, found only between the Hawkesbury and Hunter rivers.",
       "when": {
         "text": "Seasonal pattern from local records only. Only 3 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
         "peakMonths": []
@@ -4490,7 +5339,8 @@
         "basis": "group"
       },
       "where": {
-        "text": "Recorded within 100 km of Wahroonga (iNaturalist).",
+        "text": "Found between the Hawkesbury and Hunter rivers (Griffiths 1987, via Wikipedia), on well-drained ridges, slopes and alluvial gullies; the Baerami and Widden valleys in Wollemi are probably its western limit (NSW National Parks).",
+        "microhabitat": "In soil, timber and rock crevices.",
         "zones": [
           "woodland-ridge",
           "wet-forest-gully"
@@ -4500,15 +5350,44 @@
         "methods": [
           "dusk-scan"
         ],
-        "text": "Chance find only; no specific method yet."
+        "text": "Chance find only. It is rarely seen unless its shelter is disturbed, so leave logs and rocks alone."
       },
       "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Anomalopus_swansoni",
+          "title": "Wikipedia: Anomalopus swansoni (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=37611&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: punctate-worm-skink",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "identification": {
+        "features": "No legs at all; pinkish-brown above with fine dark speckles, creamy pink below (Griffiths 1987, via Wikipedia).",
+        "lookAlikes": [
+          {
+            "name": "Two-clawed Worm-skink",
+            "howToTell": "Has tiny two-toed front legs (BioNet)."
+          },
+          {
+            "name": "Blind snakes",
+            "howToTell": "Eyes are only dark spots under scales."
+          }
+        ]
+      },
+      "conservation": "Not listed; IUCN Least Concern (2018, via Wikipedia)."
     },
     {
       "id": "red-backed-toadlet",
@@ -5012,7 +5891,7 @@
     },
     {
       "id": "sand-monitor",
-      "summary": "Large ground goanna with a yellow tail tip, of dry open country. Only 4 records within 50 km.",
+      "summary": "Large ground goanna with a yellow tail tip, of dry open country. Uncommon here, and mostly on the drier inland side.",
       "when": {
         "text": "Few local records. Only 4 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
         "peakMonths": []
@@ -5022,7 +5901,7 @@
         "basis": "group"
       },
       "where": {
-        "text": "Dry open habitats; digs shallow burrows for shelter (Museums Victoria).",
+        "text": "Dry open habitats; digs shallow burrows for shelter (Museums Victoria). On the Wollemi and Yengo checklists.",
         "zones": [
           "woodland-ridge",
           "heath-rock"
@@ -5047,6 +5926,11 @@
       "diet": "Insects, other lizards, mice and snakes (Museums Victoria).",
       "conservation": "Not listed.",
       "sources": [
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://collections.museumsvictoria.com.au/species/8383",
           "title": "Museums Victoria: Sand Goanna",
@@ -5243,28 +6127,33 @@
     },
     {
       "id": "shingleback",
-      "summary": "Stumpy-tailed inland lizard that does not occur naturally in Sydney (Australian Museum); local records are escaped or released pets.",
+      "summary": "Slow, heavy, pine-cone-scaled lizard with a stumpy tail. Wild on the inland side of the ranges; any in Sydney is an escaped pet.",
       "when": {
-        "text": "Seasonal pattern from local records only. Only 5 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
-        "peakMonths": []
+        "text": "Basks early, then forages in the warm part of the day. Pairs up between September and November (Australian Museum). 90 research-grade iNaturalist records within 100 km of Mount Wilson, against 5 around Sydney.",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
       },
       "triggers": {
-        "text": "Not assessed: not a field target.",
-        "basis": "group"
+        "text": "Active at a body temperature of about 30 to 35 C; stays in deep shelter in cold weather (Australian Museum).",
+        "basis": "species"
       },
       "where": {
-        "text": "Recorded near Wahroonga (iNaturalist), but not part of the local wild fauna.",
+        "text": "Open inland country with tussock grass or litter, west of the Great Dividing Range (Australian Museum).",
+        "microhabitat": "Shelters under litter, rocks or logs at night.",
         "zones": [
           "woodland-ridge"
         ]
       },
       "how": {
         "methods": [
-          "not-a-field-target"
+          "dusk-scan"
         ],
-        "text": "Not a field target: not a local wild species."
+        "text": "Drive quiet back roads west of the range slowly on a warm spring morning and watch the road edge and open grassy ground. Do not pick it up."
       },
-      "conservation": "Not native to Sydney (Australian Museum).",
+      "conservation": "Not listed. Not native to Sydney (Australian Museum).",
       "sources": [
         {
           "url": "https://australian.museum/learn/animals/reptiles/shingleback-lizard/",
@@ -5276,7 +6165,18 @@
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: shingleback",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "identification": {
+        "features": "Large, rough, pine-cone scales, a big triangular head and a short, blunt tail, usually dark brown with or without yellow spots (Australian Museum).",
+        "size": "Up to 41 cm",
+        "lookAlikes": [
+          {
+            "name": "Eastern Blue-tongue",
+            "howToTell": "Smooth scales, a banded body and a longer, tapering tail."
+          }
+        ]
+      },
+      "diet": "Plants, snails and beetles; more plant food than other blue-tongues (Australian Museum)."
     },
     {
       "id": "small-eyed-snake",
@@ -5461,6 +6361,69 @@
       ]
     },
     {
+      "id": "southern-brown-tree-frog",
+      "summary": "Common southern tree frog that reaches its northern limit around the Southern Highlands and Blue Mountains. Easily mistaken for Verreaux's Tree Frog.",
+      "when": {
+        "text": "Breeds at any time of year (FrogID). Calls all year, often after rain (Museums Victoria). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Calls often after rain, all year (Museums Victoria).",
+        "basis": "species",
+        "rain": "After rain."
+      },
+      "where": {
+        "text": "Forest, heath, alpine areas, farmland and gardens, breeding in ponds, dams and stream pools (FrogID). On the Blue Mountains National Park checklist.",
+        "microhabitat": "On the ground or in low, damp plants near water.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at dams and ponds in the southern tablelands, even on cool nights. Many old records near Sydney are probably Verreaux's (judgement call), so get a photo of the groin."
+      },
+      "call": "A fast, high \"creeee creee creeee creeee\" (Museums Victoria).",
+      "identification": {
+        "features": "Cream to brown, sometimes green, with a broad darker band down the back, a dark stripe from the snout past the arm, often a white stripe under the eye, and orange thighs with no dark spots in the groin (FrogID, Museums Victoria).",
+        "size": "Up to 4.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Verreaux's Tree Frog",
+            "howToTell": "Has dark spots in the groin and narrower toe discs (FrogID)."
+          }
+        ]
+      },
+      "diet": "Insects (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-ewingii",
+          "title": "FrogID: Brown Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/8360",
+          "title": "Museums Victoria: Southern Brown Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area frog checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1633164&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Southern Brown Tree Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "southern-death-adder",
       "summary": "Short, thick ambush snake that lies buried in leaf litter and lures prey with its tail. Sydney's only death adder. Rare and dangerous.",
       "when": {
@@ -5521,10 +6484,74 @@
       ]
     },
     {
-      "id": "southern-grass-skink",
-      "summary": "Small, agile, very cold-tolerant skink that basks around fallen timber. At the edge of the 100 km radius.",
+      "id": "southern-forest-coolskink",
+      "summary": "Small skink of high, cool forest around Oberon, Jenolan and Kanangra. Also called Coventry's Skink.",
       "when": {
-        "text": "Surface-active and very cold-tolerant; basks in cool, sunny conditions (Museums Victoria). Only 2 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
+        "text": "Active by day (Australian Faunal Directory). Only 3 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Tall and open forest (Australian Faunal Directory) at roughly 600 to 1,500 m (IUCN 2018, via Wikipedia). On the Kanangra-Boyd, Jenolan and Blue Mountains checklists.",
+        "microhabitat": "On the ground among litter and fallen timber.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly along high forest tracks on a mild, sunny day and watch the sunny patches beside logs. Leave the logs in place."
+      },
+      "identification": {
+        "features": "A small, slim ground skink; the tail is about one and a third times the body length (Rawlinson 1975, via Wikipedia). The sources read here do not describe its pattern, so compare photos.",
+        "size": "Up to 5 cm snout to vent",
+        "lookAlikes": []
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://biodiversity.org.au/afd/taxa/Carinascincus_coventryi",
+          "title": "Australian Faunal Directory: Carinascincus coventryi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Carinascincus_coventryi",
+          "title": "Wikipedia: Carinascincus coventryi (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.vic.gov.au/__data/assets/pdf_file/0026/664433/Frogs-and-Reptiles-NE-Vic-2023_2.pdf",
+          "title": "Victorian Government: Frogs and reptiles of north-east Victoria (2023)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=552262&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Southern Forest Coolskink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "southern-grass-skink",
+      "summary": "Small, agile, very cold-tolerant skink of the high country that basks around fallen timber.",
+      "when": {
+        "text": "Surface-active and very cold-tolerant; basks in cool, sunny conditions (Museums Victoria). 7 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
@@ -5550,13 +6577,18 @@
         "lookAlikes": [
           {
             "name": "Tussock Skink",
-            "howToTell": "Same genus; check a photo."
+            "howToTell": "A grassland skink with two crisp dark lines each side of the middle stripe (Ecolinc)."
           }
         ]
       },
       "diet": "Invertebrates including insects (Museums Victoria).",
       "conservation": "Not listed.",
       "sources": [
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://collections.museumsvictoria.com.au/species/13712",
           "title": "Museums Victoria: Tussock Cool-skink (Southern Grass Skink)",
@@ -5566,6 +6598,72 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=110927&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: southern-grass-skink",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "southern-heath-frog",
+      "summary": "Large cool-weather tree frog of the Illawarra escarpment and south, with bright orange-red under the arms and legs. Split from the Northern Heath Frog in 2020. Endangered.",
+      "when": {
+        "text": "Calls all year, often during or after rain, peaking in winter in NSW (NSW Scientific Committee). Breeding is mostly in cool autumn and early spring weather (FrogID). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "triggers": {
+        "text": "Calls during or after rain, with a winter peak (NSW Scientific Committee).",
+        "basis": "species",
+        "rain": "During or after rain."
+      },
+      "where": {
+        "text": "Heath, dry forest and wet forest from Budderoo National Park south, breeding in forest pools, slow sandstone streams and pools that dry out (NSW Scientific Committee).",
+        "microhabitat": "Low plants at the edge of small ponds high in the catchment.",
+        "zones": [
+          "heath-rock",
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for small choruses at upland pools on wet winter nights. Stay on tracks and log it at area level only."
+      },
+      "identification": {
+        "features": "Grey or brown, often with a faint darker middle stripe, a dark stripe from snout to arm, white belly, and bright red or orange in the armpits, groin and backs of the legs (FrogID).",
+        "size": "Up to 7 cm",
+        "lookAlikes": [
+          {
+            "name": "Northern Heath Frog",
+            "howToTell": "Not reliably told apart by looks. FrogID says the ranges do not overlap, so go by location."
+          },
+          {
+            "name": "Southern Brown Tree Frog",
+            "howToTell": "No bright red or orange in the armpits (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Endangered in NSW since October 2022 (NSW Scientific Committee). Area-level locations only.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-watsoni",
+          "title": "FrogID: Watson's Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://environment.nsw.gov.au/sites/default/files/final-determination-watsons-treefrog-e.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Watson's Tree Frog (2022)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=1633170&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Southern Heath Frog",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -5683,7 +6781,7 @@
       "id": "southern-water-skink",
       "summary": "Olive-brown water skink of mountain creeks and swamps.",
       "when": {
-        "text": "Agile and diurnal (Museums Victoria). Few local records. Only 3 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
+        "text": "Agile and active by day (Museums Victoria). 10 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
@@ -5691,9 +6789,10 @@
         "basis": "group"
       },
       "where": {
-        "text": "Creeks and swamps in mountainous areas (Museums Victoria).",
+        "text": "Creeks and swamps in mountainous areas (Museums Victoria). On the Kanangra-Boyd, Jenolan, Blue Mountains and Wollemi checklists; at Kanangra-Boyd it used heavily wooded sites at about 1,200 m (shelter site study, 2003).",
         "zones": [
-          "wetland-creek"
+          "wetland-creek",
+          "wet-forest-gully"
         ]
       },
       "how": {
@@ -5710,6 +6809,16 @@
       "diet": "Invertebrates (Museums Victoria).",
       "conservation": "Not listed.",
       "sources": [
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://pure.psu.edu/en/publications/shelter-site-use-by-five-species-of-montane-scincid-lizards-in-so/",
+          "title": "Shelter-site use by five species of montane scincid lizards (Kanangra-Boyd)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://collections.museumsvictoria.com.au/species/10702",
           "title": "Museums Victoria: Southern Water-skink",
@@ -5983,6 +7092,80 @@
       ]
     },
     {
+      "id": "sudells-frog",
+      "summary": "Round, baggy-skinned burrower that stays underground until heavy rain. Also called the Desert Trilling Frog.",
+      "when": {
+        "text": "Breeds from late winter to summer after heavy rain (FrogID); NSW Government gives winter to early summer. No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Stays buried and comes up after rain (Victorian grasslands guide); breeds after heavy rain (FrogID).",
+        "basis": "species",
+        "rain": "Heavy rain."
+      },
+      "where": {
+        "text": "Inland woodland, grassland and cleared pasture, breeding in dams, wetlands and temporary pools (NSW Government). Recorded in Wollemi National Park in 2004.",
+        "microhabitat": "Loose soil near pools that fill after rain.",
+        "zones": [
+          "woodland-ridge",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "road-cruise"
+        ],
+        "text": "Go out on the night of, or after, heavy rain on the western side and listen for the trill from open water. It can turn up crossing wet roads."
+      },
+      "call": "A pulsed trill, \"craw-aw-aw-aw-aw\", faster on warm nights (NSW Government).",
+      "identification": {
+        "features": "Plump, with warty or smooth brown, grey or yellow-brown skin, sometimes a pale stripe down the middle, a white belly, a vertical pupil, and a black digging spade on each back foot (FrogID, Victorian grasslands guide).",
+        "size": "Up to 5.5 cm",
+        "lookAlikes": [
+          {
+            "name": "Ornate Burrowing Frog",
+            "howToTell": "Also a round burrower. Sudell's has fully webbed toes and a black spade on the foot (FrogID)."
+          }
+        ]
+      },
+      "diet": "Invertebrates (Victorian grasslands guide).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/neobatrachus-sudellae",
+          "title": "FrogID: Sudell's Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/node/4313",
+          "title": "Ecolinc Victorian grasslands: Sudell's Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area frog checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=134952&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Sudell's Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "thick-tailed-gecko",
       "summary": "Purple-brown gecko with white spots and a fat, carrot-shaped tail that barks when threatened. Shelters in groups by day.",
       "when": {
@@ -6036,9 +7219,9 @@
     },
     {
       "id": "three-toed-earless-skink",
-      "summary": "Small red-brown skink of woodland leaf litter, recorded once within 100 km.",
+      "summary": "Glossy, yellow-bellied skink with three toes on each tiny leg. Common in the high country, hardly ever seen near Sydney.",
       "when": {
-        "text": "Hides in leaf litter (Museums Victoria). Only 1 research-grade iNaturalist records within 100 km, too few for a local seasonal pattern.",
+        "text": "Mostly underground and rarely seen (Canberra Nature Map). 14 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
@@ -6046,9 +7229,11 @@
         "basis": "group"
       },
       "where": {
-        "text": "Woodland and leaf litter (Museums Victoria).",
+        "text": "Woodland and forest litter on the ranges (Museums Victoria). On the Kanangra-Boyd, Jenolan, Blue Mountains, Wollemi, Nattai and Gardens of Stone checklists.",
+        "microhabitat": "Underground, and beneath rocks and logs.",
         "zones": [
-          "woodland-ridge"
+          "woodland-ridge",
+          "wet-forest-gully"
         ]
       },
       "how": {
@@ -6058,18 +7243,28 @@
         "text": "Chance finds in woodland litter. Do not rake litter."
       },
       "identification": {
-        "features": "Red-brown back with narrow black stripes, grey sides (Museums Victoria).",
-        "size": "Up to 6 cm snout to vent",
+        "features": "Long, glossy, grey or brown body, a bright yellow belly, and three toes on each small leg (Canberra Nature Map).",
+        "size": "About 5 to 6 cm snout to vent",
         "lookAlikes": [
           {
-            "name": "Three-toed Skink",
-            "howToTell": "Yellow-bellied Three-toed Skink is brown above and orange-yellow below."
+            "name": "Yellow-bellied Three-toed Skink",
+            "howToTell": "Also has three toes and a yellow to orange belly. Compare photos and note where it was: this one belongs to the higher, cooler ranges."
           }
         ]
       },
       "diet": "Small invertebrates (Museums Victoria).",
       "conservation": "Not listed.",
       "sources": [
+        {
+          "url": "https://canberra.naturemapr.org/species/6370",
+          "title": "Canberra Nature Map: Three-toed Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://collections.museumsvictoria.com.au/species/3266",
           "title": "Museums Victoria: Three-toed Earless Skink",
@@ -6226,32 +7421,195 @@
     },
     {
       "id": "tree-base-litter-skink",
-      "summary": "Skink from further north; 2 records within 30 km, likely transported with plants or mulch (judgement call).",
+      "summary": "Very small litter skink of dry woodland, at the southern end of its range here.",
       "when": {
-        "text": "Seasonal pattern from local records only. Only 7 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
+        "text": "The sources read call it secretive and give no activity time. 11 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
         "peakMonths": []
       },
       "triggers": {
-        "text": "Not assessed: not a field target.",
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
         "basis": "group"
       },
       "where": {
-        "text": "Two research-grade records within 30 km (iNaturalist).",
+        "text": "Leaf litter in woodland and forest, from Cairns to mid-eastern NSW (Capricorn landcare). In north-western Wollemi it is common on dry rubble slopes and rare on sandstone (NSW National Parks).",
+        "microhabitat": "Litter at the base of trees.",
         "zones": [
           "woodland-ridge"
         ]
       },
       "how": {
         "methods": [
-          "not-a-field-target"
+          "dusk-scan"
         ],
-        "text": "Not a field target: a record outside the normal range. Report any sighting to iNaturalist."
+        "text": "Watch the litter around tree bases in dry woodland on a warm day. Do not rake it."
       },
       "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/tree-base-litter-skink",
+          "title": "Capricorn landcare: Tree-base Litter-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=104900&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: tree-base-litter-skink",
           "checked": "2026-12-19"
+        }
+      ],
+      "identification": {
+        "features": "Very small and brown. Breeding males flush pink to orange on the throat and tail (Capricorn landcare).",
+        "size": "Up to 4 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Dark-flecked Garden Sunskink",
+            "howToTell": "Larger, with a coppery head."
+          }
+        ]
+      },
+      "conservation": "Not listed."
+    },
+    {
+      "id": "tree-skink",
+      "summary": "Dark, flattish crevice skink of dry western woodland, often in small family groups.",
+      "when": {
+        "text": "Active by day, basking on raised spots (via Wikipedia, citing studies of Egernia). Only 1 research-grade iNaturalist record within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open woodland and dry forest (Canberra Nature Map). In north-western Wollemi it is commoner on dry northern and western rubble slopes than on sandstone (NSW National Parks).",
+        "microhabitat": "Rock crevices, stumps, loose bark, and fallen or standing dead trees (Canberra Nature Map).",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "rock-wall"
+        ],
+        "text": "Scan dead trees and rock faces from a distance in the morning. It slips into a crevice as soon as it is disturbed. A pile of droppings by a crevice is a good clue."
+      },
+      "identification": {
+        "features": "Dark grey with scattered pale flecks, a broad, ragged-edged dark band along the side, white lips and throat, and often a yellow to pale orange belly (Canberra Nature Map; Wikipedia).",
+        "size": "Up to 12 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Black Rock Skink",
+            "howToTell": "A larger, very dark rock skink of cooler, higher country."
+          },
+          {
+            "name": "Cunningham's Skink",
+            "howToTell": "Much larger, with spiny, keeled scales."
+          }
+        ]
+      },
+      "diet": "Hard-bodied insects such as beetles, ants, grasshoppers and cockroaches, and a good share of plants (via Wikipedia, citing published studies).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://canberra.naturemapr.org/species/4617",
+          "title": "Canberra Nature Map: Tree Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Tree-crevice_skink",
+          "title": "Wikipedia: Tree-crevice skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=38591&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Tree Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "trunk-climbing-skink",
+      "summary": "Flat, dark mountain skink with a gold side stripe that lives on tree trunks. Also called Spencer's Skink.",
+      "when": {
+        "text": "Active by day, and basks even in cold air (Museums Victoria). Only 8 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Basks even in cold air (Museums Victoria), so sun matters more than warmth.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dead trees and rock outcrops in tall, wet mountain forest and subalpine woodland (Museums Victoria). In this area it is a Kanangra-Boyd, Jenolan and Blue Mountains species.",
+        "microhabitat": "Under loose bark and in cracks on standing dead trees, and on rock.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny day, scan standing dead trunks from the track with binoculars, a few metres up as well as at the base. Leave the bark on."
+      },
+      "identification": {
+        "features": "Dark brown to black with paler flecks, a golden-yellow stripe along each side and a grey belly (Museums Victoria).",
+        "size": "Up to 6.5 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Southern Grass Skink",
+            "howToTell": "Same group, but a ground skink with a dark stripe down the middle of the back (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Omnivore (Museums Victoria).",
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/6455",
+          "title": "Museums Victoria: Trunk-climbing Cool-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37745&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Trunk-climbing Skink",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -6345,9 +7703,9 @@
     },
     {
       "id": "tussock-skink",
-      "summary": "Skink recorded within 100 km; few local records. Native species with too few local records or no species account reachable yet. A fuller profile is due on the next research pass.",
+      "summary": "Small striped skink of open tussock grassland and grassy swamp edges in the high country.",
       "when": {
-        "text": "Seasonal pattern from local records only. Local records (iNaturalist, 18 research-grade within 100 km) are most numerous in Feb, Mar, Oct, not corrected for how many people were out; 11% of 18 timed records were made between 7pm and 5am.",
+        "text": "Active by day; gives birth in late summer (Ecolinc). 19 research-grade iNaturalist records within 100 km of Mount Wilson, most in October, February and March.",
         "peakMonths": [
           2,
           3,
@@ -6355,12 +7713,14 @@
         ]
       },
       "triggers": {
-        "text": "Diurnal. Best on warm, sunny days, then the last hour of light; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
+        "text": "Active by day. Best on warm, sunny days; tiger snakes were more active on sunnier days with warmer maximums (evidence: butler-malone-clemann-2005).",
         "basis": "group"
       },
       "where": {
-        "text": "Recorded within 100 km of Wahroonga (iNaturalist).",
+        "text": "Tussock grassland with very few trees (Ecolinc). On the Blue Mountains, Kanangra-Boyd, Wollemi and Jenolan checklists.",
+        "microhabitat": "Between and on grass tussocks.",
         "zones": [
+          "wetland-creek",
           "heath-rock"
         ]
       },
@@ -6368,13 +7728,112 @@
         "methods": [
           "dusk-scan"
         ],
-        "text": "Chance find only; no specific method yet."
+        "text": "Watch the sunny tops of tussocks beside upland swamps and grassy clearings on a mild day. Stay out of the swamps themselves."
       },
       "sources": [
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/node/4322",
+          "title": "Ecolinc Victorian grasslands: Tussock Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.vic.gov.au/__data/assets/pdf_file/0026/664433/Frogs-and-Reptiles-NE-Vic-2023_2.pdf",
+          "title": "Victorian Government: Frogs and reptiles of north-east Victoria (2023)",
+          "checked": "2026-12-26"
+        },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=37747&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of Wahroonga: tussock-skink",
           "checked": "2026-12-19"
+        }
+      ],
+      "identification": {
+        "features": "Grey-brown or olive with a strong central stripe, two dark lines each side of it, and a thin pale stripe from behind the ear to the tail (Ecolinc).",
+        "size": "About 6 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Southern Grass Skink",
+            "howToTell": "Very similar. Usually around fallen timber and litter in forest, with blackish sides between blurry pale stripes (Museums Victoria)."
+          }
+        ]
+      },
+      "diet": "Spiders, crickets, larvae, moths and beetles (Ecolinc).",
+      "conservation": "Not marked as threatened on the Greater Blue Mountains checklist. Endangered in Victoria (Victorian Government)."
+    },
+    {
+      "id": "two-clawed-worm-skink",
+      "summary": "Worm-like burrowing skink with two-toed front legs so small they are easy to miss.",
+      "when": {
+        "text": "No activity time found in the sources read. Only 2 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No species-specific trigger found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Moderately common on creek flats and lower slopes in the Widden and Myrtle valleys on the north-western edge of Wollemi (NSW National Parks). Also turns up in gardens (via Wikipedia).",
+        "microhabitat": "Underground, or beneath logs and litter.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Chance find only. Do not dig or turn logs."
+      },
+      "identification": {
+        "features": "Long and worm-like, with tiny two-toed front legs and clawless stubs for back legs (via Wikipedia; two front toes confirmed by BioNet).",
+        "size": "About 13.5 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Punctate Worm-skink",
+            "howToTell": "Has no legs at all (Griffiths 1987, via Wikipedia)."
+          },
+          {
+            "name": "Blind snakes",
+            "howToTell": "No legs, and eyes that are only dark spots under scales."
+          }
+        ]
+      },
+      "conservation": "Not listed. The Five-clawed Worm-skink, a relative from further north, is threatened.",
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
+          "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10055",
+          "title": "NSW BioNet profile: Five-clawed Worm-skink (comparison with this species)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Anomalopus_leuckartii",
+          "title": "Wikipedia: Anomalopus leuckartii (used only for statements it cites to a named source)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Anomalopus/leuckartii/",
+          "title": "Australian Reptile Online Database: Two-clawed Worm-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Greater Blue Mountains World Heritage Area reptile checklist (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=37614&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Two-clawed Worm-skink",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -6887,6 +8346,73 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1677839&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of Wahroonga: whites-skink",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "wrinkled-toadlet",
+      "summary": "Small warty toadlet of the dry inland edge, with red in the groin and a clicking call.",
+      "when": {
+        "text": "Breeds spring to autumn (FrogID, NSW Government). No research-grade iNaturalist record within 100 km of Mount Wilson yet; it is listed from published range and museum or survey records.",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Breeds along wetland edges and ground that floods after heavy rain (NSW Government).",
+        "basis": "species",
+        "rain": "After heavy rain."
+      },
+      "where": {
+        "text": "Dry woodland and grassland, mainly on the western edge of the slopes, in dams, swamps and puddles (NSW Government).",
+        "microhabitat": "Wet grass and flooded ditches.",
+        "zones": [
+          "woodland-ridge",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for sharp clicks from flooded grass after heavy rain, then record the call."
+      },
+      "call": "A short, sharp click (NSW Government).",
+      "identification": {
+        "features": "Brown or grey granular back with darker blotches and often a pale triangle on the head; belly grey in the middle; bright red to orange groin and thighs; unwebbed fingers (FrogID, NSW Government).",
+        "size": "Up to 3 cm",
+        "lookAlikes": [
+          {
+            "name": "Smooth Toadlet",
+            "howToTell": "Larger, with a different call (FrogID)."
+          },
+          {
+            "name": "Dusky Toadlet",
+            "howToTell": "Different belly colour (FrogID)."
+          }
+        ]
+      },
+      "conservation": "Not listed.",
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-rugosa",
+          "title": "FrogID: Wrinkled Toadlet",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www2.environment.nsw.gov.au/sites/default/files/frogs-of-south-west-nsw-240090.pdf",
+          "title": "NSW Government: Frogs of south-west NSW",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=25282&lat=-33.503&lng=150.378&radius=100&quality_grade=research",
+          "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Wrinkled Toadlet",
+          "checked": "2026-12-26"
         }
       ]
     },
