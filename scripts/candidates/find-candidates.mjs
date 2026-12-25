@@ -216,7 +216,7 @@ for (const t of trails) {
       radiusKm: 1, allTime, last90Days,
       source: { url: `https://www.inaturalist.org/observations?lat=${location.lat}&lng=${location.lng}&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research`, title: 'iNaturalist: research-grade herp records within 1 km', checked: today }
     },
-    score: score({ mix, allTime, last90Days, trailhead: true }),
+    score: score({ mix, allTime, trailhead: true }),
     habitatMix: mix,
     checks: [
       `${titleCase(t.type || 'track')} in the NSW road network (${t.fh === 8 ? 'fire trail' : 'path'}), ${(t.lengthM / 1000).toFixed(1)} km`,
@@ -286,7 +286,7 @@ for (const r of roads) {
       radiusKm: 1, allTime, last90Days,
       source: { url: `https://www.inaturalist.org/observations?lat=${location.lat}&lng=${location.lng}&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research`, title: 'iNaturalist: research-grade herp records within 1 km', checked: today }
     },
-    score: roadScore({ bothSidesPct, longestKm, wetPct, allTime, last90Days, quiet: r.fh >= 5 }),
+    score: roadScore({ bothSidesPct, longestKm, wetPct, allTime, quiet: r.fh >= 5 }),
     habitatMix: habitatMix(sideZones),
     checks: [
       `Public road (NSW Transport Theme, ${r.fh >= 5 ? 'local road' : 'regional or park through-road'}), ${(r.lengthM / 1000).toFixed(1)} km`,

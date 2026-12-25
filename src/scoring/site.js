@@ -143,7 +143,6 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   // a score carried by the spot's potential alone.
   const vetoed = score.vetoes?.length > 0;
   const value = vetoed ? 0 : (PARTS.tonight * tonight + PARTS.place * place) * (PARTS.tripFloor + (1 - PARTS.tripFloor) * trip);
-  const recent = Object.values(score.groups).flatMap((g) => g.species).filter((s) => s.presenceBasis === 'recent-record').length;
   return {
     ten: Math.floor(value * 100 + 1e-9) / 10,
     value,
@@ -152,7 +151,6 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
     top: parts.slice(0, 3),
     hours: Math.round(hours * 10) / 10,
     drive: Math.round(drive * 10) / 10,
-    recent,
     vetoed,
     gateWalk: gateWalkKm ? { km: gateWalkKm, hours: Math.round(night.walk * 10) / 10, level: night.level } : null
   };

@@ -59,9 +59,9 @@ for something a cruiser needs:
    `roadGate.status` "unconfirmed": a person checks whether a gate locks it.
    A gated road becomes a spot only with `openHoursOnly`, usable while the gate
    is open, never suggested after it locks.
-6. **Records as support only.** iNaturalist counts near the middle add up to 2
-   points, scaled down when habitat is poor, so a busy suburb cannot outrank
-   bush.
+6. **Records barely count.** People log animals near houses, roads and trails,
+   so any iNaturalist record nearby adds half a point at most, scaled by
+   habitat. How many or how recent never matters (Lucas, 25 Dec 2026).
 
 Not checked by the script, left for the verifier: safe places to pull over,
 the speed limit, sight lines, and whether stopping is allowed. NSW rules:

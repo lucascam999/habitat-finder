@@ -91,9 +91,13 @@ test('moon is a small negative only, except the gecko effect from Lardner et al.
   }
 });
 
-test('presence: recent local records outweigh totals; a well-searched blank lowers it', () => {
-  assert.ok(presence('possible', { last90: 1, allTime: 3 }).psi >= 0.9);
-  assert.equal(presence('possible', { allTime: 3 }).psi, 0.6);
+test('presence: habitat decides; how many records and how recent never matters', () => {
+  const at = (local, near = false) => presence('occasional', local, 400, 0.01, false, 0.6, near).psi;
+  assert.equal(at({ allTime: 1 }), 0.6);
+  assert.equal(at({ allTime: 500, last90: 40 }), 0.6, 'a pile of fresh records lifts nothing');
+  assert.equal(at({}, true), 0.6, 'a neighbour record says the same as one here');
+  assert.ok(Math.abs(at({}) - 0.3 / 0.7) < 1e-9, 'a long blank at most halves the odds');
+  assert.equal(presence('occasional', { allTime: 2 }, 400, 0.01, false, 0.1).psi, 0.35, 'rare for the habitat, but known from this bush');
   const lots = presence('likely', {}, 1000, 0.01).psi;
   const few = presence('likely', {}, 5, 0.01).psi;
   assert.ok(lots < few, 'more blank searching nearby means lower presence');
@@ -451,7 +455,7 @@ test('parking behind a gate that locks: night groups pay for the walk-in, dusk t
   assert.equal(siteScore(dusk, { ...opts, gateWalkKm: km }).value, siteScore(dusk, opts).value, 'dusk score unchanged');
 });
 
-test('habitat first, records refine: a quiet spot keeps what its habitat supports; a busy blank lowers it', async () => {
+test('habitat first, records refine: a quiet spot keeps what its habitat supports; a busy blank lowers it a little', async () => {
   const { buildHabitatPrior } = await import('../../src/scoring/habitat-prior.js');
   // Made-up spots: four well-surveyed gullies, three with the frog recorded.
   const gully = (id) => ({ id, zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }] });
@@ -475,13 +479,14 @@ test('habitat first, records refine: a quiet spot keeps what its habitat support
   assert.equal(frog.presenceBasis, 'habitat-estimate');
   assert.ok(frog.inferred && frog.presence > 0.3, `added from habitat (${frog.presence})`);
   const busy = run(quiet, 1000, { 'gully-gecko': { allTime: 1, last90: 0 } });
-  assert.ok(!busy.groups.frogs, 'many blank records nearby: too faint to list');
+  const blank = busy.groups.frogs.species[0].presence;
+  assert.ok(blank < frog.presence && blank > frog.presence / 2, `many blank records nearby: lower, never gone (${blank})`);
   const recorded = run(quiet, 1000, { 'gully-frog': { allTime: 2, last90: 1 }, 'gully-gecko': { allTime: 1, last90: 0 } });
-  assert.ok(recorded.groups.frogs.species[0].presence >= 0.9, 'a recent record still lifts it');
+  assert.equal(recorded.groups.frogs.species[0].presence, 0.58, 'a recent record leaves it at the habitat rate');
   assert.equal(run(quiet, 4).groups.frogs.species.length, 1);
 });
 
-test('connected bush: route habitat counts, neighbours share species, threatened records are ignored, no double discount', async () => {
+test('connected bush: route habitat counts, neighbours only confirm, threatened records are ignored, no double discount', async () => {
   const { buildHabitatPrior } = await import('../../src/scoring/habitat-prior.js');
   // Made-up spots on a made-up grid: four well-surveyed ridges, a quiet heath
   // spot whose mapped route runs along the ridge, and a far one.
@@ -502,15 +507,15 @@ test('connected bush: route habitat counts, neighbours share species, threatened
   const zones = new Map([['ridge-gecko', ['woodland-ridge']], ['rare-frog', ['heath-rock', 'woodland-ridge']]]);
   const habitat = buildHabitatPrior([...spots, quiet, far], records, species, { zones, routes, hidden: new Set(['rare-frog']) });
   assert.deepEqual([...habitat.habitatsOf(quiet)].sort(), ['heath-rock', 'woodland-ridge'], 'the mapped route adds its habitat');
-  assert.equal(habitat.near(quiet, 'ridge-gecko'), 0.7, 'a recorded spot within 3 km');
-  assert.equal(habitat.near(far, 'ridge-gecko'), null, 'nothing nearby');
-  assert.equal(habitat.near(quiet, 'rare-frog'), null, 'threatened records are shifted, so never shared');
+  assert.equal(habitat.near(quiet, 'ridge-gecko'), true, 'a recorded spot within 5 km');
+  assert.equal(habitat.near(far, 'ridge-gecko'), false, 'nothing nearby');
+  assert.equal(habitat.near(quiet, 'rare-frog'), false, 'threatened records are shifted, so never shared');
   const profiles = new Map([['ridge-gecko', flatProfile('ridge-gecko', 0.5)], ['rare-frog', flatProfile('rare-frog', 0.5)]]);
   const speciesGroup = new Map(species.map((s) => [s.id, s.group]));
   const threatened = new Set(['rare-frog']);
   const run = (spot, local = {}) => scoreSpot({ spot, groupModels, profiles, inputs: allGroups(perfect), date: '2026-12-15', local, herpTotal: 10, habitat, speciesGroup, threatened });
   const gecko = run(quiet).groups.geckos.species[0];
-  assert.ok(gecko.inferred && gecko.presence >= 0.65, `added from the route habitat and its neighbour, not discounted twice (${gecko.presence})`);
+  assert.ok(gecko.inferred && gecko.presence === 0.58, `added from the route habitat at its rate, not discounted twice (${gecko.presence})`);
   const frog = (local) => run(quiet, local).groups.frogs.species[0];
   assert.equal(frog({ 'rare-frog': { allTime: 5, last90: 3 } }).presence, frog({}).presence, 'a shifted threatened record neither lifts nor lowers');
   assert.equal(frog({}).presenceBasis, 'obscured');

@@ -221,3 +221,13 @@ test('the night verdict follows the start point: another region never decides it
   s.setPlace({ lat: -33.5046, lng: 150.3776 });
   assert.equal(getCurrentNight().overallVetoed, true, 'Mount Wilson shows its gale');
 });
+
+test('scores do not follow how many sightings people have logged (Lucas, 25 Dec)', async () => {
+  const strip = (r) => ({ ...r, species: r.species.map((s) => ({ ...s, allTime: s.allTime ? 1 : 0, last90: 0 })) });
+  const run = async (recs) => {
+    const s = createScorer({ ...data, 'local-records': recs }, { date: DATE, fetcher: network(4).fetcher, storage: memStorage(), now: () => NOW });
+    await s.whenAll();
+    return data.spots.map((x) => `${x.id} ${s.site(x.id).value.toFixed(6)}`);
+  };
+  assert.deepEqual(await run(data['local-records'].map(strip)), await run(data['local-records']));
+});
