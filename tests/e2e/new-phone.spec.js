@@ -54,6 +54,7 @@ test('a new phone holds nothing of anyone else', async ({ page }) => {
   await expect(page.locator('[data-pane="life"]')).not.toContainText('null');
   // Targets only with no targets says what to do instead of emptying the lists.
   await page.getByRole('tab', { name: 'Tonight' }).click();
+  await page.locator('#tab-tonight .tool-fold > summary').click();
   await page.getByRole('button', { name: 'Targets only' }).click();
   await expect(page.locator('#map-note')).toContainText('No targets yet');
   await expect(page.locator('details.q-item').first()).toBeVisible();

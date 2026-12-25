@@ -205,7 +205,13 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   if (process.env.SHOTS) { await guest.page.locator('.recce-card').scrollIntoViewIfNeeded(); await guest.page.screenshot({ path: `${process.env.SHOTS}/guest.png` }); }
 
   // The rules he pastes carry his account, and nothing is left to fill in.
-  await boss.page.getByText('Backup options').click();
+  // They have no button anywhere, and nobody else can reach them.
+  const setup = (who) => who.page.evaluate(() => { location.hash = ''; location.hash = '#setup'; });
+  await expect(boss.page.locator('[data-setup]')).toHaveCount(0);
+  await setup(ann);
+  await expect(ann.page.locator('[data-backup]')).toBeVisible();
+  await expect(ann.page.locator('[data-setup]')).toHaveCount(0);
+  await setup(boss);
   await boss.page.getByRole('button', { name: 'Copy database rules' }).click();
   await expect(boss.page.locator('[data-backup]')).toContainText('then tap Publish');
   const rules = await boss.page.evaluate(() => navigator.clipboard.readText());

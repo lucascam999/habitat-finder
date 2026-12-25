@@ -6,7 +6,7 @@ OUT="$1"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp -r index.html sw.js manifest.webmanifest icons src schemas data vendor "$OUT/"
-# Me > Backup options > Copy database rules reads this.
+# The #setup address (Copy database rules) reads this.
 mkdir -p "$OUT/scripts/backup"
 cp scripts/backup/firestore.rules "$OUT/scripts/backup/"
 touch "$OUT/.nojekyll"

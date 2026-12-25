@@ -55,11 +55,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .q-keep { display: inline-flex; gap: 6px; }
 .sd-score[class*="go-"] b, .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
 .me-bar[class*="go-"] i { background: var(--go-bar); }
-.go-legend { margin: 8px 0 10px; }
-.go-legend-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; }
-.go-legend-bar i { flex: 1; background: var(--go-bar); }
-.go-legend-ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
-.go-legend small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 .evening { margin: 0 4px 8px; }
 .spot-card .pct small { font-size: 0.7rem; }
 .go-na { --go: var(--muted); --go-bar: var(--muted); }
@@ -153,4 +148,21 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .me-acc-row > span { min-width: 0; }
 .me-acc-row .meta { display: block; overflow-wrap: anywhere; }
 .me-acc-row .btn { flex: none; }
-.me-account details > .btn, .me-account details > .linkish { display: block; margin: 8px 0; }
+.me-setup { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.me-setup > .btn, .me-setup > .linkish { display: block; margin: 8px 0; }
+
+/* Folded controls: one small button on a list screen (src/fold.js) */
+.tool-fold { margin: 8px 0; }
+.tool-fold > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.82rem; cursor: pointer; list-style: none; }
+.tool-fold > summary::-webkit-details-marker { display: none; }
+.tool-fold > summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); }
+.tool-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.tool-fold.on > summary { background: var(--accent-soft); color: var(--on-accent-soft); border-color: var(--accent); }
+.tool-fold-body { padding: 8px 0 2px; }
+.warnings-line { margin: 2px 0 8px; }
+.warnings-line a { color: var(--accent); }
+.as-of { margin: 14px 2px 0; }
+.lg-export > summary, .sd-sources > summary, .wm-read > summary, .cc-each-axis > summary { cursor: pointer; padding: 8px 0; }
+.lg-export > summary { width: 100%; font-size: 0.82rem; color: var(--muted); }
+.me-edit .linkish { font-size: 0.85rem; }
+.me-older:not(:empty) { margin-top: 14px; }

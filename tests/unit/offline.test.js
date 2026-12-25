@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tileXY, offlinePlan, needsSave, MAX_TILES, SIX_TOPO } from '../../src/offline.js';
+import { tileXY, offlinePlan, needsSave, spotsToSave, MAX_TILES, SIX_TOPO } from '../../src/offline.js';
 
 const spot = (id, lat, lng) => ({ id, location: { lat, lng }, parking: { lat, lng } });
 
@@ -34,4 +34,16 @@ test('needsSave: new spots, stale saves, off and Wi-Fi only', () => {
   assert.equal(needsSave(null, ['a'], now, 'wifi', { type: 'cellular' }), false);
   assert.equal(needsSave(null, ['a'], now, 'wifi', { type: 'wifi' }), true);
   assert.equal(needsSave(null, ['a'], now, 'always', { online: false }), false);
+});
+
+test('what is saved follows the start point, the same way anywhere', () => {
+  for (const [lat, lng] of [[-33.7, 151.1], [-30.2, 152.9]]) {
+    const all = [spot('far', lat + 0.5, lng), spot('near', lat + 0.05, lng), spot('nearest', lat + 0.01, lng), spot('pick', lat + 0.1, lng)];
+    assert.deepEqual(spotsToSave([all[3]], all, { lat, lng }, new Map()).map((s) => s.id), ['pick', 'nearest', 'near']);
+  }
+  // A crowded area stops while the closest zoom still fits.
+  const many = Array.from({ length: 300 }, (_, i) => spot(`s${i}`, -33.7 + (i % 20) * 0.008, 151.1 + Math.floor(i / 20) * 0.01));
+  const kept = spotsToSave([], many, { lat: -33.7, lng: 151.1 }, new Map());
+  assert.ok(kept.length > 5 && kept.length < many.length);
+  assert.ok(offlinePlan(kept, new Map()).topo.some((u) => u.startsWith(`${SIX_TOPO}16/`)));
 });

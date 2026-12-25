@@ -181,30 +181,43 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
 });
 
-test('map: the trip start point needs no search or signal', async ({ page }) => {
+test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: {} })); // finds nothing
   await openMap(page, '?data=tests/fixtures/good');
-  await page.locator('#place-btn').click();
-  await page.locator('[data-start="trip"]', { hasText: 'Mount Wilson' }).click();
+  const place = page.locator('#place-btn');
+  await place.click();
+  await expect(page.locator('[data-start]:visible')).toHaveText(['Home, Wahroonga', 'My GPS']);
+  await page.locator('#start-panel input').fill('test sub');
+  await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
-  await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
-  // Still there on day two of the trip, with the other filters reset.
+  await expect(place).toHaveText('Test Subarea, 30 km');
+  // Still there the next day, with the other filters reset.
   await page.evaluate(() => {
     const kept = JSON.parse(localStorage.getItem('hf.mapFilter.v1'));
     localStorage.setItem('hf.mapFilter.v1', JSON.stringify({ date: '2026-01-01', filter: { ...kept.filter, radiusKm: 10 } }));
   });
   await page.reload();
-  await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
+  await expect(place).toHaveText('Test Subarea, 30 km');
+  await place.click();
+  await page.locator('[data-start="home"]').click();
+  await expect(place).toHaveText('Wahroonga, 30 km');
+  await place.click();
+  await page.locator('[data-start="recent"]', { hasText: 'Test Subarea' }).click();
+  await expect(place).toHaveText('Test Subarea, 30 km');
 });
 
 test('intel: Near start point lists only species at spots in range', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } }));
   await openMap(page, '?data=tests/fixtures/good');
   const near = page.locator('#tab-intel [data-filter="spots"]');
   await page.locator('[data-tab="intel"]').first().click();
+  await page.locator('#tab-intel .tool-fold > summary').click();
   await near.click();
   await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
   await page.locator('[data-tab="map"]').first().click();
   await page.locator('#place-btn').click();
-  await page.locator('[data-start="trip"]').click();
+  await page.locator('#start-panel input').fill('Fartown');
+  await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await page.locator('[data-tab="intel"]').first().click();
   await expect(page.locator('#tab-intel .in-list')).toContainText('No species match these filters');
 });
@@ -290,13 +303,13 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   // The forecast against each species' ideal: closed until tapped, then sorted either way.
   const fit = page.locator('#tab-tonight [data-forecast-fit]');
   await expect(fit.locator('[data-wm]')).toBeHidden();
-  await fit.locator('summary').click();
+  await fit.locator(':scope > summary').click();
   await expect(fit.locator('.wm-cross')).toHaveCount(1);
   await fit.locator('.wm-sort select').selectOption('common');
   await expect(fit.locator('[data-bubble]')).toHaveCount(8);
   await fit.locator('[data-wm-species]').first().click();
   await expect(fit.locator('.wm-say')).toContainText('Forecast');
-  await fit.locator('summary').click();
+  await fit.locator(':scope > summary').click();
   await first.locator(':scope > summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
   await expect(first.locator('.score-line')).toContainText('hours');
@@ -309,6 +322,7 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
     await expect(rows.nth(1)).not.toHaveAttribute('open', '');
   }
   // Sort by distance puts the nearest first.
+  await page.locator('#tab-tonight .tool-fold > summary').click();
   await page.locator('#tab-tonight .q-tools .q-sort').selectOption('distance');
   const kms = await page.locator('#tab-tonight details.q-item .q-km').allTextContents();
   const nums = kms.map((t) => parseFloat(t));
@@ -335,6 +349,8 @@ test('plan: a week of nights, pick a day and a group @site', async ({ page }) =>
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
   // The chart follows the picked night and keeps the chosen species.
   const fit = page.locator('#tab-plan [data-forecast-fit]');
+  await expect(fit.locator('.wm-cross path').first()).toBeHidden();
+  await fit.locator(':scope > summary').click();
   await expect(fit.locator('.wm-cross path').first()).toBeVisible();
   const id = await fit.locator('[data-wm-species]').first().getAttribute('data-wm-species');
   await fit.locator('[data-wm-species]').first().click();
