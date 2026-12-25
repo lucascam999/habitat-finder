@@ -52,8 +52,16 @@ the run's `shortlist` artifact (kept 7 days). To change only the finder's rules,
 give `tiles_run` an earlier run's id and it reuses those habitat tiles. It uses `--shortlist`, which keeps walks a
 person can settle and says in `check` what to settle: council land zoned C1 or
 C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
+A gap in the maps never costs a place anything: no mapped car park means "confirm
+which street", and a track on OpenStreetMap counts as a track. Named council
+reserves come from OpenStreetMap (`reserves.py`) and count as public land.
 Private land, no-entry areas, cultural places and cliffs still do. The rank in
 `shortlist.py` is a judgement call. The app never reads the list.
+
+The `places` part of the result is a coverage check: every named park, forest and
+reserve with 150 m or more of mapped track, marked live, listed, put back or left
+out. Only the reasons in `REAL` (`shortlist.py`) leave a place out. Any other
+reason is a fault in the search, so the place goes on the list as kind `place`.
 
 `published.py` reads the walk pages National Parks publishes into
 `published.json` (facts and links only). `shortlist.py publish` marks those

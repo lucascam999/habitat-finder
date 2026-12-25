@@ -3,10 +3,12 @@
 Usage:
   python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km> [<lat> <lng> <radius_km> ...]
       Print the zoom 12 tiles that touch any of the circles, one "x_y" per line.
-  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> [--forests] <x_y> [<x_y> ...]
+  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> [--forests] [--reserves <file>] <x_y> [<x_y> ...]
       Download, clip and write each tile. Nothing is kept on disk but the output,
       so this runs on a GitHub Actions runner for areas far bigger than its disk.
       --forests also maps State Forests (public land; the live map leaves them out).
+      --reserves <file> also maps the named reserves in that file (scripts/areas/reserves.py).
+      For the private shortlist only: their outlines are not clipped against private lots.
 
 Same method as build.py (docs/map.md), per tile:
 1. Public land = NPWS estate + land zoned RE1, C1 or C2, minus residential and
@@ -122,7 +124,7 @@ def polys(g):
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
-def build_tile(key, by_form, by_unit, out, with_forests=False):
+def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     x, y = map(int, key.split('_'))
     w, s, e, n = tile_bounds(x, y)
     to_m, to_deg = metre_grid((s + n) / 2)
@@ -135,7 +137,8 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
     code = lambda f: str(f['properties'].get('SYM_CODE') or '')
     public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
     forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')] if with_forests else []
-    if not public and not forests:
+    extra = [polys(shapely.transform(g, to_m)) for g in reserves if g.intersects(box(*fetch_box))]
+    if not public and not forests and not extra:
         # Still leave a check file, so the tile counts as built in the tile store.
         os.makedirs(os.path.join(out, 'checks'), exist_ok=True)
         with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
@@ -155,6 +158,8 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
         if private:
             forest = forest.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
         pub = shapely.union(pub, polys(forest))
+    if extra:
+        pub = shapely.union(pub, polys(shapely.union_all(extra).intersection(tile)))
     pub = polys(pub)
     if pub.is_empty:
         return None
@@ -267,11 +272,15 @@ def main():
             by_unit[u] = z['id']
     failed = []
     keys = sys.argv[4:]
-    with_forests = '--forests' in keys
+    with_forests, reserves = '--forests' in keys, []
+    if '--reserves' in keys:
+        i = keys.index('--reserves')
+        reserves = [shapely.make_valid(shape(f['geometry'])) for f in json.load(open(keys[i + 1]))['features']]
+        del keys[i:i + 2]
     for key in (k for k in keys if k != '--forests'):
         t = time.time()
         try:
-            r = build_tile(key, by_form, by_unit, out, with_forests)
+            r = build_tile(key, by_form, by_unit, out, with_forests, reserves)
             print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
         except Exception as e:  # one bad tile must not sink the shard: report it
             print('FAILED', key, e, flush=True)

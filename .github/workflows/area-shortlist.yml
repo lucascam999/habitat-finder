@@ -33,7 +33,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - run: python -m pip install 'shapely==2.*' numpy
+      - run: python -m pip install 'shapely==2.*' numpy pyarrow
+      - run: python -I scripts/areas/reserves.py "$RADIUS" reserves.json $CENTRES
+      - uses: actions/upload-artifact@v7
+        with: { name: reserves, path: reserves.json, retention-days: 7 }
       - id: plan
         run: |
           python -I scripts/areas/shortlist.py plan "$RADIUS" $CENTRES > plan.json
@@ -42,7 +45,7 @@ jobs:
           p = json.load(open('plan.json'))
           deal = lambda xs, n: json.dumps([{'n': i, 'list': ' '.join(xs[i::n])} for i in range(n) if xs[i::n]])
           print('tiles=' + deal(p['tiles'], 16))
-          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], 6))
+          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], 12))
           PY
 
   habitat:
@@ -60,7 +63,9 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - run: python -m pip install 'shapely==2.*' numpy
-      - run: python -I scripts/habitat/region.py build data/habitat-zones.json out --forests ${{ matrix.shard.list }}
+      - uses: actions/download-artifact@v7
+        with: { name: reserves, path: named }
+      - run: python -I scripts/habitat/region.py build data/habitat-zones.json out --forests --reserves named/reserves.json ${{ matrix.shard.list }}
       - uses: actions/upload-artifact@v7
         with:
           name: tiles-${{ matrix.shard.n }}
@@ -84,13 +89,15 @@ jobs:
       - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
       - uses: actions/download-artifact@v7
         with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v7
+        with: { name: reserves, path: named }
       - name: Search each square
         run: |
           mkdir results
           bad=0
           for c in ${{ matrix.shard.list }}; do
             echo "== $c"
-            one() { python -I scripts/areas/find.py --shortlist -- "${c%,*}" "${c#*,}" 18 habitat "results/cell_$c.json"; }
+            one() { python -I scripts/areas/find.py --shortlist --reserves named/reserves.json -- "${c%,*}" "${c#*,}" 18 habitat "results/cell_$c.json"; }
             one || { sleep 30; one; } || { echo "::error::square $c failed"; bad=1; }
           done
           exit $bad
