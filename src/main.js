@@ -1440,6 +1440,8 @@ const RENDERERS = {
     intelApi = renderIntel(root, data, {
       routeFor: (id) => spotRoutes.get(id) || null,
       openSpot: (id) => openSpot(id),
+      kmTo,
+      inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
       getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || HOME, group) ?? null,
       getTargets: () => starred,
       setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }

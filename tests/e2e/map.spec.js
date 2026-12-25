@@ -188,6 +188,19 @@ test('map: the trip start point needs no search or signal', async ({ page }) => 
   await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
 });
 
+test('intel: Near start point lists only species at spots in range', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  const near = page.locator('#tab-intel [data-filter="spots"]');
+  await page.locator('[data-tab="intel"]').first().click();
+  await near.click();
+  await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
+  await page.locator('[data-tab="map"]').first().click();
+  await page.locator('#place-btn').click();
+  await page.locator('[data-start="trip"]').click();
+  await page.locator('[data-tab="intel"]').first().click();
+  await expect(page.locator('#tab-intel .in-list')).toContainText('No species match these filters');
+});
+
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'x', date: '2026-01-01', spotId: 'test-gully-walk' }])));
   await openMap(page, '?data=tests/fixtures/good');
