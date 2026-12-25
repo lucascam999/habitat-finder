@@ -379,7 +379,7 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
-    // Spots in the map's range, so it follows a trip start such as Mount Wilson.
+    // Spots in the map's range, so it follows the start point.
     if (f.has('spots') && ![...(spotsFor.get(sp.id)?.values() || [])].some((s) => ctx.inRange?.(s) ?? true)) return false;
     if (f.has('threatened') && !sp.threatened) return false;
     if (!state.q) return true;

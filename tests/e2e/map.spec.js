@@ -181,22 +181,33 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
 });
 
-test('map: the trip start point needs no search or signal', async ({ page }) => {
+test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: {} })); // finds nothing
   await openMap(page, '?data=tests/fixtures/good');
-  await page.locator('#place-btn').click();
-  await page.locator('[data-start="trip"]', { hasText: 'Mount Wilson' }).click();
+  const place = page.locator('#place-btn');
+  await place.click();
+  await expect(page.locator('[data-start]:visible')).toHaveText(['Home, Wahroonga', 'My GPS']);
+  await page.locator('#start-panel input').fill('test sub');
+  await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
-  await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
-  // Still there on day two of the trip, with the other filters reset.
+  await expect(place).toHaveText('Test Subarea, 30 km');
+  // Still there the next day, with the other filters reset.
   await page.evaluate(() => {
     const kept = JSON.parse(localStorage.getItem('hf.mapFilter.v1'));
     localStorage.setItem('hf.mapFilter.v1', JSON.stringify({ date: '2026-01-01', filter: { ...kept.filter, radiusKm: 10 } }));
   });
   await page.reload();
-  await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
+  await expect(place).toHaveText('Test Subarea, 30 km');
+  await place.click();
+  await page.locator('[data-start="home"]').click();
+  await expect(place).toHaveText('Wahroonga, 30 km');
+  await place.click();
+  await page.locator('[data-start="recent"]', { hasText: 'Test Subarea' }).click();
+  await expect(place).toHaveText('Test Subarea, 30 km');
 });
 
 test('intel: Near start point lists only species at spots in range', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } }));
   await openMap(page, '?data=tests/fixtures/good');
   const near = page.locator('#tab-intel [data-filter="spots"]');
   await page.locator('[data-tab="intel"]').first().click();
@@ -205,7 +216,8 @@ test('intel: Near start point lists only species at spots in range', async ({ pa
   await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
   await page.locator('[data-tab="map"]').first().click();
   await page.locator('#place-btn').click();
-  await page.locator('[data-start="trip"]').click();
+  await page.locator('#start-panel input').fill('Fartown');
+  await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await page.locator('[data-tab="intel"]').first().click();
   await expect(page.locator('#tab-intel .in-list')).toContainText('No species match these filters');
 });

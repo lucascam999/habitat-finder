@@ -8,12 +8,14 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { HOME, TRIPS, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
+import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, setUpPhone } from './home.js';
 import { mountHelp } from './help.js';
 import { toolFold } from './fold.js';
+import { matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
+import { spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -788,16 +790,15 @@ function closeSpot() {
 
 let picked = [];
 // Filters, start point and radius survive a refresh for the rest of the day, so
-// reopening the app shows the same list (Lucas, 22 Dec). A new day starts clean.
+// reopening the app shows the same list (Lucas, 22 Dec). A new day starts clean,
+// apart from a start point you picked, which stays until you change it.
 const FILTER_KEY = 'hf.mapFilter.v1';
 function loadFilter() {
   try {
     const kept = JSON.parse(localStorage.getItem(FILTER_KEY));
     const o = kept?.filter?.origin;
     if (kept?.date === localDate() && Number.isFinite(o?.lat) && Number.isFinite(o?.lng)) return { ...DEFAULT_FILTER, ...kept.filter };
-    // A trip lasts days: keep its start point (and so its offline copy) overnight.
-    const trip = TRIPS.find((t) => t.name === o?.name);
-    if (trip) return { ...DEFAULT_FILTER, origin: trip };
+    return { ...DEFAULT_FILTER, origin: nextDayStart(o, home()) };
   } catch { /* private mode or an old shape: defaults */ }
   return { ...DEFAULT_FILTER, origin: home() };
 }
@@ -818,14 +819,14 @@ let closures = new Map();
 let alertsChecked = null;
 let sightingsChecked = null;
 let offlineApi = null;
-// What offline mode saves: tonight's picks, or from a trip base every spot
-// around it (reception is poor out there, and plans change on the day).
-const TRIP_SAVE_KM = 20;
+// What offline mode saves: tonight's picks and the spots nearest the start
+// point, wherever that is, as many as fit. Worked out again only when either changes.
+let toSave = { key: null, spots: [] };
 function offlineSpots() {
-  const origin = currentFilter.origin;
-  if (!TRIPS.some((t) => t.name === origin?.name)) return picked.map((p) => p.spot);
-  const near = (tonightData?.spots || []).filter((s) => kmBetween(origin, s.location) <= TRIP_SAVE_KM);
-  return near.length ? near : picked.map((p) => p.spot);
+  const origin = currentFilter.origin || HOME;
+  const key = JSON.stringify([origin.lat, origin.lng, picked.map((p) => p.spot.id)]);
+  if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.map((p) => p.spot), tonightData?.spots || [], origin, spotRoutes) : [] };
+  return toSave.spots;
 }
 let clearCruise = null;
 let cruiseScoring = false;
@@ -884,7 +885,8 @@ const GROUP_TEXT = { all: '', snakes: 'snakes, ', frogs: 'frogs, ' };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
 // Start point and radius: the place button in the top pill opens this panel.
-function startPanel() {
+function startPanel(data) {
+  const areas = ownAreas(data);
   const place = document.getElementById('place-btn');
   if (!place || document.getElementById('start-panel')) return;
   const input = el('input', { type: 'search', placeholder: 'Search a place, eg Royal National Park', 'aria-label': 'Search a place' });
@@ -901,11 +903,15 @@ function startPanel() {
   setHome.addEventListener('click', () => { mapCtl?.setFilter({ origin: saveHome(currentFilter.origin) }); close(); });
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
   homeBtn.addEventListener('click', () => { mapCtl?.setFilter({ origin: home() }); close(); });
-  const trips = TRIPS.map((t) => {
-    const b = el('button', { type: 'button', class: 'chip', 'data-start': 'trip' }, t.name);
-    b.addEventListener('click', () => { mapCtl?.setFilter({ origin: t }); close(); });
-    return b;
-  });
+  const start = (p) => { rememberPlace(p); mapCtl?.setFilter({ origin: p }); input.value = ''; results.replaceChildren(); close(); };
+  const recent = el('span', { class: 'chips', 'data-start-recent': '' });
+  function drawRecent() {
+    recent.replaceChildren(...recentPlaces().map((p) => {
+      const b = el('button', { type: 'button', class: 'chip', 'data-start': 'recent' }, shortName(p.name));
+      b.addEventListener('click', () => start(p));
+      return b;
+    }));
+  }
   gps.addEventListener('click', () => {
     close();
     if (!mapCtl) return;
@@ -918,7 +924,7 @@ function startPanel() {
   });
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
-    el('div', { class: 'chips' }, homeBtn, ...trips, gps), setHome,
+    el('div', { class: 'chips' }, homeBtn, gps, recent), setHome,
     el('div', { class: 'label' }, 'Radius (or drag the ring on the map)'), radius);
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
@@ -931,25 +937,31 @@ function startPanel() {
     place.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) {
       const [o, h] = [currentFilter.origin, home()];
+      drawRecent();
       homeBtn.textContent = h.name;
       setHome.hidden = kmBetween(o, h) < 0.1;
-      setHome.textContent = o.name === 'My location' ? 'Make my location home' : `Make ${o.name.split(',')[0]} home`;
+      setHome.textContent = o.name === 'My location' ? 'Make my location home' : `Make ${shortName(o.name)} home`;
       input.focus();
     }
   });
   let timer = null;
+  const row = (p) => {
+    const b = el('button', { type: 'button' }, p.name);
+    b.addEventListener('click', () => start(p));
+    return el('li', {}, b);
+  };
   input.addEventListener('input', () => {
     clearTimeout(timer);
+    // Areas we have spots in come up at once, with or without signal.
+    const mine = matchAreas(areas, input.value).map(row);
+    results.replaceChildren(...mine);
     timer = setTimeout(async () => {
       try {
-        const found = await searchPlaces(input.value);
-        results.replaceChildren(...found.map((p) => {
-          const b = el('button', { type: 'button' }, p.name);
-          b.addEventListener('click', () => { mapCtl?.setFilter({ origin: p }); input.value = ''; results.replaceChildren(); close(); });
-          return el('li', {}, b);
-        }));
+        const typed = input.value;
+        const found = await searchPlaces(typed);
+        if (typed === input.value) results.replaceChildren(...mine, ...found.map(row));
       } catch (err) {
-        results.replaceChildren(el('li', { class: 'muted' }, 'Place search is not reachable right now.'));
+        results.replaceChildren(...mine, el('li', { class: 'muted' }, 'Place search is not reachable right now.'));
         console.warn('[habitat-finder] place search', err);
       }
     }, 350);
@@ -1492,7 +1504,7 @@ const RENDERERS = {
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
     drawSummary(currentFilter);
-    startPanel();
+    startPanel(data);
   },
   tonight(root, data) {
     root.addEventListener('click', (e) => {
@@ -1658,7 +1670,7 @@ async function start() {
         currentFilter = f;
         keepFilter(f);
         const place = document.getElementById('place-btn');
-        if (place) place.replaceChildren(f.origin.name.replace(/^Home, /, '').split(',')[0], el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
+        if (place) place.replaceChildren(shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
         document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.radius) === f.radiusKm)));
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
