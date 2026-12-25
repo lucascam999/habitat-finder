@@ -37,6 +37,16 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
 
 All limits in `config.json` are judgement calls.
 
+## Shortlist for a whole region
+
+`.github/workflows/area-shortlist.yml` (Actions > Area shortlist) runs this over
+everything within a radius of one or more centres and publishes one ranked list
+as the `area-shortlist` release. It uses `--shortlist`, which keeps walks a
+person can settle and says in `check` what to settle: council land zoned C1 or
+C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
+Private land, no-entry areas, cultural places and cliffs still do. The rank in
+`shortlist.py` is a judgement call. The app never reads the list.
+
 ## Trial, 25 Dec 2026
 
 17 km around each point (a square 34 km across), after the habitat tiles exist.

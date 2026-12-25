@@ -4,7 +4,7 @@ export function fakeFirebase() {
   const users = new Map(); // email -> { uid, password }
   const docs = new Map(); // path -> { fields, updateTime }
   let tick = 0;
-  const fake = { users, docs, down: false, failPhotos: false, requests: 0 };
+  const fake = { users, docs, down: false, failPhotos: false, approver: null, requests: 0 };
   const session = (uid) => ({ localId: uid, idToken: `id:${uid}`, refreshToken: `refresh:${uid}`, expiresIn: '3600' });
   const bad = (status, message, code) => ({ status, body: { error: { message, status: code } } });
   const out = (path, d) => ({ name: `projects/p/databases/(default)/documents/${path}`, fields: d.fields, updateTime: d.updateTime });
@@ -33,13 +33,16 @@ export function fakeFirebase() {
     const field = (path, k) => docs.get(path)?.fields[k]?.stringValue;
     const mine = (path, write = false) => {
       const [top, id, sub, who] = path.split('/');
+      // Spot edits: people reach their own, the approver reaches all and writes what is public.
+      if (top === 'public') return !write || uid === fake.approver;
+      if (top === 'edits') return Boolean(uid) && (uid === fake.approver || (path !== 'edits/' && (docs.get(path)?.fields.uid.stringValue ?? uid) === uid));
       if (top === 'users') return id === uid || (write && sub === 'asks' && docs.get(`users/${id}/people/${uid}`)?.fields.blocked.booleanValue === false);
       if (top === 'invites') return true;
       if (top !== 'shares') return false;
       return !docs.has(`shares/${id}`) || field(`shares/${id}`, 'owner') === uid || (sub === 'members' && who === uid) || (!write && docs.has(`shares/${id}/members/${uid}`));
     };
     const denied = bad(403, 'Missing or insufficient permissions.', 'PERMISSION_DENIED');
-    if (url.endsWith(':batchGet')) {
+    if (url.split('?')[0].endsWith(':batchGet')) {
       const names = JSON.parse(text).documents.map(rel);
       if (!names.every((n) => mine(n))) return denied;
       return { status: 200, body: names.map((p) => (docs.has(p) ? { found: out(p, docs.get(p)) } : { missing: p })) };

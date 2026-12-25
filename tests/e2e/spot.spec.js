@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   recordFailedRequests(page, errors);
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
-  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}' }));
   testInfo.errors_ = errors;
 });

@@ -620,7 +620,7 @@ body::before { content: ""; position: fixed; z-index: 8; top: 0; left: 0; right:
 .mk-target-ic .dot { fill: currentColor; stroke: none; }
 .species-list .star .mk-target-ic { width: 1.15em; height: 1.15em; }
 
-/* Recce mode: Lucas's own notes, never confirmed. Square, dashed and pink, so
+/* Edit spot details: what people add, never confirmed. Square, dashed and pink, so
    they cannot be mistaken for checked pins. */
 .hf-recce-pin span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--recce-soft); color: var(--recce); border: 2px dashed var(--recce); font-weight: 700; font-size: 12px; }
 .recce-card { background: var(--recce-soft); border: 1.5px dashed var(--recce); border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; }
@@ -628,10 +628,8 @@ body::before { content: ""; position: fixed; z-index: 8; top: 0; left: 0; right:
 .recce-card ul { list-style: none; margin: 4px 0; padding: 0; }
 .recce-card li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .recce-card .meta { color: var(--text-soft); }
-.rc-links { display: flex; gap: 18px; }
+.rc-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .rc-links a, .rc-links button { color: var(--recce); text-decoration: underline; font-size: 0.82rem; padding: 6px 0; }
-.rc-send { margin-top: 8px; }
-.rc-send .btn { display: block; margin-bottom: 4px; }
 body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"] .topbar, body[data-recce="on"] .zone-toast { display: none; }
 .recce-top { position: fixed; z-index: 5; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--recce); color: var(--on-recce); border-radius: 14px; padding: 8px 14px; }
 .recce-top small { display: block; font-size: 0.76rem; }
@@ -652,7 +650,15 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .btn.rc-rec { background: var(--recce); color: var(--on-recce); border-color: var(--recce); }
 .rc-msg { color: var(--text); font-weight: 600; }
 .rc-msg:empty { display: none; }
-.recce-open { display: block; width: 100%; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 9px; margin: 0 0 8px; color: var(--recce); border: 1px dashed var(--recce); }
+.recce-actions { display: flex; gap: 8px; margin: 0 0 8px; }
+.recce-said { margin: -2px 0 8px; }
+.recce-open { flex: 1; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 9px; color: var(--recce); border: 1px dashed var(--recce); }
+/* Edits waiting for Lucas: the list on Me and a count on its tab. */
+.me-edits ul { list-style: none; margin: 6px 0; padding: 0; }
+.me-edits li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.86rem; line-height: 1.4; }
+.me-edits .rc-row { margin-top: 6px; }
+[data-tab="me"] { position: relative; }
+[data-tab="me"][data-edits]:not([data-edits="0"])::before { content: attr(data-edits); position: absolute; top: 2px; left: calc(50% - 26px); min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--recce); color: var(--on-recce); font-size: 0.66rem; font-weight: 700; line-height: 16px; text-align: center; }
 /* Parking outside a gate that locks: dashed ring so it reads as "after hours". */
 .hf-pin.park.after span { background: var(--bg); color: var(--text); border: 2px dashed var(--text); }
 .gate-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; } .gate-links .gate-show { color: var(--accent); text-decoration: underline; }

@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au|arcgisonline\.com/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
-  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   // These tests are Lucas's phone: his iNat username, so his walks from the data show.
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('hf.test.friend') && localStorage.getItem('hf.inatUser.v1') === null) localStorage.setItem('hf.inatUser.v1', 'lucascameron');

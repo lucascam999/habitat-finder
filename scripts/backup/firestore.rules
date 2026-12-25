@@ -8,10 +8,16 @@ rules_version = '2';
 // write and only its members can read. A person becomes a member by saying
 // yes, either to a link made for one person or to an ask from someone they
 // have already shared a walk with. Nobody can list accounts, shares or links.
+//
+// Spot edits wait in /edits, where a person can only reach their own. The
+// approver (Lucas) lists them, and only the approver can change /public, which
+// anyone can read. APPROVER_UID is not kept here: copy the rules from the app
+// (Me, Backup options, Copy database rules), which fills it in.
 service cloud.firestore {
   match /databases/{db}/documents {
     function me() { return request.auth != null ? request.auth.uid : ''; }
     function signedIn() { return request.auth != null; }
+    function approver() { return signedIn() && me() == 'APPROVER_UID'; }
     function words(x, n) { return x is string && x.size() <= n; }
     function shareOwner(sid) { return get(/databases/$(db)/documents/shares/$(sid)).data.owner; }
     function shareOwnerAfter(sid) { return getAfter(/databases/$(db)/documents/shares/$(sid)).data.owner; }
@@ -88,6 +94,25 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy'])
         && request.time.toMillis() < int(resource.data.expires);
       allow delete: if signedIn() && (resource == null || resource.data.owner == me());
+    }
+
+    // An edit to a spot, waiting for approval. Gone once it is decided.
+    match /edits/{id} {
+      function good() {
+        return signedIn() && id.matches('^[a-z0-9-]{1,80}$')
+          && request.resource.data.keys().hasOnly(['uid', 'json', 'at']) && request.resource.data.uid == me()
+          && words(request.resource.data.json, 6000) && words(request.resource.data.at, 30);
+      }
+      allow get: if signedIn() && (resource == null || resource.data.uid == me() || approver());
+      allow list: if approver();
+      allow create: if good();
+      allow update: if good() && resource.data.uid == me();
+      allow delete: if signedIn() && (resource == null || resource.data.uid == me() || approver());
+    }
+    // What the approver let through, for everyone.
+    match /public/{id} {
+      allow get: if true;
+      allow create, update: if approver();
     }
   }
 }

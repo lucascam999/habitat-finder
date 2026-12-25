@@ -1,0 +1,114 @@
+"""Plan and join area finder runs into one ranked shortlist for a person to check.
+
+Usage:
+  python3 -I scripts/areas/shortlist.py plan <radiusKm> <lat,lng> [<lat,lng> ...]
+      Print {"cells": [...], "tiles": [...]}: 30 km squares covering the circles, and the habitat tiles they need.
+  python3 -I scripts/areas/shortlist.py join <radiusKm> <resultsDir> <out.json> <lat,lng> [<lat,lng> ...]
+      Join results (one file per square), drop repeats and anything the app already has, and rank.
+
+The list is private working data. Nothing in it goes in the app until it passes the full checks.
+"""
+import importlib.util, json, math, re, sys
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CELL_KM, REACH_KM = 30, 18  # each square is read 3 km past its edge, so walks that cross it are whole
+
+
+def km(a, b):
+    k = 111.32 * math.cos(math.radians((a[0] + b[0]) / 2))
+    return math.hypot((a[0] - b[0]) * 110.574, (a[1] - b[1]) * k)
+
+
+def plan(radius, centres):
+    spec = importlib.util.spec_from_file_location('region', ROOT / 'scripts' / 'habitat' / 'region.py')
+    region = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(region)
+    lat0, lng0 = centres[0]
+    dy, dx = CELL_KM / 110.574, CELL_KM / (111.32 * math.cos(math.radians(lat0)))
+    n = math.ceil((radius + max(km(centres[0], c) for c in centres)) / CELL_KM) + 1
+    cells = [(round(lat0 + i * dy, 4), round(lng0 + j * dx, 4)) for i in range(-n, n + 1) for j in range(-n, n + 1)]
+    cells = [c for c in cells if any(km(c, m) < radius + CELL_KM * 0.71 for m in centres)]
+    tiles = sorted({t for c in centres for t in region.tiles_in_circle(*c, radius + 2)})
+    return {'cells': cells, 'tiles': tiles}
+
+
+def points(path):
+    """About one point every 25 m, on a grid, to see whether two walks use the same track."""
+    out = set()
+    for a, b in zip(path, path[1:]):
+        steps = max(1, int(km(a, b) * 1000 // 25))
+        for i in range(steps + 1):
+            out.add((round((a[0] + (b[0] - a[0]) * i / steps) * 2000), round((a[1] + (b[1] - a[1]) * i / steps) * 1700)))
+    return out
+
+
+def seen_share(mine, seen):
+    near = lambda p: any((p[0] + i, p[1] + j) in seen for i in (-1, 0, 1) for j in (-1, 0, 1))
+    return sum(map(near, mine)) / len(mine)
+
+
+def to_check(r):
+    out = []
+    if r['kind'] == 'cruise':
+        return ['gate at night', 'a safe place to stop']
+    if not r['parking']['mappedCarPark']: out.append('room to park: no car park is mapped')
+    if r['fastRoad']: out.append('the start is on a main or fast road')
+    if r['unprovenLandM'] > 60: out.append(f"who owns {r['unprovenLandM']} m of the route: only its conservation zoning is known")
+    if r['nearCliffM']: out.append(f"{r['nearCliffM']} m runs near a mapped cliff")
+    if r['twoMapsPct'] < 70: out.append(f"only {r['twoMapsPct']}% of the track is on the government map")
+    if any('State Forest' in (x or '') for x in r['land']): out.append('forest closures, logging and bike tracks')
+    if any('Nature Reserve' in (x or '') for x in r['land']): out.append('whether this nature reserve lets walkers in')
+    if r['hours'] == 'unknown': out.append('opening hours')
+    return out
+
+
+def rank(r):
+    """Habitat first. Points off for each thing that often sinks a walk in the full check (judgement calls)."""
+    s = r['habitatScore'] + 0.5 * (r.get('habitats', 1) - 1)
+    if r['kind'] == 'walk':
+        s += 1.5 * r['parking']['mappedCarPark'] + (r['twoMapsPct'] >= 70) + (r['namedPct'] >= 50)
+        s -= 1.5 * r['fastRoad'] + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
+        s -= 2 * any('State Forest' in (x or '') for x in r['land'])
+    return round(s, 1)
+
+
+def join(radius, results, out, centres):
+    routes = json.loads((ROOT / 'data' / 'routes.json').read_text())['routes']
+    live = {i: set().union(*(points(o['path']) for o in r['options'])) for i, r in ((r['id'], r) for r in routes)}
+    live = set().union(*live.values())
+    rows, seconds, files = [], 0, sorted(Path(results).rglob('cell_*.json'))
+    left, missing = Counter(), set()
+    for f in files:
+        d = json.loads(f.read_text())
+        seconds += d['seconds']['total']
+        left.update(d['leftOut']); missing.update(d['missingHabitatTiles'])
+        for r in d['spots']:
+            start = r['path'][0]
+            if min(km(start, c) for c in centres) > radius or max(abs(start[0] - d['centre'][0]) * 110.574, km((d['centre'][0], start[1]), d['centre'])) > CELL_KM / 2 + 0.05:
+                continue
+            r['kmFrom'] = [round(km(start, c), 1) for c in centres]
+            r['check'], r['rank'] = to_check(r), rank(r)
+            rows.append(r)
+    rows.sort(key=lambda r: (-r['rank'], r['id']))
+    kept, seen, drops = [], {'walk': set(), 'cruise': set()}, Counter()
+    for r in rows:
+        mine = points(r['path'])
+        if seen_share(mine, live) > 0.5: drops['already in the app'] += 1; continue
+        if seen_share(mine, seen[r['kind']]) > 0.5: drops['same track as a better one'] += 1; continue
+        seen[r['kind']] |= mine
+        kept.append(r)
+    Path(out).write_text(json.dumps({'schemaVersion': 1, 'built': date.today().isoformat(), 'status': 'UNCHECKED: private shortlist, never for the app until fully checked',
+                                     'centres': centres, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
+                                     'spots': kept}, separators=(',', ':')))
+    print(len(files), 'squares,', len(kept), 'kept', Counter(r['kind'] for r in kept), dict(drops), 'finder seconds', seconds)
+
+
+if __name__ == '__main__':
+    centre = lambda s: tuple(map(float, s.split(',')))
+    if sys.argv[1] == 'plan':
+        print(json.dumps(plan(float(sys.argv[2]), [centre(s) for s in sys.argv[3:]])))
+    else:
+        join(float(sys.argv[2]), sys.argv[3], sys.argv[4], [centre(s) for s in sys.argv[5:]])
