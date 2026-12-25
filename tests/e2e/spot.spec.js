@@ -262,9 +262,11 @@ test('Tonight Saved filter lists saved spots with a green star; targets carry th
   await ready(page, '?data=tests/fixtures/good');
   const tonight = page.locator('#tab-tonight');
   await expect(tonight.locator('[data-score-id="test-gully-walk"] .mk-saved, [data-spot-id="test-gully-walk"] .mk-saved').first()).toBeVisible();
+  await tonight.locator('.tool-fold > summary').click();
   await tonight.locator('[data-saved-filter]').click();
   await expect(tonight.locator('[data-saved-filter]')).toHaveAttribute('aria-pressed', 'true');
   await expect(tonight.locator('h3.q-section').first()).toHaveText('Saved spots');
+  await expect(tonight.locator('.tool-fold > summary')).toHaveText('Filter and sort (1 on)');
   await expect(tonight.locator('.spot-list > li')).toHaveCount(1);
   await tonight.locator('[data-saved-filter]').click();
   // A target species shows the target mark in Intel.

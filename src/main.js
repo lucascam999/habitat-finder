@@ -1,5 +1,5 @@
 import { withWalkStops } from './cruise-stops.js';
-import { goFor, siteGo, nightGo, GO_LEVELS } from './scoring/go.js';
+import { goFor, siteGo, nightGo } from './scoring/go.js';
 import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
@@ -13,6 +13,7 @@ import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, setUpPhone } from './home.js';
 import { mountHelp } from './help.js';
+import { toolFold } from './fold.js';
 import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -180,11 +181,17 @@ function asOfLine() {
   const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
   const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
   const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}.` : 'No forecast loaded.';
+  return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text);
+}
+/** An old or stand-in forecast says so at the top; otherwise its time sits under the list. */
+const staleForecast = () => { const st = scorer.status(); return Boolean(st.forecastStale || st.forecastNote); };
+/** Safety first: storms in the forecast and the official warnings stay at the top. */
+function warningsLine() {
   const storms = scorer.stormHours();
   const clock = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
-  return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text,
-    storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}.`) : '',
-    ' ', el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
+  return el('div', { class: 'meta warnings-line' },
+    storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}. `) : '',
+    el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
 /** Tonight as a night, before any spot: overall and per group. */
 function nightVerdict() {
@@ -195,14 +202,6 @@ function nightVerdict() {
     el('div', { class: 'meta' }, `${all.why}, for the animals at these spots.`),
     el('div', { class: 'nv-groups' }, ...['snakes', 'geckos', 'frogs'].map(part)));
 }
-/** Colour key on Tonight and Plan. What the numbers mean is behind the question mark. */
-function goLegend() {
-  return el('div', { class: 'go-legend', role: 'note' },
-    el('div', { class: 'go-legend-bar' }, ...GO_LEVELS.map((_, i) => el('i', { class: `go-${i}` }))),
-    el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)));
-}
-
-
 // With a target species picked, the headline is that species' own chance
 // tonight (Lucas, 20 Dec), not the site score.
 function targetChance(score, id, key = 'today') {
@@ -240,7 +239,7 @@ function roughBox(list) {
 
 function quickRow(spot, view, km, site, focus, score) {
   const name = el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
-  const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.id, spotBest: g.best }, score.night)}` }, el('small', {}, SHORT[g.id] || g.label), goMeter(g.chance, { group: g.id, spotBest: g.best }, score.night), el('b', {}, `${g.pct}%`)));
+  const groups = view.groups.map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.id, spotBest: g.best }, score.night)}` }, el('small', {}, SHORT[g.id] || g.label), el('b', {}, `${g.pct}%`)));
   const pct = focus
     ? el('b', { class: `q-pct go-${focusGo(focus, score).level}`, title: `Chance of ${focus.name} in 2 hours tonight` }, `${wholePct(focus.chance)}%`, el('small', {}, ` ${focus.name}`))
     : el('b', { class: `q-pct go-${siteGo(site).level}`, title: `Site score out of 10. ${siteGo(site).word}: ${siteGo(site).why}` }, site.ten.toFixed(1), el('small', {}, '/10'));
@@ -343,7 +342,7 @@ function eveningLine() {
 
 // The forecast against each species' ideal (Lucas, 24 Dec), one state per tab
 // so the picked species and order survive a redraw.
-const fitState = { tonight: { open: false }, plan: { open: true } };
+const fitState = { tonight: { open: false }, plan: { open: false } };
 let commonCounts = null;
 function fitCard(data, tab, { spot, scores, groups, day, when, only = null }) {
   if (!scorer || !spot) return null;
@@ -470,13 +469,13 @@ function drawTonight() {
   const t = tonightSearchBox(data, root);
   root.replaceChildren(
     el('h2', {}, 'Tonight'),
-    ...(scorer ? [eveningLine()] : []),
+    ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
-    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend()] : []),
-    ...(scorer ? [asOfLine()] : []),
+    ...(scored ? [nightVerdict(), ...(times ? [times] : [])] : []),
     ...(fit ? [fit] : []),
-    el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, savedChip(), ...keepChips())),
     t.wrap,
+    toolFold('tonight', 'Filter and sort', [tonightSavedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
+      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
     t.results,
     t.body);
   t.fill();
@@ -487,7 +486,8 @@ function drawTonight() {
     ...(vetoLine ? [vetoLine] : []),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
-    ...(rest.length ? [more] : [])
+    ...(rest.length ? [more] : []),
+    ...(scorer && !staleForecast() ? [asOfLine()] : [])
   );
 }
 
@@ -601,7 +601,6 @@ async function drawPlanner() {
     ...planSpecies(data, spots).map((x) => el('option', { value: x.id }, x.commonName)));
   pick.value = PLAN_CHIPS.some(([id]) => id === planMetric) ? '' : planMetric;
   pick.addEventListener('change', () => { planMetric = pick.value || 'all'; drawPlanner(); });
-  chips.append(pick);
 
   // Day strip.
   const strip = el('div', { class: 'plan-strip', role: 'list' });
@@ -661,8 +660,9 @@ async function drawPlanner() {
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, `${x.name} ${x.pct}%`)))));
   }
   const metricName = PLAN_CHIPS.find(([id]) => id === planMetric)?.[1] || nameOf(planMetric);
-  chips.append(...keepChips());
-  root.replaceChildren(...head, goLegend(), chips, strip, dayCard, ...(fit ? [fit] : []),
+  const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
+    el('div', { class: 'q-tools' }, pick, el('span', { class: 'q-keep' }, ...keepChips())));
+  root.replaceChildren(...head, chips, fold, strip, dayCard, ...(fit ? [fit] : []),
     el('div', { class: 'label' }, `Best nights this week: ${metricName}`),
     outs.childElementCount ? outs : el('div', { class: 'meta' }, 'No good night in the forecast for this.'));
 }
@@ -1522,8 +1522,12 @@ const RENDERERS = {
   // Me (layout B, 21 Dec): saved spots, walks (the old Log tab), targets,
   // life list and the iNaturalist username.
   me(root, data) {
+    // The owner's setup tools have no button: they show only at the address ending in #setup.
+    const account = () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { setup: () => location.hash === '#setup' && isOwner(getInatUser()), copyRules })) : null);
+    window.addEventListener('hashchange', () => { if (location.hash === '#setup') { accountBox?.draw(); showTab('me'); } });
     meApi = renderMe(root, data, {
-      accountCard: () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { ownerTools: () => isOwner(getInatUser()), copyRules })) : null),
+      accountCard: () => account()?.node ?? null,
+      olderWalks: () => account()?.older ?? null,
       editsCard: () => (spotEdits?.approving() ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
@@ -1578,7 +1582,7 @@ async function start() {
   });
   let first = 'map'; // Lucas 21 Dec: open on the map
   try { first = sessionStorage.getItem(REOPEN_KEY) || first; sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
-  showTab(location.hash.startsWith('#species=') ? 'intel' : first);
+  showTab(location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : first);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };

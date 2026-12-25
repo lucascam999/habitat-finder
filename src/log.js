@@ -957,7 +957,7 @@ export function renderLog(root, data, ctx = {}) {
     csv.addEventListener('click', () => download(`habitat-finder-walks-${localDate()}.csv`, logsToCsv(allLogs(), {
       spotName, speciesName, targetsFor: (log) => spotTargets(spots.get(log.spotId)).map((t) => t.speciesId)
     }), 'text/csv'));
-    const json = el('button', { type: 'button', class: 'chip' }, 'Export for calibration');
+    const json = el('button', { type: 'button', class: 'chip' }, 'Export everything');
     json.addEventListener('click', () => {
       const local = localLogs();
       const threatened = new Set(data.species.filter((x) => x.threatened).map((x) => x.id));
@@ -976,8 +976,8 @@ export function renderLog(root, data, ctx = {}) {
         select, method, start, el('div', { class: 'lg-past-link' }, past)),
       assignBox(),
       logs.length > 1 ? patterns : null,
-      logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet.'),
-      !logs.length ? null : el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
+      logs.length ? list : ctx.needsLogin?.() ? null : el('div', { class: 'card empty muted' }, 'No walks yet.'),
+      !logs.length ? null : el('details', { class: 'lg-export' }, el('summary', {}, 'Export walks'), csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
     ];
   }
 

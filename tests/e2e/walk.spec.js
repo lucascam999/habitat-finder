@@ -184,7 +184,8 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
 
   // The calibration export never carries a position or a drawn line.
   await page.getByRole('button', { name: 'Back to the log' }).click();
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export for calibration' }).click()]);
+  await page.locator('.lg-export > summary').click();
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export everything' }).click()]);
   const text = Buffer.concat(await (await dl.createReadStream()).toArray()).toString();
   expect(JSON.parse(text).logs[0]).toMatchObject({ startTime: '21:10', endTime: '23:40' });
   expect(text).not.toMatch(/drawn|"pts"|"track"|-33\.|151\./);

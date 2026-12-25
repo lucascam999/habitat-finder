@@ -634,7 +634,7 @@ export function renderSpotDetail(root, ctx) {
     ctx.onShare ? shareButton(ctx.onShare) : null));
 
   if (route) {
-    parts.push(el('div', { class: 'meta sd-sources' }, 'Route data: ',
+    parts.push(el('details', { class: 'meta sd-sources' }, el('summary', {}, 'Map credits'),
       ...route.sources.flatMap((s, i) => [i ? '; ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
   }
   root.replaceChildren(...foldSections(parts, spot.id));

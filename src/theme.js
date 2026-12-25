@@ -1,5 +1,5 @@
 // Light and dark theme. The colours are in src/themes.css. "Auto" follows the
-// phone's system setting; a choice in Me > Edit is kept on this phone.
+// phone's system setting; a choice in Me > Settings is kept on this phone.
 // index.html sets the same attribute before the first paint.
 const KEY = 'hf.theme.v1';
 export const THEME_CHOICES = [['auto', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']];

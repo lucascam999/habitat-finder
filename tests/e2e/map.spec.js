@@ -200,6 +200,7 @@ test('intel: Near start point lists only species at spots in range', async ({ pa
   await openMap(page, '?data=tests/fixtures/good');
   const near = page.locator('#tab-intel [data-filter="spots"]');
   await page.locator('[data-tab="intel"]').first().click();
+  await page.locator('#tab-intel .tool-fold > summary').click();
   await near.click();
   await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
   await page.locator('[data-tab="map"]').first().click();
@@ -290,13 +291,13 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   // The forecast against each species' ideal: closed until tapped, then sorted either way.
   const fit = page.locator('#tab-tonight [data-forecast-fit]');
   await expect(fit.locator('[data-wm]')).toBeHidden();
-  await fit.locator('summary').click();
+  await fit.locator(':scope > summary').click();
   await expect(fit.locator('.wm-cross')).toHaveCount(1);
   await fit.locator('.wm-sort select').selectOption('common');
   await expect(fit.locator('[data-bubble]')).toHaveCount(8);
   await fit.locator('[data-wm-species]').first().click();
   await expect(fit.locator('.wm-say')).toContainText('Forecast');
-  await fit.locator('summary').click();
+  await fit.locator(':scope > summary').click();
   await first.locator(':scope > summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
   await expect(first.locator('.score-line')).toContainText('hours');
@@ -309,6 +310,7 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
     await expect(rows.nth(1)).not.toHaveAttribute('open', '');
   }
   // Sort by distance puts the nearest first.
+  await page.locator('#tab-tonight .tool-fold > summary').click();
   await page.locator('#tab-tonight .q-tools .q-sort').selectOption('distance');
   const kms = await page.locator('#tab-tonight details.q-item .q-km').allTextContents();
   const nums = kms.map((t) => parseFloat(t));
@@ -335,6 +337,8 @@ test('plan: a week of nights, pick a day and a group @site', async ({ page }) =>
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
   // The chart follows the picked night and keeps the chosen species.
   const fit = page.locator('#tab-plan [data-forecast-fit]');
+  await expect(fit.locator('.wm-cross path').first()).toBeHidden();
+  await fit.locator(':scope > summary').click();
   await expect(fit.locator('.wm-cross path').first()).toBeVisible();
   const id = await fit.locator('[data-wm-species]').first().getAttribute('data-wm-species');
   await fit.locator('[data-wm-species]').first().click();
