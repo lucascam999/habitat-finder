@@ -1,17 +1,21 @@
 name: Habitat data
 
-# Builds the habitat map for a circle anywhere in NSW, tile by tile, then
-# publishes it as a release asset (kept out of git so the repo stays small).
+# Builds the habitat map for one or more circles anywhere in NSW, tile by tile,
+# then publishes it as a release asset (kept out of git so the repo stays small).
+# Every tile built is kept in a tile store (habitat-tiles.tar.gz on the same
+# release), so a later run builds only tiles it has not built before and the
+# covered area keeps growing.
 # The deploy job in ci.yml puts the newest one into the live site.
 # Run by hand: Actions > Habitat data > Run workflow. Runs with no AI.
 
 on:
   workflow_dispatch:
     inputs:
-      lat: { description: 'Centre latitude', default: '-33.718' }
-      lng: { description: 'Centre longitude', default: '151.116' }
-      radius_km: { description: 'Radius in km', default: '100' }
+      areas:
+        description: 'Circles to cover, "lat lng km" each, all on one line (default: 100 km of Wahroonga and of Mount Wilson)'
+        default: '-33.718 151.116 100 -33.505 150.381 100'
       release: { description: 'Release tag to publish to', default: 'habitat-data' }
+      rebuild: { description: 'Rebuild every tile, ignoring the tile store', type: boolean, default: false }
 
 permissions:
   contents: write
@@ -34,20 +38,32 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'shapely==2.*' numpy
+      - name: Fetch the tile store
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p store
+          if [ "${{ inputs.rebuild }}" != "true" ] && gh release download "${{ inputs.release }}" -p habitat-tiles.tar.gz -D /tmp/store; then
+            tar -xzf /tmp/store/habitat-tiles.tar.gz -C store
+          fi
+          ls store/checks 2>/dev/null | sed 's/\.json$//' | sort > built.txt || true
+          echo "$(wc -l < built.txt) tiles already built"
       - id: plan
         run: |
-          python -I scripts/habitat/region.py tiles ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }} > tiles.txt
-          echo "$(wc -l < tiles.txt) tiles"
-          # 12 shards, tiles dealt round robin so each gets a mix of busy and empty ones.
-          python3 -c "import json; t=open('tiles.txt').read().split(); print('shards=' + json.dumps([' '.join(t[i::12]) for i in range(12)]))" >> "$GITHUB_OUTPUT"
+          python -I scripts/habitat/region.py tiles ${{ inputs.areas }} > wanted.txt
+          comm -23 wanted.txt built.txt > tiles.txt
+          echo "$(wc -l < wanted.txt) tiles wanted, $(wc -l < tiles.txt) to build"
+          # 24 shards, tiles dealt round robin so each gets a mix of busy and empty ones.
+          python3 -c "import json; t=open('tiles.txt').read().split(); print('shards=' + json.dumps([' '.join(t[i::24]) for i in range(24) if t[i::24]]))" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
+    if: needs.plan.outputs.shards != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 12
       matrix:
         tiles: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
@@ -70,9 +86,10 @@ jobs:
           retention-days: 3
 
   combine:
-    needs: build
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.build.result != 'failure' && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
       # setup-python installs into its own prefix, which python3 -I still sees
@@ -81,21 +98,35 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'shapely==2.*' numpy
+      - name: Fetch the tile store
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p store
+          if [ "${{ inputs.rebuild }}" != "true" ] && gh release download "${{ inputs.release }}" -p habitat-tiles.tar.gz -D /tmp/store; then
+            tar -xzf /tmp/store/habitat-tiles.tar.gz -C store
+          fi
       - uses: actions/download-artifact@v7
+        continue-on-error: true
         with:
           pattern: shard-*
           path: shards
+      - name: Add the new tiles to the store
+        run: |
+          for d in shards/*/; do [ -d "$d" ] && cp -r "$d". store/; done
+          echo "$(ls store/checks | wc -l) tiles in the store"
       - name: Join tiles, check, write the overview
-        run: python -I scripts/habitat/combine.py shards habitat ${{ inputs.lat }} ${{ inputs.lng }} ${{ inputs.radius_km }}
-      - name: Publish as a release asset
+        run: mkdir -p all && mv store all/store && python -I scripts/habitat/combine.py all habitat ${{ inputs.areas }}
+      - name: Publish as release assets
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release }}
         run: |
           tar -czf habitat.tar.gz -C habitat .
-          ls -la habitat.tar.gz
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Habitat data" --notes "Built by the Habitat data workflow. The live site deploy unpacks habitat.tar.gz into data/habitat." --latest=false
-          gh release upload "$TAG" habitat.tar.gz habitat/report.json --clobber
+          tar -czf habitat-tiles.tar.gz -C all/store .
+          ls -la habitat.tar.gz habitat-tiles.tar.gz
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Habitat data" --notes "Built by the Habitat data workflow. The live site deploy unpacks habitat.tar.gz into data/habitat. habitat-tiles.tar.gz is the tile store for the next build." --latest=false
+          gh release upload "$TAG" habitat.tar.gz habitat-tiles.tar.gz habitat/report.json --clobber
       - name: Redeploy the site with the new data
         env:
           GH_TOKEN: ${{ github.token }}
