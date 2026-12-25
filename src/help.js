@@ -67,6 +67,10 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, 'Check ', link('https://www.bom.gov.au/nsw/warnings/', 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.'))]],
+    ['disclaimer', 'Estimates and your safety', () => [
+      p('Scores and species chances are estimates, not guarantees. Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person.'),
+      p('Tracks, gates, parking, closures and weather can change, so check conditions and signs before you go. You go at your own risk.'),
+      p('Don\u2019t touch or handle wildlife, and call 000 in an emergency.')]],
     ['privacy', 'Your information', () => [
       p('You can look around without an account. Your start point stays on this phone.'),
       p('Recording walks needs an account. Your walks, photos, targets and saved spots go with it. Logging out clears them from the phone. Other users cannot see them, but the person who runs the app can reach the online copy.')]]

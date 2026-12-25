@@ -71,6 +71,12 @@ test('the question mark opens the guide and closes again', async ({ page }) => {
   await expect(help).toContainText('Quick start');
   await help.locator('summary', { hasText: 'How it works them out' }).click();
   await expect(help).toContainText('This decides most');
+  // The disclaimer starts closed.
+  const risk = help.locator('[data-help="disclaimer"]');
+  await expect(risk.getByText('at your own risk')).toBeHidden();
+  await risk.locator('summary').click();
+  await expect(risk.getByText('at your own risk')).toBeVisible();
+  if (process.env.SHOTS) { await risk.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOTS}/disclaimer.png` }); }
   await page.keyboard.press('Escape');
   await expect(help).toHaveCount(0);
 });
