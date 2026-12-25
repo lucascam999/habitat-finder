@@ -9,6 +9,12 @@ test('the area finder uses the same walk limits as hand-checked spots', () => {
   for (const [k, v] of Object.entries(cfg.feasibility)) assert.equal(v, LIMITS[k], k);
 });
 
+test('unchecked spots never reach the app: only data.js may read them, to validate the file', () => {
+  for (const f of ['main.js', 'map.js', 'spot-filter.js', 'targets.js']) {
+    assert.doesNotMatch(readFileSync(new URL(`../../src/${f}`, import.meta.url), 'utf8'), /data\.candidates|unverified/i, f);
+  }
+});
+
 test('names that mean danger, no entry or a cultural site are refused', () => {
   const re = new RegExp(cfg.rejectNames.join('|'), 'i');
   for (const n of ['Hat Hill Canyon Entry Track', 'Red Hands Cave Track', 'Lambs Hill Exit Track', 'Private Road']) assert.match(n, re);
