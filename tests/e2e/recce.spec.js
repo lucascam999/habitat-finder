@@ -50,7 +50,7 @@ test('recce: add parking by crosshair, keep it over a reload, edit and remove it
 
   await page.reload();
   const card = page.locator('.recce-card');
-  await expect(card).toContainText('Added on a recce, not confirmed');
+  await expect(card).toContainText('Added details, not confirmed');
   await expect(card).toContainText('Pull-off, 2 cars. No signs seen.');
   await expect(card).toContainText('Only on this phone so far');
   await expect(page.locator('#map .hf-recce-pin')).toHaveText('P?');
