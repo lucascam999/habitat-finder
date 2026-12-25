@@ -3,8 +3,8 @@
 Finds possible spots from public data with no AI, habitat first. Runs weekly
 (`.github/workflows/candidates.yml`); each run scans the next ring out from
 home (`config.json`, progress in `state.json`). Results go into
-`data/candidates.json` as `unverified`: shown faintly on the map, never in
-Tonight, until a person or the AI sweep checks them with the full spot method.
+`data/candidates.json` as `unverified`: a private shortlist, never shown in
+the app, until a person or the AI sweep checks them with the full spot method.
 
 ## Walking tracks
 
