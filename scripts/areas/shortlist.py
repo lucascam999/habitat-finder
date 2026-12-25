@@ -56,7 +56,10 @@ def seen_share(mine, seen):
 def to_check(r):
     out = []
     if r['kind'] == 'cruise':
-        return ['gate at night', 'a safe place to stop']
+        out = ['whether a gate shuts at night', 'a safe place to stop' + ('' if r['mappedStop'] else ': none is mapped')]
+        if r['throughRoad'] or r['topSpeed'] >= 80: out.append('how busy it is at night' + (f": signed {r['topSpeed']} km/h" if r['topSpeed'] else ''))
+        if r['forestTrack']: out.append('that an ordinary car is allowed and can get through: part is a forest track')
+        return out
     if not r['parking']['mappedCarPark']: out.append('room to park: no car park is mapped')
     if r['fastRoad']: out.append('the start is on a main or fast road')
     if r['unprovenLandM'] > 60: out.append(f"who owns {r['unprovenLandM']} m of the route: only its conservation zoning is known")
@@ -71,6 +74,8 @@ def to_check(r):
 def rank(r):
     """Habitat first. Points off for each thing that often sinks a walk in the full check (judgement calls)."""
     s = r['habitatScore'] + 0.5 * (r.get('habitats', 1) - 1)
+    if r['kind'] == 'cruise':
+        s += 1.5 * r['mappedStop'] + r['bushBothSidesPct'] / 50 + (r['distanceKm'] >= 4) - 1.5 * (r['throughRoad'] or r['topSpeed'] >= 80) - 1.5 * r['forestTrack']
     if r['kind'] == 'walk':
         s += 1.5 * r['parking']['mappedCarPark'] + (r['twoMapsPct'] >= 70) + (r['namedPct'] >= 50)
         s -= 1.5 * r['fastRoad'] + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
