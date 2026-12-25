@@ -324,6 +324,10 @@ export function renderIntel(root, data, ctx = {}) {
     }
   }
   const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set(['spots']) };
+  // After a refresh: the same search, group, filters and sorting.
+  const kept = ctx.place || {};
+  for (const k of ['q', 'group', 'sort', 'lifeView']) if (typeof kept[k] === typeof (state[k] ?? false)) state[k] = kept[k];
+  if (Array.isArray(kept.filters)) state.filters = new Set(kept.filters);
   const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
 
   // Targets are shared with the map's target picker through ctx when mounted
@@ -799,6 +803,7 @@ export function renderIntel(root, data, ctx = {}) {
   return {
     open,
     isOpen: () => !!state.open,
+    place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters] }),
     refresh: () => draw(),
     // A new username: fetch that person's iNat list now, then redraw.
     userChanged: () => { draw(); return syncInat(true); },

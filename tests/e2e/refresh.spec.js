@@ -1,0 +1,110 @@
+import { test, expect } from '@playwright/test';
+import { recordFailedRequests } from './request-errors.js';
+import { routeFakeForecast } from './fake-forecast.js';
+
+const BLANK_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+  recordFailedRequests(page, errors);
+  page.busy_ = new Set();
+  page.on('request', (r) => page.busy_.add(r));
+  for (const e of ['requestfinished', 'requestfailed']) page.on(e, (r) => page.busy_.delete(r));
+  await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
+    route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  // Live scoring sources: empty answers, so tests never need the network.
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com|api\.met\.no/, (route) =>
+    route.fulfill({ contentType: 'application/json', body: '{}' }));
+  await routeFakeForecast(page);
+  testInfo.errors_ = errors;
+});
+
+test.afterEach(async ({}, testInfo) => {
+  expect(testInfo.errors_, 'console and page errors').toEqual([]);
+});
+
+// Pulling down to refresh reloads the page: you come back to where you were (Lucas, 26 Dec).
+const ready = (page) => expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+const view = (page, v) => expect(page.locator('body')).toHaveAttribute('data-view', v);
+const scrollTo = (page, y) => page.evaluate((top) => { document.getElementById('sheet').scrollTop = top; }, y);
+// A refresh cancels whatever is still loading, which the browser reports as failed requests: let it settle first.
+async function refresh(page) {
+  await expect.poll(() => page.busy_.size).toBe(0);
+  await page.reload();
+  await ready(page);
+}
+const scrolled = (page) => page.evaluate(() => Math.round(document.getElementById('sheet').scrollTop));
+
+test('refresh: every tab stays put with its scroll, filters and search @site', async ({ page }) => {
+  await page.goto('/index.html');
+  await ready(page);
+  await view(page, 'map');
+  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible({ timeout: 15000 });
+  await scrollTo(page, 400);
+  await refresh(page);
+  await view(page, 'tonight');
+  await expect.poll(() => scrolled(page)).toBe(400);
+
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await page.locator('#tab-plan [data-metric="frogs"]').click();
+  await refresh(page);
+  await view(page, 'plan');
+  await expect(page.locator('#tab-plan [data-metric="frogs"]')).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="life"]').click();
+  await refresh(page);
+  await view(page, 'me');
+  await expect(page.locator('[data-me-pane="life"]')).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await page.locator('#tab-intel .in-search').first().fill('gecko');
+  await refresh(page);
+  await view(page, 'intel');
+  await expect(page.locator('#tab-intel .in-search').first()).toHaveValue('gecko');
+  await page.locator('#tab-intel .in-list .in-row:visible').first().click();
+  await expect(page).toHaveURL(/#species=/);
+  const url = page.url();
+  const name = await page.locator('#tab-intel h2').first().textContent();
+  await refresh(page);
+  await view(page, 'intel');
+  expect(page.url()).toBe(url);
+  await expect(page.locator('#tab-intel h2').first()).toHaveText(name);
+});
+
+test('refresh: an open spot and the map come back as they were @site', async ({ page }) => {
+  await page.goto('/index.html');
+  await ready(page);
+  await page.evaluate(() => window.__hfMap.map.setView([-33.6, 151.2], 14, { animate: false }));
+  await refresh(page);
+  await view(page, 'map');
+  expect(await page.evaluate(() => { const m = window.__hfMap.map; return [m.getZoom(), m.getCenter().lat.toFixed(2), m.getCenter().lng.toFixed(2)]; })).toEqual([14, '-33.60', '151.20']);
+
+  await page.getByRole('tab', { name: 'Tonight' }).click();
+  const row = page.locator('#tab-tonight details.q-item').first();
+  await row.locator(':scope > summary').click();
+  await row.locator('.q-open').click();
+  await view(page, 'spot');
+  const spot = await page.locator('#tab-spot').getAttribute('data-spot');
+  await scrollTo(page, 300);
+  await refresh(page);
+  await view(page, 'spot');
+  await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', spot);
+  await expect.poll(() => scrolled(page)).toBe(300);
+  await page.locator('#tab-spot .sd-back').first().click();
+  await view(page, 'tonight');
+});
+
+test('opening the app fresh starts on the map', async ({ page }) => {
+  await page.goto('/index.html');
+  await ready(page);
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await page.goto('about:blank');
+  await page.goto('/index.html');
+  await ready(page);
+  await view(page, 'map');
+});

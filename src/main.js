@@ -13,6 +13,7 @@ import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
 import { homeCard } from './home-ui.js';
+import { keepPlace, lastPlace, restoreScroll } from './reopen.js';
 import { mountHelp } from './help.js';
 import { toolFold } from './fold.js';
 import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
@@ -824,6 +825,7 @@ let intelApi = null;
 let logApi = null;
 let meApi = null;
 let homeBox = null;
+let keptIntel = null; // Intel's search and filters from before a refresh
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
 // Live NPWS closures by spot id (src/closures.js) and when the feed was read.
@@ -1532,6 +1534,7 @@ const RENDERERS = {
   },
   intel(root, data) {
     intelApi = renderIntel(root, data, {
+      place: keptIntel,
       routeFor: (id) => spotRoutes.get(id) || null,
       openSpot: (id) => openSpot(id),
       kmTo,
@@ -1610,9 +1613,15 @@ async function start() {
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
   });
-  let first = 'map'; // Lucas 21 Dec: open on the map
+  // Lucas: a fresh start opens on the map (21 Dec), a refresh stays where you were (26 Dec).
+  const back = lastPlace();
+  keptIntel = back.intel;
+  let first = VIEWS.includes(back.view) && back.view !== 'spot' ? back.view : 'map';
+  if (back.view === 'spot' && TABS.includes(back.from)) first = back.from;
+  if (typeof back.metric === 'string') planMetric = back.metric;
+  if (typeof back.day === 'string') planDay = back.day;
   try { first = sessionStorage.getItem(REOPEN_KEY) || first; sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
-  showTab(location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : first);
+  showTab(back.view ? first : location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : first);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
 
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
@@ -1678,6 +1687,7 @@ async function start() {
       // NPWS-closed spots never reach the map, so they drop out of Tonight and Plan too.
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
+      view: back.map,
       scorer,
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
       onZoneTap: (info) => {
@@ -1715,7 +1725,19 @@ async function start() {
     console.warn('[habitat-finder] map failed', err);
   }
   const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
-  if (deep) openSpot(deep[1]);
+  if (deep) openSpot(deep[1], spotRoutes.get(deep[1])?.options?.some((o) => o.id === back.route) ? back.route : undefined);
+  if (back.search && tonightSearch) { tonightSearch.input.value = back.search; tonightSearch.fill(); }
+  if (back.view === document.body.dataset.view) restoreScroll(document.getElementById('sheet'), back.scroll);
+  keepPlace(() => {
+    const view = document.body.dataset.view;
+    const map = view === 'map' && mapCtl?.map;
+    return {
+      view, from: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || null,
+      scroll: document.getElementById('sheet')?.scrollTop || 0, metric: planMetric, day: planDay,
+      search: tonightSearch?.input.value || '', intel: intelApi?.place(),
+      map: map ? { lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() } : null
+    };
+  });
   // A reload in the middle of a walk goes straight back to the live map.
   // It must never stop the app from starting.
   if (mapCtl && readStore(localStorage, ACTIVE_KEY, null)) {
