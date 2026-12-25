@@ -18,7 +18,7 @@ const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }
 function sections({ spotCount, speciesCount }) {
   return [
     ['start', 'Quick start', () => [steps(
-      'Set your start point: tap the place name at the top.',
+      'Set your home on Me. To start somewhere else, tap the place name at the top.',
       'Open Tonight. The best spots are listed first.',
       'Tap a spot, then Open spot for the route, parking and closing times.',
       'Not a good night? Open Plan to find a better one this week.')]],
@@ -72,8 +72,8 @@ function sections({ spotCount, speciesCount }) {
       p('Tracks, gates, parking, closures and weather can change, so check conditions and signs before you go. You go at your own risk.'),
       p('Don\u2019t touch or handle wildlife, and call 000 in an emergency.')]],
     ['privacy', 'Your information', () => [
-      p('You can look around without an account. Your start point stays on this phone.'),
-      p('Recording walks needs an account. Your walks, photos, targets and saved spots go with it. Logging out clears them from the phone. Other users cannot see them, but the person who runs the app can reach the online copy.')]]
+      p('You can look around without an account. Your home stays on this phone until you log in, then it goes with your account.'),
+      p('Recording walks needs an account. Your walks, photos, targets, saved spots and home go with it. Logging out clears them from the phone. Other users cannot see them, but the person who runs the app can reach the online copy.')]]
   ];
 }
 
