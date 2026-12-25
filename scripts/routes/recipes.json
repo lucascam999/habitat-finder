@@ -3828,6 +3828,159 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "cave-creek-hill-top",
+   "options": [
+    {
+     "id": "track",
+     "label": "Cave Creek Walking Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down through sandstone woodland to the creek gully, turning back before the cave.",
+     "waypoints": [
+      [
+       150.492061,
+       -34.340834
+      ],
+      [
+       150.494205,
+       -34.33889
+      ],
+      [
+       150.495752,
+       -34.336531
+      ],
+      [
+       150.498617,
+       -34.335567
+      ],
+      [
+       150.500076,
+       -34.335372
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 1050,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "starlights-trail-nattai",
+   "options": [
+    {
+     "id": "track",
+     "label": "Nattai Road fire trail and Starlights Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the ridge on the fire trail to the start of the Starlights foot track, and back before the drop into the valley.",
+     "waypoints": [
+      [
+       150.428727,
+       -34.297215
+      ],
+      [
+       150.414134,
+       -34.301336
+      ],
+      [
+       150.412229,
+       -34.303798
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 2250,
+     "source": "osm",
+     "allowOffBushland": "The National Parks route follows the Nattai Road fire trail, which has public foot access where it passes private land."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "nepean-river-camden-south",
+   "options": [
+    {
+     "id": "track",
+     "label": "Nepean River Cycleway",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Flat path beside the Nepean River and its wetlands, and back.",
+     "waypoints": [
+      [
+       150.700578,
+       -34.077646
+      ],
+      [
+       150.70109,
+       -34.075554
+      ],
+      [
+       150.699822,
+       -34.07307
+      ],
+      [
+       150.699194,
+       -34.070385
+      ],
+      [
+       150.699136,
+       -34.067462
+      ],
+      [
+       150.699359,
+       -34.064746
+      ],
+      [
+       150.700495,
+       -34.06229
+      ],
+      [
+       150.700916,
+       -34.060755
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 2000,
+     "source": "osm",
+     "allowOffBushland": "The path runs through council riverside parks, which the bushland layer leaves out. Camden Council publishes it as the public Nepean River Cycleway."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "mckell-avenue-night-cruise",
+   "options": [
+    {
+     "id": "track",
+     "label": "McKell Avenue",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive from Waterfall down through the wet forest to the Hacking River end and back.",
+     "waypoints": [
+      [
+       150.99557,
+       -34.137982
+      ],
+      [
+       150.998909,
+       -34.143541
+      ],
+      [
+       151.010547,
+       -34.147926
+      ],
+      [
+       151.028969,
+       -34.152232
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},
