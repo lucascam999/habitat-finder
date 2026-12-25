@@ -8,13 +8,14 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
+import { START, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
-import { home, saveHome, setUpPhone } from './home.js';
+import { home, saveHome, savedHome, setUpPhone } from './home.js';
+import { homeCard } from './home-ui.js';
 import { mountHelp } from './help.js';
 import { toolFold } from './fold.js';
-import { matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
+import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
 import { spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
@@ -160,7 +161,7 @@ function goMeter(p, who, night) {
 // vetoed spot is never coloured by the Sydney-wide night.
 const goClass = (p, who, night) => `go-${goFor(p, who, night).level}`;
 /** Straight-line km from the chosen start point, as every list shows it. */
-const kmTo = (spot) => Math.round(kmBetween(currentFilter.origin || HOME, spot.location) * 10) / 10;
+const kmTo = (spot) => Math.round(kmBetween(currentFilter.origin || START, spot.location) * 10) / 10;
 /**
  * What the current filter chases, for the headline number: one species, dusk,
  * snakes or frogs. Null when everything counts (the site score is shown).
@@ -392,7 +393,7 @@ function drawTonight() {
   const spots = savedIds ? data.spots.filter((s) => savedIds.includes(s.id) && !isClosed(s.id))
     : picked.length || scorer ? picked.map((p) => p.spot) : data.spots;
   const kmById = savedIds
-    ? new Map(spots.map((s) => [s.id, Math.round(kmBetween(currentFilter.origin || HOME, s.location) * 10) / 10]))
+    ? new Map(spots.map((s) => [s.id, Math.round(kmBetween(currentFilter.origin || START, s.location) * 10) / 10]))
     : new Map(picked.map((p) => [p.spot.id, p.km]));
   if (savedIds && scorer) {
     const missing = spots.filter((s) => !scorer.rows.has(s.id) && !scorer.unscored.has(s.id));
@@ -528,7 +529,7 @@ function tonightSearchBox(data, root) {
     body.hidden = !!q;
     if (!q) { results.replaceChildren(); return; }
     const hits = searchSpots(index, q);
-    const origin = currentFilter.origin || HOME;
+    const origin = currentFilter.origin || START;
     const list = el('ul', { class: 'spot-list' });
     for (const spot of hits) {
       const row = scorer?.rows.get(spot.id);
@@ -571,7 +572,7 @@ async function drawPlanner() {
   const data = plannerData;
   if (!root || !data) return;
   // Every verified spot that is open (Lucas, 20 Dec), not only the map's top few.
-  const origin = currentFilter.origin || HOME;
+  const origin = currentFilter.origin || START;
   // Night chases only rank spots with night targets: a daytime basking cruise
   // would otherwise top a vetoed night with 0% for everything (Lucas, 21 Dec).
   // The same goes for gated roads open only until dusk.
@@ -807,7 +808,7 @@ function loadFilter() {
   try {
     const kept = JSON.parse(localStorage.getItem(FILTER_KEY));
     const o = kept?.filter?.origin;
-    if (kept?.date === localDate() && Number.isFinite(o?.lat) && Number.isFinite(o?.lng)) return { ...DEFAULT_FILTER, ...kept.filter };
+    if (kept?.date === localDate()) return { ...DEFAULT_FILTER, ...kept.filter, origin: isHomeStart(o) ? home() : o };
     return { ...DEFAULT_FILTER, origin: nextDayStart(o, home()) };
   } catch { /* private mode or an old shape: defaults */ }
   return { ...DEFAULT_FILTER, origin: home() };
@@ -822,6 +823,7 @@ let starred = loadTargets();
 let intelApi = null;
 let logApi = null;
 let meApi = null;
+let homeBox = null;
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
 // Live NPWS closures by spot id (src/closures.js) and when the feed was read.
@@ -833,7 +835,7 @@ let offlineApi = null;
 // point, wherever that is, as many as fit. Worked out again only when either changes.
 let toSave = { key: null, spots: [] };
 function offlineSpots() {
-  const origin = currentFilter.origin || HOME;
+  const origin = currentFilter.origin || START;
   const key = JSON.stringify([origin.lat, origin.lng, picked.map((p) => p.spot.id)]);
   if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.map((p) => p.spot), tonightData?.spots || [], origin, spotRoutes) : [] };
   return toSave.spots;
@@ -844,7 +846,7 @@ let cruiseScoring = false;
 // Cruise loop (option A, Lucas 20 Dec): tonight's best night cruise roads in
 // range, linked into one drive from the start point.
 function cruiseLoopCard(data) {
-  const origin = currentFilter.origin || HOME;
+  const origin = currentFilter.origin || START;
   const inRange = data.spots.filter((s) => !isClosed(s.id) && kmBetween(origin, s.location) <= (currentFilter.radiusKm || 30));
   const accessById = new Map(data.access.map((a) => [a.id, a]));
   const missing = [];
@@ -899,7 +901,7 @@ function startPanel(data) {
   const areas = ownAreas(data);
   const place = document.getElementById('place-btn');
   if (!place || document.getElementById('start-panel')) return;
-  const input = el('input', { type: 'search', placeholder: 'Search a place, eg Royal National Park', 'aria-label': 'Search a place' });
+  const input = el('input', { type: 'search', placeholder: 'Search a place', 'aria-label': 'Search a place' });
   const results = el('ul', { class: 'place-results' });
   const radius = el('div', { class: 'seg', role: 'group', 'aria-label': 'Radius' });
   for (const km of RADIUS_STEPS) {
@@ -907,16 +909,16 @@ function startPanel(data) {
     b.addEventListener('click', () => { mapCtl?.setFilter({ radiusKm: km }); close(); });
     radius.append(b);
   }
-  const homeBtn = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, home().name);
-  // Shown once the start point is somewhere else: makes that place home.
-  const setHome = el('button', { type: 'button', class: 'linkish', 'data-start': 'save-home' }, '');
-  setHome.addEventListener('click', () => { mapCtl?.setFilter({ origin: saveHome(currentFilter.origin) }); close(); });
+  // Only what this person has set or searched for (Lucas, 26 Dec): never a place of ours.
+  const homeBtn = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
   homeBtn.addEventListener('click', () => { mapCtl?.setFilter({ origin: home() }); close(); });
   const start = (p) => { rememberPlace(p); mapCtl?.setFilter({ origin: p }); input.value = ''; results.replaceChildren(); close(); };
   const recent = el('span', { class: 'chips', 'data-start-recent': '' });
   function drawRecent() {
-    recent.replaceChildren(...recentPlaces().map((p) => {
+    const h = savedHome();
+    homeBtn.hidden = !h;
+    recent.replaceChildren(...recentPlaces().filter((p) => !h || kmBetween(p, h) > 0.1).map((p) => {
       const b = el('button', { type: 'button', class: 'chip', 'data-start': 'recent' }, shortName(p.name));
       b.addEventListener('click', () => start(p));
       return b;
@@ -934,7 +936,7 @@ function startPanel(data) {
   });
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
-    el('div', { class: 'chips' }, homeBtn, gps, recent), setHome,
+    el('div', { class: 'chips' }, homeBtn, gps, recent),
     el('div', { class: 'label' }, 'Radius (or drag the ring on the map)'), radius);
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
@@ -946,11 +948,7 @@ function startPanel(data) {
     panel.hidden = !panel.hidden;
     place.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) {
-      const [o, h] = [currentFilter.origin, home()];
       drawRecent();
-      homeBtn.textContent = h.name;
-      setHome.hidden = kmBetween(o, h) < 0.1;
-      setHome.textContent = o.name === 'My location' ? 'Make my location home' : `Make ${shortName(o.name)} home`;
       input.focus();
     }
   });
@@ -1284,6 +1282,8 @@ async function copyRules() {
 
 // Settings from the account changed on another phone: show them here too.
 function profileChanged(data) {
+  homeBox?.draw();
+  if (isHomeStart(currentFilter.origin) && kmBetween(currentFilter.origin, home()) > 0.01) mapCtl?.setFilter({ origin: home() });
   starred = loadTargets();
   spotEdits?.reload();
   redrawEdits();
@@ -1536,8 +1536,8 @@ const RENDERERS = {
       openSpot: (id) => openSpot(id),
       kmTo,
       inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
-      getStart: () => { const o = currentFilter.origin || HOME; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: o.name === 'My location' ? 'you' : shortName(o.name || 'your start point') }; },
-      getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || HOME, group) ?? null,
+      getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
+      getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || START, group) ?? null,
       getTargets: () => starred,
       setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }
     });
@@ -1549,6 +1549,13 @@ const RENDERERS = {
     const account = () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { setup: () => location.hash === '#setup' && isOwner(getInatUser()), copyRules })) : null);
     window.addEventListener('hashchange', () => { if (location.hash === '#setup') { accountBox?.draw(); showTab('me'); } });
     meApi = renderMe(root, data, {
+      homeCard: () => (homeBox ||= homeCard({
+        search: searchPlaces,
+        locate: () => (mapCtl ? mapCtl.locate() : Promise.reject(new Error('no map'))),
+        here: () => currentFilter.origin,
+        // A home just set is where you start now. Removing one leaves a picked place alone.
+        onChange: (set) => { if (set || isHomeStart(currentFilter.origin)) mapCtl?.setFilter({ origin: home() }); dispatchEvent(new Event('hf-logs-changed')); }
+      })).node,
       accountCard: () => account()?.node ?? null,
       olderWalks: () => account()?.older ?? null,
       editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
@@ -1663,7 +1670,7 @@ async function start() {
   }
   try {
     if (dataDir() === 'data') scorer = createScorer(data, { repoWalks: repoWalksFor(data, localStorage), walks: readStore(localStorage, LOGS_KEY, []), learn: readStore(localStorage, LEARN_KEY, 'on') !== 'off' });
-    scorer?.setPlace(currentFilter.origin || HOME);
+    scorer?.setPlace(currentFilter.origin || START);
     if (currentFilter.speciesId && !speciesById.has(currentFilter.speciesId)) currentFilter = { ...currentFilter, speciesId: null };
     if (currentFilter.unseen || currentFilter.targetsOnly) applyKeep(currentFilter);
     meApi?.refresh(); // Me renders before Intel and the scorer exist
@@ -1725,7 +1732,7 @@ async function start() {
       search: searchPlaces,
       locate: () => mapCtl.locate(),
       here: () => currentFilter.origin,
-      onPick: (place) => { mapCtl.setFilter({ origin: saveHome(place) }); mapNote('Start point saved. Tap ? at the top for a quick guide.', 6000); }
+      onPick: (place) => { mapCtl.setFilter({ origin: saveHome(place) }); homeBox?.draw(); mapNote('Home saved. Tap ? at the top for a quick guide.', 6000); }
     });
   }
 }
