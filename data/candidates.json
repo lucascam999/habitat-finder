@@ -2493,56 +2493,6 @@
       "method": "walk"
     },
     {
-      "id": "auto-p1-firetrail-reservoir-road",
-      "name": "P1 Firetrail from Reservoir Road",
-      "tier": "unverified",
-      "location": {
-        "lat": -33.814,
-        "lng": 150.91,
-        "precision": "area"
-      },
-      "distanceKm": 21.9,
-      "tenure": {
-        "kind": "npws-hours-unknown",
-        "park": "Prospect Nature Reserve",
-        "source": {
-          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
-          "title": "NPWS Estate layer: Prospect Nature Reserve",
-          "checked": "2026-12-22"
-        }
-      },
-      "hoursNote": "Prospect Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
-      "sightings": {
-        "radiusKm": 1,
-        "allTime": 8,
-        "last90Days": 2,
-        "source": {
-          "url": "https://www.inaturalist.org/observations?lat=-33.814&lng=150.91&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-          "title": "iNaturalist: research-grade herp records within 1 km",
-          "checked": "2026-12-22"
-        }
-      },
-      "score": 4.6,
-      "habitatMix": {
-        "none": 22,
-        "woodland-ridge": 78
-      },
-      "checks": [
-        "Firetrail in the NSW road network (fire trail), 1.3 km",
-        "Hours: Prospect Nature Reserve: opening hours not recorded yet. Check the NPWS page before going.",
-        "Starts within 120 m of a public road (Reservoir Road)",
-        "Habitat along the track: none 22%, woodland-ridge 78%",
-        "Not checked by a person: access, parking, hours, hazards and cultural sites still to verify"
-      ],
-      "origin": {
-        "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
-        "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
-        "checked": "2026-12-22"
-      },
-      "checked": "2026-12-22",
-      "method": "walk"
-    },
-    {
       "id": "auto-bursaria-trail-pitt-town-dural-road",
       "name": "Bursaria Trail from Pitt Town Dural Road",
       "tier": "unverified",

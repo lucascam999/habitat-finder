@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { LIMITS } from '../../src/feasibility.js';
+
+const cfg = JSON.parse(readFileSync(new URL('../../scripts/areas/config.json', import.meta.url), 'utf8'));
+
+test('the area finder uses the same walk limits as hand-checked spots', () => {
+  for (const [k, v] of Object.entries(cfg.feasibility)) assert.equal(v, LIMITS[k], k);
+});
+
+test('names that mean danger, no entry or a cultural site are refused', () => {
+  const re = new RegExp(cfg.rejectNames.join('|'), 'i');
+  for (const n of ['Hat Hill Canyon Entry Track', 'Red Hands Cave Track', 'Lambs Hill Exit Track', 'Private Road']) assert.match(n, re);
+  for (const n of ['Boronia Point Trail', 'Waterfall Track']) assert.doesNotMatch(n, re);
+});

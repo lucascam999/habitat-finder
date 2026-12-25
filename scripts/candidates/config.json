@@ -11,6 +11,7 @@
  "maxNewPerRun": 40,
  "roads": { "minKm": 2, "minBothSidesPct": 40 },
  "excludeAreas": [
+  { "name": "Prospect Reservoir", "south": -33.845, "west": 150.86, "north": -33.80, "east": 150.92, "reason": "WaterNSW Schedule 1 Special Area: no public entry (portal.data.nsw.gov.au SpecialAndControlled layer)." },
   { "name": "West Head, beyond the vehicle gate", "south": -33.655, "west": 151.24, "north": -33.55, "east": 151.35, "appliesTo": "roads", "reason": "Gate shuts at night: roads behind it are cruise spots only while the gate is open, which a person checks (kcnp-west-head). Walks are fine (walking in is legal)." }
  ],
  "rejectNames": [
