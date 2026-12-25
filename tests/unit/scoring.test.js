@@ -583,14 +583,36 @@ test('rough weather box: gust range, storm and rain hours, read for the hour the
 
 test('regions: habitat evidence never crosses from one far-off area to another', async () => {
   const { regionsOf, regionalPriors } = await import('../../src/scoring/habitat-prior.js');
-  // Made-up spots: two chained near each other, one 90 km west.
+  // Made-up fixed regions and spots.
+  const regions = [
+    { id: 'coast', reference: true, centre: { lat: -33.7, lng: 151.3 }, radiusKm: 40 },
+    { id: 'hills', centre: { lat: -33.7, lng: 150.1 }, radiusKm: 30 }
+  ];
   const spot = (id, lat, lng) => ({ id, location: { lat, lng }, zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }] });
   const spots = [spot('coast-a', -33.7, 151.1), spot('coast-b', -33.7, 151.3), spot('coast-c', -33.7, 151.5), spot('mountain', -33.7, 150.1)];
-  const region = regionsOf(spots);
-  assert.equal(region.get('coast-a'), region.get('coast-c'), 'chained through coast-b');
-  assert.notEqual(region.get('coast-a'), region.get('mountain'));
+  const region = regionsOf(spots, regions);
+  assert.equal(region.get('coast-a'), 'coast');
+  assert.equal(region.get('coast-c'), 'coast');
+  assert.equal(region.get('mountain'), 'hills');
   const records = new Map([['coast-a', { herpTotal: 150, local: { 'gully-frog': { allTime: 4 } } }]]);
-  const priorFor = regionalPriors(spots, records, [{ id: 'gully-frog', group: 'frogs' }]);
+  const priorFor = regionalPriors(spots, records, [{ id: 'gully-frog', group: 'frogs' }], { regions });
   assert.ok(priorFor(spots[1]).rate('wet-forest-gully', 'gully-frog') > 0);
   assert.equal(priorFor(spots[3]).rate('wet-forest-gully', 'gully-frog'), null);
+});
+
+test('regions: filling the gap between Sydney and the mountains never merges them (25 Dec)', async () => {
+  const { regionsOf } = await import('../../src/scoring/habitat-prior.js');
+  const regions = readJson('data/regional-profiles.json').regions;
+  // Made-up spots every 10 km or so on the line from Wahroonga to Mount Wilson.
+  const from = { lat: -33.72, lng: 151.12 };
+  const to = { lat: -33.5, lng: 150.38 };
+  const line = Array.from({ length: 8 }, (_, i) => ({ id: `step-${i}`, location: { lat: from.lat + ((to.lat - from.lat) * i) / 7, lng: from.lng + ((to.lng - from.lng) * i) / 7 } }));
+  const ends = [{ id: 'home', location: from }, { id: 'village', location: to }];
+  const before = regionsOf(ends, regions);
+  const after = regionsOf([...ends, ...line], regions);
+  assert.notEqual(after.get('home'), after.get('village'));
+  assert.equal(after.get('home'), before.get('home'));
+  assert.equal(after.get('village'), before.get('village'));
+  assert.equal(after.get('village'), 'blue-mountains');
+  assert.equal(after.get('home'), 'sydney');
 });

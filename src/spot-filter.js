@@ -3,7 +3,8 @@
 import { kmBetween } from './data.js';
 import { DAY_GROUP } from './scoring/day.js';
 
-export const HOME = { lat: -33.7177, lng: 151.1153, name: 'Home, Wahroonga' };
+/** Used only until someone sets a home or picks a place. */
+export const START = { lat: -33.8688, lng: 151.2093, name: 'Sydney' };
 export const RADIUS_STEPS = [10, 30, 50, 100];
 
 export const DEFAULT_FILTER = Object.freeze({
@@ -17,7 +18,7 @@ export const DEFAULT_FILTER = Object.freeze({
   unseen: false, // score only species not yet seen (life list)
   targetsOnly: false, // score only starred target species
   radiusKm: 30,
-  origin: HOME
+  origin: START
 });
 
 const GROUP_TAXON = { snakes: 'snake', frogs: 'frog' };

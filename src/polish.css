@@ -171,3 +171,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .lg-export > summary { width: 100%; font-size: 0.82rem; color: var(--muted); }
 .me-edit .linkish { font-size: 0.85rem; }
 .me-older:not(:empty) { margin-top: 14px; }
+
+/* Recent places line up with Home and GPS. */
+#start-panel [data-start-recent] { display: contents; }

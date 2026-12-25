@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickSpots, habitatScore, DEFAULT_FILTER, HOME } from '../../src/spot-filter.js';
+import { pickSpots, habitatScore, DEFAULT_FILTER, START } from '../../src/spot-filter.js';
 import { readJson } from './helpers.js';
 
 // Made-up spots for the filter rules.
@@ -46,7 +46,7 @@ test('a species counts once at its best likelihood', () => {
 test('real spots: never more pins than asked, all within the radius', () => {
   const spots = readJson('data/spots.json').spots;
   for (const top of [10, 20]) {
-    const list = pickSpots(spots, { top, radiusKm: 100, origin: HOME });
+    const list = pickSpots(spots, { top, radiusKm: 100, origin: START });
     assert.ok(list.length <= top);
     for (const p of list) assert.ok(p.km <= 100);
   }

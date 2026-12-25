@@ -19,6 +19,7 @@ import { withoutVeto } from './planner.js';
 import { evening } from './scoring/times.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
 import { regionalPriors, regionsOf, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
+import { regionFor } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 import { runoffSpots } from './spot-habitat.js';
@@ -65,7 +66,7 @@ export function createScorer(data, opts = {}) {
   const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
   const allSpots = data.spots || [];
   // What similar habitat nearby supports (23 Dec): science first, records refine.
-  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened });
+  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [] });
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
   const unscored = new Map(); // spot id -> reason it could not be scored
@@ -196,7 +197,8 @@ export function createScorer(data, opts = {}) {
     const row = rows.get(spotId);
     return row ? siteOf(row.spot, row.score, km, time) : null;
   }
-  const region = regionsOf(allSpots);
+  const regions = data['regional-profiles'] || [];
+  const region = regionsOf(allSpots, regions);
   let area = null; // region compared, null: every spot
   const inArea = (spot) => area === null || region.get(spot.id) === area;
   const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
@@ -230,13 +232,8 @@ export function createScorer(data, opts = {}) {
 
   /** Compare nights and spots within the region nearest this start point. */
   function setPlace(place) {
-    let best = null;
-    let bd = Infinity;
-    for (const s of allSpots) {
-      const d = place && s.location ? kmBetween(place, s.location) : Infinity;
-      if (d < bd) { bd = d; best = s; }
-    }
-    const next = best ? region.get(best.id) : null;
+    // The start point's own fixed region, never the nearest spot's chain.
+    const next = regions.length ? (regionFor(place, regions)?.id ?? null) : null;
     if (next === area) return;
     area = next;
     refresh();

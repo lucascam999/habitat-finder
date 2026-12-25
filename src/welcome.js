@@ -1,5 +1,5 @@
 // First open on a new phone: one question, where trips start from. Skipping
-// is fine, and the place button at the top changes it any time.
+// is fine, and Set home on Me changes it any time.
 import { welcomeDone } from './home.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -23,7 +23,7 @@ export function showWelcome(o) {
       el('p', {}, 'Find out when and where to look for wild frogs, snakes and lizards after dark, around Sydney and the upper Blue Mountains.'),
       el('div', { class: 'label' }, 'Where do your trips start from?'),
       gps, input, results, status,
-      el('p', { class: 'meta' }, 'Your start point stays on this phone.'), skip));
+      el('p', { class: 'meta' }, 'This is your home. You can change it on Me.'), skip));
   const done = (place) => {
     welcomeDone();
     box.remove();
