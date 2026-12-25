@@ -47,6 +47,10 @@ C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
 Private land, no-entry areas, cultural places and cliffs still do. The rank in
 `shortlist.py` is a judgement call. The app never reads the list.
 
+`published.py` reads the walk pages National Parks publishes into
+`published.json` (facts and links only). `shortlist.py publish` marks those
+walks, moves them up, and lists the published walks the finder missed.
+
 ## Trial, 25 Dec 2026
 
 17 km around each point (a square 34 km across), after the habitat tiles exist.
