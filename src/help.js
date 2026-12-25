@@ -36,8 +36,9 @@ function sections({ spotCount, speciesCount }) {
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
       ['Add someone to a walk?', 'Me, then Log. Open Night review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
-      ['Use it with no signal?', 'Tap the cloud at the top before you leave. Green tick means saved.'],
-      ['Add my iNaturalist finds?', 'Me, then Edit. Type your username, no password needed.']])]],
+      ['Get back a deleted walk?', 'Me, then Settings.'],
+      ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved.'],
+      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is tonight. 10 would be perfect.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],

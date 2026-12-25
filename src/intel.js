@@ -18,6 +18,7 @@ import {
   refreshInatLife, refreshLocalCounts, repoWalksFor
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
+import { toolFold } from './fold.js';
 import { targetIcon, targetMark } from './marks.js';
 import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
@@ -266,7 +267,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   }
   return [
     el('div', { class: 'cc-box' }, el('div', { class: 'cc-head' }, el('div', { class: 'label in-sub' }, `Temperature x rain`), toggle), matrixBox, legend, key, walksOut),
-    el('div', { class: 'cc-box' }, el('div', { class: 'label in-sub' }, 'Each condition on its own'), ...rows, tickNote, el('p', { class: 'meta' }, notes))
+    el('details', { class: 'cc-box cc-each-axis' }, el('summary', {}, 'Each condition on its own'), ...rows, tickNote, el('p', { class: 'meta' }, notes))
   ];
 }
 
@@ -381,7 +382,7 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
-    // Spots in the map's range, so it follows a trip start such as Mount Wilson.
+    // Spots in the map's range, so it follows the start point.
     if (f.has('spots') && ![...(spotsFor.get(sp.id)?.values() || [])].some((s) => ctx.inRange?.(s) ?? true)) return false;
     if (f.has('threatened') && !sp.threatened) return false;
     if (!state.q) return true;
@@ -528,7 +529,7 @@ export function renderIntel(root, data, ctx = {}) {
       sortNote.hidden = !sortNote.textContent;
     };
     note();
-    sortSel.addEventListener('change', () => { state.sort = sortSel.value; note(); fillList(); });
+    sortSel.addEventListener('change', () => { state.sort = sortSel.value; note(); sayFold(); fillList(); });
     const sort = el('label', { class: 'q-sortbar in-sortbar' }, el('span', {}, 'Sort by'), sortSel);
     const filters = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Filters' });
     for (const [id, label] of FILTERS) {
@@ -538,10 +539,14 @@ export function renderIntel(root, data, ctx = {}) {
         if (id === 'life') state.filters.delete('notseen');
         if (id === 'notseen') state.filters.delete('life');
         filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter))));
+        sayFold();
         fillList();
       });
       filters.append(b);
     }
+    const fold = toolFold('intel', 'Filter and sort', 0, filters, sort, sortNote);
+    function sayFold() { fold.say(state.filters.size + (state.sort === 'az' ? 0 : 1)); }
+    sayFold();
     const seenCount = [...life.values()].filter((l) => l.seen).length;
     const lifeBtn = el('button', { type: 'button', class: 'in-lifecount', 'aria-label': `Life list: ${life.size} species found, ${seenCount} seen. Show them.` },
       el('b', {}, String(life.size)), el('span', {}, 'life list'));
@@ -558,7 +563,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      peakCard(), search, groups, filters, sort, sortNote,
+      peakCard(), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
@@ -730,12 +735,12 @@ export function renderIntel(root, data, ctx = {}) {
     return [
       back,
       el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
-      el('div', { class: 'in-sort' }, sort),
+      entries.length > 1 ? el('div', { class: 'in-sort' }, sort) : '',
       entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
       worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Best conditions on each species.`) : '',
       el('p', { class: 'meta in-foot' }, getInatUser(store)
         ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, checked again every 6 hours when you open the app. Times and places stay on this phone. The weather lookup gets a place rounded to about 1 km.`
-        : 'Add your iNaturalist username in Me (tap Edit) to include your iNaturalist observations.')
+        : 'Add your iNaturalist username in Me (tap Settings) to include your iNaturalist observations.')
     ];
   }
 

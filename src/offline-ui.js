@@ -55,7 +55,7 @@ export function mountOffline(o) {
     const online = navigator.onLine !== false;
     const mode = readMode();
     let state = 'off';
-    let text = 'Offline saving off. Tap to download tonight\u2019s spots';
+    let text = 'Offline saving off. Tap to save the spots around your start point';
     if (saving) { state = 'saving'; text = `Downloading ${Math.round(progress * 100)}%`; }
     else if (!online && meta?.at) { state = 'offline'; text = 'No signal: using the saved copy'; }
     else if (mode !== 'off' && ready(meta)) { state = 'ready'; text = 'Downloaded, offline ready'; }
@@ -73,8 +73,8 @@ export function mountOffline(o) {
     }));
     const what = meta?.at
       ? `${meta.spotIds.length} spot${meta.spotIds.length === 1 ? '' : 's'}, ${meta.spotIds.length === 1 ? 'its' : 'their'} routes, habitat and NSW topo map. Saved ${dayOf(meta.at)}${mode === 'off' ? '.' : ', updates itself when you have signal.'}`
-      : mode === 'off' ? 'Automatic saving is off.' : 'Saves tonight\'s spots as soon as they are ranked.';
-    const list = meta?.names?.length ? el('div', { class: 'meta offline-names' }, meta.names.join(', ')) : null;
+      : mode === 'off' ? 'Automatic saving is off.' : 'Saves tonight\'s best and the spots nearest your start point.';
+    const list = meta?.names?.length ? el('details', { class: 'meta offline-names' }, el('summary', {}, 'Which spots'), meta.names.join(', ')) : null;
     const now = el('button', { type: 'button', class: 'pill-btn', 'data-save-now': '' }, saving ? 'Downloading...' : 'Update now');
     now.addEventListener('click', () => saveNow());
     const off = el('button', { type: 'button', class: 'pill-btn', 'data-offline-off': '' }, 'Turn off and remove');

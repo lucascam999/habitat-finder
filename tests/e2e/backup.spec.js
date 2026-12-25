@@ -23,6 +23,7 @@ async function openMe(page) {
 test('no database set up: the app shows no backup', async ({ page }) => {
   await config(page, { projectId: '', apiKey: '' });
   await openMe(page);
-  await expect(page.getByLabel('Personalise')).toBeVisible();
+  await page.locator('.me-editbtn').click();
+  await expect(page.getByLabel('Settings', { exact: true })).toBeVisible();
   await expect(page.locator('[data-backup]')).toHaveCount(0);
 });

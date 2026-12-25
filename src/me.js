@@ -1,7 +1,7 @@
 // Me tab (layout B, Lucas picked 21 Dec 2026 from mockups/personal-tab/).
 // A short profile strip, then one list at a time: Saved spots, Walks (the
 // old Log tab), Targets and Life list. Personalise (the iNaturalist
-// username) sits behind Edit and is saved on this phone only.
+// username) sits behind Settings and is saved on this phone only.
 
 import { THEME_CHOICES, themeChoice, setThemeChoice } from './theme.js';
 import { siteGo } from './scoring/go.js';
@@ -45,7 +45,7 @@ export function renderMe(root, data, ctx = {}) {
   const spots = new Map(data.spots.map((s) => [s.id, s]));
   const species = new Map(data.species.map((s) => [s.id, s]));
   let pane = (() => { try { const v = sessionStorage.getItem(PANE_KEY); return PANES.some(([k]) => k === v) ? v : 'saved'; } catch { return 'saved'; } })();
-  let editOpen = !getInatUser(store);
+  let editOpen = false;
   let note = '';
 
   // The Walks pane keeps one Log instance so a live walk survives switching panes.
@@ -113,7 +113,7 @@ export function renderMe(root, data, ctx = {}) {
     }
     parts.push(el('p', { class: 'meta' }, 'Your public frog and reptile finds on iNaturalist fill your life list. No password needed.'));
     parts.push(themePicker());
-    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts));
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), ...parts, ctx.olderWalks?.()));
   }
 
   // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).
@@ -134,7 +134,7 @@ export function renderMe(root, data, ctx = {}) {
     const user = getInatUser(store);
     const life = ctx.getLife?.() || new Map();
     const walks = walkCount();
-    const edit = el('button', { type: 'button', class: 'linkish me-editbtn', 'aria-expanded': String(editOpen) }, editOpen ? 'Done' : 'Edit');
+    const edit = el('button', { type: 'button', class: 'linkish me-editbtn', 'aria-expanded': String(editOpen) }, editOpen ? 'Done' : 'Settings');
     edit.addEventListener('click', () => { editOpen = !editOpen; draw(); });
     const who = user ? `@${user} \u00b7 ` : '';
     return el('div', { class: 'me-head' },

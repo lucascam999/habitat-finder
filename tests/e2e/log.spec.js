@@ -94,6 +94,7 @@ test('past walk form validates, saves a blank night, and delete needs two taps',
 
 test('CSV export downloads every walk', async ({ page }) => {
   await openLog(page);
+  await page.locator('.lg-export > summary').click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export CSV' }).click()]);
   const text = await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString());
   expect(text.split('\n')[0]).toContain('date,spot,method');

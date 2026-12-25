@@ -122,7 +122,7 @@ test('installable: manifest, icons and logo load, roadmap is gone @site', async 
 });
 
 test('theme follows the phone, live, and a choice in Me sticks', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron')); // so Edit starts closed
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page);
   const html = page.locator('html');

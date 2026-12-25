@@ -12,7 +12,7 @@ rules_version = '2';
 // Spot edits wait in /edits, where a person can only reach their own. The
 // approver (Lucas) lists them, and only the approver can change /public, which
 // anyone can read. APPROVER_UID is not kept here: copy the rules from the app
-// (Me, Backup options, Copy database rules), which fills it in.
+// (open it at the address ending in #setup), which fills it in.
 service cloud.firestore {
   match /databases/{db}/documents {
     function me() { return request.auth != null ? request.auth.uid : ''; }

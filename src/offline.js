@@ -8,6 +8,8 @@
 // basemap dataset). OpenStreetMap tiles may not be saved for offline use
 // (OSMF tile usage policy), so they never are.
 
+import { kmBetween } from './data.js';
+
 export const SAVED = 'hf-offline-v1';
 export const META_KEY = 'hf-offline';
 export const MODE_KEY = 'hf-offline-mode';
@@ -66,6 +68,26 @@ export function offlinePlan(spots, routesById, zoneKeys = [], zoneZoom = 12) {
   const known = new Set(zoneKeys);
   const zones = [...new Set(boxes.flatMap((b) => tilesIn(b, zoneZoom).map(([, x, y]) => `${x}_${y}`)))].filter((k) => !known.size || known.has(k));
   return { topo, zones };
+}
+
+const NEAR_KM = 20;
+/**
+ * Which spots to save, the same rule for any start point: tonight's picks,
+ * then the nearest others, stopping before the closest map zoom would not fit.
+ */
+export function spotsToSave(picks, all, origin, routesById) {
+  const out = [...picks];
+  const tiles = new Set();
+  const own = (s) => { const b = spotBox(s, routesById.get(s.id)); return TOPO_ZOOMS.flatMap((z) => tilesIn(b, z).map((t) => t.join('/'))); };
+  for (const s of picks) for (const t of own(s)) tiles.add(t);
+  const near = all.filter((s) => !picks.includes(s)).map((s) => [kmBetween(origin, s.location), s]).filter(([km]) => km <= NEAR_KM).sort((a, b) => a[0] - b[0]);
+  for (const [, s] of near) {
+    const more = own(s).filter((t) => !tiles.has(t));
+    if (tiles.size + more.length > MAX_TILES) break;
+    for (const t of more) tiles.add(t);
+    out.push(s);
+  }
+  return out;
 }
 
 export function readMeta() {
@@ -138,6 +160,7 @@ export async function saveOffline(o) {
   const tmp = `${SAVED}-new`;
   await caches.delete(tmp);
   const cache = await caches.open(tmp);
+  const old = await caches.open(SAVED);
   let done = 0;
   let failed = 0;
   let next = 0;
@@ -146,6 +169,9 @@ export async function saveOffline(o) {
       const url = urls[next++];
       try {
         const cross = !url.startsWith(location.origin);
+        // Topo tiles hardly ever change: keep the ones already saved, so an update is light on data.
+        const kept = cross && await old.match(url);
+        if (kept) { await cache.put(url, kept); done++; o.onProgress?.(done, urls.length); continue; }
         const res = await fetch(url, cross ? { mode: 'cors' } : { cache: 'no-cache' });
         if (res.ok) await cache.put(url, res);
         else failed++;

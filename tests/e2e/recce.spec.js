@@ -159,8 +159,17 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   await expect(ann.page.locator('[data-edits-card]')).toHaveCount(0);
 
   await ann.open(`#spot=${SPOT}`);
-  await ann.page.locator('[data-recce-correct]').click();
-  await expect(ann.page.locator('[data-recce-said]')).toContainText('You said the parking, gates and tracks here were right');
+  await expect(ann.page.locator('.recce-actions button')).toHaveCount(1);
+  await ann.page.getByRole('button', { name: 'Open all sections' }).click();
+  const shot = async (name) => { if (process.env.SHOTS) { await ann.page.locator('.recce-confirm').evaluate((n) => n.scrollIntoView({ block: 'end' })); await ann.page.screenshot({ path: `${process.env.SHOTS}/${name}.png` }); } };
+  await shot('confirm');
+  const ticks = ann.page.locator('.recce-confirm');
+  await ticks.getByRole('button', { name: 'Confirm spot' }).click();
+  await ticks.getByLabel('Parking').check();
+  await ticks.getByLabel('Track matches the map').check();
+  await shot('checklist');
+  await ticks.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await expect(ticks.locator('[data-recce-said]')).toContainText(/Confirmed by you on .*: parking, track matches the map\./);
   await ann.page.locator('[data-recce-open]').click();
   await ann.page.locator('[data-recce-name]').fill('Pull-off, 2 cars');
   await ann.page.locator('[data-recce-save]').click();
@@ -185,17 +194,24 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
 
   await list.locator('li', { hasText: 'Pull-off' }).getByRole('button', { name: 'Approve' }).click();
   await expect(list).toContainText('Edits to check (1)');
-  await list.locator('[data-edits-correct]').getByRole('button', { name: 'Approve' }).click();
-  await expect(list).toContainText('No edits to check');
+  await expect(list).toContainText('(parking, track matches the map)');
+  await list.getByRole('button', { name: 'Approve' }).click();
+  await expect(list).toHaveCount(0);
   await guest.open(`#spot=${SPOT}`);
   await expect(guest.page.locator('.recce-card')).toContainText('Added by someone using the app');
   await expect(guest.page.locator('.recce-card')).toContainText('not confirmed');
-  await expect(guest.page.locator('[data-recce-said]')).toContainText('One person said');
+  await expect(guest.page.locator('[data-recce-said]')).toContainText('Confirmed by one person');
   await expect(guest.page.locator('#map .hf-recce-pin')).toHaveCount(1);
   if (process.env.SHOTS) { await guest.page.locator('.recce-card').scrollIntoViewIfNeeded(); await guest.page.screenshot({ path: `${process.env.SHOTS}/guest.png` }); }
 
   // The rules he pastes carry his account, and nothing is left to fill in.
-  await boss.page.getByText('Backup options').click();
+  // They have no button anywhere, and nobody else can reach them.
+  const setup = (who) => who.page.evaluate(() => { location.hash = ''; location.hash = '#setup'; });
+  await expect(boss.page.locator('[data-setup]')).toHaveCount(0);
+  await setup(ann);
+  await expect(ann.page.locator('[data-backup]')).toBeVisible();
+  await expect(ann.page.locator('[data-setup]')).toHaveCount(0);
+  await setup(boss);
   await boss.page.getByRole('button', { name: 'Copy database rules' }).click();
   await expect(boss.page.locator('[data-backup]')).toContainText('then tap Publish');
   const rules = await boss.page.evaluate(() => navigator.clipboard.readText());

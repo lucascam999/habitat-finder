@@ -97,6 +97,7 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await openIntel(page);
   const rows = page.locator('#tab-intel [data-species-id]');
   // Default targets are Bandy-bandy and Golden-crowned Snake.
+  await page.locator('#tab-intel .tool-fold > summary').click();
   await page.locator('#tab-intel [data-filter="targets"]').click();
   await expect(rows).toHaveCount(2);
   await page.locator('#tab-intel [data-filter="targets"]').click();
@@ -134,6 +135,7 @@ test('escaped pets are not listed', async ({ page }) => {
 
 test('sort by family groups species under family headers; rarity explains its source', async ({ page }) => {
   await openIntel(page);
+  await page.locator('#tab-intel .tool-fold > summary').click();
   const sort = page.getByRole('combobox', { name: 'Sort species by' });
   await sort.selectOption('family');
   await expect(page.locator('#tab-intel .in-fam').first()).toBeVisible();
@@ -157,8 +159,8 @@ test('a friend sets their own iNaturalist username in Me: their list, not Lucas\
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('tab', { name: 'Me' }).click();
   const me = page.locator('#tab-me');
-  // A new phone opens Personalise straight away, with nothing of Lucas's.
-  await expect(me.getByLabel('Personalise', { exact: true })).toBeVisible();
+  await me.getByRole('button', { name: 'Settings' }).click();
+  await expect(me.getByLabel('Settings', { exact: true })).toBeVisible();
   await expect(me.locator('.me-head')).toContainText('0 species · 0 walks');
   const input = page.getByLabel('iNaturalist username');
   await input.fill('nosuchperson');
@@ -175,7 +177,7 @@ test('a friend sets their own iNaturalist username in Me: their list, not Lucas\
   await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
   await page.getByRole('tab', { name: 'Me' }).click();
   await expect(me.locator('.me-head')).toContainText('@Test_Friend');
-  await me.getByRole('button', { name: 'Edit' }).click();
+  await me.getByRole('button', { name: 'Settings' }).click();
   await me.getByRole('button', { name: 'Remove username' }).click();
   await expect(me.locator('.me-head')).toContainText('0 species');
 });
@@ -335,6 +337,7 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   const bars = (sel) => page.locator(`${sel} .in-months`).first().getAttribute('aria-label');
   const adder = await bars('#tab-intel [data-species-id="southern-death-adder"]');
   expect(adder).toBe('Best months: January, February');
+  await page.locator('#tab-intel .tool-fold > summary').click();
   await page.getByRole('button', { name: 'Peaking now' }).click();
   await expect(page.locator('#tab-intel [data-species-id="giant-burrowing-frog"]')).toBeVisible();
   await expect(page.locator('#tab-intel [data-species-id="southern-death-adder"]')).toHaveCount(0);

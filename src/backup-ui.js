@@ -20,10 +20,12 @@ const takeNote = () => { try { const t = sessionStorage.getItem(NOTE_KEY) || '';
 /**
  * @param {object} backup createBackup() result
  * @param {(id: string) => string} walkName
- * @param {{ ownerTools?: () => boolean, copyRules?: () => Promise<string> }} o ownerTools: show the switch that lets
- *   Claude read the walks, and the database rules (copyRules copies them and says what to do)
+ * @param {{ setup?: () => boolean, copyRules?: () => Promise<string> }} o setup: show the app owner's own
+ *   setup tools (copyRules copies the database rules). Nothing in the app links to them.
+ * @returns {{ node: HTMLElement, older: HTMLElement, draw: () => void }} older: deleted walks, for Settings
  */
-export function accountCard(backup, walkName = (id) => id, { ownerTools = () => false, copyRules = null } = {}) {
+export function accountCard(backup, walkName = (id) => id, { setup = () => false, copyRules = null } = {}) {
+  const older = el('div', { class: 'me-older' });
   const box = el('section', { class: 'card me-edit me-account', 'aria-label': 'Account', 'data-backup': '' });
   let note = takeNote();
   let open = false; // the log in form
@@ -131,21 +133,21 @@ export function accountCard(backup, walkName = (id) => id, { ownerTools = () => 
         el('div', { class: 'me-row' }, button('Stay logged in', () => { ask = null; }, 'btn pri'), button('Log out anyway', () => logOut(true)))]
         : [
           el('div', { class: 'me-acc-row' }, el('span', {}, el('b', {}, 'Logged in'), el('span', { class: 'meta' }, s.email)), button('Log out', () => logOut(false))),
-          s.clashes ? el('p', { class: 'meta' }, 'A walk was changed in two places. The newer one is in your log and the other is kept below.') : null,
-          more(s)];
+          s.clashes ? el('p', { class: 'meta' }, 'A walk was changed in two places. The newer one is in your log and the other is in Settings.') : null,
+          setup() ? setupTools(s) : null];
     if (ask === 'logout' && s.needsSignIn) body.unshift(el('div', { class: 'me-row' }, button('Log out anyway', () => logOut(true))));
+    // It uploads by itself, so the button is only there when that failed.
+    if (s.on && s.error && !s.needsSignIn && !ask) body.push(button('Try again', () => backup.sync(), 'linkish'));
     box.replaceChildren(...[...body, el('p', { class: 'meta me-status', role: 'status' }, line)].filter(Boolean));
+    older.replaceChildren(...(s.on && !s.needsSignIn ? [keptRows()] : []));
   }
-  const rules = () => [button('Copy database rules', async () => { note = await copyRules(); }),
-    el('a', { class: 'linkish', href: RULES_PAGE, target: '_blank', rel: 'noopener' }, 'Open the Firebase rules page')];
-  let moreOpen = false;
-  function more(s) {
-    const d = el('details', { open: moreOpen }, el('summary', { class: 'meta' }, 'Backup options'), button('Back up now', () => backup.sync()), ...(ownerTools() || s.reader ? claude(s) : []), ...(ownerTools() && copyRules ? rules() : []), keptRows());
-    d.addEventListener('toggle', () => { moreOpen = d.open; });
-    return d;
-  }
+  // Only at the address ending in #setup, and only for the app's owner.
+  const setupTools = (s) => el('section', { class: 'me-setup', 'data-setup': '' }, el('h3', { class: 'label' }, 'Setup, only you see this'),
+    copyRules ? button('Copy database rules', async () => { note = await copyRules(); }) : null,
+    copyRules ? el('a', { class: 'linkish', href: RULES_PAGE, target: '_blank', rel: 'noopener' }, 'Open the Firebase rules page') : null,
+    ...claude(s));
   // Leave the card alone while he is typing in it.
   backup.onChange(() => { if (box.isConnected && !box.contains(document.activeElement?.closest?.('input'))) draw(); });
   draw();
-  return box;
+  return { node: box, older, draw };
 }

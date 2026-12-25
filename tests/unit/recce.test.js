@@ -171,23 +171,30 @@ test('a threatened species name is never sent, and never approved if someone sen
   assert.equal(fire.docs.has('public/spotEdits'), false);
 });
 
-test('still correct: one each, counted once approved', async () => {
+test('confirm spot: one checklist each, counted once approved', async () => {
   const { boss, ann, guest } = await three();
-  ann.edits.confirm(spot.id, '2030-01-01');
-  ann.edits.confirm(spot.id, '2030-01-02');
-  assert.deepEqual(ann.edits.correct(spot.id), { n: 1, last: '2030-01-02', mine: '2030-01-02' });
+  ann.edits.confirm(spot.id, '2030-01-01', ['parking']);
+  ann.edits.confirm(spot.id, '2030-01-02', ['parking', 'gate']);
+  const own = ann.edits.correct(spot.id);
+  assert.deepEqual([own.n, own.last, own.right, own.mine.right], [1, '2030-01-02', { parking: 1, gate: 1 }, ['parking', 'gate']]);
   await ann.edits.sync();
   await boss.edits.sync();
   assert.equal(boss.edits.queue().length, 1);
   await boss.edits.approve(boss.edits.queue().map((q) => q.id));
-  boss.edits.confirm(spot.id, '2030-01-03');
+  boss.edits.confirm(spot.id, '2030-01-03', ['parking']);
   await boss.edits.sync();
   await guest.edits.sync();
-  assert.deepEqual(guest.edits.correct(spot.id), { n: 2, last: '2030-01-03', mine: null });
+  assert.deepEqual(guest.edits.correct(spot.id), { n: 2, last: '2030-01-03', right: { parking: 2, gate: 1 }, mine: null });
   boss.edits.unconfirm(spot.id);
   await boss.edits.sync();
   await guest.edits.sync();
   assert.equal(guest.edits.correct(spot.id).n, 1);
+});
+
+test('confirm spot: unknown items are dropped, an empty list is refused', () => {
+  const raw = { spotId: spot.id, kind: 'correct', seenOn: '2030-01-01' };
+  assert.deepEqual(cleanEdit({ ...raw, right: ['parking', '<b>', 5] }, 'a', spots).right, ['parking']);
+  for (const right of [undefined, [], ['x'], 'parking']) assert.equal(cleanEdit({ ...raw, right }, 'a', spots), null);
 });
 
 test('no signal: nothing is lost and approved edits still show', async () => {

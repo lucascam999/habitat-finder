@@ -169,9 +169,9 @@ export function matrixNodes(rows, name, { words = PAST, common = new Map(), stat
         el('div', { class: 'cc-plot' }, plot, el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min}\u00b0`), el('span', {}, words.x), el('span', {}, `${TEMP.max}\u00b0`)))),
       el('p', { class: 'wm-say', role: 'status' }, ...(f
         ? [el('b', {}, name(f.id)), `: best from ${Math.round(f.ideal.temp)}\u00b0, ${rainText(f)}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 and ${Math.round(f.wx.rain72)} mm: ${shortfall(f)}.`]
-        : ['Tap a species to colour the chart for it. Until then the colours are the average of the ones shown, green for best.'])),
+        : ['Tap a species to see its best weather. Green is best.'])),
       el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => on.has(r.id)).map(chip), items.length > first.size ? more : null),
-      el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines at dusk.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best.${flat.length ? ' No clear rain preference was found for the ones in the strip underneath, so go by temperature.' : ''} Bubbles that would overlap sit side by side.${state.sort === 'common' ? ' Most common means most sighting records near the spots.' : ''}`));
+      el('details', { class: 'wm-read' }, el('summary', { class: 'meta' }, 'How to read this chart'), el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines at dusk.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best.${flat.length ? ' No clear rain preference was found for the ones in the strip underneath, so go by temperature.' : ''} Bubbles that would overlap sit side by side.${state.sort === 'common' ? ' Most common means most sighting records near the spots.' : ''}`)));
   }
   order(sorter.value);
   draw();

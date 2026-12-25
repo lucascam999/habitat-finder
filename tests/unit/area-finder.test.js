@@ -25,3 +25,12 @@ test('the shortlist still refuses Aboriginal areas and historic sites, and only 
   const strict = cfg.skipParkTypes.split('|');
   assert.deepEqual(strict.filter((t) => !cfg.skipParkTypesShortlist.split('|').includes(t)), ['nature reserve']);
 });
+
+test('published walks: every record has a National Parks link and a point in or beside NSW', () => {
+  const { walks } = JSON.parse(readFileSync(new URL('../../scripts/areas/published.json', import.meta.url), 'utf8'));
+  assert.ok(walks.length > 600);
+  for (const w of walks) {
+    assert.match(w.url, /^https:\/\/www\.nationalparks\.nsw\.gov\.au\/things-to-do\//);
+    assert.ok(w.lat > -38 && w.lat < -28 && w.lng > 140 && w.lng < 160, w.name);
+  }
+});

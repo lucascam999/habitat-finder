@@ -5,6 +5,9 @@ Usage:
       Print {"cells": [...], "tiles": [...]}: 30 km squares covering the circles, and the habitat tiles they need.
   python3 -I scripts/areas/shortlist.py join <radiusKm> <resultsDir> <out.json> <lat,lng> [<lat,lng> ...]
       Join results (one file per square), drop repeats and anything the app already has, and rank.
+  python3 -I scripts/areas/shortlist.py publish <shortlist.json> <out.json>
+      Mark walks National Parks publishes (published.json, from published.py), move them up, and add the
+      published walks the finder missed, so none is lost.
 
 The list is private working data. Nothing in it goes in the app until it passes the full checks.
 """
@@ -106,9 +109,50 @@ def join(radius, results, out, centres):
     print(len(files), 'squares,', len(kept), 'kept', Counter(r['kind'] for r in kept), dict(drops), 'finder seconds', seconds)
 
 
+WORDS = {'track', 'trail', 'walk', 'walking', 'fire', 'the', 'and', 'to', 'of', 'loop', 'road', 'circuit', 'off', 'from', 'route', 'lookout', 'creek', 'point', 'mount', 'mt', 'car', 'park',
+         'management', 'firetrail', 'short', 'long', 'cycling', 'bike', 'horse', 'riding', 'ride', 'access', 'link', 'heritage', 'section', 'national', 'south', 'north', 'east', 'west'}
+
+
+def words(s): return {w for w in re.split(r'[^a-z]+', (s or '').lower().replace("'", '')) if len(w) > 2} - WORDS
+
+
+def official(r, walks):
+    """The published walk this is: shares a telling word and lies within 1.5 km, or nothing."""
+    mine = words(r['name'])
+    best = None
+    for w in walks:
+        share = mine & words(w['name'])
+        if not share: continue
+        d = min(km((w['lat'], w['lng']), p) for p in r['path'][::5])
+        if d <= 1.5 and (best is None or (-len(share), d) < best[0]): best = ((-len(share), d), w)
+    return best and best[1]
+
+
+def publish(src, out):
+    d = json.loads(Path(src).read_text())
+    refuse = re.compile('|'.join(json.loads((ROOT / 'scripts' / 'areas' / 'config.json').read_text())['rejectNames']), re.I)
+    walks = json.loads((ROOT / 'scripts' / 'areas' / 'published.json').read_text())['walks']
+    walks = [w for w in walks if min(km((w['lat'], w['lng']), c) for c in d['centres']) <= d['radiusKm']]
+    used = set()
+    for r in d['spots']:
+        w = r['kind'] == 'walk' and official(r, walks)
+        if w:
+            r['published'] = w
+            r['rank'] = round(r['rank'] + 4, 1)
+            used.add(w['url'])
+    d['spots'].sort(key=lambda r: (-r['rank'], r['id']))
+    text = ''.join((ROOT / 'data' / f).read_text() for f in ('spots.json', 'routes.json'))
+    d['publishedNotFound'] = sorted(({**w, 'kmFrom': [round(km((w['lat'], w['lng']), c), 1) for c in d['centres']]} for w in walks
+                                     if w['url'] not in used and w['url'] not in text and not refuse.search(w['name'])), key=lambda w: min(w['kmFrom']))
+    Path(out).write_text(json.dumps(d, separators=(',', ':')))
+    print(len(walks), 'published in range,', len(used), 'matched,', len(d['publishedNotFound']), 'published but not on the list')
+
+
 if __name__ == '__main__':
     centre = lambda s: tuple(map(float, s.split(',')))
     if sys.argv[1] == 'plan':
         print(json.dumps(plan(float(sys.argv[2]), [centre(s) for s in sys.argv[3:]])))
+    elif sys.argv[1] == 'publish':
+        publish(sys.argv[2], sys.argv[3])
     else:
         join(float(sys.argv[2]), sys.argv[3], sys.argv[4], [centre(s) for s in sys.argv[5:]])

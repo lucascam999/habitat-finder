@@ -463,7 +463,7 @@ export function renderSpotDetail(root, ctx) {
   if (closed) parts.push(closed);
   // What people using the app added: unconfirmed, so kept apart from the checked access data.
   if (ctx.recceCard) parts.push(ctx.recceCard);
-  parts.push(...(ctx.recceActions || []));
+  if (ctx.editButton) parts.push(ctx.editButton);
 
   if (options.length) {
     const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });
@@ -623,6 +623,7 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}. ${hours}`),
     el('div', { class: 'meta' }, `Park: ${spot.parking.name}. ${spot.parking.note ?? ''}`),
     access?.parking?.rule ? el('div', { class: 'meta' }, access.parking.rule) : null,
+    ctx.confirmRow || null,
     hazards,
     ...(access?.sources || []).map((s) => el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title))));
 
@@ -634,7 +635,7 @@ export function renderSpotDetail(root, ctx) {
     ctx.onShare ? shareButton(ctx.onShare) : null));
 
   if (route) {
-    parts.push(el('div', { class: 'meta sd-sources' }, 'Route data: ',
+    parts.push(el('details', { class: 'meta sd-sources' }, el('summary', {}, 'Map credits'),
       ...route.sources.flatMap((s, i) => [i ? '; ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
   }
   root.replaceChildren(...foldSections(parts, spot.id));
