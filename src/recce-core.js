@@ -1,7 +1,7 @@
 // Edit spot details: the logic, with no DOM or network, so Node tests can run
 // it. (Called "recce" in the code, its first name.) An edit is something a
-// person adds to a spot: parking, a road, a gate or sign, a note, or "still
-// correct". Edits are never checked by us, so they stay apart from the checked
+// person adds to a spot: parking, a road, a gate or sign, a note, or "confirm
+// spot". Edits are never checked by us, so they stay apart from the checked
 // data and never touch access rules, gate times, warnings or scores.
 //
 // Each person's edits are saved with their account and show to them at once.
@@ -108,8 +108,19 @@ export function threatenedNamed(text, species) {
     .map((s) => s.commonName);
 }
 
-/** "Still correct": one per person per spot, renewed each time they say it. */
+/** "Confirm spot": one checklist per person per spot, renewed each time they do it. */
 export const CORRECT = 'correct';
+/** What can be confirmed (Lucas, 26 Dec 2026). `fix` is the kind of edit that puts a wrong one right. */
+export const CHECKS = {
+  parking: { label: 'Parking', ask: 'You can park where the pin is', fix: 'parking' },
+  gate: { label: 'Gate and signs', ask: 'Gate times and signs match', fix: 'gate' },
+  track: { label: 'Track', ask: 'The track is where the map shows it', fix: 'note' },
+  night: { label: 'Walking at night', ask: 'You could follow it safely in the dark', fix: 'note' },
+  habitat: { label: 'Habitat', ask: 'The bush is as described', fix: 'note' }
+};
+/** Only known items answered right or wrong. Left out means not checked. */
+const cleanChecks = (raw) => Object.fromEntries(Object.keys(CHECKS).filter((k) => ['right', 'wrong'].includes(raw?.[k])).map((k) => [k, raw[k]]));
+export const checkedAs = (checks, answer) => Object.keys(CHECKS).filter((k) => checks[k] === answer);
 
 /**
  * Rebuild an edit from outside, keeping only what an edit may hold. Null when
@@ -118,7 +129,10 @@ export const CORRECT = 'correct';
 export function cleanEdit(raw, id, spots) {
   const spot = spots.get(raw?.spotId);
   if (!spot || !/^[a-z0-9-]{1,80}$/.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(raw.seenOn || '')) return null;
-  if (raw.kind === CORRECT) return { id, spotId: spot.id, kind: CORRECT, seenOn: raw.seenOn };
+  if (raw.kind === CORRECT) {
+    const checks = cleanChecks(raw.checks);
+    return Object.keys(checks).length ? { id, spotId: spot.id, kind: CORRECT, seenOn: raw.seenOn, checks } : null;
+  }
   if (!Object.hasOwn(KINDS, raw.kind) || typeof raw.name !== 'string') return null;
   const num = (x) => typeof x === 'number' && Number.isFinite(x);
   const road = raw.kind === 'road';
@@ -131,7 +145,7 @@ export const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) ===
 
 // ---- What everyone sees ---------------------------------------------------
 // One small online record, so opening the app costs one read:
-// { edits: [edit], correct: { spotId: { editId: date } } }
+// { edits: [edit], correct: { spotId: { editId: { on: date, checks } } } }
 
 export function readShared(text, spots) {
   let d;
@@ -139,7 +153,8 @@ export function readShared(text, spots) {
   const edits = (Array.isArray(d?.edits) ? d.edits : []).map((r) => cleanEdit(r, r?.id || '', spots)).filter((r) => r && r.kind !== CORRECT);
   const correct = {};
   for (const [spotId, by] of Object.entries(d?.correct || {})) {
-    const good = Object.entries(by || {}).filter(([, on]) => /^\d{4}-\d{2}-\d{2}$/.test(on));
+    const good = Object.entries(by || {}).map(([id, x]) => [id, { on: x?.on, checks: cleanChecks(x?.checks) }])
+      .filter(([, x]) => /^\d{4}-\d{2}-\d{2}$/.test(x.on) && Object.keys(x.checks).length);
     if (good.length) correct[spotId] = Object.fromEntries(good);
   }
   return { edits, correct };
@@ -149,22 +164,23 @@ export function readShared(text, spots) {
 export function applyShared(shared, { add = [], remove = [] }) {
   const gone = new Set([...remove, ...add.map((r) => r.id)]);
   const correct = Object.fromEntries(Object.entries(shared.correct).map(([s, by]) => [s, Object.fromEntries(Object.entries(by).filter(([id]) => !gone.has(id)))]));
-  for (const r of add) if (r.kind === CORRECT) correct[r.spotId] = { ...correct[r.spotId], [r.id]: r.seenOn };
+  for (const r of add) if (r.kind === CORRECT) correct[r.spotId] = { ...correct[r.spotId], [r.id]: { on: r.seenOn, checks: r.checks } };
   return {
     edits: [...shared.edits.filter((r) => !gone.has(r.id)), ...add.filter((r) => r.kind !== CORRECT)],
     correct: Object.fromEntries(Object.entries(correct).filter(([, by]) => Object.keys(by).length))
   };
 }
-export const sharedHas = (shared, rec) => (rec.kind === CORRECT ? shared.correct[rec.spotId]?.[rec.id] === rec.seenOn : shared.edits.some((r) => same(r, rec)));
+export const sharedHas = (shared, rec) => (rec.kind === CORRECT ? shared.correct[rec.spotId]?.[rec.id]?.on === rec.seenOn && same(shared.correct[rec.spotId][rec.id].checks, rec.checks) : shared.edits.some((r) => same(r, rec)));
 export const sharedHasId = (shared, id) => shared.edits.some((r) => r.id === id) || Object.values(shared.correct).some((by) => id in by);
 
-/** "Still correct" count for a spot, with this person's own on top. */
+/** How a spot has been confirmed, with this person's own on top. right and wrong count people per item. */
 export function correctFor(shared, records, spotId) {
   const by = { ...shared.correct[spotId] };
-  const mine = records.find((r) => r.kind === CORRECT && r.spotId === spotId) || null;
-  if (mine) by[mine.id] = mine.seenOn;
-  const dates = Object.values(by).sort();
-  return { n: dates.length, last: dates.at(-1) || null, mine: mine?.seenOn || null };
+  const mine = records.find((r) => r.kind === CORRECT && r.spotId === spotId && r.checks) || null;
+  if (mine) by[mine.id] = { on: mine.seenOn, checks: mine.checks };
+  const all = Object.values(by);
+  const count = (answer) => Object.fromEntries(Object.keys(CHECKS).map((k) => [k, all.filter((x) => x.checks[k] === answer).length]).filter(([, n]) => n));
+  return { n: all.length, last: all.map((x) => x.on).sort().at(-1) || null, right: count('right'), wrong: count('wrong'), mine };
 }
 
 // ---- This person's own edits ----------------------------------------------

@@ -159,8 +159,23 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   await expect(ann.page.locator('[data-edits-card]')).toHaveCount(0);
 
   await ann.open(`#spot=${SPOT}`);
-  await ann.page.locator('[data-recce-correct]').click();
-  await expect(ann.page.locator('[data-recce-said]')).toContainText('You said the parking, gates and tracks here were right');
+  await expect(ann.page.locator('.recce-actions button')).toHaveCount(1);
+  await ann.page.getByRole('button', { name: 'Open all sections' }).click();
+  const shot = async (name) => { if (process.env.SHOTS) { await ann.page.locator('.recce-confirm').evaluate((n) => n.scrollIntoView({ block: 'end' })); await ann.page.screenshot({ path: `${process.env.SHOTS}/${name}.png` }); } };
+  await shot('confirm');
+  const list1 = ann.page.locator('.recce-confirm');
+  const answer = (item, text) => list1.locator(`[data-confirm-item="${item}"]`).getByRole('button', { name: text, exact: true }).click();
+  await list1.getByRole('button', { name: 'Confirm spot' }).click();
+  await expect(list1.locator('[data-confirm-save]')).toBeDisabled();
+  await answer('gate', 'Right');
+  await answer('track', 'Right');
+  await answer('parking', 'Wrong');
+  await shot('checklist');
+  // Wrong leads into the editor for that item, with the checklist saved first.
+  await list1.locator('[data-confirm-fix="parking"]').click();
+  await expect(ann.page.locator('.recce-panel [data-kind="parking"]')).toHaveAttribute('aria-pressed', 'true');
+  await ann.page.locator('[data-recce-close]').click();
+  await expect(ann.page.locator('[data-recce-said]')).toContainText('Right: gate and signs, track. Wrong: parking.');
   await ann.page.locator('[data-recce-open]').click();
   await ann.page.locator('[data-recce-name]').fill('Pull-off, 2 cars');
   await ann.page.locator('[data-recce-save]').click();
@@ -185,12 +200,13 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
 
   await list.locator('li', { hasText: 'Pull-off' }).getByRole('button', { name: 'Approve' }).click();
   await expect(list).toContainText('Edits to check (1)');
-  await list.locator('[data-edits-correct]').getByRole('button', { name: 'Approve' }).click();
+  await expect(list).toContainText('Checked the spot. Right: gate and signs, track. Wrong: parking.');
+  await list.getByRole('button', { name: 'Approve' }).click();
   await expect(list).toContainText('No edits to check');
   await guest.open(`#spot=${SPOT}`);
   await expect(guest.page.locator('.recce-card')).toContainText('Added by someone using the app');
   await expect(guest.page.locator('.recce-card')).toContainText('not confirmed');
-  await expect(guest.page.locator('[data-recce-said]')).toContainText('One person said');
+  await expect(guest.page.locator('[data-recce-said]')).toContainText('Checked by one person');
   await expect(guest.page.locator('#map .hf-recce-pin')).toHaveCount(1);
   if (process.env.SHOTS) { await guest.page.locator('.recce-card').scrollIntoViewIfNeeded(); await guest.page.screenshot({ path: `${process.env.SHOTS}/guest.png` }); }
 

@@ -10,15 +10,15 @@ import { KINDS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from
 
 const DRAFT_KEY = 'hf.recceDraft.v1';
 
-function el(tag, attrs = {}, ...children) {
+export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
   return node;
 }
-const button = (text, attrs, fn) => { const b = el('button', { type: 'button', ...attrs }, text); b.addEventListener('click', fn); return b; };
-const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
-const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const button = (text, attrs, fn) => { const b = el('button', { type: 'button', ...attrs }, text); b.addEventListener('click', fn); return b; };
+export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+export const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const STATE = {
   live: 'Everyone can see it.',
@@ -83,32 +83,20 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
       el('div', { class: 'meta' }, 'Habitat Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores.'));
   }
 
-  /** Edit and Still correct, under the checked details. */
-  function actions(spot, onStart, onLogin) {
-    const { n, last, mine } = edits.correct(spot.id);
-    const said = mine === today();
-    const box = el('div', { class: 'recce-actions' },
-      edits.canEdit() ? button('Edit spot details', { class: 'btn recce-open', 'data-recce-open': '' }, onStart)
-        : button('Log in to edit spot details', { class: 'btn recce-open', 'data-recce-login': '' }, onLogin));
-    if (edits.canEdit()) {
-      const b = button(said ? 'You said still correct' : 'Still correct', { class: 'btn recce-open', 'data-recce-correct': '' }, () => { edits.confirm(spot.id, today()); onChange(spot.id); });
-      b.disabled = said;
-      box.append(b);
-    }
-    if (!n) return [box];
-    const who = n === 1 ? (mine ? 'You said' : 'One person said') : `${n} people said`;
-    return [box, el('p', { class: 'meta recce-said', 'data-recce-said': String(n) }, `${who} the parking, gates and tracks here were right${n > 1 ? ', most recently' : ''} on ${niceDate(last)}. `,
-      mine ? button('Undo mine', { class: 'linkish', 'data-recce-uncorrect': '' }, () => { edits.unconfirm(spot.id); onChange(spot.id); }) : null)];
-  }
+  /** The edit button near the top of the spot page. */
+  const editButton = (onStart, onLogin) => el('div', { class: 'recce-actions' },
+    edits.canEdit() ? button('Edit spot details', { class: 'btn recce-open', 'data-recce-open': '' }, onStart)
+      : button('Log in to edit spot details', { class: 'btn recce-open', 'data-recce-login': '' }, onLogin));
 
   // ---- The recce panel ----
   let stop = null;
-  function start(map, spot, edit = null) {
+  /** edit: one to change. preset: { kind, name } to begin a new one with. */
+  function start(map, spot, edit = null, preset = null) {
     stop?.();
     draw(map, spot.id, edit?.id);
     document.body.dataset.recce = 'on';
-    const d = { kind: edit?.kind || 'parking', name: edit?.name || '', signs: edit?.signs || 'not-checked', via: edit?.via || 'map', path: edit?.path ? edit.path.map((p) => [...p]) : [] };
-    if (!edit) {
+    const d = { kind: (edit || preset)?.kind || 'parking', name: (edit || preset)?.name || '', signs: edit?.signs || 'not-checked', via: edit?.via || 'map', path: edit?.path ? edit.path.map((p) => [...p]) : [] };
+    if (!edit && !preset) {
       try {
         const kept = JSON.parse(localStorage.getItem(DRAFT_KEY));
         if (kept?.spotId === spot.id && kept.path?.length) Object.assign(d, { kind: 'road', path: kept.path, via: kept.via, name: kept.name || '' });
@@ -143,7 +131,7 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     const keepDraft = () => {
       try {
         if (d.kind === 'road' && d.path.length && !edit) localStorage.setItem(DRAFT_KEY, JSON.stringify({ spotId: spot.id, path: d.path, via: d.via, name: d.name }));
-        else if (!edit) localStorage.removeItem(DRAFT_KEY);
+        else if (!edit && !preset) localStorage.removeItem(DRAFT_KEY);
       } catch { /* full or private: the drawing still works, just not kept over a reload */ }
     };
     const latLngs = () => d.path.map((p) => [p[0], p[1]]);
@@ -278,5 +266,5 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
   /** Changes when what is shown at a spot does. */
   const print = (spotId) => JSON.stringify([listFor(spotId), edits.correct(spotId), edits.canEdit()]);
 
-  return { print, draw, clear() { stop?.(); clear(); }, card, actions, start, isOpen: () => stop !== null };
+  return { print, draw, clear() { stop?.(); clear(); }, card, editButton, start, isOpen: () => stop !== null };
 }

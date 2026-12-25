@@ -171,23 +171,31 @@ test('a threatened species name is never sent, and never approved if someone sen
   assert.equal(fire.docs.has('public/spotEdits'), false);
 });
 
-test('still correct: one each, counted once approved', async () => {
+test('confirm spot: one checklist each, counted once approved', async () => {
   const { boss, ann, guest } = await three();
-  ann.edits.confirm(spot.id, '2030-01-01');
-  ann.edits.confirm(spot.id, '2030-01-02');
-  assert.deepEqual(ann.edits.correct(spot.id), { n: 1, last: '2030-01-02', mine: '2030-01-02' });
+  ann.edits.confirm(spot.id, '2030-01-01', { parking: 'right' });
+  ann.edits.confirm(spot.id, '2030-01-02', { parking: 'right', gate: 'wrong' });
+  const own = ann.edits.correct(spot.id);
+  assert.deepEqual([own.n, own.last, own.right, own.wrong, own.mine.checks], [1, '2030-01-02', { parking: 1 }, { gate: 1 }, { parking: 'right', gate: 'wrong' }]);
   await ann.edits.sync();
   await boss.edits.sync();
   assert.equal(boss.edits.queue().length, 1);
   await boss.edits.approve(boss.edits.queue().map((q) => q.id));
-  boss.edits.confirm(spot.id, '2030-01-03');
+  boss.edits.confirm(spot.id, '2030-01-03', { parking: 'right' });
   await boss.edits.sync();
   await guest.edits.sync();
-  assert.deepEqual(guest.edits.correct(spot.id), { n: 2, last: '2030-01-03', mine: null });
+  assert.deepEqual(guest.edits.correct(spot.id), { n: 2, last: '2030-01-03', right: { parking: 2 }, wrong: { gate: 1 }, mine: null });
   boss.edits.unconfirm(spot.id);
   await boss.edits.sync();
   await guest.edits.sync();
   assert.equal(guest.edits.correct(spot.id).n, 1);
+});
+
+test('confirm spot: unknown items and answers are dropped, an empty checklist is refused', () => {
+  const raw = { spotId: spot.id, kind: 'correct', seenOn: '2030-01-01' };
+  assert.deepEqual(cleanEdit({ ...raw, checks: { parking: 'right', gate: '<b>', other: 'right' } }, 'a', spots).checks, { parking: 'right' });
+  assert.equal(cleanEdit({ ...raw, checks: { gate: 'maybe' } }, 'a', spots), null);
+  assert.equal(cleanEdit(raw, 'a', spots), null);
 });
 
 test('no signal: nothing is lost and approved edits still show', async () => {

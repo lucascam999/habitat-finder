@@ -34,7 +34,7 @@ After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <s
 
 ## Edit spot details
 
-Called "recce" in the code. People add parking, roads, gates, notes and "still correct" from the app (`src/recce-ui.js`). Edits save with their account and show to them at once. `src/spot-edits.js` sends each one to `/edits` in the database; Lucas approves or rejects it on Me, and approved ones go into one public record, `/public/spotEdits`, that every phone reads. They are never confirmed: they show apart from checked data and change no access rule, gate time, warning or score. The database rules hold a placeholder for the approver, so copy them with Me > Backup options > Copy database rules, never from the file.
+Called "recce" in the code. People add parking, roads, gates, notes and "Confirm spot" checklists from the app (`src/recce-ui.js`, `src/confirm-ui.js`). Edits save with their account and show to them at once. `src/spot-edits.js` sends each one to `/edits` in the database; Lucas approves or rejects it on Me, and approved ones go into one public record, `/public/spotEdits`, that every phone reads. They are never confirmed: they show apart from checked data and change no access rule, gate time, warning or score. The database rules hold a placeholder for the approver, so copy them with Me > Backup options > Copy database rules, never from the file.
 
 ## Running it
 

@@ -651,7 +651,19 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .rc-msg { color: var(--text); font-weight: 600; }
 .rc-msg:empty { display: none; }
 .recce-actions { display: flex; gap: 8px; margin: 0 0 8px; }
-.recce-said { margin: -2px 0 8px; }
+.recce-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0; }
+.recce-confirm[hidden] { display: none; }
+.recce-confirm.open { display: block; border-top: 1px solid var(--line); padding-top: 10px; }
+.recce-confirm > .meta { flex-basis: 100%; }
+.recce-confirm .btn { flex: none; font: inherit; font-size: 0.78rem; font-weight: 600; padding: 7px 14px; }
+.recce-confirm .btn.pri { font-weight: 700; } .recce-confirm .btn:disabled { opacity: 0.45; }
+.recce-confirm ul { list-style: none; margin: 6px 0; padding: 0; }
+.recce-confirm li { padding: 8px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 0.86rem; justify-items: start; }
+.recce-confirm li .meta { display: block; }
+.rc-answers { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; width: 100%; }
+.rc-answers button { font: inherit; font-size: 0.8rem; padding: 9px 2px; border-radius: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+.rc-answers button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.rc-answers button[data-answer="wrong"][aria-pressed="true"] { background: var(--recce); color: var(--on-recce); border-color: var(--recce); }
 .recce-open { flex: 1; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 9px; color: var(--recce); border: 1px dashed var(--recce); }
 /* Edits waiting for Lucas: the list on Me and a count on its tab. */
 .me-edits ul { list-style: none; margin: 6px 0; padding: 0; }
