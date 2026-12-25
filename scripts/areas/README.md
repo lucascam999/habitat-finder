@@ -32,8 +32,15 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
 5. **Limits**: the same ones as `src/feasibility.js` (a unit test keeps them
    equal), plus height data for climb and steep ground 40 m to each side, and
    mapped cliff lines.
-6. **Cruises**: 3 km or more of quiet road with habitat on both sides, no mapped
-   gate, and a mapped car park beside it.
+6. **Cruises**: 2 to 15 km stretches of named public road with habitat on both
+   sides for at least half the way. Short gaps are fine. A stretch ends at a
+   mapped gate or a no-entry area: only road a car can reach from the main road
+   network counts. Main roads (trunk, primary) and anything signed 90 km/h or
+   more are out. Secondary roads stay in, lower in the rank, with traffic listed
+   as something to check. Forest tracks count only inside State Forests. A mapped
+   place to stop lifts the rank but is not required, because rural pull-offs are
+   rarely mapped. The first version (3 km unbroken, mapped car park, no secondary
+   roads) found 10 cruises in the whole 100 km area and missed most live ones.
 
 All limits in `config.json` are judgement calls.
 

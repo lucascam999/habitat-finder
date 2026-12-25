@@ -3,7 +3,7 @@
  "limits": {
   "minOneWayM": 400, "gapM": 60, "maxOneWayM": 2500, "minValue": 300, "minHabitat": 0.6, "maxShared": 0.4,
   "minNamed": 0.5, "minTwoMaps": 0.7, "lotM": 70,
-  "cliffM": 12, "cliffTotalM": 60, "turnaroundCliffM": 40, "cruiseMinM": 3000, "maxClimbPerKm": 160, "steepRiseM": 28, "maxSteepBeside": 0.1
+  "cliffM": 12, "cliffTotalM": 60, "turnaroundCliffM": 40, "cruiseMinM": 2000, "cruiseMaxM": 15000, "cruiseMinBothSides": 0.5, "cruiseTooFast": 90, "maxClimbPerKm": 160, "steepRiseM": 28, "maxSteepBeside": 0.1
  },
  "feasibility": { "busyRoadM": 60, "streetM": 250, "streetShare": 0.35, "parkingToRoadM": 40, "parkingToStartM": 75, "endToBusyRoadM": 30 },
  "zoneWeight": { "heath-rock": 1, "wet-forest-gully": 1, "wetland-creek": 0.9, "woodland-ridge": 0.6, "none": 0 },
