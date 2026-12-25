@@ -18637,6 +18637,161 @@
           }
         ]
       }
+    },
+    {
+      "id": "bellbird-hill-reserve-kurrajong-heights",
+      "name": "Bellbird Hill Reserve, Kurrajong Heights",
+      "subareaId": "kurrajong-heights",
+      "location": {
+        "lat": -33.539,
+        "lng": 150.6335,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bell Bird Hill Lookout car park, Bells Line of Road",
+        "lat": -33.53769,
+        "lng": 150.63312,
+        "note": "Lookout car park off Bells Line of Road; the track starts just below the lookout."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "hawkesbury-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Bellbird Hill Reserve circuit track",
+        "source": {
+          "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+          "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Hawkesbury City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+          "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.539&lng=150.6335&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 35,
+        "last90Days": 2,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Wet gully forest and creek line",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 0.7,
+        "ascentM": 28,
+        "surface": "Bush track"
+      },
+      "howTo": [
+        "Park at the Bell Bird Hill Lookout car park and take the track that starts just below the lookout.",
+        "Walk slowly through the gully forest and along the creek line, listening for frogs and checking tree trunks and rock for geckos.",
+        "It is short: pair it with other spots along Bells Line of Road on the same night."
+      ],
+      "hazards": [
+        "Bells Line of Road is fast and busy: stay off it and keep to the car park",
+        "Steep, slippery sections in the gully",
+        "Check signs at the car park on the night: no opening hours were found"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+            "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.sydney.com/destinations/sydney/sydney-north/hawkesbury/attractions/bell-bird-hill-lookout",
+            "title": "Destination NSW: Bell Bird Hill Lookout, Kurrajong Heights",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.539&lng=150.6335&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
     }
   ]
 }
