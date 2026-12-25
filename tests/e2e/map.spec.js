@@ -389,7 +389,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   expect(first.length).toBeGreaterThan(3);
   for (let i = 0; i < 3; i++) {
     // Clear the kept forecast so each reload fetches again, in a new order.
-    await page.evaluate(() => localStorage.removeItem('hf.forecast.v2'));
+    await page.evaluate(async () => (await import('/src/forecast-store.js')).forecastStore.removeItem('hf.forecast.v2'));
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
     expect(await snapshot()).toEqual(first);
@@ -519,4 +519,19 @@ test('cruise: a walk that parks on the road is a numbered stop that opens the wa
   await expect(page.locator('#map .hf-pin.k-walk')).not.toHaveCount(0);
   await stop.locator('[data-walk-stop]').click();
   await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', 'gibberagong-track-bobbin-head');
+});
+
+test('the kept forecast stays out of the space walks are saved in, however many spots there are @site', async ({ page }) => {
+  // Kept for every spot at once, it once filled localStorage, and then a walk could not be saved.
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hf.forecast.v2', '{"old":true}'); } });
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  const kept = await page.evaluate(async () => ({
+    local: localStorage.getItem('hf.forecast.v2'),
+    used: Object.keys(localStorage).reduce((n, k) => n + localStorage.getItem(k).length, 0),
+    store: ((await (await import('/src/forecast-store.js')).forecastStore.getItem('hf.forecast.v2')) || '').length
+  }));
+  expect(kept.local).toBeNull();
+  expect(kept.used).toBeLessThan(500000);
+  expect(kept.store).toBeGreaterThan(1000);
 });
