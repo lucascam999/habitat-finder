@@ -37,6 +37,15 @@ Next most-recorded Sydney species after the 24 Dec run. No curve changed.
 - **Lesueur's Stony Creek Frog (30 records):** 24 of the 30 fall on hot, dry, windy evenings, which looks like one or two nights of bulk uploads rather than a weather response. Group frog curve kept.
 - **Tiger Snake (14 records, dusk group):** too few evening records; it stays a dusk target on the dusk curve (diurnal, Butler et al. 2005).
 
+## 26 Dec 2026 (overnight, Mount Wilson species)
+For Lucas's Mount Wilson trip. Checked the night species recorded within 15 km of Mount Wilson against the app: all are in species-profiles. Mountain frog records (884 since 2016) were matched to Sydney evening weather, because the mountain weather archive hit its daily limit. Rain over 3 days transfers across the region; temperature does not, so no temperature curve changed.
+- **Blue Mountains Tree Frog (79 evening records): joins the tree frog rain curve.** Its share did not rise with rain and fell after 30 mm or more in 3 days (its breeding streams flood). Before, it used the frog group curve, which keeps rising with rain. Estimate, small sample.
+- **Common Eastern Froglet in the mountains (60 records):** rises with rain as in Sydney; curve kept.
+- **Highlands Copperhead, Mustard-bellied Snake, Tiger Snake:** diurnal, so dusk group only; kept.
+- **Still Sydney-only:** the night temperature curves. Mountain nights at Mount Wilson often sit at 12 to 15 C. A mountain temperature fit needs the Mount Wilson weather archive (rerun /tmp/mw approach when Open-Meteo's limit resets).
+
+Night bands refitted.
+
 ## Next
 1. Intel conditions chart (matrix plus strips) for every species.
 2. Weekly: recheck the curves as records grow; small-count species first (stone gecko, Marsh Snake, Small-eyed Snake).
