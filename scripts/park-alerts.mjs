@@ -101,7 +101,7 @@ export function parseFeed(xml, parks, checked) {
       seen.add(id);
       out.push({
         id, park, category, kind, title,
-        text: sec.body.slice(0, 600),
+        text: sec.body.slice(0, 8000),
         ...(published ? { published } : {}),
         source: { url: /^https?:\/\//.test(link) ? link.replace(/^http:/, 'https:') : ALERTS_PAGE, title: `NSW National Parks alerts: ${park}`, checked }
       });
