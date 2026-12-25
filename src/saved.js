@@ -12,7 +12,7 @@ export function loadSaved(store = globalThis.localStorage) {
 }
 
 export function saveSaved(ids, store = globalThis.localStorage) {
-  try { store?.setItem(KEY, JSON.stringify([...new Set(ids)])); } catch { /* storage full */ }
+  try { store?.setItem(KEY, JSON.stringify([...new Set(ids)])); globalThis.dispatchEvent?.(new Event('hf-logs-changed')); } catch { /* storage full */ }
 }
 
 /** Star or unstar a spot. Returns true when it is now saved. */

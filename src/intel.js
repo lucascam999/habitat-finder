@@ -729,7 +729,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
       el('div', { class: 'in-sort' }, sort),
       entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
-      worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Best conditions on each species.`) : null,
+      worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Best conditions on each species.`) : '',
       el('p', { class: 'meta in-foot' }, getInatUser(store)
         ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, checked again every 6 hours when you open the app. Times and places stay on this phone. The weather lookup gets a place rounded to about 1 km.`
         : 'Add your iNaturalist username in Me (tap Edit) to include your iNaturalist observations.')

@@ -242,7 +242,7 @@ test('map: search a place to start from', async ({ page }) => {
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input').fill('Testville');
   await page.locator('.place-results button', { hasText: 'Testville' }).click();
-  await expect(page.locator('#place-btn')).toHaveText('Testville, New South Wales, AU, 30 km');
+  await expect(page.locator('#place-btn')).toHaveText('Testville, 30 km');
   await expect(page.locator('#start-panel')).toBeHidden();
   // The made-up spots are about 45 km away, so none are in range.
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');

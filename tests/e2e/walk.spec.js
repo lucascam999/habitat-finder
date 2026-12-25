@@ -8,6 +8,8 @@ const KEY = 'hf.walkLogs.v1';
 const asked = [];
 
 test.beforeEach(async ({ page }, testInfo) => {
+  // No account database here, so walks can be recorded without logging in (accounts.spec.js covers that).
+  await page.route(/src\/backup-config\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: "export const BACKUP = { projectId: '', apiKey: '' };" }));
   const errors = [];
   asked.length = 0;
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));

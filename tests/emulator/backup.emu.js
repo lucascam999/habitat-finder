@@ -17,9 +17,9 @@ const PASS = 'a-long-password';
 
 function phone(logs, photoList = []) {
   const m = new Map(logs ? [[LOGS_KEY, JSON.stringify(logs)]] : []);
-  const storage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+  const storage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } };
   const pics = new Map(photoList.map((p) => [p.id, p]));
-  const photos = { allPhotos: async () => [...pics.values()], putPhoto: async (p) => pics.set(p.id, p), toBase64: async (b) => b, fromBase64: (t) => t };
+  const photos = { allPhotos: async () => [...pics.values()], putPhoto: async (p) => pics.set(p.id, p), toBase64: async (b) => b, fromBase64: (t) => t, setAside: async () => {}, bringBack: async () => 0, removePhotos: async (id) => { for (const [k, x] of pics) if (x.logId === id) pics.delete(k); } };
   let applied = 0;
   const opts = { canApply: true };
   const backup = createBackup({ storage, config, photos, canApply: () => opts.canApply, onApplied: () => { applied++; } });
@@ -118,4 +118,22 @@ test('strangers get nothing, the reader only reads, and it can be cut off', asyn
   assert.equal(readFileSync(join(out, 'p1.jpg'), 'utf8'), 'photo');
   await one.backup.removeReaders();
   await assert.rejects(api.list(reader, `users/${uid}/walks`, ['hash']), denied);
+});
+
+test('log out clears the phone, a new account starts empty, settings follow the account', async () => {
+  const [mailA, mailB] = [mail(), mail()];
+  const one = phone([walk('a')]);
+  one.m.set('hf-targets', '["test-snake"]');
+  await one.backup.signUp(mailA, PASS);
+  ok(one);
+  assert.deepEqual(await one.backup.signOut(), { kept: false });
+  assert.equal(one.m.get(LOGS_KEY), undefined);
+  await one.backup.signUp(mailB, PASS);
+  ok(one);
+  assert.equal(one.m.get('hf-targets'), '[]');
+  await one.backup.signOut();
+  await one.backup.signIn(mailA, PASS);
+  ok(one);
+  assert.deepEqual(one.get().map((l) => l.id), ['a']);
+  assert.equal(one.m.get('hf-targets'), '["test-snake"]');
 });

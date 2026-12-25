@@ -1,0 +1,99 @@
+// The question mark page: what the app does, where things are, what the
+// numbers mean and where the data comes from. Explanations live here so the
+// tabs stay clean. Safety and closing-time warnings stay on the spots.
+// Keep it matching docs/research/scoring-model.md.
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v === true ? '' : v);
+  for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+const list = (rows, cls = 'help-list') => el('ul', { class: cls }, ...rows.map(([name, text]) => el('li', {}, el('b', {}, name), ` ${text}`)));
+const steps = (...rows) => el('ol', { class: 'help-steps' }, ...rows.map((t) => el('li', {}, t)));
+const p = (text) => el('p', {}, text);
+const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+
+/** [id, heading, content]. The first one starts open. */
+function sections({ spotCount, speciesCount }) {
+  return [
+    ['start', 'Quick start', () => [steps(
+      'Set your start point: tap the place name at the top.',
+      'Open Tonight. The best spots are listed first.',
+      'Tap a spot, then Open spot for the route, parking and closing times.',
+      'Not a good night? Open Plan to find a better one this week.')]],
+    ['tabs', 'What each tab does', () => [list([
+      ['Map', 'The best spots near you, numbered. Tap green bush to see the habitat.'],
+      ['Tonight', 'Every spot ranked for tonight, and the best hours to be out.'],
+      ['Plan', 'The next 7 nights, for everything or one animal.'],
+      ['Me', 'Your saved spots, walk log, targets and life list.'],
+      ['Intel', `A guide to ${speciesCount} local species, with photos and lookalikes.`]])]],
+    ['find', 'How do I...', () => [list([
+      ['Chase one animal?', 'Map, then Target. Everything re-ranks for it.'],
+      ['Show only frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
+      ['Save a spot?', 'Open it and tap the star.'],
+      ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
+      ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
+      ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
+      ['Use it with no signal?', 'Tap the cloud at the top before you leave. Green tick means saved.'],
+      ['Add my iNaturalist finds?', 'Me, then Edit. Type your username, no password needed.']])]],
+    ['numbers', 'What the numbers and colours mean', () => [list([
+      ['Score out of 10', 'How worthwhile the whole trip is tonight. 10 would be perfect.'],
+      ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
+      ['Colour', 'Red means don\u2019t bother, green means go. It compares tonight with 10 years of Sydney nights, and the spot with others nearby. A rare snake can be green at 5%.'],
+      ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
+      p('These are estimates, never a guarantee.')]],
+    ['how', 'How it works them out', () => [list([
+      ['1. Habitat', 'Which species should live in this kind of bush. This decides most.'],
+      ['2. Season and weather', 'Temperature, rain, humidity, wind and moon from 8 to 11pm, set for each kind of animal from published studies and past records.'],
+      ['3. Sightings', 'They back up the habitat. Few sightings means unknown, not empty.'],
+      ['4. The trip', 'Driving time and how hard the walk is.'],
+      ['Safety', 'Storms, gusts over 40 km/h or very heavy rain set the score to 0.']])]],
+    ['data', 'Where the data comes from', () => [el('ul', { class: 'help-list' },
+      el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
+      el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
+      el('li', {}, el('b', {}, 'Habitat and rock'), ' NSW Government vegetation and geology maps'),
+      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ' and councils'),
+      el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
+      el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
+      p(`${spotCount} spots so far, around Sydney and the upper Blue Mountains. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
+    ['safe', 'Before you head out', () => [el('ul', { class: 'help-list' },
+      el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Some here are deadly.'),
+      el('li', {}, 'Wear closed shoes and carry a torch, a spare light, water and a charged phone.'),
+      el('li', {}, 'Tell someone where you are going, or go with a mate.'),
+      el('li', {}, 'Check ', link('https://www.bom.gov.au/nsw/warnings/', 'official weather warnings'), '. The scores do not read them.'),
+      el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
+      el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.'))]],
+    ['privacy', 'Your information', () => [
+      p('You can look around without an account. Your start point stays on this phone.'),
+      p('Recording walks needs an account. Your walks, photos, targets and saved spots go with it. Logging out clears them from the phone. Other users cannot see them, but the person who runs the app can reach the online copy.')]]
+  ];
+}
+
+export function openHelp(info) {
+  if (document.getElementById('help')) return;
+  const from = document.activeElement;
+  const close = el('button', { type: 'button', class: 'help-x', 'aria-label': 'Close help' }, '\u00d7');
+  const box = el('div', { id: 'help', class: 'help', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How the app works' },
+    el('div', { class: 'help-top' }, el('h2', {}, 'How it works'), close),
+    el('div', { class: 'help-body' },
+      p('This app tells you when to go looking for wild frogs, snakes and lizards after dark, and where to look.'),
+      ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: i === 0 }, el('summary', {}, title), ...body()))));
+  const shut = () => { box.remove(); document.removeEventListener('keydown', onKey); from?.focus?.(); };
+  const onKey = (e) => {
+    if (e.key === 'Escape') { shut(); return; }
+    if (e.key !== 'Tab') return;
+    // Keep the keyboard inside the page while it covers the app.
+    const all = [...box.querySelectorAll('button, summary, a')].filter((x) => x.offsetParent);
+    const end = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); }
+  };
+  close.addEventListener('click', shut);
+  document.addEventListener('keydown', onKey);
+  document.body.append(box);
+  close.focus();
+}
+
+export function mountHelp(info) {
+  document.getElementById('help-btn')?.addEventListener('click', () => openHelp(info));
+}

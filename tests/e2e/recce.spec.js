@@ -10,6 +10,8 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   testInfo.errors_ = errors;
+  // Only the app owner's phone offers to send notes to the live app.
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));
 });
 test.afterEach(async ({}, testInfo) => { expect(testInfo.errors_, 'console and page errors').toEqual([]); });
 

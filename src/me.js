@@ -9,12 +9,18 @@ import { LOGS_KEY, readStore } from './log-core.js';
 import { cleanInatLogin, getInatUser, lookupInatUser, repoWalksFor, setInatUser } from './inat-life.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { kmBetween } from './data.js';
-import { HOME } from './spot-filter.js';
+import { home } from './home.js';
 import { spotView } from './scoring/view.js';
 import { targetMark } from './marks.js';
 
 const PANES = [['saved', 'Saved'], ['walks', 'Log'], ['targets', 'Targets'], ['life', 'Life list']];
 const PANE_KEY = 'hf.mePane';
+function personIcon() {
+  const span = document.createElement('span');
+  span.className = 'me-person';
+  span.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>';
+  return span;
+}
 const METHOD = { trail: 'Walk', creek: 'Creek walk', 'rock-wall': 'Rock walk', listening: 'Listening', 'road-cruise': 'Road cruise' };
 
 function el(tag, attrs = {}, ...children) {
@@ -104,9 +110,9 @@ export function renderMe(root, data, ctx = {}) {
       });
       parts.push(el('p', { class: 'meta' }, el('a', { href: `https://www.inaturalist.org/people/${encodeURIComponent(user)}`, target: '_blank', rel: 'noopener' }, 'Open profile'), ' \u00b7 ', remove));
     }
-    parts.push(el('p', { class: 'meta' }, 'Your username is saved on this phone only. Your public reptile and frog observations on iNaturalist fill your life list (species and date only). No account or password needed.'));
+    parts.push(el('p', { class: 'meta' }, 'Your public frog and reptile finds on iNaturalist fill your life list. No password needed.'));
     parts.push(themePicker());
-    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts), ctx.backupCard?.());
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Personalise' }, el('h3', { class: 'label' }, 'Personalise'), ...parts));
   }
 
   // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).
@@ -129,11 +135,11 @@ export function renderMe(root, data, ctx = {}) {
     const walks = walkCount();
     const edit = el('button', { type: 'button', class: 'linkish me-editbtn', 'aria-expanded': String(editOpen) }, editOpen ? 'Done' : 'Edit');
     edit.addEventListener('click', () => { editOpen = !editOpen; draw(); });
-    const who = user ? `@${user}` : 'Add your iNaturalist username';
+    const who = user ? `@${user} \u00b7 ` : '';
     return el('div', { class: 'me-head' },
-      el('div', { class: 'me-av', 'aria-hidden': 'true' }, (user[0] || '?').toUpperCase()),
+      el('div', { class: 'me-av', 'aria-hidden': 'true' }, user ? user[0].toUpperCase() : personIcon()),
       el('div', { class: 'me-who' }, el('h2', { tabindex: '-1' }, 'Me'),
-        el('div', { class: 'meta' }, `${who} \u00b7 ${life.size} species \u00b7 ${walks} walk${walks === 1 ? '' : 's'}`)),
+        el('div', { class: 'meta' }, `${who}${life.size} species \u00b7 ${walks} walk${walks === 1 ? '' : 's'}`)),
       edit);
   }
 
@@ -169,7 +175,7 @@ export function renderMe(root, data, ctx = {}) {
     }
     const rows = ids.map((id) => {
       const spot = spots.get(id);
-      const km = ctx.kmTo?.(spot) ?? Math.round(kmBetween(HOME, spot.location) * 10) / 10;
+      const km = ctx.kmTo?.(spot) ?? Math.round(kmBetween(home(), spot.location) * 10) / 10;
       const row = scorer?.rows.get(id);
       const site = row ? scorer.site(id, km) : null;
       const view = row ? spotView(row.score, species) : null;
@@ -193,7 +199,7 @@ export function renderMe(root, data, ctx = {}) {
       const bar = site ? el('div', { class: `me-bar go-${siteGo(site).level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
       const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 tonight` : ''}. Open spot.` },
         el('b', {}, spot.name),
-        el('span', { class: 'meta' }, `${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km from home`));
+        el('span', { class: 'meta' }, `${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km away`));
       open.addEventListener('click', () => ctx.openSpot?.(spot.id));
       return el('li', { class: 'card me-saved' }, el('div', { class: 'me-saved-top' }, open, unstar), scoreLine, bar);
     });
@@ -217,8 +223,8 @@ export function renderMe(root, data, ctx = {}) {
           el('span', { class: 'meta in-sci' }, sp.scientificName))));
     });
     box.replaceChildren(
-      ids.length ? el('ul', { class: 'in-list' }, ...rows) : el('div', { class: 'card empty muted' }, 'No targets yet.'),
-      el('p', { class: 'meta me-note' }, 'Star species in Intel or the map\u2019s target picker. Targets lift spots where they are likely in your overall score.'));
+      ids.length ? el('ul', { class: 'in-list' }, ...rows) : el('div', { class: 'card empty muted' }, 'No targets yet. Tap the target symbol beside a species in Intel or the map\u2019s Target list.'),
+      el('p', { class: 'meta me-note' }, 'Spots where your targets are likely score higher.'));
   }
 
   function fillLife() {
@@ -229,7 +235,7 @@ export function renderMe(root, data, ctx = {}) {
     const fill = { saved: fillSaved, targets: fillTargets, life: fillLife }[pane];
     fill?.();
     for (const [id, p] of Object.entries(paneEls)) p.hidden = id !== pane;
-    root.replaceChildren(...[head(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
+    root.replaceChildren(...[head(), ctx.accountCard?.(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
   }
 
   draw();

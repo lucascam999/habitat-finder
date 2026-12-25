@@ -31,7 +31,7 @@ export function loadTargets(store = globalThis.localStorage) {
 }
 
 export function saveTargets(ids, store = globalThis.localStorage) {
-  try { store?.setItem(KEY, JSON.stringify(ids)); } catch { /* private mode: keep in memory only */ }
+  try { store?.setItem(KEY, JSON.stringify(ids)); globalThis.dispatchEvent?.(new Event('hf-logs-changed')); } catch { /* private mode: keep in memory only */ }
 }
 
 /**

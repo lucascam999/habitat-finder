@@ -48,6 +48,7 @@ export function setInatUser(login, store = globalThis.localStorage) {
     store?.removeItem(KEY);
     store?.removeItem(FINDS_KEY);
     store?.removeItem('hf.findWeather.v1');
+    globalThis.dispatchEvent?.(new Event('hf-logs-changed'));
   } catch { /* no storage */ }
 }
 

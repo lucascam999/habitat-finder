@@ -35,10 +35,10 @@ import { assign, assignCard, toAssign } from './inat-assign.js';
 import { placedFinds } from './inat-finds.js';
 import { cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
 import { backupOn, logsChanged } from './backup.js';
+import { home as startPoint } from './home.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
-const HOME = [-33.718, 151.117]; // Wahroonga, the default start point
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'place';
 import { localDate } from './scoring/live.js';
 import * as calib from './scoring/calibrate.js';
@@ -273,7 +273,7 @@ export function renderLog(root, data, ctx = {}) {
     // Leaflet needs the box in the page before it can size itself.
     requestAnimationFrame(() => {
       if (!box.isConnected) return;
-      map = L.map(box, { zoomControl: true, attributionControl: true }).setView(HOME, 11);
+      map = L.map(box, { zoomControl: true, attributionControl: true }).setView([startPoint().lat, startPoint().lng], 11);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
       map.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng));
     });
@@ -602,7 +602,7 @@ export function renderLog(root, data, ctx = {}) {
   function loadSightings(force = false) {
     if (asked && !force) return;
     asked = true;
-    refreshWalkObs(allLogs(), { store: storage, home: { lat: HOME[0], lng: HOME[1] }, force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
+    refreshWalkObs(allLogs(), { store: storage, home: home(), force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
   // Sightings that could be from more than one walk or spot, in one list.
   let lastAssigned = null;
@@ -710,7 +710,7 @@ export function renderLog(root, data, ctx = {}) {
           patchWalk(log.id, { found: log.found.map((f) => (f.speciesId === id ? { ...f, tags: Object.keys(tags).length ? tags : undefined } : f)) });
           draw();
         },
-        mapReady: (box) => { reviewMap = miniMap(box, log, { route, speciesById: species, centre: spot?.location || log.place || HOME }); }
+        mapReady: (box) => { reviewMap = miniMap(box, log, { route, speciesById: species, centre: spot?.location || log.place || startPoint() }); }
       })
     ];
   }
@@ -970,13 +970,13 @@ export function renderLog(root, data, ctx = {}) {
     return [
       el('div', { class: 'lg-top' }, el('h2', {}, 'Log'), el('span', { class: 'meta' }, `${logs.length} walk${logs.length === 1 ? '' : 's'}, ${speciesSeen} species, ${finds} finds`)),
       flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
-      el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
+      ctx.needsLogin?.() ? el('div', { class: 'card empty muted', 'data-needs-login': '' }, 'Log in at the top of this page to record a walk.') : el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         select, method, start, el('div', { class: 'lg-past-link' }, past)),
       assignBox(),
       logs.length > 1 ? patterns : null,
-      logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet. Start one at a spot, or add a past walk.'),
-      el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, backedUp() ? 'Walks you log here are kept on this phone and in your private online backup. See Me, Edit.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
+      logs.length ? list : el('div', { class: 'card empty muted' }, 'No walks yet.'),
+      !logs.length ? null : el('div', { class: 'lg-export' }, csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
     ];
   }
 

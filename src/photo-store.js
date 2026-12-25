@@ -82,6 +82,21 @@ export function putPhoto(photo) {
   return tx('readwrite', (s) => s.put(photo));
 }
 
+/**
+ * Put these walks' photos away under a name (see account-data.js), or bring
+ * them back. Away, their walk id starts with "<who>|", so nothing finds them.
+ */
+export async function setAside(logIds, who) {
+  const ids = new Set(logIds);
+  const list = (await allPhotos()).filter((p) => ids.has(p.logId));
+  if (list.length) await tx('readwrite', (s) => { for (const p of list) s.put({ ...p, logId: `${who}|${p.logId}` }); });
+}
+export async function bringBack(who) {
+  const list = (await allPhotos()).filter((p) => p.logId.startsWith(`${who}|`));
+  if (list.length) await tx('readwrite', (s) => { for (const p of list) s.put({ ...p, logId: p.logId.slice(who.length + 1) }); });
+  return list.length;
+}
+
 /** A photo as base64, squeezed further only if it is over maxBytes. */
 export async function toBase64(blob, maxBytes) {
   let b = blob;
