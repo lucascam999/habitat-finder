@@ -341,6 +341,7 @@ test('plan: a week of nights, pick a day and a group @site', async ({ page }) =>
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
   await page.getByRole('tab', { name: 'Plan' }).click();
   await expect(page.locator('#tab-plan .plan-day')).toHaveCount(7, { timeout: 20000 });
+  for (const tab of ['tonight', 'plan']) await expect(page.locator(`#tab-${tab} .go-legend`)).toHaveText(/Don.t bother.*Definitely go/);
   await expect(page.locator('#tab-plan .plan-day').first()).toContainText('Tonight');
   await page.locator('#tab-plan .plan-day').nth(3).click();
   await expect(page.locator('#tab-plan .plan-day').nth(3)).toHaveClass(/on/);
