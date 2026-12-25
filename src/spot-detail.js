@@ -276,12 +276,6 @@ function shareButton(onShare) {
   return b;
 }
 
-function recceButton(onRecce) {
-  const b = el('button', { type: 'button', class: 'btn recce-open', 'data-recce-open': '' }, 'Edit spot details');
-  b.addEventListener('click', onRecce);
-  return b;
-}
-
 function logButton(onLog) {
   const b = el('button', { type: 'button', class: 'btn', 'data-log-here': '' }, 'Log a walk');
   b.addEventListener('click', onLog);
@@ -467,9 +461,9 @@ export function renderSpotDetail(root, ctx) {
     gate.level === 'warn' ? gateBackup(ctx) : null));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   if (closed) parts.push(closed);
-  // Lucas's own recce notes: unconfirmed, so kept apart from the checked access data.
+  // What people using the app added: unconfirmed, so kept apart from the checked access data.
   if (ctx.recceCard) parts.push(ctx.recceCard);
-  if (ctx.onRecce) parts.push(recceButton(ctx.onRecce));
+  parts.push(...(ctx.recceActions || []));
 
   if (options.length) {
     const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });

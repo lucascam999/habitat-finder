@@ -1,14 +1,12 @@
 // Edit spot details, called recce mode until 26 Dec 2026 (Lucas, 23 Dec 2026; mockups in project files mockups/recce,
 // option A plus C's drive recording). A panel over the spot map: slide the map
 // under the crosshair or use GPS, say what it is, save. Roads are drawn point
-// by point or recorded while driving. Logic and storage are in recce-core.js.
+// by point or recorded while driving. Logic is in recce-core.js,
+// storage and sending in spot-edits.js.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { addFix } from './log-core.js';
 import { directionsUrl } from './spot-detail.js';
-import {
-  KINDS, SIGNS, issueLink, loadRecce, makeRecord, mergeRecce, newId, pathKm, pointOf,
-  recordProblems, saveRecce, threatenedNamed, tidyStore
-} from './recce-core.js';
+import { KINDS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from './recce-core.js';
 
 const DRAFT_KEY = 'hf.recceDraft.v1';
 
@@ -22,14 +20,26 @@ const button = (text, attrs, fn) => { const b = el('button', { type: 'button', .
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
 const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
+const STATE = {
+  live: 'Everyone can see it.',
+  waiting: 'Only you can see it until it has been looked over.',
+  here: 'Only you can see it. It is sent to be looked over next time you have signal.',
+  refused: 'Not passed on to everyone. Only you can see it.',
+  blocked: 'It names a threatened species, so only you can see it. Edit out the species to share it.',
+  asked: 'Waiting for you. Nobody else can see it yet.'
+};
+const PLACED = (rec) => (rec.via === 'gps' ? 'by GPS on site' : 'placed by hand on the map');
+
+/** One edit in words. Used on the spot page and in the list to check. */
+export const describe = (rec) => [el('b', {}, `${KINDS[rec.kind].label}: `), rec.name, '. ', rec.signs ? `${SIGNS[rec.signs]}. ` : '', rec.path ? `About ${pathKm(rec.path)} km. ` : ''];
+export const addedOn = (rec) => `${niceDate(rec.seenOn)}, ${PLACED(rec)}.`;
+
 /**
- * @param {object} o { live, species, onChange(spotId), canSend() -> may this phone send notes to the live app }  live: checked data/recce.json records
+ * @param {object} o { edits: createSpotEdits(), onChange(spotId), decide(fn) runs an approver's
+ *   choice and shows what went wrong }
  */
-export function createRecce({ live, species, onChange, canSend = () => true }) {
-  const store = tidyStore(live, loadRecce(localStorage));
-  saveRecce(localStorage, store);
-  const listFor = (spotId) => mergeRecce(live, store).filter((x) => x.rec.spotId === spotId);
-  const threatened = (r) => threatenedNamed(r.name, species);
+export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
+  const listFor = (spotId) => edits.forSpot(spotId);
 
   // ---- Pins and roads on the spot map ----
   let layer = null;
@@ -55,46 +65,40 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
   // ---- The warning card on the spot page ----
   function card(spotId, onEdit) {
     const items = listFor(spotId);
-    const removedLive = store.removed.length;
-    const waiting = items.filter((x) => x.state === 'phone');
-    if (!items.length && !removedLive) return null;
-    const row = ({ rec, state }) => el('li', { 'data-recce-id': rec.id, 'data-state': state },
-      el('b', {}, `${KINDS[rec.kind].label}: `), rec.name, '. ',
-      rec.signs ? `${SIGNS[rec.signs]}. ` : '', rec.path ? `About ${pathKm(rec.path)} km. ` : '',
-      el('span', { class: 'meta' }, `Added ${niceDate(rec.seenOn)}, ${rec.via === 'gps' ? 'by GPS on site' : 'placed by hand on the map'}. ${state === 'live' ? 'Saved in the app.' : 'Only on this phone so far.'}`),
+    if (!items.length) return null;
+    const tool = (label, name, fn) => button(label, { class: 'linkish', [`data-recce-${name}`]: '' }, fn);
+    const row = ({ rec, state, mine, id }) => el('li', { 'data-recce-id': rec.id, 'data-state': state },
+      ...describe(rec),
+      el('span', { class: 'meta' }, `Added ${mine ? 'by you' : 'by someone using the app'} ${addedOn(rec)} ${mine || state === 'asked' ? STATE[state] : ''}`),
       el('div', { class: 'rc-links' },
         el('a', { href: directionsUrl(pointOf(rec)), target: '_blank', rel: 'noopener' }, rec.path ? 'Directions to its start' : 'Directions'),
-        button('Edit', { class: 'linkish', 'data-recce-edit': '' }, () => onEdit(rec)),
-        button('Remove', { class: 'linkish', 'data-recce-remove': '' }, () => remove(rec, state))));
-    const box = el('div', { class: 'recce-card', role: 'note', 'data-recce': String(items.length) },
+        mine ? tool('Edit', 'edit', () => onEdit(rec)) : null,
+        mine ? tool('Remove', 'remove', () => { edits.remove(rec.id); onChange(spotId); }) : null,
+        state === 'asked' ? tool('Approve', 'approve', () => decide(() => edits.approve([id]))) : null,
+        state === 'asked' ? tool('Reject', 'reject', () => decide(() => edits.reject(id))) : null,
+        !mine && state === 'live' && edits.approving() ? tool('Take down', 'down', () => decide(() => edits.takeDown(rec.id))) : null));
+    return el('div', { class: 'recce-card', role: 'note', 'data-recce': String(items.length) },
       el('div', { class: 'rc-title' }, 'Added details, not confirmed'),
-      items.length ? el('ul', {}, ...items.map(row)) : null,
-      el('div', { class: 'meta' }, "Habitat Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores."));
-    if (canSend() && (waiting.length || removedLive)) box.append(sendRow());
-    return box;
+      el('ul', {}, ...items.map(row)),
+      el('div', { class: 'meta' }, 'Habitat Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores.'));
   }
 
-  // Everything waiting, from every spot, goes in one form.
-  function sendRow() {
-    const blocked = store.records.filter((r) => threatened(r).length);
-    const ready = store.records.filter((r) => !threatened(r).length);
-    const n = ready.length + store.removed.length;
-    const out = el('div', { class: 'rc-send' });
-    if (blocked.length) out.append(el('div', { class: 'meta', 'data-recce-blocked': '' }, `${blocked.length === 1 ? 'One note names' : `${blocked.length} notes name`} a threatened species, so ${blocked.length === 1 ? 'it stays' : 'they stay'} on this phone. Edit out the species to send ${blocked.length === 1 ? 'it' : 'them'}.`));
-    if (n) {
-      const link = issueLink(ready, store.removed);
-      out.append(
-        el('a', { class: 'btn', href: link.url, target: '_blank', rel: 'noopener', 'data-recce-send': '' }, `Send ${n - link.left} change${n - link.left === 1 ? '' : 's'} to the app`),
-        el('div', { class: 'meta' }, `Opens a filled-in GitHub form. Tap Submit there and it goes live in about 5 to 10 minutes. The form and the notes are public, so leave out animal finds.${link.left ? ` ${link.left} more will be left to send after that.` : ''}`));
+  /** Edit and Still correct, under the checked details. */
+  function actions(spot, onStart, onLogin) {
+    const { n, last, mine } = edits.correct(spot.id);
+    const said = mine === today();
+    const box = el('div', { class: 'recce-actions' },
+      edits.canEdit() ? button('Edit spot details', { class: 'btn recce-open', 'data-recce-open': '' }, onStart)
+        : button('Log in to edit spot details', { class: 'btn recce-open', 'data-recce-login': '' }, onLogin));
+    if (edits.canEdit()) {
+      const b = button(said ? 'You said still correct' : 'Still correct', { class: 'btn recce-open', 'data-recce-correct': '' }, () => { edits.confirm(spot.id, today()); onChange(spot.id); });
+      b.disabled = said;
+      box.append(b);
     }
-    return out;
-  }
-
-  function remove(rec, state) {
-    store.records = store.records.filter((r) => r.id !== rec.id);
-    if (state === 'live' || live.some((r) => r.id === rec.id)) store.removed = [...new Set([...store.removed, rec.id])];
-    saveRecce(localStorage, store);
-    onChange(rec.spotId);
+    if (!n) return [box];
+    const who = n === 1 ? (mine ? 'You said' : 'One person said') : `${n} people said`;
+    return [box, el('p', { class: 'meta recce-said', 'data-recce-said': String(n) }, `${who} the parking, gates and tracks here were right${n > 1 ? ', most recently' : ''} on ${niceDate(last)}. `,
+      mine ? button('Undo mine', { class: 'linkish', 'data-recce-uncorrect': '' }, () => { edits.unconfirm(spot.id); onChange(spot.id); }) : null)];
   }
 
   // ---- The recce panel ----
@@ -228,7 +232,7 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
       cross.hidden = rec;
       const gps = road ? null : button('Use my GPS', { class: 'btn', 'data-recce-gps': '' }, (e) => useGps(e.currentTarget));
       panel.replaceChildren(types, ...tools, name, ...(signs ? [signs] : []), msg, el('div', { class: 'rc-row' }, gps, save),
-        el('div', { class: 'meta rc-foot' }, 'Saved as not confirmed, on this phone first.'));
+        el('div', { class: 'meta rc-foot' }, 'You see it straight away. Everyone else sees it once it has been looked over, marked as not confirmed. Leave out animal finds.'));
       drawPath();
       placeCross();
     }
@@ -239,9 +243,7 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
       const rec = makeRecord({ id: edit?.id || newId(d.kind, seenOn), spotId: spot.id, kind: d.kind, name: d.name, at: atCross(), path: latLngs(), signs: d.signs, via: d.via, seenOn });
       const bad = recordProblems(rec, spot);
       if (bad.length) { fill(); say(`Not saved: this ${bad[0]}.`); return; }
-      const next = [...store.records.filter((r) => r.id !== rec.id), rec];
-      if (!saveRecce(localStorage, { ...store, records: next })) { fill(); say('Not saved: this phone is out of storage or blocks it.'); return; }
-      store.records = next;
+      if (!edits.save(rec)) { fill(); say('Not saved: this phone is out of storage or blocks it.'); return; }
       if (!edit) { try { localStorage.removeItem(DRAFT_KEY); } catch { /* nothing kept */ } }
       finish();
       // Show what was just saved, in the strip of map above the half-height sheet.
@@ -273,8 +275,8 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
     if (d.path.length && !edit) say(`Picked up your unsaved road: ${pathKm(d.path)} km.`);
   }
 
-  /** The notes on the phone changed under us (another device, same account). */
-  function reload() { Object.assign(store, tidyStore(live, loadRecce(localStorage))); }
+  /** Changes when what is shown at a spot does. */
+  const print = (spotId) => JSON.stringify([listFor(spotId), edits.correct(spotId), edits.canEdit()]);
 
-  return { reload, draw, clear() { stop?.(); clear(); }, card, start, isOpen: () => stop !== null };
+  return { print, draw, clear() { stop?.(); clear(); }, card, actions, start, isOpen: () => stop !== null };
 }

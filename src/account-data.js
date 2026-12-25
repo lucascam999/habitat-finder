@@ -6,6 +6,7 @@
 // else's sit under "hf.of.<who>|<key>", where <who> is an account id or
 // "guest" for things made with no login.
 import { ACTIVE_KEY, LOGS_KEY } from './log-core.js';
+import { mergeStores } from './recce-core.js';
 
 export const GUEST = 'guest';
 export const ACCOUNT_KEY = 'hf.backup.account.v1';
@@ -16,7 +17,7 @@ const FILTER_KEY = 'hf.mapFilter.v1';
 
 /** Belongs to the phone, whoever is logged in. Any key not listed counts as personal. */
 const PHONE = new Set(['hf.theme.v1', 'hf.home.v1', 'hf.phone.v1', 'hf-offline', 'hf-offline-mode', 'hf-offline-v1', 'hf.forecast.v2',
-  'hf.inatLocalCounts.v1', 'hf-tonight-sort', 'hf.walkMap.v1', FILTER_KEY, ACCOUNT_KEY]);
+  'hf.inatLocalCounts.v1', 'hf-tonight-sort', 'hf.walkMap.v1', 'hf.spotEdits.v1', FILTER_KEY, ACCOUNT_KEY]);
 /** Personal, but only a copy of something that is fetched again. */
 const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', STATE_KEY]);
 /** Personal settings saved online with the account, beside the walks. */
@@ -75,12 +76,11 @@ export const readProfile = (store) => Object.fromEntries(PROFILE_KEYS.map((k) =>
 export const sameProfile = (a = {}, b = {}) => PROFILE_KEYS.every((k) => (a?.[k] ?? null) === (b?.[k] ?? null));
 
 const parse = (t) => { try { return JSON.parse(t); } catch { return undefined; } };
-const byId = (a, b) => [...new Map([...b, ...a].map((x) => [x.id, x])).values()];
 /** Both sides changed: keep everything from both, the phone's where they clash. */
 function both(key, mine, theirs) {
   const [a, b] = [parse(mine), parse(theirs)];
   if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify([...new Set([...a, ...b])]);
-  if (key === 'hf.recce.v1' && a && b) return JSON.stringify({ records: byId(a.records || [], b.records || []), removed: [...new Set([...(a.removed || []), ...(b.removed || [])])] });
+  if (key === 'hf.recce.v1' && a && b) return JSON.stringify(mergeStores(a, b));
   if (a && b && typeof a === 'object' && typeof b === 'object') return JSON.stringify({ ...b, ...a });
   return mine || theirs;
 }

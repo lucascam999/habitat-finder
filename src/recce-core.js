@@ -1,19 +1,17 @@
-// Recce mode logic with no DOM, so Node tests and scripts/recce-ingest.mjs
-// share it. A recce note is something Lucas adds himself (parking, a road, a
-// gate or sign, a note). It is never checked by us, so it stays apart from the
-// checked data and never touches access rules, gate times or scores.
+// Edit spot details: the logic, with no DOM or network, so Node tests can run
+// it. (Called "recce" in the code, its first name.) An edit is something a
+// person adds to a spot: parking, a road, a gate or sign, a note, or "still
+// correct". Edits are never checked by us, so they stay apart from the checked
+// data and never touch access rules, gate times, warnings or scores.
 //
-// Notes are saved on the phone first (localStorage). "Send" opens a filled-in
-// GitHub issue: the app holds no password, and nothing is public until Lucas
-// taps Submit there. A workflow then puts it into data/recce.json.
+// Each person's edits are saved with their account and show to them at once.
+// Everyone else sees one only after Lucas approves it (his choice, 26 Dec
+// 2026). src/spot-edits.js does the sending; the rules that enforce it are in
+// scripts/backup/firestore.rules.
 
 import { kmBetween } from './data.js';
 
 export const RECCE_KEY = 'hf.recce.v1';
-export const REPO_URL = 'https://github.com/lucascam999/habitat-finder';
-export const ISSUE_PREFIX = 'Spot details:';
-// Forms opened from an app copy saved before the rename.
-export const OLD_ISSUE_PREFIX = 'Recce:';
 export const KINDS = {
   parking: { label: 'Parking', pin: 'P?', hint: 'Side of the road, room for 2 cars' },
   road: { label: 'Road', pin: '', hint: 'Sealed, good heath both sides' },
@@ -29,8 +27,6 @@ export const SIGNS = {
 /** How far from the spot a note may be, in km. Catches a map dragged far away. */
 export const MAX_KM = 15;
 const MAX_POINTS = 60;
-// GitHub refuses very long links (about 8,000 characters).
-const MAX_URL = 7500;
 
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
 export const pointOf = (rec) => (rec.path ? { lat: rec.path[0][0], lng: rec.path[0][1] } : { lat: rec.lat, lng: rec.lng });
@@ -112,15 +108,74 @@ export function threatenedNamed(text, species) {
     .map((s) => s.commonName);
 }
 
-// ---- Phone store ----------------------------------------------------------
+/** "Still correct": one per person per spot, renewed each time they say it. */
+export const CORRECT = 'correct';
+
+/**
+ * Rebuild an edit from outside, keeping only what an edit may hold. Null when
+ * it is not usable. Used before showing or approving anything someone sent.
+ */
+export function cleanEdit(raw, id, spots) {
+  const spot = spots.get(raw?.spotId);
+  if (!spot || !/^[a-z0-9-]{1,80}$/.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(raw.seenOn || '')) return null;
+  if (raw.kind === CORRECT) return { id, spotId: spot.id, kind: CORRECT, seenOn: raw.seenOn };
+  if (!Object.hasOwn(KINDS, raw.kind) || typeof raw.name !== 'string') return null;
+  const num = (x) => typeof x === 'number' && Number.isFinite(x);
+  const road = raw.kind === 'road';
+  if (road ? !(Array.isArray(raw.path) && raw.path.length >= 2 && raw.path.length <= 500 && raw.path.every((p) => Array.isArray(p) && num(p[0]) && num(p[1]))) : !(num(raw.lat) && num(raw.lng))) return null;
+  const rec = makeRecord({ id, spotId: spot.id, kind: raw.kind, name: raw.name, at: raw, path: raw.path, signs: Object.hasOwn(SIGNS, raw.signs) ? raw.signs : undefined, via: raw.via, seenOn: raw.seenOn });
+  return recordProblems(rec, spot).length ? null : rec;
+}
+
+export const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
+
+// ---- What everyone sees ---------------------------------------------------
+// One small online record, so opening the app costs one read:
+// { edits: [edit], correct: { spotId: { editId: date } } }
+
+export function readShared(text, spots) {
+  let d;
+  try { d = JSON.parse(text); } catch { d = null; }
+  const edits = (Array.isArray(d?.edits) ? d.edits : []).map((r) => cleanEdit(r, r?.id || '', spots)).filter((r) => r && r.kind !== CORRECT);
+  const correct = {};
+  for (const [spotId, by] of Object.entries(d?.correct || {})) {
+    const good = Object.entries(by || {}).filter(([, on]) => /^\d{4}-\d{2}-\d{2}$/.test(on));
+    if (good.length) correct[spotId] = Object.fromEntries(good);
+  }
+  return { edits, correct };
+}
+
+/** Approve and take down: a new shared record. The same id replaces. */
+export function applyShared(shared, { add = [], remove = [] }) {
+  const gone = new Set([...remove, ...add.map((r) => r.id)]);
+  const correct = Object.fromEntries(Object.entries(shared.correct).map(([s, by]) => [s, Object.fromEntries(Object.entries(by).filter(([id]) => !gone.has(id)))]));
+  for (const r of add) if (r.kind === CORRECT) correct[r.spotId] = { ...correct[r.spotId], [r.id]: r.seenOn };
+  return {
+    edits: [...shared.edits.filter((r) => !gone.has(r.id)), ...add.filter((r) => r.kind !== CORRECT)],
+    correct: Object.fromEntries(Object.entries(correct).filter(([, by]) => Object.keys(by).length))
+  };
+}
+export const sharedHas = (shared, rec) => (rec.kind === CORRECT ? shared.correct[rec.spotId]?.[rec.id] === rec.seenOn : shared.edits.some((r) => same(r, rec)));
+export const sharedHasId = (shared, id) => shared.edits.some((r) => r.id === id) || Object.values(shared.correct).some((by) => id in by);
+
+/** "Still correct" count for a spot, with this person's own on top. */
+export function correctFor(shared, records, spotId) {
+  const by = { ...shared.correct[spotId] };
+  const mine = records.find((r) => r.kind === CORRECT && r.spotId === spotId) || null;
+  if (mine) by[mine.id] = mine.seenOn;
+  const dates = Object.values(by).sort();
+  return { n: dates.length, last: dates.at(-1) || null, mine: mine?.seenOn || null };
+}
+
+// ---- This person's own edits ----------------------------------------------
+// records: theirs. removed: ids to take back online. sent: what was last sent
+// for approval, by id. refused: ids Lucas did not approve or took down.
 
 export function loadRecce(storage) {
-  try {
-    const s = JSON.parse(storage.getItem(RECCE_KEY));
-    return { records: Array.isArray(s?.records) ? s.records : [], removed: Array.isArray(s?.removed) ? s.removed : [] };
-  } catch {
-    return { records: [], removed: [] };
-  }
+  let s;
+  try { s = JSON.parse(storage.getItem(RECCE_KEY)); } catch { s = null; }
+  const list = (x) => (Array.isArray(x) ? x : []);
+  return { records: list(s?.records), removed: list(s?.removed), sent: s?.sent && typeof s.sent === 'object' ? s.sent : {}, refused: list(s?.refused) };
 }
 
 /** Returns false when the phone would not save it. */
@@ -128,62 +183,9 @@ export function saveRecce(storage, store) {
   try { storage.setItem(RECCE_KEY, JSON.stringify(store)); return true; } catch { return false; }
 }
 
-const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-
-/**
- * What to show: live notes with this phone's changes on top. Each comes back
- * as { rec, state } where state is 'live' or 'phone' (not live yet).
- */
-export function mergeRecce(live, store) {
-  const phone = new Map(store.records.map((r) => [r.id, r]));
-  const removed = new Set(store.removed);
-  const out = [];
-  for (const rec of live) {
-    if (removed.has(rec.id)) continue;
-    const mine = phone.get(rec.id);
-    phone.delete(rec.id);
-    out.push(mine && !same(mine, rec) ? { rec: mine, state: 'phone' } : { rec, state: 'live' });
-  }
-  for (const rec of phone.values()) out.push({ rec, state: 'phone' });
-  return out;
-}
-
-/** Drop phone copies that are now live, and removals that have gone through. */
-export function tidyStore(live, store) {
-  const byId = new Map(live.map((r) => [r.id, r]));
-  return {
-    records: store.records.filter((r) => !(byId.has(r.id) && same(byId.get(r.id), r))),
-    removed: store.removed.filter((id) => byId.has(id))
-  };
-}
-
-// ---- Sending --------------------------------------------------------------
-
-/** The GitHub form link. Takes as many changes as fit; the rest go next time. */
-export function issueLink(records, removed = []) {
-  let add = [...records];
-  const build = () => {
-    const n = add.length + removed.length;
-    const body = `Spot details from the Habitat Finder app. Tap Submit to send them. Anyone can see this page.\n\n\`\`\`json\n${JSON.stringify({ add, remove: removed })}\n\`\`\`\n`;
-    return `${REPO_URL}/issues/new?${new URLSearchParams({ title: `${ISSUE_PREFIX} ${n} change${n === 1 ? '' : 's'}`, body })}`;
-  };
-  let url = build();
-  while (url.length > MAX_URL && add.length > 1) { add = add.slice(0, -1); url = build(); }
-  return { url, sent: add.map((r) => r.id), left: records.length - add.length };
-}
-
-/** Read the changes back out of an issue body. Throws on anything unexpected. */
-export function parseIssue(body) {
-  const m = /```json\s*([\s\S]*?)```/.exec(body || '');
-  if (!m) throw new Error('no spot details found in the form');
-  const d = JSON.parse(m[1]);
-  if (!Array.isArray(d?.add) || !Array.isArray(d?.remove)) throw new Error('the spot details have the wrong shape');
-  if (!d.remove.every((x) => typeof x === 'string')) throw new Error('the spot details have the wrong shape');
-  return { add: d.add, remove: d.remove };
-}
-
-/** Apply changes to the live list: same id replaces, removed ids go. */
-export function applyChanges(live, { add, remove }) {
-  const gone = new Set([...remove, ...add.map((r) => r.id)]);
-  return [...live.filter((r) => !gone.has(r.id)), ...add];
+/** Two phones changed them at once: keep everything, the first one's where they clash. */
+export function mergeStores(a, b) {
+  const removed = [...new Set([...(a.removed || []), ...(b.removed || [])])];
+  const records = [...new Map([...(b.records || []), ...(a.records || [])].map((x) => [x.id, x])).values()].filter((r) => !removed.includes(r.id));
+  return { records, removed, sent: { ...b.sent, ...a.sent }, refused: [...new Set([...(a.refused || []), ...(b.refused || [])])] };
 }

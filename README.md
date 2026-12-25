@@ -34,7 +34,7 @@ After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <s
 
 ## Edit spot details
 
-Called "recce" in the code. Parking, roads, gates and notes Lucas adds from the app (`src/recce-ui.js`) are saved on his phone, then sent as a GitHub issue. `.github/workflows/recce.yml` checks issues by the repository owner and writes them to `data/recce.json`. They are never confirmed: they show apart from checked data and change no access rule, gate time or score.
+Called "recce" in the code. People add parking, roads, gates, notes and "still correct" from the app (`src/recce-ui.js`). Edits save with their account and show to them at once. `src/spot-edits.js` sends each one to `/edits` in the database; Lucas approves or rejects it on Me, and approved ones go into one public record, `/public/spotEdits`, that every phone reads. They are never confirmed: they show apart from checked data and change no access rule, gate time, warning or score. The database rules hold a placeholder for the approver, so copy them with Me > Backup options > Copy database rules, never from the file.
 
 ## Running it
 
@@ -52,7 +52,7 @@ Every push and pull request runs the full suite on GitHub Actions. A push to `ma
 
 - Looking around needs no account. Recording walks does. Private Firebase database (Firestore, Sydney); `src/backup-config.js` names the project, and while it is empty accounts are hidden and walks stay on the phone.
 - `src/account-data.js` says what on a phone belongs to a person and moves it aside or clears it. `clearPersonal()` is the one place that clears an account off a phone. A new storage key counts as personal and not backed up until it is listed there, so log out keeps it rather than dropping it.
-- `src/backup-core.js` decides what syncs, `src/backup.js` does it, `scripts/backup/firestore.rules` is the access control (paste into the Firebase console after any change). Targets, saved spots, the iNaturalist username and recce notes are one record, `versions/profile`.
+- `src/backup-core.js` decides what syncs, `src/backup.js` does it, `scripts/backup/firestore.rules` is the access control (after any change, Lucas copies it from Me > Backup options and pastes it into the Firebase console). Targets, saved spots, the iNaturalist username and recce notes are one record, `versions/profile`.
 - `scripts/backup/read.mjs` lets a Claude session read the walks with a read-only key in `HF_BACKUP_READER`. Never run it in GitHub Actions or save its output in this public repo.
 - `tests/fake-firebase.js` stands in for Firebase in `npm test`. `tests/emulator/run.sh` tests the sync and the real rules against Google's local emulator (not part of `npm test`).
 - `src/home.js` tells a new phone from one already in use, `src/welcome.js` asks where trips start, `src/help.js` is the question mark page.
