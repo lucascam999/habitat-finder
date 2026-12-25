@@ -1,9 +1,13 @@
 """Find possible walks and road cruises anywhere in NSW, with no AI.
 
-Usage: python3 -I scripts/areas/find.py <lat> <lng> <radiusKm> <habitatDir> <out.json> [--cache <dir>]
+Usage: python3 -I scripts/areas/find.py [--cache <dir>] [--shortlist] -- <lat> <lng> <radiusKm> <habitatDir> <out.json>
 
 <habitatDir> holds habitat zone tiles (zones/x_y.json), from the habitat-data
 release or `scripts/habitat/region.py build`. Needs pyarrow, shapely, numpy.
+
+--shortlist keeps walks a person can settle: council land zoned C1 or C2,
+nature reserves, and starts on roads with no mapped parking. Each one carries a
+flag saying what to check.
 
 Every result is UNCHECKED: maps say it can be done, nobody has looked at it.
 The output never goes into data/spots.json by itself. Method, limits and what
@@ -47,7 +51,7 @@ LAYERS = {
     'enclosed': (f'{ENV}/ePlanning/Planning_Portal_Crown_Land/MapServer/315', '1=1', 'OBJECTID'),
     'licence': (f'{ENV}/ePlanning/Planning_Portal_Crown_Land/MapServer/314', '1=1', 'OBJECTID'),
     'lease': (f'{ENV}/ePlanning/Planning_Portal_Crown_Land/MapServer/313', '1=1', 'purpose'),
-    'zoning': (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE='RE1'", 'SYM_CODE'),
+    'zoning': (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE IN ('RE1','C1','C2')", 'SYM_CODE'),
     'corridor': (f'{SPATIAL}/NSW_Land_Parcel_Property_Theme/MapServer/5', '1=1', 'roadnamelabel'),
     'cultural': (f'{ENV}/ePlanning/Planning_Portal_Principal_Planning/MapServer/16', "LAY_CLASS LIKE '%Aboriginal%'", 'H_NAME'),
     # WaterNSW Special and Controlled Areas, Schedule 1: entry is an offence (Water NSW Regulation 2020).
@@ -153,7 +157,8 @@ def no_foot(restrictions):
 
 
 class Area:
-    def __init__(self, lat, lng, km, habitat, cache):
+    def __init__(self, lat, lng, km, habitat, cache, shortlist=False):
+        self.shortlist = shortlist
         self.lat, self.lng, self.km = lat, lng, km
         # feasibility/check.py measures in metres around one latitude: point it at this one.
         self.K = np.array([111320 * math.cos(math.radians(lat)), 110574])
@@ -170,7 +175,7 @@ class Area:
         t = time.time()
         geo = lambda fs: [shapely.make_valid(self.m(shape(f['geometry']))) for f in fs]
         self.parks = [(g, f['properties']) for g, f in zip(geo(got['npws']), got['npws'])]
-        closed_type = re.compile(CFG['skipParkTypes'], re.I)
+        closed_type = re.compile(CFG['skipParkTypesShortlist' if shortlist else 'skipParkTypes'], re.I)
         closed_name = re.compile('|'.join(CFG['noEntryParks']), re.I)
         self.parks = [(g, p, not (closed_type.search(p.get('TYPE') or '') or closed_name.search(p.get('NAME') or '') or 'Third Party' in (p.get('TENURETYPE') or ''))) for g, p in self.parks]
         # Crown land is public unless it is let to someone or set aside for a use that is not open bush.
@@ -179,10 +184,14 @@ class Area:
         let = shapely.union_all(geo(got['lease']) + geo(got['enclosed']) + geo(got['licence']) + not_open)
         crown = shapely.union_all(geo(got['crown']) + geo(got['reserve'])).difference(let)
         self.forests = [(g, f['properties']) for g, f in zip(geo(got['forest']), got['forest'])]
-        polys = [g for g, _, ok in self.parks if ok] + [g for g, _ in self.forests] + [crown] + geo(got['zoning'])
+        polys = [g for g, _, ok in self.parks if ok] + [g for g, _ in self.forests] + [crown] + geo([f for f in got['zoning'] if f['properties']['SYM_CODE'] == 'RE1'])
         shut = [g for g, _, ok in self.parks if not ok] + geo(got['cultural']) + geo(got['catchment']) + [self.m(wkb.loads(r['geometry'])) for r in osm['military']]
         # 6 m of give at the edge: track lines and land boundaries are both a few metres out.
         self.public = shapely.union_all(polys).buffer(6)
+        # Conservation zoning is mostly council bushland, but the zone alone does not prove who owns it.
+        self.proven = self.public
+        if shortlist:
+            self.public = shapely.union_all([self.public] + geo([f for f in got['zoning'] if f['properties']['SYM_CODE'] != 'RE1']))
         self.road = shapely.union_all(geo(got['corridor'])).buffer(3)
         self.shut = shapely.union_all(shut) if shut else shapely.Polygon()
         self.cliffs = [g for g in geo(got['cliff']) + [self.m(wkb.loads(r['geometry'])) for r in osm['cliff']] if g.geom_type in ('LineString', 'MultiLineString', 'Polygon', 'MultiPolygon')]
@@ -249,10 +258,11 @@ class Area:
         a, b, owner = map(np.array, (a, b, owner))
         mid = (self.xy[a] + self.xy[b]) / 2
         pts = shapely.points(mid)
-        for g in (self.public, self.road, self.shut):
+        for g in (self.public, self.proven, self.road, self.shut):
             shapely.prepare(g)
         pub, corr, shut = (shapely.contains_xy(g, mid[:, 0], mid[:, 1]) for g in (self.public, self.road, self.shut))
         ways = self.map.ways
+        proven = shapely.contains_xy(self.proven, mid[:, 0], mid[:, 1]) | corr
         foot = np.array([(ways[i]['class'] in feas.FOOT or ways[i]['noCars']) and ways[i]['sub'] not in ('sidewalk', 'crosswalk') and not ways[i]['noFoot'] for i in owner])
         car = np.array([ways[i]['class'] not in feas.FOOT and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner])
         minor = np.array([ways[i]['class'] in ('service', 'unknown') for i in owner])
@@ -277,7 +287,7 @@ class Area:
         for k in idx:
             w = ways[owner[k]]
             self.edges[k] = {'len': float(length[k]), 'zone': zone[k], 'cliff': bool(near_cliff[k]), 'gov': bool(gov[k]), 'creek': bool(creek[k]),
-                             'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k])}
+                             'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k])}
             self.adj[a[k]].append((b[k], k)); self.adj[b[k]].append((a[k], k))
         # Roads a car can reach from the main network without passing a gate.
         # A gate tagged open to everyone does not stop a car; any other gate might be locked at night.
@@ -303,7 +313,7 @@ class Area:
         for n in seen & set(self.adj):
             roads = [ways[owner[k]] for _, k in drive[n]]
             lot = [i for i in self.lot_tree.query(Point(self.xy[n]), predicate='dwithin', distance=L['lotM'])] if lots else []
-            if any(r['class'] in ('trunk', 'primary', 'secondary') or r['speed'] >= 80 for r in roads) and not lot:
+            if any(r['class'] in ('trunk', 'primary', 'secondary') or (r['speed'] >= 80 and not self.shortlist) for r in roads) and not lot:
                 self.why['trail starts on a main road with no mapped car park'] += 1
                 continue
             road = next((r['name'] for r in roads if r['name']), '')
@@ -436,6 +446,7 @@ class Area:
             'habitatMix': mix, 'habitatScore': round(score, 1), 'habitats': len([z for z in zones if z != 'none' and zones[z] / total > 0.05]),
             'creekPct': round(100 * share(lambda e: e['creek'])), 'land': land,
             'twoMapsPct': round(100 * gov), 'namedPct': round(100 * named[0] / total), 'nearCliffM': round(sum(e['len'] for e in es if e['cliff'])),
+            'unprovenLandM': round(sum(e['len'] for e in es if not e['proven'])), 'fastRoad': any(self.map.is_busy(self.map.ways[i]) for _, i in self.map.near(Point(info['pin']), 15)),
             'feasibility': {k: o[k] for k in ('trackM', 'streetM', 'busyM', 'unmappedM', 'parkingToStartM', 'endToBusyRoadM')},
             'path': path}, None
 
@@ -537,12 +548,12 @@ class Area:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('lat', type=float); ap.add_argument('lng', type=float); ap.add_argument('km', type=float)
-    ap.add_argument('habitat'); ap.add_argument('out'); ap.add_argument('--cache')
+    ap.add_argument('habitat'); ap.add_argument('out'); ap.add_argument('--cache'); ap.add_argument('--shortlist', action='store_true')
     a = ap.parse_args()
     cache = Path(a.cache) if a.cache else None
     if cache: cache.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    area = Area(a.lat, a.lng, a.km, a.habitat, cache)
+    area = Area(a.lat, a.lng, a.km, a.habitat, cache, a.shortlist)
     t = time.time()
     found = area.steepness(area.walks())
     area.took['walks'] = round(time.time() - t)

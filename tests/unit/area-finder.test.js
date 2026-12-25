@@ -20,3 +20,8 @@ test('names that mean danger, no entry or a cultural site are refused', () => {
   for (const n of ['Hat Hill Canyon Entry Track', 'Red Hands Cave Track', 'Lambs Hill Exit Track', 'Private Road']) assert.match(n, re);
   for (const n of ['Boronia Point Trail', 'Waterfall Track']) assert.doesNotMatch(n, re);
 });
+
+test('the shortlist still refuses Aboriginal areas and historic sites, and only relaxes nature reserves', () => {
+  const strict = cfg.skipParkTypes.split('|');
+  assert.deepEqual(strict.filter((t) => !cfg.skipParkTypesShortlist.split('|').includes(t)), ['nature reserve']);
+});
