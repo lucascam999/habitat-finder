@@ -59,17 +59,17 @@ export function peopleCard(sharing, getLog) {
   async function send() {
     const url = joinUrl(location.origin + location.pathname, await sharing.newLink(getLog()));
     link = url;
-    if (navigator.share) { try { await navigator.share({ title: 'Habitat Finder', text: 'Join our walk on Habitat Finder', url }); return 'Link made.'; } catch { /* closed the share sheet: the link shows below */ } }
+    if (navigator.share) { try { await navigator.share({ title: 'Habitat Finder', text: 'Join our walk on Habitat Finder', url }); return ''; } catch { /* closed the share sheet: the link shows below */ } }
     return '';
   }
   function row(p) {
     const on = p.state !== 'off';
     const sub = p.state === 'joined' ? 'On this walk' : p.state === 'asked' ? 'Asked, not joined yet' : p.together ? `${plural(p.together, 'walk')} together` : 'Tap to add';
     const b = act.button('', () => {
-      if (!on) { named(() => act.run(() => sharing.ask(getLog(), p), `${p.name} will be asked next time they open the app.`)); return; }
+      if (!on) { named(() => act.run(() => sharing.ask(getLog(), p), '')); return; }
       if (confirm !== p.uid) { confirm = p.uid; draw(); return; }
       confirm = '';
-      act.run(() => sharing.remove(getLog(), p), `${p.name} is off this walk. It goes from their log when their app next syncs.`);
+      act.run(() => sharing.remove(getLog(), p), `${p.name} is off this walk.`);
     }, 'sh-row', { 'data-person': p.name, 'aria-pressed': String(on) });
     b.append(avatar(p.name), el('span', { class: 'sh-who' }, el('b', {}, p.name), el('span', { class: 'meta' }, confirm === p.uid ? 'Tap again to take them off' : sub)), el('span', { class: 'sh-tick', 'aria-hidden': 'true' }, on ? '\u2713' : ''));
     return b;
@@ -83,8 +83,7 @@ export function peopleCard(sharing, getLog) {
       naming ? nameForm(sharing, 'What should they see as your name?', 'Next', () => { const fn = naming; naming = null; draw(); fn(); })
         : act.button('+ Someone new', () => named(() => act.run(send)), 'btn', { 'data-share-new': '' }),
       url,
-      links ? el('p', { class: 'meta' }, `${links === 1 ? 'A link has' : `${links} links have`} not been used yet. Each works for one person, for ${LINK_DAYS} days. `, act.button('Cancel', () => act.run(() => sharing.cancelLinks(getLog()), 'Cancelled.'), 'linkish')) : null,
-      el('p', { class: 'meta' }, people.length ? 'They see the route, finds and photos. Your notes stay private.' : 'New people join by link once. After that you just tap their name. They see the route, finds and photos, not your notes.'),
+      links ? el('p', { class: 'meta' }, `${links === 1 ? 'Link' : `${links} links`} not used yet. Works once, for ${LINK_DAYS} days. `, act.button('Cancel', () => act.run(() => sharing.cancelLinks(getLog()), 'Cancelled.'), 'linkish')) : null,
       el('p', { class: 'meta', role: 'status' }, act.busy ? 'Working...' : act.note)].filter(Boolean));
   }
   draw();
@@ -102,7 +101,7 @@ export function joinedCard(sharing, getJoined, onLeft) {
     if (!joined) return;
     const others = joined.people.filter((n) => n !== sharing.name());
     box.replaceChildren(el('div', { class: 'label' }, 'On this walk'),
-      el('p', {}, `${joined.by}\u2019s walk, with ${names(['you', ...others])}. Only ${joined.by} can change it.`),
+      el('p', {}, `${joined.by}\u2019s walk, with ${names(['you', ...others])}.`),
       act.button(sure ? 'Tap again to leave' : 'Leave this walk', () => {
         if (!sure) { sure = true; draw(); return; }
         act.run(async () => { await sharing.leave(joined.sid); onLeft(); });
@@ -121,9 +120,10 @@ export function shareCard(sharing, backup) {
   let naming = null;
   let failed = '';
   let offline = false;
+  let refused = null; // someone he just said no to
   const act = doer(() => draw());
   const named = (fn) => { if (sharing.name()) fn(); else { naming = fn; draw(); } };
-  const terms = (n) => el('p', { class: 'meta' }, `The route, finds and photos show in your log, and the species count on your life list. ${n} and others on the walk see your name, nothing else of yours.`);
+  const terms = () => el('p', { class: 'meta' }, `It goes in your log. Others on the walk see your name.`);
 
   async function look(code) {
     looked = code;
@@ -149,7 +149,7 @@ export function shareCard(sharing, backup) {
         if (looked !== code) look(code);
       } else {
         const v = invite;
-        card('Join a walk', el('div', { class: 'sh-head' }, avatar(v.ownerName), el('b', {}, `${v.ownerName} added you to a walk`)), about(v), terms(v.ownerName),
+        card('Join a walk', el('div', { class: 'sh-head' }, avatar(v.ownerName), el('b', {}, `${v.ownerName} added you to a walk`)), about(v), terms(),
           naming ? nameForm(sharing, 'What should they see as your name?', 'Join', () => { const fn = naming; naming = null; fn(); })
             : el('div', { class: 'me-row' }, act.button('Join this walk', () => named(() => act.run(async () => { await sharing.joinLink(v); done(); }, 'Joined. It is in your Log.')), 'btn pri'), act.button('No thanks', () => { done(); draw(); })));
       }
@@ -157,10 +157,10 @@ export function shareCard(sharing, backup) {
     if (on) {
       for (const a of sharing.asks()) {
         card('Were you on this walk?', el('div', { class: 'sh-head' }, avatar(a.fromName), el('span', {}, el('b', {}, 'Were you on this walk?'), el('div', { class: 'meta' }, `${a.fromName} says you were there`))), about(a),
-          el('div', { class: 'me-row' }, act.button('Yes, add it', () => act.run(() => sharing.accept(a).then(() => {}), 'Added to your Log.'), 'btn pri'), act.button('No', () => act.run(() => sharing.decline(a)))),
-          act.button(`Don\u2019t let ${a.fromName} ask again`, () => act.run(() => sharing.decline(a, { stop: true })), 'linkish'));
+          el('div', { class: 'me-row' }, act.button('Yes, add it', () => act.run(() => sharing.accept(a).then(() => {}), 'Added to your Log.'), 'btn pri'), act.button('No', () => act.run(async () => { await sharing.decline(a); refused = a; }))));
       }
     }
+    if (refused && on) cards.push(act.button(`Don\u2019t let ${refused.fromName} ask again`, () => act.run(async () => { await sharing.decline(refused, { stop: true }); refused = null; }), 'linkish', { 'data-share-stop': '' }));
     const status = act.busy ? 'Working...' : act.note;
     if (status) cards.push(el('p', { class: 'meta sh-status', role: 'status' }, status));
     if (naming && node.querySelector('[data-share-name]') && node.contains(document.activeElement)) return; // still typing

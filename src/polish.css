@@ -168,6 +168,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .sh-walk { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); overflow-wrap: anywhere; }
 .sh-card { border-color: var(--accent); margin-bottom: 10px; }
 .sh-status { margin: 0 4px 10px; }
+[data-share-stop] { display: block; min-height: 40px; margin: 0 4px 10px; color: var(--muted); text-decoration: underline; }
 .lg-joined { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
 .lg-joined .chip { background: var(--accent-soft); color: var(--on-accent-soft); padding: 2px 9px; }
 [data-tab="me"] { position: relative; }

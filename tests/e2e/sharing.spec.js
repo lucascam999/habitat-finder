@@ -83,7 +83,7 @@ test('two phones: link once, then tap the name, then leave and be removed', asyn
   await expect(card.getByRole('button', { name: /Edit|Delete/ })).toHaveCount(0);
   await expect(sam.locator('#tab-log')).not.toContainText('only for me');
   await card.locator('[data-review]').click();
-  await expect(sam.locator('[data-rv="people"]')).toContainText('Only Alex can change it');
+  await expect(sam.locator('[data-rv="people"]')).toContainText('Alex\u2019s walk, with you');
   await expect(sam.locator('[data-rv-draw], [data-rv-edit], .rv-taps, [data-rv="next"] textarea')).toHaveCount(0);
   await expect(sam.locator('[data-rv="map"] .leaflet-overlay-pane path').first()).toBeAttached();
   await show(sam.locator('[data-rv="people"]'));
