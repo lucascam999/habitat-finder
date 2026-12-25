@@ -32,9 +32,9 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 
 After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <spotId>`. Fix what it finds. Only add a `reviewed` reason to `data/feasibility.json` when a source or an aerial photo settles it, and take the spot out if nothing does.
 
-## Recce notes
+## Edit spot details
 
-Parking, roads, gates and notes Lucas adds from the app (`src/recce-ui.js`) are saved on his phone, then sent as a GitHub issue. `.github/workflows/recce.yml` checks issues by the repository owner and writes them to `data/recce.json`. They are never confirmed: they show apart from checked data and change no access rule, gate time or score.
+Called "recce" in the code. Parking, roads, gates and notes Lucas adds from the app (`src/recce-ui.js`) are saved on his phone, then sent as a GitHub issue. `.github/workflows/recce.yml` checks issues by the repository owner and writes them to `data/recce.json`. They are never confirmed: they show apart from checked data and change no access rule, gate time or score.
 
 ## Running it
 

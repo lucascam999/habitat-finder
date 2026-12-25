@@ -11,7 +11,9 @@ import { kmBetween } from './data.js';
 
 export const RECCE_KEY = 'hf.recce.v1';
 export const REPO_URL = 'https://github.com/lucascam999/habitat-finder';
-export const ISSUE_PREFIX = 'Recce:';
+export const ISSUE_PREFIX = 'Spot details:';
+// Forms opened from an app copy saved before the rename.
+export const OLD_ISSUE_PREFIX = 'Recce:';
 export const KINDS = {
   parking: { label: 'Parking', pin: 'P?', hint: 'Side of the road, room for 2 cars' },
   road: { label: 'Road', pin: '', hint: 'Sealed, good heath both sides' },
@@ -162,7 +164,7 @@ export function issueLink(records, removed = []) {
   let add = [...records];
   const build = () => {
     const n = add.length + removed.length;
-    const body = `Recce notes from the Habitat Finder app. Tap Submit to send them. Anyone can see this page.\n\n\`\`\`json\n${JSON.stringify({ add, remove: removed })}\n\`\`\`\n`;
+    const body = `Spot details from the Habitat Finder app. Tap Submit to send them. Anyone can see this page.\n\n\`\`\`json\n${JSON.stringify({ add, remove: removed })}\n\`\`\`\n`;
     return `${REPO_URL}/issues/new?${new URLSearchParams({ title: `${ISSUE_PREFIX} ${n} change${n === 1 ? '' : 's'}`, body })}`;
   };
   let url = build();
@@ -173,10 +175,10 @@ export function issueLink(records, removed = []) {
 /** Read the changes back out of an issue body. Throws on anything unexpected. */
 export function parseIssue(body) {
   const m = /```json\s*([\s\S]*?)```/.exec(body || '');
-  if (!m) throw new Error('no recce data found in the form');
+  if (!m) throw new Error('no spot details found in the form');
   const d = JSON.parse(m[1]);
-  if (!Array.isArray(d?.add) || !Array.isArray(d?.remove)) throw new Error('recce data has the wrong shape');
-  if (!d.remove.every((x) => typeof x === 'string')) throw new Error('recce data has the wrong shape');
+  if (!Array.isArray(d?.add) || !Array.isArray(d?.remove)) throw new Error('the spot details have the wrong shape');
+  if (!d.remove.every((x) => typeof x === 'string')) throw new Error('the spot details have the wrong shape');
   return { add: d.add, remove: d.remove };
 }
 

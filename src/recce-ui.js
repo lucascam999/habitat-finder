@@ -1,4 +1,4 @@
-// Recce mode (Lucas, 23 Dec 2026; mockups in project files mockups/recce,
+// Edit spot details, called recce mode until 26 Dec 2026 (Lucas, 23 Dec 2026; mockups in project files mockups/recce,
 // option A plus C's drive recording). A panel over the spot map: slide the map
 // under the crosshair or use GPS, say what it is, save. Roads are drawn point
 // by point or recorded while driving. Logic and storage are in recce-core.js.
@@ -39,7 +39,7 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
     const renderer = L.svg({ padding: 0.5 });
     for (const { rec } of listFor(spotId)) {
       if (rec.id === skipId) continue;
-      const title = `${rec.name} (added on a recce, not confirmed)`;
+      const title = `${rec.name} (added by hand, not confirmed)`;
       if (rec.path) {
         L.polyline(rec.path, { renderer, color: 'var(--recce)', weight: 5, dashArray: '2 9', lineCap: 'round', className: 'hf-recce-road' }).bindTooltip(title).addTo(layer);
       } else {
@@ -67,7 +67,7 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
         button('Edit', { class: 'linkish', 'data-recce-edit': '' }, () => onEdit(rec)),
         button('Remove', { class: 'linkish', 'data-recce-remove': '' }, () => remove(rec, state))));
     const box = el('div', { class: 'recce-card', role: 'note', 'data-recce': String(items.length) },
-      el('div', { class: 'rc-title' }, 'Added on a recce, not confirmed'),
+      el('div', { class: 'rc-title' }, 'Added details, not confirmed'),
       items.length ? el('ul', {}, ...items.map(row)) : null,
       el('div', { class: 'meta' }, "Habitat Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores."));
     if (canSend() && (waiting.length || removedLive)) box.append(sendRow());
@@ -119,9 +119,9 @@ export function createRecce({ live, species, onChange, canSend = () => true }) {
     const cross = el('div', { class: 'recce-cross', 'aria-hidden': 'true' });
     const msg = el('div', { class: 'meta rc-msg', role: 'status' });
     const say = (t) => { msg.textContent = t; };
-    const top = el('div', { class: 'recce-top' }, el('div', {}, el('b', {}, edit ? 'Edit recce note' : 'Recce'), el('small', {}, spot.name)),
+    const top = el('div', { class: 'recce-top' }, el('div', {}, el('b', {}, edit ? 'Change this detail' : 'Edit spot details'), el('small', {}, spot.name)),
       button('Close', { class: 'linkish', 'data-recce-close': '' }, () => finish()));
-    const panel = el('section', { class: 'recce-panel', 'aria-label': 'Recce mode' });
+    const panel = el('section', { class: 'recce-panel', 'aria-label': 'Edit spot details' });
     document.body.append(cross, top, panel);
 
     // The crosshair sits in the middle of the map left showing above the panel.
