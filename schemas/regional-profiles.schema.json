@@ -1,0 +1,59 @@
+{
+  "$id": "regional-profiles",
+  "title": "Regional profiles",
+  "description": "One record per region, so scores are fair in any climate. The reference region (Sydney) is where data/activity-profiles.json and the temperature curves in data/scoring-model.json were fitted. Every other region carries its own share of herp records and best months per species, and its climate, from which the scorer shifts the cool side of each temperature curve. Built by scripts/fit-regions.mjs; add a region by adding its id, label, centre and radius and running the script.",
+  "file": { "key": "regions" },
+  "$defs": {
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "months": { "type": "array", "minItems": 12, "maxItems": 12, "items": { "type": "number", "minimum": -30, "maximum": 45 } },
+    "point": {
+      "type": "object",
+      "required": ["lat", "lng"],
+      "additionalProperties": false,
+      "properties": { "lat": { "type": "number", "minimum": -90, "maximum": 90 }, "lng": { "type": "number", "minimum": -180, "maximum": 180 } }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "label", "centre", "radiusKm", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1 },
+        "reference": { "description": "True for the region the base profiles and curves were fitted in.", "type": "boolean" },
+        "centre": { "$ref": "#/$defs/point" },
+        "radiusKm": { "type": "number", "minimum": 1, "maximum": 500 },
+        "climatePoint": { "description": "Where the climate is taken, if not the centre (the reference uses the point its weather curves were fitted at).", "$ref": "#/$defs/point" },
+        "climate": {
+          "type": "object",
+          "required": ["evening", "dailyMin", "elevationM", "point", "years"],
+          "additionalProperties": false,
+          "properties": {
+            "evening": { "description": "Mean temperature 8 to 11pm, Jan to Dec, C.", "$ref": "#/$defs/months" },
+            "dailyMin": { "description": "Mean daily minimum, Jan to Dec, C.", "$ref": "#/$defs/months" },
+            "elevationM": { "type": "number" },
+            "point": { "$ref": "#/$defs/point" },
+            "years": { "type": "string" }
+          }
+        },
+        "herpRecords": { "type": "integer", "minimum": 0 },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "records", "share"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "records": { "type": "integer", "minimum": 0 },
+              "share": { "description": "Share of the region's herp records, shrunk toward the Sydney share.", "$ref": "#/$defs/unit" },
+              "season": { "description": "Jan to Dec, 1 = best month in this region, shrunk toward the Sydney season.", "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
+              "seasonWeight": { "$ref": "#/$defs/unit" }
+            }
+          }
+        },
+        "updated": { "type": "string", "format": "date" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+      }
+    }
+  }
+}

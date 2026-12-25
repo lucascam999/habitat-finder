@@ -292,7 +292,7 @@ class Area:
             self.adj[a[k]].append((b[k], k)); self.adj[b[k]].append((a[k], k))
         # Roads a car can reach from the main network without passing a gate.
         # A gate tagged open to everyone does not stop a car; any other gate might be locked at night.
-        gates = self.gates = [t['shape'] for t in self.map.things if 'gate' in t['class'] and t['tags'].get('access') not in ('yes', 'permissive', 'public')]
+        gates = self.gates = [t['shape'] for t in self.map.things if 'gate' in t['class'] and t['tags'].get('access') not in ('yes', 'permissive', 'public') and t['tags'].get('locked') != 'no']
         lots = [t['shape'] for t in self.map.things if t['class'] == 'parking' and t['tags'].get('access') not in ('private', 'customers', 'no', 'permit')]
         self.lots, self.lot_tree = lots, STRtree(lots)
         blocked = np.zeros(len(a), bool)
@@ -310,6 +310,26 @@ class Area:
             for v, _ in drive[todo.pop()]:
                 if v not in seen:
                     seen.add(v); todo.append(v)
+        # Where a cruise can drive: from the main road network or the edge of the search box, never past a gate.
+        # Tracks count only in State Forests, where forest roads are open to cars unless signed.
+        forest = shapely.union_all([g for g, _ in self.forests])
+        shapely.prepare(forest)
+        track = np.array([ways[i]['class'] == 'track' and bool(ways[i]['name']) and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner], bool) & shapely.contains_xy(forest, mid[:, 0], mid[:, 1])
+        ok |= track & ~blocked & ~shut
+        w, s, e, n = self.box
+        (x0, y0), (x1, y1) = np.array([w, s]) * self.K, np.array([e, n]) * self.K
+        rim = (mid[:, 0] < x0 + 500) | (mid[:, 0] > x1 - 500) | (mid[:, 1] < y0 + 500) | (mid[:, 1] > y1 - 500)
+        links, todo = defaultdict(list), []
+        for k in np.flatnonzero(ok):
+            links[a[k]].append(b[k]); links[b[k]].append(a[k])
+            if rim[k] or ways[owner[k]]['class'] in ('trunk', 'primary'):
+                todo += [a[k], b[k]]
+        got = set(todo)
+        while todo:
+            for v in links[todo.pop()]:
+                if v not in got:
+                    got.add(v); todo.append(v)
+        self.drivable = STRtree(shapely.points(self.xy[sorted(got)]) if got else [])
         self.heads, self.why = {}, Counter()
         for n in seen & set(self.adj):
             roads = [ways[owner[k]] for _, k in drive[n]]
@@ -498,52 +518,69 @@ class Area:
     # ---- cruises
 
     def cruises(self):
-        """Quiet through roads with habitat on both sides. Same idea as scripts/candidates/README.md."""
+        """Quiet public roads through habitat, one spot for each good stretch. Reasons are in README.md."""
         by_name = defaultdict(list)
-        for i, w in enumerate(self.map.ways):
-            if w['name'] and w['class'] in ('tertiary', 'unclassified', 'residential') and not w['noCars'] and not w['noFoot'] and w['g'].geom_type == 'LineString':
+        for w in self.map.ways:
+            quiet = (w['class'] in ('secondary', 'tertiary', 'unclassified', 'residential') and w['speed'] < L['cruiseTooFast']) or (w['class'] == 'track' and any(f.intersects(w['g']) for f, _ in self.forests))
+            if w['name'] and quiet and not w['noCars'] and not w['noFoot'] and w['g'].geom_type == 'LineString':
                 by_name[w['name']].append(w)
-        gates = STRtree(self.gates)
-        out = []
+        out, step = [], 200
         for name, ws in by_name.items():
-            line = shapely.line_merge(shapely.union_all([w['g'] for w in ws]))
-            for g in shapely.get_parts(line):
+            for g in shapely.get_parts(shapely.line_merge(shapely.union_all([w['g'] for w in ws]))):
                 if g.length < L['cruiseMinM']:
                     continue
-                at = np.arange(0, g.length, 200)
+                at = np.arange(0, g.length, step)
                 p, q = shapely.get_coordinates(shapely.line_interpolate_point(g, at)), shapely.get_coordinates(shapely.line_interpolate_point(g, np.minimum(at + 10, g.length)))
                 d = q - p
                 keep = np.hypot(*d.T) > 0
                 p, d = p[keep], d[keep]
                 side = np.stack([-d[:, 1], d[:, 0]], 1) / np.hypot(*d.T)[:, None] * 80
                 left, right = self.zones_at(shapely.points(p + side)), self.zones_at(shapely.points(p - side))
-                both = [a != 'none' and b != 'none' for a, b in zip(left, right)]
-                run = best = start = end = 0
-                for i, x in enumerate(both):
-                    run = run + 1 if x else 0
-                    if run > best: best, end = run, i
-                if best * 200 < L['cruiseMinM']:
-                    self.why['road without enough bush both sides'] += 1
-                    continue
-                start = end - best + 1
-                part = LineString(p[start:end + 1])
-                if len(gates.geometries) and len(gates.query(part, predicate='dwithin', distance=0.7)):
-                    self.why['gate mapped on the road'] += 1
-                    continue
-                if part.intersects(self.shut):
-                    self.why['road through a no-entry area'] += 1
-                    continue
-                lots = self.lot_tree.query(part, predicate='dwithin', distance=60) if self.lots else []
-                if not len(lots):
-                    self.why['cruise road with no mapped place to stop'] += 1
-                    continue
-                zones = Counter(left[start:end + 1] + right[start:end + 1])
-                n = sum(zones.values())
-                out.append({'id': 'area-cruise-' + hashlib.sha1(repr((name, self.ll(p[start]))).encode()).hexdigest()[:10], 'kind': 'cruise', 'name': f'{name} cruise', 'road': name, 'location': dict(zip(('lat', 'lng'), self.ll(p[(start + end) // 2]))),
-                            'distanceKm': round(part.length / 1000, 1), 'habitatMix': {z: round(100 * v / n) for z, v in zones.most_common()},
-                            'habitatScore': round(10 * sum(v / n * CFG['zoneWeight'][z] for z, v in zones.items()), 1),
-                            'land': self.land(shapely.points(p[start:end + 1])), 'path': [self.ll(x) for x in part.coords]})
+                sides = np.array([(a != 'none') + (b != 'none') for a, b in zip(left, right)])
+                # A gate or a no-entry area ends the stretch: nothing past it counts.
+                reach = np.zeros(len(p), bool)
+                if len(self.drivable.geometries):
+                    reach[np.unique(self.drivable.query(shapely.points(p), predicate='dwithin', distance=30)[0])] = True
+                stretches = best_stretches(sides, reach, L['cruiseMinM'] // step, L['cruiseMinBothSides'], L['cruiseMaxM'] // step)
+                if not stretches:
+                    self.why['road without enough bush beside it' if reach.mean() > 0.5 else 'road behind a gate or in a no-entry area'] += 1
+                for start, end in stretches:
+                    pts = p[start:end + 1]
+                    part = LineString(pts)
+                    if part.intersects(self.shut):
+                        self.why['road through a no-entry area'] += 1
+                        continue
+                    lots = self.lot_tree.query(part, predicate='dwithin', distance=60) if self.lots else []
+                    zones = Counter(left[start:end + 1] + right[start:end + 1])
+                    n = sum(zones.values())
+                    near = [w for w in ws if w['g'].dwithin(part, 5)]
+                    out.append({'id': 'area-cruise-' + hashlib.sha1(repr((name, self.ll(p[start]))).encode()).hexdigest()[:10], 'kind': 'cruise', 'name': f'{name} cruise', 'road': name,
+                                'location': dict(zip(('lat', 'lng'), self.ll(p[(start + end) // 2]))), 'distanceKm': round(part.length / 1000, 1),
+                                'habitatMix': {z: round(100 * v / n) for z, v in zones.most_common()}, 'habitatScore': round(10 * sum(v / n * CFG['zoneWeight'][z] for z, v in zones.items()), 1),
+                                'bushBothSidesPct': round(100 * float((sides[start:end + 1] == 2).mean())), 'mappedStop': bool(len(lots)), 'throughRoad': any(w['class'] == 'secondary' for w in near), 'forestTrack': any(w['class'] == 'track' for w in near),
+                                'topSpeed': max((w['speed'] for w in near), default=0), 'land': self.land(shapely.points(pts)), 'path': [self.ll(x) for x in part.coords]})
         return out
+
+
+def best_stretches(sides, reach, least, both, most):
+    """Good runs along a road sampled at even steps. Short gaps in the bush are fine, a point out of reach is not.
+    sides: 0 to 2 sides with habitat at each point. Returns (first, last) pairs."""
+    gain = np.where(reach, np.array([-1.5, -0.25, 1])[sides], -np.inf)
+    out, todo = [], [(0, len(sides))]
+    while todo:
+        lo, hi = todo.pop()
+        top, run, first, span = 0, 0, lo, None
+        for i in range(lo, hi):
+            if run <= 0 or i - first >= most:
+                run, first = 0, i
+            run += gain[i]
+            if run > top: top, span = run, (first, i)
+        if span is None or span[1] - span[0] < least:
+            continue
+        if (sides[span[0]:span[1] + 1] == 2).mean() >= both:
+            out.append(span)
+        todo += [(lo, span[0]), (span[1] + 1, hi)]
+    return sorted(out)
 
 
 def main():

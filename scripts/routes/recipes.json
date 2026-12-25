@@ -3184,6 +3184,400 @@
    "noBestHabitat": true
   },
   {
+   "spotId": "mount-kembla-ring-track",
+   "options": [
+    {
+     "id": "track",
+     "label": "Mount Kembla Ring Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the Cordeaux Road car park down into the rainforest on the south side of Mount Kembla, and back the same way.",
+     "waypoints": [
+      [
+       150.792417,
+       -34.439375
+      ],
+      [
+       150.793393,
+       -34.440936
+      ],
+      [
+       150.795961,
+       -34.442564
+      ],
+      [
+       150.798782,
+       -34.443733
+      ],
+      [
+       150.800501,
+       -34.444575
+      ],
+      [
+       150.803664,
+       -34.445033
+      ],
+      [
+       150.805631,
+       -34.445182
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 1700,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "thirlmere-lakes-track",
+   "options": [
+    {
+     "id": "track",
+     "label": "Thirlmere Lakes Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the northern gate along the closed part of Dry Lakes Road, then the lakes track past the first two lakes and back.",
+     "waypoints": [
+      [
+       150.543459,
+       -34.208771
+      ],
+      [
+       150.547525,
+       -34.212805
+      ],
+      [
+       150.546662,
+       -34.212799
+      ],
+      [
+       150.545638,
+       -34.21378
+      ],
+      [
+       150.544833,
+       -34.21551
+      ],
+      [
+       150.543766,
+       -34.216375
+      ],
+      [
+       150.543154,
+       -34.217315
+      ],
+      [
+       150.542044,
+       -34.218358
+      ],
+      [
+       150.540692,
+       -34.219728
+      ],
+      [
+       150.540064,
+       -34.220686
+      ],
+      [
+       150.540032,
+       -34.222163
+      ],
+      [
+       150.54052,
+       -34.224434
+      ],
+      [
+       150.540772,
+       -34.225557
+      ],
+      [
+       150.541255,
+       -34.22718
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 2300,
+     "source": "osm",
+     "stops": [
+      {
+       "atM": 1150,
+       "title": "First lake (Gandangarra)",
+       "habitat": "wetland-creek",
+       "text": "The track comes beside the first lake here. Torch off, listen for a few minutes for calling frogs, then scan the reeds and the lake edge from the track. The edge is soft: stay off it."
+      },
+      {
+       "atM": 1800,
+       "title": "Second lake (Werri Berri)",
+       "habitat": "wetland-creek",
+       "text": "The longest open water beside the track. Listen first, then scan the reeds, fallen logs and leaf litter along the bank."
+      }
+     ]
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "karloo-track-heathcote",
+   "options": [
+    {
+     "id": "track",
+     "label": "Karloo Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the end of Dillwynnia Grove along the ridge and down towards Karloo Pool on Kangaroo Creek, and back.",
+     "waypoints": [
+      [
+       151.015277,
+       -34.088567
+      ],
+      [
+       151.013474,
+       -34.088889
+      ],
+      [
+       151.013647,
+       -34.091045
+      ],
+      [
+       151.014677,
+       -34.093092
+      ],
+      [
+       151.017885,
+       -34.093165
+      ],
+      [
+       151.021234,
+       -34.093397
+      ],
+      [
+       151.024548,
+       -34.093127
+      ],
+      [
+       151.027515,
+       -34.092041
+      ],
+      [
+       151.029662,
+       -34.091999
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 2330,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "curra-moors-track",
+   "options": [
+    {
+     "id": "track",
+     "label": "Curra Moors Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the car park through gully forest and woodland to the edge of the coastal heath, turning back well before the cliffs.",
+     "waypoints": [
+      [
+       151.056414,
+       -34.162153
+      ],
+      [
+       151.058128,
+       -34.161144
+      ],
+      [
+       151.061947,
+       -34.159276
+      ],
+      [
+       151.066685,
+       -34.159184
+      ],
+      [
+       151.068704,
+       -34.159417
+      ],
+      [
+       151.071251,
+       -34.160164
+      ],
+      [
+       151.074167,
+       -34.160782
+      ],
+      [
+       151.076292,
+       -34.16141
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 2000,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "ohares-creek-lookout-dharawal",
+   "options": [
+    {
+     "id": "track",
+     "label": "O'Hares Creek Lookout walking track (West Victoria Road Fire Trail)",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Flat trail from the Victoria Road gate through scribbly gums and past an upland swamp, turning back before the lookout.",
+     "waypoints": [
+      [
+       150.829836,
+       -34.158454
+      ],
+      [
+       150.830793,
+       -34.160751
+      ],
+      [
+       150.835994,
+       -34.161087
+      ],
+      [
+       150.837982,
+       -34.158319
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 1200,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "bullawarring-track-waterfall",
+   "options": [
+    {
+     "id": "track",
+     "label": "Bullawarring Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Waterfall down to Heathcote Creek and along its pools, and back the same way.",
+     "waypoints": [
+      [
+       150.992093,
+       -34.130341
+      ],
+      [
+       150.989375,
+       -34.130854
+      ],
+      [
+       150.986767,
+       -34.130161
+      ],
+      [
+       150.984208,
+       -34.129272
+      ],
+      [
+       150.981329,
+       -34.128516
+      ],
+      [
+       150.979024,
+       -34.126793
+      ],
+      [
+       150.976406,
+       -34.127326
+      ],
+      [
+       150.974787,
+       -34.125964
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 2000,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "freres-crossing-kentlyn",
+   "options": [
+    {
+     "id": "track",
+     "label": "Old Coach Road (Freres Crossing Walking Trail)",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down the old coach road to the Georges River and along the bank, and back.",
+     "waypoints": [
+      [
+       150.875725,
+       -34.058796
+      ],
+      [
+       150.87718,
+       -34.06116
+      ],
+      [
+       150.87885,
+       -34.06096
+      ],
+      [
+       150.87874,
+       -34.06064
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 640,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "wilsons-creek-dam-helensburgh",
+   "options": [
+    {
+     "id": "track",
+     "label": "Wilsons Creek Dam Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the fire trail from The Ridge down to Wilsons Creek and the old colliery dam, and back.",
+     "waypoints": [
+      [
+       150.986436,
+       -34.182512
+      ],
+      [
+       150.985485,
+       -34.180143
+      ],
+      [
+       150.983428,
+       -34.178395
+      ],
+      [
+       150.981596,
+       -34.180541
+      ],
+      [
+       150.979987,
+       -34.180337
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 1050,
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
    "spotId": "longneck-lagoon-track-dusk",
    "options": [
     {
@@ -3279,6 +3673,24 @@
     -33.57
    ],
    "note": "West Head Rd past the gate just beyond the Liberator General San Martin Dr junction (gate from OpenStreetMap; Lucas confirmed the pull-off beside it, 23 Dec). Shut to cars 8:30pm to 6am in daylight saving, 6pm to 6am otherwise."
+  },
+  {
+   "road": "DRY LAKES",
+   "gate": [
+    150.54346,
+    -34.20877
+   ],
+   "beyond": [
+    150.54916,
+    -34.21749
+   ],
+   "bbox": [
+    150.535,
+    -34.225,
+    150.56,
+    -34.2
+   ],
+   "note": "Dry Lakes Road between its two gates in Thirlmere Lakes National Park (both on OpenStreetMap; the southern one is tagged locked, private to cars). On the NSW aerial photo cars park outside the northern gate and only a sandy trail runs beyond it."
   }
  ]
 }

@@ -16416,6 +16416,1840 @@
       }
     },
     {
+      "id": "mount-kembla-ring-track",
+      "name": "Mount Kembla Ring Track",
+      "subareaId": "illawarra-escarpment-kembla",
+      "location": {
+        "lat": -34.445,
+        "lng": 150.799,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Mount Kembla car park, Cordeaux Road",
+        "lat": -34.43946,
+        "lng": 150.7925,
+        "note": "Large car park at the top of Cordeaux Road, at the start of the Ring and Summit tracks. The gate past it leads into a no-entry water catchment."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "illawarra-escarpment-sca",
+      "route": {
+        "kind": "walking-track",
+        "name": "Mount Kembla Ring Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kembla-ring-track",
+          "title": "NPWS: Mount Kembla Ring track, 5.3 km loop, Grade 4, always open, daylight walking recommended",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kembla-ring-track",
+          "title": "NPWS: Mount Kembla Ring track, 5.3 km loop, Grade 4, always open, daylight walking recommended",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.445&lng=150.799&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 75,
+        "last90Days": 25,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Rainforest and tall wet forest under the mountain",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.4,
+        "ascentM": 101,
+        "surface": "Rainforest track, steep and rough in places"
+      },
+      "howTo": [
+        "Park at the big car park at the top of Cordeaux Road. The Ring Track starts at its east end.",
+        "The track drops quickly into rainforest. Go slowly and scan ferns, trunks, wet banks and the leaf litter beside the track.",
+        "Turn around where the map line ends and come back the same way. The rest of the loop finishes on Cordeaux Road, which has cars on it.",
+        "Leeches are likely after rain."
+      ],
+      "hazards": [
+        "Steep, slippery track: NPWS recommends it for daylight, so take a spare light and go with someone",
+        "Old coal mine entrances are closed: keep out",
+        "Do not go past the gate west of the car park: no-entry water catchment"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kembla-ring-track",
+            "title": "NPWS: Mount Kembla Ring track, 5.3 km loop, Grade 4, always open, daylight walking recommended",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/illawarra-escarpment-state-conservation-area/visitor-info",
+            "title": "NPWS: Illawarra Escarpment State Conservation Area, always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.445&lng=150.799&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thirlmere-lakes-track",
+      "name": "Thirlmere Lakes Track",
+      "subareaId": "thirlmere-lakes",
+      "location": {
+        "lat": -34.219,
+        "lng": 150.543,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Dry Lakes Road, outside the northern park gate",
+        "lat": -34.2087,
+        "lng": 150.54341,
+        "note": "Unsealed edge of Dry Lakes Road outside the northern gate. Cars parked along it show on the NSW aerial photo. Leave the gate clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "thirlmere-lakes-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Thirlmere Lakes Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/thirlmere-lakes-walking-track",
+          "title": "NPWS: Thirlmere Lakes walking track, 6 km loop joining Dry Lakes Road, Grade 4",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/thirlmere-lakes-walking-track",
+          "title": "NPWS: Thirlmere Lakes walking track, 6 km loop joining Dry Lakes Road, Grade 4",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.219&lng=150.543&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 42,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Freshwater lakes and reeds",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "coastal-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone ridge forest above the lakes",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Damp gullies",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.6,
+        "ascentM": 4,
+        "surface": "Sandy closed road, then a bush track beside the lakes"
+      },
+      "howTo": [
+        "Park on the road edge outside the northern gate. Your car is not locked in when the park closes.",
+        "Walk about 600 m down the closed part of Dry Lakes Road, then turn right onto the lakes track.",
+        "Stop where the track comes near the water and listen for frogs. Scan the sandy track and leaf litter for snakes.",
+        "Turn around where the map line ends and come back the same way."
+      ],
+      "hazards": [
+        "The park closes at 8pm in daylight saving (6pm otherwise)",
+        "Limited phone reception",
+        "Soft, boggy lake edges"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/thirlmere-lakes-walking-track",
+            "title": "NPWS: Thirlmere Lakes walking track, 6 km loop joining Dry Lakes Road, Grade 4",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+            "title": "NPWS: Thirlmere Lakes National Park, open 5:30am to 8pm in daylight saving, 6pm otherwise",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/local-alerts",
+            "title": "NPWS alert: Pumphouse Road closed to vehicles from 3 April 2026",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.219&lng=150.543&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "karloo-track-heathcote",
+      "name": "Karloo Track, Heathcote",
+      "subareaId": "royal-np-west",
+      "location": {
+        "lat": -34.092,
+        "lng": 151.019,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Dillwynnia Grove, Heathcote",
+        "lat": -34.08857,
+        "lng": 151.01528,
+        "note": "Kerbside at the end of the street, outside the park. Leave driveways and the fire trail gate clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "royal-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Karloo Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track",
+          "title": "NPWS: Karloo walking track, Heathcote to Karloo Pool and Uloola Falls, Grade 3",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track",
+          "title": "NPWS: Karloo walking track, Heathcote to Karloo Pool and Uloola Falls, Grade 3",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.092&lng=151.019&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 239,
+        "last90Days": 34,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Wet gully down to Kangaroo Creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone shelves and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "haswells-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 4.7,
+        "ascentM": 191,
+        "surface": "Bush track with rock steps"
+      },
+      "howTo": [
+        "Park kerbside at the end of Dillwynnia Grove and take the short link down to the fire trail, then turn right for the Karloo Track.",
+        "Work the damp gully near the start, then the sandstone ridge. Scan rock edges and the track itself.",
+        "Turn around at the pools on Kangaroo Creek and come back the same way."
+      ],
+      "hazards": [
+        "The park closes at 8:30pm (NPWS)",
+        "Boggy after rain",
+        "Slippery rock around the pools"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track",
+            "title": "NPWS: Karloo walking track, Heathcote to Karloo Pool and Uloola Falls, Grade 3",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+            "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.092&lng=151.019&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "curra-moors-track",
+      "name": "Curra Moors Track, Royal National Park",
+      "subareaId": "royal-np-coast",
+      "location": {
+        "lat": -34.159,
+        "lng": 151.066,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Curra Moors car park, Sir Bertram Stevens Drive",
+        "lat": -34.16225,
+        "lng": 151.05648,
+        "note": "Roadside car park on Sir Bertram Stevens Drive, not behind a gate. Park entry fees apply."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "royal-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Curra Moors Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/curra-moors-loop-track",
+          "title": "NPWS: Curra Moors loop track through woodland and heath, Grade 4, boggy after rain",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/curra-moors-loop-track",
+          "title": "NPWS: Curra Moors loop track through woodland and heath, Grade 4, boggy after rain",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.159&lng=151.066&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 95,
+        "last90Days": 3,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Coastal heath and sandstone",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Gully forest at the start",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Scribbly gum woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.0,
+        "ascentM": 59,
+        "surface": "Bush track, boggy after rain"
+      },
+      "howTo": [
+        "Park in the roadside car park. The track starts at its north end.",
+        "Go slowly through the gully forest, then the open woodland and heath. Scan the track and rock edges.",
+        "The heath flats hold water after rain. Stop and listen there.",
+        "Turn around where the map line ends. Do not go on to the coast at night: there are unfenced cliffs."
+      ],
+      "hazards": [
+        "The park closes at 8:30pm (NPWS)",
+        "Unfenced sea cliffs further on: turn back where the line ends",
+        "Boggy after rain"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/curra-moors-loop-track",
+            "title": "NPWS: Curra Moors loop track through woodland and heath, Grade 4, boggy after rain",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+            "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.159&lng=151.066&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freres-crossing-kentlyn",
+      "name": "Freres Crossing, Georges River",
+      "subareaId": "georges-river-campbelltown",
+      "location": {
+        "lat": -34.061,
+        "lng": 150.877,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Freres Crossing car park, Freres Road, Kentlyn",
+        "lat": -34.05852,
+        "lng": 150.87564,
+        "note": "Small car park at the end of Freres Road, outside the gate. Leave the gate clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "campbelltown-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Old Coach Road (Freres Crossing Walking Trail)",
+        "source": {
+          "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+          "title": "Campbelltown City Council: Freres Crossing Walking Trail, 1 km one way, loose rocky surface with steep sections",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Campbelltown City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+          "title": "Campbelltown City Council: Freres Crossing Walking Trail, 1 km one way, loose rocky surface with steep sections",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.061&lng=150.877&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 60,
+        "last90Days": 11,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "River gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Georges River pools and banks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone slopes and ledges",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-naped-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.3,
+        "ascentM": 64,
+        "surface": "Loose rocky old road, steep in parts"
+      },
+      "howTo": [
+        "Park at the end of Freres Road and walk past the gate down the old coach road.",
+        "The road drops through sandstone forest to the river. Scan the rock ledges and cuttings on the uphill side.",
+        "At the river, listen for frogs at the pools and scan the banks from the track.",
+        "Come back up the same way."
+      ],
+      "hazards": [
+        "Loose rock on steep sections",
+        "Do not cross the river when it is up"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+            "title": "Campbelltown City Council: Freres Crossing Walking Trail, 1 km one way, loose rocky surface with steep sections",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.061&lng=150.877&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wilsons-creek-dam-helensburgh",
+      "name": "Wilsons Creek Dam Trail, Helensburgh",
+      "subareaId": "helensburgh-garawarra",
+      "location": {
+        "lat": -34.178,
+        "lng": 150.984,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "The Ridge, Helensburgh",
+        "lat": -34.18251,
+        "lng": 150.98644,
+        "note": "Kerbside on The Ridge near the fire trail gate, outside the reserve. Keep the gate and driveways clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "garawarra-sca",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Wilsons Creek Dam Trail",
+        "source": {
+          "url": "https://theillawarraflame.com.au/wilsons-creek-discover-a-helensburgh-bushwalk",
+          "title": "The Illawarra Flame: Wilsons Creek, a Helensburgh bushwalk (creek crossing, casuarina forest, the dam)",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://theillawarraflame.com.au/wilsons-creek-discover-a-helensburgh-bushwalk",
+          "title": "The Illawarra Flame: Wilsons Creek, a Helensburgh bushwalk (creek crossing, casuarina forest, the dam)",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.178&lng=150.984&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 81,
+        "last90Days": 3,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Wet gully and Wilsons Creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-naped-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Dam and creek pools",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.1,
+        "ascentM": 66,
+        "surface": "Fire trail, clay in places"
+      },
+      "howTo": [
+        "Park on The Ridge and start at the fire trail gate.",
+        "Follow the wide fire trail. Ignore the narrow bike tracks that leave it.",
+        "Work the wet gully and creek slowly, then listen for frogs around the dam.",
+        "Turn around at the dam. The link tracks past it are rough and one is signed unsafe."
+      ],
+      "hazards": [
+        "Open sunrise to sunset (NPWS)",
+        "Clay sections are slippery after rain",
+        "Mountain bikes at dusk",
+        "Stay off the dam wall"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://theillawarraflame.com.au/wilsons-creek-discover-a-helensburgh-bushwalk",
+            "title": "The Illawarra Flame: Wilsons Creek, a Helensburgh bushwalk (creek crossing, casuarina forest, the dam)",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garawarra-state-conservation-area/visitor-info",
+            "title": "NPWS: Garawarra State Conservation Area, open sunrise to sunset",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.178&lng=150.984&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ohares-creek-lookout-dharawal",
+      "name": "O'Hares Creek Lookout Track, Dharawal",
+      "subareaId": "dharawal-wedderburn",
+      "location": {
+        "lat": -34.16,
+        "lng": 150.834,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Victoria Road car park, Wedderburn",
+        "lat": -34.15814,
+        "lng": 150.82954,
+        "note": "Marked bays at the end of Victoria Road, outside the management gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "dharawal-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "O'Hares Creek Lookout walking track (West Victoria Road Fire Trail)",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ohares-creek-lookout-walking-track",
+          "title": "NPWS: O'Hares Creek lookout walking track, 2.8 km return, Grade 1, through scribbly gum and bloodwood",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ohares-creek-lookout-walking-track",
+          "title": "NPWS: O'Hares Creek lookout walking track, 2.8 km return, Grade 1, through scribbly gum and bloodwood",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.16&lng=150.834&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 52,
+        "last90Days": 1,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Scribbly gum and bloodwood woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Upland swamp and soaks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-palmed-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Heath and sandstone",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "red-naped-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 2.4,
+        "ascentM": 8,
+        "surface": "Flat, mostly sealed trail"
+      },
+      "howTo": [
+        "Park in the bays and walk past the gate. The trail is flat and mostly sealed, so snakes on it are easy to see.",
+        "Slow down where the trail bends around the swamp. Stop and listen for frogs, and scan the trail edges.",
+        "Turn around where the map line ends, before the lookout over the gorge.",
+        "Stay on the trail: the swamps are fragile."
+      ],
+      "hazards": [
+        "Cliffs at the gorge lookout: turn back before it",
+        "Trucks use other trails in the park during mine clean-up work"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ohares-creek-lookout-walking-track",
+            "title": "NPWS: O'Hares Creek lookout walking track, 2.8 km return, Grade 1, through scribbly gum and bloodwood",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info",
+            "title": "NPWS: Dharawal National Park, always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.16&lng=150.834&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bullawarring-track-waterfall",
+      "name": "Bullawarring Track, Heathcote National Park",
+      "subareaId": "heathcote-np-waterfall",
+      "location": {
+        "lat": -34.128,
+        "lng": 150.984,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Northern end of Warabin Street, Waterfall",
+        "lat": -34.1306,
+        "lng": 150.99213,
+        "note": "Kerbside at the dead end, opposite the bush. Leave the turning area, fire trail gate and driveways clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "heathcote-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Bullawarring Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bullawarring-walking-track",
+          "title": "NPWS: Bullawarring walking track, 5.5 km one way, Grade 4, rough with short steep sections, freshwater pools",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bullawarring-walking-track",
+          "title": "NPWS: Bullawarring walking track, 5.5 km one way, Grade 4, rough with short steep sections, freshwater pools",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.128&lng=150.984&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 143,
+        "last90Days": 14,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Heathcote Creek and its wet side gullies",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone shelves and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-naped-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 4.0,
+        "ascentM": 122,
+        "surface": "Rough bush track with short steep sections"
+      },
+      "howTo": [
+        "Park at the dead end of Warabin Street and walk past the fire trail gate. The signed track leaves on the left.",
+        "Go slowly past the sandstone ledges on the way down.",
+        "Work the creek and side gullies, stopping at each pool to listen.",
+        "Turn around where the map line ends and come back the same way."
+      ],
+      "hazards": [
+        "Open sunrise to sunset (NPWS)",
+        "Rough track with short steep sections: allow extra time in the dark",
+        "Do not cross Heathcote Creek in flood"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bullawarring-walking-track",
+            "title": "NPWS: Bullawarring walking track, 5.5 km one way, Grade 4, rough with short steep sections, freshwater pools",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+            "title": "NPWS: Heathcote National Park, open sunrise to sunset",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.128&lng=150.984&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
       "id": "longneck-lagoon-track-dusk",
       "name": "Longneck Lagoon walking track (Scheyville NP)",
       "subareaId": "scheyville-longneck-lagoon",
