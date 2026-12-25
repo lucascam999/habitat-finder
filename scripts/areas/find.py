@@ -254,8 +254,9 @@ class Area:
                 u, v = nid(p), nid(q)
                 if u != v:
                     a.append(u); b.append(v); owner.append(i)
-        self.xy = np.array(self.xy)
-        a, b, owner = map(np.array, (a, b, owner))
+        # Typed and shaped, so a square that is all sea (no roads or tracks) gives an empty list, not an error.
+        self.xy = np.array(self.xy, float).reshape(-1, 2)
+        a, b, owner = (np.array(x, int) for x in (a, b, owner))
         mid = (self.xy[a] + self.xy[b]) / 2
         pts = shapely.points(mid)
         for g in (self.public, self.proven, self.road, self.shut):
@@ -263,14 +264,14 @@ class Area:
         pub, corr, shut = (shapely.contains_xy(g, mid[:, 0], mid[:, 1]) for g in (self.public, self.road, self.shut))
         ways = self.map.ways
         proven = shapely.contains_xy(self.proven, mid[:, 0], mid[:, 1]) | corr
-        foot = np.array([(ways[i]['class'] in feas.FOOT or ways[i]['noCars']) and ways[i]['sub'] not in ('sidewalk', 'crosswalk') and not ways[i]['noFoot'] for i in owner])
-        car = np.array([ways[i]['class'] not in feas.FOOT and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner])
-        minor = np.array([ways[i]['class'] in ('service', 'unknown') for i in owner])
+        foot = np.array([(ways[i]['class'] in feas.FOOT or ways[i]['noCars']) and ways[i]['sub'] not in ('sidewalk', 'crosswalk') and not ways[i]['noFoot'] for i in owner], bool)
+        car = np.array([ways[i]['class'] not in feas.FOOT and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner], bool)
+        minor = np.array([ways[i]['class'] in ('service', 'unknown') for i in owner], bool)
         near_cliff = np.zeros(len(a), bool)
         if self.cliffs:
             near_cliff[np.unique(self.cliff_tree.query(pts, predicate='dwithin', distance=L['cliffM'])[0])] = True
         bad = re.compile('|'.join(CFG['rejectNames']), re.I)
-        named_bad = np.array([bool(bad.search(w['name'])) for w in ways])[owner]
+        named_bad = np.array([bool(bad.search(w['name'])) for w in ways], bool)[owner]
         foot &= ~named_bad & ~shut
         open_land = pub | corr
         walk = foot
