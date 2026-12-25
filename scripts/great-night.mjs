@@ -19,7 +19,7 @@ import { kmBetween } from '../src/data.js';
 import { closuresFor } from '../src/closures.js';
 import { alertIssue, strictFetcher } from '../src/great-night.js';
 import { recordsFromFile } from '../src/scores.js';
-import { buildHabitatPrior, notFieldTargets, profileZones } from '../src/scoring/habitat-prior.js';
+import { regionalPriors, notFieldTargets, profileZones } from '../src/scoring/habitat-prior.js';
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
@@ -36,7 +36,7 @@ const groupModels = new Map(read('scoring-model').groups.map((g) => [g.id, g]));
 const profiles = new Map(read('activity-profiles').profiles.map((p) => [p.id, p]));
 // Only the walks in the repo: the ones on Lucas's phone stay there.
 const calibration = learnFromWalks(read('walk-logs').logs, { baseP2: (id) => profiles.get(id)?.p2 ?? null });
-const habitat = buildHabitatPrior(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
+const habitatFor = regionalPriors(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
 const runoff = runoffSpots(read('spot-habitat').checks);
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
@@ -57,7 +57,7 @@ const rows = [];
 for (const spot of pool.values()) {
   try {
     const { run: fetcher, state } = strictFetcher();
-    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat, mix: spotMix(spot, routesById.get(spot.id)), runoff: runoff.has(spot.id) });
+    const score = await scoreSpotLive({ spot, data, groupModels, profiles, date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat: habitatFor(spot), mix: spotMix(spot, routesById.get(spot.id)), runoff: runoff.has(spot.id) });
     if (state.failed) throw new Error(state.failed);
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
     const site = siteScore(score, { spot, speciesById, profiles, km, gateWalkKm: gateWalkInKm(spot, data.spots, routesById.get(spot.id)) });

@@ -16,7 +16,7 @@ import { rankSpots, scoreSpot } from './scoring/model.js';
 import { withoutVeto } from './planner.js';
 import { evening } from './scoring/times.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
-import { buildHabitatPrior, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
+import { regionalPriors, regionsOf, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
 import { runoffSpots } from './spot-habitat.js';
@@ -62,7 +62,7 @@ export function createScorer(data, opts = {}) {
   const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
   const allSpots = data.spots || [];
   // What similar habitat nearby supports (23 Dec): science first, records refine.
-  const habitat = buildHabitatPrior(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened });
+  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened });
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
   const unscored = new Map(); // spot id -> reason it could not be scored
@@ -99,7 +99,7 @@ export function createScorer(data, opts = {}) {
     } catch {
       return { reason: `No forecast for ${day}` };
     }
-    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat, speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id) }) };
+    return { score: scoreSpot({ spot, groupModels, profiles, inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id) }) };
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [] });
 
@@ -142,7 +142,7 @@ export function createScorer(data, opts = {}) {
   function stormHours(day = date) {
     if (!snap) return [];
     const hours = new Set();
-    for (const om of Object.values(snap.byKey)) {
+    for (const om of new Set(allSpots.filter(inArea).map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean))) {
       for (let h = 15; h < 24; h++) {
         const i = om.hourly.time.indexOf(`${day}T${String(h).padStart(2, '0')}:00`);
         if (i >= 0 && om.hourly.weather_code[i] >= 95) hours.add(h);
@@ -173,6 +173,9 @@ export function createScorer(data, opts = {}) {
     // Over a safety limit the score is 0; ifCalm is what it would be without it.
     return { ...now, night: row.score.night, ifCalm: now.vetoed ? of(withoutVeto(row.score)) : null };
   }
+  const region = regionsOf(allSpots);
+  let area = null; // region compared, null: every spot
+  const inArea = (spot) => area === null || region.get(spot.id) === area;
   const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
   const raw = new Map(); // spot id -> { spot, score } as scored
   const pending = new Map(); // spot id -> promise
@@ -182,12 +185,15 @@ export function createScorer(data, opts = {}) {
   const resolved = () => allSpots.every((s) => rows.has(s.id) || unscored.has(s.id));
   // Night verdict and spot tables use every spot, and only once all are
   // scored, so colours never depend on which spots happened to load first.
+  // Only spots in the start point's own region count: a Blue Mountains night
+  // is often nothing like a Sydney one.
   const refresh = () => {
     if (!resolved()) return;
-    setCurrentNight([...rows.values()].map((r) => r.score.night));
+    setCurrentNight([...rows.values()].filter((r) => inArea(r.spot)).map((r) => r.score.night));
     // Spot tables: each spot's best-night potential, for the spot half of a colour.
     const t = { site: [], groups: {}, species: {} };
     for (const [id, r] of rows) {
+      if (!inArea(r.spot)) continue;
       const place = site(id)?.parts?.place;
       if (place !== undefined) t.site.push(place);
       for (const [gid, g] of Object.entries(r.score.groups)) {
@@ -197,6 +203,20 @@ export function createScorer(data, opts = {}) {
     }
     setSpotTables(t);
   };
+
+  /** Compare nights and spots within the region nearest this start point. */
+  function setPlace(place) {
+    let best = null;
+    let bd = Infinity;
+    for (const s of allSpots) {
+      const d = place && s.location ? kmBetween(place, s.location) : Infinity;
+      if (d < bd) { bd = d; best = s; }
+    }
+    const next = best ? region.get(best.id) : null;
+    if (next === area) return;
+    area = next;
+    refresh();
+  }
 
   /** Leave these species out of every score (empty set: show all). */
   function setExclude(ids) {
@@ -359,7 +379,7 @@ export function createScorer(data, opts = {}) {
     // Judged by what the other walks taught, never by its own finds.
     let others = calibration;
     if (walkId && calibration) try { others = learn(walkId); } catch { others = null; }
-    const run = (inputs, hours) => scoreSpot({ spot, groupModels: new Map([...groupModels].filter(([id]) => inputs[id])), profiles, inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat, speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id) });
+    const run = (inputs, hours) => scoreSpot({ spot, groupModels: new Map([...groupModels].filter(([id]) => inputs[id])), profiles, inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id) });
     const usual = {};
     for (const gm of groupModels.values()) usual[gm.id] = nightInputs(om, day, gm.window, spot.location);
     const standard = run(usual);
@@ -376,5 +396,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

@@ -180,6 +180,14 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
 });
 
+test('map: the trip start point needs no search or signal', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  await page.locator('#place-btn').click();
+  await page.locator('[data-start="trip"]', { hasText: 'Mount Wilson' }).click();
+  await expect(page.locator('#start-panel')).toBeHidden();
+  await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
+});
+
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'x', date: '2026-01-01', spotId: 'test-gully-walk' }])));
   await openMap(page, '?data=tests/fixtures/good');

@@ -8,7 +8,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { HOME, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
+import { HOME, TRIPS, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { repoWalksFor } from './inat-life.js';
 import { searchPlaces } from './geocode.js';
@@ -431,7 +431,7 @@ function drawTonight() {
     const row = scorer?.rows.get(spot.id);
     const km = kmTo(spot);
     const site = row ? scorer.site(spot.id, km) : null;
-    if (site?.vetoed) vetoed.push(row.score.vetoes[0]);
+    if (site?.vetoed && km <= (currentFilter.radiusKm || 30)) vetoed.push(row.score.vetoes[0]);
     return { spot, km, site, veto: site?.vetoed ? row.score.vetoes[0] : null };
   }).sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
   for (const { spot, km, site, veto } of restRows) {
@@ -442,7 +442,7 @@ function drawTonight() {
   }
   // Say so when more spots are over a safety limit (West Head on a gusty night).
   const vetoLine = vetoed.length ? el('div', { class: 'meta', 'data-vetoed-count': String(vetoed.length) },
-    `${vetoed.length} more spot${vetoed.length === 1 ? ' is' : 's are'} over a safety limit tonight: ${[...new Set(vetoed.map((v) => v.label.toLowerCase()))].join(', ')}. See Show all.`) : null;
+    `${vetoed.length} more spot${vetoed.length === 1 ? ' is' : 's are'} in range and over a safety limit tonight: ${[...new Set(vetoed.map((v) => v.label.toLowerCase()))].join(', ')}. See Show all.`) : null;
   more.append(restList);
   let cruise = null;
   try { cruise = cruiseLoopCard(data); } catch (err) { console.warn('[habitat-finder] cruise loop', err.message); }
@@ -879,6 +879,11 @@ function startPanel() {
   const home = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home, Wahroonga');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
   home.addEventListener('click', () => { mapCtl?.setFilter({ origin: HOME }); close(); });
+  const trips = TRIPS.map((t) => {
+    const b = el('button', { type: 'button', class: 'chip', 'data-start': 'trip' }, t.name);
+    b.addEventListener('click', () => { mapCtl?.setFilter({ origin: t }); close(); });
+    return b;
+  });
   gps.addEventListener('click', () => {
     close();
     if (!mapCtl) return;
@@ -891,7 +896,7 @@ function startPanel() {
   });
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
-    el('div', { class: 'chips' }, home, gps),
+    el('div', { class: 'chips' }, home, ...trips, gps),
     el('div', { class: 'label' }, 'Radius (or drag the ring on the map)'), radius);
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
@@ -1541,6 +1546,7 @@ async function start() {
   }
   try {
     if (dataDir() === 'data') scorer = createScorer(data, { repoWalks: repoWalksFor(data, localStorage), walks: readStore(localStorage, LOGS_KEY, []), learn: readStore(localStorage, LEARN_KEY, 'on') !== 'off' });
+    scorer?.setPlace(currentFilter.origin || HOME);
     if (currentFilter.speciesId && !speciesById.has(currentFilter.speciesId)) currentFilter = { ...currentFilter, speciesId: null };
     if (currentFilter.unseen || currentFilter.targetsOnly) applyKeep(currentFilter);
     meApi?.refresh(); // Me renders before Intel and the scorer exist

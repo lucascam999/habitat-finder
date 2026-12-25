@@ -96,6 +96,44 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
   return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near };
 }
 
+/** Spots within this distance of each other, chained, share a region (judgement call). */
+export const REGION_LINK_KM = 25;
+
+/**
+ * Group spots into regions by chaining neighbours, so what Sydney records say
+ * about a habitat is never carried up to the Blue Mountains or back: the same
+ * habitat type holds different species there.
+ * @returns {Map<string, number>} spot id to region number
+ */
+export function regionsOf(spots, linkKm = REGION_LINK_KM) {
+  const region = new Map();
+  let next = 0;
+  for (const start of spots) {
+    if (region.has(start.id)) continue;
+    const queue = [start];
+    region.set(start.id, next);
+    while (queue.length) {
+      const at = queue.pop();
+      for (const s of spots) {
+        if (region.has(s.id) || !s.location || !at.location || kmBetween(at.location, s.location) > linkKm) continue;
+        region.set(s.id, next);
+        queue.push(s);
+      }
+    }
+    next += 1;
+  }
+  return region;
+}
+
+/** One habitat prior per region. @returns {(spot: object) => ReturnType<typeof buildHabitatPrior>} */
+export function regionalPriors(spots, records, species, opts = {}) {
+  const region = regionsOf(spots);
+  const priors = new Map();
+  for (const n of new Set(region.values())) priors.set(n, buildHabitatPrior(spots.filter((s) => region.get(s.id) === n), records, species, opts));
+  const empty = buildHabitatPrior([], records, species, opts);
+  return (spot) => priors.get(region.get(spot.id)) ?? empty;
+}
+
 /** Species that are not field targets (strays, pets, marine), from species-profiles. */
 export const notFieldTargets = (profiles = []) => new Set(profiles.filter((p) => (p.how?.methods || []).includes('not-a-field-target')).map((p) => p.id));
 
