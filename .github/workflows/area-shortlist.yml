@@ -1,0 +1,114 @@
+name: Area shortlist
+
+# Runs the area finder (scripts/areas) over everything within a radius of one or
+# more centres and publishes one ranked list for a person to check. No AI.
+# Nothing here reaches the app. Run by hand: Actions > Area shortlist.
+
+on:
+  workflow_dispatch:
+    inputs:
+      centres: { description: 'lat,lng pairs, space between', default: '-33.7186,151.117 -33.51,150.37' }
+      radius_km: { description: 'Radius in km', default: '100' }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: area-shortlist
+  cancel-in-progress: false
+
+env:
+  CENTRES: ${{ inputs.centres }}
+  RADIUS: ${{ inputs.radius_km }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tiles: ${{ steps.plan.outputs.tiles }}
+      cells: ${{ steps.plan.outputs.cells }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: python -m pip install 'shapely==2.*' numpy
+      - id: plan
+        run: |
+          python -I scripts/areas/shortlist.py plan "$RADIUS" $CENTRES > plan.json
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          p = json.load(open('plan.json'))
+          deal = lambda xs, n: json.dumps([{'n': i, 'list': ' '.join(xs[i::n])} for i in range(n) if xs[i::n]])
+          print('tiles=' + deal(p['tiles'], 16))
+          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], 6))
+          PY
+
+  habitat:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.tiles) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: python -m pip install 'shapely==2.*' numpy
+      - run: python -I scripts/habitat/region.py build data/habitat-zones.json out --forests ${{ matrix.shard.list }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tiles-${{ matrix.shard.n }}
+          path: out/zones
+          if-no-files-found: ignore
+          retention-days: 7
+
+  find:
+    needs: [plan, habitat]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.cells) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
+      - uses: actions/download-artifact@v7
+        with: { pattern: tiles-*, path: habitat/zones, merge-multiple: true }
+      - name: Search each square
+        run: |
+          mkdir results
+          bad=0
+          for c in ${{ matrix.shard.list }}; do
+            echo "== $c"
+            one() { python -I scripts/areas/find.py --shortlist -- "${c%,*}" "${c#*,}" 18 habitat "results/cell_$c.json"; }
+            one || { sleep 30; one; } || { echo "::error::square $c failed"; bad=1; }
+          done
+          exit $bad
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cells-${{ matrix.shard.n }}
+          path: results
+          retention-days: 7
+
+  join:
+    needs: find
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v7
+        with: { pattern: cells-*, path: results }
+      - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
+      - name: Publish as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view area-shortlist >/dev/null 2>&1 || gh release create area-shortlist --title "Area shortlist" --notes "Unchecked working list from the Area shortlist workflow. Not used by the app." --latest=false
+          gh release upload area-shortlist shortlist.json --clobber
