@@ -473,7 +473,7 @@ export function renderIntel(root, data, ctx = {}) {
       ...part('Your targets', list.targets),
       ...part('Also at their best, by night', list.night),
       ...part('Also at their best, at dusk', list.dusk),
-      el('p', { class: 'meta' }, 'Best means within 10% of a species\' own best month. Estimated from Sydney records, corrected for how many people were out looking, and the same season curve the scores use. Season only, not tonight\'s weather. Other species are ones found at the app\'s spots with at least 20 records.'));
+      el('p', { class: 'meta' }, 'An estimate from Sydney records. Season only, not tonight\'s weather.'));
     card.addEventListener('toggle', () => { state.peakOpen = card.open; });
     return card;
   }
@@ -557,7 +557,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
       peakCard(), search, groups, filters, sort, sortNote,
       listEl,
-      el('p', { class: 'meta in-foot' }, 'Life list counts species from your walk logs, heard or seen, plus your iNaturalist observations (set your username in Me, under Edit). Bars show the season for each species: bright within 10% of its best month, dimmer at half or more. Estimated from Sydney records corrected for how many people were out looking. Photos from iNaturalist, credited on each species page.')
+      el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
   }
 

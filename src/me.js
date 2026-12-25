@@ -204,7 +204,7 @@ export function renderMe(root, data, ctx = {}) {
       return el('li', { class: 'card me-saved' }, el('div', { class: 'me-saved-top' }, open, unstar), scoreLine, bar);
     });
     box.replaceChildren(
-      el('p', { class: 'meta me-note' }, `${ids.length} saved spot${ids.length === 1 ? '' : 's'}, best tonight first. Score out of 10 for the trip tonight, potential, never a guarantee.`),
+      el('p', { class: 'meta me-note' }, `${ids.length} saved spot${ids.length === 1 ? '' : 's'}, best tonight first.`),
       el('ul', { class: 'me-list' }, ...cards));
   }
 

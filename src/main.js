@@ -177,7 +177,7 @@ function asOfLine() {
   const st = scorer.status();
   const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
   const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
-  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}. Scores only change when these do.` : 'No forecast loaded.';
+  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}.` : 'No forecast loaded.';
   const storms = scorer.stormHours();
   const clock = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
   return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text,
@@ -193,12 +193,11 @@ function nightVerdict() {
     el('div', { class: 'meta' }, `${all.why}, for the animals at these spots.`),
     el('div', { class: 'nv-groups' }, ...['snakes', 'geckos', 'frogs'].map(part)));
 }
-/** Colour key: shown on Tonight and Plan (Lucas, 22 Dec). */
-function goLegend(note) {
+/** Colour key on Tonight and Plan. What the numbers mean is behind the question mark. */
+function goLegend() {
   return el('div', { class: 'go-legend', role: 'note' },
     el('div', { class: 'go-legend-bar' }, ...GO_LEVELS.map((_, i) => el('i', { class: `go-${i}` }))),
-    el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)),
-    el('details', { class: 'go-legend-more' }, el('summary', {}, 'What the numbers and colours mean'), ...(note ? [el('small', {}, note)] : []), el('small', {}, 'Numbers are the chance of a find. Colours say if it is worth going: green needs a good night (tonight against 10 years of Sydney nights for those animals) and a good spot (against the other spots in range for them), so a rare snake can be green at 5% at its best spots. Green held up on past nights for snakes and geckos; frogs only weakly.')));
+    el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)));
 }
 
 
@@ -457,7 +456,7 @@ function drawTonight() {
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS tonight`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
-  const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores tonight: the forecast could not be loaded. Spots below are ranked on habitat only.' : 'Score out of 10 for the trip tonight; percentages are the chance of each group in 2 hours. Tap a spot for the working. Potential, never a guarantee.';
+  const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores tonight: the forecast could not be loaded. Spots below are ranked on habitat only.' : '';
   const rough = roughBox(scoredRows);
   const f = currentFilter;
   const fit = scoredRows.length ? fitCard(data, 'tonight', {
@@ -471,7 +470,7 @@ function drawTonight() {
     el('h2', {}, 'Tonight'),
     ...(scorer ? [eveningLine()] : []),
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
-    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend(note)] : []),
+    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend()] : []),
     ...(scorer ? [asOfLine()] : []),
     ...(fit ? [fit] : []),
     el('div', { class: 'q-tools' }, ...(scored ? [sortBar] : []), el('span', { class: 'q-keep' }, savedChip(), ...keepChips())),
@@ -568,7 +567,7 @@ async function drawPlanner() {
   const spots = data.spots.filter((s) => !isClosed(s.id) && fits(s));
   const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
   const shutN = data.spots.filter((s) => isClosed(s.id)).length;
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights for all ${spots.length} verified spots. Potential, never a guarantee.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 nights, all ${spots.length} spots.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;

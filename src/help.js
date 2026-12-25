@@ -41,6 +41,8 @@ function sections({ spotCount, speciesCount }) {
       ['Score out of 10', 'How worthwhile the whole trip is tonight. 10 would be perfect.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
       ['Colour', 'Red means don\u2019t bother, green means go. It compares tonight with 10 years of Sydney nights, and the spot with others nearby. A rare snake can be green at 5%.'],
+      ['Best times chart', 'How the score moves through the evening, from the weather and when each animal is usually recorded.'],
+      ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],
     ['how', 'How it works them out', () => [list([

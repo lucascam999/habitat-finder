@@ -215,7 +215,7 @@ export function bestTimesCard({ evening, place, metric: asked, choose, siteFor, 
     return el('div', {},
       ends, el('ul', { class: 'bt-list' }, ...list.slice(0, MAX_SPECIES).map(row)),
       rest.length ? el('details', { class: 'bt-more' }, el('summary', {}, `${rest.length} more species`), el('ul', { class: 'bt-list' }, ...rest.map(row))) : null,
-      el('p', { class: 'meta bt-note' }, "Each point is a 2-hour search in that half hour's conditions: the forecast, the season, and when each species is usually recorded after sunset. An estimate: sightings show when people find animals, not only when animals move. Dusk reptiles have their own chart: set the map filter to dusk."),
+      el('p', { class: 'meta bt-note' }, 'An estimate for a 2-hour search at each time. For dusk reptiles, set the map filter to dusk.'),
       list.some((r) => r.few) ? el('p', { class: 'meta bt-note' }, `* Under ${FEW_RECORDS} timed evening records, so the time leans on similar species.`) : null);
   }
 

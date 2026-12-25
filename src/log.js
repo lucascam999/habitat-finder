@@ -30,7 +30,7 @@ import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
-import { repoWalksFor } from './inat-life.js';
+import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { assign, assignCard, toAssign } from './inat-assign.js';
 import { placedFinds } from './inat-finds.js';
 import { cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
@@ -726,10 +726,11 @@ export function renderLog(root, data, ctx = {}) {
       busy,
       learning: { on, walks: l.walks, shifts: biggestShifts(l, (id) => species.get(id)?.group), name: speciesName, onToggle: () => { writeStore(storage, LEARN_KEY, on ? 'off' : 'on'); location.reload(); } },
       onBack: () => { view = 'home'; draw({ top: true }); },
-      onCopy: async (b) => {
+      // Only the app owner has the project chat to paste it into.
+      onCopy: isOwner(getInatUser(storage)) && (async (b) => {
         const text = handover(rowsNow(), { name: speciesName, threatened, learnt: l });
         try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Paste it into the project chat'; } catch { download(`walk-patterns-${localDate()}.txt`, text, 'text/plain'); b.textContent = 'Saved as a file instead'; }
-      }
+      })
     });
   }
   // Older walks get their weather and habitat one at a time, once per visit.

@@ -86,7 +86,7 @@ export function mountOffline(o) {
       lastError ? el('div', { class: 'meta warn' }, `Last save failed: ${lastError}. The earlier copy is kept.`) : null,
       el('div', { class: 'label' }, 'Update on'),
       chips,
-      el('div', { class: 'meta' }, 'With no signal the plain map shows the saved NSW topo map instead (OpenStreetMap tiles cannot be saved). Closing the app keeps the copy; clearing the app\u2019s data in your browser settings removes it.'),
+      el('div', { class: 'meta' }, 'With no signal the map switches to the saved NSW topo map.'),
       el('div', { class: 'offline-actions' }, now, off)].filter(Boolean));
   }
 
