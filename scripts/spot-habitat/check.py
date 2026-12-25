@@ -41,7 +41,7 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'data' / 'spot-habitat.json'
-BOX = (150.80, -33.95, 151.55, -33.38)  # land cover is read for this box: widen it for spots further out
+BOX = (150.12, -33.95, 151.55, -33.28)  # land cover is read for this box: widen it for spots further out
 COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S36E150_Map.tif'
 FIRES = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Fire/NPWS_Fire_History/MapServer/0'
 K = np.array([111320 * math.cos(math.radians(33.65)), 110574])

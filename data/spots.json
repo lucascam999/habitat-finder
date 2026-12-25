@@ -11086,6 +11086,5115 @@
           }
         ]
       }
+    },
+    {
+      "id": "waterfall-track-mount-wilson",
+      "name": "Waterfall Track, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.51,
+        "lng": 150.377,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Waterfall Reserve car park, Waterfall Road",
+        "lat": -33.50845,
+        "lng": 150.37548,
+        "note": "Small reserve car park at the top of the loop."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Waterfall Track",
+        "source": {
+          "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+          "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+          "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.51&lng=150.377&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 23,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Rainforest gully and falls",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Tall forest around the car park",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Waterfall Creek",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.1,
+        "ascentM": 49,
+        "surface": "Bush track with steps, steep and slippery near the falls"
+      },
+      "howTo": [
+        "Start from the car park and walk the loop slowly down to Waterfall Creek. Give your eyes a few minutes in the dark at the falls: this walk is known for glow worms.",
+        "Stand still at each creek crossing and listen for tree frogs, then scan rocks and pool edges from the track.",
+        "Check the bank and wet rock beside the steps for geckos and small snakes on the climb back.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 930 to 980 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Steep and slippery beside the falls, with loose gravel on the way down",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+            "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.walkmyworld.com/posts/mount-wilson-waterfall-walk",
+            "title": "Walk My World: Mount Wilson waterfall walk, 1.4 km circuit, including doing it at night for glow worms",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+            "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.51&lng=150.377&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy-valley-track-mount-wilson",
+      "name": "Happy Valley Track, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.502,
+        "lng": 150.4,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Happy Valley picnic area, Mount Irvine Road",
+        "lat": -33.4994,
+        "lng": 150.3979,
+        "note": "Pull right off the narrow road at the picnic area. The track starts across the road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Happy Valley Track",
+        "source": {
+          "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+          "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+          "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.4&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 12,
+        "last90Days": 2,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Rainforest and tree fern gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Waterfall Creek at the bottom",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 1.4,
+        "ascentM": 173,
+        "surface": "Steep rainforest track, slippery at the bottom"
+      },
+      "howTo": [
+        "Cross Mount Irvine Road from the picnic area and take the left track down through the rainforest.",
+        "Take your time: it is short but steep. Listen at the stream and small waterfall at the bottom, then scan banks and tree fern trunks from the track.",
+        "Turn around at the stream and climb back the same way.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 760 to 920 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Steep, and slippery at the bottom: skip it after rain",
+        "A fallen tree lies across the start (Mt Wilson Progress Association)",
+        "Look both ways crossing the narrow road at night",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+            "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+            "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+            "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.4&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pheasants-cave-du-faurs-rocks",
+      "name": "Du Faurs Rocks and Pheasants Cave, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.503,
+        "lng": 150.364,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Turning area at the end of Du Faurs Rocks Road",
+        "lat": -33.50517,
+        "lng": 150.3629,
+        "note": "Unsealed road down from The Avenue beside the fire station. Park clear of the turning loop."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Pheasants Cave Track and Du Faurs Rocks",
+        "source": {
+          "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+          "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.503&lng=150.364&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 24,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Rock platforms and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Woodland below the rocks",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Damp gully at the cave",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 0.9,
+        "ascentM": 66,
+        "surface": "Rough track cut into rock, some steep sections"
+      },
+      "howTo": [
+        "Start at the rocks by the car. Scan ledges and crack edges by headlamp for geckos and small snakes. Look only, never lift rock.",
+        "Follow the Pheasants Cave track down through the rock to the damp gully and listen for frogs at the stream.",
+        "Turn around at the gully and come back the same way.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 900 to 960 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Lookouts and rock edges have big drops: stay on the track in the dark",
+        "Rough underfoot with steep steps",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+            "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.503&lng=150.364&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boronia-point-trail",
+      "name": "Boronia Point Trail, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.488,
+        "lng": 150.409,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Start of the fire trail, Farrer Road West",
+        "lat": -33.49524,
+        "lng": 150.40353,
+        "note": "Roadside only. Park off the road and clear of the trail."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Boronia Point Trail",
+        "source": {
+          "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+          "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.488&lng=150.409&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 5,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Dry ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Wetter forest near the start",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.0,
+        "ascentM": 60,
+        "surface": "Easy fire trail along a ridge"
+      },
+      "howTo": [
+        "Follow the fire trail left off Farrer Road West and along the ridge.",
+        "Walk the wheel tracks slowly for snakes crossing, and check the sandy edges and logs from the trail without moving them.",
+        "Stop short of the lookout over the Wollangambe River and come back the same way.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 820 to 880 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Lookout at the far end has a drop: stop before the edge",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+            "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.488&lng=150.409&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zircon-creek-trail",
+      "name": "Zircon Creek Trail, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.502,
+        "lng": 150.418,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Zircon Creek bend, Mount Irvine Road",
+        "lat": -33.49876,
+        "lng": 150.41414,
+        "note": "Broad, tight corner. Park on the left, right off the road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Zircon Creek Trail",
+        "source": {
+          "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+          "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+          "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.418&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 3,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Mountain ash and rainforest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Drier forest up top",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.3,
+        "ascentM": 37,
+        "surface": "Old logging trail through tall forest and rainforest"
+      },
+      "howTo": [
+        "Take the trail off the bend and follow it down through tall mountain ash forest towards the creek.",
+        "Listen on the wetter lower half for tree frogs and scan logs and the trail edge.",
+        "Come back the same way. Do not finish the old loop along Mount Irvine Road at night: it is narrow with no footpath.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 900 to 930 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Do not walk along Mount Irvine Road in the dark",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+            "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+            "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.418&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bogey-holes-fire-trail",
+      "name": "Bogey Holes Fire Trail, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.517,
+        "lng": 150.353,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Ryans Cutting, Mount Wilson Road",
+        "lat": -33.52245,
+        "lng": 150.35695,
+        "note": "Tight downhill corner about 3 km before the village. Pull right off the road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Bogey Holes Fire Trail",
+        "source": {
+          "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+          "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.517&lng=150.353&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 10,
+        "last90Days": 0,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Open ridge forest and heath",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Wet gully forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Small creeks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 3.5,
+        "ascentM": 158,
+        "surface": "Old fire trail, faint in places, one small creek to cross"
+      },
+      "howTo": [
+        "Walk down the fire trail from Ryans Cutting and over the small creek.",
+        "Listen at each crossing, then scan the open heathy ground and rock along the trail for snakes and geckos.",
+        "Turn around before the climb to the village and come back the same way.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 840 to 950 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "The trail is faint in places past the creek: follow the map line and turn back if you lose it",
+        "Creek crossings: do not cross after heavy rain",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+            "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.mtwilson.com.au/documents/mw-walks/886-sunday-walk-spur",
+            "title": "Mt Wilson walk map: Sunday Walk Spur and Bogey Holes Fire Trail",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.517&lng=150.353&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wollangambe-ridge-track",
+      "name": "Wollangambe track, ridge section, Mount Wilson",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.501,
+        "lng": 150.365,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Du Faurs Rocks Road, beside the Northern Fire Trail gate",
+        "lat": -33.50541,
+        "lng": 150.36444,
+        "note": "Park off the road and clear of the gate. The fire station car park is the back-up."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Wollangambe Entry Track",
+        "source": {
+          "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+          "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.501&lng=150.365&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 25,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Tall wet forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Dry ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Small creek crossing",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 2.9,
+        "ascentM": 177,
+        "surface": "Fire trail, then a well-worn bush track"
+      },
+      "howTo": [
+        "Go round the gate and along the fire trail, then take the signed Wollangambe track along the ridge.",
+        "Work the sandy track slowly for small snakes and scan rock outcrops for geckos.",
+        "Turn around where this map line ends. The track beyond drops steeply to the river canyons and is not for night walking.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 920 to 1020 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Do not go on down to the river: steep, exposed and used for canyoning",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+            "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.501&lng=150.365&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "red-hill-fire-trail",
+      "name": "Red Hill Fire Trail, Mount Wilson Road",
+      "subareaId": "bells-line-mount-banks",
+      "location": {
+        "lat": -33.541,
+        "lng": 150.353,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Pull-off at the start of the trail, Mount Wilson Road",
+        "lat": -33.54269,
+        "lng": 150.34383,
+        "note": "Dirt pull-off beside the trail, about 1 km from Bells Line of Road, before the landslip. Keep the trail clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Red Hill Fire Trail",
+        "source": {
+          "url": "https://www.openstreetmap.org/copyright",
+          "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.541&lng=150.353&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 6,
+        "last90Days": 0,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Dry ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.8,
+        "ascentM": 56,
+        "surface": "Wide, gentle fire trail"
+      },
+      "howTo": [
+        "Walk the fire trail along the ridge, scanning the wheel tracks and edges for snakes.",
+        "Check stumps, bark and rock from the trail for geckos. Leave everything where it lies.",
+        "Turn around at the end of the map line and come back the same way.",
+        "It starts before the landslip lights, so it still works if Mount Wilson village is cut off. Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 920 to 970 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "No walking guide describes this trail: its line comes from maps, and nobody has checked its condition",
+        "Traffic passes the pull-off at speed: park right off the road",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.541&lng=150.353&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "walls-lookout-track",
+      "name": "Walls Lookout Track, Pierces Pass",
+      "subareaId": "bells-line-mount-banks",
+      "location": {
+        "lat": -33.571,
+        "lng": 150.341,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Top car park, Pierces Pass Road",
+        "lat": -33.56622,
+        "lng": 150.34466,
+        "note": "First left after turning off Bells Line of Road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Walls Lookout Track",
+        "source": {
+          "url": "https://sydneyuncovered.com/walls-lookout-blue-mountains/",
+          "title": "Sydney Uncovered: Walls Lookout track, about 2 km return, unfenced at the end",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.341&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 52,
+        "last90Days": 4,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Heath and rock ledges",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Low ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.2,
+        "ascentM": 49,
+        "surface": "Easy track with a rough surface"
+      },
+      "howTo": [
+        "Walk the track slowly through heath and low forest. This is some of the best rock and heath in reach of Mount Wilson.",
+        "Scan rock ledges and crack edges for geckos and small snakes. Never lift or move rock.",
+        "Turn around where this map line ends, before the lookout.",
+        "Good at dusk too: skinks and dragons are the most recorded reptiles here.",
+        "The route sits at about 890 to 940 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "The lookout has no fence and a huge drop: this route stops before it",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://sydneyuncovered.com/walls-lookout-blue-mountains/",
+            "title": "Sydney Uncovered: Walls Lookout track, about 2 km return, unfenced at the end",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.mtwilson.com.au/walks-along-bells-line-of-road/walls-lookout-rigby-hill",
+            "title": "Mt Wilson Progress Association: Walls Lookout and Rigby Hill (which car park for which walk)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.341&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rigby-hill-track",
+      "name": "Rigby Hill Track, Pierces Pass",
+      "subareaId": "bells-line-mount-banks",
+      "location": {
+        "lat": -33.571,
+        "lng": 150.337,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Pierces Pass picnic area, lower car park",
+        "lat": -33.57019,
+        "lng": 150.33822,
+        "note": "At the bottom of the steep unsealed road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Rigby Hill Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/rigby-hill-walking-track",
+          "title": "NPWS: Rigby Hill walking track, 1.2 km return from Pierces Pass picnic area, unfenced cliffs over 200 m",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.337&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 49,
+        "last90Days": 4,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Rock and heath near the top",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 0.9,
+        "ascentM": 30,
+        "surface": "Rough track with a dip and a gentle climb"
+      },
+      "howTo": [
+        "Follow the Rigby Hill track from the picnic area. Do not take the Pierces Pass track down into the valley.",
+        "Scan the rock beside the track by headlamp for geckos. Look only, never lift rock.",
+        "Stop before the hilltop lookout and come back the same way. It is short, so pair it with Walls Lookout.",
+        "The route sits at about 860 to 890 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Cliffs here are over 200 m high and unfenced (NPWS): this route stops before the lookout",
+        "Steep unsealed road down to the car park",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/rigby-hill-walking-track",
+            "title": "NPWS: Rigby Hill walking track, 1.2 km return from Pierces Pass picnic area, unfenced cliffs over 200 m",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.mtwilson.com.au/walks-along-bells-line-of-road/walls-lookout-rigby-hill",
+            "title": "Mt Wilson Progress Association: Walls Lookout and Rigby Hill (which car park for which walk)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.337&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mount-banks-road-trail",
+      "name": "Mount Banks Road fire trail",
+      "subareaId": "bells-line-mount-banks",
+      "location": {
+        "lat": -33.583,
+        "lng": 150.372,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Mount Banks picnic area",
+        "lat": -33.57958,
+        "lng": 150.3644,
+        "note": "About 1 km in on an unsealed road. Room for about 10 cars."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Mount Banks Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/mount-banks-road-cycle-route/visitor-info",
+          "title": "NPWS: Mount Banks Road route, car park for about 10 vehicles, unsealed road in",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.583&lng=150.372&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 41,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath and rock cuttings",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Small creeks across the road",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.9,
+        "ascentM": 54,
+        "surface": "Wide management road, gentle"
+      },
+      "howTo": [
+        "Go round the gate and follow the old road around the side of Mount Banks.",
+        "Wide and easy, so good for spotting snakes on the road surface. Scan the cuttings and rock beside it for geckos.",
+        "Listen where small creeks cross under the road.",
+        "Turn around at the end of the map line and come back the same way.",
+        "The route sits at about 860 to 880 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Steep ground below the road in places: stay on it",
+        "The unsealed road in can be rough",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/mount-banks-road-cycle-route/visitor-info",
+            "title": "NPWS: Mount Banks Road route, car park for about 10 vehicles, unsealed road in",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.583&lng=150.372&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mount-banks-summit-track",
+      "name": "Mount Banks Summit Track",
+      "subareaId": "bells-line-mount-banks",
+      "location": {
+        "lat": -33.584,
+        "lng": 150.367,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Mount Banks picnic area",
+        "lat": -33.57958,
+        "lng": 150.3644,
+        "note": "About 1 km in on an unsealed road. Room for about 10 cars."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Mt Banks Summit Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-banks-summit-walk/visitor-info",
+          "title": "NPWS: Mount Banks Summit walk, 2.4 km return, grade 3, short steep hills",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.584&lng=150.367&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 43,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Heath and rock on the climb",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Tall wetter forest near the top",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.3,
+        "ascentM": 138,
+        "surface": "Formed track with steps and short steep hills"
+      },
+      "howTo": [
+        "Climb the summit track slowly through heath and rock.",
+        "Scan rock ledges and heath edges for geckos and small snakes. Never lift or move rock.",
+        "Turn around on the wetter forest near the top and come back the same way.",
+        "Go on a still night: the slope is open to the wind.",
+        "The route sits at about 870 to 1010 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "No fences near drops: stay on the track (NPWS)",
+        "Weather can turn quickly up here",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-banks-summit-walk/visitor-info",
+            "title": "NPWS: Mount Banks Summit walk, 2.4 km return, grade 3, short steep hills",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+            "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.584&lng=150.367&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "asgard-swamp-track",
+      "name": "Asgard Swamp Track, Mount Victoria",
+      "subareaId": "mount-victoria-victoria-falls",
+      "location": {
+        "lat": -33.561,
+        "lng": 150.29,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Locked gate about 4 km along Victoria Falls Road",
+        "lat": -33.56798,
+        "lng": 150.28465,
+        "note": "Small roadside area in front of the gate. Do not block the gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Asgard Swamp Track",
+        "source": {
+          "url": "https://www.walkmyworld.com/posts/asgard-swamp-thor-head",
+          "title": "Walk My World: Asgard Swamp and Thor Head from the locked gate on Victoria Falls Road",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.561&lng=150.29&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 118,
+        "last90Days": 7,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Swamp and small creeks beside the trail",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath and rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.3,
+        "ascentM": 116,
+        "surface": "Fire trail, downhill at first"
+      },
+      "howTo": [
+        "Go round the gate and down the fire trail to the swampy flat.",
+        "Listen for frogs beside the swamp from the trail. Do not walk into it: hanging swamps are fragile and threatened animals live in them.",
+        "Turn around where this map line ends, before the lookouts and the old mine.",
+        "The route sits at about 890 to 990 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Do not go on to the lookouts or the old mine at night: big drops and a dark tunnel",
+        "No signs: follow the map line",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.walkmyworld.com/posts/asgard-swamp-thor-head",
+            "title": "Walk My World: Asgard Swamp and Thor Head from the locked gate on Victoria Falls Road",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://bushwalkingnsw.com/walk.php?nid=1000",
+            "title": "Bushwalking NSW: Asgard Plateau, park at the locked gate and sign 4.1 km along Victoria Falls Road",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.561&lng=150.29&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ikara-head-trail",
+      "name": "Ikara Head Trail, Mount Victoria",
+      "subareaId": "mount-victoria-victoria-falls",
+      "location": {
+        "lat": -33.559,
+        "lng": 150.285,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Trail start about 3.6 km along Victoria Falls Road",
+        "lat": -33.56787,
+        "lng": 150.28142,
+        "note": "Room for only a car or two. If it is full, park further along the road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Ikara Head Trail",
+        "source": {
+          "url": "https://sydneyuncovered.com/ikara-head-trail/",
+          "title": "Sydney Uncovered: Ikara Head trail, 5.6 km return from Victoria Falls Road, unfenced at the end",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.559&lng=150.285&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 98,
+        "last90Days": 9,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest and heath",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.2,
+        "ascentM": 48,
+        "surface": "Easy old fire trail, overgrown in parts"
+      },
+      "howTo": [
+        "Follow the old fire trail along the ridge.",
+        "Check the trail surface for snakes and scan rock outcrops as the forest opens up.",
+        "Turn around at the end of the map line. The last part to Ikara Head is a cliff edge, so leave it for daylight.",
+        "The route sits at about 950 to 1000 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Overgrown in places: wear long pants and gaiters, and watch where you step",
+        "Ikara Head beyond is unfenced: this route stops before it",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://sydneyuncovered.com/ikara-head-trail/",
+            "title": "Sydney Uncovered: Ikara Head trail, 5.6 km return from Victoria Falls Road, unfenced at the end",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.559&lng=150.285&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "victoria-falls-track-dusk",
+      "name": "Victoria Falls Track, upper section",
+      "subareaId": "mount-victoria-victoria-falls",
+      "location": {
+        "lat": -33.571,
+        "lng": 150.293,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Victoria Falls lookout car park, end of Victoria Falls Road",
+        "lat": -33.57359,
+        "lng": 150.2921,
+        "note": "5 km of unsealed road, fine for a 2WD (NPWS)."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Victoria Falls Walking Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/victoria-falls-walking-track/visitor-info",
+          "title": "NPWS: Victoria Falls walking track, 4 km return, grade 4, very steep, many steps, parking at the lookout car park",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.293&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 114,
+        "last90Days": 7,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Dry slope forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Wet cliff-base forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 2.0,
+        "ascentM": 190,
+        "surface": "Steep track with many steps"
+      },
+      "howTo": [
+        "Best started before sunset: dragons, skinks and basking snakes are the most recorded reptiles here.",
+        "Work down the upper steps slowly, scanning the rock walls and wet seeps as it gets dark.",
+        "Turn around where this map line ends, before the falls, and allow plenty of time for the climb out.",
+        "The route sits at about 770 to 960 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Very steep with many steps (NPWS grade 4)",
+        "Unfenced cliffs over the Grose Valley. Stop well back from any edge in the dark",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/victoria-falls-walking-track/visitor-info",
+            "title": "NPWS: Victoria Falls walking track, 4 km return, grade 4, very steep, many steps, parking at the lookout car park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.293&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "burramoko-ridge-trail",
+      "name": "Burramoko Ridge Trail, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.612,
+        "lng": 150.296,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Near the locked gate, Ridgewell Road",
+        "lat": -33.62124,
+        "lng": 150.28866,
+        "note": "Small area that fills on weekends. Do not block the gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Burramoko Ridge Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/burramoko-ridge-hanging-rock-trail/visitor-info",
+          "title": "NPWS: Burramoko Ridge trail from the locked gate on Ridgewell Road",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.612&lng=150.296&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 108,
+        "last90Days": 8,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath and rock patches",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "black-rock-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.9,
+        "ascentM": 59,
+        "surface": "Wide, gentle fire trail"
+      },
+      "howTo": [
+        "Go round the locked gate and follow the wide fire trail along the ridge.",
+        "Watch the trail surface for snakes and listen at any wet patches after rain.",
+        "Turn around about half way at the end of the map line. The full trail ends at the Hanging Rock cliffs, which are no place to be at night.",
+        "The route sits at about 1020 to 1060 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Boggy after rain",
+        "Mountain bikes use this trail",
+        "Do not go on to Hanging Rock in the dark: unfenced, with a long drop",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/burramoko-ridge-hanging-rock-trail/visitor-info",
+            "title": "NPWS: Burramoko Ridge trail from the locked gate on Ridgewell Road",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.trailhiking.com.au/hikes/burramoko-ridge-hanging-rock-cycle-trail/",
+            "title": "Trail Hiking Australia: Burramoko Ridge trail, 10 km return in full, boggy after rain",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.612&lng=150.296&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pulpit-rock-track",
+      "name": "Pulpit Rock Track, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.619,
+        "lng": 150.325,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Pulpit Rock lookout car park, Pulpit Rock Road",
+        "lat": -33.6179,
+        "lng": 150.32837,
+        "note": "Unsealed road in from Hat Hill Road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Pulpit Rock Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pulpit-walking-track/visitor-info",
+          "title": "NPWS: Pulpit walking track, 7 km return in full, grade 3, can start from Pulpit Rock lookout on Hat Hill Road",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.619&lng=150.325&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 309,
+        "last90Days": 39,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Cliff-top heath and rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "black-rock-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Small creek dips",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.7,
+        "ascentM": 119,
+        "surface": "Formed track with many steps"
+      },
+      "howTo": [
+        "Leave the lookout and take the cliff-top track towards Govetts Leap.",
+        "Scan the sandstone on the uphill side for geckos and small snakes. Never lift or move rock.",
+        "Listen where the track dips to small creeks, then turn around at the end of the map line.",
+        "The route sits at about 920 to 990 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Unfenced cliffs over the Grose Valley. Stop well back from any edge in the dark. Not one for a foggy or windy night",
+        "Rockfalls have closed tracks below here (Govetts descent, parts of Rodriguez Pass): check NPWS alerts first",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pulpit-walking-track/visitor-info",
+            "title": "NPWS: Pulpit walking track, 7 km return in full, grade 3, can start from Pulpit Rock lookout on Hat Hill Road",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.619&lng=150.325&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "popes-glen-track",
+      "name": "Popes Glen Track, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.629,
+        "lng": 150.3,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Dell Street, Blackheath (street)",
+        "lat": -33.63248,
+        "lng": 150.29397,
+        "note": "Street parking opposite houses: arrive quietly and keep driveways clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Popes Glen Track",
+        "source": {
+          "url": "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/blue-mountains-blackheath-/braeside-govetts-and-pope-s-glen-track.html",
+          "title": "Wildwalks: Popes Glen track between Dell Street and the Boyd Beach junction, 2.1 km one way",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+          "title": "NSW land zoning: C2 Environmental Conservation under the track",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.629&lng=150.3&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 400,
+        "last90Days": 57,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Glen forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Rock walls and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "black-rock-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Popes Glen Creek",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Damp gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.7,
+        "ascentM": 105,
+        "surface": "Bush track beside a creek, some rocky steps"
+      },
+      "howTo": [
+        "Take the track from Dell Street down the glen beside Popes Glen Creek.",
+        "Listen at the bridges and wet ground, then scan the creek edge and rock walls.",
+        "Turn around at the end of the map line, before the cliff tops.",
+        "One of the best recorded places in reach: copperheads, water skinks and leaf-tailed geckos all turn up near here.",
+        "The route sits at about 940 to 1020 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Slippery rock steps after rain",
+        "Copperheads are often recorded here: wear boots and long pants",
+        "Turn around before the unfenced cliff tops near Horseshoe Falls"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/blue-mountains-blackheath-/braeside-govetts-and-pope-s-glen-track.html",
+            "title": "Wildwalks: Popes Glen track between Dell Street and the Boyd Beach junction, 2.1 km one way",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+            "title": "NSW land zoning: C2 Environmental Conservation under the track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.629&lng=150.3&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fairfax-heritage-track",
+      "name": "Fairfax Heritage Track, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.627,
+        "lng": 150.308,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Govetts Leap lookout car park",
+        "lat": -33.6283,
+        "lng": 150.31103,
+        "note": "Sealed car park at the end of Govetts Leap Road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Fairfax Heritage Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/fairfax-heritage-walking-track/visitor-info",
+          "title": "NPWS: Fairfax Heritage walking track, 1.8 km one way, grade 1, sealed, always open",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=150.308&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 412,
+        "last90Days": 61,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Swamp beside the path",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.5,
+        "ascentM": 54,
+        "surface": "Sealed, flat path with no steps"
+      },
+      "howTo": [
+        "Follow the sealed path from Govetts Leap towards the Heritage Centre.",
+        "The easiest walk of the trip: good for a cool or damp night when rough tracks are no fun.",
+        "Scan rock and tree trunks beside the path for leaf-tailed geckos, and listen near the swampy ground.",
+        "The route sits at about 970 to 1020 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Keep to the path near Govetts Leap: cliff edges close by",
+        "People and cars at the lookout after dark",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/fairfax-heritage-walking-track/visitor-info",
+            "title": "NPWS: Fairfax Heritage walking track, 1.8 km one way, grade 1, sealed, always open",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=150.308&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hat-hill-creek-fire-trail",
+      "name": "Hat Hill Creek Fire Trail, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.617,
+        "lng": 150.295,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Near the locked gate, Ridgewell Road",
+        "lat": -33.62124,
+        "lng": 150.28866,
+        "note": "Small area shared with the Burramoko Ridge trail. Do not block the gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Hat Hill Creek Fire Trail",
+        "source": {
+          "url": "https://www.openstreetmap.org/copyright",
+          "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+          "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.617&lng=150.295&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 216,
+        "last90Days": 22,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Heath and rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "black-rock-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Hat Hill Creek",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.4,
+        "ascentM": 72,
+        "surface": "Fire trail with a dip to the creek"
+      },
+      "howTo": [
+        "Go round the gate, then take the first fire trail on the right down towards Hat Hill Creek.",
+        "Scan the trail and rock beside it, and listen near the creek.",
+        "Turn around at the end of the map line and come back the same way.",
+        "The route sits at about 990 to 1060 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "No walking guide describes this trail: its line comes from maps, and nobody has checked its condition",
+        "Can be boggy after rain",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/burramoko-ridge-hanging-rock-trail/visitor-info",
+            "title": "NPWS: Burramoko Ridge trail from the locked gate on Ridgewell Road",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+            "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.617&lng=150.295&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hat-hill-canyon-track",
+      "name": "Hat Hill ridge track, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.611,
+        "lng": 150.317,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Junction of Godson Avenue and the unsealed road",
+        "lat": -33.61376,
+        "lng": 150.31579,
+        "note": "Unsealed road junction. Park clear of the track gate and the turning cars."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Hat Hill Canyon Entry Track",
+        "source": {
+          "url": "https://www.openstreetmap.org/copyright",
+          "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.611&lng=150.317&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 195,
+        "last90Days": 19,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest and heath",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.0,
+        "ascentM": 49,
+        "surface": "Narrow bush track along a ridge"
+      },
+      "howTo": [
+        "Go round the gate and follow the track out along the ridge.",
+        "Work the sandy track slowly for small snakes and check rock outcrops for geckos.",
+        "Turn around where this map line ends. Beyond it the track drops steeply to a canyon.",
+        "The route sits at about 950 to 1010 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Do not go on down to the canyon: steep and for daylight only",
+        "No walking guide describes this track: its line comes from maps, and nobody has checked its condition",
+        "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.611&lng=150.317&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mount-wilson-road-night-cruise",
+      "name": "Mount Wilson Road night cruise",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.532,
+        "lng": 150.349,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Pull-off on Bells Line of Road, just past the turn",
+        "lat": -33.54536,
+        "lng": 150.33569,
+        "note": "Big gravel pull-off beside the highway. Start and finish here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "public-road",
+        "name": "Mount Wilson Road",
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Transport Theme: mapped road and track",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Transport Theme: mapped road and track",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.532&lng=150.349&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 5,
+        "last90Days": 0,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest both sides",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Tall wet forest near the village",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 11.8,
+        "ascentM": 210,
+        "surface": "Sealed local road"
+      },
+      "howTo": [
+        "Drive from Bells Line of Road to Mount Wilson village and back, slowly, on a warm still night. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Wait for the green at the landslip and do not stop between the lights.",
+        "Pull fully off before you get out. For a walk on the way, Red Hill Fire Trail starts beside this road.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 900 to 1000 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming",
+        "Tight bends and drop-offs with little verge",
+        "Wombats and wallabies on the road"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: mapped road and track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://deeparrival.com/news/mount-wilson-road-reopens-visitors-december-21-2026-landslip/",
+            "title": "Deep Arrival: signals at the hairpin bend, council may close the road again after significant rain",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.532&lng=150.349&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "Council names the landslip lights but no gate, and it is the only road to Mount Wilson and Mount Irvine.",
+        "source": {
+          "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+          "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+          "checked": "2026-12-25"
+        }
+      }
+    },
+    {
+      "id": "mount-irvine-road-night-cruise",
+      "name": "Mount Irvine Road night cruise",
+      "subareaId": "mount-wilson-village",
+      "location": {
+        "lat": -33.499,
+        "lng": 150.411,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Cathedral Reserve, Mount Irvine Road",
+        "lat": -33.501,
+        "lng": 150.3904,
+        "note": "Reserve car park. Camping here was listed as closed in October while the road was being fixed, so check the signs."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "public-road",
+        "name": "Mount Irvine Road",
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Transport Theme: mapped road and track",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+          "title": "NSW Transport Theme: mapped road and track",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.499&lng=150.411&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 7,
+        "last90Days": 1,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Rainforest and tall wet forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Drier ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 18.5,
+        "ascentM": 296,
+        "surface": "Sealed local road"
+      },
+      "howTo": [
+        "Drive from Mount Wilson village to Mount Irvine and back, slowly. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "The rainforest around Cathedral Reserve and Zircon Creek is best on a damp night, when frogs come onto the road.",
+        "Stop only at a reserve or where you can pull fully off, then search on foot.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 800 to 1030 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Narrow road with blind corners: let locals pass",
+        "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming",
+        "Wombats and wallabies on the road"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: mapped road and track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+            "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://deeparrival.com/news/mount-wilson-road-reopens-visitors-december-21-2026-landslip/",
+            "title": "Deep Arrival: signals at the hairpin bend, council may close the road again after significant rain",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.499&lng=150.411&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "Public road and the only way to Mount Irvine. No gate was found on it.",
+        "source": {
+          "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+          "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+          "checked": "2026-12-25"
+        }
+      }
+    },
+    {
+      "id": "victoria-falls-road-night-cruise",
+      "name": "Victoria Falls Road night cruise, Mount Victoria",
+      "subareaId": "mount-victoria-victoria-falls",
+      "location": {
+        "lat": -33.579,
+        "lng": 150.277,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Victoria Falls lookout car park, end of the road",
+        "lat": -33.57359,
+        "lng": 150.2921,
+        "note": "Turn around here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Victoria Falls Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/victoria-falls-walking-track/visitor-info",
+          "title": "NPWS: Victoria Falls walking track, 4 km return, grade 4, very steep, many steps, parking at the lookout car park",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.579&lng=150.277&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 75,
+        "last90Days": 5,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest both sides",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Swampy ground beside the road",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 10.4,
+        "ascentM": 134,
+        "surface": "Unsealed local road, fine for a 2WD (NPWS)"
+      },
+      "howTo": [
+        "Drive the unsealed road from the Great Western Highway to the lookout and back at a crawl. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Quiet dead-end road through 5 km of ridge forest, so the best snake road of the trip on a warm night.",
+        "Pull off at the Ikara Head or Asgard Swamp starts to search on foot.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "The route sits at about 960 to 1060 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Unsealed: slow down after rain",
+        "There is a gate near the highway end: do not drive in if it is shut or a fire or storm warning is out",
+        "Dead end with limited reception",
+        "Wildlife on the road"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/victoria-falls-walking-track/visitor-info",
+            "title": "NPWS: Victoria Falls walking track, 4 km return, grade 4, very steep, many steps, parking at the lookout car park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: mapped road and track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.579&lng=150.277&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "OpenStreetMap maps a gate near the highway end, tagged open to everyone, and NPWS says the area is always open except in poor weather or fire danger.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/victoria-falls-walking-track/visitor-info",
+          "title": "NPWS: Victoria Falls walking track, 4 km return, grade 4, very steep, many steps, parking at the lookout car park",
+          "checked": "2026-12-25"
+        }
+      }
+    },
+    {
+      "id": "perrys-lookdown-road-night-cruise",
+      "name": "Perrys Lookdown Road night cruise, Blackheath",
+      "subareaId": "blackheath-grose-rim",
+      "location": {
+        "lat": -33.601,
+        "lng": 150.334,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Perrys Lookdown car park, end of the road",
+        "lat": -33.59898,
+        "lng": 150.34552,
+        "note": "Turn around here. Keep quiet near the campers."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Perrys Lookdown Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/perrys-lookdown/visitor-info",
+          "title": "NPWS: Perrys Lookdown, Blackheath area always open, parking at the lookdown, 2WD",
+          "checked": "2026-12-25"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Blue Mountains National Park",
+          "checked": "2026-12-25"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.601&lng=150.334&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-25"
+        },
+        "radiusKm": 2,
+        "allTime": 81,
+        "last90Days": 15,
+        "checked": "2026-12-25"
+      },
+      "zones": [
+        {
+          "name": "Ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath and rock beside the road",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Small creek heads",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 5.6,
+        "ascentM": 77,
+        "surface": "Mixed sealed and unsealed local road (NPWS)"
+      },
+      "howTo": [
+        "Drive from Hat Hill Road to Perrys Lookdown and back at a crawl. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Heath and rock on both sides: watch the road edges for small snakes.",
+        "Park at the end and scan the rock beside the car park by headlamp. Never lift or move rock.",
+        "The route sits at about 940 to 1000 m, so it is colder than Sydney. Pick the warmest night for snakes."
+      ],
+      "hazards": [
+        "Unfenced cliffs over the Grose Valley. Stop well back from any edge in the dark",
+        "There is a gate at the start: do not drive in if it is shut or a fire or storm warning is out",
+        "Campers and cars at the end of the road",
+        "Wildlife on the road"
+      ],
+      "verified": {
+        "date": "2026-12-25",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/perrys-lookdown/visitor-info",
+            "title": "NPWS: Perrys Lookdown, Blackheath area always open, parking at the lookdown, 2WD",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: mapped road and track",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+            "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Blue Mountains National Park",
+            "checked": "2026-12-25"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.601&lng=150.334&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "OpenStreetMap maps a gate at the Hat Hill Road end, tagged not locked, and NPWS says the area is always open except in poor weather or fire danger.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/perrys-lookdown/visitor-info",
+          "title": "NPWS: Perrys Lookdown, Blackheath area always open, parking at the lookdown, 2WD",
+          "checked": "2026-12-25"
+        }
+      }
     }
   ]
 }

@@ -569,3 +569,17 @@ test('rough weather box: gust range, storm and rain hours, read for the hour the
   assert.deepEqual(roughLines([hours(om(20, 1, 0))], 40).at(-1), 'Rain: little or none.');
   assert.deepEqual(roughLines([], 40), []);
 });
+
+test('regions: habitat evidence never crosses from one far-off area to another', async () => {
+  const { regionsOf, regionalPriors } = await import('../../src/scoring/habitat-prior.js');
+  // Made-up spots: two chained near each other, one 90 km west.
+  const spot = (id, lat, lng) => ({ id, location: { lat, lng }, zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }] });
+  const spots = [spot('coast-a', -33.7, 151.1), spot('coast-b', -33.7, 151.3), spot('coast-c', -33.7, 151.5), spot('mountain', -33.7, 150.1)];
+  const region = regionsOf(spots);
+  assert.equal(region.get('coast-a'), region.get('coast-c'), 'chained through coast-b');
+  assert.notEqual(region.get('coast-a'), region.get('mountain'));
+  const records = new Map([['coast-a', { herpTotal: 150, local: { 'gully-frog': { allTime: 4 } } }]]);
+  const priorFor = regionalPriors(spots, records, [{ id: 'gully-frog', group: 'frogs' }]);
+  assert.ok(priorFor(spots[1]).rate('wet-forest-gully', 'gully-frog') > 0);
+  assert.equal(priorFor(spots[3]).rate('wet-forest-gully', 'gully-frog'), null);
+});

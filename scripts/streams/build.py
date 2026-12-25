@@ -27,7 +27,7 @@ from pathlib import Path
 from shapely import STRtree
 from shapely.geometry import shape
 
-BOX = (150.6, -34.1, 151.6, -33.3)
+BOX = (150.1, -34.1, 151.6, -33.2)
 STEP = 0.1
 HYDRO = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Water_Theme/MapServer/5'
 ESTUARY = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Estuaries/Estuaries/MapServer/0'
