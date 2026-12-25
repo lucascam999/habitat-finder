@@ -180,6 +180,10 @@ export function bestTimesCard({ evening, place, time = 'night', metric: asked, c
     for (let h = Math.ceil(from / 60); h * 60 < to; h++) if (!long || h % 3 === 0) hours.push(h);
     const cursor = svg('line', { class: 'bt-cursor', y1: PAD.top, y2: base });
     const dot = svg('circle', { class: 'bt-dot', r: 4.5 });
+    // Near the edge or just before now, the sunset label sits left of its line; now's label keeps clear of it.
+    const gap = nowMin === null ? Infinity : x(nowMin) - x(sunset);
+    const sunLeft = x(sunset) > W - 60 || (gap >= 0 && gap < 50);
+    const nowAnchor = Math.abs(gap) >= 50 ? 'middle' : gap >= 0 ? 'start' : 'end';
     const chart = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'bt-svg', 'aria-hidden': 'true' },
       ...[0, top / 2, top].flatMap((v) => [svg('line', { class: 'bt-grid', x1: PAD.left, x2: W - PAD.right, y1: y(v), y2: y(v) }), svg('text', { class: 'bt-tick', x: PAD.left - 4, y: y(v) + 3, 'text-anchor': 'end' }, tick(v))]),
       ...unsafe.map((u) => svg('rect', { class: 'bt-unsafe', x: x(u.from), y: PAD.top, width: x(u.to) - x(u.from), height: base - PAD.top })),
@@ -187,9 +191,9 @@ export function bestTimesCard({ evening, place, time = 'night', metric: asked, c
       ...marks.map((b) => svg('rect', { class: 'bt-best', x: x(b.from), y: PAD.top, width: x(b.to) - x(b.from), height: base - PAD.top })),
       ...hours.map((h) => svg('text', { class: 'bt-tick', x: x(h * 60), y: H - 5, 'text-anchor': 'middle' }, long ? clockText(h * 60).replace('midnight', '12am') : h === 24 ? '12' : clockText(h * 60).replace(/m$/, '').replace(/[ap]$/, ''))),
       svg('line', { class: 'bt-sun', x1: x(sunset), x2: x(sunset), y1: PAD.top, y2: base }),
-      svg('text', { class: 'bt-tick', x: x(sunset) + (x(sunset) > W - 60 ? -3 : 3), y: PAD.top - 3, 'text-anchor': x(sunset) > W - 60 ? 'end' : 'start' }, 'sunset'),
+      svg('text', { class: 'bt-tick', x: x(sunset) + (sunLeft ? -3 : 3), y: PAD.top - 3, 'text-anchor': sunLeft ? 'end' : 'start' }, 'sunset'),
       ...lines,
-      nowMin !== null && nowMin > from && nowMin < to ? svg('g', { class: 'bt-now' }, svg('line', { x1: x(nowMin), x2: x(nowMin), y1: PAD.top, y2: base }), svg('text', { class: 'bt-tick', x: x(nowMin), y: PAD.top - 3, 'text-anchor': 'middle' }, 'now')) : null,
+      nowMin !== null && nowMin > from && nowMin < to ? svg('g', { class: 'bt-now' }, svg('line', { x1: x(nowMin), x2: x(nowMin), y1: PAD.top, y2: base }), svg('text', { class: 'bt-tick', x: x(nowMin), y: PAD.top - 3, 'text-anchor': nowAnchor }, 'now')) : null,
       cursor, dot);
 
     const read = el('div', { class: 'bt-read', 'data-bt-read': '', 'aria-live': 'polite' });
