@@ -1,7 +1,7 @@
 name: Area shortlist
 
 # Runs the area finder (scripts/areas) over everything within a radius of one or
-# more centres and publishes one ranked list for a person to check. No AI.
+# more centres and joins it into one ranked list for a person to check. No AI.
 # Nothing here reaches the app. Run by hand: Actions > Area shortlist.
 
 on:
@@ -12,7 +12,7 @@ on:
       tiles_run: { description: 'Run id to reuse habitat tiles from (same centres, under 7 days old); empty builds them', default: '' }
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 concurrency:
@@ -112,9 +112,7 @@ jobs:
       - uses: actions/download-artifact@v7
         with: { pattern: cells-*, path: results }
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
-      - name: Publish as a release asset
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view area-shortlist >/dev/null 2>&1 || gh release create area-shortlist --title "Area shortlist" --notes "Unchecked working list from the Area shortlist workflow. Not used by the app." --latest=false
-          gh release upload area-shortlist shortlist.json --clobber
+      - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-ranked.json
+      # An artifact, not a release: a working list should not sit on a public page.
+      - uses: actions/upload-artifact@v7
+        with: { name: shortlist, path: shortlist-ranked.json, retention-days: 7 }

@@ -40,8 +40,9 @@ All limits in `config.json` are judgement calls.
 ## Shortlist for a whole region
 
 `.github/workflows/area-shortlist.yml` (Actions > Area shortlist) runs this over
-everything within a radius of one or more centres and publishes one ranked list
-as the `area-shortlist` release. It uses `--shortlist`, which keeps walks a
+everything within a radius of one or more centres and leaves one ranked list as
+the run's `shortlist` artifact (kept 7 days). To change only the finder's rules,
+give `tiles_run` an earlier run's id and it reuses those habitat tiles. It uses `--shortlist`, which keeps walks a
 person can settle and says in `check` what to settle: council land zoned C1 or
 C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
 Private land, no-entry areas, cultural places and cliffs still do. The rank in
