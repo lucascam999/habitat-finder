@@ -1,5 +1,5 @@
 import { withWalkStops } from './cruise-stops.js';
-import { goFor, siteGo, nightGo } from './scoring/go.js';
+import { goFor, siteGo, nightGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
@@ -205,6 +205,13 @@ function nightVerdict() {
     el('div', { class: 'meta' }, `${all.why}, for the animals at these spots.`),
     el('div', { class: 'nv-groups' }, ...['snakes', 'geckos', 'frogs'].map(part)));
 }
+/** Colour scale on Tonight and Plan. Lucas likes it (26 Dec 2026): keep it. */
+function goLegend() {
+  return el('div', { class: 'go-legend', role: 'note' },
+    el('div', { class: 'go-legend-bar' }, ...GO_LEVELS.map((_, i) => el('i', { class: `go-${i}` }))),
+    el('div', { class: 'go-legend-ends' }, el('span', {}, GO_LEVELS[0].word), el('span', {}, GO_LEVELS[GO_LEVELS.length - 1].word)));
+}
+
 // With a target species picked, the headline is that species' own chance
 // tonight (Lucas, 20 Dec), not the site score.
 function targetChance(score, id, key = 'today') {
@@ -474,7 +481,7 @@ function drawTonight() {
     el('h2', {}, 'Tonight'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
-    ...(scored ? [nightVerdict(), ...(times ? [times] : [])] : []),
+    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend()] : []),
     ...(fit ? [fit] : []),
     t.wrap,
     toolFold('tonight', 'Filter and sort', [tonightSavedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
@@ -665,7 +672,7 @@ async function drawPlanner() {
   const metricName = PLAN_CHIPS.find(([id]) => id === planMetric)?.[1] || nameOf(planMetric);
   const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
     el('div', { class: 'q-tools' }, pick, el('span', { class: 'q-keep' }, ...keepChips())));
-  root.replaceChildren(...head, chips, fold, strip, dayCard, ...(fit ? [fit] : []),
+  root.replaceChildren(...head, goLegend(), chips, fold, strip, dayCard, ...(fit ? [fit] : []),
     el('div', { class: 'label' }, `Best nights this week: ${metricName}`),
     outs.childElementCount ? outs : el('div', { class: 'meta' }, 'No good night in the forecast for this.'));
 }
