@@ -53,7 +53,7 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // and "as many other relevant filters" (19 Dec 2026).
 const FILTERS = [
   ['active', 'Peaking now'], ['targets', 'My targets'], ['life', 'On my life list'],
-  ['notseen', 'Not seen'], ['spots', 'In my spots'], ['threatened', 'Threatened']
+  ['notseen', 'Not seen'], ['spots', 'Near start point'], ['threatened', 'Threatened']
 ];
 
 /**
@@ -378,7 +378,8 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
-    if (f.has('spots') && !spotsFor.has(sp.id)) return false;
+    // Spots in the map's range, so it follows a trip start such as Mount Wilson.
+    if (f.has('spots') && ![...(spotsFor.get(sp.id)?.values() || [])].some((s) => ctx.inRange?.(s) ?? true)) return false;
     if (f.has('threatened') && !sp.threatened) return false;
     if (!state.q) return true;
     const q = state.q.toLowerCase();
@@ -636,10 +637,11 @@ export function renderIntel(root, data, ctx = {}) {
         stage.borrowed ? 'Few records here, so most of it is borrowed from similar species.' : null
       ].filter(Boolean).join(' '))) : null;
     const spots = [...(spotsFor.get(id)?.values() || [])];
+    if (ctx.kmTo) spots.sort((a, b) => ctx.kmTo(a) - ctx.kmTo(b)); // nearest to the start point first
     const spotList = spots.length ? el('ul', { class: 'in-spots' }, ...spots.map((s) => {
       const b = el('button', { type: 'button', class: 'linkish' }, s.name);
       b.addEventListener('click', () => ctx.openSpot?.(s.id));
-      return el('li', {}, b);
+      return el('li', {}, b, ...(ctx.kmTo ? [el('span', { class: 'meta' }, ` ${ctx.kmTo(s)} km`)] : []));
     })) : null;
     const look = (p.identification?.lookAlikes || []).length
       ? el('ul', { class: 'in-look' }, ...p.identification.lookAlikes.map((l) => el('li', {}, el('b', {}, l.name), ` ${l.howToTell}`)))

@@ -804,6 +804,15 @@ let closures = new Map();
 let alertsChecked = null;
 let sightingsChecked = null;
 let offlineApi = null;
+// What offline mode saves: tonight's picks, or from a trip base every spot
+// around it (reception is poor out there, and plans change on the day).
+const TRIP_SAVE_KM = 20;
+function offlineSpots() {
+  const origin = currentFilter.origin;
+  if (!TRIPS.some((t) => t.name === origin?.name)) return picked.map((p) => p.spot);
+  const near = (tonightData?.spots || []).filter((s) => kmBetween(origin, s.location) <= TRIP_SAVE_KM);
+  return near.length ? near : picked.map((p) => p.spot);
+}
 let clearCruise = null;
 let cruiseScoring = false;
 
@@ -1440,6 +1449,8 @@ const RENDERERS = {
     intelApi = renderIntel(root, data, {
       routeFor: (id) => spotRoutes.get(id) || null,
       openSpot: (id) => openSpot(id),
+      kmTo,
+      inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
       getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || HOME, group) ?? null,
       getTargets: () => starred,
       setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }
@@ -1585,7 +1596,7 @@ async function start() {
     });
     window.__hfMap = mapCtl;
     // Offline mode B (Lucas, 20 Dec): keep tonight's spots saved on the phone.
-    offlineApi = mountOffline({ getSpots: () => picked.map((p) => p.spot), routesById: spotRoutes, habitatDir: 'data/habitat' });
+    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat' });
     window.__hfOffline = offlineApi;
     offlineApi.spotsChanged();
   } catch (err) {
