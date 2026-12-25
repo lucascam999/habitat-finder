@@ -709,6 +709,7 @@ def main():
                 if o.get('nearbySpotId'): opt['nearbySpotId'] = o['nearbySpotId']
                 stops = []
                 stops = find_stops(line, creeks, falls, contours, ctree, cruise=o['mode'] == 'cruise', saline=saline)
+                if r.get('noRockStops'): stops = [s for s in stops if s['kind'] != 'rock']  # steep contours that are dunes or banks, not rock (reason in the recipe)
                 for st in o.get('stops', []):  # hand-written notes, e.g. where to turn back
                     want = min(st['atM'], one_way) if 'atM' in st else st['atFrac'] * one_way
                     stops.append({'kind': 'note', 'd': want, 'title': st['title'], 'habitat': st['habitat'], 'text': st['text']})
