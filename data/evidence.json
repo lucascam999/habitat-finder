@@ -2098,6 +2098,46 @@
           "checked": "2026-12-24"
         }
       ]
+    },
+    {
+      "id": "inat-blue-mountains-frog-fit",
+      "citation": "Habitat Finder analysis (scripts/fit-species-ratios.py): 884 research-grade iNaturalist frog records in the Blue Mountains around Mount Wilson (33.2 to 33.8 S, 150.1 to 150.6 E) since 2016, 444 timed 7pm to midnight between September and March, matched to Sydney evening weather (Open-Meteo archive at 33.78 S 151.12 E) because the mountain archive was not reachable that night. Rain totals over 3 days follow the same weather systems; temperatures do not transfer, so no temperature finding is used.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Blue Mountains (Mount Wilson area)",
+      "findings": [
+        {
+          "text": "Blue Mountains Tree Frog (79 of 444 evening frog records): share 1.16 after under 1 mm of rain in 3 days, 1.41 after 1 to 5 mm, 0.66 after 5 to 15 mm, 1.05 after 15 to 30 mm and 0.14 after 30 mm or more (1 record). It does not rise with rain the way the frog group does, so it joins the tree frog rain curve (estimate, small sample).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Common Eastern Froglet in the mountains (60 records): share rose with rain (3.2 after 30 mm or more in 3 days), matching its Sydney curve, which keeps the frog group rain curve.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "Sydney weather stands in for mountain weather; small samples; records follow observers.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/observations?taxon_id=20979&nelat=-33.2&nelng=150.6&swlat=-33.8&swlng=150.1&quality_grade=research",
+          "title": "iNaturalist research-grade frog records, Blue Mountains box",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "title": "Open-Meteo historical weather API",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }
