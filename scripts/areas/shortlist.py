@@ -53,12 +53,17 @@ def seen_share(mine, seen):
     return sum(map(near, mine)) / len(mine)
 
 
+def rough(r):
+    """A cruise that may be a management trail or need a four-wheel drive."""
+    return bool(r['forestTrack'] or re.search(r'trail|track|stock route', r['road'], re.I))
+
+
 def to_check(r):
     out = []
     if r['kind'] == 'cruise':
         out = ['whether a gate shuts at night', 'a safe place to stop' + ('' if r['mappedStop'] else ': none is mapped')]
         if r['throughRoad'] or r['topSpeed'] >= 80: out.append('how busy it is at night' + (f": signed {r['topSpeed']} km/h" if r['topSpeed'] else ''))
-        if r['forestTrack']: out.append('that an ordinary car is allowed and can get through: part is a forest track')
+        if rough(r): out.append('that an ordinary car is allowed and can get through: ' + ('part is a forest track' if r['forestTrack'] else 'the name says trail'))
         return out
     if not r['parking']['mappedCarPark']: out.append('room to park: no car park is mapped')
     if r['fastRoad']: out.append('the start is on a main or fast road')
@@ -75,7 +80,7 @@ def rank(r):
     """Habitat first. Points off for each thing that often sinks a walk in the full check (judgement calls)."""
     s = r['habitatScore'] + 0.5 * (r.get('habitats', 1) - 1)
     if r['kind'] == 'cruise':
-        s += 1.5 * r['mappedStop'] + r['bushBothSidesPct'] / 50 + (r['distanceKm'] >= 4) - 1.5 * (r['throughRoad'] or r['topSpeed'] >= 80) - 1.5 * r['forestTrack']
+        s += 1.5 * r['mappedStop'] + r['bushBothSidesPct'] / 50 + (r['distanceKm'] >= 4) - 1.5 * (r['throughRoad'] or r['topSpeed'] >= 80) - 1.5 * rough(r)
     if r['kind'] == 'walk':
         s += 1.5 * r['parking']['mappedCarPark'] + (r['twoMapsPct'] >= 70) + (r['namedPct'] >= 50)
         s -= 1.5 * r['fastRoad'] + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
