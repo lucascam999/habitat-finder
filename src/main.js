@@ -22,6 +22,7 @@ import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChance
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { cruiseRoads } from './cruise.js';
+import { createConfirm } from './confirm-ui.js';
 import { createRecce } from './recce-ui.js';
 import { createSpotEdits } from './spot-edits.js';
 import { editsCard } from './spot-edits-ui.js';
@@ -671,6 +672,7 @@ async function drawPlanner() {
 let appData = null;
 let openSpotId = null;
 let recce = null;
+let confirmRow = null;
 let spotEdits = null;
 let editsBox = null;
 let spotEditsShown = '';
@@ -723,7 +725,8 @@ function openSpot(id, optionId, fit = true) {
     onToggleSave: () => { toggleSaved(id); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
-    recceActions: recce && mapCtl ? recce.actions(spot, () => recce.start(mapCtl.map, spot), () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); }) : null
+    confirmRow: confirmRow?.(id),
+    editButton: recce && mapCtl ? recce.editButton(() => recce.start(mapCtl.map, spot), () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); }) : null
   });
   showTab('spot');
   root.dataset.spot = id;
@@ -1524,7 +1527,7 @@ const RENDERERS = {
   me(root, data) {
     meApi = renderMe(root, data, {
       accountCard: () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { ownerTools: () => isOwner(getInatUser()), copyRules })) : null),
-      editsCard: () => (spotEdits?.approving() ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
+      editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null,
@@ -1613,6 +1616,11 @@ async function start() {
     changed: () => { clearTimeout(sendSoon); sendSoon = setTimeout(() => backup?.sync(), 1500); }
   });
   backup?.onSynced(() => spotEdits.sync());
+  confirmRow = createConfirm({
+    edits: spotEdits,
+    // The row redraws itself, so the page can stay where it is.
+    onSaved: (id) => { if (openSpotId === id) spotEditsShown = recce.print(id); }
+  });
   recce = createRecce({
     edits: spotEdits,
     onChange: (id) => { if (openSpotId === id) redrawSpot(); },
