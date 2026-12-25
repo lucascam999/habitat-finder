@@ -18248,6 +18248,885 @@
           }
         ]
       }
+    },
+    {
+      "id": "cave-creek-hill-top",
+      "name": "Cave Creek Track, Hill Top",
+      "subareaId": "hill-top-bargo-river",
+      "location": {
+        "lat": -34.338,
+        "lng": 150.496,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Cave Creek car park, Wilson Drive, Hill Top",
+        "lat": -34.34083,
+        "lng": 150.49208,
+        "note": "Car park with a toilet just off Wilson Drive."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "bargo-river-sca",
+      "route": {
+        "kind": "walking-track",
+        "name": "Cave Creek Walking Track",
+        "source": {
+          "url": "https://visitsouthernhighlands.com.au/operator/cave-creek-walking-track",
+          "title": "Destination Southern Highlands: Cave Creek Walking Track, 2.6 km return, car park off Wilson Drive",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://visitsouthernhighlands.com.au/operator/cave-creek-walking-track",
+          "title": "Destination Southern Highlands: Cave Creek Walking Track, 2.6 km return, car park off Wilson Drive",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.338&lng=150.496&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 13,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Cave Creek gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone ledges beside the track",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.1,
+        "ascentM": 64,
+        "surface": "Bush track with short steep parts and steps"
+      },
+      "howTo": [
+        "Start from the car park and follow the one main track down through the woodland.",
+        "Scan the sandstone ledges on the uphill side and check bark and logs as you pass.",
+        "The gully near the bottom is damp rainforest: stop, turn your light off and listen.",
+        "Turn around where the map line ends, before the steep part down to the cave, and come back the same way."
+      ],
+      "hazards": [
+        "Short steep sections and steps",
+        "The track was closed for a rebuild around 2021. No closure is listed now, but check for signs at the start",
+        "Some work near the cave was still unfinished in 2024: turn back before it"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://visitsouthernhighlands.com.au/operator/cave-creek-walking-track",
+            "title": "Destination Southern Highlands: Cave Creek Walking Track, 2.6 km return, car park off Wilson Drive",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://pioneerwalks.com.au/walk/cave-creek/",
+            "title": "Pioneer Walks: Cave Creek, one main track, rebuilt (updated July 2026)",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-river-state-conservation-area",
+            "title": "NPWS: Bargo River State Conservation Area, sandstone woodland with warm temperate rainforest at Cave Creek",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.338&lng=150.496&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "starlights-trail-nattai",
+      "name": "Starlights Trail, Nattai",
+      "subareaId": "nattai-wattle-ridge",
+      "location": {
+        "lat": -34.301,
+        "lng": 150.417,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Wattle Ridge car park, end of Wattle Ridge Road",
+        "lat": -34.29719,
+        "lng": 150.42895,
+        "note": "National park car park at the end of the road, outside the management gate."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "nattai-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Nattai Road fire trail and Starlights Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+          "title": "NPWS: Starlights trail visitor info, starts at Wattle Ridge car park, always open, Grade 4",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+          "title": "NPWS: Starlights trail visitor info, starts at Wattle Ridge car park, always open, Grade 4",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.301&lng=150.417&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 7,
+        "last90Days": 1,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Dry ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone ledges",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Dams and soaks beside the trail",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.3,
+        "ascentM": 88,
+        "surface": "Dirt fire trail, then a rough foot track"
+      },
+      "howTo": [
+        "Walk past the gate along the Nattai Road fire trail. It is wide, so snakes on it are easy to see.",
+        "Listen for frogs near the dams beside the trail, but stay on the trail: the paddocks are private.",
+        "Follow the signs for Starlights Trail and turn around where the map line ends, before the steep drop.",
+        "Come back the same way."
+      ],
+      "hazards": [
+        "Remote, with little or no phone signal: tell someone your plan",
+        "Private land beside the trail: do not cross fences",
+        "Steep, rough track into the valley past the turnaround"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+            "title": "NPWS: Starlights trail visitor info, starts at Wattle Ridge car park, always open, Grade 4",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/nattai-national-park/visitor-info",
+            "title": "NPWS: Nattai National Park, always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.301&lng=150.417&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nepean-river-camden-south",
+      "name": "Nepean River Path, Camden South",
+      "subareaId": "nepean-river-camden",
+      "location": {
+        "lat": -34.072,
+        "lng": 150.7,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "End of Ulmarra Avenue, Camden South",
+        "lat": -34.07779,
+        "lng": 150.70055,
+        "note": "Small car park at the end of the street, or park on the street. Keep quiet near the houses."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "camden-council-riverside",
+      "route": {
+        "kind": "walking-track",
+        "name": "Nepean River Cycleway",
+        "source": {
+          "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+          "title": "Camden Council: Nepean River Cycleway, 4 km, past the wetlands reserve and Kings Bush reserve",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Camden Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+          "title": "Camden Council: Nepean River Cycleway, 4 km, past the wetlands reserve and Kings Bush reserve",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.072&lng=150.7&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 67,
+        "last90Days": 7,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "River bank and wetland",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tylers-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-short-necked-turtle",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "River flat forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 4.0,
+        "ascentM": 20,
+        "surface": "Flat shared path"
+      },
+      "howTo": [
+        "Follow the shared path north from the end of Ulmarra Avenue.",
+        "Stop at the wetland and wherever the path nears the river, turn your light off and listen for frogs.",
+        "Scan the path edges and tree trunks between stops.",
+        "Turn around where the map line ends and come back the same way."
+      ],
+      "hazards": [
+        "Urban edge: expect other people and bikes",
+        "The river flats flood: stay away when the river is up"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+            "title": "Camden Council: Nepean River Cycleway, 4 km, past the wetlands reserve and Kings Bush reserve",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.072&lng=150.7&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mckell-avenue-night-cruise",
+      "name": "McKell Avenue night cruise, Royal National Park",
+      "subareaId": "royal-np-west",
+      "location": {
+        "lat": -34.145,
+        "lng": 151.009,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Waterfall village, near the station",
+        "lat": -34.1352,
+        "lng": 150.99535,
+        "note": "Public car park at the Waterfall end. Start the drive here, and stop only at the marked lay-bys."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "royal-np",
+      "route": {
+        "kind": "public-road",
+        "name": "McKell Avenue",
+        "source": {
+          "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+          "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road, main link from Waterfall)",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+          "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road, main link from Waterfall)",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.145&lng=151.009&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 195,
+        "last90Days": 10,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Wet forest down to the Hacking River",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge woodland near Waterfall",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Creek crossings",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-short-necked-turtle",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 9.0,
+        "ascentM": 226,
+        "surface": "Sealed public road"
+      },
+      "howTo": [
+        "Drive slowly from Waterfall down to the junction with Lady Wakehurst Drive and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "The lower half is wet forest near the Hacking River, best on a warm damp night.",
+        "Stop only where you can pull fully off the road, and stay on the road: the park closes at 8:30pm.",
+        "Let faster cars pass."
+      ],
+      "hazards": [
+        "Winding 60 km/h road with other traffic: never stop on a bend",
+        "Deer and wallabies on the road at night",
+        "Closes at short notice after landslips or heavy rain"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+            "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road, main link from Waterfall)",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.transport.nsw.gov.au/news-and-events/media-releases/mckell-avenue-emergency-repairs-completed-on-time",
+            "title": "Transport for NSW: McKell Avenue reopened, both lanes open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+            "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.145&lng=151.009&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "A classified public road and the main link between Waterfall and the park. No gate is mapped on it, and Transport for NSW had to announce its own closure when it needed the road shut overnight for repairs. The park itself closes at 8:30pm, so stay on the road.",
+        "source": {
+          "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+          "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road)",
+          "checked": "2026-12-26"
+        }
+      }
     }
   ]
 }
