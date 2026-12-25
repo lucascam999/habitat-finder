@@ -3981,6 +3981,98 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "longneck-lagoon-track-dusk",
+   "options": [
+    {
+     "id": "track",
+     "label": "Longneck Lagoon walking track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the stile on Cattai Road south along the lagoon's west bank and back the same way.",
+     "waypoints": [
+      [
+       150.89013,
+       -33.57273
+      ],
+      [
+       150.89092,
+       -33.57914
+      ],
+      [
+       150.89135,
+       -33.5804
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "angophora-reserve-avalon",
+   "options": [
+    {
+     "id": "track",
+     "label": "Angophora Reserve Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the Palmgrove Road entrance west along the reserve trail and back.",
+     "waypoints": [
+      [
+       151.32052,
+       -33.63795
+      ],
+      [
+       151.31485,
+       -33.63608
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "bellbird-hill-reserve-kurrajong-heights",
+   "options": [
+    {
+     "id": "track",
+     "label": "Bellbird Hill circuit",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the lookout car park down the gully track and back.",
+     "waypoints": [
+      [
+       150.63313,
+       -33.5375
+      ],
+      [
+       150.63318,
+       -33.53831
+      ],
+      [
+       150.63342,
+       -33.53941
+      ],
+      [
+       150.63322,
+       -33.53989
+      ],
+      [
+       150.6337,
+       -33.54019
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The bushland layer does not cover Bellbird Hill Reserve. The track runs from the lookout car park (road reserve) into lot 10 DP719776, the Hawkesbury City Council lookout reserve with a circuit track below the lookout (hawkesbury.org reserve page; Destination NSW lookout listing)."
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},

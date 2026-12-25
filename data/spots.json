@@ -20261,6 +20261,550 @@
           "checked": "2026-12-26"
         }
       }
+    },
+    {
+      "id": "longneck-lagoon-track-dusk",
+      "name": "Longneck Lagoon walking track (Scheyville NP)",
+      "subareaId": "scheyville-longneck-lagoon",
+      "location": {
+        "lat": -33.577,
+        "lng": 150.8915,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Cattai Road verge before the Longneck Creek bridge",
+        "lat": -33.5726,
+        "lng": 150.8899,
+        "note": "NPWS says park off Cattai Road just before the bridge; the track starts over a stile in the boundary fence. Pull fully off the road: Cattai Road is fast."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "scheyville-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Longneck Lagoon walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/longneck-lagoon-walking-track",
+          "title": "NPWS: Longneck Lagoon walking track, Scheyville NP, 4 km along the banks of a permanent freshwater wetland through forest; park open 8am to 8pm Sep to Apr, 8am to 6pm May to Aug",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Scheyville National Park",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.577&lng=150.8915&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 22,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Longneck Lagoon banks",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Woodland beside the lagoon",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.7,
+        "ascentM": 5,
+        "surface": "Bush track along the lagoon"
+      },
+      "howTo": [
+        "Park on the Cattai Road verge just before the Longneck Creek bridge and cross the stile in the boundary fence.",
+        "Follow the track along the lagoon banks, listening for frogs and scanning the water's edge and fallen timber with a torch.",
+        "Turn around where this map line ends and come back the same way. Do not walk back along Cattai Road.",
+        "The park closes at 8pm in summer (6pm in winter): this is listed as a dusk walk with a closing-time note."
+      ],
+      "hazards": [
+        "Cattai Road is fast: park fully off it and do not walk along it",
+        "Lagoon edges are soft and boggy after rain",
+        "Snakes bask on the track at dusk in warm weather"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/longneck-lagoon-walking-track",
+            "title": "NPWS: Longneck Lagoon walking track, Scheyville NP, 4 km along the banks of a permanent freshwater wetland through forest; park open 8am to 8pm Sep to Apr, 8am to 6pm May to Aug",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/longneck-lagoon-walking-track/visitor-info",
+            "title": "NPWS: Longneck Lagoon visitor info, park off Cattai Road just before the Longneck Creek bridge, track reached by a stile over the boundary fence",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Scheyville National Park",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.577&lng=150.8915&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "angophora-reserve-avalon",
+      "name": "Angophora Reserve, Avalon Beach",
+      "subareaId": "avalon-bilgola-reserves",
+      "location": {
+        "lat": -33.637,
+        "lng": 151.318,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Palmgrove Road at the reserve entrance, Avalon Beach",
+        "lat": -33.63795,
+        "lng": 151.32052,
+        "note": "Kerbside on Palmgrove Road at the reserve entrance (council address 58 Palmgrove Rd). Keep clear of driveways."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "northern-beaches-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Angophora Reserve Trail",
+        "source": {
+          "url": "https://www.openstreetmap.org/#map=17/-33.6370/151.3177",
+          "title": "OpenStreetMap: Angophora Reserve Trail from Palmgrove Road west through the reserve",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Northern Beaches Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/angophora-bushland-reserve",
+          "title": "Northern Beaches Council: Angophora Bushland Reserve, 58 Palmgrove Road, Avalon Beach; protected Aboriginal shelter site; dogs on leash",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.637&lng=151.318&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 150,
+        "last90Days": 10,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Sheltered gully forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-eyed-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "gully-shadeskink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Spotted gum and sandstone ridge",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 2.4,
+        "ascentM": 126,
+        "surface": "Bush track"
+      },
+      "howTo": [
+        "Park on Palmgrove Road at the reserve entrance and follow the Angophora Reserve Trail west into the gully.",
+        "Walk slowly with a torch: check tree trunks and sandstone faces for geckos and the track edges for small snakes on warm, humid nights.",
+        "Turn around where this map line ends and come back the same way.",
+        "The reserve protects an important Aboriginal shelter site: stay on the track and keep out of rock overhangs."
+      ],
+      "hazards": [
+        "Aboriginal cultural site in the reserve: stay on the track, do not enter or disturb rock shelters",
+        "Steep, slippery sections in the gully after rain",
+        "Residential streets at both ends: park considerately and keep noise down"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/angophora-bushland-reserve",
+            "title": "Northern Beaches Council: Angophora Bushland Reserve, 58 Palmgrove Road, Avalon Beach; protected Aboriginal shelter site; dogs on leash",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Angophora_Reserve",
+            "title": "Wikipedia: Angophora Reserve, 18.5 ha council reserve between Avalon Beach, Clareville and Taylors Point, a wildlife corridor",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=17/-33.6370/151.3177",
+            "title": "OpenStreetMap: Angophora Reserve Trail from Palmgrove Road west through the reserve",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.637&lng=151.318&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bellbird-hill-reserve-kurrajong-heights",
+      "name": "Bellbird Hill Reserve, Kurrajong Heights",
+      "subareaId": "kurrajong-heights",
+      "location": {
+        "lat": -33.539,
+        "lng": 150.6335,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bell Bird Hill Lookout car park, Bells Line of Road",
+        "lat": -33.53769,
+        "lng": 150.63312,
+        "note": "Lookout car park off Bells Line of Road; the track starts just below the lookout."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "hawkesbury-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Bellbird Hill Reserve circuit track",
+        "source": {
+          "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+          "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Hawkesbury City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+          "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.539&lng=150.6335&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 35,
+        "last90Days": 2,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Wet gully forest and creek line",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 0.7,
+        "ascentM": 28,
+        "surface": "Bush track"
+      },
+      "howTo": [
+        "Park at the Bell Bird Hill Lookout car park and take the track that starts just below the lookout.",
+        "Walk slowly through the gully forest and along the creek line, listening for frogs and checking tree trunks and rock for geckos.",
+        "It is short: pair it with other spots along Bells Line of Road on the same night."
+      ],
+      "hazards": [
+        "Bells Line of Road is fast and busy: stay off it and keep to the car park",
+        "Steep, slippery sections in the gully",
+        "Check signs at the car park on the night: no opening hours were found"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+            "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.sydney.com/destinations/sydney/sydney-north/hawkesbury/attractions/bell-bird-hill-lookout",
+            "title": "Destination NSW: Bell Bird Hill Lookout, Kurrajong Heights",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.539&lng=150.6335&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
     }
   ]
 }
