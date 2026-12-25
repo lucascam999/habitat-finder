@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildSchema } from '../src/data.js';
 import { validate } from '../src/validate.js';
-import { ISSUE_PREFIX, applyChanges, parseIssue, recordProblems, threatenedNamed } from '../src/recce-core.js';
+import { ISSUE_PREFIX, OLD_ISSUE_PREFIX, applyChanges, parseIssue, recordProblems, threatenedNamed } from '../src/recce-core.js';
 
 /** Returns { recce, results: [{ number, ok, message }] }. */
 export function ingest(issues, { recce, spots, species, schema, owner }) {
@@ -19,7 +19,7 @@ export function ingest(issues, { recce, spots, species, schema, owner }) {
   const results = [];
   let live = recce;
   for (const issue of [...issues].sort((a, b) => a.number - b.number)) {
-    if (issue.pull_request || issue.user?.login !== owner || !issue.title?.startsWith(ISSUE_PREFIX)) continue;
+    if (issue.pull_request || issue.user?.login !== owner || ![ISSUE_PREFIX, OLD_ISSUE_PREFIX].some((p) => issue.title?.startsWith(p))) continue;
     try {
       const change = parseIssue(issue.body);
       const problems = change.add.flatMap((r, i) => {

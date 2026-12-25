@@ -322,13 +322,6 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10');
 });
 
-test('map: unverified candidates load but stay hidden until zoomed in', async ({ page }) => {
-  await openMap(page, '?data=tests/fixtures/good');
-  const map = page.locator('#map');
-  await expect(map).toHaveAttribute('data-unverified-count', '1');
-  await expect(map).toHaveAttribute('data-unverified-shown', 'false');
-});
-
 test('plan: a week of nights, pick a day and a group @site', async ({ page }) => {
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });

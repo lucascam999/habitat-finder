@@ -1,6 +1,6 @@
 name: Recce notes
 
-# When Lucas submits recce notes from the app (a GitHub issue titled "Recce:"),
+# When Lucas submits recce notes from the app (a GitHub issue titled "Spot details:"),
 # check them, add them to data/recce.json, close the issue and redeploy. Only
 # issues by the repository owner are read. Every open one is picked up each
 # time, so none is lost if several arrive together. Runs with no AI.
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   recce:
-    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Recce:'))
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'Spot details:') || startsWith(github.event.issue.title, 'Recce:')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

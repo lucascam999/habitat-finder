@@ -9,7 +9,7 @@ const spot = readJson('tests/fixtures/good/spots.json').spots[0];
 const schema = loadSchemas().recce;
 const park = (over = {}) => ({ ...makeRecord({ id: 'parking-1', spotId: spot.id, kind: 'parking', name: 'Side of the road', at: { lat: -33.701234567, lng: 151.1 }, signs: 'none-seen', via: 'map', seenOn: '2026-12-23' }), ...over });
 const species = [{ commonName: "Test's Broad-headed Snake", scientificName: 'Testus fakus', threatened: true }, { commonName: 'Common Test Frog', scientificName: 'Rana testa' }];
-const issue = (number, add, remove = [], over = {}) => ({ number, title: 'Recce: 1 change', user: { login: 'owner' }, body: new URL(issueLink(add, remove).url).searchParams.get('body'), ...over });
+const issue = (number, add, remove = [], over = {}) => ({ number, title: number % 2 ? 'Spot details: 1 change' : 'Recce: 1 change', user: { login: 'owner' }, body: new URL(issueLink(add, remove).url).searchParams.get('body'), ...over });
 const run = (issues, recce = []) => ingest(issues, { recce, spots: [spot], species, schema, owner: 'owner' });
 
 test('records from the panel pass the schema', () => {

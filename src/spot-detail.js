@@ -277,7 +277,7 @@ function shareButton(onShare) {
 }
 
 function recceButton(onRecce) {
-  const b = el('button', { type: 'button', class: 'btn recce-open', 'data-recce-open': '' }, 'Recce: add parking, a road or a gate');
+  const b = el('button', { type: 'button', class: 'btn recce-open', 'data-recce-open': '' }, 'Edit spot details');
   b.addEventListener('click', onRecce);
   return b;
 }

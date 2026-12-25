@@ -6,7 +6,7 @@
 // public bushland), long enough, through good herp habitat (data/habitat
 // zones), and starts at a public road. iNaturalist records are counted as
 // support only. The best new ones go into data/candidates.json as
-// "unverified": shown faintly on the map, never in Tonight, until a person
+// "unverified": a private shortlist, never shown in the app, until a person
 // or an AI sweep checks access, hours, parking and cultural sites.
 //
 // Each run scans the next ring out from home (config.json) and saves how far

@@ -1628,7 +1628,6 @@ async function start() {
       // NPWS-closed spots never reach the map, so they drop out of Tonight and Plan too.
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
-      unverified: data.candidates || [],
       scorer,
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
       onZoneTap: (info) => {
