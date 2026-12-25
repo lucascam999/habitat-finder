@@ -676,3 +676,6 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .rough { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; padding: 8px 10px; border-left: 4px solid var(--go-bar-0); border-radius: 8px; background: var(--panel-2); font-size: 0.78rem; line-height: 1.35; }
 .rough b { color: var(--go-0); font-size: 0.88rem; }
 .rough a { color: var(--accent); }
+/* Map tiles at half zoom steps left a 1 px gap, seen as a thin line across the
+   map (Lucas, 26 Dec 2026). Each tile is drawn half a pixel bigger, solid. */
+.leaflet-container img.leaflet-tile { mix-blend-mode: normal; width: 256.5px !important; height: 256.5px !important; }

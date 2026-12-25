@@ -49,6 +49,10 @@ Each lead was opened at its source through a page reader before use.
 
 Street and house lighting, cats and foxes, frog disease (chytrid), track noise, how long pools hold water, canopy cover, and rock crevices smaller than the maps show. None has a per-spot source yet.
 
+## Outside Sydney
+
+The check works anywhere in NSW (26 Dec 2026). A spot outside its main box gets its own box about 15 km past the route, with land cover, creek sizes and tidal water worked out for that box, and Hawkesbury Sandstone read from the government map where the app's rock layer stops. A river that rises outside the box is measured on the part inside it. Land cover files are now named by their box: an old file for a smaller box had read Darwins Walk as 0% built up, when Jamison Creek is about 11%.
+
 ## New spots
 
 `python3 -I scripts/spot-habitat/check.py <cacheDir> <spotId>`, then `node --test tests/unit/spot-habitat.test.js`. Fix the data, never the limits. Add published tests to `data/water-tests.json` only after opening the source.
