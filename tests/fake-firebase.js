@@ -4,7 +4,7 @@ export function fakeFirebase() {
   const users = new Map(); // email -> { uid, password }
   const docs = new Map(); // path -> { fields, updateTime }
   let tick = 0;
-  const fake = { users, docs, down: false, failPhotos: false, requests: 0 };
+  const fake = { users, docs, down: false, failPhotos: false, approver: null, requests: 0 };
   const session = (uid) => ({ localId: uid, idToken: `id:${uid}`, refreshToken: `refresh:${uid}`, expiresIn: '3600' });
   const bad = (status, message, code) => ({ status, body: { error: { message, status: code } } });
   const out = (path, d) => ({ name: `projects/p/databases/(default)/documents/${path}`, fields: d.fields, updateTime: d.updateTime });
@@ -29,18 +29,23 @@ export function fakeFirebase() {
       return { status: 200, body: { user_id: uid, id_token: `id:${uid}`, refresh_token: `refresh:${uid}`, expires_in: '3600' } };
     }
     const uid = auth.replace('Bearer id:', '');
-    const mine = (path) => path.startsWith(`users/${uid}/`);
+    // Spot edits: people reach their own, the approver reaches all and writes what is public.
+    const mine = (path, write = false) => {
+      if (path.startsWith('public/')) return !write || uid === fake.approver;
+      if (path.startsWith('edits/')) return Boolean(uid) && (uid === fake.approver || (path !== 'edits/' && (docs.get(path)?.fields.uid.stringValue ?? uid) === uid));
+      return path.startsWith(`users/${uid}/`);
+    };
     const denied = bad(403, 'Missing or insufficient permissions.', 'PERMISSION_DENIED');
-    if (url.endsWith(':batchGet')) {
+    if (url.split('?')[0].endsWith(':batchGet')) {
       const names = JSON.parse(text).documents.map(rel);
-      if (!names.every(mine)) return denied;
+      if (!names.every((n) => mine(n))) return denied;
       return { status: 200, body: names.map((p) => (docs.has(p) ? { found: out(p, docs.get(p)) } : { missing: p })) };
     }
     if (url.endsWith(':commit')) {
       const { writes } = JSON.parse(text);
       for (const w of writes) {
         const path = rel(w.update?.name || w.delete);
-        if (!mine(path)) return denied;
+        if (!mine(path, true)) return denied;
         if (fake.failPhotos && path.includes('/photos/')) return bad(503, 'busy', 'UNAVAILABLE');
         const now = docs.get(path);
         if (w.currentDocument?.exists === false && now) return bad(409, 'exists', 'ALREADY_EXISTS');

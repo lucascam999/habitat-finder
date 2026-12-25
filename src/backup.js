@@ -57,6 +57,7 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
   let again = false;
   let photosListed = null; // ids online, listed once per app open
   const listeners = new Set();
+  const afterSync = []; // each runs on its own, so one failing never stops the next
   const status = { busy: false, error: '', needsSignIn: false };
   const tell = () => { for (const f of listeners) f(); };
 
@@ -238,6 +239,8 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
     if (running) { again = true; return running; }
     const locks = globalThis.navigator?.locks;
     running = (locks ? locks.request('hf-backup', run) : run()).finally(() => { running = null; });
+    // What follows a backup (shared walks) runs on its own, so it never holds up or fails one.
+    running.then(() => { if (!status.error) for (const f of afterSync) Promise.resolve().then(f).catch((err) => console.info('[habitat-finder] after backup', err.code || err.message)); });
     return running;
   }
 
@@ -297,6 +300,10 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
     status: () => ({ ...status, uid: account()?.uid, email: account()?.email, on: Boolean(account()?.refreshToken), lastOk: readState().lastOk, reader: Boolean(account()?.reader), clashes: Boolean(readState().clashes) }),
     onChange: (f) => { listeners.add(f); return () => listeners.delete(f); },
     sync,
+    /** A login for src/sharing.js to use: { api, token, uid }. */
+    async session() { const token = await idToken(); return { api, token, uid: account().uid }; },
+    /** Run something after every backup that worked. Can be called more than once. */
+    onSynced(fn) { afterSync.push(fn); },
     signUp: (email, password) => enter('signUp', email, password),
     signIn: (email, password, how) => enter('signIn', email, password, how),
     guestWalks,

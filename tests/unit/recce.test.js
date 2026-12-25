@@ -1,23 +1,29 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadSchemas, readJson } from './helpers.js';
-import { validate } from '../../src/validate.js';
-import { applyChanges, issueLink, makeRecord, mergeRecce, parseIssue, pathKm, recordProblems, simplify, threatenedNamed, tidyStore } from '../../src/recce-core.js';
-import { ingest } from '../../scripts/recce-ingest.mjs';
+import { readJson } from './helpers.js';
+import { fakeFirebase } from '../fake-firebase.js';
+import { createBackup } from '../../src/backup.js';
+import { createSpotEdits } from '../../src/spot-edits.js';
+import { cleanEdit, makeRecord, mergeStores, pathKm, readShared, recordProblems, simplify, threatenedNamed } from '../../src/recce-core.js';
 
 const spot = readJson('tests/fixtures/good/spots.json').spots[0];
-const schema = loadSchemas().recce;
+const spots = new Map([[spot.id, spot]]);
 const park = (over = {}) => ({ ...makeRecord({ id: 'parking-1', spotId: spot.id, kind: 'parking', name: 'Side of the road', at: { lat: -33.701234567, lng: 151.1 }, signs: 'none-seen', via: 'map', seenOn: '2026-12-23' }), ...over });
 const species = [{ commonName: "Test's Broad-headed Snake", scientificName: 'Testus fakus', threatened: true }, { commonName: 'Common Test Frog', scientificName: 'Rana testa' }];
-const issue = (number, add, remove = [], over = {}) => ({ number, title: number % 2 ? 'Spot details: 1 change' : 'Recce: 1 change', user: { login: 'owner' }, body: new URL(issueLink(add, remove).url).searchParams.get('body'), ...over });
-const run = (issues, recce = []) => ingest(issues, { recce, spots: [spot], species, schema, owner: 'owner' });
 
-test('records from the panel pass the schema', () => {
-  assert.deepEqual(validate(park(), schema.$defs.record, schema), []);
-  assert.equal(park().lat, -33.70123);
+test('an edit from the panel comes back whole, and anything else in it is dropped', () => {
   const road = makeRecord({ id: 'road-1', spotId: spot.id, kind: 'road', name: ' ', path: [[-33.7, 151.1], [-33.71, 151.11]], via: 'gps', seenOn: '2026-12-23' });
-  assert.deepEqual(validate(road, schema.$defs.record, schema), []);
-  assert.deepEqual(recordProblems(road, spot), []);
+  for (const r of [park(), road]) assert.deepEqual(cleanEdit({ ...r, html: '<b>', uid: 'x' }, r.id, spots), r);
+  assert.equal(park().lat, -33.70123);
+});
+
+test('an edit that is not usable is refused', () => {
+  for (const over of [{ lat: -35 }, { lat: 'x' }, { kind: 'road' }, { kind: 'constructor' }, { spotId: 'nope' }, { name: 5 }, { seenOn: '<i>' }, { kind: 'road', path: [[1], [2]] }]) {
+    assert.equal(cleanEdit(park(over), 'parking-1', spots), null, JSON.stringify(over));
+  }
+  for (const x of [null, 5, 'x', {}]) assert.equal(cleanEdit(x, 'a', spots), null);
+  assert.equal(cleanEdit(park(), 'Bad id', spots), null);
+  assert.deepEqual(readShared('{"edits":[null,{}],"correct":{"a":null}}', spots), { edits: [], correct: {} });
 });
 
 test('a note far from its spot, or the wrong shape, is refused', () => {
@@ -34,45 +40,168 @@ test('a long recorded drive is thinned but keeps its ends and length', () => {
   assert.ok(Math.abs(pathKm(out) - pathKm(path)) / pathKm(path) < 0.05);
 });
 
-test('phone changes sit on top of live notes until they are live', () => {
-  const live = [park(), park({ id: 'parking-2' })];
-  const edited = park({ name: 'Edited' });
-  const store = { records: [edited, park({ id: 'parking-3' })], removed: ['parking-2'] };
-  assert.deepEqual(mergeRecce(live, store).map((x) => [x.rec.id, x.rec.name, x.state]), [['parking-1', 'Edited', 'phone'], ['parking-3', 'Side of the road', 'phone']]);
-  assert.deepEqual(tidyStore([edited], store), { records: [park({ id: 'parking-3' })], removed: [] });
-});
-
-test('the form link round trips and stays short enough for GitHub', () => {
-  const many = Array.from({ length: 60 }, (_, i) => park({ id: `parking-${i}` }));
-  const link = issueLink(many);
-  assert.ok(link.url.length <= 7500);
-  assert.equal(link.sent.length + link.left, 60);
-  assert.equal(parseIssue(new URL(link.url).searchParams.get('body')).add.length, link.sent.length);
-  assert.throws(() => parseIssue('nothing here'));
-});
-
 test('threatened species names are caught, others are not', () => {
   assert.equal(threatenedNamed('saw a tests broad headed snake here', species).length, 1);
   assert.equal(threatenedNamed('common test frog calling', species).length, 0);
 });
 
-test('ingest: adds, replaces and removes', () => {
-  const out = run([issue(1, [park()]), issue(2, [park({ name: 'Newer' })], ['old'])], [park({ id: 'old' })]);
-  assert.deepEqual(out.results.map((r) => r.ok), [true, true]);
-  assert.deepEqual(out.recce.map((r) => [r.id, r.name]), [['parking-1', 'Newer']]);
-  assert.equal(applyChanges(out.recce, { add: [], remove: ['parking-1'] }).length, 0);
+test('two phones changing edits at once keep both', () => {
+  const out = mergeStores({ records: [park({ name: 'Mine' })], removed: ['old'] }, { records: [park(), park({ id: 'two' }), park({ id: 'old' })], removed: [] });
+  assert.deepEqual(out.records.map((r) => [r.id, r.name]), [['parking-1', 'Mine'], ['two', 'Side of the road']]);
 });
 
-test('ingest: ignores other people, refuses bad notes without stopping good ones', () => {
-  const out = run([
-    issue(1, [park()], [], { user: { login: 'someone-else' } }),
-    issue(2, [park()], [], { title: 'A normal issue' }),
-    issue(3, [park({ extra: 'x' })]),
-    issue(4, [park({ name: 'Testus fakus under rock' })]),
-    issue(5, [park({ spotId: 'nope' })]),
-    issue(6, [], [], { body: null }),
-    issue(7, [park({ id: 'fine' })])
-  ]);
-  assert.deepEqual(out.results.map((r) => [r.number, r.ok]), [[3, false], [4, false], [5, false], [6, false], [7, true]]);
-  assert.deepEqual(out.recce.map((r) => r.id), ['fine']);
+function phone(fire, { approver = false } = {}) {
+  const m = new Map();
+  const storage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } };
+  const config = { projectId: 'p', apiKey: 'k' };
+  const backup = createBackup({ storage, config, fetcher: fire.fetcher });
+  const edits = createSpotEdits({ backup, config, fetcher: fire.fetcher, storage, spots: [spot], species, isApprover: () => approver });
+  const see = () => edits.forSpot(spot.id).map((x) => [x.rec.name, x.state, x.mine]);
+  return { m, backup, edits, see };
+}
+const PASS = 'long-enough-one';
+async function three() {
+  const fire = fakeFirebase();
+  const boss = phone(fire, { approver: true });
+  await boss.backup.signUp('boss@test.example', PASS);
+  fire.approver = boss.backup.status().uid;
+  const ann = phone(fire);
+  await ann.backup.signUp('ann@test.example', PASS);
+  return { fire, boss, ann, guest: phone(fire) };
+}
+
+test('own edit at once, everyone else only after it is approved, and it can be taken down', async () => {
+  const { fire, boss, ann, guest } = await three();
+  ann.edits.save(park());
+  assert.deepEqual(ann.see(), [['Side of the road', 'here', true]]);
+  await ann.edits.sync();
+  assert.deepEqual(ann.see(), [['Side of the road', 'waiting', true]]);
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), []);
+
+  await boss.edits.sync();
+  assert.deepEqual(boss.see(), [['Side of the road', 'asked', false]]);
+  await boss.edits.approve(['parking-1']);
+  assert.deepEqual(boss.edits.queue(), []);
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), [['Side of the road', 'live', false]]);
+  await ann.edits.sync();
+  assert.deepEqual(ann.see(), [['Side of the road', 'live', true]]);
+
+  // A change goes back to be looked over; the approved one stays up meanwhile.
+  ann.edits.save(park({ name: 'Newer' }));
+  await ann.edits.sync();
+  await boss.edits.sync();
+  assert.equal(boss.edits.queue()[0].was.name, 'Side of the road');
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), [['Side of the road', 'live', false]]);
+  await boss.edits.approve(['parking-1']);
+  await boss.edits.takeDown('parking-1');
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), []);
+  await ann.edits.sync();
+  assert.deepEqual(ann.see(), [['Newer', 'refused', true]]);
+  assert.equal([...fire.docs.keys()].filter((k) => k.startsWith('edits/')).length, 0);
+});
+
+test('rejected stays with its author and is not sent again until changed', async () => {
+  const { boss, ann } = await three();
+  ann.edits.save(park());
+  await ann.edits.sync();
+  await boss.edits.sync();
+  await boss.edits.reject('parking-1');
+  await ann.edits.sync();
+  await ann.edits.sync();
+  assert.deepEqual(ann.see(), [['Side of the road', 'refused', true]]);
+  await boss.edits.sync();
+  assert.deepEqual(boss.edits.queue(), []);
+  ann.edits.save(park({ name: 'Better' }));
+  await ann.edits.sync();
+  await boss.edits.sync();
+  assert.equal(boss.edits.queue()[0].rec.name, 'Better');
+});
+
+test('removing: a waiting one is withdrawn, an approved one is asked about', async () => {
+  const { boss, ann, guest } = await three();
+  ann.edits.save(park());
+  await ann.edits.sync();
+  ann.edits.remove('parking-1');
+  await ann.edits.sync();
+  await boss.edits.sync();
+  assert.deepEqual(boss.edits.queue(), []);
+  ann.edits.save(park({ id: 'two' }));
+  await ann.edits.sync();
+  await boss.edits.sync();
+  await boss.edits.approve(['two']);
+  await ann.edits.sync();
+  ann.edits.remove('two');
+  assert.deepEqual(ann.see(), []);
+  await ann.edits.sync();
+  assert.deepEqual(ann.see(), []);
+  await boss.edits.sync();
+  assert.equal(boss.edits.queue()[0].takeBack, true);
+  await boss.edits.approve(['two']);
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), []);
+});
+
+test('the approver\'s own edits go straight to everyone', async () => {
+  const { boss, guest } = await three();
+  boss.edits.save(park());
+  await boss.edits.sync();
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), [['Side of the road', 'live', false]]);
+  boss.edits.remove('parking-1');
+  await boss.edits.sync();
+  await guest.edits.sync();
+  assert.deepEqual(guest.see(), []);
+});
+
+test('a threatened species name is never sent, and never approved if someone sends it anyway', async () => {
+  const { fire, boss, ann } = await three();
+  ann.edits.save(park({ name: 'Testus fakus under rock' }));
+  await ann.edits.sync();
+  assert.deepEqual(ann.see(), [['Testus fakus under rock', 'blocked', true]]);
+  assert.equal([...fire.docs.keys()].some((k) => k.startsWith('edits/')), false);
+  fire.docs.set('edits/bad', { updateTime: 't0', fields: { uid: { stringValue: 'u2' }, json: { stringValue: JSON.stringify(park({ name: 'Testus fakus under rock' })) }, at: { stringValue: 'x' } } });
+  fire.docs.set('edits/junk', { updateTime: 't0', fields: { uid: { stringValue: 'u2' }, json: { stringValue: '{' }, at: { stringValue: 'y' } } });
+  await boss.edits.sync();
+  await boss.edits.approve(['bad', 'junk']);
+  assert.equal(boss.edits.queue().length, 2);
+  assert.equal(fire.docs.has('public/spotEdits'), false);
+});
+
+test('still correct: one each, counted once approved', async () => {
+  const { boss, ann, guest } = await three();
+  ann.edits.confirm(spot.id, '2030-01-01');
+  ann.edits.confirm(spot.id, '2030-01-02');
+  assert.deepEqual(ann.edits.correct(spot.id), { n: 1, last: '2030-01-02', mine: '2030-01-02' });
+  await ann.edits.sync();
+  await boss.edits.sync();
+  assert.equal(boss.edits.queue().length, 1);
+  await boss.edits.approve(boss.edits.queue().map((q) => q.id));
+  boss.edits.confirm(spot.id, '2030-01-03');
+  await boss.edits.sync();
+  await guest.edits.sync();
+  assert.deepEqual(guest.edits.correct(spot.id), { n: 2, last: '2030-01-03', mine: null });
+  boss.edits.unconfirm(spot.id);
+  await boss.edits.sync();
+  await guest.edits.sync();
+  assert.equal(guest.edits.correct(spot.id).n, 1);
+});
+
+test('no signal: nothing is lost and approved edits still show', async () => {
+  const { fire, boss, ann, guest } = await three();
+  boss.edits.save(park());
+  await boss.edits.sync();
+  await guest.edits.sync();
+  fire.down = true;
+  ann.edits.save(park({ id: 'two', name: 'Two' }));
+  await assert.rejects(ann.edits.sync());
+  await assert.rejects(guest.edits.sync());
+  assert.deepEqual(guest.see(), [['Side of the road', 'live', false]]);
+  assert.match(ann.edits.problem(), /No connection/);
+  fire.down = false;
+  await ann.edits.sync();
+  assert.equal(ann.see().find((x) => x[0] === 'Two')[1], 'waiting');
 });

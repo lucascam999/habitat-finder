@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }, info) => {
   page.on('console', (m) => { if (m.type() === 'error') info.errors_.push(m.text()); });
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   await page.route(/portal\.spatial\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }));
-  await page.route(/api\.inaturalist\.org/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
+  await page.route(/api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   await routeFakeForecast(page);
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Testville', admin1: 'New South Wales', country_code: 'AU', latitude: -33.75, longitude: 151.2 }] } }));
 });

@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { fakeFirebase } from '../fake-firebase.js';
+import { routeFakeForecast } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -8,10 +10,8 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
-  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   testInfo.errors_ = errors;
-  // Only the app owner's phone offers to send notes to the live app.
-  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));
 });
 test.afterEach(async ({}, testInfo) => { expect(testInfo.errors_, 'console and page errors').toEqual([]); });
 
@@ -52,11 +52,8 @@ test('recce: add parking by crosshair, keep it over a reload, edit and remove it
   const card = page.locator('.recce-card');
   await expect(card).toContainText('Added details, not confirmed');
   await expect(card).toContainText('Pull-off, 2 cars. No signs seen.');
-  await expect(card).toContainText('Only on this phone so far');
+  await expect(card).toContainText('Only you can see it');
   await expect(page.locator('#map .hf-recce-pin')).toHaveText('P?');
-  const href = await card.locator('[data-recce-send]').getAttribute('href');
-  expect(href).toContain('github.com/lucascam999/habitat-finder/issues/new');
-  expect(new URL(href).searchParams.get('body')).toContain('Pull-off, 2 cars');
 
   // Edit: untouched, the place stays put.
   await card.locator('[data-recce-edit]').click();
@@ -120,6 +117,95 @@ test('recce: a note naming a threatened species stays on the phone', async ({ pa
   await page.locator('.rc-types [data-kind="note"]').click();
   await page.locator('[data-recce-name]').fill(`${sp.commonName} here`);
   await page.locator('[data-recce-save]').click();
-  await expect(page.locator('[data-recce-blocked]')).toBeVisible();
-  await expect(page.locator('[data-recce-send]')).toHaveCount(0);
+  await expect(page.locator('.recce-card li')).toHaveAttribute('data-state', 'blocked');
+  await expect(page.locator('.recce-card')).toContainText('names a threatened species, so only you can see it');
+});
+
+test('edits: one phone adds, Lucas approves on Me, someone with no login sees it, and he takes it down', async ({ browser }, testInfo) => {
+  test.setTimeout(120000);
+  const fire = fakeFirebase();
+  const SPOT = 'darri-track';
+  const phone = async (email, owner = false) => {
+    const { baseURL, viewport, userAgent, isMobile, hasTouch, storageState } = testInfo.project.use;
+    const ctx = await browser.newContext({ baseURL, viewport, userAgent, isMobile, hasTouch, storageState, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => testInfo.errors_.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') testInfo.errors_.push(m.text()); });
+    await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+    await page.route(/portal\.spatial\.nsw\.gov\.au|api\.inaturalist\.org/, (r) => r.fulfill({ json: {} }));
+    await routeFakeForecast(page);
+    await fire.route(page);
+    if (owner) await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));
+    let opens = 0;
+    const open = async (hash = '') => {
+      await page.goto(`/index.html?again=${opens += 1}${hash}`); // a new address, so it loads afresh
+      await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+    };
+    await open();
+    if (email) {
+      await page.getByRole('tab', { name: 'Me' }).click();
+      const card = page.locator('[data-backup]');
+      await card.getByRole('button', { name: 'Log in or join' }).click();
+      await card.getByLabel('Email').fill(email);
+      await card.getByLabel('Password').fill('long-enough-one');
+      await card.getByRole('button', { name: 'Create account' }).click();
+      await expect(card).toContainText('You are logged in');
+    }
+    return { page, open, ctx };
+  };
+  fire.approver = 'u1';
+  const boss = await phone('boss@test.example', true);
+  const ann = await phone('ann@test.example');
+  await expect(ann.page.locator('[data-edits-card]')).toHaveCount(0);
+
+  await ann.open(`#spot=${SPOT}`);
+  await ann.page.locator('[data-recce-correct]').click();
+  await expect(ann.page.locator('[data-recce-said]')).toContainText('You said the parking, gates and tracks here were right');
+  await ann.page.locator('[data-recce-open]').click();
+  await ann.page.locator('[data-recce-name]').fill('Pull-off, 2 cars');
+  await ann.page.locator('[data-recce-save]').click();
+  await expect(ann.page.locator('.recce-card')).toContainText('Only you can see it until it has been looked over');
+
+  await boss.open();
+  await expect(boss.page.locator('[data-tab="me"]')).toHaveAttribute('data-edits', '2');
+  await boss.page.getByRole('tab', { name: 'Me' }).click();
+  const list = boss.page.locator('[data-edits-card]');
+  await expect(list).toContainText('Edits to check (2)');
+  await expect(list).toContainText('Pull-off, 2 cars');
+  if (process.env.SHOTS) {
+    await list.scrollIntoViewIfNeeded(); await boss.page.screenshot({ path: `${process.env.SHOTS}/list.png` });
+    await ann.page.locator('.recce-card').scrollIntoViewIfNeeded(); await ann.page.screenshot({ path: `${process.env.SHOTS}/own.png` });
+  }
+
+  const guest = await phone(null);
+  await guest.open(`#spot=${SPOT}`);
+  await expect(guest.page.locator('.recce-card')).toHaveCount(0);
+  await guest.page.locator('[data-recce-login]').click();
+  await expect(guest.page.locator('[data-backup]')).toBeVisible();
+
+  await list.locator('li', { hasText: 'Pull-off' }).getByRole('button', { name: 'Approve' }).click();
+  await expect(list).toContainText('Edits to check (1)');
+  await list.locator('[data-edits-correct]').getByRole('button', { name: 'Approve' }).click();
+  await expect(list).toContainText('No edits to check');
+  await guest.open(`#spot=${SPOT}`);
+  await expect(guest.page.locator('.recce-card')).toContainText('Added by someone using the app');
+  await expect(guest.page.locator('.recce-card')).toContainText('not confirmed');
+  await expect(guest.page.locator('[data-recce-said]')).toContainText('One person said');
+  await expect(guest.page.locator('#map .hf-recce-pin')).toHaveCount(1);
+  if (process.env.SHOTS) { await guest.page.locator('.recce-card').scrollIntoViewIfNeeded(); await guest.page.screenshot({ path: `${process.env.SHOTS}/guest.png` }); }
+
+  // The rules he pastes carry his account, and nothing is left to fill in.
+  await boss.page.getByText('Backup options').click();
+  await boss.page.getByRole('button', { name: 'Copy database rules' }).click();
+  await expect(boss.page.locator('[data-backup]')).toContainText('then tap Publish');
+  const rules = await boss.page.evaluate(() => navigator.clipboard.readText());
+  expect(rules).toContain("me() == 'u1'");
+  expect(rules).not.toContain('APPROVER_UID');
+
+  await boss.open(`#spot=${SPOT}`);
+  await boss.page.locator('[data-recce-down]').click();
+  await expect(boss.page.locator('.recce-card')).toHaveCount(0);
+  await guest.open(`#spot=${SPOT}`);
+  await expect(guest.page.locator('.recce-card')).toHaveCount(0);
+  for (const x of [boss, ann, guest]) await x.ctx.close();
 });

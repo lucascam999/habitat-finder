@@ -23,6 +23,8 @@ import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { cruiseRoads } from './cruise.js';
 import { createRecce } from './recce-ui.js';
+import { createSpotEdits } from './spot-edits.js';
+import { editsCard } from './spot-edits-ui.js';
 import { cruiseCard, showLoop } from './cruise-ui.js';
 import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
@@ -30,7 +32,7 @@ import { createWalkMap } from './walk-map.js';
 import { renderIntel } from './intel.js';
 import { renderMe } from './me.js';
 import * as photoStore from './photo-store.js';
-import { backupReady, createBackup, watchBackup } from './backup.js';
+import { backupReady, createBackup, explain, watchBackup } from './backup.js';
 import { accountCard } from './backup-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
@@ -669,6 +671,9 @@ async function drawPlanner() {
 let appData = null;
 let openSpotId = null;
 let recce = null;
+let spotEdits = null;
+let editsBox = null;
+let spotEditsShown = '';
 // Live walk and route drawer, over the same map (src/walk-map.js).
 let walkMap = null;
 let spotReturnTab = 'tonight';
@@ -718,13 +723,14 @@ function openSpot(id, optionId, fit = true) {
     onToggleSave: () => { toggleSaved(id); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
-    onRecce: recce && mapCtl ? () => recce.start(mapCtl.map, spot) : null
+    recceActions: recce && mapCtl ? recce.actions(spot, () => recce.start(mapCtl.map, spot), () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); }) : null
   });
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
   mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
   if (mapCtl) recce?.draw(mapCtl.map, id);
+  spotEditsShown = recce?.print(id);
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
 }
 
@@ -1234,10 +1240,31 @@ function startBackup(data) {
   });
 }
 
+const redrawSpot = () => openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
+// Spot edits arrived or were decided. Never pull the page from under someone using it.
+function redrawEdits() {
+  const badge = document.querySelector('[data-tab="me"]');
+  if (badge) badge.dataset.edits = String(spotEdits?.queue().length || 0);
+  editsBox?.draw();
+  if (document.body.dataset.view === 'me' && !document.activeElement?.closest?.('input, textarea')) meApi?.refresh();
+  if (document.body.dataset.view === 'spot' && openSpotId && !recce?.isOpen()) {
+    const shown = recce?.print(openSpotId);
+    if (shown !== spotEditsShown) redrawSpot();
+  }
+}
+// The database rules with Lucas's account filled in as the one who approves.
+async function copyRules() {
+  const res = await fetch('scripts/backup/firestore.rules');
+  if (!res.ok) throw new Error('rules file missing');
+  await navigator.clipboard.writeText((await res.text()).replaceAll('APPROVER_UID', backup.status().uid));
+  return 'Copied. Open the Firebase rules page, replace everything there with this, then tap Publish.';
+}
+
 // Settings from the account changed on another phone: show them here too.
 function profileChanged(data) {
   starred = loadTargets();
-  recce?.reload();
+  spotEdits?.reload();
+  redrawEdits();
   fillTargets();
   refreshWalked(data);
   if (currentFilter.targetsOnly || currentFilter.unseen) setKeep('targetsOnly', !!currentFilter.targetsOnly);
@@ -1496,7 +1523,8 @@ const RENDERERS = {
   // life list and the iNaturalist username.
   me(root, data) {
     meApi = renderMe(root, data, {
-      accountCard: () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { ownerTools: () => isOwner(getInatUser()) })) : null),
+      accountCard: () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { ownerTools: () => isOwner(getInatUser()), copyRules })) : null),
+      editsCard: () => (spotEdits?.approving() ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null,
@@ -1576,13 +1604,20 @@ async function start() {
     speciesById: new Map(data.species.map((s) => [s.id, s])),
     onEnter: () => { recce?.clear(); if (document.body.dataset.view !== 'me') showTab('me'); }
   });
-  recce = createRecce({
-    canSend: () => isOwner(getInatUser()),
-    live: data.recce || [],
-    species: data.species,
-    onChange: (id) => { if (openSpotId === id) openSpot(id, document.getElementById('tab-spot').dataset.route || undefined, false); }
-  });
   startBackup(data);
+  let sendSoon = null;
+  spotEdits = createSpotEdits({
+    backup, spots: data.spots, species: data.species,
+    isApprover: () => isOwner(getInatUser()),
+    onChange: redrawEdits,
+    changed: () => { clearTimeout(sendSoon); sendSoon = setTimeout(() => backup?.sync(), 1500); }
+  });
+  backup?.onSynced(() => spotEdits.sync());
+  recce = createRecce({
+    edits: spotEdits,
+    onChange: (id) => { if (openSpotId === id) redrawSpot(); },
+    decide: (fn) => fn().catch((err) => mapNote(explain(err), 6000))
+  });
   for (const name of VIEWS) {
     if (!RENDERERS[name]) continue;
     const root = document.getElementById(`tab-${name}`);
@@ -1648,7 +1683,10 @@ async function start() {
     try { meApi?.showPane('walks'); logApi?.resume(); } catch (err) { console.warn('[habitat-finder] could not reopen the walk', err); walkMap?.close(); }
   }
   document.body.dataset.ready = 'true';
-  if (backup) watchBackup(backup);
+  if (backup) {
+    watchBackup(backup);
+    if (!backup.status().on && navigator.onLine !== false) spotEdits.refresh().catch((err) => console.info('[habitat-finder] spot edits', err.code || err.message));
+  }
   mountHelp({ spotCount: data.spots.length, speciesCount: data.species.filter((s) => !s.escapee).length });
   if (askWelcome && dataDir() === 'data' && mapCtl) {
     showWelcome({

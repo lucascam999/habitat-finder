@@ -1,5 +1,8 @@
 // The account card at the top of Me: log in, make an account, log out.
 import { explain } from './backup.js';
+import { BACKUP } from './backup-config.js';
+
+const RULES_PAGE = `https://console.firebase.google.com/project/${BACKUP.projectId}/firestore/rules`;
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -17,9 +20,10 @@ const takeNote = () => { try { const t = sessionStorage.getItem(NOTE_KEY) || '';
 /**
  * @param {object} backup createBackup() result
  * @param {(id: string) => string} walkName
- * @param {{ ownerTools?: () => boolean }} o ownerTools: show the switch that lets Claude read the walks
+ * @param {{ ownerTools?: () => boolean, copyRules?: () => Promise<string> }} o ownerTools: show the switch that lets
+ *   Claude read the walks, and the database rules (copyRules copies them and says what to do)
  */
-export function accountCard(backup, walkName = (id) => id, { ownerTools = () => false } = {}) {
+export function accountCard(backup, walkName = (id) => id, { ownerTools = () => false, copyRules = null } = {}) {
   const box = el('section', { class: 'card me-edit me-account', 'aria-label': 'Account', 'data-backup': '' });
   let note = takeNote();
   let open = false; // the log in form
@@ -132,9 +136,11 @@ export function accountCard(backup, walkName = (id) => id, { ownerTools = () => 
     if (ask === 'logout' && s.needsSignIn) body.unshift(el('div', { class: 'me-row' }, button('Log out anyway', () => logOut(true))));
     box.replaceChildren(...[...body, el('p', { class: 'meta me-status', role: 'status' }, line)].filter(Boolean));
   }
+  const rules = () => [button('Copy database rules', async () => { note = await copyRules(); }),
+    el('a', { class: 'linkish', href: RULES_PAGE, target: '_blank', rel: 'noopener' }, 'Open the Firebase rules page')];
   let moreOpen = false;
   function more(s) {
-    const d = el('details', { open: moreOpen }, el('summary', { class: 'meta' }, 'Backup options'), button('Back up now', () => backup.sync()), ...(ownerTools() || s.reader ? claude(s) : []), keptRows());
+    const d = el('details', { open: moreOpen }, el('summary', { class: 'meta' }, 'Backup options'), button('Back up now', () => backup.sync()), ...(ownerTools() || s.reader ? claude(s) : []), ...(ownerTools() && copyRules ? rules() : []), keptRows());
     d.addEventListener('toggle', () => { moreOpen = d.open; });
     return d;
   }

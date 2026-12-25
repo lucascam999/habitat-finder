@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   // Live scoring sources: empty answers, so tests never need the network.
-  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org/, (route) =>
+  await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}' }));
   await routeFakeForecast(page);
   testInfo.errors_ = errors;
