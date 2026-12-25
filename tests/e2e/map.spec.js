@@ -186,6 +186,13 @@ test('map: the trip start point needs no search or signal', async ({ page }) => 
   await page.locator('[data-start="trip"]', { hasText: 'Mount Wilson' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
   await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
+  // Still there on day two of the trip, with the other filters reset.
+  await page.evaluate(() => {
+    const kept = JSON.parse(localStorage.getItem('hf.mapFilter.v1'));
+    localStorage.setItem('hf.mapFilter.v1', JSON.stringify({ date: '2026-01-01', filter: { ...kept.filter, radiusKm: 10 } }));
+  });
+  await page.reload();
+  await expect(page.locator('#place-btn')).toHaveText('Mount Wilson, 30 km');
 });
 
 test('intel: Near start point lists only species at spots in range', async ({ page }) => {

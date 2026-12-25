@@ -784,6 +784,9 @@ function loadFilter() {
     const kept = JSON.parse(localStorage.getItem(FILTER_KEY));
     const o = kept?.filter?.origin;
     if (kept?.date === localDate() && Number.isFinite(o?.lat) && Number.isFinite(o?.lng)) return { ...DEFAULT_FILTER, ...kept.filter };
+    // A trip lasts days: keep its start point (and so its offline copy) overnight.
+    const trip = TRIPS.find((t) => t.name === o?.name);
+    if (trip) return { ...DEFAULT_FILTER, origin: trip };
   } catch { /* private mode or an old shape: defaults */ }
   return DEFAULT_FILTER;
 }
