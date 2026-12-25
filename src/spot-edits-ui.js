@@ -1,6 +1,7 @@
 // The approval list on Me: what people sent about spots, for Lucas to pass on
 // to everyone or not. Shown on his phone only; the database checks it is him.
 import { explain } from './backup.js';
+import { ticksInWords } from './confirm-ui.js';
 import { CORRECT } from './recce-core.js';
 import { addedOn, describe } from './recce-ui.js';
 
@@ -40,12 +41,12 @@ export function editsCard(edits, { spotName, openSpot }) {
     const queue = edits.queue();
     const right = queue.filter((q) => q.rec?.kind === CORRECT);
     const rest = queue.filter((q) => q.rec?.kind !== CORRECT);
-    const spots = [...new Set(right.map((q) => spotName(q.rec.spotId)))];
+    const spots = right.map((q) => `${spotName(q.rec.spotId)} (${ticksInWords(q.rec.right)})`);
     node.replaceChildren(...[
-      el('b', {}, queue.length ? `Edits to check (${queue.length})` : 'No edits to check'),
-      el('p', { class: 'meta' }, 'What people add to spots waits here. Approve it and everyone sees it, still marked as not confirmed. You can take it down later on the spot\u2019s page.'),
+      el('b', {}, `Edits to check (${queue.length})`),
+      el('p', { class: 'meta' }, 'Everyone sees what you approve.'),
       queue.length ? el('ul', {}, ...rest.map(row),
-        right.length ? el('li', { 'data-edits-correct': String(right.length) }, el('b', {}, 'Still correct: '), `${spots.join(', ')}.`, el('div', { class: 'rc-row' }, button(right.length === 1 ? 'Approve' : `Approve all ${right.length}`, () => edits.approve(right.map((q) => q.id)), 'btn pri'), button(right.length === 1 ? 'Reject' : 'Reject all', async () => { for (const q of right) await edits.reject(q.id); }))) : null) : null,
+        right.length ? el('li', { 'data-edits-correct': String(right.length) }, el('b', {}, 'Spots confirmed: '), `${spots.join(', ')}.`, el('div', { class: 'rc-row' }, button(right.length === 1 ? 'Approve' : `Approve all ${right.length}`, () => edits.approve(right.map((q) => q.id)), 'btn pri'), button(right.length === 1 ? 'Reject' : 'Reject all', async () => { for (const q of right) await edits.reject(q.id); }))) : null) : null,
       el('p', { class: 'meta me-status', role: 'status' }, note || edits.problem())].filter(Boolean));
   }
   draw();

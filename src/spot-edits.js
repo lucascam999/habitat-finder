@@ -74,9 +74,9 @@ export function createSpotEdits({ backup = null, config = BACKUP, fetcher, stora
     put({ ...store, records: store.records.filter((r) => r.id !== id), sent, refused: store.refused.filter((x) => x !== id), removed: online ? [...new Set([...store.removed, id])] : store.removed });
     changed();
   }
-  function confirm(spotId, seenOn) {
+  function confirm(spotId, seenOn, right) {
     const old = store.records.find((r) => r.kind === CORRECT && r.spotId === spotId);
-    return save({ id: old?.id || newId(CORRECT, seenOn), spotId, kind: CORRECT, seenOn });
+    return save({ id: old?.id || newId(CORRECT, seenOn), spotId, kind: CORRECT, seenOn, right });
   }
 
   function unconfirm(spotId) {
@@ -124,7 +124,7 @@ export function createSpotEdits({ backup = null, config = BACKUP, fetcher, stora
     store = loadRecce(storage);
     const still = () => uid() === s.uid;
     const me = approving();
-    const fresh = store.records.filter((r) => !blocked(r).length && !sharedHas(shared, r) && store.sent[r.id] !== print(r) && !store.refused.includes(r.id));
+    const fresh = store.records.filter((r) => (r.kind !== CORRECT || r.right) && !blocked(r).length && !sharedHas(shared, r) && store.sent[r.id] !== print(r) && !store.refused.includes(r.id));
     const settle = (sent, gone) => {
       if (!still()) return;
       const now = loadRecce(storage); // they may have changed something meanwhile
