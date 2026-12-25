@@ -6,8 +6,8 @@
 //   P(find s) = presence x (1 - (1 - p2) ^ (activity x detection x hours / 2))
 //
 //   presence   chance s lives in the habitat the walk covers (occupancy,
-//              MacKenzie et al. 2002), from the spot's zone likelihood and
-//              local iNaturalist records.
+//              MacKenzie et al. 2002), from how well that habitat suits s
+//              across the region. Sightings only say s lives in the area.
 //   p2         chance of finding s in 2 hours of searching on a perfect night
 //              where it lives (base detection, per species, learnt over time).
 //   activity   season x weather multipliers, each 0 to 1 (log-link model,
@@ -20,11 +20,12 @@
 // Because activity and detection never exceed 1, tonight can never beat the
 // spot's best-day chance (Lucas's rule: a good night cannot lift a spot above
 // its habitat).
-import { ADD_FROM } from './habitat-prior.js';
 import { walkRate } from './learn.js';
 import { CLEAN_WATER_FROGS } from '../spot-habitat.js';
 
 export const HABITAT_USE = { likely: 0.9, possible: 0.6, occasional: 0.3 };
+/** The word for a presence, cut midway between the values above. */
+export const labelFor = (psi) => (psi >= 0.75 ? 'likely' : psi >= 0.45 ? 'possible' : 'occasional');
 export const NIGHT_GROUPS = ['frogs', 'snakes', 'geckos'];
 export const DEFAULT_HOURS = 2;
 /** Smallest presence a species added from habitat needs to be listed (judgement call). */
@@ -119,16 +120,33 @@ export function cruiseRate(groupModel, speciesId, spot) {
  */
 export const SALT_TOLERANT = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
 
+/** Lowest presence for a species someone has recorded in this bush (within 5 km). Judgement call. */
+export const IN_AREA = 0.35;
+/** The most that searching nearby and finding nothing may cut the odds by. Judgement call. */
+export const BLANK_FLOOR = 0.5;
+
 /**
  * Chance the species uses the habitat this spot's walk covers.
- * @param {string} likelihood  Best zone likelihood for the species at the spot.
- * @param {{allTime?: number, last90?: number}} local  Local research-grade records of the species.
+ *
+ * Habitat decides (Lucas, 25 Dec 2026): sightings gather around houses, roads
+ * and trails, and one find says little about finding an animal on the same spot
+ * again. So the base is how well the habitat suits the species across the whole
+ * region, the same for every spot with that habitat. Sightings near a spot only
+ * say the species lives in this bush. How many there are, how recent, and
+ * whether they fall in the spot's own circle or a neighbour's never matters.
+ *
+ * @param {string} likelihood  Best zone likelihood for the species at the spot. Used
+ *                             only when the region has no habitat rate: most labels
+ *                             were set from record counts.
+ * @param {{allTime?: number}} local  Local research-grade records of the species.
  * @param {number} herpTotal   All herp records in the same radius (search effort).
  * @param {number} share       The species' share of herp records region-wide.
  * @param {boolean} [obscured] Threatened species: iNaturalist hides their exact
  *                             places, so a blank nearby proves nothing.
+ * @param {number|null} [rate] Habitat rate across the region (habitat-prior.js).
+ * @param {boolean} [near]     Recorded at another spot within 5 km.
  */
-export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false, rate = null) {
+export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false, rate = null, near = false) {
   const h = HABITAT_USE[likelihood] ?? 0;
   if (obscured) {
     // Threatened: iNaturalist shifts their public positions by up to tens of
@@ -137,24 +155,16 @@ export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscu
     // the same for neighbouring spots of the same habitat.
     return { psi: Math.max(h, rate ?? 0), landscape: 1, habitat: h, basis: 'obscured' };
   }
-  const last90 = local.last90 ?? 0;
-  const allTime = local.allTime ?? 0;
-  if (last90 > 0) {
-    // Recent records outweigh totals: someone found it here this season.
-    return { psi: Math.max(h, 0.9), landscape: 1, habitat: h, basis: 'recent-record' };
+  const prior = rate ?? h;
+  if ((local.allTime ?? 0) > 0 || near) {
+    return { psi: Math.max(prior, rate === null ? 0 : IN_AREA), landscape: 1, habitat: h, basis: (local.allTime ?? 0) > 0 ? 'record' : 'near' };
   }
-  if (allTime > 0) return { psi: Math.max(h, rate ?? 0), landscape: 1, habitat: h, basis: 'record' };
-  // No local record. The starting belief is how often the species turns up
-  // at well-surveyed spots with the same habitat, or in connected bush nearby
-  // (habitat-prior.js), else even odds. That rate is already a presence rate,
-  // so it is not multiplied by the habitat label again (no double discount).
-  // Each herp record nearby was a chance to log this species (target-group
-  // effort, Phillips et al. 2009), so a blank only counts as far as the search
-  // behind it: a quiet spot keeps most of its prior.
-  const prior = rate ?? 0.5;
-  const missed = Math.pow(1 - Math.min(0.5, share), herpTotal);
-  const landscape = (prior * missed) / (prior * missed + (1 - prior));
-  return { psi: rate === null ? h * landscape : landscape, landscape, habitat: h, basis: herpTotal ? 'no-record' : 'unsurveyed' };
+  // Nobody has logged it in this bush. Each herp record nearby was a chance to
+  // (target-group effort, Phillips et al. 2009), but people search the edges,
+  // not the bush, so a blank at most halves the odds.
+  const missed = Math.max(BLANK_FLOOR, Math.pow(1 - Math.min(0.5, share), herpTotal));
+  const psi = (prior * missed) / (prior * missed + (1 - prior));
+  return { psi, landscape: prior ? psi / prior : 1, habitat: h, basis: herpTotal ? 'no-record' : 'unsurveyed' };
 }
 
 /** Chance of finding a species in `hours` of search with exposure `x` (0 to 1). */
@@ -227,13 +237,10 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       }
     }
   }
-  // Prior for a target: the best habitat rate across the spot's habitats, or
-  // neighbour evidence from connected bush nearby, whichever is higher.
+  // Prior for a target: the best habitat rate across the spot's habitats.
   const rateFor = (t) => {
     if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;
     const rs = habitats.map((h) => habitat.rate(h, t.speciesId)).filter((r) => r !== null);
-    const nb = threatened.has(t.speciesId) ? null : habitat.near?.(spot, t.speciesId) ?? null;
-    if (nb !== null) rs.push(nb);
     return rs.length ? Math.max(...rs) : null;
   };
 
@@ -242,15 +249,18 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     const gm = groupModels.get(t.group);
     const prof = profiles.get(t.speciesId);
     if (!gm || !prof) continue;
-    // A listed species marked "occasional" from few local records, where its
-    // habitat supports it as well as an added estimate: at least "possible".
     const r = rateFor(t);
-    if (!t.inferred && !t.tidal && r !== null && r >= ADD_FROM && HABITAT_USE[t.likelihood] < HABITAT_USE.possible) t = { ...t, likelihood: 'possible', raised: true };
-    // The habitat rate already is a presence rate, so an added species is not
-    // discounted again by a label.
-    const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, threatened.has(t.speciesId), r);
+    const secret = threatened.has(t.speciesId);
+    const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, secret, r, !secret && Boolean(habitat?.near?.(spot, t.speciesId)));
+    // Listed only on salt water: never above its (capped) label.
+    if (t.tidal) pres.psi = Math.min(pres.psi, HABITAT_USE[t.likelihood]);
+    // The label shown follows the habitat, not the count of records behind it.
+    if (!secret && !t.tidal && r !== null) {
+      const word = labelFor(pres.psi);
+      if (word !== t.likelihood) t = { ...t, likelihood: word };
+    }
     // A habitat estimate too faint to matter is left off the list.
-    if (t.inferred && pres.basis !== 'record' && pres.basis !== 'recent-record' && pres.psi < MIN_ESTIMATE) continue;
+    if (t.inferred && pres.basis !== 'record' && pres.psi < MIN_ESTIMATE) continue;
     if (!groups[t.group]) {
       const cond = inputs?.[t.group] ? groupConditions(gm, inputs[t.group]) : null;
       groups[t.group] = { id: t.group, label: gm.label, conditions: cond, guilds: {}, species: [] };
@@ -279,9 +289,8 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       zone: t.zone,
       guild: guild?.id ?? null,
       presence: round2(pres.psi),
-      presenceBasis: t.inferred && pres.basis !== 'recent-record' && pres.basis !== 'record' ? 'habitat-estimate' : pres.basis,
+      presenceBasis: t.inferred && pres.basis !== 'record' ? 'habitat-estimate' : pres.basis,
       inferred: Boolean(t.inferred),
-      raised: Boolean(t.raised),
       // Four decimals: a tree frog's rate from a car is small, and saved nights are rebuilt from this.
       p2: Math.round(p2 * 1e4) / 1e4,
       cruise: drive,

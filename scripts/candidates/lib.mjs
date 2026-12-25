@@ -148,15 +148,13 @@ export function habitatMix(zones) {
 }
 
 /**
- * Habitat-led score out of 10. Habitat is most of it (6), then records as
- * support (2 all time on a log scale, 1 recent), then a legal street trailhead (1).
- * Record density is observer bias, so it can never carry a poor-habitat track.
+ * Habitat-led score out of 10: habitat (8.5), a legal street trailhead (1), and
+ * half a point if anyone has logged a herp nearby. How many or how recent never
+ * counts: people log near houses, roads and trails (Lucas, 25 Dec 2026).
  */
-export function score({ mix, allTime, last90Days, trailhead }) {
+export function score({ mix, allTime, trailhead }) {
   const hab = Object.entries(mix).reduce((s, [z, pct]) => s + (ZONE_WEIGHT[z] ?? 0) * pct, 0) / 100;
-  const rec = Math.min(1, Math.log10(1 + allTime) / 2);
-  const recent = Math.min(1, last90Days / 3);
-  const total = 6 * hab + 2 * rec * Math.max(hab, 0.25) + recent * Math.max(hab, 0.25) + (trailhead ? 1 : 0);
+  const total = 8.5 * hab + (allTime > 0 ? 0.5 * hab : 0) + (trailhead ? 1 : 0);
   return Math.round(total * 10) / 10;
 }
 
@@ -212,17 +210,15 @@ export function sideSamples(paths, stepM = 200, offsetM = 80) {
 
 /**
  * Cruise road score out of 10 (judgement calls, written down in
- * scripts/candidates/README.md): bush on both sides is most of it (5), a long
- * unbroken bush stretch (1), creeks, gullies and soaks along it (1), then
- * records as support (up to 2, scaled by habitat) and a quiet road class (1).
+ * scripts/candidates/README.md): bush on both sides is most of it (5.5), a long
+ * unbroken bush stretch (1.5), creeks, gullies and soaks along it (1.5), a
+ * quiet road class (1), and half a point if anyone has logged a herp nearby.
  */
-export function roadScore({ bothSidesPct, longestKm, wetPct, allTime, last90Days, quiet }) {
+export function roadScore({ bothSidesPct, longestKm, wetPct, allTime, quiet }) {
   const hab = bothSidesPct / 100;
   const run = Math.min(1, longestKm / 4);
   const wet = Math.min(1, wetPct / 20);
-  const rec = Math.min(1, Math.log10(1 + allTime) / 2.5);
-  const recent = Math.min(1, last90Days / 5);
-  const total = 5 * hab + run + wet + (1.4 * rec + 0.6 * recent) * Math.max(hab, 0.25) + (quiet ? 1 : 0);
+  const total = 5.5 * hab + 1.5 * run + 1.5 * wet + (allTime > 0 ? 0.5 * hab : 0) + (quiet ? 1 : 0);
   return Math.round(Math.min(10, total) * 10) / 10;
 }
 

@@ -16,7 +16,7 @@ For species *s* at a spot on a night:
 
 | Part | Meaning | Where it comes from |
 |---|---|---|
-| presence | Chance *s* lives in the habitat the walk covers | Zone likelihood at the spot, then local iNaturalist records |
+| presence | Chance *s* lives in the habitat the walk covers | How well the habitat suits *s* across the region; see "Habitat decides, sightings inform" |
 | p2 | Chance of finding *s* in 2 hours of searching on a perfect night where it lives | Sydney iNaturalist "herp nights", then walk logs |
 | season | How active *s* is on this date, 0 to 1 | Sydney iNaturalist records corrected for observer effort, plus calling records for frogs |
 | weather | Tonight's conditions, 0 to 1 | Curves in [`data/scoring-model.json`](../../data/scoring-model.json), each citing evidence |
@@ -35,6 +35,8 @@ Weather and season multiply, as in a log-link count model of night transects ([L
 - **Target mode**: any one species' chance, for lifers (Bandy-bandy, Golden-crowned Snake, Diamond Python).
 
 ## Presence
+
+*Replaced on 25 Dec 2026 by "Habitat decides, sightings inform" below. Kept as history.*
 
 1. **Habitat use** from the best zone likelihood the spot lists for the species: likely 0.9, possible 0.6, occasional 0.3. **Judgement call**: these labels are relative suitability, not probabilities ([Phillips and Elith 2013](https://doi.org/10.1890/12-1520.1) make the same point), so the calibration step is what turns them into real numbers.
 2. **Local records** (iNaturalist research grade, spot radius), fetched live on every load:
@@ -210,6 +212,22 @@ Four fixes, so a spot in the same bush as its neighbours scores like them unless
 - **No double discount.** The habitat rate already is a presence rate, so an added species is not multiplied by a "possible" label again. A species with a record keeps the higher of its label and its habitat rate.
 
 Checks (23 Dec, forecast for that night): leave one out over the 12 spots with 200 or more records, AUC 0.95 (was 0.82). Calibration: predicted 0.03 recorded 0.01, 0.18 to 0.06, 0.38 to 0.22, 0.60 to 0.43, 0.76 to 0.79, so the middle is still optimistic by about 0.15. Hiding all records at those 12 spots: Spearman 0.87, mean 4.56 real against 4.61 hidden; quiet spots (under 100 records) now average 4.5, the same as busy ones.
+
+### Habitat decides, sightings inform (25 Dec 2026)
+
+Lucas: "sightings are always going to be concentrated around urbanisation, trails, houses, etc. this should moreso inform the type of conditions needed for the species in question rather than an actual spot to go look."
+
+This replaces the record rules above. What was wrong: the likely, possible and occasional labels in `data/spots.json` followed record counts almost one for one (only 3 of 130 "likely" labels had fewer than 5 records nearby), one record in the last 90 days set presence to 0.9, and a record at a neighbouring spot set it to 0.7.
+
+Now (`presence()` in `model.js`):
+- **Presence is the habitat rate for the region**, the same for every spot with that habitat. The label is used only where a region has no rate yet.
+- **A record within 5 km**, at the spot or a neighbour alike, only says the species lives in this bush: presence is at least 0.35. Number and age of records no longer matter.
+- **No record within 5 km** can at most halve the odds, because people search the edges and not the bush.
+- **Threatened species** are unchanged: local counts never move them.
+- Labels in `data/spots.json` were reset from the same habitat rates, so record counts no longer hide in them.
+- The candidate finder gives half a point for any record nearby, not up to 3 points for many.
+
+Records still teach season, time of night, weather and which habitats a species uses. Check (25 Dec, 87 spots, perfect night): rank correlation between a spot's place score and its record count is -0.05 in Sydney and 0.14 in the mountains. The 0.35 and one-half are judgement calls. Known limit: habitat rates come from well-surveyed spots, which sit closer to houses than the deep bush does.
 
 ### Tidal water (24 Dec 2026, after Lucas asked whether Bobbin Head's estuary should count as frog habitat)
 

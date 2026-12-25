@@ -262,7 +262,7 @@ function siteWorking(site, km, species) {
   const bits = [
     'Rare species, many species and snakes count most; common frogs count little.',
     top.length ? `Tonight ${pc(site.parts.tonight)}, most from ${top.join(', ')}.` : `Tonight ${pc(site.parts.tonight)}.`,
-    `Place ${pc(site.parts.place)} on a perfect night, from habitat and past records${site.recent ? `, ${site.recent} species recorded nearby in the last 90 days` : ''}.`,
+    `Place ${pc(site.parts.place)} on a perfect night, from its habitat.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`
   ];
   return el('div', { class: 'q-site' }, el('b', {}, `Site score ${site.ten.toFixed(1)}/10. Colour: ${siteGo(site).word.toLowerCase()}. ${siteGo(site).why}. Green needs a good night and a good spot. `), bits.join(' '));
