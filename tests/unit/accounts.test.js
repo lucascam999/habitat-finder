@@ -36,8 +36,11 @@ async function owner(fire) {
 test('look at one account, log out, make a new one: it starts empty', async () => {
   const fire = fakeFirebase();
   await owner(fire);
-  const b = phone(fire, { init: { 'hf-targets': '[]' } });
+  const b = phone(fire, { init: { 'hf-targets': '[]', 'hf.home.v1': '{"home":2}' } });
   await b.backup.signIn('one@test.example', PASS);
+  assert.equal(b.m.get('hf.home.v1'), '{"home":1}', 'home comes with the account');
+  b.m.set('hf.startPlaces.v1', '[{"name":"one@test place"}]');
+  b.m.set('hf.mapFilter.v1', '{"date":"2030-01-02","filter":{"radiusKm":50,"origin":{"name":"one@test place"}}}');
   assert.deepEqual(b.ids(), ['a', 'b']);
   assert.equal(b.p.get('p1').logId, 'a');
   assert.equal(b.m.get('hf-targets'), '["test-snake"]');
@@ -48,7 +51,9 @@ test('look at one account, log out, make a new one: it starts empty', async () =
   assert.deepEqual(b.ids(), []);
   assert.equal(b.p.size, 0);
   assert.doesNotMatch(b.text(), /test-snake|someone|test-spot|one@test/);
-  assert.equal(b.m.get('hf.home.v1'), '{"home":1}', 'the start point belongs to the phone');
+  assert.equal(b.m.get('hf.home.v1'), '{"home":2}', 'only the home set on this phone with no login is back');
+  assert.equal(b.m.get('hf.startPlaces.v1'), undefined);
+  assert.equal(JSON.parse(b.m.get('hf.mapFilter.v1')).filter.origin, null);
 
   await b.backup.signUp('two@test.example', PASS);
   assert.deepEqual(b.ids(), []);

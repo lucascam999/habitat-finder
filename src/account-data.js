@@ -16,12 +16,12 @@ const PREFIX = 'hf.of.';
 const FILTER_KEY = 'hf.mapFilter.v1';
 
 /** Belongs to the phone, whoever is logged in. Any key not listed counts as personal. */
-const PHONE = new Set(['hf.theme.v1', 'hf.home.v1', 'hf.startPlaces.v1', 'hf.phone.v1', 'hf-offline', 'hf-offline-mode', 'hf-offline-v1', 'hf.forecast.v2',
+const PHONE = new Set(['hf.theme.v1', 'hf.phone.v1', 'hf-offline', 'hf-offline-mode', 'hf-offline-v1', 'hf.forecast.v2',
   'hf.inatLocalCounts.v1', 'hf-tonight-sort', 'hf.walkMap.v1', 'hf.spotEdits.v1', FILTER_KEY, ACCOUNT_KEY]);
-/** Personal, but only a copy of something that is fetched again. */
-const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', STATE_KEY]);
+/** Personal, but not worth a warning: fetched again, or only the last places searched. */
+const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', 'hf.startPlaces.v1', STATE_KEY]);
 /** Personal settings saved online with the account, beside the walks. */
-export const PROFILE_KEYS = ['hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', 'hf.walkLearning.v1'];
+export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', 'hf.walkLearning.v1'];
 
 const keysOf = (store) => Array.from({ length: store.length }, (_, i) => store.key(i));
 const personal = (store) => keysOf(store).filter((k) => /^hf[.-]/.test(k) && !PHONE.has(k) && !k.startsWith(PREFIX));
@@ -62,11 +62,11 @@ export function bringBack(store, who) {
 export function clearPersonal(store) {
   for (const k of personal(store)) store.removeItem(k);
 }
-/** Keep the start point and radius, drop filters that depend on the person. */
+/** Keep the radius, drop the start point and the filters that depend on the person. */
 function resetFilter(store) {
   try {
     const f = JSON.parse(store.getItem(FILTER_KEY));
-    if (f?.filter) store.setItem(FILTER_KEY, JSON.stringify({ ...f, filter: { ...f.filter, newOnly: false, unseen: false, targetsOnly: false, speciesId: null } }));
+    if (f?.filter) store.setItem(FILTER_KEY, JSON.stringify({ ...f, filter: { ...f.filter, origin: null, newOnly: false, unseen: false, targetsOnly: false, speciesId: null } }));
   } catch { /* unreadable: the app falls back to defaults */ }
 }
 
