@@ -103,6 +103,14 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .me-editbtn { flex: none; }
 .me-edit { margin-bottom: 12px; }
 .me-edit h3 { margin: 0 0 6px; }
+/* Set home: one line until opened. */
+.me-home { margin-bottom: 12px; padding: 10px 14px; }
+.me-home-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.me-home-row b { display: block; }
+.me-home-btn { color: var(--accent); font-size: 0.85rem; min-height: 40px; padding: 0 4px; }
+.me-home .in-search { margin-top: 8px; }
+.me-home-foot { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.me-home-foot .linkish { color: var(--muted); font-size: 0.85rem; text-decoration: underline; }
 .me-form { display: grid; gap: 4px; }
 .me-row { display: flex; gap: 8px; }
 .me-row .me-input { flex: 1; min-width: 0; margin: 0; }
