@@ -538,6 +538,7 @@ export function mountMap(el, options = {}) {
   function setFilter(patch) {
     const before = filter.origin;
     filter = { ...filter, ...patch };
+    if (patch.origin) options.scorer?.setPlace?.(filter.origin);
     placeRing();
     drawSpots();
     if (patch.origin && patch.origin !== before) {

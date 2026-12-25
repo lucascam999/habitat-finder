@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll } from '../../src/data.js';
 import { createScorer } from '../../src/scores.js';
-import { siteGo, goFor } from '../../src/scoring/go.js';
+import { siteGo, goFor, getCurrentNight } from '../../src/scoring/go.js';
 import { batchUrl, gridKey, splitBatch } from '../../src/scoring/forecast.js';
 import { loadFiles, loadSchemas } from './helpers.js';
 
@@ -202,4 +202,22 @@ test('best spots are the true best of every matching spot, for each filter', asy
     assert.deepEqual(shown.slice(0, all.length), all, `filter ${JSON.stringify(extra)}`);
     assert.equal(shown.length, Math.min(f.top, candidates(data.spots, f).length), 'matching spots always show');
   }
+});
+
+test('the night verdict follows the start point: another region never decides it', async () => {
+  // Calm and mild in Sydney, a gale in the mountains.
+  const calm = fakePlace('calm');
+  const gale = fakePlace('gale');
+  gale.hourly.wind_gusts_10m = gale.hourly.wind_gusts_10m.map(() => 70);
+  const fetcher = async (url) => {
+    if (!url.includes('open-meteo')) return { ok: false };
+    const lng = new URL(url).searchParams.get('longitude').split(',').map(Number);
+    return okJson(lng.map((x) => (x < 150.6 ? gale : calm)));
+  };
+  const s = createScorer(data, { fetcher, date: DATE, storage: memStorage(), now: () => NOW });
+  await s.whenAll();
+  s.setPlace({ lat: -33.7177, lng: 151.1153 });
+  assert.equal(getCurrentNight().overallVetoed, false, 'Sydney keeps its own verdict');
+  s.setPlace({ lat: -33.5046, lng: 150.3776 });
+  assert.equal(getCurrentNight().overallVetoed, true, 'Mount Wilson shows its gale');
 });
