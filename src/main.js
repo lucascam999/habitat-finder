@@ -1536,6 +1536,7 @@ const RENDERERS = {
       openSpot: (id) => openSpot(id),
       kmTo,
       inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
+      getStart: () => { const o = currentFilter.origin || HOME; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: o.name === 'My location' ? 'you' : shortName(o.name || 'your start point') }; },
       getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || HOME, group) ?? null,
       getTargets: () => starred,
       setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }

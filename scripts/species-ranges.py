@@ -28,6 +28,7 @@ ALSO = {
     'southern-stuttering-frog': ['Mixophyes balbus'], 'three-toed-earless-skink': ['Hemiergis decresiensis'],
     'screaming-tree-frog': ['Litoria dentata'], 'snake-eyed-skink': ['Cryptoblepharus virgatus'],
     'sudells-frog': ['Neobatrachus sudellae'],
+    'leaf-green-tree-frog': ['Litoria phyllochroa'],
 }
 
 

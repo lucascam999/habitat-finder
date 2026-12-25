@@ -206,20 +206,28 @@ test('map: any area with spots can be a start point with no signal, stays overni
   await expect(place).toHaveText('Test Subarea, 30 km');
 });
 
-test('intel: Near start point lists only species at spots in range', async ({ page }) => {
+test('intel: lists what lives near the start point, and search still finds the rest', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } }));
   await openMap(page, '?data=tests/fixtures/good');
-  const near = page.locator('#tab-intel [data-filter="spots"]');
+  const intel = page.locator('#tab-intel');
   await page.locator('[data-tab="intel"]').first().click();
-  await page.locator('#tab-intel .tool-fold > summary').click();
-  await near.click();
-  await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
+  await expect(intel).toContainText('2 of 2 species, near Wahroonga');
   await page.locator('[data-tab="map"]').first().click();
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await page.locator('[data-tab="intel"]').first().click();
-  await expect(page.locator('#tab-intel .in-list')).toContainText('No species match these filters');
+  await expect(intel).toContainText('1 of 2 species, near Fartown');
+  const other = intel.locator('.in-list .in-row[data-species-id="test-day-snake"]');
+  await expect(other).toHaveCount(0);
+  await intel.getByRole('searchbox').fill('Test Day Snake');
+  await expect(other).toHaveCount(1);
+  await intel.getByRole('searchbox').fill('');
+  await intel.locator('.tool-fold > summary').click();
+  const near = intel.locator('[data-filter="spots"]');
+  await expect(near).toHaveAttribute('aria-pressed', 'true');
+  await near.click();
+  await expect(intel).toContainText('2 of 2 species');
 });
 
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
