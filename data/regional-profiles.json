@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-26",
+  "regions": [
+    {
+      "id": "sydney",
+      "label": "Sydney",
+      "reference": true,
+      "centre": {
+        "lat": -33.8,
+        "lng": 151.0
+      },
+      "radiusKm": 50,
+      "climatePoint": {
+        "lat": -33.75,
+        "lng": 151.1
+      },
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "blue-mountains",
+      "label": "Upper Blue Mountains",
+      "centre": {
+        "lat": -33.55,
+        "lng": 150.33
+      },
+      "radiusKm": 30,
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "watagans",
+      "label": "Watagans and Lake Macquarie",
+      "centre": {
+        "lat": -33.03,
+        "lng": 151.4
+      },
+      "radiusKm": 30,
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "southern-highlands",
+      "label": "Southern Highlands",
+      "centre": {
+        "lat": -34.55,
+        "lng": 150.42
+      },
+      "radiusKm": 35,
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "kanangra",
+      "label": "Kanangra and Jenolan",
+      "centre": {
+        "lat": -33.98,
+        "lng": 150.1
+      },
+      "radiusKm": 30,
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}
