@@ -146,7 +146,7 @@ test('sort by family groups species under family headers; rarity explains its so
 
 test('a friend sets their own iNaturalist username in Me: their list, not Lucas\'s', async ({ page }) => {
   await page.goto('/index.html');
-  await page.evaluate(() => { sessionStorage.setItem('hf.test.friend', '1'); localStorage.clear(); });
+  await page.evaluate(() => { sessionStorage.setItem('hf.test.friend', '1'); localStorage.clear(); localStorage.setItem('hf.phone.v1', 'new'); }); // the welcome is answered
   // Made-up friend with one froglet observation.
   await page.route(/api\.inaturalist\.org\/v1\/users\//, (r) => (r.request().url().includes('nosuchperson')
     ? r.fulfill({ contentType: 'application/json', body: '{"results":[]}' }) // a real 404 would log a console error
