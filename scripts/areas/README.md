@@ -1,0 +1,62 @@
+# Area finder
+
+Finds possible walks and road cruises around any point in NSW from public maps,
+with no AI. Every result is **unchecked**: the maps say it can be done, nobody
+has looked. Results are written to a file, never into `data/spots.json`.
+
+```
+python3 -I scripts/habitat/region.py tiles -31.28 149.0 17 > tiles.txt
+python3 -I scripts/habitat/region.py build data/habitat-zones.json habitat --forests $(cat tiles.txt)
+python3 -I scripts/areas/find.py --cache cache -- -31.28 149.0 17 habitat out.json
+```
+
+(Skip the first two lines within 100 km of Wahroonga: the `habitat-data`
+release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
+
+## How it works
+
+1. **Tracks and roads** from OpenStreetMap (Overture Maps). A start is where a
+   track on public land meets a road a car can reach without passing a mapped
+   gate. Starts on main roads count only with a mapped car park.
+2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
+   not leased, licensed or fenced in, and road reserves. More than 60 m in total
+   on anything else drops the walk. Council bushland zoned C2 but not Crown is
+   missed, because no public layer shows who owns it.
+3. **No entry**: WaterNSW Schedule 1 Special and Controlled Areas, Aboriginal
+   areas and mapped Aboriginal heritage places, nature reserves, military land,
+   the parks in `config.json`, and tracks whose names say canyon, climb, private,
+   closed or similar. Aboriginal sites that are not on public maps cannot be seen
+   here, so a full check still has to look.
+4. **Best walk per start**: up to 2.5 km each way, picked for the most good
+   habitat. Sightings are not used: they follow people, not animals.
+5. **Limits**: the same ones as `src/feasibility.js` (a unit test keeps them
+   equal), plus height data for climb and steep ground 40 m to each side, and
+   mapped cliff lines.
+6. **Cruises**: 3 km or more of quiet road with habitat on both sides, no mapped
+   gate, and a mapped car park beside it.
+
+All limits in `config.json` are judgement calls.
+
+## Trial, 25 Dec 2026
+
+17 km around each point (a square 34 km across), after the habitat tiles exist.
+
+| Area | Walks | Cruises | Habitat tiles | Finder |
+|---|---|---|---|---|
+| Mount Wilson | 37 | 3 | already built | 32 s first run |
+| Warrumbungles | 8 | 0 | 63 s | 10 s |
+| Dorrigo | 22 | 1 | up to 3 min | 26 s |
+| Batemans Bay | 111 | 1 | up to 3 min | 32 s |
+
+Against the 25 hand-checked Mount Wilson spots it found 10 (half the route or
+more in common). The rest were mostly left out on purpose: starts on an 80 km/h
+road, canyon tracks, steep edges, or land with no public proof of ownership.
+
+16 of its other walks there were looked at on aerial photos. 3 were dropped by
+rules added afterwards. Of the 13 left, 5 looked good, 4 were unclear and 4 were
+wrong. All 4 wrong ones came down to where the car stops or steep rock country.
+So a mapped start is not proof of a place to park, even when rated `strong`.
+
+Outside greater Sydney nothing has been checked by eye: the government aerials
+have no close-up detail there. State Forests also bring mountain bike trails (Mogo) and
+logging tracks, and may be shut for logging. Check that before any goes live.

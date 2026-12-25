@@ -3,9 +3,10 @@
 Usage:
   python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km>
       Print the zoom 12 tiles that touch the circle, one "x_y" per line.
-  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> <x_y> [<x_y> ...]
+  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> [--forests] <x_y> [<x_y> ...]
       Download, clip and write each tile. Nothing is kept on disk but the output,
       so this runs on a GitHub Actions runner for areas far bigger than its disk.
+      --forests also maps State Forests (public land; the live map leaves them out).
 
 Same method as build.py (docs/map.md), per tile:
 1. Public land = NPWS estate + land zoned RE1, C1 or C2, minus residential and
@@ -50,6 +51,7 @@ SM = BASE + '/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2'
 SVTM = BASE + '/VIS/SVTM_NSW_Extant_PCT/MapServer/3'
 ZONING = BASE + '/Planning/EPI_Primary_Planning_Layers/MapServer/2'
 NPWS = BASE + '/Tenure/NPWS_AllManagedLand/MapServer/0'
+FORESTS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/MapServer/3'
 PROPS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12'
 
 
@@ -120,7 +122,7 @@ def polys(g):
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
-def build_tile(key, by_form, by_unit, out):
+def build_tile(key, by_form, by_unit, out, with_forests=False):
     x, y = map(int, key.split('_'))
     w, s, e, n = tile_bounds(x, y)
     to_m, to_deg = metre_grid((s + n) / 2)
@@ -132,7 +134,8 @@ def build_tile(key, by_form, by_unit, out):
     npws = [m(f) for f in query(NPWS, fetch_box, '1=1', 'OBJECTID')]
     code = lambda f: str(f['properties'].get('SYM_CODE') or '')
     public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
-    if not public:
+    forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')] if with_forests else []
+    if not public and not forests:
         return None
     private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     if any(code(f) == 'C2' for f in zoning):
@@ -141,6 +144,13 @@ def build_tile(key, by_form, by_unit, out):
     pub = shapely.union_all(public).intersection(tile)
     if private:
         pub = pub.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
+    if forests:
+        # State Forests are often zoned rural, so rural zoning alone does not make them private.
+        private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES and not code(f).startswith('RU')]
+        forest = shapely.union_all(forests).intersection(tile)
+        if private:
+            forest = forest.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
+        pub = shapely.union(pub, polys(forest))
     pub = polys(pub)
     if pub.is_empty:
         return None
@@ -247,10 +257,12 @@ def main():
         for u in z['mapUnits']:
             by_unit[u] = z['id']
     failed = []
-    for key in sys.argv[4:]:
+    keys = sys.argv[4:]
+    with_forests = '--forests' in keys
+    for key in (k for k in keys if k != '--forests'):
         t = time.time()
         try:
-            r = build_tile(key, by_form, by_unit, out)
+            r = build_tile(key, by_form, by_unit, out, with_forests)
             print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
         except Exception as e:  # one bad tile must not sink the shard: report it
             print('FAILED', key, e, flush=True)

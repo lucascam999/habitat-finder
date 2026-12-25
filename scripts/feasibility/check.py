@@ -175,4 +175,5 @@ def main(ids):
         f.write(',\n'.join(json.dumps(c, separators=(',', ':')) for c in checks) + '\n]}\n')
     print(f'{len(todo)} spots checked. Now run: node --test tests/unit/feasibility.test.js')
 
-main(sys.argv[1:])
+if __name__ == '__main__':
+    main(sys.argv[1:])
