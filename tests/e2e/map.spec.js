@@ -321,7 +321,14 @@ test('map: zoomed in, the other spots in view show as plain dots, and go again z
   await expect(dots).toHaveCount(0);
   // A dot opens its spot like any other.
   await page.evaluate(() => window.__hfMap.map.setZoom(12, { animate: false }));
-  await dots.first().click();
+  await expect(dots.first()).toBeVisible();
+  // Dots just past the screen edge are drawn too, so click the one nearest the middle of the map.
+  const nearest = await dots.evaluateAll((els) => {
+    const b = document.querySelector('#map').getBoundingClientRect();
+    const far = els.map((n) => { const r = n.getBoundingClientRect(); return Math.hypot(r.x + r.width / 2 - b.x - b.width / 2, r.y + r.height / 2 - b.y - b.height / 2); });
+    return far.indexOf(Math.min(...far));
+  });
+  await dots.nth(nearest).click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
 });
 
