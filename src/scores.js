@@ -30,6 +30,7 @@ import { visitLift } from './scoring/fidelity.js';
 import { runoffSpots, waterShare, waterNeed, habitatShare } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 import { timeLeft } from './gate-hours.js';
+import { kindChance, kindOf } from './animals.js';
 
 const CONCURRENCY = 4;
 const DAY_TAXA = ['snake', 'lizard', 'turtle'];
@@ -417,10 +418,10 @@ export function createScorer(data, opts = {}) {
     if (!resolved() || !spots.every((s) => rows.has(s.id) || unscored.has(s.id))) return null;
     if (spots.length && !spots.some((s) => rows.has(s.id))) return null;
     spots = spots.filter((s) => rows.has(s.id));
-    const taxon = { snakes: 'snake', frogs: 'frog' }[filter.group];
-    if (taxon && !filter.speciesId) {
-      // Snakes or Frogs only: chance of any of that taxon's species, by day or by night.
-      return new Map(spots.map((s) => [s.id, Math.max(...partsFor(s, filter.time).map((part) => partChance(scoreOf(s), part, (id) => taxonOf.get(id) === taxon)))]));
+    const kind = kindOf(filter.group);
+    if (kind && !filter.speciesId) {
+      // One kind of animal: the chance of any of its species, by day or by night.
+      return new Map(spots.map((s) => [s.id, kindChance(scoreOf(s), kind, partsFor(s, filter.time), (id) => taxonOf.get(id))?.chance ?? 0]));
     }
     if (!filter.speciesId) {
       // Overall: the site score, so travel, track and Lucas's targets count.

@@ -3,6 +3,7 @@
 // and night together, averaged over every spot in range, not one spot): how good
 // it is through the day as one line, what is behind it at any time, and which
 // species are out when.
+import { kindOf } from './animals.js';
 import { bestStretch, clockText, runs, spanText, STEP } from './scoring/times.js';
 import { TIMES, vetoText } from './planner.js';
 import { DAY_GROUP } from './scoring/day.js';
@@ -101,18 +102,17 @@ export function hourWord(v, floor, peak) {
  * @param {object} o.day      averageDay() over the spots
  * @param {string} o.over     what was averaged, such as "57 spots within 30 km"
  * @param {'day'|'night'|'all'} o.time  the Day / Night / All choice
- * @param {string} o.metric   that choice, a group or a species id, from the filter
- * @param {((id: string) => boolean)|null} o.chase  a kind of animal charted day and night, in place of metric
- * @param {boolean} o.choose  show the buttons that chart one group
+ * @param {string} o.metric   that choice, a kind of animal or a species id, from the filter
+ * @param {(kind: string) => (id: string) => boolean} o.kinds  a test for one kind of animal (animals.js), charted by day and after dark
  * @param {(id: string) => string} o.name
  * @param {Map<string, object>} o.profiles
  * @param {string[]} o.targets
  * @param {(id: string) => Node|null} o.mark
  * @param {number|null} o.nowMin  minutes after the day's midnight, for the "now" line
  * @param {{day?: boolean, night?: boolean}} o.unsafe  outings over a safety limit at most of the spots
- * @param {object} o.state  { metric, at, open } kept across redraws
+ * @param {object} o.state  { at, open } kept across redraws
  */
-export function bestTimesCard({ day, over: averaged, time = 'night', metric: asked, chase = null, choose, name, profiles, targets = [], mark = () => null, nowMin = null, unsafe: over = {}, state = {} }) {
+export function bestTimesCard({ day, over: averaged, time = 'night', metric, kinds, name, profiles, targets = [], mark = () => null, nowMin = null, unsafe: over = {}, state = {} }) {
   if (!day) return null;
   const { points, sunset } = day;
   const from = points[0].min;
@@ -123,10 +123,13 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
   const when = time === 'night' ? 'tonight' : 'today';
   const byDay = has(DAY_GROUP);
   const byNight = ['snakes', 'geckos', 'frogs'].some(has);
-  const choices = choose ? [[time, { all: 'All', day: 'All day', night: 'All night' }[time]], ...(byDay && byNight ? [['day', 'Day reptiles']] : []), ...[['snakes', byDay ? 'Night snakes' : 'Snakes'], ['geckos', 'Geckos'], ['frogs', 'Frogs']].filter(([k]) => has(k))] : [];
+
+  let chase = null; // the kind of animal charted, if one is
+  /** Is any animal charted out in this part of the day? */
+  const hasPart = (part) => (chase ? [...day.species].some(([id, s]) => chase(id) && (s.group === DAY_GROUP) === (part === 'day')) : part === 'day' ? byDay : byNight);
 
   function draw() {
-    const metric = choices.some(([k]) => k === state.metric) ? state.metric : asked;
+    chase = kindOf(metric) ? kinds(metric) : null;
     // A site score has no plain meaning as an average, so it is drawn without numbers;
     // the chance of a group or species is a plain percentage.
     const plain = !chase && TIMES.includes(metric);
@@ -135,7 +138,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
     if (rows.length < 3) { card.replaceChildren(el('span', { class: 'meta' }, `Nothing to chart ${when}.`)); return; }
     const both = metric === 'all' && byDay && byNight && !chase;
     const dayMetric = metric === 'day' || metric === DAY_GROUP || !byNight || day.species.get(metric)?.group === DAY_GROUP;
-    const nightUnsafe = both || chase ? (over.day || !byDay) && (over.night || !byNight) : dayMetric ? over.day : over.night;
+    const nightUnsafe = both || chase ? (over.day || !hasPart('day')) && (over.night || !hasPart('night')) : dayMetric ? over.day : over.night;
     const head = both
       ? bothHeadline(rows, ['day', 'night'].map((part) => ({ part, rows: averageRows(day, part).map(words), floor: restingValue(day, part), unsafe: Boolean(over[part]) })), nowMin)
       : headline(rows, { nightUnsafe, floor: plain ? restingValue(day, dayMetric ? 'day' : 'night') : 0, when, nowMin });
@@ -218,18 +221,11 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
     slider.addEventListener('input', () => { state.at = rows[Number(slider.value)].min; show(); });
     show();
 
-    const chips = choices.length > 1 ? el('div', { class: 'plan-chips bt-chips', role: 'group', 'aria-label': 'What to chart' }, ...choices.map(([k, label]) => {
-      const b = el('button', { type: 'button', 'aria-pressed': String(k === metric), 'data-bt-metric': k }, label);
-      b.addEventListener('click', () => { state.metric = k; delete state.at; draw(); });
-      return b;
-    })) : null;
-
     const table = el('details', { class: 'bt-more', 'data-bt-species': '' }, el('summary', {}, 'Which species are out, and when'), speciesRows(metric));
     table.open = state.open ?? false;
     table.addEventListener('toggle', () => { state.open = table.open; });
     card.replaceChildren(
       el('div', { class: 'bt-head' }, el('span', { class: 'meta' }, `Average of ${averaged}`), head.title ? el('b', { 'data-bt-title': '', class: /safe/i.test(head.title) ? 'bt-warn' : null }, head.title) : null, head.line ? el('span', { class: 'meta' }, head.line) : null),
-      ...(chips ? [chips] : []),
       el('div', { class: 'bt-plot' }, chart, slider),
       read, table);
 
