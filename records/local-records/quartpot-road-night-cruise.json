@@ -1,0 +1,24 @@
+{
+  "id": "quartpot-road-night-cruise",
+  "asOf": "2026-12-26",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "eastern-short-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 3,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.898&lng=149.003&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
