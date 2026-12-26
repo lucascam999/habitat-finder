@@ -150,6 +150,7 @@
               "properties": {
                 "level": { "enum": ["4wd-only", "4wd-advised", "unsealed"] },
                 "wet": { "enum": ["4wd", "dry-only", "can-close"], "description": "In the wet: 4wd means a 4WD is needed, dry-only means don't drive it, can-close means it may be shut." },
+                "normalCar": { "enum": ["fine", "not-confirmed"], "description": "For level unsealed, always: fine only when the land manager or council says a two-wheel drive can take this road, else not-confirmed. Never guess fine." },
                 "dirtKm": { "type": "integer", "minimum": 1, "description": "Dirt road between the main road and the car, from dirtOnDriveM (scripts/feasibility/dirt.py)." },
                 "source": { "$ref": "#/$defs/source" }
               }
