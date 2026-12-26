@@ -4821,6 +4821,36 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "birdwood-gully-springwood",
+   "options": [
+    {
+     "id": "track",
+     "label": "Birdwood Gully",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down the gully past the caves and the waterfall, along the Round Link, then back the same way.",
+     "waypoints": [
+      [
+       150.558,
+       -33.69315
+      ],
+      [
+       150.5644,
+       -33.69156
+      ],
+      [
+       150.56291,
+       -33.69771
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The documented start (Walk My World) leaves the Bednal Road and Lucinda Avenue corner on an unparcelled road reserve strip, then enters Crown reserve lot 7004//DP94065. NSW Cadastre checked: no private lot is crossed. The bushland layer leaves out this edge."
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},
