@@ -1,0 +1,28 @@
+{
+  "id": "coricudgy-state-forest",
+  "name": "Coricudgy State Forest",
+  "landManager": "Forestry Corporation of NSW",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off Coricudgy Road at the forest entrance, clear of the track."
+  },
+  "notes": "Parts can close for logging or fire: check the Forestry Corporation closures the same day. Licensed hunters may use some state forests by day. No opening hours were found. That is absence of a stated closure, not a written permission, so check signs on the night.",
+  "sources": [
+    {
+      "url": "https://www.forestrycorporation.com.au/visit/closures",
+      "title": "Forestry Corporation: closures and notices, check on the day",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/MapServer/3",
+      "title": "NSW state forest boundaries: the track is inside Coricudgy State Forest",
+      "checked": "2026-12-26"
+    }
+  ]
+}
