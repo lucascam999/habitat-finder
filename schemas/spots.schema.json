@@ -140,6 +140,16 @@
             },
             "note": {
               "type": "string"
+            },
+            "nightGate": {
+              "type": "object",
+              "description": "Can a gate shut the car in or out overnight, here or on the road in (for a cruise, anywhere on the road)? none: no. locks: yes. unknown: nobody could show either, so say why. The Late night filter shows only none. Every spot needs it: tests/unit/night-gate.test.js.",
+              "required": ["status"],
+              "additionalProperties": false,
+              "properties": {
+                "status": { "enum": ["none", "locks", "unknown"] },
+                "why": { "type": "string", "minLength": 20 }
+              }
             }
           }
         },
