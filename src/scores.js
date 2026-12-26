@@ -17,11 +17,12 @@ import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
 import { rankSpots, scoreSpot, spotSpecies } from './scoring/model.js';
 import { withoutVeto } from './planner.js';
+import { pct } from './scoring/view.js';
 import { evening } from './scoring/times.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
 import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds } from './scoring/habitat-prior.js';
 import { regionFor, regionalContext } from './scoring/regions.js';
-import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
+import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
 import { runoffSpots } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
@@ -224,7 +225,7 @@ export function createScorer(data, opts = {}) {
       const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part });
       const s = of(score);
       // Over a safety limit the score is 0; ifCalm is what it would be without it.
-      return { ...s, night: score.night, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
+      return { ...s, night: score.night, date: full.date, outings: parts, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
     };
     return parts.map(one).reduce((a, b) => (b.value > a.value || (b.value === a.value && (b.ifCalm ?? b).value >= (a.ifCalm ?? a).value) ? b : a));
   }
@@ -265,10 +266,47 @@ export function createScorer(data, opts = {}) {
       }
     }
     setSpotTables(t);
+    recolour();
   };
+
+  // What the go colours compare on a date (go.js): the rating of the day, and
+  // every spot in the region as its number is shown on screen.
+  let rating = null; // (date, parts) -> day-rating.js result, from main.js
+  let from = null; // the start point, for the trip part of a score
+  const scales = new Map();
+  const recolour = () => scales.clear();
+  const setRating = (fn) => { rating = fn; recolour(); };
+  function goScale(day) {
+    if (scales.has(day)) return scales.get(day);
+    if (!resolved()) return null;
+    const list = (day === date ? [...rows.values()] : allSpots.map((s) => weekRows.get(`${s.id}|${day}`)).filter(Boolean)).filter((r) => inArea(r.spot));
+    const memo = new Map();
+    const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return memo.get(key); };
+    const sorted = (xs) => xs.sort((a, b) => a - b);
+    const night = () => once('night', () => summarise(list.map((r) => r.score.night), { safeOnly: true }));
+    const scale = !list.length ? null : {
+      night: ({ group, speciesId }) => (speciesId ? night().species[speciesId] : night().groups[group]),
+      chances: ({ speciesId, table }) => once(speciesId ?? table, () => sorted(list.flatMap((r) => {
+        const kind = /^day-(.*)/.exec(table ?? '')?.[1];
+        if (!speciesId && kind) return [pct(partChance(r.score, 'day', (id) => taxonOf.get(id) === kind))];
+        if (!speciesId) return r.score.groups[table] ? [pct(r.score.groups[table].today)] : [];
+        const mine = Object.values(r.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === speciesId);
+        return mine.length ? [pct(1 - mine.reduce((m, s) => m * (1 - s.today), 1))] : [];
+      }))),
+      site: (outings = ['night']) => once(`site ${outings.join()}`, () => ({
+        cap: rating?.(day, outings)?.go ?? null,
+        tens: sorted(list.map((r) => siteOf(r.spot, r.score, from ? Math.round(kmBetween(from, r.spot.location) * 10) / 10 : null, outings.length > 1 ? 'all' : outings[0], outings).ten))
+      }))
+    };
+    scales.set(day, scale);
+    return scale;
+  }
+  setScale(goScale);
 
   /** Compare nights and spots within the region nearest this start point. */
   function setPlace(place) {
+    from = place;
+    recolour();
     // The start point's own fixed region, never the nearest spot's chain.
     const next = regions.length ? (regionFor(place, regions)?.id ?? null) : null;
     if (next === area) return;
@@ -406,6 +444,7 @@ export function createScorer(data, opts = {}) {
       }
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
+    recolour();
     if (spots[0]) {
       const s = await snapshot();
       const om = s?.byKey[gridKey(spots[0].location.lat, spots[0].location.lng)];
@@ -456,5 +495,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

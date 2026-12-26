@@ -1,7 +1,7 @@
 // Go colours (night bands) and Unseen / Targets only. Scores here are made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { goLevel, percentileIn, excludeSpecies, configureGo, nightOf, goFor, siteGo, setSpotTables } from '../../src/scoring/go.js';
+import { goLevel, percentileIn, excludeSpecies, configureGo, nightOf, goFor, siteGo, setSpotTables, setScale, rankIn } from '../../src/scoring/go.js';
 import { checkAll } from '../../src/data.js';
 import { loadFiles, loadSchemas } from './helpers.js';
 
@@ -90,4 +90,34 @@ test('a 0% chance is never coloured green', () => {
   const n = nightOf(score({ snakes: [cond(0.99), [sp('s', 0.2, 0.3, 1, 0.99)]] }));
   assert.equal(goFor(0.2, { group: 'snakes' }, n).word, 'Definitely go');
   assert.equal(goFor(0, { group: 'snakes' }, n).word, "Don't bother");
+});
+
+test('rank: the best on its own is 100, ties share the middle', () => {
+  assert.equal(rankIn([1, 2, 3, 4], 4), 100);
+  assert.equal(rankIn([1, 2, 3, 4], 1), 25);
+  assert.equal(rankIn([1, 1, 1, 1], 1), 50);
+  assert.equal(rankIn([], 1), null);
+});
+
+test('same number, same colour: on a scored date the colour follows the number on screen', () => {
+  const flat = { season: new Array(12).fill(1), share: 0.01 };
+  configureGo({ bands: [{ id: 'snakes', kind: 'group', basis: 'group', q: lin }], profiles: new Map([['s', flat]]), species: [{ id: 's', group: 'snakes', taxon: 'snake' }] });
+  const cap = { ...goLevel(75, false, 'day'), unit: 'day' };
+  setScale((date) => (date !== '2026-12-15' ? null : {
+    night: () => ({ pct: 95, vetoed: false }),
+    chances: () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    site: () => ({ cap, tens: [1, 1.5, 2, 2.5, 3, 3.2, 3.4, 3.6, 4.2, 4.2] })
+  }));
+  // Two spots at 4.2: different nights, different best-night potential, same colour.
+  const at = (activity, place) => siteGo({ date: '2026-12-15', ten: 4.2, part: 'day', outings: ['day', 'night'], night: nightOf(score({ snakes: [cond(activity), [sp('s', 0.03, 0.06, 1, activity)]] })), parts: { place } });
+  assert.equal(at(0.9, 0.9).level, at(0.2, 0.1).level);
+  assert.equal(at(0.9, 0.9).word, 'Good', 'never greener than the day itself');
+  assert.match(at(0.9, 0.9).why, /^The day rates good: better than 7 in 10 days\. This score is one of the best spots in the region today$/);
+  // The same chance of the same animal, on a better and a worse night at the spot.
+  const chance = (activity, spotBest) => goFor(0.05, { group: 'snakes', spotBest }, nightOf(score({ snakes: [cond(activity), [sp('s', 0.05, 0.06, 1, activity)]] }))).level;
+  assert.equal(chance(0.9, 0.9), chance(0.3, 0.1));
+  // A chance of 0 because of a safety limit says so.
+  const storm = nightOf(score({ snakes: [cond(1, [{ id: 'storm-veto' }]), [sp('s', 0, 0.06)]] }));
+  assert.match(goFor(0, { group: 'snakes', spotBest: 0.06 }, storm).why, /^Safety veto tonight/);
+  setScale(null);
 });

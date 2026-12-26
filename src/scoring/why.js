@@ -207,7 +207,7 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   const holds = kind === 'species'
     ? { likely: `likely home for ${whom}`, possible: `possible home for ${whom}`, occasional: `an occasional home for ${whom}` }[picks[0].s.likelihood]
     : kinds > 1 ? `good for ${kinds} kinds of ${{ frogs: 'frog', snakes: 'snake', geckos: 'gecko', [DAY_GROUP]: kind === 'group' ? 'snake' : 'day reptile' }[lead]}` : null;
-  const spotPct = go.spotPct ?? null;
+  const spotPct = go.placePct ?? null;
   const tens = spotPct === null ? null : Math.floor(spotPct / 10 + 1e-9);
   if (spotPct !== null) {
     const than = tens >= 9 ? 'one of the best spots in the region' : `better than ${tens} in 10 spots in the region`;

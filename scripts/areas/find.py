@@ -125,7 +125,7 @@ class Heights:
         return np.array([self.tiles[k][int((b % 1) * 256), int((a % 1) * 256)] for k, a, b in zip(keys, x, y)])
 
 
-def overture(box, cache):
+def overture(box, cache, only=None):
     f = cache / f"osm_{'_'.join(f'{v:.3f}' for v in box)}.pkl" if cache else None
     if f and f.exists():
         import pickle
@@ -143,11 +143,12 @@ def overture(box, cache):
         'building': ('theme=buildings/type=building', ['class', 'geometry'], pc.scalar(True)),
         'military': ('theme=base/type=land_use', ['geometry'], pc.field('subtype') == 'military'),
     }
+    if only: jobs = {k: jobs[k] for k in only}
     with ThreadPoolExecutor(4) as pool:
         out = dict(zip(jobs, pool.map(lambda j: rows(*j), jobs.values())))
-    b = out.pop('building')  # up to a million here, so never as Python rows
+    b = out.pop('building', None)  # up to a million here, so never as Python rows
     out = {k: v.to_pylist() for k, v in out.items()}
-    out['building'] = np.asarray(b['geometry'].to_pylist(), object)[~np.isin(np.asarray(b['class'].to_pylist(), str), CFG['houses']['notHomes'])]
+    if b is not None: out['building'] = np.asarray(b['geometry'].to_pylist(), object)[~np.isin(np.asarray(b['class'].to_pylist(), str), CFG['houses']['notHomes'])]
     if f:
         import pickle
         f.write_bytes(pickle.dumps(out))

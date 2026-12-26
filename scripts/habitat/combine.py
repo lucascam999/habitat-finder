@@ -9,9 +9,9 @@ in the format the map reads (see docs/map.md):
 - community names become indexes (c) into index.json's communities list;
 - zone shapes that run across a tile edge share a group id (g), so a tap lights
   up the whole joined shape;
-- overview/ (web zoom 10 tiles, for map zoom 11 and 12) and bushland.json (one
-  coarse file, zoom 10 and out) are the zoomed-out views, per zone, clipped to
-  public land shrunk by 20 m.
+- overview/ (web zoom 10 tiles, for map zoom 11 and 12) and bushland/ (coarse
+  web zoom 8 tiles, zoom 10 and out) are the zoomed-out views, per zone, clipped
+  to public land shrunk by 20 m.
 Work is done one zoom 10 cell at a time, in parallel, so the area can keep growing
 (two 100 km circles took 40 minutes as one big union; per cell it scales with area).
 Fails if any tile reported an overlap with private land.
@@ -30,6 +30,7 @@ AREAS = [{'lat': NUMS[i], 'lng': NUMS[i + 1], 'radiusKm': NUMS[i + 2]} for i in 
 OVERVIEW_SIMPLIFY_M = 50
 OVERVIEW_MIN_M2 = 30000
 OVERVIEW_ZOOM = 10
+BUSHLAND_ZOOM = 8
 COARSE_SIMPLIFY_M = 250
 COARSE_MIN_M2 = 500000
 TILE_ZOOM = 12
@@ -165,15 +166,32 @@ if __name__ == '__main__':
     for z in sorted({z for g in cell_shapes.values() for z in g}):
         joined = shapely.union_all([g[z] for g in cell_shapes.values() if z in g])
         CLOSED[z] = joined.buffer(60, quad_segs=1).buffer(-60, quad_segs=1)
+    cells_pub = list(cell_public.items())
     with Pool() as pool:
-        parts = pool.map(coarse_cell, list(cell_public.items()), chunksize=1)
-    coarse = {}
-    for z in CLOSED:
-        pieces = [shapely.from_wkb(p[z]) for p in parts if z in p]
-        if pieces:
-            coarse[z] = polys(shapely.union_all(pieces).simplify(COARSE_SIMPLIFY_M))
-    write_fc(os.path.join(OUT, 'bushland.json'), coarse, 1e-3, COARSE_MIN_M2)
-    print('bushland.json', os.path.getsize(os.path.join(OUT, 'bushland.json')) // 1024, 'KB', flush=True)
+        parts = pool.map(coarse_cell, cells_pub, chunksize=1)
+    # Written as web zoom 8 tiles (bushland/), so a phone loads only the part
+    # in view, however big the covered area grows. bushland.json stays as an
+    # empty collection for older pages.
+    shutil.rmtree(os.path.join(OUT, 'bushland'), ignore_errors=True)
+    os.makedirs(os.path.join(OUT, 'bushland'))
+    shift = OVERVIEW_ZOOM - BUSHLAND_ZOOM
+    groups = {}
+    for (cell, _), part in zip(cells_pub, parts):
+        groups.setdefault((cell[0] >> shift, cell[1] >> shift), []).append(part)
+    bush_tiles, bush_bytes = [], 0
+    for (bx, by), group in sorted(groups.items()):
+        coarse = {}
+        for z in CLOSED:
+            pieces = [shapely.from_wkb(p[z]) for p in group if z in p]
+            if pieces:
+                coarse[z] = polys(shapely.union_all(pieces).simplify(COARSE_SIMPLIFY_M))
+        path = os.path.join(OUT, 'bushland', f'{bx}_{by}.json')
+        if write_fc(path, coarse, 1e-3, COARSE_MIN_M2):
+            bush_tiles.append(f'{bx}_{by}')
+            bush_bytes += os.path.getsize(path)
+    with open(os.path.join(OUT, 'bushland.json'), 'w') as out:
+        out.write('{"type":"FeatureCollection","features":[]}')
+    print(len(bush_tiles), 'bushland tiles,', bush_bytes // 1024, 'KB', flush=True)
 
     # Communities: names -> indexes.
     communities, index_of, formation_of = [], {}, {}
@@ -231,6 +249,8 @@ if __name__ == '__main__':
         'tileZoom': TILE_ZOOM,
         'overviewZoom': OVERVIEW_ZOOM,
         'overviewTiles': over_tiles,
+        'bushlandZoom': BUSHLAND_ZOOM,
+        'bushlandTiles': bush_tiles,
         'tiles': tiles,
         'communities': communities,
         'formations': [formation_of[n] for n in communities],

@@ -290,12 +290,14 @@ function logButton(onLog) {
  * @param {object[]} items  spotView().allSpecies
  */
 export function speciesChanceList(items, first = 6, night = undefined) {
-  // Bars fill against a great night for that species (go colours, Lucas 21 Dec).
-  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${go.level}` },
+  // The bar is the number; the colour says how good that is for the species (Lucas, 26 Dec).
+  // An animal of the other outing at 0% is plain, not red: it does not count against the spot.
+  const some = items.some((s) => s.chance > 0);
+  const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${s.chance > 0 || !some ? go.level : 'na'}` },
     el('div', { class: 'sc-top' },
       el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), s.name),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
-    el('div', { class: 'sc-bar' }, el('i', { style: `width: ${Math.max(4, Math.round(go.fill * 100))}%` })),
+    el('div', { class: 'sc-bar' }, el('i', { style: `width: ${s.pct}%` })),
     el('small', {}, [s.kind, s.estimate ? `${s.likelihood}, estimate from its habitat` : s.likelihood, s.walks, s.drive, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
   const list = el('ul', { class: 'sc-list' }, ...items.slice(0, first).map(row));
   if (items.length <= first) return list;

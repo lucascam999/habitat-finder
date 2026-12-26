@@ -27,7 +27,7 @@ body {
   position: fixed; z-index: 3;
   top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px;
   display: flex; align-items: center; gap: 10px;
-  background: var(--float); border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
   padding: 8px 8px 8px 16px;
 }
 h1 { margin: 0; font-size: 0.95rem; font-weight: 600; }
@@ -59,6 +59,8 @@ h1 { margin: 0; font-size: 0.95rem; font-weight: 600; }
 }
 .sheet[data-state="peek"] { top: calc(100% - var(--dock-h) - 170px); }
 .sheet[data-state="half"] { top: 38%; }
+/* The list ends cleanly under the title bar instead of showing around it. */
+body:not([data-view="spot"]) .sheet[data-state="full"]::before { content: ""; position: fixed; z-index: 1; top: 0; left: 0; right: 0; height: calc(12px + var(--topbar-h) / 2 + env(safe-area-inset-top)); background: var(--bg); }
 .sheet[data-state="full"] { top: 0; border-radius: 0; border-top: 0; padding-top: calc(var(--topbar-h) + 22px + env(safe-area-inset-top)); }
 h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 
@@ -364,8 +366,12 @@ body[data-view="spot"] .topbar { display: none; }
 .hf-pin span { transition: transform 0.15s; }
 .sd-stop-sum, .sd-water-head { font-weight: 600; margin: 2px 0 4px; }
 .q-pct small { font-size: 0.7rem; font-weight: 500; color: var(--muted); margin-left: 1px; }
-.q-site { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 2px 0 8px; }
-.q-site b { color: var(--text); }
+.q-site { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 10px 0; }
+.q-site > summary { min-height: 32px; line-height: 32px; cursor: pointer; color: var(--accent); }
+.q-site ul { margin: 2px 0 0; padding-left: 18px; }
+.q-site li { margin: 4px 0; }
+.q-body .why-list { margin: 2px 0 8px; font-size: 0.86rem; }
+.q-other { display: block; margin-top: 6px; font-size: 0.76rem; color: var(--warn); }
 .q-sortbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 8px 2px 2px; font-size: 0.8rem; color: var(--muted); }
 .q-sort { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font: inherit; }
 /* Bigger tap targets for cold fingers at night: about 40 px, drawn the same size. */

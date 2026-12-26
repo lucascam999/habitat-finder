@@ -1,13 +1,15 @@
 """Plan and join area finder runs into one ranked shortlist for a person to check.
 
 Usage:
-  python3 -I scripts/areas/shortlist.py plan <radiusKm> <lat,lng> [<lat,lng> ...]
+  python3 -I scripts/areas/shortlist.py plan <radius> <lat,lng> [<lat,lng> ...]
       Print {"cells": [...], "tiles": [...]}: 30 km squares covering the circles, and the habitat tiles they need.
-  python3 -I scripts/areas/shortlist.py join <radiusKm> <resultsDir> <out.json> <lat,lng> [<lat,lng> ...]
+  python3 -I scripts/areas/shortlist.py join <radius> <resultsDir> <out.json> <lat,lng> [<lat,lng> ...]
       Join results (one file per square), drop repeats and anything the app already has, and rank.
   python3 -I scripts/areas/shortlist.py publish <shortlist.json> <out.json>
       Mark walks National Parks publishes (published.json, from published.py), move them up, and add the
       published walks the finder missed, so none is lost.
+
+<radius> is in km, or a ring such as 100-200 for only what lies between the two.
 
 The list is private working data. Nothing in it goes in the app until it passes the full checks.
 """
@@ -27,7 +29,13 @@ def km(a, b):
     return math.hypot((a[0] - b[0]) * 110.574, (a[1] - b[1]) * k)
 
 
-def plan(radius, centres):
+def ring(text):
+    """'100' is everything within 100 km; '100-200' only what is between 100 and 200 km from the nearest centre."""
+    a, _, b = text.partition('-')
+    return (float(a), float(b)) if b else (0.0, float(a))
+
+
+def plan(inner, radius, centres):
     spec = importlib.util.spec_from_file_location('region', ROOT / 'scripts' / 'habitat' / 'region.py')
     region = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(region)
@@ -36,7 +44,13 @@ def plan(radius, centres):
     n = math.ceil((radius + max(km(centres[0], c) for c in centres)) / CELL_KM) + 1
     cells = [(round(lat0 + i * dy, 4), round(lng0 + j * dx, 4)) for i in range(-n, n + 1) for j in range(-n, n + 1)]
     cells = [c for c in cells if any(km(c, m) < radius + CELL_KM * 0.71 for m in centres)]
-    tiles = sorted({t for c in centres for t in region.tiles_in_circle(*c, radius + 2)})
+    tiles = {t for c in centres for t in region.tiles_in_circle(*c, radius + 2)}
+    if inner:
+        # A square or tile is not needed when all of it is inside the area already searched.
+        cells = [c for c in cells if min(km(c, m) for m in centres) > inner - CELL_KM * 0.71]
+        middle = lambda t: region.tile_bounds(*map(int, t.split('_')))
+        tiles = {t for t in tiles for w, s, e, n in [middle(t)] if min(km(((s + n) / 2, (w + e) / 2), m) for m in centres) > inner - 10}
+    tiles = sorted(tiles)
     return {'cells': cells, 'tiles': tiles}
 
 
@@ -100,7 +114,7 @@ def rank(r):
     return round(s, 1)
 
 
-def join(radius, results, out, centres):
+def join(inner, radius, results, out, centres):
     routes = json.loads((ROOT / 'data' / 'routes.json').read_text())['routes']
     live = {i: set().union(*(points(o['path']) for o in r['options'])) for i, r in ((r['id'], r) for r in routes)}
     live = set().union(*live.values())
@@ -111,13 +125,13 @@ def join(radius, results, out, centres):
         seconds += d['seconds']['total']
         left.update(d['leftOut']); missing.update(d['missingHabitatTiles'])
         for x in d.get('places', []):
-            if min(km(x['at'], c) for c in centres) > radius: continue
+            if not inner <= min(km(x['at'], c) for c in centres) <= radius: continue
             p = places.setdefault(x['key'], {**x, 'live': [], 'spots': []})
             both = {'live': sorted({*p['live'], *x['live']}), 'spots': p['spots'] + x['spots']}
             places[x['key']] = {**(x if x['bushTrackM'] > p['bushTrackM'] else p), **both}
         for r in d['spots']:
             start = r['path'][0]
-            if min(km(start, c) for c in centres) > radius or max(abs(start[0] - d['centre'][0]) * 110.574, km((d['centre'][0], start[1]), d['centre'])) > CELL_KM / 2 + 0.05:
+            if not inner <= min(km(start, c) for c in centres) <= radius or max(abs(start[0] - d['centre'][0]) * 110.574, km((d['centre'][0], start[1]), d['centre'])) > CELL_KM / 2 + 0.05:
                 continue
             if cultural(r['name'], *r['land']): left['no entry, or a cultural site'] += 1; continue
             r['kmFrom'] = [round(km(start, c), 1) for c in centres]
@@ -139,7 +153,7 @@ def join(radius, results, out, centres):
         if p['status'] != 'left out': p.pop('why', None)
         elif p['why'] not in REAL: p['status'] = 'put back'
     Path(out).write_text(json.dumps({'schemaVersion': 1, 'built': date.today().isoformat(), 'status': 'UNCHECKED: private shortlist, never for the app until fully checked',
-                                     'centres': centres, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
+                                     'centres': centres, 'fromKm': inner, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
                                      'places': sorted(places.values(), key=lambda p: min(p['kmFrom'])), 'spots': kept}, separators=(',', ':')))
     print(len(files), 'squares,', len(kept), 'kept', Counter(r['kind'] for r in kept), dict(drops), 'finder seconds', seconds)
 
@@ -174,7 +188,7 @@ def publish(src, out):
     d = json.loads(Path(src).read_text())
     refuse = re.compile('|'.join(json.loads((ROOT / 'scripts' / 'areas' / 'config.json').read_text())['rejectNames']), re.I)
     walks = json.loads((ROOT / 'scripts' / 'areas' / 'published.json').read_text())['walks']
-    walks = [w for w in walks if min(km((w['lat'], w['lng']), c) for c in d['centres']) <= d['radiusKm']]
+    walks = [w for w in walks if d['fromKm'] <= min(km((w['lat'], w['lng']), c) for c in d['centres']) <= d['radiusKm']]
     used = set()
     for r in d['spots']:
         w = r['kind'] == 'walk' and official(r, walks)
@@ -198,8 +212,8 @@ def publish(src, out):
 if __name__ == '__main__':
     centre = lambda s: tuple(map(float, s.split(',')))
     if sys.argv[1] == 'plan':
-        print(json.dumps(plan(float(sys.argv[2]), [centre(s) for s in sys.argv[3:]])))
+        print(json.dumps(plan(*ring(sys.argv[2]), [centre(s) for s in sys.argv[3:]])))
     elif sys.argv[1] == 'publish':
         publish(sys.argv[2], sys.argv[3])
     else:
-        join(float(sys.argv[2]), sys.argv[3], sys.argv[4], [centre(s) for s in sys.argv[5:]])
+        join(*ring(sys.argv[2]), sys.argv[3], sys.argv[4], [centre(s) for s in sys.argv[5:]])
