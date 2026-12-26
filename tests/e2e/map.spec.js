@@ -393,8 +393,16 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   await slide.press('End');
   await expect(times.locator('[data-bt-read] b').first()).toHaveText('12:30am');
   expect(early, 'the line starts at sunrise').toMatch(/am$/);
-  await times.locator('[data-bt-metric="snakes"]').click();
+  // The bubbles sit above it, as on Plan, and the chart, list and map filter all follow them.
+  const bubble = (id) => page.locator(`#tab-tonight [data-pick="${id}"]`);
+  await expect(page.locator('#tab-tonight .plan-chips button')).toHaveText(['All', 'Day', 'Night', 'Late night', 'Frogs', 'Lizards', 'Snakes']);
+  await bubble('snakes').click();
+  await expect(bubble('snakes')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-toggle="group"] [data-value="snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(first.locator('.q-pct')).toContainText(/% snakes/);
   await expect(times.locator('.bt-val')).toContainText('%');
+  await bubble('all').click();
+  await expect(first.locator('.q-pct')).toContainText('/10');
   await expect(times.locator('[data-bt-row]').first()).toBeHidden();
   await times.locator('[data-bt-species] > summary').click();
   await expect(times.locator('[data-bt-row]').first()).toContainText('season');
@@ -447,8 +455,8 @@ test('today: Day, Night and All each score their own animals, and the map follow
   // The chart runs through the day and on after dark.
   await expect(tab.locator('[data-best-times] .bt-dark')).toHaveCount(1);
   await tab.locator('.tool-fold > summary').click();
-  const pick = (v) => tab.locator(`[data-time-switch] [data-value="${v}"]`).click();
-  await expect(tab.locator('[data-time-switch] [data-value="all"]')).toHaveAttribute('aria-pressed', 'true');
+  const pick = (v) => tab.locator(`[data-pick="${v}"]`).click();
+  await expect(tab.locator('[data-pick="all"]')).toHaveAttribute('aria-pressed', 'true');
   // Day: day reptiles by kind, no night animals, no night drive.
   await pick('day');
   await expect(tab.locator('.nv-top')).toHaveText([/^Today as a day/]);
@@ -466,7 +474,7 @@ test('today: Day, Night and All each score their own animals, and the map follow
   // Late night: the night, but only where no gate can lock the car in or out.
   await expect(page.locator('#map')).not.toHaveAttribute('data-spot-count', '0');
   await pick('late');
-  await expect(tab.locator('[data-time-switch] [data-value="late"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab.locator('[data-pick="late"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-toggle="time"] [data-value="late"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(tab.locator('.nv-top')).toHaveText([/^Tonight as a night/]);
   await expect(tab.locator('.q-section').first()).toContainText('late night');
@@ -532,14 +540,15 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   const words = await lines.locator('b').allTextContents();
   expect((await page.locator('#tab-tonight .nv-top b').allTextContents())).toEqual(words);
   await page.locator('#tab-plan .plan-day').nth(3).click();
-  await page.locator('#tab-plan [data-metric="snakes"]').click();
-  await expect(page.locator('#tab-plan [data-metric="snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#tab-plan [data-pick="snakes"]').click();
+  await expect(page.locator('#tab-plan [data-pick="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
   // The chart follows the picked night and keeps the chosen species.
   const fit = page.locator('#tab-plan [data-forecast-fit]');
-  await expect(fit.locator('.wm-cross path').first()).toBeHidden();
-  await fit.locator(':scope > summary').click();
   await expect(fit.locator('.wm-cross path').first()).toBeVisible();
+  // It says whose forecast it is: the first spot in that day's list.
+  const first = await page.locator('#tab-plan .plan-spots .name').first().evaluate((n) => [...n.childNodes].find((x) => x.nodeType === 3).textContent);
+  await expect(fit).toContainText(`Forecast for the top spot in the list that day, ${first}, `);
   const id = await fit.locator('[data-wm-species]').first().getAttribute('data-wm-species');
   await fit.locator('[data-wm-species]').first().click();
   const at = await fit.locator('.wm-cross path').first().getAttribute('d');
@@ -636,7 +645,7 @@ test('the Today icon wears the colour of today\'s rating on every tab', async ({
   await expect(icon).toHaveClass(/go-[0-4]/, { timeout: 15000 });
   for (const time of ['day', 'night', 'all']) {
     await page.evaluate((t) => window.__hfMap.setFilter({ time: t }), time);
-    await expect(page.locator(`#tab-tonight [data-time-switch] [data-value="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator(`#tab-tonight [data-pick="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
     const verdict = page.locator('#tab-tonight [data-night-verdict]');
     await expect(verdict).toHaveCount(1);
     await expect(icon).toHaveClass(`go-${await verdict.getAttribute('data-night-verdict')}`);
@@ -676,10 +685,12 @@ test('a stormy night leaves a good day alone: no red 0%, the reason once, bars m
   const item = page.locator('#tab-tonight [data-score-id]').first();
   await expect(item.locator('.q-pct')).toContainText('day');
   await expect(item.locator('[data-other-unsafe]')).toHaveText('After dark: not safe, storms likely.');
-  await expect(item.locator('.q-g')).toHaveCount(1);
+  // Only kinds with a chance by day, each marked as such: nothing at a red 0% for the stormy night.
+  for (const g of await item.locator('.q-g').allInnerTexts()) expect(g).toMatch(/^(Lizards|Snakes|Turtles)\s*[1-9]\d*%\s*day$/);
+  const pills = await item.locator('.q-g').count();
+  expect(pills).toBeGreaterThan(0);
   await item.locator('summary').first().click();
-  await expect(item.locator('.score-tile')).toHaveCount(1);
-  await expect(item).not.toContainText("Don't bother");
+  await expect(item.locator('.score-tile')).toHaveCount(pills);
   await expect(item.locator('.why-list li').first()).toBeVisible();
   // The full working is there, behind one tap.
   await expect(item.locator('[data-working] ul')).toBeHidden();

@@ -8,8 +8,9 @@
 //   (what helps) and of those losing the most to them (what holds it back);
 // - trip: search time left after the drive, the walk in and the track.
 // Each is sized in points out of 10, so the biggest ones win. With a species
-// or a Snakes / Frogs filter on, only those animals are looked at.
+// or a Frogs, Lizards or Snakes filter on, only those animals are looked at.
 // Pure functions, no DOM. docs/research/scoring-model.md, "Why this spot".
+import { kindOf, kindWho } from '../animals.js';
 import { DAY_SCALE, PARTS, SCALE, TRIP, novelty, worthOf } from './site.js';
 import { DAY_GROUP, PART_GROUPS, partChance, partOfGroup, partVetoes } from './day.js';
 import { goFor, siteGo } from './go.js';
@@ -31,7 +32,6 @@ export const WHY = Object.freeze({
 });
 
 const NOUN = { frogs: 'frogs', snakes: 'snakes', geckos: 'geckos', [DAY_GROUP]: 'day reptiles' };
-const TAXON = { snakes: 'snake', frogs: 'frog' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const HABITAT = { 'wet-forest-gully': 'wet gully forest', 'woodland-ridge': 'woodland', 'heath-rock': 'rocky heath', 'wetland-creek': 'wetland', 'grassy-woodland': 'grassy woodland' };
 // Plainly good weather is often just the absence of bad, so it ranks lower.
@@ -92,9 +92,9 @@ function focusOf(score, site, filter, speciesById) {
     const group = Object.values(score.groups).find((g) => g.species.some((s) => s.speciesId === filter.speciesId))?.id;
     return { kind: 'species', part: group ? partOfGroup(group) : site.part, who: speciesById.get(filter.speciesId)?.commonName ?? filter.speciesId, test: (id) => id === filter.speciesId };
   }
-  const taxon = TAXON[filter.group];
-  if (taxon) {
-    const test = (id) => speciesById.get(id)?.taxon === taxon;
+  const animal = kindOf(filter.group);
+  if (animal) {
+    const test = (id) => speciesById.get(id)?.taxon === animal.taxon;
     // The list ranks a kind on its better outing (scores.js values()), so do the same.
     const parts = filter.parts?.length ? filter.parts : [site.part];
     const part = [...parts].sort((a, b) => partChance(score, b, test) - partChance(score, a, test))[0];
@@ -189,7 +189,7 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   const points = (more) => 10 * PARTS.tonight * trip * (tonight(adds + more) - tonight(adds));
 
   const go = kind === 'species' ? goFor(picks[0]?.s.today ?? 0, { speciesId: filter.speciesId, spotBest: picks[0]?.s.bestDay ?? null }, score.night)
-    : kind === 'group' ? goFor(partChance(score, part, focus.test), { group: part === 'day' ? DAY_GROUP : filter.group, table: part === 'day' ? `day-${TAXON[filter.group]}` : filter.group, spotBest: partChance(score, part, focus.test, 'bestDay') }, score.night)
+    : kind === 'group' ? goFor(partChance(score, part, focus.test), { ...kindWho(kindOf(filter.group), part), spotBest: partChance(score, part, focus.test, 'bestDay') }, score.night)
       : siteGo({ ...site, vetoed: false });
   const whom = kind === 'species' ? `the ${focus.who}` : focus.who;
   const forWho = focus.who ? ` for ${focus.who}` : '';
