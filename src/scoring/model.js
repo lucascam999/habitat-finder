@@ -208,6 +208,10 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       // Clean-water frogs where every small creek takes runoff: occasional at
       // most, and no habitat rate lifts them.
       if (runoff && CLEAN_WATER_FROGS.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
+      // A species whose profile says it needs sandstone, rock, sandy ground or
+      // running water, where the spot's geology and creek maps show none:
+      // occasional at most, and no habitat rate lifts it (habitat-prior.js lacks()).
+      if (habitat?.lacks?.(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
       // Cruise roads behind a gate that locks around dark are scored on the
       // dusk group alone, so they never rank for the night. Walks are scored
       // as normal (Lucas, 22 Dec).

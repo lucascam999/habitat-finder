@@ -49,6 +49,17 @@
           "description": "True when a source in this profile (its where or summary) says the species also lives in gardens, suburbs or on houses, so the part of a walk beside houses counts in full for it. Left out for every other species.",
           "const": true
         },
+        "needs": {
+          "description": "What the species cannot live without, where a source in this profile says so: Sydney Basin sandstone, hard rock that makes outcrops, any ground but clay, or running water. It is never estimated at a spot whose geology and creek maps show none, and a listed label is capped at occasional there (src/scoring/habitat-prior.js needsMet). Left out when no source ties it to one.",
+          "type": "object",
+          "required": ["why"],
+          "additionalProperties": false,
+          "properties": {
+            "ground": { "enum": ["sandstone", "rock", "not-clay"] },
+            "stream": { "const": true },
+            "why": { "type": "string", "minLength": 20, "description": "The source's words, with the source named. The source must be in this profile's sources." }
+          }
+        },
         "notes": {
           "type": "string"
         },
