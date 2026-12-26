@@ -442,6 +442,8 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   }
   // Forecast down inside the hour: the kept snapshot answers, so nothing changes (stale fallback: unit test).
   await page.unrouteAll({ behavior: 'ignoreErrors' });
+  // Dropping every route also drops the made-up answers, so put them back: no test may reach the real services.
+  await page.route(/api\.inaturalist\.org|firestore\.googleapis\.com/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, (route) => route.abort());
   // unrouteAll dropped the no-network answers too: put them back, so nothing
   // here reaches a live server (accounts, sightings, the backup forecast).

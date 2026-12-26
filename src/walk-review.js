@@ -42,7 +42,7 @@ function wxLine(h) {
   return `${[span('temp', '\u00b0'), span('rh', '%') && `${span('rh', '%')} humidity`, rain ? `${rain} mm of rain` : 'no rain', of('gust').length ? `gusts to ${Math.round(Math.max(...of('gust')))} km/h` : null, up.length ? `moon up, ${up[0].moonLit}% lit` : 'moon down'].filter(Boolean).join(', ')}.`;
 }
 /** One find: a line that says the main thing, the rest behind a tap. */
-function findItem(m, { name, open, onOpen, onTags, onAt, log, otherWalks = [], onMove }) {
+function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWalks = [], onMove }) {
   const p = m.place;
   const w = p?.water;
   const zone = p && p.zone !== undefined ? (p.zone ? ZONE[p.zone] : 'Unmapped or cleared ground') : null;
@@ -75,7 +75,7 @@ function findItem(m, { name, open, onOpen, onTags, onAt, log, otherWalks = [], o
   const box = el('details', { class: 'rv-find', 'data-find': m.speciesId, open },
     el('summary', {}, el('b', {}, name(m.speciesId)), ` ${m.how}${m.count > 1 ? ` x${m.count}` : ''}${m.at ? ` ${clockText(m.at)}` : ''}${m.via === 'placed' ? ', placed by hand' : ''}`,
       el('div', { class: 'meta' }, [line, tagText(m.tags)].filter(Boolean).join('. '))),
-    dl(rows), time, el('div', { class: 'label rv-gap' }, 'What you saw (tap any that fit)'), tapChips(m.tags, onTags),
+    dl(rows), time, ...(readOnly ? [] : [el('div', { class: 'label rv-gap' }, 'What you saw (tap any that fit)'), tapChips(m.tags, onTags)]),
     otherWalks.length ? el('div', { class: 'rv-which' }, ...otherWalks.map((w) => button(`Move to ${w.name}`, { class: 'chip', 'data-move-find': w.id }, () => onMove(w.id)))) : null);
   box.addEventListener('toggle', () => onOpen(box.open));
   return el('li', {}, box);
@@ -100,8 +100,10 @@ export function reviewNodes(o) {
   out.push(el('div', { class: 'rv-head' }, button('\u2039', { class: 'sd-back', 'aria-label': 'Back to the log' }, o.onBack),
     el('div', {}, el('h2', {}, o.title), el('div', { class: 'meta' }, [o.when, times, kmText ? `${kmText}${km.estimate ? ' (drawn, so an estimate)' : ''}` : null].filter(Boolean).join(', ')))));
 
+  // Someone else's walk that he joined is read only.
+  const mine = !o.joined;
   // Fill the gaps first: times and a route make everything below better.
-  if (!log.startedAt || !log.endedAt) {
+  if (mine && (!log.startedAt || !log.endedAt)) {
     const start = el('input', { type: 'time', class: 'lg-input', 'aria-label': 'Start time' });
     const end = el('input', { type: 'time', class: 'lg-input', 'aria-label': 'Finish time' });
     const err = el('p', { class: 'lg-error', role: 'alert', hidden: true });
@@ -115,9 +117,10 @@ export function reviewNodes(o) {
   const covering = km.walk || km.drive;
   const gaps = gapCount(log.track);
   out.push(card('map', covering ? 'Where you went' : 'Where did you go?', mapBox,
-    el('div', { class: 'meta' }, [log.track?.length > 1 ? 'Solid line: GPS.' : null, log.drawn?.length ? 'Dashed line: drawn by you.' : null, gaps ? `GPS dropped out ${gaps === 1 ? 'once' : `${gaps} times`} (dotted). You can draw over the missing part.` : null, covering ? null : 'Draw your route and drop pins where you saw things, so the review can work out the habitat.'].filter(Boolean).join(' ')),
-    button(covering ? 'Edit route and pins' : 'Draw route and drop pins', { class: `btn${covering ? '' : ' pri'}`, 'data-rv-draw': '' }, o.onDraw)));
+    el('div', { class: 'meta' }, [log.track?.length > 1 ? 'Solid line: GPS.' : null, log.drawn?.length ? (mine ? 'Dashed line: drawn by you.' : 'Dashed line: drawn by hand.') : null, gaps ? `GPS dropped out ${gaps === 1 ? 'once' : `${gaps} times`} (dotted).${mine ? ' You can draw over the missing part.' : ''}` : null, covering ? null : !mine ? 'No route was recorded.' : 'Draw your route and drop pins where you saw things, so the review can work out the habitat.'].filter(Boolean).join(' ')),
+    !mine ? null : button(covering ? 'Edit route and pins' : 'Draw route and drop pins', { class: `btn${covering ? '' : ' pri'}`, 'data-rv-draw': '' }, o.onDraw)));
   requestAnimationFrame(() => { if (mapBox.isConnected) o.mapReady(mapBox); });
+  if (o.people) out.push(o.people);
 
   // ---- Score against finds ----
   const rows = groupRows(score, log.found, speciesById);
@@ -178,8 +181,8 @@ export function reviewNodes(o) {
     const mix = Object.entries(place?.mix || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 3);
     const some = (xs, label) => Object.entries(xs || {}).sort((a, b) => b[1] - a[1]).filter(([k, v]) => v >= 3 && k !== 'none').map(([k, v]) => `${label(k)} ${v}%`).join(', ');
     out.push(card('where', 'Your finds, up close',
-      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { name, log, otherWalks: o.otherWalks, onMove: (to) => o.onMoveFind(m.speciesId, to), open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
-      o.busy ? el('p', { class: 'meta', role: 'status' }, 'Looking up the ground, creeks, rock and plants...') : finds.some((m) => !m.via) ? el('p', { class: 'meta' }, 'Drop pins for the ones not on the map with the button above, and the ground, water and plants fill in.') : null,
+      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { name, log, readOnly: !mine, otherWalks: mine ? o.otherWalks : [], onMove: (to) => o.onMoveFind(m.speciesId, to), open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: !mine || m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
+      o.busy ? el('p', { class: 'meta', role: 'status' }, 'Looking up the ground, creeks, rock and plants...') : mine && finds.some((m) => !m.via) ? el('p', { class: 'meta' }, 'Drop pins for the ones not on the map with the button above, and the ground, water and plants fill in.') : null,
       mix.length ? el('div', { class: 'label rv-gap' }, 'Ground you covered') : null,
       mix.length ? el('div', { class: 'sd-mix' }, ...mix.map(([z, v]) => el('i', { style: `width:${v}%;background:${z === 'none' ? 'var(--line)' : `var(--zone-${z})`}` }))) : null,
       mix.length ? el('div', { class: 'meta' }, `${mix.map(([z, v]) => `${ZONE[z]} ${v}%`).join(', ')}.`) : null,
@@ -229,9 +232,9 @@ export function reviewNodes(o) {
   const ul = (kind) => { const xs = items.filter((x) => x.kind === kind); return xs.length ? el('ul', { class: `rv-list ${kind}` }, ...xs.map((x) => el('li', {}, x.text))) : null; };
   out.push(card('next', 'For next time', ul('good'), ul('try'),
     items.length ? null : el('p', { class: 'meta' }, o.busy ? 'Working it out...' : 'Nothing stands out yet. Times and a route give it more to go on.'),
-    note,
+    mine ? note : null,
     el('p', { class: 'meta' }, 'One night is a small sample. It never proves an animal is or is not at a spot.')));
-  out.push(button('Edit walk details', { class: 'btn ghost', 'data-rv-edit': '' }, o.onEdit));
+  if (mine) out.push(button('Edit walk details', { class: 'btn ghost', 'data-rv-edit': '' }, o.onEdit));
   return out;
 }
 

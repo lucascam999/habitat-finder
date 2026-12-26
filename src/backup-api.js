@@ -66,6 +66,13 @@ export function createApi(config, fetcher = (...a) => fetch(...a)) {
       const hit = Array.isArray(body) ? body.find((x) => x.found) : null;
       return hit ? readDoc(hit.found) : null;
     },
+    /** Several records at once, null where there is none. All or none: one refusal refuses the lot. */
+    async findMany(idToken, paths, fields) {
+      if (!paths.length) return [];
+      const body = await call(fetcher, `${store}:batchGet`, json({ documents: paths.map((p) => `${root}/${p}`), ...(fields ? { mask: { fieldPaths: fields } } : {}) }, { Authorization: `Bearer ${idToken}` }));
+      const hits = new Map(body.filter((x) => x.found).map((x) => [x.found.name.split('/documents/')[1], readDoc(x.found)]));
+      return paths.map((p) => hits.get(p) || null);
+    },
     /**
      * Write records together: all or none.
      * Each is { path, fields, when } or { path, remove: true }. `when` is
