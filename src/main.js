@@ -1646,6 +1646,8 @@ const RENDERERS = {
     }
     legend.append(el('span', { class: 'zone-key swamp' }, el('i', { class: 'swamp-sw' }),
       el('span', {}, el('b', {}, 'Swamp and soak hotspot'), el('small', {}, 'Dashed outline. ' + SWAMP_TEXT.replace('Hanging swamp or soak: p', 'P')))));
+    legend.append(el('span', { class: 'zone-key private' }, el('i', { class: 'private-sw' }),
+      el('span', {}, el('b', {}, 'Private bush, no access'), el('small', {}, 'Faint grey lines. Native bush on private land, so no habitat colours there.'))));
     const rockKey = el('div', { class: 'legend rock-key', hidden: '' }, el('div', { class: 'label' }, 'Rock type (NSW Seamless Geology)'));
     for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
       rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));

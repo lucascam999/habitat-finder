@@ -47,6 +47,11 @@ GAP_EDGE_M = 50
 GAP_MIN_M2 = 2 * 10000
 CLOSE_M = 5
 LOOKUP_SIMPLIFY_M = 15
+# Private bush (Lucas, 26 Dec 2026: blank bush looked like a fault, so native bush
+# on private land gets a faint "private, no access" shade). Coarse on purpose: it
+# only says the bush there is not open to the public.
+PRIVATE_SIMPLIFY_M = 20
+PRIVATE_MIN_M2 = 10000
 # Same rule as SWAMP_COMMUNITY in src/map.js.
 SWAMP = re.compile(r'upland swamp|heath swamps|cliff-face soak|seepage|button grass', re.I)
 MARGIN_DEG = 0.003  # fetch a little past the tile so the 15 m keep-away sees lots next door
@@ -157,10 +162,42 @@ def rounded(g, grid):
         return polys(shapely.set_precision(g, grid, mode='pointwise'))
 
 
-def empty_tile(key, out):
+def private_shade(bush, pub, tile, houses, private_zones):
+    """Native bush in the tile that is not public land, minus homes and house lots
+    (grown 15 m) so the shade never sits on a backyard. Coarse, whole hectares only."""
+    bush = [g for g in bush if not g.is_empty]
+    if not bush:
+        return shapely.Polygon()
+    g = union(bush).intersection(tile)
+    if not pub.is_empty:
+        g = g.difference(pub.buffer(1, quad_segs=2))
+    homes = houses + [z for c, z in private_zones if c.startswith(('R1', 'R2', 'R3', 'R4', 'R5', 'E', 'B', 'MU'))]
+    if homes:
+        g = g.difference(union(homes).buffer(BUFFER_M, quad_segs=4))
+    g = polys(polys(g).simplify(PRIVATE_SIMPLIFY_M, preserve_topology=True))
+    # Simplifying can push an edge back over public land or a home: cut again.
+    if not pub.is_empty:
+        g = polys(g.difference(pub.buffer(CLOSE_M + 1, quad_segs=2)))
+    if homes:
+        g = polys(g.difference(union(homes).buffer(BUFFER_M, quad_segs=4)))
+    return union([p for p in shapely.get_parts(g) if p.area >= PRIVATE_MIN_M2])
+
+
+def write_private(key, out, g, to_deg):
+    if g is None or g.is_empty:
+        return
+    os.makedirs(os.path.join(out, 'private'), exist_ok=True)
+    with open(os.path.join(out, 'private', f'{key}.json'), 'w') as f:
+        json.dump({'type': 'FeatureCollection', 'features': [
+            {'type': 'Feature', 'properties': {}, 'geometry': mapping(rounded(shapely.transform(polys(g), to_deg), 1e-5))}]},
+            f, separators=(',', ':'))
+
+
+def empty_tile(key, out, private_bush=None, to_deg=None):
     """No public land in the tile: still leave a check file, so the tile store
-    counts it as built and the next run skips it."""
+    counts it as built and the next run skips it. Private bush, if any, is kept."""
     os.makedirs(os.path.join(out, 'checks'), exist_ok=True)
+    write_private(key, out, private_bush, to_deg)
     with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
         json.dump({'tile': key, 'shapes': 0, 'overlaps': 0, 'unmapped': {}}, f)
     return None
@@ -189,15 +226,14 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     # NPWS estate is public whatever the council zoning: parks reserved after the
     # plan was made are still zoned rural (all of Gardens of Stone SCA is RU3).
     crown += npws + forests
-    if not public and not forests and not extra and not crown:
-        return empty_tile(key, out)
     private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     private = [g for _, g in private_zones]
-    houses = []
+    # House lots are needed for the habitat keep-away and to keep the private
+    # bush shade off backyards, so fetch them for every tile.
+    houses = [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
+                                  'housenumber', order='RID', page=2000)]
     if crown or any(code(f) == 'C2' for f in zoning):
-        houses = [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
-                                      'housenumber', order='RID', page=2000)]
-    private += houses
+        private += houses
     pub = union(public).intersection(tile) if public else shapely.Polygon()
     if private:
         pub = pub.difference(union(private).buffer(BUFFER_M, quad_segs=4))
@@ -214,9 +250,6 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     if extra:
         pub = shapely.union(pub, polys(union(extra).intersection(tile)))
     pub = polys(pub)
-    if pub.is_empty:
-        return empty_tile(key, out)
-    shapely.prepare(pub)
 
     # Vegetation: Sydney Metro first, statewide map for what it leaves out.
     veg = []
@@ -230,20 +263,33 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
             continue
         name = (p.get('PCTName') or '').strip() or (p.get('MapUnitNam') or '').split(': ', 1)[-1].strip()
         veg.append((g, z, name, p.get('StateForm') or p.get('MapUnitCod') or ''))
+    big = lambda g: union([p for p in shapely.get_parts(polys(g)) if p.area >= GAP_MIN_M2])
     if sm:
         mapped = union([v[0].buffer(GAP_EDGE_M, quad_segs=2) for v in veg])
-        gap = union([g for g in shapely.get_parts(polys(pub.difference(mapped))) if g.area >= GAP_MIN_M2])
+        gap = big(pub.difference(mapped)) if not pub.is_empty else shapely.Polygon()
+        # Private ground the Sydney Metro map leaves out, for the private bush shade.
+        private_gap = big(tile.difference(mapped).difference(pub))
     else:
         gap = pub
-    if not gap.is_empty:
+        private_gap = tile.difference(pub) if not pub.is_empty else tile
+    # Native bush off public land: Sydney Metro native classes, then SVTM in its gaps.
+    bush_off = [v[0] for v in veg if v[1] and v[3] not in ('Water', 'Art_WL')]
+    if not gap.is_empty or not private_gap.is_empty:
         # maxAllowableOffset (about 5 m, the SVTM raster cell) drops the 5 m raster staircase server side,
         # far under the 15 m keep-away, so downloads stay small.
         for f in query(SVTM, fetch_box, "vegForm <> 'Not classified'", 'OBJECTID,PCTName,vegForm',
                        extra={'maxAllowableOffset': 0.00005, 'geometryPrecision': 6}):
             form = (f['properties'].get('vegForm') or '').split(' (')[0]
-            g = polys(m(f).intersection(gap))
+            whole = m(f)
+            g = polys(whole.intersection(gap)) if not gap.is_empty else shapely.Polygon()
             if not g.is_empty:
                 veg.append((g, by_form.get(form), (f['properties'].get('PCTName') or '').strip(), form))
+            if by_form.get(form) and not private_gap.is_empty:
+                bush_off.append(whole.intersection(private_gap))
+    private_bush = private_shade(bush_off, pub, tile, houses, private_zones)
+    if pub.is_empty:
+        return empty_tile(key, out, private_bush, to_deg)
+    shapely.prepare(pub)
 
     parts, unmapped = {}, {}
     for g, z, name, form in veg:
@@ -295,6 +341,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
                     overlaps += 1
     for d in ('zones', 'communities', 'public', 'checks'):
         os.makedirs(os.path.join(out, d), exist_ok=True)
+    write_private(key, out, private_bush, to_deg)
     if feats:
         with open(os.path.join(out, 'zones', f'{key}.json'), 'w') as f:
             json.dump({'type': 'FeatureCollection', 'features': feats}, f, separators=(',', ':'))

@@ -129,7 +129,7 @@ DIRS = sorted(d for d in glob.glob(os.path.join(SHARDS, '*')) if os.path.isdir(d
 CLOSED = {}
 
 if __name__ == '__main__':
-    for d in ('zones', 'communities', 'overview'):
+    for d in ('zones', 'communities', 'overview', 'private'):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
         os.makedirs(os.path.join(OUT, d))
 
@@ -240,6 +240,11 @@ if __name__ == '__main__':
         with open(os.path.join(OUT, 'zones', f'{t}.json'), 'w') as out:
             json.dump(fc, out, separators=(',', ':'))
 
+    # Private bush shade tiles (faint "private, no access"), copied as built.
+    private_tiles = sorted({os.path.basename(p)[:-5] for p in glob.glob(os.path.join(SHARDS, '*', 'private', '*.json'))})
+    for t in private_tiles:
+        shutil.copyfile(find(os.path.join('private', f'{t}.json')), os.path.join(OUT, 'private', f'{t}.json'))
+
     today = date.today().isoformat()
     index = {
         'schemaVersion': 1,
@@ -252,6 +257,7 @@ if __name__ == '__main__':
         'bushlandZoom': BUSHLAND_ZOOM,
         'bushlandTiles': bush_tiles,
         'tiles': tiles,
+        'privateTiles': private_tiles,
         'communities': communities,
         'formations': [formation_of[n] for n in communities],
         'method': 'Native vegetation clipped to NPWS estate and land zoned RE1, C1 or C2, minus residential and private zones and street-addressed lots under 4000 m2, each grown by 15 m. Built tile by tile by scripts/habitat/region.py.',
@@ -268,7 +274,7 @@ if __name__ == '__main__':
         json.dump(index, out, indent=1)
     report = {'tiles': len(tiles), 'tilesChecked': len(checks), 'shapes': sum(c['shapes'] for c in checks.values()),
               'overlapTiles': bad, 'unmappedHa': {k: round(v / 1e4) for k, v in sorted(unmapped.items())},
-              'communities': len(communities), 'groups': len(ids), 'areas': AREAS}
+              'communities': len(communities), 'groups': len(ids), 'privateTiles': len(private_tiles), 'areas': AREAS}
     with open(os.path.join(OUT, 'report.json'), 'w') as out:
         json.dump(report, out, indent=1)
     print(json.dumps(report))
