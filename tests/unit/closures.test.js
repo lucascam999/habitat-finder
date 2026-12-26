@@ -93,8 +93,9 @@ const PARK = '{AAAA-1111}';
 const at = (id) => [{ ContentDataFeedItemId: id }];
 const API = {
   Alerts: [
-    { AlertId: 'a1', Type: 'Closed areas', Title: 'Example Creek Track closed', Description: '<p>Closed for <b>repairs</b>.</p>', AlertStatus: 'Current', FirstPublishDate: '2026-12-01T00:00:00Z', LastReviewedDate: '2026-12-20T00:00:00Z', Locations: at('cccc-3333') },
-    { AlertId: 'a2', Type: 'Closed park', Title: 'Park closed', Description: 'Flood damage.', AlertStatus: 'Current', Locations: at('AAAA-1111') },
+    { AlertId: 'a1', Type: 'Closure', Title: 'Closure due to rockfall', LocationDetail: '**Where:** All parts of [Example Creek Track](/things-to-do/walking-tracks/example) (see on map).', Description: '<p>Closed for <b>repairs</b>.</p>', AlertStatus: 'Current', FirstPublishDate: '2026-12-01T00:00:00Z', LastReviewedDate: '2026-12-20T00:00:00Z', Locations: at('cccc-3333') },
+    { AlertId: 'a2', Type: 'Closure', Title: 'Closure due to flood damage', LocationDetail: '**Where:** All parts of [Example National Park](/visit-a-park/parks/example) (see on map).', Description: 'Flood damage.', AlertStatus: 'Current', Locations: at('AAAA-1111') },
+    { AlertId: 'a7', Type: 'Closure', Title: 'Closure due to safety risk', LocationDetail: '**Where:** Some parts of [Example National Park](/visit-a-park/parks/example) (see on map). Only applies to: Example Lookout (see map). **When:** soon', Description: 'Lookout shut.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
     { AlertId: 'a3', Type: 'Other alerts', Title: 'Total fire ban', Description: 'No fires.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
     { AlertId: 'a4', Type: 'Fire', Title: 'Hazard reduction burn', Description: 'Smoke.', AlertStatus: 'Current', Locations: [] },
     { AlertId: 'a5', Type: 'Closed areas', Title: 'Future closure', Description: 'Soon.', AlertStatus: 'Upcoming', Locations: at('aaaa-1111') },
@@ -111,8 +112,12 @@ test('alerts API parser keeps this park\'s closures and hazards (inside it too),
   const { parseApi } = await import('../../scripts/park-alerts.mjs');
   const { normId } = await import('../../scripts/park-alerts.mjs');
   const got = parseApi(API, 'Example National Park', normId(PARK), 'https://example.org/p', '2026-12-26');
-  assert.deepEqual(got.map((a) => [a.kind, a.title]), [['area-closed', 'Example Creek Track closed'], ['park-closed', 'Park closed'], ['other', 'Hazard reduction burn']]);
-  assert.match(got[0].text, /^Closed for repairs/);
+  assert.deepEqual(got.map((a) => [a.kind, a.title]), [
+    ['area-closed', 'Closure due to rockfall: Example Creek Track'],
+    ['park-closed', 'Closure due to flood damage: Example National Park'],
+    ['area-closed', 'Closure due to safety risk: Example National Park (partial: Example Lookout)'],
+    ['other', 'Hazard reduction burn']]);
+  assert.match(got[0].text, /^Where: All parts of Example Creek Track \(see on map\)\. Closed for repairs/);
   assert.equal(got[0].published, '2026-12-20T00:00:00Z');
   assert.equal(got[0].source.checked, '2026-12-26');
 });
