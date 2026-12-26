@@ -22626,9 +22626,79 @@
           "habitat": "woodland-ridge",
           "targets": [
             {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
               "speciesId": "blotched-blue-tongue",
               "group": "dusk",
               "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "robust-ctenotus",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "three-toed-earless-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "shingleback",
+              "group": "dusk",
+              "likelihood": "occasional"
             }
           ]
         },
@@ -22642,12 +22712,62 @@
               "likelihood": "likely"
             },
             {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
               "speciesId": "verreauxs-tree-frog",
               "group": "frogs",
               "likelihood": "occasional"
             },
             {
+              "speciesId": "beeping-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "spotted-marsh-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
               "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
               "group": "dusk",
               "likelihood": "possible"
             }
@@ -23647,6 +23767,1329 @@
             "checked": "2026-12-26"
           }
         ]
+      }
+    },
+    {
+      "id": "rock-lily-track-the-basin-olney",
+      "name": "Rock Lily Track, The Basin, Olney forest",
+      "subareaId": "olney-the-basin",
+      "location": {
+        "lat": -33.1025,
+        "lng": 151.2335,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "The Basin camping area",
+        "lat": -33.1041,
+        "lng": 151.2306,
+        "note": "Campground parking at the start of the track, on unsealed forest roads."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall",
+        "listening"
+      ],
+      "accessId": "olney-state-forest",
+      "route": {
+        "kind": "walking-track",
+        "name": "Rock Lily Walking Trail",
+        "source": {
+          "url": "https://www.forestrycorporation.com.au/visit/forests/olney-state-forest",
+          "title": "Forestry Corporation: Rock Lily Walking Track starts at The Basin and passes rock overhangs",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Forestry Corporation of NSW",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.forestrycorporation.com.au/visit/forests/olney-state-forest",
+          "title": "Forestry Corporation: Olney State Forest, public recreation areas",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.1025&lng=151.2335&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 3,
+        "allTime": 60,
+        "last90Days": 6,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Rainforest creek and gully",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "great-barred-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dwarf-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "land-mullet",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "angle-headed-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pink-tongued-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Creek pools",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-stuttering-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-barred-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tusked-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "fletchers-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "northern-heath-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-eyed-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-palmed-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dusky-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "ornate-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.6,
+        "ascentM": 69,
+        "surface": "Damp bush track with roots, rocks and small bridges"
+      },
+      "howTo": [
+        "Park at The Basin and start on the Rock Lily track.",
+        "Scan the rock overhangs and mossy trunks for leaf-tailed geckos and pythons. Look only: never lift rocks or bark.",
+        "Come back along the creek and stop often to listen for frogs. Stay out of the water.",
+        "For a longer night, walk part of the creek track a second time after the first hour of dark."
+      ],
+      "hazards": [
+        "Unsealed forest roads, slippery or closed after heavy rain",
+        "Creek can rise fast in storms",
+        "Leeches and ticks",
+        "No phone signal"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.forestrycorporation.com.au/visit/forests/olney-state-forest",
+            "title": "Forestry Corporation: Rock Lily Walking Track starts at The Basin and passes rock overhangs",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.bushwalk.com/j/458RWT",
+            "title": "Bushwalk.com: Great North Walk from the Basin campsite, start point and track notes",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+            "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+            "title": "NSW Transport Theme: mapped road and track",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.1025&lng=151.2335&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "putty-road-ridge-trail-parr",
+      "name": "Ridge trail off Putty Road, Colo Heights",
+      "subareaId": "putty-road-south",
+      "location": {
+        "lat": -33.262,
+        "lng": 150.684,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Gravel pull-off on the north side of Putty Road",
+        "lat": -33.26782,
+        "lng": 150.68305,
+        "note": "Same side as the trail, about 40 m from its start. Pull right in off the road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "rock-wall"
+      ],
+      "accessId": "parr-sca",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Fire trail off Putty Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/parr-state-conservation-area/visitor-info",
+          "title": "NPWS: Parr State Conservation Area visitor info (always open, reached from Putty Road)",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: route is on public park land",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.262&lng=150.684&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 3,
+        "allTime": 3,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Dry sandstone ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-palmed-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "ornate-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-brown-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pink-tongued-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tree-base-litter-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Rock ledges and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dusky-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 2.2,
+        "ascentM": 0,
+        "surface": "Sandy fire trail with rock"
+      },
+      "howTo": [
+        "Park in the pull-off and walk along the verge on the same side to the trail.",
+        "Search the sandy trail and the rock ledges beside it for geckos and small snakes. Look only: never lift rocks.",
+        "Turn back where this map line ends.",
+        "Few people search here at night, so low record counts mean few observers, not few animals."
+      ],
+      "hazards": [
+        "Putty Road is fast: park right off it and wear something bright by the road",
+        "No phone signal",
+        "Dry ridge with no water",
+        "Remote: tell someone where you are going"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/parr-state-conservation-area/visitor-info",
+            "title": "NPWS: Parr State Conservation Area visitor info (always open, reached from Putty Road)",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+            "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: route is on public park land",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.262&lng=150.684&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comleroy-road-cruise-wheeny-creek",
+      "name": "Comleroy Road night cruise, Wheeny Creek",
+      "subareaId": "colo-wheeny-creek",
+      "location": {
+        "lat": -33.447,
+        "lng": 150.714,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Wheeny Creek campground",
+        "lat": -33.4562,
+        "lng": 150.71916,
+        "note": "Gravel car parks at the campground. Campers stay the night, so arrive quietly."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "wollemi-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Comleroy Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/wheeny-creek-campground/visitor-info",
+          "title": "NPWS: Wheeny Creek campground visitor info: Comleroy Road, last 4 km unsealed, 2WD in dry weather, 4WD in the wet",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: route is on public park land",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.447&lng=150.714&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 3,
+        "allTime": 32,
+        "last90Days": 1,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Dry sandstone forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tree-base-litter-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "pink-tongued-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Shady gullies above Wheeny Creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Wheeny Creek",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 11.2,
+        "ascentM": 180,
+        "surface": "Unsealed road, 2WD when dry, 4WD when wet (NPWS)"
+      },
+      "howTo": [
+        "Park at the campground and listen along the creek first.",
+        "Then cruise north at a crawl after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Pull right off the road to search on foot with a headlamp.",
+        "Turn around at the wide Gees Arm North Trail junction, clear of its gate.",
+        "Few people search here at night, so low record counts mean few observers, not few animals."
+      ],
+      "hazards": [
+        "Narrow, winding road with steep drops beside it",
+        "Four-wheel drive only after rain (NPWS)",
+        "The creek crossing can flood",
+        "Little phone signal"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/wheeny-creek-campground/visitor-info",
+            "title": "NPWS: Wheeny Creek campground visitor info: Comleroy Road, last 4 km unsealed, 2WD in dry weather, 4WD in the wet",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park/visitor-info",
+            "title": "NPWS: Wollemi National Park visitor info (always open, may close for weather or fire danger)",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+            "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: route is on public park land",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.447&lng=150.714&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS says the park is always open and names no gate on this road, the public way in to the campground. The mapped gates are on side trails.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/wheeny-creek-campground/visitor-info",
+          "title": "NPWS: Wheeny Creek campground visitor info (road access, always open)",
+          "checked": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "mount-horrible-road-cruise-winburndale",
+      "name": "Mount Horrible Road night cruise, Limekilns",
+      "subareaId": "winburndale-sunny-corner",
+      "location": {
+        "lat": -33.223,
+        "lng": 149.823,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Clearing beside Mount Horrible Road",
+        "lat": -33.22285,
+        "lng": 149.8336,
+        "note": "Bare clearing on the south-east side of the road. Turn around here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "winburndale-nr",
+      "route": {
+        "kind": "public-road",
+        "name": "Mount Horrible Road",
+        "source": {
+          "url": "https://environment.nsw.gov.au/sites/default/files/winburndale-nature-reserve-plan-of-management-070616.pdf",
+          "title": "NPWS: Winburndale Nature Reserve plan of management: the northern section is reached by Limekilns and Mount Horrible Roads; trails inside the reserve are closed to vehicles",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: route is on public park land",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.223&lng=149.823&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 3,
+        "allTime": 0,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Dry range forest beside the road",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blotched-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "highlands-copperhead",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "three-toed-earless-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 4.9,
+        "ascentM": 199,
+        "surface": "Unsealed council road"
+      },
+      "howTo": [
+        "Cruise the forest stretch at a crawl after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Pull right off the road to search on foot with a headlamp.",
+        "Stay on the road and its verge: the paddocks and houses further west are private, so turn back where this map line ends.",
+        "Few people search here at night, so low record counts mean few observers, not few animals.",
+        "It is about 1,100 m up, so pick the warmest night."
+      ],
+      "hazards": [
+        "Unsealed, slippery after rain",
+        "Kangaroos and stock on the road",
+        "Little phone signal"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://environment.nsw.gov.au/sites/default/files/winburndale-nature-reserve-plan-of-management-070616.pdf",
+            "title": "NPWS: Winburndale Nature Reserve plan of management: the northern section is reached by Limekilns and Mount Horrible Roads; trails inside the reserve are closed to vehicles",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/winburndale-nature-reserve",
+            "title": "NPWS: Winburndale Nature Reserve, recreation allowed, no hours published",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+            "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: route is on public park land",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.223&lng=149.823&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "Public road along the edge of the reserve. The NPWS plan names it as the way to the northern section, and only the trails inside the reserve are gated. No gate is mapped on the road.",
+        "source": {
+          "url": "https://environment.nsw.gov.au/sites/default/files/winburndale-nature-reserve-plan-of-management-070616.pdf",
+          "title": "NPWS: Winburndale Nature Reserve plan of management (road access, gated trails)",
+          "checked": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "watagan-forest-road-cruise-jilliby",
+      "name": "Watagan Forest Road night cruise, Jilliby",
+      "subareaId": "jilliby-watagan-forest",
+      "location": {
+        "lat": -33.219,
+        "lng": 151.3245,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Powerline clearing on Watagan Forest Road",
+        "lat": -33.2035,
+        "lng": 151.32235,
+        "note": "Bare ground where the powerlines cross the road. Pull right off and leave the service track clear."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "jilliby-sca",
+      "route": {
+        "kind": "public-road",
+        "name": "Watagan Forest Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+          "title": "NPWS: Jilliby State Conservation Area visitor info: central section reached by Watagan Forest Road from Jilliby Road, unsealed, 4WD only",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: route is on public park land",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.219&lng=151.3245&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 3000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 3,
+        "allTime": 8,
+        "last90Days": 1,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Tall wet forest and gullies",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-barred-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tylers-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "tusked-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-stuttering-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "whirring-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-eyed-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "land-mullet",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "angle-headed-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Drier ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-palmed-rocket-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 13.0,
+        "ascentM": 323,
+        "surface": "Unsealed forest road, 4WD only (NPWS)"
+      },
+      "howTo": [
+        "Four-wheel drive only. Drive the road in daylight first, then cruise it at a crawl after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Pull right off the road to search on foot with a headlamp.",
+        "Listen for frogs where gullies cross under the road.",
+        "If the gate part way along is shut, turn back there. Otherwise turn at the Goldsmiths Point Road junction.",
+        "Few people search here at night, so low record counts mean few observers, not few animals."
+      ],
+      "hazards": [
+        "NPWS: four-wheel drive only, and roads may shut when wet",
+        "Logging trucks and trail bikes use the forest by day",
+        "Trees can drop limbs in strong wind",
+        "Ticks and leeches",
+        "Little phone signal"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+            "title": "NPWS: Jilliby State Conservation Area visitor info: central section reached by Watagan Forest Road from Jilliby Road, unsealed, 4WD only",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+            "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: route is on public park land",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.219&lng=151.3245&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 3000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS lists this road as the way in to the central section and says the area is always open, but gates and roads may shut for a while when wet.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+          "title": "NPWS: Jilliby State Conservation Area visitor info (entry roads, always open, wet weather closures)",
+          "checked": "2026-12-26"
+        }
       }
     }
   ]
