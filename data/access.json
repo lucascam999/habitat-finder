@@ -987,6 +987,131 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "macquarie-pass-np",
+      "name": "Macquarie Pass National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Macquarie Pass National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the car park at the start of Clover Hill Road, clear of the management gate."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. The rivulet can only be reached from Clover Hill Road.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+          "title": "NPWS: Clover Hill trail visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "kamay-botany-bay-np-kurnell",
+      "name": "Kamay Botany Bay National Park, Kurnell",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Kamay Botany Bay National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "07:00",
+          "close": "19:30"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "19:30"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking on Polo Street, Kurnell, outside the park gates."
+      },
+      "notes": "NPWS gives one set of hours for Kurnell, 7am to 7:30pm all year.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park/visitor-info",
+          "title": "NPWS: Kamay Botany Bay National Park visitor info (Kurnell 7am to 7:30pm)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "shellharbour-council-bushland",
+      "name": "Shellharbour City Council bushland reserves",
+      "landManager": "Shellharbour City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park on the street. The Blackbutt car park off Wattle Road has a gate across its entrance."
+      },
+      "notes": "No opening hours were found for this reserve. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+          "title": "Visit Shellharbour: Blackbutt Forest Reserve (no hours given)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "kanangra-boyd-np",
+      "name": "Kanangra-Boyd National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Kanangra-Boyd National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park at Boyd River campground or the marked car park at Kanangra Walls."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+          "title": "NPWS: Kanangra-Boyd National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wombeyan-kcr",
+      "name": "Wombeyan Karst Conservation Reserve",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Wombeyan Karst Conservation Reserve",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park near the campground, not in the day car park that NPWS locks at 4:30pm."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. The day car park gate is locked from 4:30pm to 9am.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+          "title": "NPWS: Mares Forest Creek walking track visitor info (always open; day car park gate locked 4:30pm)",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }
