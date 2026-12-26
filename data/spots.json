@@ -28781,6 +28781,875 @@
           }
         ]
       }
+    },
+    {
+      "id": "lady-wakehurst-drive-night-cruise",
+      "name": "Lady Wakehurst Drive night cruise, Royal National Park",
+      "subareaId": "royal-np-otford",
+      "location": {
+        "lat": -34.2,
+        "lng": 151.011,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Otford Lookout car park, Lady Wakehurst Drive",
+        "lat": -34.21475,
+        "lng": 151.0066,
+        "note": "Roadside car park at the Otford end. Start and finish the drive here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "royal-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Lady Wakehurst Drive",
+        "source": {
+          "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+          "title": "The Illawarra Flame: Lady Wakehurst Drive between McKell Avenue and Otford Lookout, announced maintenance closure",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+          "title": "The Illawarra Flame: Lady Wakehurst Drive between McKell Avenue and Otford Lookout, announced maintenance closure",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.2&lng=151.011&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 86,
+        "last90Days": 8,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Rainforest and wet forest by the Hacking River",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 15.0,
+        "ascentM": 242,
+        "surface": "Sealed public road"
+      },
+      "howTo": [
+        "Drive slowly north from Otford Lookout and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Best on a warm, damp night: most of the road runs through wet forest.",
+        "Stop only where you can pull fully off the road, and stay on the road: the park closes at 8:30pm.",
+        "Let faster cars pass."
+      ],
+      "hazards": [
+        "Narrow winding road with other traffic: never stop on a bend",
+        "Deer and wallabies on the road at night",
+        "Can close at short notice after landslips, storms or for repairs"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+            "title": "The Illawarra Flame: Lady Wakehurst Drive between McKell Avenue and Otford Lookout, announced maintenance closure",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+            "title": "NPWS: Royal National Park, open 7am to 8:30pm, Lady Wakehurst Drive entry at Otford",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+            "title": "NPWS: Royal and Heathcote plan of management, public roads through the park",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.2&lng=151.011&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "The public road between Otford and Waterfall. No gate is mapped on it, and daytime shutdowns for maintenance are announced in advance. The park itself closes at 8:30pm, so stay on the road.",
+        "source": {
+          "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+          "title": "The Illawarra Flame: announced maintenance closure, McKell Avenue to Otford Lookout",
+          "checked": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "bundeena-drive-night-cruise",
+      "name": "Bundeena Drive night cruise, Royal National Park",
+      "subareaId": "royal-np-coast",
+      "location": {
+        "lat": -34.095,
+        "lng": 151.13,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bundeena Drive, near the edge of Bundeena village",
+        "lat": -34.0858,
+        "lng": 151.1429,
+        "note": "Street parking in Bundeena village. Start and finish the drive here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "royal-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Bundeena Drive",
+        "source": {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+          "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+          "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.095&lng=151.13&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 80,
+        "last90Days": 6,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Coastal heath and rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Ridge woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 15.0,
+        "ascentM": 174,
+        "surface": "Sealed public road"
+      },
+      "howTo": [
+        "Drive slowly west from the edge of Bundeena and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Best on a warm, still night after a hot day, when the road holds its heat.",
+        "Stop only where you can pull fully off the road, and stay on the road: the park closes at 8:30pm.",
+        "Let residents and faster cars pass."
+      ],
+      "hazards": [
+        "Village traffic runs all night: pull right off before you stop",
+        "Deer and wallabies on the road at night",
+        "Fog and strong wind on the heath"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+            "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk/visitor-info",
+            "title": "NPWS: Bundeena Drive to Marley walk, road directions and roadside car park",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+            "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.095&lng=151.13&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "The only road to the villages of Bundeena and Maianbar. The park's plan of management says the public roads give access to both suburbs, and no gate is mapped on it. The park itself closes at 8:30pm, so stay on the road.",
+        "source": {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+          "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+          "checked": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "pipeline-trail-heathcote-dusk",
+      "name": "Pipeline Trail and Heathcote Creek, dusk",
+      "subareaId": "heathcote-creek",
+      "location": {
+        "lat": -34.0885,
+        "lng": 150.991,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Freeman Road, Heathcote",
+        "lat": -34.08555,
+        "lng": 151.0015,
+        "note": "Street parking near the bend at the south end of Freeman Road. Do not block the gates."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "heathcote-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Friendly Trail and Pipeline Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+          "title": "NPWS: Heathcote National Park visitor info, open sunrise to sunset, walk in from Heathcote",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+          "title": "NPWS: Heathcote National Park visitor info, open sunrise to sunset, walk in from Heathcote",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.0885&lng=150.991&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 239,
+        "last90Days": 20,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Sandstone gully forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Dry ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "brown-tree-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Rock and heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "haswells-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "thick-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "burtons-legless-lizard",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.4,
+        "ascentM": 114,
+        "surface": "Rough bush track, then a wide service trail"
+      },
+      "howTo": [
+        "Start about an hour before sunset and walk down the bush track to the Pipeline Trail.",
+        "Look over rock faces and ledges beside the trail from the track: do not move rocks.",
+        "Listen for frogs where the gullies cross.",
+        "Turn around where the map line ends."
+      ],
+      "hazards": [
+        "Steep, rocky section near the start, with steps",
+        "Stay on the trail: the water supply land further west is no-entry",
+        "Creek crossings flood after heavy rain"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+            "title": "NPWS: Heathcote National Park visitor info, open sunrise to sunset, walk in from Heathcote",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.weekendnotes.com/heathcotes-goanna-track/",
+            "title": "WeekendNotes: Goanna Track walk, in from Freeman Road and along the Pipeline Trail",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.0885&lng=150.991&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ken-ausburn-track-mount-keira",
+      "name": "Ken Ausburn Track, Mount Keira",
+      "subareaId": "mount-keira",
+      "location": {
+        "lat": -34.4055,
+        "lng": 150.8665,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Robsons Road, Keiraville",
+        "lat": -34.40755,
+        "lng": 150.8721,
+        "note": "Street parking on Robsons Road just south of the Northfields Avenue roundabout."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "illawarra-escarpment-sca",
+      "route": {
+        "kind": "walking-track",
+        "name": "Ken Ausburn Track",
+        "source": {
+          "url": "https://wollongong.nsw.gov.au/__data/assets/pdf_file/0028/38575/Notice-of-Motion-Councillor-Takacs-Ken-Ausburn-Track.pdf",
+          "title": "Wollongong City Council papers: Ken Ausburn Track, public access agreement and land",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://wollongong.nsw.gov.au/__data/assets/pdf_file/0028/38575/Notice-of-Motion-Councillor-Takacs-Ken-Ausburn-Track.pdf",
+          "title": "Wollongong City Council papers: Ken Ausburn Track, public access agreement and land",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.4055&lng=150.8665&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 594,
+        "last90Days": 36,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Escarpment rainforest and tall wet forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "narrow-fringed-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mccoys-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 2.3,
+        "ascentM": 195,
+        "surface": "Bush track with timber steps, steep in parts"
+      },
+      "howTo": [
+        "Take the path from the Northfields Avenue roundabout and follow the track signs uphill.",
+        "Go slowly and scan logs, leaf litter, tree trunks and the track edge.",
+        "Stop at the gullies, turn your light off and listen.",
+        "Turn around where the map line ends."
+      ],
+      "hazards": [
+        "Steep steps, some eroded and slippery when wet",
+        "Leeches and ticks",
+        "Bikes use nearby trails: watch at crossings"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://wollongong.nsw.gov.au/__data/assets/pdf_file/0028/38575/Notice-of-Motion-Councillor-Takacs-Ken-Ausburn-Track.pdf",
+            "title": "Wollongong City Council papers: Ken Ausburn Track, public access agreement and land",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.environment.nsw.gov.au/sites/default/files/illawarra-escarpment-walking-tracks-master-plan-230196.pdf",
+            "title": "NPWS: Illawarra Escarpment walking tracks master plan, Ken Ausburn Track, Grade 4",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.4055&lng=150.8665&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
     }
   ]
 }
