@@ -104,3 +104,19 @@ Lucas asked that every species get the same fine detail as the frog gully work: 
   - Mean 0.58; weighted by records 0.60. Records do sit more on liked land, but only somewhat, so the effect is kept gentle.
   - Strongest: Eastern Stony Creek Frog 0.75 (valley), Leaf-green Tree Frog 0.72, Water Dragon 0.71, Eastern Short-necked Turtle 0.70, Broad-tailed Gecko 0.67 (rock face), Cunningham's Skink 0.65 (rock face), Red-crowned Toadlet 0.62.
   - Records disagree for a few: Giant Burrowing Frog 0.39, Tiger Snake 0.40, Lesueur's Velvet Gecko 0.41, Snake-eyed Skink 0.41, Thick-tailed Gecko 0.45. Each has 13 to 33 records, mostly from roads and tracks, so this is not strong evidence against the sources. They are still scored from the sources, because species science is the base and sightings only inform (Lucas, 23 Dec). Recheck them as more records come in.
+
+## Fire history along every walk (26 Dec 2026)
+
+Lucas asked for fire to count in scoring, species by species, wherever there is evidence of a preference anywhere from recently burnt to long unburnt. He doesn't need it on every spot page.
+
+- **Measure.** `scripts/spot-habitat/fire.py` stores `fire` on every walk option. It's also run by check.py for new or changed spots, and refreshed monthly by `.github/workflows/fire.yml`. It holds:
+  - every fire season that burnt part of the walk, with the share burnt, wildfire or planned burn, and the map it came from;
+  - the last season that burnt at least 5% of the walk;
+  - how many such seasons fell in the last 10, 20 and 30 years;
+  - FESM severity classes for seasons from 2016-17 on, sampled every 100 m on the burnt part.
+- **Sources.**
+  - [NPWS Fire History, wildfires and prescribed burns](https://datasets.seed.nsw.gov.au/dataset/fire-history-wildfires-and-prescribed-burns-1e8b6): DCCEEW, CC BY 4.0, updated monthly. Every fire on NPWS estate, with polygons often running outside it, and RFS and Forestry fires imported at times. Records go back to the early 1900s.
+  - [NSW Fire History](https://data.gov.au/data/dataset/fa2fe6c7-2530-4b5a-87dc-5afdb290141a): NSW RFS, updated weekly. Wildfires and hazard reduction burns from every NSW agency, with RFS ICON wildfires from 2006. Read 26 Dec, the newest fire in it was 2023.
+  - FESM fire extent and severity: DCCEEW with NSW RFS, from Sentinel 2 imagery, seasons 2016-17 to 2025-26.
+- **Unknown, not unburnt.** `parkPct` is the share of the walk inside NPWS estate, where every fire is mapped. Outside parks the maps hold only what other agencies sent in, so a walk there with no fire recorded is unknown, and is never scored as long unburnt.
+- **Scoring.** Not scored yet. The research thread is collecting how each species responds by years since fire. Fire is scored only where that evidence exists and holds up on held-out records. When it changes a score noticeably, it shows only in "How this score is worked out".
