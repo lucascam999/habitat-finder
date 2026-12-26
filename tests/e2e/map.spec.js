@@ -610,6 +610,42 @@ test('audit: a spot opened straight from a link gets its score @site', async ({ 
   await page.waitForLoadState('networkidle');
 });
 
+test('a stormy night leaves a good day alone: no red 0%, the reason once, bars match numbers', async ({ page }) => {
+  await atHour(page, 9);
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
+    const { fakeForecastBody } = await import('./fake-forecast.js');
+    const body = JSON.parse(fakeForecastBody(route.request().url()));
+    // Storms at 9 and 10pm in Sydney.
+    for (const om of [body].flat()) om.hourly.weather_code = om.hourly.time.map((t) => ([21, 22].includes((Number(t.slice(11, 13)) + (om.utc_offset_seconds ? 0 : 11)) % 24) ? 95 : 1));
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Today' }).click();
+  const item = page.locator('#tab-tonight [data-score-id]').first();
+  await expect(item.locator('.q-pct')).toContainText('day');
+  await expect(item.locator('[data-other-unsafe]')).toHaveText('After dark: not safe, thunderstorms forecast.');
+  await expect(item.locator('.q-g')).toHaveCount(1);
+  await item.locator('summary').first().click();
+  await expect(item.locator('.score-tile')).toHaveCount(1);
+  await expect(item).not.toContainText("Don't bother");
+  await expect(item.locator('.why-list li').first()).toBeVisible();
+  // The full working is there, behind one tap.
+  await expect(item.locator('[data-working] ul')).toBeHidden();
+  await item.locator('[data-working] summary').click();
+  await expect(item.locator('[data-working] ul')).toContainText('Place');
+  for (const row of await item.locator('.sc-list').first().locator('.sc-row').all()) {
+    expect(await row.locator('.sc-bar i').evaluate((i) => i.style.width)).toBe(await row.locator('.sc-top b').innerText());
+  }
+  // Same score, same colour, wherever it is listed.
+  const colours = await page.locator('#tab-tonight .q-pct').evaluateAll((els) => {
+    const by = {};
+    for (const e of els) (by[e.firstChild.textContent] ??= new Set()).add(/go-\w+/.exec(e.className)[0]);
+    return Object.entries(by).filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s]}`);
+  });
+  expect(colours).toEqual([]);
+});
+
 test('audit: a gusty day and night never look like a go, and say why @site', async ({ page }) => {
   await atHour(page, 7);
   // Gusts over the limit everywhere: the best spots still show at 0 in red, with

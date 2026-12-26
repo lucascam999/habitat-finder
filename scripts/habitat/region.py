@@ -134,9 +134,27 @@ def metre_grid(lat):
     return (lambda c: c * s), (lambda c: c / s)
 
 
+def union(shapes):
+    """Join shapes (in metres). Edges a hair apart can break the exact join: those
+    are joined on a 1 mm grid instead."""
+    try:
+        return shapely.union_all(shapes)
+    except shapely.GEOSException:
+        return shapely.union_all(shapes, grid_size=0.001)
+
+
 def polys(g):
     parts = [p for p in shapely.get_parts(shapely.make_valid(g)) if p.geom_type in ('Polygon', 'MultiPolygon')]
-    return shapely.union_all(parts) if parts else shapely.Polygon()
+    return union(parts) if parts else shapely.Polygon()
+
+
+def rounded(g, grid):
+    """Coordinates rounded to `grid` for the file. The usual way can fail on a few
+    ragged shapes: those are rounded point by point, then repaired."""
+    try:
+        return shapely.set_precision(g, grid)
+    except shapely.GEOSException:
+        return polys(shapely.set_precision(g, grid, mode='pointwise'))
 
 
 def empty_tile(key, out):
@@ -177,28 +195,28 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         houses = [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
                                       'housenumber', order='RID', page=2000)]
     private += houses
-    pub = shapely.union_all(public).intersection(tile) if public else shapely.Polygon()
+    pub = union(public).intersection(tile) if public else shapely.Polygon()
     if private:
-        pub = pub.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
+        pub = pub.difference(union(private).buffer(BUFFER_M, quad_segs=4))
     if crown:
         # Cut homes and business land everywhere, and any other private zone
         # outside the reserves (it sits next door), each grown 15 m.
-        reserves_all = shapely.union_all(crown)
+        reserves_all = union(crown)
         cut = houses + [g if c.startswith(CROWN_PRIVATE) else g.difference(reserves_all) for c, g in private_zones]
         cut = [g for g in cut if not g.is_empty]
         reserve = reserves_all.intersection(tile)
         if cut:
-            reserve = reserve.difference(shapely.union_all(cut).buffer(BUFFER_M, quad_segs=4))
+            reserve = reserve.difference(union(cut).buffer(BUFFER_M, quad_segs=4))
         pub = shapely.union(pub, polys(reserve))
     if forests:
         # State Forests are often zoned rural, so rural zoning alone does not make them private.
         private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES and not code(f).startswith('RU')]
-        forest = shapely.union_all(forests).intersection(tile)
+        forest = union(forests).intersection(tile)
         if private:
-            forest = forest.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
+            forest = forest.difference(union(private).buffer(BUFFER_M, quad_segs=4))
         pub = shapely.union(pub, polys(forest))
     if extra:
-        pub = shapely.union(pub, polys(shapely.union_all(extra).intersection(tile)))
+        pub = shapely.union(pub, polys(union(extra).intersection(tile)))
     pub = polys(pub)
     if pub.is_empty:
         return empty_tile(key, out)
@@ -217,8 +235,8 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         name = (p.get('PCTName') or '').strip() or (p.get('MapUnitNam') or '').split(': ', 1)[-1].strip()
         veg.append((g, z, name, p.get('StateForm') or p.get('MapUnitCod') or ''))
     if sm:
-        mapped = shapely.union_all([v[0].buffer(GAP_EDGE_M, quad_segs=2) for v in veg])
-        gap = shapely.union_all([g for g in shapely.get_parts(polys(pub.difference(mapped))) if g.area >= GAP_MIN_M2])
+        mapped = union([v[0].buffer(GAP_EDGE_M, quad_segs=2) for v in veg])
+        gap = union([g for g in shapely.get_parts(polys(pub.difference(mapped))) if g.area >= GAP_MIN_M2])
     else:
         gap = pub
     if not gap.is_empty:
@@ -246,26 +264,26 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     # to name the community under a tap.
     by_zone, swamps, lookup = {}, [], []
     for (z, name, form), group in parts.items():
-        g = shapely.union_all(group)
+        g = union(group)
         by_zone.setdefault(z, []).append(g)
         if SWAMP.search(name):
             swamps.append(g)
         coarse = polys(g.simplify(LOOKUP_SIMPLIFY_M, preserve_topology=True))
         if coarse.area >= MIN_AREA_M2:
             lookup.append({'type': 'Feature', 'properties': {'z': z, 'n': name, 'f': form},
-                           'geometry': mapping(shapely.set_precision(shapely.transform(coarse, to_deg), 1e-4))})
+                           'geometry': mapping(rounded(shapely.transform(coarse, to_deg), 1e-4))})
     feats, shapes = [], []
     def add(props, g):
         for piece in shapely.get_parts(g):
             if piece.area >= MIN_AREA_M2:
                 shapes.append(piece)
                 feats.append({'type': 'Feature', 'properties': dict(props),
-                              'geometry': mapping(shapely.set_precision(shapely.transform(piece, to_deg), 1e-5))})
+                              'geometry': mapping(rounded(shapely.transform(piece, to_deg), 1e-5))})
     for z, group in by_zone.items():
-        joined = shapely.union_all(group).buffer(CLOSE_M, quad_segs=2).buffer(-CLOSE_M, quad_segs=2)
+        joined = union(group).buffer(CLOSE_M, quad_segs=2).buffer(-CLOSE_M, quad_segs=2)
         add({'z': z}, polys(polys(joined).intersection(pub).simplify(SIMPLIFY_M, preserve_topology=True)))
     if swamps:
-        add({'s': 1}, polys(shapely.union_all(swamps).simplify(SIMPLIFY_M, preserve_topology=True)))
+        add({'s': 1}, polys(union(swamps).simplify(SIMPLIFY_M, preserve_topology=True)))
 
     # Check: no drawn shape may overlap private land by more than 1 m2.
     overlaps = 0
@@ -289,7 +307,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         inner = polys(pub.buffer(-20, quad_segs=2).simplify(15))
         if not inner.is_empty:
             with open(os.path.join(out, 'public', f'{key}.json'), 'w') as f:
-                json.dump(mapping(shapely.set_precision(shapely.transform(inner, to_deg), 1e-5)), f, separators=(',', ':'))
+                json.dump(mapping(rounded(shapely.transform(inner, to_deg), 1e-5)), f, separators=(',', ':'))
     result = {'tile': key, 'shapes': len(feats), 'overlaps': overlaps, 'unmapped': unmapped}
     with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
         json.dump(result, f)
