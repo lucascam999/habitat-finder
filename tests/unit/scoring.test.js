@@ -629,3 +629,25 @@ test('regions: filling the gap between Sydney and the mountains never merges the
   assert.equal(after.get('village'), 'blue-mountains');
   assert.equal(after.get('home'), 'sydney');
 });
+
+test('thin country: habitat elsewhere fills a spot only with species whose range reaches it (26 Dec)', async () => {
+  const { regionalPriors } = await import('../../src/scoring/habitat-prior.js');
+  // Made-up regions, spots, records and ranges.
+  const regions = [
+    { id: 'coast', reference: true, centre: { lat: -33.7, lng: 151.3 }, radiusKm: 40 },
+    { id: 'west', centre: { lat: -34.2, lng: 149.8 }, radiusKm: 35 }
+  ];
+  const gully = [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }];
+  const coast = [0, 1, 2, 3].map((i) => ({ id: `coast-${i}`, location: { lat: -33.7, lng: 151.2 + i * 0.05 }, zones: gully }));
+  const far = { id: 'far', location: { lat: -34.2, lng: 149.8 }, zones: gully };
+  const records = new Map(coast.map((s) => [s.id, { herpTotal: 150, local: { 'gully-frog': { allTime: 3 }, 'coast-frog': { allTime: 3 } } }]));
+  const species = [{ id: 'gully-frog', group: 'frogs' }, { id: 'coast-frog', group: 'frogs' }];
+  const ranges = [{ id: 'gully-frog', squares: [[-34.2, 149.8]] }, { id: 'coast-frog', squares: [[-33.8, 151.2]] }];
+  const without = regionalPriors([...coast, far], records, species, { regions });
+  assert.deepEqual(without(far).pool('wet-forest-gully'), [], 'no well-surveyed spots out west: nothing inferred');
+  const priorFor = regionalPriors([...coast, far], records, species, { regions, ranges });
+  assert.deepEqual(priorFor(far).pool('wet-forest-gully').map((x) => x.speciesId), ['gully-frog']);
+  assert.ok(priorFor(far).rate('wet-forest-gully', 'gully-frog') > 0.3);
+  assert.equal(priorFor(far).rate('wet-forest-gully', 'coast-frog'), null, 'out of its range');
+  assert.deepEqual(priorFor(coast[0]).pool('wet-forest-gully'), without(coast[0]).pool('wet-forest-gully'), 'well-surveyed regions unchanged');
+});

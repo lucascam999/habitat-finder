@@ -70,7 +70,7 @@ export function createScorer(data, opts = {}) {
   const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
   const allSpots = data.spots || [];
   // What similar habitat nearby supports (23 Dec): science first, records refine.
-  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [] });
+  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [] });
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
   const searchedAt = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);

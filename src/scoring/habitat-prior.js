@@ -83,7 +83,7 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
   }
   const near = (spot, id) => Boolean(spot.location) && (where.get(id) ?? [])
     .some((other) => other.id !== spot.id && other.location && kmBetween(other.location, spot.location) <= NEAR_KM);
-  return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near };
+  return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
 }
 
 /**
@@ -97,13 +97,48 @@ export function regionsOf(spots, regions = []) {
   return new Map(spots.map((s) => [s.id, regionFor(s.location, regions)?.id ?? null]));
 }
 
-/** One habitat prior per region. @returns {(spot: object) => ReturnType<typeof buildHabitatPrior>} */
+/**
+ * Well-surveyed spots of a habitat a region needs before its own rates are
+ * used (judgement call). Thinly recorded country (the far west, Capertee,
+ * Bathurst) has none, and few records there mean unknown, never nothing here.
+ */
+export const MIN_SURVEYED = 3;
+/** A species counts as in range when one of its 20 km squares is centred this close (judgement call). */
+export const RANGE_KM = 20;
+const SQUARE = 0.2; // degrees, as in scripts/species-ranges.py
+
+/**
+ * One habitat prior per region. Where a region has too few well-surveyed spots
+ * of a habitat, that habitat's rates come from the same habitat across every
+ * region, but only for species whose known range (data/species-ranges.json:
+ * museum, survey and citizen science records in the Atlas of Living Australia)
+ * reaches the spot. Labelled estimates, like every habitat inference.
+ * @returns {(spot: object) => ReturnType<typeof buildHabitatPrior>}
+ */
 export function regionalPriors(spots, records, species, opts = {}) {
   const region = regionsOf(spots, opts.regions);
   const priors = new Map();
   for (const n of new Set(region.values())) priors.set(n, buildHabitatPrior(spots.filter((s) => region.get(s.id) === n), records, species, opts));
   const empty = buildHabitatPrior([], records, species, opts);
-  return (spot) => priors.get(region.get(spot.id)) ?? empty;
+  const ranges = opts.ranges?.length ? new Map(opts.ranges.map((r) => [r.id, r.squares])) : null;
+  if (!ranges) return (spot) => priors.get(region.get(spot.id)) ?? empty;
+  const everywhere = buildHabitatPrior(spots, records, species, opts);
+  const cache = new Map();
+  return (spot) => {
+    const own = priors.get(region.get(spot.id)) ?? empty;
+    if (!spot.location) return own;
+    if (!cache.has(spot.id)) {
+      const thin = (h) => (own.n[h] ?? 0) < MIN_SURVEYED;
+      const inRange = (id) => (ranges.get(id) ?? []).some(([lat, lng]) => kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM);
+      cache.set(spot.id, {
+        ...own,
+        // A species the wider pool never saw in this habitat (one found only out here) keeps its own label.
+        rate: (h, id) => (thin(h) ? (inRange(id) && everywhere.seen(h, id) ? everywhere.rate(h, id) : null) : own.rate(h, id)),
+        pool: (h) => (thin(h) ? everywhere.pool(h).filter((x) => inRange(x.speciesId)) : own.pool(h))
+      });
+    }
+    return cache.get(spot.id);
+  };
 }
 
 /** Species that are not field targets (strays, pets, marine), from species-profiles. */
