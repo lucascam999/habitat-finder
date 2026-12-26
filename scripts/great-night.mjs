@@ -49,7 +49,7 @@ const closures = closuresFor(data.spots, read('access').access, read('park-alert
 
 // Same spots the app would consider: walk and cruise, night, inside the radius.
 const pool = new Map();
-for (const mode of ['walk', 'cruise']) for (const s of candidates(data.spots, { ...DEFAULT_FILTER, mode })) {
+for (const mode of ['walk', 'cruise']) for (const s of candidates(data.spots, { ...DEFAULT_FILTER, time: 'night', mode })) {
   if (closures.get(s.id)?.status !== 'closed') pool.set(s.id, s);
 }
 
@@ -62,7 +62,7 @@ for (const spot of pool.values()) {
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
     const site = siteScore(score, { spot, speciesById, profiles, km, gateWalkKm: gateWalkInKm(spot, data.spots, routesById.get(spot.id)) });
     const pct = (g) => Math.round((score.groups[g]?.today ?? 0) * 100);
-    const top = Object.values(score.groups).flatMap((g) => g.species).sort((a, b) => b.today - a.today).slice(0, 3)
+    const top = Object.values(score.groups).filter((g) => g.id !== 'dusk').flatMap((g) => g.species).sort((a, b) => b.today - a.today).slice(0, 3)
       .map((s) => `${names.get(s.speciesId) || s.speciesId} ${Math.round(s.today * 100)}%`);
     rows.push({ id: spot.id, name: spot.name, km, score: site.ten, snakes: pct('snakes'), frogs: pct('frogs'), geckos: pct('geckos'), dusk: pct('dusk'), likely: top, vetoes: score.vetoes.map((v) => v.label) });
   } catch (err) {

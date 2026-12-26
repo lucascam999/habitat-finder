@@ -8,7 +8,7 @@
 
 export const WINDOW = '8 to 11pm'; // the scored walk window (project rules)
 
-/** Forecast line for 8 to 11pm, from the scorer's weather summary. */
+/** Forecast line for the hours out, from the scorer's weather summary. */
 export function forecastText(w) {
   if (!w) return 'No forecast yet';
   const bits = [];
@@ -26,14 +26,16 @@ export function dateText(iso) {
 
 /**
  * Everything on the card. Pure.
- * @param {{ spot, date: string, site?: {ten:number}, species?: {name, pct}[], weather?: object, targets?: Set<string> }} o
+ * @param {{ spot, date: string, site?: {ten:number, part?: string}, hours?: string, species?: {name, pct}[], weather?: object, targets?: Set<string> }} o
  */
 export function nightCard(o) {
   const top = (o.species || []).filter((s) => s.pct >= 3).slice(0, 4);
   const p = o.spot.parking;
   return {
     title: o.spot.name,
-    when: `${dateText(o.date)}, ${WINDOW}`,
+    hours: o.hours || WINDOW,
+    part: o.site?.part === 'day' ? 'by day' : 'tonight',
+    when: `${dateText(o.date)}, ${o.hours || WINDOW}`,
     score: o.site ? o.site.ten.toFixed(1) : null,
     targets: top.map((s) => `${s.name} ${s.pct}%`),
     parking: p?.name || '',
@@ -48,8 +50,8 @@ export function shareText(c) {
     `Herping ${c.when}`,
     c.title,
     c.parking ? `Park: ${c.parking}` : '',
-    c.targets.length ? `Chances tonight: ${c.targets.join(', ')}` : '',
-    `Forecast ${WINDOW}: ${c.forecast}`,
+    c.targets.length ? `Chances ${c.part}: ${c.targets.join(', ')}` : '',
+    `Forecast ${c.hours}: ${c.forecast}`,
     c.directions ? `Directions: ${c.directions}` : '',
     'Chances are potential, never a guarantee.'
   ].filter(Boolean).join('\n');
@@ -109,7 +111,7 @@ export async function cardImage(c) {
     const sw = x.measureText(c.score).width;
     x.fillStyle = C.muted;
     x.font = font(38, 500);
-    x.fillText('/10 tonight', L + sw + 16, y + 70);
+    x.fillText(`/10 ${c.part}`, L + sw + 16, y + 70);
     y += 130;
   }
   const section = (label, lines, colour = C.text) => {
@@ -122,9 +124,9 @@ export async function cardImage(c) {
     x.font = font(40, 500);
     for (const line of lines) for (const l of wrap(x, line, maxW)) { if (y < H - 110) x.fillText(l, L, y); y += 52; }
   };
-  if (c.targets.length) section('Chances tonight', c.targets, C.gold);
+  if (c.targets.length) section(`Chances ${c.part}`, c.targets, C.gold);
   if (c.parking) section('Park', [c.parking]);
-  section(`Forecast ${WINDOW}`, [c.forecast]);
+  section(`Forecast ${c.hours}`, [c.forecast]);
   x.fillStyle = C.muted;
   x.font = font(26, 400);
   x.fillText('Potential, never a guarantee.', L, H - 70);
@@ -142,7 +144,7 @@ export async function cardImage(c) {
 export async function shareNight(c) {
   const text = shareText(c);
   const blob = await cardImage(c);
-  const file = blob ? new File([blob], 'herping-tonight.png', { type: 'image/png' }) : null;
+  const file = blob ? new File([blob], 'herping-today.png', { type: 'image/png' }) : null;
   try {
     if (file && navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], text, title: c.title });

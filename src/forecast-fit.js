@@ -1,4 +1,4 @@
-// The night's forecast against each species' ideal, for Tonight and Plan
+// The night's forecast against each species' ideal, for Today and Plan
 // (Lucas, 24 Dec 2026): the same chart as the night review, with the crosshair
 // at the forecast.
 import { nightFit } from './walk-fit.js';

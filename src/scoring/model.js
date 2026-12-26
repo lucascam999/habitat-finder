@@ -263,7 +263,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     if (t.inferred && pres.basis !== 'record' && pres.psi < MIN_ESTIMATE) continue;
     if (!groups[t.group]) {
       const cond = inputs?.[t.group] ? groupConditions(gm, inputs[t.group]) : null;
-      groups[t.group] = { id: t.group, label: gm.label, conditions: cond, guilds: {}, species: [] };
+      groups[t.group] = { id: t.group, label: gm.label, conditions: cond, window: inputs?.[t.group]?.window ?? null, guilds: {}, species: [] };
     }
     const g = groups[t.group];
     // Species with their own weather response (a guild) use its curves.
@@ -321,8 +321,10 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     today: anyOf(all.map((s) => s.today)),
     bestDay: anyOf(all.map((s) => s.bestDay)),
     expected: all.reduce((a, s) => a + s.today, 0),
-    // Safety vetoes from the night groups, or from dusk for a dusk-only spot (audit, 22 Dec).
+    // Safety vetoes from the night groups, or from the day for a day-only spot (audit, 22 Dec).
+    // dayVetoes are the day's own.
     vetoes: [...new Map((night.length ? night : [groups.dusk].filter(Boolean)).flatMap((g) => g.conditions?.vetoes ?? []).map((v) => [v.id, v])).values()],
+    dayVetoes: groups.dusk?.conditions?.vetoes ?? [],
     forecast: Boolean(inputs)
   };
 }
