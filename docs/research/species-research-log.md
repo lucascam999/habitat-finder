@@ -49,3 +49,13 @@ Night bands refitted.
 ## Next
 1. Intel conditions chart (matrix plus strips) for every species.
 2. Weekly: recheck the curves as records grow; small-count species first (stone gecko, Marsh Snake, Small-eyed Snake).
+
+## 26 Dec 2026 (every species within 100 km of Mount Wilson)
+Listed first from published lists and ranges, with records as support: Greater Blue Mountains World Heritage Area reptile and frog checklists (May 2021), NPWS Vertebrate fauna of north-western Wollemi, FrogID, NSW threatened species profiles; then Atlas of Living Australia and iNaturalist counts.
+
+- **20 added.** Frogs: Booroolong, Beeping Froglet, Barking Marsh, Sudell's, Wrinkled Toadlet, Southern Brown Tree Frog, Southern Heath Frog. Snakes: Dwyer's, Proximus Blind Snake, Brown-snouted Blind Snake. Lizards: Trunk-climbing Skink, Southern Forest Cool-skink, Boulenger's Skink, Tree Skink, Bougainville's Skink, Two-clawed Worm-skink, Pink-tailed Worm-lizard, Bathurst Grassland Earless Dragon, Nobbi, Leaden Delma.
+- **10 corrected or filled out.** Shingleback, Lively Rainbow Skink and Tree-base Litter-skink are native here, not escapees or strays.
+- **Left out, with the reason.** Moritz's Leaf-tailed Gecko (stops at the Hunter River); Blue-bellied Black Snake (not on the checklist, doubtful records); Lowland Copperhead; Little Whip Snake (northern limit Crookwell); Hunter Valley Delma (Maitland to Muswellbrook); Yellow-spotted and Southern Bell Frogs (old records only); White's relative Liopholis modesta (checklist only, no record within 100 km); Central Bearded Dragon (pets); Giant Banjo Frog, Desert Tree Frog and other inland species with stray records only.
+- **Weather curves** for the new species are borrowed from their group (share 0), so Intel labels them as estimates. The weekly refit gives a species its own once it has enough records.
+- **Bathurst Grassland Earless Dragon** has no openly licensed photo (`noOpenPhotos`).
+- **Near the start point.** `scripts/species-ranges.py` keeps the 20 km squares each species has 2 or more Atlas records in since 1980. Intel uses them only to choose what to list. Search, targets and the life list still cover every species. Records can include strays, so a listed species is not proof of a wild population.

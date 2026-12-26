@@ -97,11 +97,11 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   // Radius from the start panel, then the ring handle shows it.
   await page.locator('#place-btn').click();
   await page.locator('[data-radius="50"]').click();
-  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 50 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 50 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
   await page.locator('#place-btn').click();
   await page.locator('[data-radius="10"]').click();
-  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 10 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 10 km');
 
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
@@ -178,15 +178,15 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await page.locator('#place-btn').click();
   await page.locator('[data-start="gps"]').click();
   await expect(page.locator('#map-note')).toContainText('Location is blocked');
-  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
 });
 
 test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
-  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: {} })); // finds nothing
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: r.request().url().includes('Fartown') ? { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } : {} }));
   await openMap(page, '?data=tests/fixtures/good');
   const place = page.locator('#place-btn');
   await place.click();
-  await expect(page.locator('[data-start]:visible')).toHaveText(['Home, Wahroonga', 'My GPS']);
+  await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS']);
   await page.locator('#start-panel input').fill('test sub');
   await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
@@ -199,27 +199,37 @@ test('map: any area with spots can be a start point with no signal, stays overni
   await page.reload();
   await expect(place).toHaveText('Test Subarea, 30 km');
   await place.click();
-  await page.locator('[data-start="home"]').click();
-  await expect(place).toHaveText('Wahroonga, 30 km');
+  await page.locator('#start-panel input').fill('Fartown');
+  await page.locator('.place-results button', { hasText: 'Fartown' }).click();
+  await expect(place).toHaveText('Fartown, 30 km');
   await place.click();
+  await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS', 'Fartown', 'Test Subarea']);
   await page.locator('[data-start="recent"]', { hasText: 'Test Subarea' }).click();
   await expect(place).toHaveText('Test Subarea, 30 km');
 });
 
-test('intel: Near start point lists only species at spots in range', async ({ page }) => {
+test('intel: lists what lives near the start point, and search still finds the rest', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } }));
   await openMap(page, '?data=tests/fixtures/good');
-  const near = page.locator('#tab-intel [data-filter="spots"]');
+  const intel = page.locator('#tab-intel');
   await page.locator('[data-tab="intel"]').first().click();
-  await page.locator('#tab-intel .tool-fold > summary').click();
-  await near.click();
-  await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
+  await expect(intel).toContainText('2 of 2 species, near Sydney');
   await page.locator('[data-tab="map"]').first().click();
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await page.locator('[data-tab="intel"]').first().click();
-  await expect(page.locator('#tab-intel .in-list')).toContainText('No species match these filters');
+  await expect(intel).toContainText('1 of 2 species, near Fartown');
+  const other = intel.locator('.in-list .in-row[data-species-id="test-day-snake"]');
+  await expect(other).toHaveCount(0);
+  await intel.getByRole('searchbox').fill('Test Day Snake');
+  await expect(other).toHaveCount(1);
+  await intel.getByRole('searchbox').fill('');
+  await intel.locator('.tool-fold > summary').click();
+  const near = intel.locator('[data-filter="spots"]');
+  await expect(near).toHaveAttribute('aria-pressed', 'true');
+  await near.click();
+  await expect(intel).toContainText('2 of 2 species');
 });
 
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {

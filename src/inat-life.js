@@ -165,9 +165,9 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
 }
 
 // Local record counts for the rarity sort: iNaturalist research-grade
-// reptile and frog records within 50 km of Wahroonga. Cached for a day.
+// reptile and frog records within 50 km of northern Sydney. Cached for a day.
 const COUNTS_KEY = 'hf.inatLocalCounts.v1';
-export const LOCAL_COUNTS_SOURCE = 'iNaturalist research-grade records within 50 km of Wahroonga';
+export const LOCAL_COUNTS_SOURCE = 'iNaturalist research-grade records within 50 km of northern Sydney';
 
 export function cachedLocalCounts(store = globalThis.localStorage) {
   try {
