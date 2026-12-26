@@ -11,6 +11,9 @@
 
 import { taxonMap } from '../src/scoring/local.js';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { sync } from './records/sync.mjs';
+
+sync();
 
 const ROOT = new URL('../', import.meta.url);
 const API = 'https://api.inaturalist.org/v1/observations';

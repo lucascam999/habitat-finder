@@ -1,0 +1,78 @@
+{
+ "spotId": "gibberagong-track-bobbin-head",
+ "options": [
+  {
+   "id": "two-km",
+   "label": "Boardwalk and creek",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Mangrove boardwalk, then about 2 km up Cockle Creek on the Gibberagong Track, back the same way.",
+   "waypoints": [
+    [
+     151.158,
+     -33.6629
+    ],
+    [
+     151.1561,
+     -33.6669
+    ],
+    [
+     151.1383,
+     -33.6832
+    ]
+   ],
+   "cutAtM": 2000,
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Turn back point",
+     "habitat": "wet-forest-gully",
+     "text": "About 2 km in. Turn back here for a 4 km night walk."
+    }
+   ],
+   "source": "osm"
+  },
+  {
+   "id": "boardwalk",
+   "label": "Boardwalk only",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The flat mangrove boardwalk from Bobbin Head and back. Good for frogs calling from the edges.",
+   "waypoints": [
+    [
+     151.158,
+     -33.6629
+    ],
+    [
+     151.1561,
+     -33.6669
+    ]
+   ],
+   "cutAtM": 900,
+   "source": "osm"
+  },
+  {
+   "id": "full",
+   "label": "Full Gibberagong Track",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "The whole track up Cockle Creek, a long night walk.",
+   "waypoints": [
+    [
+     151.158,
+     -33.6629
+    ],
+    [
+     151.1561,
+     -33.6669
+    ],
+    [
+     151.1383,
+     -33.6832
+    ]
+   ],
+   "source": "osm"
+  }
+ ],
+ "noBestHabitat": true
+}

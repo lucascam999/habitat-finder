@@ -1,0 +1,238 @@
+{
+  "id": "freres-crossing-kentlyn",
+  "name": "Freres Crossing, Georges River",
+  "subareaId": "georges-river-campbelltown",
+  "location": {
+    "lat": -34.061,
+    "lng": 150.877,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Freres Crossing car park, Freres Road, Kentlyn",
+    "lat": -34.05852,
+    "lng": 150.87564,
+    "note": "Small car park at the end of Freres Road, outside the gate. Leave the gate clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "campbelltown-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Old Coach Road (Freres Crossing Walking Trail)",
+    "source": {
+      "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+      "title": "Campbelltown City Council: Freres Crossing Walking Trail, 1 km one way, loose rocky surface with steep sections",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Campbelltown City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+      "title": "Campbelltown City Council: Freres Crossing Walking Trail, 1 km one way, loose rocky surface with steep sections",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.061&lng=150.877&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 60,
+    "last90Days": 11,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "River gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Georges River pools and banks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone slopes and ledges",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.3,
+    "ascentM": 64,
+    "surface": "Loose rocky old road, steep in parts"
+  },
+  "howTo": [
+    "Park at the end of Freres Road and walk past the gate down the old coach road.",
+    "The road drops through sandstone forest to the river. Scan the rock ledges and cuttings on the uphill side.",
+    "At the river, listen for frogs at the pools and scan the banks from the track.",
+    "Come back up the same way."
+  ],
+  "hazards": [
+    "Loose rock on steep sections",
+    "Do not cross the river when it is up"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+        "title": "Campbelltown City Council: Freres Crossing Walking Trail, 1 km one way, loose rocky surface with steep sections",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.061&lng=150.877&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

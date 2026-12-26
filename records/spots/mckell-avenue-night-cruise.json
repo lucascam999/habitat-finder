@@ -1,0 +1,291 @@
+{
+  "id": "mckell-avenue-night-cruise",
+  "name": "McKell Avenue night cruise, Royal National Park",
+  "subareaId": "royal-np-west",
+  "location": {
+    "lat": -34.145,
+    "lng": 151.009,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Waterfall village, near the station",
+    "lat": -34.1352,
+    "lng": 150.99535,
+    "note": "Public car park at the Waterfall end. Start the drive here, and stop only at the marked lay-bys."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "royal-np",
+  "route": {
+    "kind": "public-road",
+    "name": "McKell Avenue",
+    "source": {
+      "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+      "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road, main link from Waterfall)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+      "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road, main link from Waterfall)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.145&lng=151.009&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 195,
+    "last90Days": 10,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Wet forest down to the Hacking River",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Ridge woodland near Waterfall",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek crossings",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-short-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 9.0,
+    "ascentM": 226,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly from Waterfall down to the junction with Lady Wakehurst Drive and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "The lower half is wet forest near the Hacking River, best on a warm damp night.",
+    "Stop only where you can pull fully off the road, and stay on the road: the park closes at 8:30pm.",
+    "Let faster cars pass."
+  ],
+  "hazards": [
+    "Winding 60 km/h road with other traffic: never stop on a bend",
+    "Deer and wallabies on the road at night",
+    "Closes at short notice after landslips or heavy rain"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+        "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road, main link from Waterfall)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.transport.nsw.gov.au/news-and-events/media-releases/mckell-avenue-emergency-repairs-completed-on-time",
+        "title": "Transport for NSW: McKell Avenue reopened, both lanes open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+        "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.145&lng=151.009&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A classified public road and the main link between Waterfall and the park. No gate is mapped on it, and Transport for NSW had to announce its own closure when it needed the road shut overnight for repairs. The park itself closes at 8:30pm, so stay on the road.",
+    "source": {
+      "url": "https://www.transport.nsw.gov.au/system/files/media/documents/2023/McKell-Avenue-lane-reinstatement_Review-of-Environmental-Factors_October-2023.pdf",
+      "title": "Transport for NSW: McKell Avenue repairs review, October 2023 (classified road)",
+      "checked": "2026-12-26"
+    }
+  }
+}

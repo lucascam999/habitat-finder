@@ -9,6 +9,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { scoreSpotLive, localDate } from '../src/scoring/live.js';
 import { toTen } from '../src/scoring/model.js';
 import { targetsFromScore, MODEL_VERSION } from '../src/scoring/calibrate.js';
+import { sync } from './records/sync.mjs';
+
+sync();
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const data = {

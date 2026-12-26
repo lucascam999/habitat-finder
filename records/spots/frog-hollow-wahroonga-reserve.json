@@ -1,0 +1,153 @@
+{
+  "id": "frog-hollow-wahroonga-reserve",
+  "name": "Frog Hollow Fire Trail, Frasers Brook (North Wahroonga)",
+  "subareaId": "cowan-creek-headwaters",
+  "location": {
+    "lat": -33.7005,
+    "lng": 151.1295,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Lister Street, North Wahroonga (street)",
+    "lat": -33.7041,
+    "lng": 151.1276,
+    "note": "Fire trail gate at the end of the street. Residential street: park legally and quietly, never across the gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Frog Hollow Fire Trail to the Gibberagong Track",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/grosvenor-street-to-gwydir-avenue-track-brochure.pdf",
+      "title": "Ku-ring-gai Council: Grosvenor Street to Gwydir Avenue Track brochure (Lister Street is a marked entry point; fire trails and Gibberagong track link; 6.5 km one way, moderate)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Frog Hollow Fire Trail and Frasers Brook valley are outside Ku-ring-gai Chase NP (council land); the KCNP boundary is about 500 m north",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7&lng=151.129&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 97,
+    "last90Days": 8,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Frasers Brook crossing and creek flats",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone fire trail and ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.2,
+    "ascentM": null,
+    "surface": "Unsealed fire trail, steady descent to Frasers Brook and a climb back out"
+  },
+  "howTo": [
+    "Park at the end of Lister Street and walk in on the Frog Hollow Fire Trail.",
+    "Stop at the Frasers Brook crossing (about 0.5 km in) and listen for a few minutes before using a torch.",
+    "Carry on along the fire trail north to the Gibberagong Track junction near the national park boundary, then return the same way.",
+    "Stay on the fire trail at night. Skip the Peninsula Track and the Cliff Oval track: both have cliff edges, and the side tracks are informal and poorly signed."
+  ],
+  "hazards": [
+    "Cliff edges at Cliff Oval and on the Peninsula Track ridge: keep to the fire trail",
+    "Sewage overflow warning sign at Frasers Brook: keep hands out of the water",
+    "Many informal unmarked side tracks: carry a downloaded map"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/grosvenor-street-to-gwydir-avenue-track-brochure.pdf",
+        "title": "Ku-ring-gai Council: Grosvenor Street to Gwydir Avenue Track brochure (Lister Street is a marked entry point; fire trails and Gibberagong track link; 6.5 km one way, moderate)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://hikingtheworld.blog/2020/04/23/frog-hollow-circuit-wahroonga-reserve/",
+        "title": "Hiking the World: Frog Hollow circuit, Wahroonga Reserve (starts at the end of Lister Street on the Frog Hollow Fire Trail; service trail crosses Frasers Brook about 0.5 km in; sewage overflow sign; cliff at Cliff Oval and a sheer drop on the Peninsula Track; many informal tracks)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Frog Hollow Fire Trail and Frasers Brook valley are outside Ku-ring-gai Chase NP (council land); the KCNP boundary is about 500 m north",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7&lng=151.129&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

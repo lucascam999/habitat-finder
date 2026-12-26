@@ -1,0 +1,179 @@
+{
+  "id": "lyrebird-gully-mt-kuring-gai",
+  "name": "Lyrebird Gully from Mount Kuring-gai",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.6482,
+    "lng": 151.1278,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Glenview Rd, Mount Kuring-gai (street, near the Pacific Hwy)",
+    "lat": -33.6552,
+    "lng": 151.1336,
+    "note": "The track leaves from beside the Pacific Hwy near Mount Kuring-gai station. Park legally on the street; do not stop on the highway."
+  },
+  "walkInKm": 0.3,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "berowra-valley-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Lyrebird Gully Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/lyrebird-gully-circuit",
+      "title": "NPWS: Lyrebird Gully circuit (starts at Mount Ku-ring-gai station, Grade 5, many slippery creek crossings; Berowra Valley NP always open)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Lyrebird Gully Track points fall in Berowra Valley National Park (not the regional park)",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6482&lng=151.1278&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 99,
+    "last90Days": 6,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Lyrebird Gully creek and rainforest pools",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone walls and overhangs along the gully",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.8,
+    "ascentM": null,
+    "surface": "Rough bush track with steps and slippery creek crossings (NPWS Grade 5); about 1.5 km each way to the pools, measured roughly off OpenStreetMap (estimate)"
+  },
+  "howTo": [
+    "Park on Glenview Rd, Mount Kuring-gai, and take the Lyrebird Gully Track down from beside the highway. Berowra Valley NP is open at night.",
+    "Walk up the gully slowly and stop at each pool and crossing to listen for frogs. Peron's Tree Frog has the most records here.",
+    "Scan the sandstone walls and overhangs by headlamp for Broad-tailed Geckos, without touching or lifting anything.",
+    "Turn back before the Calna Creek crossing unless you know the route: it is a long, hard walk to Berowra in the dark."
+  ],
+  "hazards": [
+    "Grade 5 track: rough, steep in places, many slippery creek crossings (NPWS)",
+    "Crossing over jumbled boulders and zig-zag steps (Hornsby Council)",
+    "Creeks rise fast after heavy rain; NPWS advises staying out of Berowra Creek water for 3 days after heavy rain"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/lyrebird-gully-circuit",
+        "title": "NPWS: Lyrebird Gully circuit (starts at Mount Ku-ring-gai station, Grade 5, many slippery creek crossings; Berowra Valley NP always open)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Lyrebird Gully Track points fall in Berowra Valley National Park (not the regional park)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.6500/151.1300",
+        "title": "OpenStreetMap: Lyrebird Gully Track from the Pacific Hwy near Glenview Rd up Lyrebird Gully",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/Bushwalking-in-Hornsby.pdf",
+        "title": "Hornsby Council: Bushwalking in Hornsby (Lyrebird Gully Walk starts at Glenview Rd and the Pacific Hwy; rainforest pools; zig-zag steps; creek crossing over boulders)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6482&lng=151.1278&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1 km",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

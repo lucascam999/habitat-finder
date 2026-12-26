@@ -1,0 +1,132 @@
+{
+  "id": "bairne-track-dusk",
+  "name": "Bairne track ridge, dusk only (West Head)",
+  "subareaId": "west-head-plateau",
+  "location": {
+    "lat": -33.611,
+    "lng": 151.283,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Number 8 post, West Head Rd (inside the gate)",
+    "lat": -33.6078,
+    "lng": 151.2698,
+    "insideGate": true,
+    "note": "Inside the West Head gate. Busy on weekends by day. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bairne walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bairne-walking-track/visitor-info",
+      "title": "NPWS: Bairne walking track (starts at Number 8 post on West Head Rd, parking near the gate; 9.6 km return to the beach, grade 3, formed track, clearly signposted)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.611&lng=151.283&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 5,
+    "last90Days": 1,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge heath and open rock",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 3,
+    "ascentM": null,
+    "surface": "Formed track with occasional steps and short steep hills (NPWS: grade 3, clearly signposted)"
+  },
+  "howTo": [
+    "Daylight saving only. Drive in through the West Head gate after about 7pm, pay the $12 vehicle entry in the Park'nPay app, and park at the trackhead.",
+    "Hard rule: be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+    "Walk the first 1.5 km of the ridge and turn back: the full walk to the beach is too long for the dusk window.",
+    "Scan the open rock and heath edges for basking monitors and whipsnakes in the last light. Look, never touch or lift. Few people search here, so low record counts mean few observers."
+  ],
+  "hazards": [
+    "Gate locks at 8:30pm: being late means being locked in",
+    "Open rock on the ridge: keep back from any edge in poor light",
+    "Limited mobile reception (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bairne-walking-track/visitor-info",
+        "title": "NPWS: Bairne walking track (starts at Number 8 post on West Head Rd, parking near the gate; 9.6 km return to the beach, grade 3, formed track, clearly signposted)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.611&lng=151.283&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://aussiepythons.com/threads/ku-ring-gai-chase-national-park.107755",
+        "title": "Aussie Pythons forum: Ku-ring-gai Chase NP trip reports (Bandy-bandy, Golden-crowned Snake, Yellow-faced Whipsnake; Lace and Heath Monitors at West Head)",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

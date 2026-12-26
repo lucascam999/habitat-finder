@@ -1,0 +1,29 @@
+{
+  "id": "bairne-track-dusk",
+  "asOf": "2026-12-26",
+  "radiusKm": 0.8,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "heath-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.611&lng=151.283&radius=0.8&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "ration-point-turon-river-sofala",
+  "name": "Ration Point, Turon River, Sofala",
+  "subareaId": "wattle-flat-sofala",
+  "location": {
+    "lat": -33.0928,
+    "lng": 149.717,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ration Point campground, Upper Turon Road",
+    "lat": -33.0945,
+    "lng": 149.7175,
+    "note": "Flat ground by the shelters. Campers stay the night, so arrive quietly. The way in slopes: take care in a low car."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "turon-river-ration-point",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Ration Point river track",
+    "source": {
+      "url": "https://www.visitnsw.com/destinations/country-nsw/bathurst-area/sofala/accommodation/ration-point-campground",
+      "title": "Visit NSW: Ration Point Campground, free riverside camping on the Turon River about 3 km from Sofala",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Public riverside camping reserve, Bathurst region",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: mapped road and track",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.0928&lng=149.717&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 15,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Turon River edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.2,
+    "ascentM": 8,
+    "surface": "Flat riverside vehicle track"
+  },
+  "howTo": [
+    "Park by the shelters and follow the river track around the bend.",
+    "Listen for frogs along the river from the track.",
+    "Check river oaks and timber by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends: a house sits just beyond.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The river can rise quickly after rain",
+    "Slippery rocks at the water",
+    "Eastern Brown Snakes live here: wear boots and long pants",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.visitnsw.com/destinations/country-nsw/bathurst-area/sofala/accommodation/ration-point-campground",
+        "title": "Visit NSW: Ration Point Campground, free riverside camping on the Turon River about 3 km from Sofala",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: mapped road and track",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.0928&lng=149.717&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

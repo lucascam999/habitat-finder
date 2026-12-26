@@ -1,0 +1,169 @@
+{
+  "id": "berowra-track-waratah-bay",
+  "name": "Berowra Track, Berowra station to Waratah Bay",
+  "subareaId": "bobbin-head-cowan-creek",
+  "location": {
+    "lat": -33.6235,
+    "lng": 151.158,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Berowra station commuter car park, west side",
+    "lat": -33.6233,
+    "lng": 151.15298,
+    "note": "Off the Pacific Hwy at the station. The track is on the other side of the line: cross by the road bridge at the north end of the station. Check signs for time limits, or come by train."
+  },
+  "walkInKm": 0.3,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Berowra Track (Great North Walk link to Cowan Creek)",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kuringgai-track-to-berowra-station",
+      "title": "NPWS: Mount Ku-ring-gai track to Berowra Station (follows Cowan Creek north to Waratah Bay, then a steep climb to Berowra Station; Grade 3; park always open)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the track east of the Pacific Motorway down Waratah Gully to Waratah Bay is in Ku-ring-gai Chase NP",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6235&lng=151.158&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 81,
+    "last90Days": 26,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Waratah Gully and creek",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone steps and rock outcrops on the descent",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3,
+    "ascentM": null,
+    "surface": "Steep bush track and rock steps down to the bay; about 1.5 km each way, measured roughly off OpenStreetMap (estimate)"
+  },
+  "howTo": [
+    "Start at Berowra station and take the Berowra Track down Waratah Gully into Ku-ring-gai Chase NP, which is open at night.",
+    "Work the rock steps and outcrops on the way down by headlamp for Broad-tailed Geckos (4 records within 1 km, 2 in the last 90 days).",
+    "Listen for frogs along Waratah Creek, then turn back at Waratah Bay. Save the climb back up for when you still have energy.",
+    "Giant Burrowing Frog has been recorded nearby: keep any record at park level."
+  ],
+  "hazards": [
+    "Steep climb back up to Berowra station (NPWS)",
+    "Rock steps, slippery when wet",
+    "Tidal mud at Waratah Bay"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kuringgai-track-to-berowra-station",
+        "title": "NPWS: Mount Ku-ring-gai track to Berowra Station (follows Cowan Creek north to Waratah Bay, then a steep climb to Berowra Station; Grade 3; park always open)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.bushwalk.com/j/20GHRM/badge",
+        "title": "Wild Walks: Berowra to Mt Kuring-gai (car or train access at the Berowra end; bush track along Cowan Creek)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the track east of the Pacific Motorway down Waratah Gully to Waratah Bay is in Ku-ring-gai Chase NP",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=15/-33.6245/151.1580",
+        "title": "OpenStreetMap: Berowra Track from Berowra station down Waratah Creek to Waratah Bay",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6235&lng=151.158&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1 km",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

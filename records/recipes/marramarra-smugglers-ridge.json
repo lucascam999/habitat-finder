@@ -1,0 +1,61 @@
+{
+ "spotId": "marramarra-smugglers-ridge",
+ "options": [
+  {
+   "id": "ridge",
+   "label": "Marramarra Ridge north",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Marramarra Ridge Trail north from the Smugglers turn-off along the main ridge, back the same way.",
+   "waypoints": [
+    [
+     151.0691,
+     -33.56051
+    ],
+    [
+     151.07171,
+     -33.55669
+    ],
+    [
+     151.07773,
+     -33.55134
+    ],
+    [
+     151.07938,
+     -33.54744
+    ]
+   ],
+   "cutAtM": 3000
+  },
+  {
+   "id": "smugglers",
+   "label": "To Smugglers Ridge",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Smugglers Ridge from the NPWS turn-off parking, west along the ridge and back.",
+   "waypoints": [
+    [
+     151.0691,
+     -33.56051
+    ],
+    [
+     151.06286,
+     -33.55842
+    ],
+    [
+     151.06066,
+     -33.55111
+    ]
+   ],
+   "cutAtM": 2500,
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Turn back",
+     "habitat": "heath-rock",
+     "text": "Turn back here and walk the ridge again slowly on the way out."
+    }
+   ]
+  }
+ ]
+}

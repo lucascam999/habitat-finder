@@ -1,0 +1,175 @@
+{
+  "id": "larool-creek-wareemba",
+  "name": "Larool Creek from Wareemba Ave, Thornleigh",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.7072,
+    "lng": 151.0805,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Wareemba Ave, Thornleigh (street)",
+    "lat": -33.7098,
+    "lng": 151.0806,
+    "note": "Street parking at the track start. Check signs."
+  },
+  "walkInKm": 0.1,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "hornsby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Track along Larool Creek from Wareemba Ave (Wild Walks route)",
+    "source": {
+      "url": "https://www.bushwalk.com/j/Z09IJQ",
+      "title": "Wild Walks: Wareemba Ave to Thornleigh Station (start coordinates, Larool Creek causeway, Class 4, rough track)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Hornsby Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://landcare.nsw.gov.au/groups/wareemba-ave",
+      "title": "Landcare NSW: Wareemba Ave Bushcare, Hornsby Shire Council, western bank of Larool Creek",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.707&lng=151.08&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1 km of upper Larool Creek",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 204,
+    "last90Days": 21,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Larool Creek banks and causeway",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully forest and sandstone above the creek",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.2,
+    "ascentM": null,
+    "surface": "Rough bush track with short steep hills and a concrete causeway over the creek"
+  },
+  "howTo": [
+    "Park on Wareemba Ave, Thornleigh, and take the track down to Larool Creek.",
+    "Walk about 600 m to the creek and along it, and back the same way, staying on the track.",
+    "Listen at the causeway and pools first: Leaf Green Tree Frogs are the most recorded frog here.",
+    "Golden-crowned Snakes have 5 research-grade records within 1 km, 2 in the last 90 days: walk the gully sections slowly on warm, humid nights and watch the track edge."
+  ],
+  "hazards": [
+    "Creek water quality is poor (Hornsby Council review): keep hands out of the water",
+    "Causeway and fords flood after rain",
+    "Rough track with fallen timber and short steep hills",
+    "Not all cliffs are fenced"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.bushwalk.com/j/Z09IJQ",
+        "title": "Wild Walks: Wareemba Ave to Thornleigh Station (start coordinates, Larool Creek causeway, Class 4, rough track)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://landcare.nsw.gov.au/groups/wareemba-ave",
+        "title": "Landcare NSW: Wareemba Ave Bushcare, Hornsby Shire Council, western bank of Larool Creek",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NSW NPWS Estate layer: the Wareemba Ave start and first 600 m are outside the national park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.hornsby.nsw.gov.au/__data/assets/pdf_file/0003/249582/Site-010-Larool-Creek,-Thornleigh.pdf",
+        "title": "Hornsby Council waterway health review, Larool Creek (poor water quality)",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

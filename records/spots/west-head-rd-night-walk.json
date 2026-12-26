@@ -1,0 +1,214 @@
+{
+  "id": "west-head-rd-night-walk",
+  "name": "West Head Rd night walk (after the gate shuts)",
+  "subareaId": "mccarrs-creek-west-head",
+  "location": {
+    "lat": -33.648,
+    "lng": 151.26,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Centre Trail pull-off, Liberator General San Martin Dr (outside the West Head gate)",
+    "lat": -33.65234,
+    "lng": 151.25568,
+    "note": "Roadside gravel pull-off at the bottom of Centre Trail, about 330 m before the gate. Confirmed first-hand (23 Dec), seen on NSW aerial imagery; not signed official parking, so check for signs. Duckholes car park also works, but then you walk 1.4 km of open road to the gate. Never park at the gate itself (no-parking signs) or on McCarrs Creek Rd."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "public-road",
+    "name": "West Head Road (on foot, after the gate locks)",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: West Head Road, a public road (local road class) from McCarrs Creek Rd through the park",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: West Head Rd runs through Ku-ring-gai Chase National Park",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2 km of West Head Rd (Bandy-bandy 22, Southern Death Adder 21, Giant Burrowing Frog 51)",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 385,
+    "last90Days": 11,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone heath, road cuttings and verges",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Heath soaks, swales and roadside drains",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Roadside woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 10,
+    "ascentM": 150,
+    "surface": "Sealed park road walked on foot after the vehicle gate shuts; longer out-and-backs toward the Head are optional"
+  },
+  "howTo": [
+    "This is the classic Sydney herping walk: herpers walk West Head Rd behind the gate after it shuts because there are no cars there. Park at the Centre Trail pull-off on Liberator General San Martin Dr.",
+    "Start once the gate is locked (8:30pm in daylight saving, 6pm otherwise) and the last cars are out. From the pull-off, walk about 400 m to the gate: that bit is on open road (General San Martin Dr and the end of West Head Rd), so hi-vis, headlamp, face oncoming cars. Behind the gate, rangers and residents can still drive through: step fully off for any vehicle.",
+    "Walk slowly and sweep the road surface, verges and cuttings. Bandy-bandies and Death Adders cross or sit on the warm road on humid nights: a local herper reported both here recently. Listen at the heath soaks for frogs; threatened frogs are listen only, at area level.",
+    "Look, never touch or lift. Let snakes cross by themselves.",
+    "Herp only the stretch behind the gate. The short option turns back about 1.3 km past the gate, the main one at 5 km, or go further toward the Head on good nights. Same road back to the gate. Never walk the open road below the gate or McCarrs Creek Rd."
+  ],
+  "hazards": [
+    "About 400 m on open road between the pull-off and the gate (Liberator General San Martin Dr carries Akuna Bay traffic): hi-vis, headlamp, face traffic, step off for every car",
+    "Behind the gate: occasional ranger or resident vehicles; narrow shoulder and blind bends in the cuttings, look it over by day first",
+    "Never on McCarrs Creek Rd (no verge, 80 km/h), and never herp the open stretch of West Head Rd below the gate"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://claude.ai/code/project/chan_01VEokpUzPgchyvwigBy7G2L",
+        "title": "Local herper, first-hand account (19 Dec 2026): West Head Rd is one of the best-known herping spots in Sydney; herpers walk the long road after the gate shuts because there is no traffic; a friend of theirs found a Bandy-bandy and a Death Adder there recently (anecdotal, no exact site)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close to vehicles 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/duckholes-picnic-area",
+        "title": "NPWS: Duckholes picnic area, off West Head Road near its corner with McCarrs Creek Road; limited parking",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: West Head Road, a public road (local road class) from McCarrs Creek Rd through the park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: West Head Rd runs through Ku-ring-gai Chase National Park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2 km of West Head Rd (Bandy-bandy 22, Southern Death Adder 21, Giant Burrowing Frog 51)",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

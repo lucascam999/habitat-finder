@@ -1,6 +1,7 @@
 """Build real route options for spots from NSW Government track and road data.
 
 Usage: python3 -I scripts/routes/build.py <recipes.json> <cache-dir> <out.json>
+Then save the routes it made: node scripts/records/sync.mjs --add routes <out.json>
 
 Sources (both NSW Spatial Services, Creative Commons Attribution):
 - Tracks and roads: NSW Transport Theme, RoadSegment layer. functionhierarchy
@@ -18,7 +19,7 @@ Checks (the build fails on any of them):
 - the route starts within 250 m of the spot's parking point.
 Requires shapely 2.
 """
-import heapq, json, math, os, sys, time, urllib.parse, urllib.request
+import heapq, json, math, os, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import unary_union, substring, linemerge
@@ -26,6 +27,8 @@ from shapely.strtree import STRtree
 
 RECIPES, CACHE, OUT = sys.argv[1:4]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 ROADS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5'
 CONTOURS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Elevation_and_Depth_Theme/MapServer/2'
 WATER = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Water_Theme/MapServer'

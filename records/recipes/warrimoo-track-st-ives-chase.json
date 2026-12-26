@@ -1,0 +1,62 @@
+{
+ "spotId": "warrimoo-track-st-ives-chase",
+ "options": [
+  {
+   "id": "lookout",
+   "label": "Fire trail to the lookout",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Warrimoo fire trail from Timbarra Rd along the ridge, back the same way.",
+   "waypoints": [
+    [
+     151.1655,
+     -33.7006
+    ],
+    [
+     151.1681,
+     -33.6902
+    ]
+   ]
+  },
+  {
+   "id": "to-creek",
+   "label": "On to Cowan Creek",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Past the fire trail the Warrimoo Track drops steeply to Cowan Creek. Walk it in daylight first.",
+   "waypoints": [
+    [
+     151.1655,
+     -33.7006
+    ],
+    [
+     151.1681,
+     -33.6902
+    ],
+    [
+     151.1625,
+     -33.6626
+    ]
+   ],
+   "cutAtM": 3200
+  },
+  {
+   "id": "first-km",
+   "label": "First kilometre",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The first kilometre of fire trail, the flattest stretch.",
+   "waypoints": [
+    [
+     151.1655,
+     -33.7006
+    ],
+    [
+     151.1681,
+     -33.6902
+    ]
+   ],
+   "cutAtM": 1000
+  }
+ ]
+}

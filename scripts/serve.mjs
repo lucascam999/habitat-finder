@@ -4,10 +4,12 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sync } from './records/sync.mjs';
 
 // SITE_DIR serves a built site (for example _site) instead of the repo.
 const REPO = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = process.env.SITE_DIR ? resolve(REPO, process.env.SITE_DIR) : REPO;
+if (!process.env.SITE_DIR) sync();
 const PORT = Number(process.argv[2] || process.env.PORT || 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
