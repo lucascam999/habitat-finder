@@ -6,6 +6,7 @@
   /* Shell measurements the map can use to keep its controls clear. */
   --topbar-h: 64px;
   --dock-h: calc(58px + env(safe-area-inset-bottom));
+  --split: 50%; /* top of the info on a spot page, set by src/split.js */
   font-family: 'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -258,8 +259,19 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .q-open { margin-top: 12px; width: 100%; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
 
 /* Spot detail (layout A with numbered stops, chosen 19 Dec 2026). The map
-   shows the site above; the sheet sits at half height so both stay usable. */
-.sheet[data-state="site"] { top: 50%; padding-top: 14px; }
+   shows the site above; the bar between them drags (src/split.js). */
+.sheet[data-state="site"] { top: var(--split); padding-top: 0; scroll-padding-top: 36px; }
+.sheet.resizing { transition: none; }
+.split-bar { display: none; }
+body[data-view="spot"] .split-bar {
+  position: sticky; z-index: 3; top: 0; display: flex; align-items: center; justify-content: center;
+  height: 30px; margin: 0 -12px 2px; background: var(--bg); cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+/* Easier to catch with a thumb than it looks. */
+.split-bar::after { content: ""; position: absolute; left: 25%; right: 25%; top: 0; height: 42px; }
+.split-bar::before { content: ""; width: 44px; height: 5px; border-radius: 3px; background: var(--muted); opacity: 0.6; }
+.split-bar:active::before, .resizing .split-bar::before { background: var(--accent); opacity: 1; }
+.split-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 body[data-view="spot"] .topbar { display: none; }
 .sd-head { display: flex; align-items: flex-start; gap: 10px; margin: 0 2px 10px; }
 .sd-back {

@@ -34,6 +34,7 @@ function sections({ spotCount, speciesCount }) {
       ['Show only frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
       ['Stay out as late as I like?', 'Pick Late night. It shows only spots where no gate should lock your car in or out. If that could not be checked, the spot is left out. A park can still have a closing time, so read the spot page.'],
       ['Save a spot?', 'Open it and tap the star.'],
+      ['See more of the map on a spot?', 'Drag the small bar under the map up or down.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
       ['Add someone to a walk?', 'Me, then Log. Open Night review on the walk and pick who was with you. New people get a link first.'],
