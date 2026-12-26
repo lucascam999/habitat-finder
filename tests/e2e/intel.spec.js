@@ -430,3 +430,31 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   await page.goBack();
   await expect(rows.first()).toBeVisible();
 });
+
+test('conservation status: solid tags, a filter by level, and which list says so', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  await page.locator('[data-filter="spots"]').click(); // everywhere, not only near the start point
+  const rows = page.locator('#tab-intel .in-list [data-species-id]');
+  const tags = () => rows.locator('.st-tag').allTextContents();
+  await page.locator('[data-filter="threatened"]').click();
+  const all = await tags();
+  expect(all.length).toBe(await rows.count());
+  expect([...new Set(all)].sort()).toEqual(['CE', 'E', 'V']);
+  // Picking one level narrows it, and a second level adds to it.
+  await page.locator('[data-filter="status-E"]').click();
+  await expect(page.locator('[data-filter="threatened"]')).toHaveAttribute('aria-pressed', 'false');
+  expect(new Set(await tags())).toEqual(new Set(['E']));
+  await page.locator('[data-filter="status-NT"]').click();
+  expect(new Set(await tags())).toEqual(new Set(['E', 'NT']));
+  const tag = page.locator('[data-species-id="broad-headed-snake"] .st-tag');
+  await expect(tag).toHaveText('E');
+  expect(await tag.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe('rgb(204, 42, 38)');
+  await page.locator('[data-species-id="green-and-golden-bell-frog"]').click();
+  await expect(page.locator('.in-name .st-tag')).toHaveText('E');
+  await pane(page, 'About');
+  const lists = page.locator('.st-lists');
+  await expect(lists).toContainText('NSWEndangered as Litoria aurea');
+  await expect(lists).toContainText('AustraliaVulnerable');
+  await expect(lists.locator('a').first()).toHaveAttribute('href', /threatenedspecies\.bionet/);
+});

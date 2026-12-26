@@ -59,7 +59,7 @@ test('most records first, day apart from night, escapees left out', () => {
   const f = foundHere({ spot, record, speciesById: made });
   assert.deepEqual(f.night.map((r) => r.id), ['frog', 'gecko']);
   assert.deepEqual(f.day.map((r) => r.id), ['skink']);
-  assert.deepEqual(f.threatened, [{ id: 'rare', name: 'Rare', night: true, threatened: true }]);
+  assert.deepEqual(f.threatened, [{ id: 'rare', name: 'Rare', night: true, threatened: true, level: null }]);
   assert.deepEqual(f.expected, []);
   assert.equal(closeLine(f.night[0], 'walk'), 'Seen beside the walk on 3 visits in 5 years, 1 in the last 90 days');
   assert.equal(closeLine(f.night[1], 'road'), 'None logged beside the road in 5 years');
