@@ -1,0 +1,253 @@
+{
+  "id": "watagan-forest-road-cruise-jilliby",
+  "name": "Watagan Forest Road night cruise, Jilliby",
+  "subareaId": "jilliby-watagan-forest",
+  "location": {
+    "lat": -33.219,
+    "lng": 151.3245,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Powerline clearing on Watagan Forest Road",
+    "lat": -33.2035,
+    "lng": 151.32235,
+    "note": "Bare ground where the powerlines cross the road. Pull right off and leave the service track clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "jilliby-sca",
+  "route": {
+    "kind": "public-road",
+    "name": "Watagan Forest Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+      "title": "NPWS: Jilliby State Conservation Area visitor info: central section reached by Watagan Forest Road from Jilliby Road, unsealed, 4WD only",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.219&lng=151.3245&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 8,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall wet forest and gullies",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-barred-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tusked-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-stuttering-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whirring-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "angle-headed-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Drier ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 13.0,
+    "ascentM": 323,
+    "surface": "Unsealed forest road, 4WD only (NPWS)"
+  },
+  "howTo": [
+    "Four-wheel drive only. Drive the road in daylight first, then cruise it at a crawl after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Pull right off the road to search on foot with a headlamp.",
+    "Listen for frogs where gullies cross under the road.",
+    "If the gate part way along is shut, turn back there. Otherwise turn at the Goldsmiths Point Road junction.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "NPWS: four-wheel drive only, and roads may shut when wet",
+    "Logging trucks and trail bikes use the forest by day",
+    "Trees can drop limbs in strong wind",
+    "Ticks and leeches",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+        "title": "NPWS: Jilliby State Conservation Area visitor info: central section reached by Watagan Forest Road from Jilliby Road, unsealed, 4WD only",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.219&lng=151.3245&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS lists this road as the way in to the central section and says the area is always open, but gates and roads may shut for a while when wet.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+      "title": "NPWS: Jilliby State Conservation Area visitor info (entry roads, always open, wet weather closures)",
+      "checked": "2026-12-26"
+    }
+  }
+}

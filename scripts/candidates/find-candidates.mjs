@@ -16,6 +16,9 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { km, ringCells, samplePaths, groupTrails, looseEnds, middle, inGeometry, tileOf, habitatMix, score, slug, titleCase, pickSpread, sideSamples, roadScore, longestRun } from './lib.mjs';
+import { sync } from '../records/sync.mjs';
+
+sync();
 
 const ROOT = new URL('../../', import.meta.url);
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));

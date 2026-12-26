@@ -1,0 +1,237 @@
+{
+  "id": "manly-dam-circuit",
+  "name": "Manly Dam Nature Trail",
+  "subareaId": "manly-dam",
+  "location": {
+    "lat": -33.774,
+    "lng": 151.247,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "King St, Manly Vale (street, outside the main gate)",
+    "lat": -33.78235,
+    "lng": 151.2565,
+    "note": "Street parking outside the main gate, which closes 8.30pm in daylight saving (5.30pm otherwise). Never park inside after close."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "manly-dam",
+  "route": {
+    "kind": "walking-track",
+    "name": "Manly Dam Nature Trail",
+    "source": {
+      "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam/bushwalking",
+      "title": "Northern Beaches Council: Manly Dam bushwalking (Nature Trail 1.5 km, 40 min each way, starts 100 m inside the main gate next to the interpretive map)",
+      "checked": "2026-12-23"
+    }
+  },
+  "tenure": {
+    "landManager": "Northern Beaches Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/manly-warringah-war-memorial-state-park",
+      "title": "Northern Beaches Council: Manly Warringah War Memorial State Park (public reserve)",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.774&lng=151.247&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 205,
+    "last90Days": 26,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone heath and woodland above the dam",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Dam shore and Curl Curl Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3,
+    "ascentM": null,
+    "surface": "Bush track through sandstone woodland (council: Nature Trail 1.5 km, about 40 minutes each way)"
+  },
+  "howTo": [
+    "Park on King St, walk in past the main gate and take the Nature Trail, which starts about 100 m inside next to the map board. Come back the same way. The 7.3 km circuit is not mapped here: it crosses the dam wall, which has its own gate and may be locked at night.",
+    "The vehicle gate closes 8.30pm in daylight saving (5.30pm otherwise). Council lists pedestrian entries but does not say walking in after hours is allowed: check signs on the night.",
+    "Diamond Pythons are well recorded here (23 research-grade records within 1 km): torch the heath and rock edges slowly. Listen along the shore and Curl Curl Creek for frogs. Skip the Gulgadya Muru Aboriginal walk area. Look, never touch or lift."
+  ],
+  "hazards": [
+    "Some steep, rocky sections and steps",
+    "Deep water at the dam edge",
+    "Walking in after the vehicle gate closes is not clearly allowed or banned by council: check signs"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam/bushwalking",
+        "title": "Northern Beaches Council: Manly Dam bushwalking (Park Circuit Track 7.3 km, about 3 hours, mostly easy with some steep sections, shared with mountain bikes)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam",
+        "title": "Northern Beaches Council: Manly Dam gate times",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/manly-warringah-war-memorial-state-park",
+        "title": "Northern Beaches Council: Manly Warringah War Memorial State Park (public reserve)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.774&lng=151.247&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

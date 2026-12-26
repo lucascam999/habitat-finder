@@ -1,0 +1,57 @@
+{
+ "spotId": "callicoma-walk-cherrybrook",
+ "options": [
+  {
+   "id": "berowra-creek",
+   "label": "Down to Berowra Creek",
+   "mode": "walk",
+   "pick": "main",
+   "source": "osm",
+   "summary": "From Duneba Drive down to Berowra Creek and along the Callicoma Walk, back the same way.",
+   "waypoints": [
+    [
+     151.06204,
+     -33.72063
+    ],
+    [
+     151.0581,
+     -33.71797
+    ],
+    [
+     151.0572,
+     -33.7178
+    ],
+    [
+     151.0558,
+     -33.71894
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1,
+     "title": "Callicoma Walk turnaround",
+     "habitat": "wet-forest-gully",
+     "text": "Turn back here. Past this point the track climbs to the houses at Cherrybrook."
+    }
+   ]
+  },
+  {
+   "id": "creek-only",
+   "label": "Berowra Creek only",
+   "mode": "walk",
+   "pick": "short",
+   "source": "osm",
+   "summary": "From Duneba Drive down to Berowra Creek and back.",
+   "waypoints": [
+    [
+     151.06204,
+     -33.72063
+    ],
+    [
+     151.0581,
+     -33.71797
+    ]
+   ]
+  }
+ ]
+}

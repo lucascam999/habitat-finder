@@ -13,7 +13,7 @@ Every result is UNCHECKED: maps say it can be done, nobody has looked at it.
 The output never goes into data/spots.json by itself. Method, limits and what
 the maps cannot show: scripts/areas/README.md.
 """
-import argparse, hashlib, heapq, importlib.util, json, math, re, time, urllib.parse, urllib.request
+import argparse, hashlib, heapq, importlib.util, json, math, re, subprocess, time, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -28,6 +28,8 @@ from shapely.geometry import LineString, Point, shape
 
 warnings.filterwarnings('ignore', category=rasterio.errors.NotGeoreferencedWarning)  # height tiles are plain pictures
 ROOT = Path(__file__).resolve().parents[2]
+SYNC = ['node', ROOT / 'scripts/records/sync.mjs']
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 CFG = json.loads((ROOT / 'scripts' / 'areas' / 'config.json').read_text())
 L = CFG['limits']
 

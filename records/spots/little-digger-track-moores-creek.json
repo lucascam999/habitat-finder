@@ -1,0 +1,158 @@
+{
+  "id": "little-digger-track-moores-creek",
+  "name": "Little Digger Track, Moores Creek (Roseville)",
+  "subareaId": "middle-harbour-lindfield-roseville",
+  "location": {
+    "lat": -33.7735,
+    "lng": 151.1915,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Carnarvon Rd, Roseville (street, at the end near the track)",
+    "lat": -33.77398,
+    "lng": 151.19085,
+    "note": "End of the street, where the track goes into the gully. Skips the section behind houses and beside the golf course. Residential street: park legally, keep noise and lights down near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Little Digger Track",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Little-Digger-Track",
+      "title": "Ku-ring-gai Council: Little Digger Track (starts at Roseville Ave and Amarna Pde opposite Little Digger Park, follows Moores Creek past the golf course into a sandstone gully to the Carlyle Rd fire trail junction; 2 km return, medium)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the Moores Creek valley from Roseville Ave to Moores Creek Reserve is outside Garigal NP",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7735&lng=151.1915&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 53,
+    "last90Days": 4,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Moores Creek pools and small falls",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Ferny sandstone gully and overhangs",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.9,
+    "ascentM": null,
+    "surface": "Bush track with steps down into a sandstone gully (KRG: medium)"
+  },
+  "howTo": [
+    "Park at the end of Carnarvon Rd and take the Little Digger Track down into the Moores Creek gully.",
+    "Stop at each pool to listen for frogs, and scan the sandstone overhangs by headlamp for geckos, without touching or lifting anything.",
+    "Turn back where the map line ends, near the start of the Two Creeks Track."
+  ],
+  "hazards": [
+    "Track is impassable during rain (KRG brochure)",
+    "Steps and slippery sandstone in the gully",
+    "Urban runoff: litter and a sewage smell reported at the first pool, so keep hands out of the water"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Little-Digger-Track",
+        "title": "Ku-ring-gai Council: Little Digger Track (starts at Roseville Ave and Amarna Pde opposite Little Digger Park, follows Moores Creek past the golf course into a sandstone gully to the Carlyle Rd fire trail junction; 2 km return, medium)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/ia-things-to-do/two-creeks-track.pdf",
+        "title": "Ku-ring-gai Council: Two Creeks Track brochure (Moores Creek; impassable during rain; the track passes through Garigal National Park)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://hikingtheworld.blog/2021/09/05/two-creeks-track-loop-a-short-but-scenic-circuit/",
+        "title": "Hiking the World: Two Creeks Track loop (Little Digger Track: ferny gully, sandstone overhangs, side tracks to Babbage Falls and Little Falls; litter and a sewage smell at the first pool)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the Moores Creek valley from Roseville Ave to Moores Creek Reserve is outside Garigal NP",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0",
+        "title": "NSW POI layer: Little Digger Park (-33.7773, 151.1866) and Moores Creek Reserve",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7735&lng=151.1915&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

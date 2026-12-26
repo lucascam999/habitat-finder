@@ -50,6 +50,16 @@ Weather and season multiply, as in a log-link count model of night transects ([L
 
 From all Sydney herp records on iNaturalist, a **herp night** is one observer, one evening, one 2 km cell, with 2 or more herp records after 6pm. In cells where a species has ever been recorded, p2 starts as the share of herp nights that logged it. This undercounts: people skip common frogs and some nights are short, so each group has a floor (**judgement call**): common frogs 0.5, because frogs are mostly heard and iNaturalist undercounts calls (one night search found an occupied frog site 70% of the time in [Heard et al. 2006](https://doi.org/10.1071/WR04080)); rarer frogs 0.15; geckos 0.1; snakes 0.03, the bottom of the 3 to 46% per-visit snake detection range in [Durso et al. 2011](https://sites.google.com/view/ugasrelpublications/reprints/3178). Dusk species use late-afternoon visits (3 to 8pm) instead of nights, floor 0.1. Then walk logs take over (below).
 
+### The part of a walk beside houses (26 Dec 2026)
+
+Lucas saw walks that ran along back fences and still scored as if every metre was good bush. Search time now counts only where the bush is. `scripts/feasibility/houses.py` measures the share of each walk with houses close by (homes within 50 m, or a strip squeezed between them), and for bush species
+
+    base rate = 1 - (1 - p2) ^ (share of the main walk away from houses)
+
+which is the same as searching for that much less time. A walk that is 20% beside houses gives 1 h 36 min of the 2 hours. Species whose own profile cites a source finding them in gardens, suburbs or on houses (`gardens` in `data/species-profiles.json`, such as Striped Marsh Frog, Peron's Tree Frog and Diamond Python) keep the full time. It is the same rule for every walk, and drives are not changed.
+
+Judgement calls: that a stretch beside houses is worth nothing for the other species (some of it will be worth a little), and the 50 m. No source gives a find rate by distance from houses for these animals.
+
 ## Season and hour
 
 For each species, records per month divided by all-taxa records per month in the same Sydney box. Dividing by everyone's records removes general observer effort (more people out in summer, iNaturalist growing). Smoothed across neighbouring months, and blended with the group's pooled curve when records are few (weight n / (n + 60)). Frogs with calling records in [Lemckert and Mahony 2008](https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf) average the two curves. This counts season once (audit fix 2) and per species, as the research thread recommended.

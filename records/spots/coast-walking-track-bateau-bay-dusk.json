@@ -1,0 +1,186 @@
+{
+  "id": "coast-walking-track-bateau-bay-dusk",
+  "name": "The Coast walking track, Crackneck Point",
+  "subareaId": "bateau-bay-forresters",
+  "location": {
+    "lat": -33.399,
+    "lng": 151.48,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Crackneck Point lookout car park, end of Hilltop Street",
+    "lat": -33.39425,
+    "lng": 151.48262,
+    "note": "Sealed NPWS car park where the track passes. Check the sign for a locking time."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "wyrrabalong-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "The Coast walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/crackneck-point-lookout/visitor-info",
+      "title": "NPWS: Crackneck Point lookout visitor info: sealed car park at the end of Hilltop Street",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.399&lng=151.48&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 96,
+    "last90Days": 22,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Coastal forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Headland heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "jervis-bay-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whirring-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.2,
+    "ascentM": 50,
+    "surface": "Formed walking track, some steps"
+  },
+  "howTo": [
+    "Start in the last light and walk south from the lookout car park.",
+    "Check the track edges, trunks and tree bases as it gets dark.",
+    "Stay on the track: there are sea cliffs to the east.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Park closes at night: 8pm in daylight saving, 6pm otherwise",
+    "Sea cliffs east of the track",
+    "Ticks"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/crackneck-point-lookout/visitor-info",
+        "title": "NPWS: Crackneck Point lookout visitor info: sealed car park at the end of Hilltop Street",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wyrrabalong-national-park/visitor-info",
+        "title": "NPWS: Wyrrabalong National Park visitor info (opening hours)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.399&lng=151.48&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

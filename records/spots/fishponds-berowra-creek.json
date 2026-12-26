@@ -1,0 +1,185 @@
+{
+  "id": "fishponds-berowra-creek",
+  "name": "Fishponds, Berowra Creek",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.6926,
+    "lng": 151.0832,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Rosemead Rd, Hornsby (street)",
+    "lat": -33.7005,
+    "lng": 151.0868,
+    "note": "Same start as the Blue Gum Walk. Street parking; check signs."
+  },
+  "walkInKm": 1.2,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "berowra-valley-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Blue Gum Walk to the Great North Walk, Fishponds side track",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+      "title": "Hornsby Shire Council: Blue Gum Walk (Fishponds 2.4 km return from Rosemead Rd)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NSW NPWS Estate layer: Fishponds is in Berowra Valley National Park",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6926&lng=151.0832&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1 km of Fishponds",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 173,
+    "last90Days": 7,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Fishponds pool and Berowra Creek edges",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone boulders and walls above the creek",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 2.4,
+    "ascentM": null,
+    "surface": "Steep bush track down to the creek, rock steps and flood-prone stepping stones"
+  },
+  "howTo": [
+    "Park on Rosemead Rd, Hornsby, and walk down to the Great North Walk, then take the side track to Fishponds (about 2.4 km return per Hornsby Council).",
+    "Do not cross the stepping stones at night or when the creek is up. Work the near bank only.",
+    "Listen at the pool edge first for frogs, then scan the sandstone boulders above the creek for Broad-tailed Geckos.",
+    "Most records here are day species (Water Dragons, skinks). Treat this as a back-up to the Blue Gum Walk on frog nights."
+  ],
+  "hazards": [
+    "Fishponds has a history of swimming deaths: stay out of the water",
+    "Stepping stones flood; never cross flooded waterways",
+    "Steep, slippery descent",
+    "Limited mobile coverage"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+        "title": "Hornsby Shire Council: Blue Gum Walk (Fishponds 2.4 km return from Rosemead Rd)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://bushwalk.com/j/RGA5XX",
+        "title": "Wild Walks: Hornsby to Mt Kuring-gai via Rosemead Park and Fishponds (stepping stones flood prone, swimming fatalities)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27FISHPONDS+WATERHOLE%27&outFields=*&outSR=4326&f=json",
+        "title": "NSW Spatial Services POI: Fishponds Waterhole position",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NSW NPWS Estate layer: Fishponds is in Berowra Valley National Park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/visitor-info",
+        "title": "NPWS: Berowra Valley NP is always open",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

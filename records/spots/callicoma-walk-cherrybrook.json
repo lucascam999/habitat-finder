@@ -1,0 +1,165 @@
+{
+  "id": "callicoma-walk-cherrybrook",
+  "name": "Berowra Creek and Callicoma Walk (from Westleigh)",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.719,
+    "lng": 151.0585,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Duneba Drive, Westleigh (street, at the bush track opposite Windam Place)",
+    "lat": -33.72063,
+    "lng": 151.06204,
+    "note": "Street parking at the bend where the track enters the bush. Check signs. Residential street: park legally, keep noise and lights down near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "hornsby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Great North Walk and Schofield Firetrail to Berowra Creek",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/HSC01849-Self-Guided-Maps_Callicoma_FA.pdf",
+      "title": "Hornsby Shire Council: Callicoma Walk self-guided map (the walk meets the Great North Walk where Berowra Creek meets Zig Zag Creek; sandstone overhangs; no hours listed)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Hornsby Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the Great North Walk and the creek here are in Berowra Valley NP, which is always open; the first stretch from Duneba Drive is council land zoned for public recreation and conservation (NSW planning zones)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.719&lng=151.0585&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 0.8,
+    "allTime": 68,
+    "last90Days": 8,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Wet gully along Berowra Creek",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone overhangs and ridge",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Berowra Creek crossing and pools",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.0,
+    "ascentM": null,
+    "surface": "Bush track down to Berowra Creek, then a fire trail along the creek and back"
+  },
+  "howTo": [
+    "Park on Duneba Drive, Westleigh, and take the bush track down to the Great North Walk. You are in the bush almost straight away.",
+    "Cross at Berowra Creek and follow the Callicoma Walk (Schofield Firetrail on some maps) along the creek, stopping at the overhangs to scan by headlamp. Look, never touch or lift.",
+    "Stand still at the creek and listen for frogs, then return the same way. Turn back where the map line ends: past there the track climbs to houses.",
+    "Never cross if the creek is up. Do not walk on Total Fire Ban days (Hornsby Council)."
+  ],
+  "hazards": [
+    "Creek crossings and slippery, loose surfaces (Hornsby Council)",
+    "Fallen timber and sloping ground",
+    "Patchy mobile coverage: download the map first"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Callicoma-Walk",
+        "title": "Hornsby Shire Council: Callicoma Walk (start at Francis Greenway Dr and Macquarie Dr, Cherrybrook; 5.1 km, grade 3; creek crossings, slippery surfaces, no Total Fire Ban days)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/HSC01849-Self-Guided-Maps_Callicoma_FA.pdf",
+        "title": "Hornsby Shire Council: Callicoma Walk self-guided map (start points at Francis Greenway/Macquarie Dr and Shepherds/Macquarie Dr at the Lakes of Cherrybrook; Nyrippin Creek crossing, Coachwood Grotto, sandstone overhangs, Berowra Creek confluence; no hours listed)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.trailhiking.com.au/callicoma-loop",
+        "title": "Trail Hiking Australia: Callicoma Loop (start -33.7217, 151.0442 on Shepherds Drive at the Lakes of Cherrybrook)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the Great North Walk and the creek here are in Berowra Valley NP, which is always open; the first stretch from Duneba Drive is council land zoned for public recreation and conservation (NSW planning zones)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.719&lng=151.0585&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

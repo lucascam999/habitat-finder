@@ -1,0 +1,147 @@
+{
+  "id": "centre-trail-terrey-hills",
+  "name": "Centre Trail ridge (Terrey Hills entry, Ku-ring-gai Chase)",
+  "subareaId": "mccarrs-creek-west-head",
+  "location": {
+    "lat": -33.659,
+    "lng": 151.243,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Liberator General San Martin Drive at McCarrs Creek Rd, near the tollbooth",
+    "lat": -33.66575,
+    "lng": 151.23058,
+    "note": "NPWS names this as Centre Trail parking. Outside the West Head gate, so usable all night. Pull right off the road and check signs. Park entry fee may apply ($12 per vehicle per day)."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Centre Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/centre-trail/visitor-info",
+      "title": "NPWS: Centre Trail visitor info (from McCarrs Creek Rd, Terrey Hills; park near the tollbooth at the start of Liberator General San Martin Drive or near its corner with McCarrs Creek Rd; trail starts on the right about 30 m along the drive)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Centre Trail is in Ku-ring-gai Chase NP; both ends meet Liberator General San Martin Drive (NSW Transport Theme), outside the West Head gate",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.659&lng=151.243&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 31,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge heath along the trail",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4,
+    "ascentM": null,
+    "surface": "Wide fire trail along a sandstone ridge (NPWS: 3.5 km one way, easy)"
+  },
+  "howTo": [
+    "Park near the tollbooth at the start of Liberator General San Martin Drive, off McCarrs Creek Rd at Terrey Hills.",
+    "Walk about 30 m along the drive to the trail on the right, keeping well off the road edge.",
+    "Walk the ridge slowly with a headlamp on warm, humid nights. This is the same sandstone heath as the West Head Rd Bandy-bandy stretch, but reachable on foot all night because it is outside the West Head gate. Few people search here, so low record counts mean few observers, not few animals.",
+    "Turn back after about 2 km, or go on to the far end, and return the same way. Look, never touch or lift."
+  ],
+  "hazards": [
+    "Short walk along the edge of Liberator General San Martin Drive to reach the trail: wear a light and step well off the road",
+    "Exposed ridge: no shade or water; mountain bikes use the trail by day",
+    "Park may close in poor weather or high fire danger (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/centre-trail/visitor-info",
+        "title": "NPWS: Centre Trail visitor info (from McCarrs Creek Rd, Terrey Hills; park near the tollbooth at the start of Liberator General San Martin Drive or near its corner with McCarrs Creek Rd; trail starts on the right about 30 m along the drive)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/centre-trail",
+        "title": "NPWS: Centre Trail (ridge trail off McCarrs Creek Rd near Terrey Hills, 3.5 km one way, easy walk, views over Coal and Candle Creek)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Centre Trail is in Ku-ring-gai Chase NP; both ends meet Liberator General San Martin Drive (NSW Transport Theme), outside the West Head gate",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.659&lng=151.243&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

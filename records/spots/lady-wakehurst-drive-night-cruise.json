@@ -1,0 +1,194 @@
+{
+  "id": "lady-wakehurst-drive-night-cruise",
+  "name": "Lady Wakehurst Drive night cruise, Royal National Park",
+  "subareaId": "royal-np-otford",
+  "location": {
+    "lat": -34.2,
+    "lng": 151.011,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Otford Lookout car park, Lady Wakehurst Drive",
+    "lat": -34.21475,
+    "lng": 151.0066,
+    "note": "Roadside car park at the Otford end. Start and finish the drive here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "royal-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Lady Wakehurst Drive",
+    "source": {
+      "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+      "title": "The Illawarra Flame: Lady Wakehurst Drive between McKell Avenue and Otford Lookout, announced maintenance closure",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+      "title": "The Illawarra Flame: Lady Wakehurst Drive between McKell Avenue and Otford Lookout, announced maintenance closure",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.2&lng=151.011&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 86,
+    "last90Days": 8,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Rainforest and wet forest by the Hacking River",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 15.0,
+    "ascentM": 242,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly north from Otford Lookout and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, damp night: most of the road runs through wet forest.",
+    "Stop only where you can pull fully off the road, and stay on the road: the park closes at 8:30pm.",
+    "Let faster cars pass."
+  ],
+  "hazards": [
+    "Narrow winding road with other traffic: never stop on a bend",
+    "Deer and wallabies on the road at night",
+    "Can close at short notice after landslips, storms or for repairs"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+        "title": "The Illawarra Flame: Lady Wakehurst Drive between McKell Avenue and Otford Lookout, announced maintenance closure",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+        "title": "NPWS: Royal National Park, open 7am to 8:30pm, Lady Wakehurst Drive entry at Otford",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+        "title": "NPWS: Royal and Heathcote plan of management, public roads through the park",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.2&lng=151.011&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "The public road between Otford and Waterfall. No gate is mapped on it, and daytime shutdowns for maintenance are announced in advance. The park itself closes at 8:30pm, so stay on the road.",
+    "source": {
+      "url": "https://theillawarraflame.com.au/news/closure-of-lady-wakehurst-drive-at-otford-4",
+      "title": "The Illawarra Flame: announced maintenance closure, McKell Avenue to Otford Lookout",
+      "checked": "2026-12-26"
+    }
+  }
+}

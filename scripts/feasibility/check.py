@@ -15,6 +15,8 @@ on S3, ODbL) and measures what is really under it every 10 m:
 It also measures how far the parking pin is from a road a car can use, whether
 the walk turns around on a busy road, how much of the main walk follows the
 track the spot is named after, and which gates sit on a cruise road.
+houses.py measures how much of each walk runs beside houses, and how far from
+the car the real bush starts.
 
 Results go to data/feasibility.json. tests/unit/feasibility.test.js applies
 the limits and fails when a route or parking pin changed after its last check,
@@ -22,7 +24,7 @@ so a new or edited spot cannot go live unchecked. "reviewed" entries (a reason
 for a measured problem that a source or an aerial photo has settled) are kept
 until the route or parking changes, then dropped so someone looks again.
 """
-import hashlib, json, math, os, sys
+import hashlib, importlib.util, json, math, os, subprocess, sys
 from datetime import date
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
 from shapely import wkb, transform
@@ -32,6 +34,8 @@ from shapely.strtree import STRtree
 RELEASE = '2026-12-16.0'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = os.path.join(ROOT, 'data', 'feasibility.json')
 KX, KY = 111320 * math.cos(math.radians(-33.65)), 110574
 STEP = 10
@@ -154,6 +158,12 @@ def check(m, spot, route):
     if route.get('afterGate'): rec['afterGateBusyM'] = busy_metres(m, route['afterGate']['path'])
     return rec
 
+def beside_houses(routes):
+    spec = importlib.util.spec_from_file_location('houses', os.path.join(HERE, 'houses.py'))  # python3 -I has no script folder on its path
+    houses = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(houses)
+    return houses.measure_all(routes)
+
 def main(ids):
     spots = {s['id']: s for s in load('spots.json')['spots']}
     routes = {r['id']: r for r in load('routes.json')['routes']}
@@ -162,8 +172,10 @@ def main(ids):
     pts = [p for i in todo for o in routes.get(i, {}).get('options', []) for p in o['path']] + [(spots[i]['parking']['lat'], spots[i]['parking']['lng']) for i in todo]
     pad = 0.012
     m = Map(*fetch((min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)))
+    homes = beside_houses([routes[i] for i in todo if i in routes])
     for i in todo:
         rec = check(m, spots[i], routes.get(i, {}))
+        for o in rec['options']: o.update(homes.get(i, {}).get(o['id'], {}))
         was = old.get(i, {})
         if was.get('reviewed'):
             if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]: rec['reviewed'] = was['reviewed']
@@ -173,6 +185,7 @@ def main(ids):
     with open(OUT, 'w') as f:
         f.write('{"schemaVersion":1,"source":"OpenStreetMap contributors, ODbL, via Overture Maps %s","checks":[\n' % RELEASE)
         f.write(',\n'.join(json.dumps(c, separators=(',', ':')) for c in checks) + '\n]}\n')
+    subprocess.run(SYNC, check=True)  # save the records that changed
     print(f'{len(todo)} spots checked. Now run: node --test tests/unit/feasibility.test.js')
 
 if __name__ == '__main__':

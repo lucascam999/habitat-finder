@@ -1,0 +1,218 @@
+{
+  "id": "upper-lake-track-lake-parramatta",
+  "name": "Upper Lake Track, Lake Parramatta",
+  "subareaId": "lake-parramatta",
+  "location": {
+    "lat": -33.786,
+    "lng": 151.0125,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lackey Street at Illawong Drive, North Parramatta",
+    "lat": -33.7935,
+    "lng": 151.0061,
+    "note": "Street parking outside the reserve. The reserve road's car gate locks at 7.30pm in daylight saving (5.30pm otherwise), so never park inside it."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "parramatta-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Upper Lake Track",
+    "source": {
+      "url": "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/bushwalks-of-parramatta/lake-parramatta-walks-and-tracks",
+      "title": "City of Parramatta: Lake Parramatta walks and tracks, Upper Lake Track and 4.2 km Lake Circuit (grade 3); creek crossings impassable after rain",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "City of Parramatta",
+    "publicLand": true,
+    "source": {
+      "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+      "title": "NSW Cadastre: Lake Parramatta Reserve, Crown lot 7023//DP1124101",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.786&lng=151.0125&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 448,
+    "last90Days": 37,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge and ledges",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Hunts Creek gully and lake edge",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.6,
+    "ascentM": 96,
+    "surface": "Bush track with steps and rock"
+  },
+  "howTo": [
+    "Park on Lackey Street, walk up Illawong Drive past the car gate to the dam wall, and take the Upper Lake Track north along the lake.",
+    "Listen for frogs along Hunts Creek and the upper lake, and scan sandstone ledges for geckos on warm nights.",
+    "Turn around where this map line ends and come back the same way.",
+    "The reserve road's car gate locks at 7.30pm in daylight saving and 5.30pm otherwise, which is why you park outside on the street. Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Creek crossings can be impassable during and after rain: turn back if water is over the stepping stones",
+    "Steps and rocky sections: slow going at night",
+    "Deep water at the lake edge: stay on the track",
+    "Illawong Drive is the reserve's access road: walk on the edge and watch for cars leaving before the gate locks"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/bushwalks-of-parramatta/lake-parramatta-walks-and-tracks",
+        "title": "City of Parramatta: Lake Parramatta walks and tracks, Upper Lake Track and 4.2 km Lake Circuit (grade 3); creek crossings impassable after rain",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.cityofparramatta.nsw.gov.au/sites/council/files/2021-07/lake%20parramatta%20master%20map.pdf",
+        "title": "City of Parramatta: Lake Parramatta master map, gate locked 17.30 AEST / 19.30 AEDT, entry from Lackey Street and Illawong Drive",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.7840/151.0130",
+        "title": "OpenStreetMap: tracks from Tallwood Drive, North Rocks, into the reserve and the Upper Lake Track",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+        "title": "NSW Cadastre: Lake Parramatta Reserve, Crown lot 7023//DP1124101",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.786&lng=151.0125&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

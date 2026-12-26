@@ -6,7 +6,7 @@ Usage: python3 -I scripts/areas/second_names.py <shortlist-ranked.json> <reserve
 The government map gives a point, not an outline, so bush and tracks are measured within 200 m of it. That is a guide
 to where to look, not a boundary: the full check still has to settle what is public.
 """
-import importlib.util, json, sys, urllib.parse, urllib.request
+import importlib.util, json, subprocess, sys, urllib.parse, urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -16,6 +16,8 @@ from shapely.geometry import LineString, Point, shape
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+SYNC = ['node', ROOT / 'scripts/records/sync.mjs']
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 K = (92000, 110574)  # metres in a degree near Sydney, close enough for 200 m
 POI = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query'
 ESTATE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0/query'

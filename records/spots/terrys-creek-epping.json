@@ -1,0 +1,159 @@
+{
+  "id": "terrys-creek-epping",
+  "name": "Terrys Creek, Vimiera Rd to Epping Rd (Eastwood)",
+  "subareaId": "lane-cove-middle-chatswood",
+  "location": {
+    "lat": -33.7755,
+    "lng": 151.0937,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Vimiera Rd, Eastwood (street, at the bush track north of Abuklea Rd)",
+    "lat": -33.7784,
+    "lng": 151.09586,
+    "note": "Street parking beside the reserve. Check signs. Residential street: park legally, keep noise and lights down near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "parramatta-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Terrys Creek Track",
+    "source": {
+      "url": "https://www.ryde.nsw.gov.au/files/assets/public/maps/terrys-creek-walking-trail.pdf",
+      "title": "City of Ryde: Terrys Creek walking trail map (Wood St to Epping Rd 1.5 km one way; floodwaters rise very quickly, avoid during or after heavy rain; Wildlife Protection Areas)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "City of Parramatta",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/bushwalks-of-parramatta/terrys-creek-walk-points-of-interest",
+      "title": "City of Parramatta: Terrys Creek Walk points of interest (Vimiera Park Blue Gum High Forest, rainforest, cascade pool polluted; the trail continues past Epping Rd into Lane Cove NP)",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7755&lng=151.0937&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 0.8,
+    "allTime": 80,
+    "last90Days": 6,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Terrys Creek, cascade and pools",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Blue Gum forest and sandstone banks",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.9,
+    "ascentM": null,
+    "surface": "Creekside bush track (City of Ryde track)"
+  },
+  "howTo": [
+    "Park on Vimiera Rd and take the side track down to the Terrys Creek Track, then follow the creek north through the widest part of the bush.",
+    "On warm, humid nights watch the track edge and leaf litter for Golden-crowned Snakes. Look, never pick up.",
+    "Scan the sandstone banks for Broad-tailed Geckos and stop at the pools to listen for frogs.",
+    "Turn back before Epping Rd. Avoid this walk during or after heavy rain: the creek rises very quickly (City of Ryde)."
+  ],
+  "hazards": [
+    "Floodwaters rise very quickly: avoid during or after heavy rain (City of Ryde)",
+    "Polluted water below the cascade: keep hands out",
+    "Slippery rock at creek crossings"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/bushwalks-of-parramatta/terrys-creek-walk-points-of-interest",
+        "title": "City of Parramatta: Terrys Creek Walk points of interest (Vimiera Park Blue Gum High Forest, rainforest, cascade pool polluted; the trail continues past Epping Rd into Lane Cove NP)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.ryde.nsw.gov.au/files/assets/public/maps/terrys-creek-walking-trail.pdf",
+        "title": "City of Ryde: Terrys Creek walking trail map (Wood St to Epping Rd 1.5 km one way; floodwaters rise very quickly, avoid during or after heavy rain; Wildlife Protection Areas)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Terrys Creek between Vimiera Park and Epping Rd is not national park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.7775/151.0905",
+        "title": "OpenStreetMap: Terrys Creek Track from Vimiera Reserve to Epping Rd (City of Parramatta boundary along the creek)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7755&lng=151.0937&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

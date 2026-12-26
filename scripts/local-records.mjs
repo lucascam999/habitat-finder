@@ -13,6 +13,9 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { localUrls, parseLocal, since90 } from '../src/scoring/local.js';
+import { sync } from './records/sync.mjs';
+
+sync();
 
 const OUT = new URL('../data/local-records.json', import.meta.url);
 const args = process.argv.slice(2);
@@ -66,4 +69,5 @@ for (const spot of spots) {
 }
 if (!fresh && !(onlyMissing && out.length === spots.length)) throw new Error('no spot could be read from iNaturalist');
 writeFileSync(OUT, `${JSON.stringify({ schemaVersion: 1, spots: out }, null, 2)}\n`);
+sync(); // save the records that changed
 console.log(`${fresh} of ${spots.length} spots refreshed`);

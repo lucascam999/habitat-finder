@@ -1,0 +1,83 @@
+{
+ "spotId": "darri-track",
+ "options": [
+  {
+   "id": "creek",
+   "label": "Down to Cowan Creek",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Darri Track down through the gully to the Cowan Creek pools and back the same way.",
+   "waypoints": [
+    [
+     151.1501,
+     -33.7193
+    ],
+    [
+     151.1553,
+     -33.708
+    ]
+   ]
+  },
+  {
+   "id": "top",
+   "label": "Halfway down",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "Darri Track about halfway down the gully, then back the same way.",
+   "waypoints": [
+    [
+     151.1501,
+     -33.7193
+    ],
+    [
+     151.15483,
+     -33.712
+    ]
+   ]
+  },
+  {
+   "id": "upstream",
+   "label": "Creek and upstream",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Down to Cowan Creek, then along the creek track toward the Warrimoo Track junction, back the same way.",
+   "waypoints": [
+    [
+     151.1501,
+     -33.7193
+    ],
+    [
+     151.1553,
+     -33.708
+    ],
+    [
+     151.1611,
+     -33.6998
+    ]
+   ]
+  },
+  {
+   "id": "warrimoo-fire-trail",
+   "label": "Warrimoo fire trail",
+   "mode": "walk",
+   "pick": "flat",
+   "nearbySpotId": "warrimoo-track-st-ives-chase",
+   "summary": "A gentler ridge fire trail 2 km away by road, through woodland and rock outcrops.",
+   "waypoints": [
+    [
+     151.1655,
+     -33.7006
+    ],
+    [
+     151.1681,
+     -33.6902
+    ]
+   ],
+   "parking": {
+    "name": "Timbarra Rd, St Ives Chase",
+    "lat": -33.7007,
+    "lng": 151.1658
+   }
+  }
+ ]
+}

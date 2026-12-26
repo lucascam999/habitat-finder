@@ -1,4 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import { sync } from './scripts/records/sync.mjs';
+
+// A server left running from earlier would show old spots otherwise.
+sync();
 
 // CHROME_PATH lets a machine with its own Chromium skip the Playwright download.
 const executablePath = process.env.CHROME_PATH || undefined;
