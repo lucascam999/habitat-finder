@@ -17,6 +17,32 @@ export const CLEAN_WATER_FROGS = new Set(['red-crowned-toadlet', 'giant-burrowin
 /** Frogs shown to breed in brackish water (same evidence as model.js). */
 const SALT_OK = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
 
+/** Creek beside a walk, in metres, below which its fresh share is not judged (judgement call, as the tidal check). */
+export const WATER_M = 100;
+
+/**
+ * Share of the creek beside a spot's main walk that is fresh, from the
+ * mapped creeks within 100 m (DCCEEW Estuaries marks the tidal reaches). Frogs
+ * other than SALT_OK breed only in fresh water, so the time spent beside tidal
+ * water finds them no faster than not searching, the same rule as time beside
+ * houses (26 Dec, after Lucas saw Gibberagong Track, mostly a mangrove creek,
+ * top the frogs). Null when there is too little water to judge.
+ * @returns {(spotId: string) => number|null}
+ */
+export function freshShare(checks = [], routes = []) {
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const share = new Map();
+  for (const c of checks) {
+    const o = c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0];
+    const water = (o?.freshM ?? 0) + (o?.tidalM ?? 0);
+    if (o && water >= WATER_M && o.tidalM > 0) share.set(c.id, o.freshM / water);
+  }
+  return (spotId) => share.get(spotId) ?? null;
+}
+
+/** True for a frog that needs fresh water to breed. */
+export const freshWaterFrog = (speciesId, group) => group === 'frogs' && !SALT_OK.has(speciesId);
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...

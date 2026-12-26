@@ -85,3 +85,18 @@ test('water card: one clean side creek is enough for the clean-water frogs, and 
   assert.equal(waterView({ id: 's', options: [option({ freshM: 0, tidalM: 300, builtPct: null })] }, 'a').kind, 'tidal');
   assert.equal(waterView({ id: 's', options: [option({ freshM: 0, builtPct: null })] }, 'a').kind, 'none');
 });
+
+test('fresh share: frogs are searched only along fresh creek, never tidal (26 Dec)', async () => {
+  const { freshShare, freshWaterFrog } = await import('../../src/spot-habitat.js');
+  // Made-up spots and creeks.
+  const opt = (id, freshM, tidalM) => ({ id, freshM, tidalM });
+  const checks = [{ id: 'mangrove', options: [opt('short', 400, 1600), opt('long', 3000, 1000)] }, { id: 'gully', options: [opt('a', 900, 0)] }, { id: 'dry', options: [opt('a', 20, 30)] }];
+  const routes = [{ id: 'mangrove', options: [{ id: 'short', pick: 'main' }, { id: 'long', pick: 'long' }] }];
+  const share = freshShare(checks, routes);
+  assert.equal(share('mangrove'), 0.2, 'the main walk, not the longest');
+  assert.equal(share('gully'), null, 'no tidal water: nothing to discount');
+  assert.equal(share('dry'), null, 'too little water to judge');
+  assert.ok(freshWaterFrog('perons-tree-frog', 'frogs'));
+  assert.ok(!freshWaterFrog('common-eastern-froglet', 'frogs'), 'breeds in brackish water');
+  assert.ok(!freshWaterFrog('diamond-python', 'snakes'));
+});

@@ -56,3 +56,10 @@ The check works anywhere in NSW (26 Dec 2026). A spot outside its main box gets 
 ## New spots
 
 `python3 -I scripts/spot-habitat/check.py <cacheDir> <spotId>`, then `node --test tests/unit/spot-habitat.test.js`. Fix the data, never the limits. Add published tests to `data/water-tests.json` only after opening the source.
+
+## Frogs beside tidal water (26 Dec 2026)
+
+Lucas saw Gibberagong Track at Bobbin Head top the frogs, though its main 4 km walk follows Cockle Creek below the tide: 2,063 m of tidal creek within 100 m against 435 m of fresh. The zones only flag the mangrove zone as tidal, so the "above the tide" zone counted for the whole walk. Now the time spent beside tidal creek finds fresh-water frogs no faster than not searching, the same rule as time beside houses: their search time is multiplied by the fresh share of the creek beside the main walk (`freshShare()` in `src/spot-habitat.js`, used in `src/scores.js`). Common Eastern Froglet and Green and Golden Bell Frog breed in brackish water and are left alone. Walks with under 100 m of creek, or no tidal creek, are unchanged.
+
+- Result (same forecast, 26 Dec): Gibberagong frogs 91% to 63%, first to 54th of 68 within 20 km of home. 31 spots changed, all beside estuaries: Woods Point Trail 69% to 3%, Narrabeen Lagoon Trail 45% to 0%, Mooney Mooney 78% to 39%, Saltpan Creek 77% to 44%.
+- Limit: ponds and soaks are not on the creek map, so a walk past fresh ponds beside a tidal bay (Bicentennial Park, Lime Kiln Bay) may now read low for frogs (judgement call).
