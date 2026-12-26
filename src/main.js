@@ -54,6 +54,7 @@ import { shareCard, takeJoinLink } from './sharing-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
+import { renderExplore } from './explore.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { averageDay } from './scoring/average-times.js';
@@ -63,7 +64,7 @@ import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, 
 // Before anything reads or writes storage: is this phone new to the app?
 const askWelcome = setUpPhone();
 
-const TABS = ['map', 'tonight', 'plan', 'me', 'intel'];
+const TABS = ['map', 'tonight', 'plan', 'explore', 'me', 'intel'];
 // Views without a tab button, opened from the header.
 const VIEWS = [...TABS, 'spot'];
 
@@ -76,7 +77,7 @@ function el(tag, attrs = {}, ...children) {
 
 // How far the sheet is pulled up for each view.
 // Lucas (21 Dec): the map is its own tab, so every other tab covers it fully.
-const SHEET_STATE = { map: 'peek', tonight: 'full', plan: 'full', me: 'full', intel: 'full', spot: 'site' };
+const SHEET_STATE = { map: 'peek', tonight: 'full', plan: 'full', explore: 'full', me: 'full', intel: 'full', spot: 'site' };
 
 function setSheet(state) {
   const sheet = document.getElementById('sheet');
@@ -104,12 +105,16 @@ function showTab(name) {
   if (name === 'intel') intelApi?.refresh?.();
   if (name === 'me') meApi?.refresh();
   if (name === 'plan') drawPlanner();
+  // A region's address stays only while it is on screen, or behind a spot opened from it.
+  if (!['explore', 'spot'].includes(name) && location.hash.startsWith('#region=')) history.replaceState(null, '', location.pathname + location.search);
   for (const v of VIEWS) {
     const section = document.getElementById(`tab-${v}`);
     if (section) section.hidden = v !== name;
     const btn = document.querySelector(`[data-tab="${v}"]`);
     if (btn) btn.setAttribute('aria-selected', String(v === name));
   }
+  // After the switch: its map and place on the page need the tab on screen.
+  if (name === 'explore') exploreApi?.refresh();
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
@@ -446,15 +451,18 @@ function eveningLine() {
 // Open on Plan, right under the days, so tapping a day shows the crosshair move.
 const fitState = { tonight: { open: false }, plan: { open: true } };
 let commonCounts = null;
-function fitCard(data, tab, { spot, score = null, which, scores, groups, day, when, only = null, kind = null }) {
+/** `part` and `start` follow the page's own filters; the chart's bubbles then change only the chart. */
+function fitCard(data, tab, { spot, score = null, which, scores, part, day, when, only = null, kind = null }) {
   if (!scorer || !spot) return null;
-  const dusk = groups.length === 1 && groups[0] === 'dusk';
+  const f = currentFilter;
+  const start = only ? 'one' : kind ? kind.id : f.targetsOnly ? 'targets' : f.unseen ? 'unseen' : 'close';
   return forecastCard({
-    ids: only ? [only] : chartSpecies(scores, groups).filter((id) => !kind || taxonOf(id) === kind.taxon), wx: scorer.weatherAt(spot, day), place: `${which}, ${spot.name}`, when, hours: windowText(dusk ? 'day' : 'night', score ?? scores[0]),
+    ids: only ? [...new Set([only, ...chartSpecies(scores, ALL_GROUPS)])] : chartSpecies(scores, ALL_GROUPS), wx: scorer.weatherAt(spot, day), place: `${which}, ${spot.name}`, when, part, start, seen: new Set(seenIds()),
+    hours: { day: windowText('day', score ?? scores[0]), night: windowText('night', score ?? scores[0]) },
     speciesById, groupModels: scorer.groupModels, targets: starred, common: (commonCounts ??= recordCounts(data['local-records'])), state: only ? Object.assign(fitState[tab], { focus: only }) : fitState[tab], mark: (id) => targetMark(id, starred)
   });
 }
-const NIGHT_GROUPS = ['snakes', 'geckos', 'frogs'];
+const ALL_GROUPS = ['snakes', 'geckos', 'frogs', DAY_GROUP];
 
 /**
  * Best times, averaged over every spot in the radius that passes the filters
@@ -639,7 +647,7 @@ function drawTonight() {
   const fitPart = first ? (f.speciesId ? targetTime(speciesById.get(f.speciesId)) : focusOf(first.score)?.part ?? first.site.part) : 'night';
   const fit = first ? fitCard(data, 'tonight', {
     spot: first.spot, score: first.score, which: 'the top spot in your list', scores: scoredRows.map((r) => r.score), day: scorer.date, when: fitPart === 'day' ? 'today' : 'tonight', only: f.speciesId || null,
-    groups: fitPart === 'day' ? [DAY_GROUP] : NIGHT_GROUPS, kind: kindOf(f.group)
+    part: fitPart, kind: kindOf(f.group)
   }) : null;
   let times = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
@@ -897,7 +905,7 @@ async function drawPlanner() {
   const fitDay = !chasing ? (top?.part ?? (byDay ? 'day' : 'night')) === 'day' : byDay;
   const fit = fitCard(data, 'plan', {
     spot: top?.row.spot ?? spots[0], score: top?.row.score, which: 'the top spot in the list that day', scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
-    when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, groups: fitDay ? [DAY_GROUP] : NIGHT_GROUPS, kind
+    when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, part: fitDay ? 'day' : 'night', kind
   });
 
   // Best outings this week.
@@ -1715,6 +1723,15 @@ function zoneToast(info) {
   t.replaceChildren(el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), el('b', {}, info.zoneLabel), el('span', {}, info.community));
 }
 
+// Explore (Lucas, 27 Dec 2026): regions worth a trip. #region=<id> opens one.
+let exploreApi = null;
+let keptExplore;
+const REGION_HASH = /^#region=([a-z0-9-]+)$/;
+function openRegionLink() {
+  showTab('explore');
+  exploreApi?.show(location.hash.match(REGION_HASH)[1], { push: false });
+}
+
 const RENDERERS = {
   plan(root, data) {
     root.addEventListener('click', (e) => {
@@ -1837,6 +1854,17 @@ const RENDERERS = {
     drawSummary(currentFilter);
     startPanel(data);
   },
+  explore(root, data) {
+    exploreApi = renderExplore(root, data, {
+      kmTo: (at) => kmBetween(currentFilter.origin || START, at),
+      month: () => Number(localDate().slice(5, 7)) - 1,
+      closures: () => closures,
+      openSpot: (id) => openSpot(id),
+      openSpecies: (id) => { intelApi?.open(id); showTab('intel'); },
+      scroller: document.getElementById('sheet'),
+      place: keptExplore
+    });
+  },
   tonight(root, data) {
     root.addEventListener('click', (e) => {
       const item = e.target.closest('[data-spot-id]');
@@ -1935,10 +1963,13 @@ async function start() {
     const m = location.hash.match(/^#spot=([a-z0-9-]+)$/);
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
+    else if (REGION_HASH.test(location.hash)) openRegionLink();
+    else if (document.body.dataset.view === 'explore' && exploreApi?.isOpen()) exploreApi.close();
   });
   // Lucas: a fresh start opens on the map (21 Dec), a refresh stays where you were (26 Dec).
   const back = lastPlace();
   keptIntel = back.intel;
+  keptExplore = back.explore;
   let first = VIEWS.includes(back.view) && back.view !== 'spot' ? back.view : 'map';
   if (back.view === 'spot' && TABS.includes(back.from)) first = back.from;
   if (typeof back.metric === 'string') [planTime, planMetric] = ['day', 'night'].includes(back.metric) ? [back.metric, 'all'] : [back.time ?? 'all', newKind(back.metric)];
@@ -1946,7 +1977,7 @@ async function start() {
   try { first = sessionStorage.getItem(REOPEN_KEY) || first; sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
-  showTab(back.view ? first : location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : first);
+  showTab(back.view ? first : location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
 
   let routesSchema = null;
@@ -2061,6 +2092,7 @@ async function start() {
     console.warn('[habitat-finder] map failed', err);
   }
   const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
+  if (!back.view && REGION_HASH.test(location.hash)) openRegionLink();
   if (deep) openSpot(deep[1], spotRoutes.get(deep[1])?.options?.some((o) => o.id === back.route) ? back.route : undefined);
   if (back.search && tonightSearch) { tonightSearch.input.value = back.search; tonightSearch.fill(); }
   if (back.view === document.body.dataset.view) restoreScroll(document.getElementById('sheet'), back.scroll);
@@ -2070,7 +2102,7 @@ async function start() {
     return {
       view, from: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || null,
       scroll: document.getElementById('sheet')?.scrollTop || 0, metric: planMetric, time: planTime, day: planDay,
-      search: tonightSearch?.input.value || '', intel: intelApi?.place(),
+      search: tonightSearch?.input.value || '', intel: intelApi?.place(), explore: exploreApi?.place(),
       map: map ? { lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() } : null
     };
   });

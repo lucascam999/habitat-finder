@@ -71,6 +71,10 @@
               "const": true,
               "description": "Breeds in temporary water (rain-filled gullies, seepage lines, flooded ground), so unmapped gullies beside a walk count for it, most after rain (src/spot-habitat.js gullyWorth)."
             },
+            "brackish": {
+              "const": true,
+              "description": "Uses tidal creeks and estuaries as well as fresh water, so tidal water beside a walk counts for its water need (trailWater nearAll and wideAll; src/spot-habitat.js waterShare)."
+            },
             "water": {
               "enum": [
                 "near",

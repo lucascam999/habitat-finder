@@ -1,0 +1,59 @@
+{
+  "$id": "field-tips",
+  "title": "Field tips",
+  "description": "What to do in the field to find more, per kind of animal and per species, plus a few good facts about each species. No handling or rock-flipping advice; threatened species at park or reserve level only.",
+  "file": {
+    "key": "records"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "kind", "tips"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": {
+          "description": "animals: general tips for a kind of animal. species: id is a species id.",
+          "enum": ["animals", "species"]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "lead": {
+          "description": "The one thing to remember.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tips": {
+          "description": "Empty only for species that are not a field target: their page keeps the plain advice.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "text", "basis", "sources"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 },
+              "basis": {
+                "description": "study: a paper measured it. guide: a museum, government or expert guide says it. account: people who found the animal describe it. estimate: we worked it out from the sources.",
+                "enum": ["study", "guide", "account", "estimate"]
+              },
+              "sources": { "$ref": "#/$defs/sources" }
+            }
+          }
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text", "sources"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "sources": { "$ref": "#/$defs/sources" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

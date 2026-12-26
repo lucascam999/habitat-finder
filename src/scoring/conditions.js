@@ -9,6 +9,11 @@ export const RAIN72 = { input: 'rain72', min: 0, max: 40, unit: 'mm', label: 'Ra
 export const RAIN24 = { input: 'rain24', min: 0, max: 20, unit: 'mm', label: 'Rain in the last 24 hours' };
 export const HUMIDITY = { input: 'rhWindow', min: 40, max: 100, unit: '%', label: 'Humidity' };
 export const WIND = { input: 'windMax', min: 0, max: 50, unit: 'km/h', label: 'Wind' };
+/** By day it gets hotter, and some lizards are best past 30 degrees. */
+export const TEMP_DAY = { ...TEMP, max: 40, label: 'Temperature, best hours by day' };
+export const CLOUD = { input: 'cloudWindow', min: 0, max: 100, unit: '%', label: 'Cloud' };
+export const DAY_MAX = { input: 'dayMax', min: 15, max: 40, unit: 'C', label: 'Hottest the day got' };
+export const RAIN_NOW = { input: 'rainDuring', min: 0, max: 5, unit: 'mm', label: 'Rain falling' };
 
 /**
  * The curves that score one species: its own (guild) curves where the
@@ -67,6 +72,33 @@ export function stripAxes(cond) {
   return [TEMP, ...(rains.length ? rains : [RAIN72]), HUMIDITY, WIND];
 }
 
+/** How much of the best a condition can cost: 0 = it makes no difference. */
+export const effect = (cond, axis) => 1 - Math.min(...strip(cond, axis, 41).map(([, v]) => v));
+
+// The chart of ideal weather: temperature across, and up the side whatever else
+// matters most to that kind of animal (Lucas, 27 Dec 2026). Best is always up:
+// `flip` puts the low end at the top. Reasons: docs/research/scoring-model.md,
+// "Ideal weather chart".
+const CALM = { ...WIND, max: 30, flip: true };
+const SUN = { ...CLOUD, flip: true };
+const DRY = { ...RAIN_NOW, max: 2, flip: true }; // most of the drop is over by 2 mm an hour
+const MATTERS = 0.1;
+/** What a kind of animal goes by besides temperature. */
+export const GROUP_AXIS = Object.freeze({ frogs: RAIN72, snakes: DRY, geckos: CALM, dusk: SUN });
+/** One species: its own evidence first, then its kind's. */
+export function speciesAxis(cond, group) {
+  if (group === 'frogs') return RAIN72;
+  if (group === 'dusk') return effect(cond, SUN) >= MATTERS ? SUN : CALM;
+  return [HUMIDITY, DAY_MAX, RAIN72, CALM].find((a) => cond.own(a.input) && effect(cond, a) >= MATTERS) ?? GROUP_AXIS[group] ?? RAIN72;
+}
+/** Several species: frogs decide if there are any, as rain moves them most, else the commonest kind. */
+export function sharedAxis(rows) {
+  const n = {};
+  for (const r of rows) n[r.group] = (n[r.group] ?? 0) + 1;
+  const [group] = n.frogs ? ['frogs'] : Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
+  return GROUP_AXIS[group] ?? RAIN72;
+}
+
 /** One condition on its own: [x, value 0 to 1] samples. Wind is 0 past the gust veto. */
 export function strip(cond, axis, n = 26) {
   const f = cond.factor(axis.input);
@@ -74,7 +106,7 @@ export function strip(cond, axis, n = 26) {
   const vals = xs.map((x) => value(f, x));
   const top = Math.max(...vals) || 1;
   return xs.map((x, i) => {
-    const vetoed = axis === WIND && cond.gustVeto !== null && x > cond.gustVeto;
+    const vetoed = axis.input === WIND.input && cond.gustVeto !== null && x > cond.gustVeto;
     return [x, vetoed ? 0 : vals[i] / top];
   });
 }

@@ -193,3 +193,32 @@ test('land shape: each species gains on the land its sources name, never on land
   assert.equal(at('ridge-walk')('no-land'), 1, 'no sourced land: unknown, left alone');
   assert.equal(at('unmeasured')('rock-gecko'), 1, 'walk not measured: unknown, never zero');
 });
+
+test('tidal water counts only for species shown to use brackish water (27 Dec)', async () => {
+  const { waterShare } = await import('../../src/spot-habitat.js');
+  // Made-up walk beside a tidal creek with little fresh water.
+  const checks = [{ id: 'tidal-walk', options: [{ id: 'a', trailWater: { near: 10, nearAny: 10, wide: 40, wideAny: 40, nearAll: 90, wideAll: 100, gully: 0 } }] }];
+  const need = (id) => ({ 'salt-lizard': 'near', 'fresh-lizard': 'near', 'pond-frog': 'near' })[id] ?? null;
+  const group = (id) => (id === 'pond-frog' ? 'frogs' : 'dusk');
+  const at = waterShare(checks, [], need, group, new Set(), new Set(['salt-lizard']))('tidal-walk');
+  assert.equal(at('salt-lizard'), 0.9);
+  assert.equal(at('fresh-lizard'), 0.25, 'fresh-water species: tidal water never counts');
+  assert.equal(at('pond-frog'), 0.25, 'frogs: tidal water never counts');
+});
+
+test('fire: only tested preferences count; unmapped outside parks stays unknown (27 Dec)', async () => {
+  const { fireShare, FIRE } = await import('../../src/spot-habitat.js');
+  // Made-up walks; the species ids are real only so FIRE_TESTED applies.
+  const checks = [
+    { id: 'just-burnt', options: [{ id: 'a', fire: { parkPct: 90, fires: [], lastSeason: '2024-25', lastPct: 80, lastType: 'planned', seasons10: 1, seasons20: 1, seasons30: 1 } }] },
+    { id: 'mid', options: [{ id: 'a', fire: { parkPct: 90, fires: [], lastSeason: '2014-15', lastPct: 80, lastType: 'wildfire', seasons10: 0, seasons20: 1, seasons30: 1 } }] },
+    { id: 'old', options: [{ id: 'a', fire: { parkPct: 90, fires: [], lastSeason: '1994-95', lastPct: 80, lastType: 'wildfire', seasons10: 0, seasons20: 0, seasons30: 1 } }] },
+    { id: 'town', options: [{ id: 'a', fire: { parkPct: 0, fires: [], seasons10: 0, seasons20: 0, seasons30: 0 } }] }
+  ];
+  const profiles = [{ id: 'copper-tailed-skink', fire: { prefers: 'recent' } }, { id: 'untested', fire: { prefers: 'recent' } }];
+  const at = fireShare(checks, [], profiles, 2026);
+  assert.ok(at('just-burnt')('copper-tailed-skink') > at('old')('copper-tailed-skink'), 'recent fire lifts a species that likes it');
+  assert.ok(at('just-burnt')('copper-tailed-skink') <= FIRE.cap);
+  assert.equal(at('town')('copper-tailed-skink'), 1, 'no fire mapped outside parks: unknown');
+  assert.equal(at('old')('untested'), 1, 'a preference that failed the records test is not scored');
+});

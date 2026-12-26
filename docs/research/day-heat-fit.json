@@ -1,0 +1,391 @@
+{
+  "evenings": 2786,
+  "years": 11,
+  "groups": {
+    "night snakes": {
+      "records": 592,
+      "temperature in 2 C bins": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 3.25,
+          "low": 2.27,
+          "high": 4.67,
+          "leftOutGain": 31.5,
+          "yearsBetter": 8
+        },
+        "any rain falling": {
+          "times": 0.69,
+          "low": 0.52,
+          "high": 0.92,
+          "leftOutGain": 7.4,
+          "yearsBetter": 9
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.36,
+          "low": 0.17,
+          "high": 0.78,
+          "leftOutGain": 8.0,
+          "yearsBetter": 8
+        },
+        "wind at 25 km/h against 5": {
+          "times": 1.32,
+          "low": 0.89,
+          "high": 1.95,
+          "leftOutGain": 2.4,
+          "yearsBetter": 8
+        },
+        "full cloud by day against 60%": {
+          "times": 0.75,
+          "low": 0.59,
+          "high": 0.96,
+          "leftOutGain": -5.7,
+          "yearsBetter": 6
+        }
+      },
+      "smooth temperature": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 2.42,
+          "low": 1.64,
+          "high": 3.57,
+          "leftOutGain": 14.3,
+          "yearsBetter": 7
+        },
+        "any rain falling": {
+          "times": 0.68,
+          "low": 0.51,
+          "high": 0.91,
+          "leftOutGain": 9.4,
+          "yearsBetter": 9
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.35,
+          "low": 0.16,
+          "high": 0.76,
+          "leftOutGain": 8.0,
+          "yearsBetter": 9
+        },
+        "wind at 25 km/h against 5": {
+          "times": 1.19,
+          "low": 0.8,
+          "high": 1.75,
+          "leftOutGain": -1.2,
+          "yearsBetter": 8
+        },
+        "full cloud by day against 60%": {
+          "times": 0.77,
+          "low": 0.6,
+          "high": 0.98,
+          "leftOutGain": -9.6,
+          "yearsBetter": 5
+        }
+      }
+    },
+    "Diamond Python": {
+      "records": 142,
+      "temperature in 2 C bins": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 4.74,
+          "low": 2.36,
+          "high": 9.52,
+          "leftOutGain": 16.2,
+          "yearsBetter": 8
+        },
+        "any rain falling": {
+          "times": 1.09,
+          "low": 0.66,
+          "high": 1.8,
+          "leftOutGain": -4.6,
+          "yearsBetter": 2
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.57,
+          "low": 0.15,
+          "high": 2.15,
+          "leftOutGain": -0.6,
+          "yearsBetter": 9
+        },
+        "wind at 25 km/h against 5": {
+          "times": 2.18,
+          "low": 1.02,
+          "high": 4.65,
+          "leftOutGain": 5.7,
+          "yearsBetter": 8
+        },
+        "full cloud by day against 60%": {
+          "times": 0.64,
+          "low": 0.38,
+          "high": 1.08,
+          "leftOutGain": -2.6,
+          "yearsBetter": 7
+        }
+      },
+      "smooth temperature": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 3.63,
+          "low": 1.73,
+          "high": 7.64,
+          "leftOutGain": 9.8,
+          "yearsBetter": 7
+        },
+        "any rain falling": {
+          "times": 1.08,
+          "low": 0.66,
+          "high": 1.78,
+          "leftOutGain": -4.2,
+          "yearsBetter": 1
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.57,
+          "low": 0.15,
+          "high": 2.19,
+          "leftOutGain": -0.6,
+          "yearsBetter": 10
+        },
+        "wind at 25 km/h against 5": {
+          "times": 1.99,
+          "low": 0.93,
+          "high": 4.28,
+          "leftOutGain": 4.1,
+          "yearsBetter": 7
+        },
+        "full cloud by day against 60%": {
+          "times": 0.67,
+          "low": 0.4,
+          "high": 1.13,
+          "leftOutGain": -3.0,
+          "yearsBetter": 6
+        }
+      }
+    },
+    "night snakes except Diamond Python": {
+      "records": 450,
+      "temperature in 2 C bins": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 2.86,
+          "low": 1.88,
+          "high": 4.35,
+          "leftOutGain": 17.1,
+          "yearsBetter": 7
+        },
+        "any rain falling": {
+          "times": 0.58,
+          "low": 0.41,
+          "high": 0.83,
+          "leftOutGain": 12.0,
+          "yearsBetter": 10
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.31,
+          "low": 0.13,
+          "high": 0.78,
+          "leftOutGain": 6.1,
+          "yearsBetter": 7
+        },
+        "wind at 25 km/h against 5": {
+          "times": 1.12,
+          "low": 0.71,
+          "high": 1.75,
+          "leftOutGain": -1.8,
+          "yearsBetter": 6
+        },
+        "full cloud by day against 60%": {
+          "times": 0.78,
+          "low": 0.59,
+          "high": 1.04,
+          "leftOutGain": -4.3,
+          "yearsBetter": 6
+        }
+      },
+      "smooth temperature": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 2.06,
+          "low": 1.31,
+          "high": 3.25,
+          "leftOutGain": 5.7,
+          "yearsBetter": 6
+        },
+        "any rain falling": {
+          "times": 0.57,
+          "low": 0.4,
+          "high": 0.81,
+          "leftOutGain": 13.4,
+          "yearsBetter": 10
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.3,
+          "low": 0.12,
+          "high": 0.76,
+          "leftOutGain": 6.0,
+          "yearsBetter": 7
+        },
+        "wind at 25 km/h against 5": {
+          "times": 0.99,
+          "low": 0.63,
+          "high": 1.56,
+          "leftOutGain": -4.6,
+          "yearsBetter": 0
+        },
+        "full cloud by day against 60%": {
+          "times": 0.79,
+          "low": 0.6,
+          "high": 1.05,
+          "leftOutGain": -7.2,
+          "yearsBetter": 4
+        }
+      }
+    },
+    "night snakes with no curves of their own": {
+      "records": 165,
+      "temperature in 2 C bins": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 2.03,
+          "low": 1.04,
+          "high": 3.96,
+          "leftOutGain": 1.8,
+          "yearsBetter": 7
+        },
+        "any rain falling": {
+          "times": 0.67,
+          "low": 0.38,
+          "high": 1.16,
+          "leftOutGain": 1.3,
+          "yearsBetter": 6
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.39,
+          "low": 0.1,
+          "high": 1.53,
+          "leftOutGain": -1.5,
+          "yearsBetter": 8
+        },
+        "wind at 25 km/h against 5": {
+          "times": 1.14,
+          "low": 0.55,
+          "high": 2.35,
+          "leftOutGain": 0.1,
+          "yearsBetter": 8
+        },
+        "full cloud by day against 60%": {
+          "times": 0.7,
+          "low": 0.44,
+          "high": 1.12,
+          "leftOutGain": 0.8,
+          "yearsBetter": 7
+        }
+      },
+      "smooth temperature": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 1.6,
+          "low": 0.78,
+          "high": 3.29,
+          "leftOutGain": 0.0,
+          "yearsBetter": 6
+        },
+        "any rain falling": {
+          "times": 0.66,
+          "low": 0.38,
+          "high": 1.14,
+          "leftOutGain": 1.4,
+          "yearsBetter": 6
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.38,
+          "low": 0.1,
+          "high": 1.52,
+          "leftOutGain": -1.9,
+          "yearsBetter": 8
+        },
+        "wind at 25 km/h against 5": {
+          "times": 1.07,
+          "low": 0.51,
+          "high": 2.21,
+          "leftOutGain": -0.4,
+          "yearsBetter": 5
+        },
+        "full cloud by day against 60%": {
+          "times": 0.72,
+          "low": 0.45,
+          "high": 1.16,
+          "leftOutGain": 0.1,
+          "yearsBetter": 6
+        }
+      }
+    },
+    "geckos": {
+      "records": 971,
+      "temperature in 2 C bins": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 1.37,
+          "low": 1.01,
+          "high": 1.86,
+          "leftOutGain": 0.9,
+          "yearsBetter": 6
+        },
+        "any rain falling": {
+          "times": 1.0,
+          "low": 0.82,
+          "high": 1.22,
+          "leftOutGain": -3.2,
+          "yearsBetter": 0
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.77,
+          "low": 0.48,
+          "high": 1.22,
+          "leftOutGain": -4.9,
+          "yearsBetter": 4
+        },
+        "wind at 25 km/h against 5": {
+          "times": 0.81,
+          "low": 0.59,
+          "high": 1.1,
+          "leftOutGain": -0.6,
+          "yearsBetter": 5
+        },
+        "full cloud by day against 60%": {
+          "times": 0.89,
+          "low": 0.74,
+          "high": 1.07,
+          "leftOutGain": 0.6,
+          "yearsBetter": 8
+        }
+      },
+      "smooth temperature": {
+        "dayMax, per 10 C past 24 C": {
+          "times": 1.13,
+          "low": 0.81,
+          "high": 1.56,
+          "leftOutGain": -3.8,
+          "yearsBetter": 6
+        },
+        "any rain falling": {
+          "times": 0.99,
+          "low": 0.82,
+          "high": 1.21,
+          "leftOutGain": -3.4,
+          "yearsBetter": 3
+        },
+        "rain of 3 mm an hour or more": {
+          "times": 0.77,
+          "low": 0.48,
+          "high": 1.23,
+          "leftOutGain": -5.4,
+          "yearsBetter": 5
+        },
+        "wind at 25 km/h against 5": {
+          "times": 0.76,
+          "low": 0.56,
+          "high": 1.05,
+          "leftOutGain": -0.5,
+          "yearsBetter": 5
+        },
+        "full cloud by day against 60%": {
+          "times": 0.91,
+          "low": 0.75,
+          "high": 1.09,
+          "leftOutGain": -0.5,
+          "yearsBetter": 7
+        }
+      }
+    }
+  }
+}

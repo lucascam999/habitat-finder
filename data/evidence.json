@@ -2730,6 +2730,102 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "inat-sydney-day-heat-fit",
+      "citation": "Herp Finder analysis (scripts/fit-day-heat.py): 2,786 Sydney evenings 2016 to 2026 with iNaturalist night records (592 night snake records, 142 of them Diamond Pythons, and 971 gecko records, timed 7pm to midnight), matched to Open-Meteo historical weather. Binomial model of each group's share of the evening's records, with season, a year trend and evening temperature held constant, each year scored by a fit that never saw it. Results in docs/research/day-heat-fit.json.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Diamond Python: at the same evening temperature, records rose 3.6 times (95% interval 1.7 to 7.6) for each 10 C the day's maximum passed 24 C, and 7 of 11 left-out years were predicted better. The other night snakes with no curves of their own rose 1.6 times (0.78 to 3.3) with no gain on left-out years, so the day's heat is not used for them.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp",
+            "basking"
+          ]
+        },
+        {
+          "text": "Night snakes other than Diamond Python: evenings with rain falling had 0.57 times the records (95% interval 0.40 to 0.81) of equally warm dry ones, and 10 of 11 left-out years were predicted better. Diamond Python showed no such drop (1.08, 0.66 to 1.78).",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Geckos: the day's maximum, cloud, rain and wind did not improve predictions for left-out years once evening temperature was known. Windier evenings leaned towards fewer geckos (0.76 times at 25 km/h, 95% interval 0.56 to 1.05).",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "wind"
+          ]
+        },
+        {
+          "text": "Species by species (27 Dec, Poisson with evening temperature held constant, left-out years): Diamond Python 4.6 times per 10 C past 24 C (1.8 to 11.8, 143 records, 7 of 11 years better). The other night snakes together 1.7 times (0.92 to 3.1, 449 records), with no left-out gain; no single other species clear.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "temp"
+          ]
+        },
+        {
+          "text": "Rain falling, by species (27 Dec): Diamond Python records did not drop while rain fell (1.08 times, 0.66 to 1.78); the other night snakes fell to 0.57 times (0.40 to 0.81), better in 10 of 11 left-out years.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "Records reflect people as well as animals: more people may go looking after a hot day. One weather point for all of Sydney.",
+      "sources": [
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&end_date=2026-12-20&hourly=temperature_2m,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&timezone=GMT&wind_speed_unit=kmh",
+          "title": "Open-Meteo historical weather API (query used)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://api.inaturalist.org/v1/observations/histogram?nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&verifiable=true&date_field=observed&interval=hour&d1=2016-01-01",
+          "title": "iNaturalist API: Sydney records by hour",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "chukwuka-2023-gecko-emergence",
+      "citation": "Chukwuka, C.O., Monks, J.M. & Cree, A. (2023). Conservation Physiology 11: coac082. Trail cameras on the nocturnal gecko Woodworthia, New Zealand.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "New Zealand",
+      "findings": [
+        {
+          "text": "Night emergence rose with air temperature and fell as wind rose from 0 to 5 m/s (0 to 18 km/h). Rain and dryness of the air did not predict it.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "wind"
+          ]
+        }
+      ],
+      "caveats": "A cool climate gecko from another country: use for direction, not size.",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9868685/",
+          "title": "Conservation Physiology 11: coac082",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

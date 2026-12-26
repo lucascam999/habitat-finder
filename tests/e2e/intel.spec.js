@@ -83,6 +83,26 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
 });
 
+test('field tips: general ones per kind of animal, then steps and facts on a species page', async ({ page }) => {
+  await openIntel(page);
+  const card = page.locator('.ft-card');
+  await expect(card.locator('.ft-tips')).toBeHidden();
+  await card.locator('summary').click();
+  await card.getByRole('button', { name: 'Snakes' }).click();
+  await expect(card.getByRole('button', { name: 'Snakes' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await card.locator('.ft-tips li').count()).toBeGreaterThan(3);
+  await expect(card.locator('.ft-tips li').first().locator('a').first()).toHaveAttribute('href', /^https?:/);
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
+  await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
+  const how = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'How to find it' }) });
+  expect(await how.locator('.ft-tips li').count()).toBeGreaterThan(2);
+  await expect(page.getByRole('heading', { name: 'Good to know' })).toBeVisible();
+  // Back on the list the card is as it was left.
+  await page.getByRole('button', { name: 'Back to all species' }).click();
+  await expect(card.getByRole('button', { name: 'Snakes' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('.ft-tips')).toBeVisible();
+});
+
 test('a species link opens straight to its overview', async ({ page }) => {
   await openIntel(page, '#species=broad-tailed-gecko');
   await expect(page.locator('#tab-intel h2')).toHaveText('Broad-tailed Gecko');

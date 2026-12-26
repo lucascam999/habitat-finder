@@ -77,10 +77,11 @@
               },
               "trailWater": {
                 "type": "object",
-                "description": "Water you can search from the trail itself, sampled every 10 m (scripts/spot-habitat/trailwater.py): near and wide weigh each sample by distance to fresh water (full to 15 m, none past 50 m; full to 100 m, none past 300 m) and by its size (small streams, soaks, ponds and swamps 1, named creeks 0.7, rivers 0.3); nearAny and wideAny count any size in full; gully is the share of the walk beside an unmapped gully or dip from the 5 m ground model, likely wet after rain. Judgement calls.",
+                "description": "Water you can search from the trail itself, sampled every 10 m (scripts/spot-habitat/trailwater.py): near and wide weigh each sample by distance to fresh water (full to 15 m, none past 50 m; full to 100 m, none past 300 m) and by its size (small streams, soaks, ponds and swamps 1, named creeks 0.7, rivers 0.3); nearAny and wideAny count any size in full; nearAll and wideAll also count tidal creeks and estuary water, for species shown to use brackish water; gully is the share of the walk beside an unmapped gully or dip from the 5 m ground model, likely wet after rain. Judgement calls.",
                 "additionalProperties": false,
                 "required": ["near", "nearAny", "wide", "wideAny"],
                 "properties": {
+                  "nearAll": { "$ref": "#/$defs/pct" }, "wideAll": { "$ref": "#/$defs/pct" },
                   "near": { "$ref": "#/$defs/pct" }, "nearAny": { "$ref": "#/$defs/pct" },
                   "wide": { "$ref": "#/$defs/pct" }, "wideAny": { "$ref": "#/$defs/pct" },
                   "gully": { "$ref": "#/$defs/pct" }
