@@ -1,0 +1,136 @@
+{
+  "id": "bargo-river-path-tahmoor",
+  "name": "Bargo River bush path, Tahmoor",
+  "subareaId": "bargo-river-tahmoor",
+  "location": {
+    "lat": -34.249,
+    "lng": 150.61,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Charlies Point Road car park, Tahmoor",
+    "lat": -34.25067,
+    "lng": 150.60644,
+    "note": "Dirt parking area beside the river, just past Rockford Bridge."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "crown-bush-bargo-river-tahmoor",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bush path above the Bargo River",
+    "source": {
+      "url": "https://bushwalkingblog.com.au/mermaid-pools-tahmoor-nsw",
+      "title": "Bushwalking Blog: car park on Charlies Point Road and track under Rockford Bridge",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW Crown Lands",
+    "publicLand": true,
+    "source": {
+      "url": "https://bushwalkingblog.com.au/mermaid-pools-tahmoor-nsw",
+      "title": "Bushwalking Blog: car park on Charlies Point Road and track under Rockford Bridge",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.249&lng=150.61&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 30,
+    "last90Days": 5,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry sandstone ridge",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.7,
+    "ascentM": 50,
+    "surface": "Rough bush path, then a dirt fire trail"
+  },
+  "howTo": [
+    "Walk under the bridge from the car park and take the upper path, away from the river.",
+    "Turn right on the side path that climbs to the Sugar Loaf Trail. Do not carry on to the gorge and pools at night.",
+    "Scan rock faces, logs and the trail edge.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Cliffs and a deadly pool further down the gorge: turn off where the map line does",
+    "River rises fast after rain",
+    "Rough, rocky path near the bridge"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://bushwalkingblog.com.au/mermaid-pools-tahmoor-nsw",
+        "title": "Bushwalking Blog: car park on Charlies Point Road and track under Rockford Bridge",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://sydneyuncovered.com/mermaid-pools-tahmoor-gorge/",
+        "title": "Sydney Uncovered: upper and lower paths from the bridge, Crown land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.249&lng=150.61&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
