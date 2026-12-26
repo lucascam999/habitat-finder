@@ -91,11 +91,15 @@ export function planDays(rows, dates, metric, siteFor) {
   });
 }
 
-/** The best `n` nights, one spot each, best first. */
+/**
+ * The best `n` days by their own rating (scoring/day-rating.js), each with the
+ * best spot for the outing the rating is for.
+ */
 export function bestOutings(days, n = 3) {
   return days
-    .filter((d) => d.best)
-    .sort((a, b) => b.best.value - a.best.value)
+    .filter((d) => d.best && d.rating)
+    .map((d) => ({ ...d, best: d.ranked.find((x) => !x.part || x.part === d.rating.part) ?? d.best }))
+    .sort((a, b) => b.rating.ten - a.rating.ten || b.best.value - a.best.value)
     .slice(0, n);
 }
 

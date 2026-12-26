@@ -453,6 +453,15 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   await expect(page.locator('#tab-plan .plan-day').first()).toContainText('Today');
   await page.locator('#tab-plan .plan-day').nth(3).click();
   await expect(page.locator('#tab-plan .plan-day').nth(3)).toHaveClass(/on/);
+  // One rating per day (26 Dec): the better of day and night, and Today's own verdict agrees with Plan's.
+  const lines = page.locator('#tab-plan [data-rate]');
+  await expect(lines).toHaveCount(2);
+  const tens = (await lines.locator('b').allTextContents()).map(parseFloat);
+  await expect(page.locator('#tab-plan .plan-day').nth(3).locator('.sc')).toHaveText(Math.max(...tens).toFixed(1));
+  await page.locator('#tab-plan .plan-day').first().click();
+  const words = (await lines.locator('b').allTextContents()).map((s) => s.replace(/^[\d.]+ /, ''));
+  expect((await page.locator('#tab-tonight .nv-top b').allTextContents())).toEqual(words);
+  await page.locator('#tab-plan .plan-day').nth(3).click();
   await page.locator('#tab-plan [data-metric="snakes"]').click();
   await expect(page.locator('#tab-plan [data-metric="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();

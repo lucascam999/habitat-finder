@@ -1,5 +1,5 @@
 import { withWalkStops } from './cruise-stops.js';
-import { goFor, siteGo, nightGo, dayGo, GO_LEVELS } from './scoring/go.js';
+import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
@@ -24,6 +24,7 @@ import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './ta
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
+import { betterRating, dayRating, unsafeShare } from './scoring/day-rating.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
@@ -216,16 +217,29 @@ function warningsLine() {
     storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}. `) : '',
     el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
+/**
+ * How good a day or night is near the start point (scoring/day-rating.js).
+ * Today and Plan both use this, so they always agree. scoreOf gives a spot's
+ * score on the date; chase is { group } or { speciesId }, or empty for all.
+ */
+function ratingFor(spots, scoreOf, part, chase = {}) {
+  const origin = currentFilter.origin || START;
+  const fits = (s) => (chase.speciesId ? hasTarget(s, chase.speciesId) : matchesTime(s, part)) && !(part === 'night' && s.openHoursOnly);
+  return dayRating(spots.filter((s) => !isClosed(s.id) && fits(s)).map((s) => ({ km: kmBetween(origin, s.location), score: scoreOf(s) })).filter((r) => r.score), { part, ...chase });
+}
 /** The day and the night by themselves, before any spot: overall and per night group. */
-function nightVerdict() {
+function nightVerdict(data) {
   const parts = partsNow();
-  const verdicts = parts.map((p) => (p === 'day' ? dayGo() : nightGo()));
-  const all = verdicts.reduce((a, b) => ((b.pct ?? -1) > (a.pct ?? -1) ? b : a));
+  const rate = (part, chase) => ratingFor(data.spots, (s) => scorer.rows.get(s.id)?.score, part, chase);
+  const none = { go: { level: 'na', word: 'No forecast', why: 'No forecast yet' } };
+  const verdicts = parts.map((p) => rate(p) ?? none);
+  const all = betterRating(verdicts.filter((v) => v !== none)) ?? none;
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
-  const part = (g) => { const v = nightGo(g); return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, SHORT[g]), el('b', {}, v.word)); };
-  return el('div', { class: `night-verdict go-${all.level}`, 'data-night-verdict': String(all.level) },
-    ...parts.map((p, i) => el('div', { class: `nv-top go-${verdicts[i].level}`, 'data-part': p }, el('span', {}, titles[p]), el('b', {}, verdicts[i].word))),
-    el('div', { class: 'meta' }, parts.length > 1 ? `${verdicts.map((v) => v.why).join('. ')}.` : `${all.why}, for the animals at these spots.`),
+  const part = (g) => { const v = (rate('night', { group: g }) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, SHORT[g]), el('b', {}, v.word)); };
+  const why = verdicts.map((v) => [v.go.why, unsafeShare(v)].filter(Boolean).join(', '));
+  return el('div', { class: `night-verdict go-${all.go.level}`, 'data-night-verdict': String(all.go.level) },
+    ...parts.map((p, i) => el('div', { class: `nv-top go-${verdicts[i].go.level}`, 'data-part': p }, el('span', {}, titles[p]), el('b', {}, verdicts[i].go.word))),
+    el('div', { class: 'meta' }, parts.length > 1 ? `${why.join('. ')}.` : `${why[0]}, for the animals near you.`),
     ...(parts.includes('night') ? [el('div', { class: 'nv-groups' }, ...['snakes', 'geckos', 'frogs'].map(part))] : []));
 }
 /** Colour scale on Today and Plan. Lucas likes it (26 Dec 2026): keep it. */
@@ -515,7 +529,7 @@ function drawTonight() {
     el('h2', {}, 'Today'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
     ...(scored ? [] : [el('div', { class: 'meta' }, note)]),
-    ...(scored ? [nightVerdict(), ...(times ? [times] : []), goLegend()] : []),
+    ...(scored ? [nightVerdict(data), ...(times ? [times] : []), goLegend()] : []),
     ...(fit ? [fit] : []),
     t.wrap,
     toolFold('tonight', 'Filter and sort', [tonightSavedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site', currentFilter.time !== DEFAULT_FILTER.time].filter(Boolean).length,
@@ -658,7 +672,14 @@ async function drawPlanner() {
   /** The outing a listed value is for, named while day and night are compared. */
   const tag = (x) => (planMetric === 'all' ? ` ${x.part}` : '');
   const hoursOf = (x) => windowText(x?.part ?? (byDay ? 'day' : 'night'), x?.row.score);
-  const days = planDays(rows, dates, planMetric, siteFor);
+  // Each day's own rating near the start, apart from its best spots.
+  const isTime = PLAN_TIMES.includes(planMetric);
+  const chase = isTime ? {} : PLAN_CHIPS.some(([id]) => id === planMetric) ? { group: planMetric } : { speciesId: planMetric };
+  const days = planDays(rows, dates, planMetric, siteFor).map((d) => {
+    const parts = planMetric === 'all' ? scorer.partsNow('all', d.date) : [byDay ? 'day' : 'night'];
+    const ratings = parts.map((part) => ratingFor(spots, (s) => scorer.weekRows.get(`${s.id}|${d.date}`)?.score, part, chase)).filter(Boolean);
+    return { ...d, ratings, rating: betterRating(ratings) };
+  });
   if (!planDay || !dates.includes(planDay)) planDay = bestOutings(days, 1)[0]?.date || dates[0];
   const species = new Map(data.species.map((x) => [x.id, x]));
   const nameOf = (id) => species.get(id)?.commonName || id;
@@ -681,11 +702,11 @@ async function drawPlanner() {
   for (const d of days) {
     const w = wxOn(d.date);
     const lab = dayLabel(d.date, scorer.date);
-    const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}${!d.best ? ' lo' : ''}`, 'data-date': d.date, role: 'listitem' },
+    const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}${!d.rating?.safe ? ' lo' : ''}`, 'data-date': d.date, role: 'listitem' },
       el('b', {}, lab.day), el('span', {}, lab.num),
       el('span', { class: 't' }, w?.tempWindow != null ? `${Math.round(w.tempWindow)}\u00b0` : ''),
-      el('span', { class: 'r' }, d.vetoes.length && !d.best ? vetoWord(d.vetoes[0]) : !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
-      el('span', { class: `sc${d.best?.go ? ` go-${d.best.go.level}` : ' go-0'}` }, d.best ? d.best.label : zero));
+      el('span', { class: 'r' }, d.rating?.vetoes.length && !d.rating.safe ? vetoWord(d.rating.vetoes[0]) : !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
+      el('span', { class: `sc go-${d.rating?.go.level ?? 'na'}` }, d.rating ? d.rating.ten.toFixed(1) : ''));
     b.addEventListener('click', () => { planDay = d.date; drawPlanner(); });
     strip.append(b);
   }
@@ -709,6 +730,8 @@ async function drawPlanner() {
   }
   const dayCard = el('div', { class: 'card plan-daycard' },
     el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`), el('span', { class: 'meta' }, weatherLine(wxOn(planDay)))),
+    ...(day.ratings.length ? [el('div', { class: 'plan-rate' }, ...day.ratings.map((r) => el('div', { 'data-rate': r.part },
+      `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, `${r.ten.toFixed(1)} ${r.go.word}`), unsafeShare(r) ? `, ${unsafeShare(r)}` : '')))] : []),
     ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : planMetric === 'all' ? 'this day or night' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
     el('div', { class: 'label' }, planMetric === 'all' ? 'Best spots, day or night' : `Best spots, ${hoursOf(shown[0])}`),
     shown.length ? list : el('div', { class: 'meta' }, 'No chance at these spots then.'));
@@ -729,8 +752,8 @@ async function drawPlanner() {
     const lab = dayLabel(d.date, scorer.date);
     const top = v.allSpecies.filter((x) => x.chance >= 0.05).slice(0, 3);
     outs.append(el('div', { class: `plan-out${planMetric === 'snakes' || (r.score.groups.snakes?.today ?? 0) >= 0.15 ? ' s' : ''}`, 'data-spot-id': r.spot.id },
-      el('div', {}, el('b', { class: d.best.go ? `go-${d.best.go.level}` : '' }, d.best.label), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
-      el('div', { class: 'name' }, ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
+      el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.ten.toFixed(1)), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
+      el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
       el('div', { class: 'meta' }, `${weatherLine((d.best.part === 'day' || byDay ? scorer.dayWeatherByDate : scorer.weatherByDate).get(d.date))}. ${v.headline}: ${v.finds}.`),
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, `${x.name} ${x.pct}%`)))));
   }
