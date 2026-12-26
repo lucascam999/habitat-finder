@@ -6314,63 +6314,991 @@
    "noBestHabitat": true
   },
   {
-   "spotId": "glenbrook-lagoon-loop",
+   "spotId": "buurree-walking-trail-wattle-flat",
    "options": [
     {
      "id": "track",
-     "label": "Glenbrook Lagoon Circuit",
+     "label": "Buurree Walking Trail",
      "mode": "walk",
      "pick": "main",
-     "summary": "Loop around the lagoon from the end of Lagoon Drive.",
+     "summary": "North from the car park through box gum woodland and past the small dam, back the same way.",
      "waypoints": [
       [
-       150.61495,
-       -33.75512
+       149.685504,
+       -33.138983
       ],
       [
-       150.61574,
-       -33.75495
+       149.685633,
+       -33.13862
       ],
       [
-       150.6166,
-       -33.75544
+       149.684919,
+       -33.138293
       ],
       [
-       150.61879,
-       -33.75675
+       149.684172,
+       -33.137417
       ],
       [
-       150.61813,
-       -33.75822
+       149.683966,
+       -33.13521
       ],
       [
-       150.61679,
-       -33.75866
+       149.684002,
+       -33.131725
       ],
       [
-       150.61579,
-       -33.75903
-      ],
-      [
-       150.61507,
-       -33.75895
-      ],
-      [
-       150.61495,
-       -33.7571
-      ],
-      [
-       150.61476,
-       -33.75575
-      ],
-      [
-       150.61495,
-       -33.75512
+       149.682483,
+       -33.12596
       ]
      ],
-     "return": "loop",
+     "return": "same-way",
      "source": "osm",
-     "allowOffBushland": "The first 130 m is road reserve (cadastre: no lot) between Lagoon Drive and the lagoon reserve, on the published circuit."
+     "allowOffBushland": "The car park and first metres sit in the Thompson Street road reserve. The rest is Crown lot 7017 DP1060345, zoned C2, the public Wattle Flat Heritage Lands, whose edge the bushland layer trims."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "belmont-lagoon-trail",
+   "options": [
+    {
+     "id": "track",
+     "label": "Belmont Lagoon trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Over the creek footbridge and along the south side of the lagoon to the sand hills, back the same way.",
+     "waypoints": [
+      [
+       151.658305,
+       -33.04892
+      ],
+      [
+       151.65965,
+       -33.046965
+      ],
+      [
+       151.659584,
+       -33.046484
+      ],
+      [
+       151.662452,
+       -33.046955
+      ],
+      [
+       151.665435,
+       -33.047399
+      ],
+      [
+       151.667259,
+       -33.047386
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The first 250 m runs beside a public playing field (lot 4 DP556338, zoned RE1) to the public footbridge on the shared track."
+    }
+   ],
+   "noBestHabitat": true,
+   "noRockStops": "Flat lagoon edge: no rock here."
+  },
+  {
+   "spotId": "galah-mountain-road-wollemi",
+   "options": [
+    {
+     "id": "track",
+     "label": "Galah Mountain Road",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the quiet ridge road into the plateau forest, back the same way.",
+     "waypoints": [
+      [
+       150.244283,
+       -33.315874
+      ],
+      [
+       150.245032,
+       -33.314571
+      ],
+      [
+       150.247567,
+       -33.313464
+      ],
+      [
+       150.249517,
+       -33.31267
+      ],
+      [
+       150.250442,
+       -33.310765
+      ],
+      [
+       150.252083,
+       -33.309088
+      ],
+      [
+       150.253304,
+       -33.308124
+      ],
+      [
+       150.255192,
+       -33.306241
+      ],
+      [
+       150.256662,
+       -33.304717
+      ],
+      [
+       150.258196,
+       -33.303273
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "portland-rest-area-trail-ben-bullen",
+   "options": [
+    {
+     "id": "track",
+     "label": "Forest trail off the rest area",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the rest area across the powerline clearing and up into dry range forest, back the same way.",
+     "waypoints": [
+      [
+       150.03615,
+       -33.341063
+      ],
+      [
+       150.037987,
+       -33.340334
+      ],
+      [
+       150.04053,
+       -33.341222
+      ],
+      [
+       150.042247,
+       -33.340944
+      ],
+      [
+       150.043373,
+       -33.338963
+      ],
+      [
+       150.04451,
+       -33.337274
+      ],
+      [
+       150.045878,
+       -33.335929
+      ],
+      [
+       150.047954,
+       -33.334558
+      ],
+      [
+       150.049086,
+       -33.333594
+      ],
+      [
+       150.051221,
+       -33.335089
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "dolomite-road-cruise-dungeree",
+   "options": [
+    {
+     "id": "track",
+     "label": "Dolomite Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Short, slow drive through dry forest, turning back before the farms.",
+     "waypoints": [
+      [
+       149.868158,
+       -32.753867
+      ],
+      [
+       149.870942,
+       -32.744065
+      ],
+      [
+       149.877926,
+       -32.736051
+      ],
+      [
+       149.881086,
+       -32.733732
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "commission-road-cruise-putty",
+   "options": [
+    {
+     "id": "track",
+     "label": "Commission Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive from the powerline clearing over dry ridges and through wet gullies, and back.",
+     "waypoints": [
+      [
+       150.807763,
+       -32.76809
+      ],
+      [
+       150.804195,
+       -32.766685
+      ],
+      [
+       150.788145,
+       -32.759179
+      ],
+      [
+       150.780895,
+       -32.748762
+      ],
+      [
+       150.77744,
+       -32.74082
+      ],
+      [
+       150.784705,
+       -32.736217
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "commission-road-north-cruise-wollemi",
+   "options": [
+    {
+     "id": "track",
+     "label": "Commission Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive along the remote northern ridge from the sandy clearing, and back.",
+     "waypoints": [
+      [
+       150.815061,
+       -32.699768
+      ],
+      [
+       150.817405,
+       -32.693534
+      ],
+      [
+       150.826222,
+       -32.691626
+      ],
+      [
+       150.835073,
+       -32.692535
+      ],
+      [
+       150.839045,
+       -32.686378
+      ],
+      [
+       150.842388,
+       -32.674959
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "airly-gap-road-cruise-capertee",
+   "options": [
+    {
+     "id": "track",
+     "label": "Airly Gap road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive down the valley between the mesas, past a small dam, and back.",
+     "waypoints": [
+      [
+       150.039649,
+       -33.1109
+      ],
+      [
+       150.044402,
+       -33.101622
+      ],
+      [
+       150.047796,
+       -33.089573
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "old-bulga-road-walk-howes-valley",
+   "options": [
+    {
+     "id": "track",
+     "label": "Old Bulga Road",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the old road from Putty Road into Yengo, back the same way.",
+     "waypoints": [
+      [
+       150.902289,
+       -32.800577
+      ],
+      [
+       150.906405,
+       -32.800419
+      ],
+      [
+       150.911005,
+       -32.801024
+      ],
+      [
+       150.91419,
+       -32.794683
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "clandulla-forest-trail-kandos",
+   "options": [
+    {
+     "id": "track",
+     "label": "Clandulla forest trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Straight west into dry forest from Bylong Valley Way, back the same way.",
+     "waypoints": [
+      [
+       149.942479,
+       -32.901272
+      ],
+      [
+       149.937263,
+       -32.900984
+      ],
+      [
+       149.932204,
+       -32.901241
+      ],
+      [
+       149.930256,
+       -32.90576
+      ],
+      [
+       149.92804,
+       -32.910112
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "ration-point-turon-river-sofala",
+   "options": [
+    {
+     "id": "track",
+     "label": "Ration Point river track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Short riverside track around the bend from the campground, back the same way.",
+     "waypoints": [
+      [
+       149.717426,
+       -33.09444
+      ],
+      [
+       149.718476,
+       -33.093615
+      ],
+      [
+       149.71755,
+       -33.092178
+      ],
+      [
+       149.715952,
+       -33.091665
+      ],
+      [
+       149.715149,
+       -33.091776
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The first 130 m crosses the open campground flat, a public riverside camping reserve (Visit NSW)."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "broken-back-trail-cruise-pokolbin",
+   "options": [
+    {
+     "id": "track",
+     "label": "Broken Back Trail",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow climb from Cedar Creek through wet gullies to the dry ridge, and back.",
+     "waypoints": [
+      [
+       151.190503,
+       -32.857036
+      ],
+      [
+       151.18335,
+       -32.851105
+      ],
+      [
+       151.176606,
+       -32.848298
+      ],
+      [
+       151.170013,
+       -32.843781
+      ],
+      [
+       151.168296,
+       -32.841779
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "mount-faulk-road-cruise-awaba",
+   "options": [
+    {
+     "id": "track",
+     "label": "Mount Faulk Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow climb through tall wet forest above Cooranbong, and back.",
+     "waypoints": [
+      [
+       151.45668,
+       -33.025454
+      ],
+      [
+       151.45282,
+       -33.02261
+      ],
+      [
+       151.449162,
+       -33.018875
+      ],
+      [
+       151.444567,
+       -33.015564
+      ],
+      [
+       151.440388,
+       -33.012845
+      ],
+      [
+       151.442829,
+       -33.012386
+      ],
+      [
+       151.440431,
+       -33.007456
+      ],
+      [
+       151.441818,
+       -33.003229
+      ],
+      [
+       151.445834,
+       -32.999577
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "colongra-wetland-track-doyalson",
+   "options": [
+    {
+     "id": "track",
+     "label": "Wetland Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Straight through scribbly gum bush to the swamp edge, back the same way.",
+     "waypoints": [
+      [
+       151.551892,
+       -33.212306
+      ],
+      [
+       151.551037,
+       -33.21124
+      ],
+      [
+       151.55043,
+       -33.209934
+      ],
+      [
+       151.55001,
+       -33.208807
+      ],
+      [
+       151.549251,
+       -33.207336
+      ],
+      [
+       151.550116,
+       -33.206116
+      ],
+      [
+       151.550998,
+       -33.204848
+      ],
+      [
+       151.551797,
+       -33.203572
+      ],
+      [
+       151.552633,
+       -33.202312
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "watagans-shelf-road-walk",
+   "options": [
+    {
+     "id": "track",
+     "label": "Watagans Shelf Road",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along a shady forest shelf above Watagan Creek, back the same way.",
+     "waypoints": [
+      [
+       151.284225,
+       -33.032275
+      ],
+      [
+       151.284671,
+       -33.03297
+      ],
+      [
+       151.285619,
+       -33.034865
+      ],
+      [
+       151.287022,
+       -33.035667
+      ],
+      [
+       151.289245,
+       -33.036123
+      ],
+      [
+       151.290393,
+       -33.036578
+      ],
+      [
+       151.291086,
+       -33.038146
+      ],
+      [
+       151.291578,
+       -33.039822
+      ],
+      [
+       151.291323,
+       -33.041043
+      ],
+      [
+       151.29094,
+       -33.042884
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "left-arm-trail-wheelbarrow-ridge",
+   "options": [
+    {
+     "id": "track",
+     "label": "Left Arm Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along a dry sandstone ridge from Wheelbarrow Ridge Road, back the same way.",
+     "waypoints": [
+      [
+       150.806853,
+       -33.36976
+      ],
+      [
+       150.808421,
+       -33.36929
+      ],
+      [
+       150.810663,
+       -33.368151
+      ],
+      [
+       150.811802,
+       -33.366474
+      ],
+      [
+       150.813957,
+       -33.365654
+      ],
+      [
+       150.816344,
+       -33.365217
+      ],
+      [
+       150.816044,
+       -33.363631
+      ],
+      [
+       150.817155,
+       -33.361499
+      ],
+      [
+       150.818549,
+       -33.360652
+      ],
+      [
+       150.820773,
+       -33.36016
+      ],
+      [
+       150.823142,
+       -33.359841
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "little-capertee-trail-newnes",
+   "options": [
+    {
+     "id": "track",
+     "label": "Little Capertee Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Up the side valley from the camping ground, below tall cliffs, back the same way.",
+     "waypoints": [
+      [
+       150.237793,
+       -33.173114
+      ],
+      [
+       150.236213,
+       -33.173417
+      ],
+      [
+       150.234465,
+       -33.173599
+      ],
+      [
+       150.231525,
+       -33.173258
+      ],
+      [
+       150.229765,
+       -33.172252
+      ],
+      [
+       150.227179,
+       -33.172107
+      ],
+      [
+       150.225474,
+       -33.172091
+      ],
+      [
+       150.222802,
+       -33.172104
+      ],
+      [
+       150.219637,
+       -33.171821
+      ],
+      [
+       150.217997,
+       -33.171402
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "katandra-seymour-pond-holgate",
+   "options": [
+    {
+     "id": "track",
+     "label": "Path to Seymour Pond",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Short rainforest walk from the street to the pond, back the same way.",
+     "waypoints": [
+      [
+       151.396511,
+       -33.415074
+      ],
+      [
+       151.3969,
+       -33.413219
+      ],
+      [
+       151.396895,
+       -33.412322
+      ],
+      [
+       151.396434,
+       -33.411867
+      ],
+      [
+       151.396066,
+       -33.411556
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The first 150 m is inside Lot 11 DP559108, 116 ha zoned C2, the public Katandra Reserve. Council publishes the walk to Seymour Pond from Katandra Road. The bushland layer trims the edge."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "coast-walking-track-bateau-bay-dusk",
+   "options": [
+    {
+     "id": "track",
+     "label": "The Coast walking track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "South through coastal forest and heath towards Crackneck, back the same way.",
+     "waypoints": [
+      [
+       151.481679,
+       -33.384357
+      ],
+      [
+       151.481914,
+       -33.385662
+      ],
+      [
+       151.482062,
+       -33.386948
+      ],
+      [
+       151.482558,
+       -33.388
+      ],
+      [
+       151.482453,
+       -33.389419
+      ],
+      [
+       151.481423,
+       -33.390948
+      ],
+      [
+       151.48185,
+       -33.392025
+      ],
+      [
+       151.482428,
+       -33.393203
+      ],
+      [
+       151.482769,
+       -33.394333
+      ],
+      [
+       151.482183,
+       -33.395675
+      ],
+      [
+       151.481493,
+       -33.39702
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "mill-creek-track-dharug",
+   "options": [
+    {
+     "id": "track",
+     "label": "11km walking track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "First part of the loop along the shady creek side, back the same way.",
+     "waypoints": [
+      [
+       151.047958,
+       -33.400618
+      ],
+      [
+       151.049331,
+       -33.400993
+      ],
+      [
+       151.050598,
+       -33.400952
+      ],
+      [
+       151.05186,
+       -33.401098
+      ],
+      [
+       151.052928,
+       -33.400543
+      ],
+      [
+       151.053856,
+       -33.39962
+      ],
+      [
+       151.054945,
+       -33.399527
+      ],
+      [
+       151.056013,
+       -33.399176
+      ],
+      [
+       151.057088,
+       -33.39844
+      ],
+      [
+       151.058394,
+       -33.398407
+      ],
+      [
+       151.059726,
+       -33.398289
+      ],
+      [
+       151.060844,
+       -33.398524
+      ],
+      [
+       151.061938,
+       -33.398805
+      ],
+      [
+       151.063086,
+       -33.398757
+      ],
+      [
+       151.063038,
+       -33.399546
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "pelton-forest-trail-werakata",
+   "options": [
+    {
+     "id": "track",
+     "label": "Pelton forest trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "North through dry spotted gum forest, back the same way.",
+     "waypoints": [
+      [
+       151.314571,
+       -32.883742
+      ],
+      [
+       151.314351,
+       -32.882306
+      ],
+      [
+       151.314022,
+       -32.880825
+      ],
+      [
+       151.314534,
+       -32.879506
+      ],
+      [
+       151.31525,
+       -32.878323
+      ],
+      [
+       151.31447,
+       -32.876971
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
     }
    ],
    "noBestHabitat": true
@@ -6487,6 +7415,243 @@
      "return": "same-way",
      "source": "osm",
      "allowOffBushland": "The first 125 m crosses Black Range campground, a public camping reserve (lot 7302 DP1135882) on the published Six Foot Track. The park starts right behind it."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "mulgoa-dillwynia-trail",
+   "options": [
+    {
+     "id": "track",
+     "label": "Dillwynia Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Dillwynia Drive east through the woodland, turning back before the far side of the reserve, and back the same way.",
+     "waypoints": [
+      [
+       150.66784,
+       -33.79803
+      ],
+      [
+       150.66956,
+       -33.79955
+      ],
+      [
+       150.67321,
+       -33.79914
+      ],
+      [
+       150.67678,
+       -33.79904
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "coxs-road-mount-york",
+   "options": [
+    {
+     "id": "track",
+     "label": "Coxs Road (historic descent)",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down the old convict road from Mount York to the lower bends, and back up the same way.",
+     "waypoints": [
+      [
+       150.21951,
+       -33.55294
+      ],
+      [
+       150.22009,
+       -33.55297
+      ],
+      [
+       150.22209,
+       -33.55294
+      ],
+      [
+       150.22242,
+       -33.55419
+      ],
+      [
+       150.22405,
+       -33.55334
+      ],
+      [
+       150.2243,
+       -33.55218
+      ],
+      [
+       150.22645,
+       -33.55272
+      ],
+      [
+       150.22715,
+       -33.55319
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "faulconbridge-ridge-trail",
+   "options": [
+    {
+     "id": "track",
+     "label": "Faulconbridge Ridge Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the last 200 m of Grose Road, around the locked gate, then north along the ridge on the fire trail and back.",
+     "waypoints": [
+      [
+       150.54712,
+       -33.66931
+      ],
+      [
+       150.54901,
+       -33.66868
+      ],
+      [
+       150.54998,
+       -33.66611
+      ],
+      [
+       150.55122,
+       -33.66218
+      ],
+      [
+       150.55663,
+       -33.65752
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "lawson-swamp-track",
+   "options": [
+    {
+     "id": "track",
+     "label": "Lawson Swamp Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Binnowee Drive to the edge of the hanging swamp, then along it to the rock shelves, and back the same way.",
+     "waypoints": [
+      [
+       150.44715,
+       -33.70252
+      ],
+      [
+       150.4463,
+       -33.70174
+      ],
+      [
+       150.44614,
+       -33.70047
+      ],
+      [
+       150.44505,
+       -33.7005
+      ],
+      [
+       150.44371,
+       -33.70053
+      ],
+      [
+       150.44173,
+       -33.70058
+      ],
+      [
+       150.4413,
+       -33.70163
+      ],
+      [
+       150.44166,
+       -33.70287
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "blood-filly-fire-trail",
+   "options": [
+    {
+     "id": "track",
+     "label": "Blood Filly Fire Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the gate on Kanangra Walls Road through tall forest, and back the same way.",
+     "waypoints": [
+      [
+       150.03985,
+       -33.85545
+      ],
+      [
+       150.0417,
+       -33.85562
+      ],
+      [
+       150.04583,
+       -33.85451
+      ],
+      [
+       150.05136,
+       -33.8508
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "kings-tableland-road-cruise",
+   "options": [
+    {
+     "id": "track",
+     "label": "Kings Tableland Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "From the Kedumba car park to the junction, then slowly south along Kings Tableland Road through the park and back.",
+     "waypoints": [
+      [
+       150.37575,
+       -33.77005
+      ],
+      [
+       150.37657,
+       -33.75923
+      ],
+      [
+       150.3888,
+       -33.77222
+      ],
+      [
+       150.3972,
+       -33.78691
+      ],
+      [
+       150.4033,
+       -33.79451
+      ]
+     ],
+     "return": "same-way"
     }
    ],
    "noBestHabitat": true
