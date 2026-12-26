@@ -73,6 +73,11 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "lesueurs-stony-creek-frog",
           "group": "frogs",
           "likelihood": "occasional"
@@ -105,7 +110,7 @@
         {
           "speciesId": "pale-flecked-garden-skink",
           "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "yellow-bellied-water-skink",
@@ -134,38 +139,17 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "black-rock-skink",
-          "group": "dusk",
-          "likelihood": "occasional"
-        }
-      ]
-    },
-    {
-      "name": "Coastal woodland",
-      "habitat": "woodland-ridge",
-      "targets": [
-        {
-          "speciesId": "perons-tree-frog",
-          "group": "frogs",
-          "likelihood": "likely"
-        },
-        {
-          "speciesId": "screaming-tree-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
           "speciesId": "jacky-dragon",
-          "group": "dusk",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "eastern-brown-snake",
           "group": "dusk",
           "likelihood": "occasional"
         },
         {
           "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "black-rock-skink",
           "group": "dusk",
           "likelihood": "occasional"
         },
@@ -179,8 +163,8 @@
   ],
   "difficulty": {
     "level": "moderate",
-    "distanceKm": 1,
-    "ascentM": 0,
+    "distanceKm": 3.8,
+    "ascentM": 48,
     "surface": "Dirt walking track"
   },
   "howTo": [

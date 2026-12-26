@@ -3,8 +3,8 @@
   "name": "Cowdroys Road cruise",
   "subareaId": "tathra-mimosa-rocks",
   "location": {
-    "lat": -36.67,
-    "lng": 149.99,
+    "lat": -36.6632,
+    "lng": 149.988,
     "precision": "area"
   },
   "parking": {
@@ -14,16 +14,6 @@
     "note": "Dirt area at the start of the road. Pull right off the sealed road.",
     "nightGate": {
       "status": "none"
-    },
-    "roadIn": {
-      "level": "unsealed",
-      "normalCar": "fine",
-      "dirtKm": 4,
-      "source": {
-        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mimosa-rocks-national-park/visitor-info",
-        "title": "NPWS: Mimosa Rocks National Park visitor info",
-        "checked": "2026-12-27"
-      }
     }
   },
   "walkInKm": 0,
@@ -51,12 +41,12 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-36.67&lng=149.99&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-36.6632&lng=149.988&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 2000 m",
       "checked": "2026-12-27"
     },
     "radiusKm": 2,
-    "allTime": 53,
+    "allTime": 51,
     "last90Days": 1,
     "checked": "2026-12-27"
   },
@@ -69,11 +59,6 @@
           "speciesId": "striped-marsh-frog",
           "group": "frogs",
           "likelihood": "likely"
-        },
-        {
-          "speciesId": "eastern-snake-necked-turtle",
-          "group": "dusk",
-          "likelihood": "possible"
         },
         {
           "speciesId": "tiger-snake",
@@ -112,9 +97,14 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
           "speciesId": "pale-flecked-garden-skink",
           "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         }
       ]
     },
@@ -133,11 +123,6 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "verreauxs-tree-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
           "speciesId": "southern-death-adder",
           "group": "snakes",
           "likelihood": "occasional"
@@ -151,14 +136,19 @@
           "speciesId": "jacky-dragon",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
   ],
   "difficulty": {
-    "level": "moderate",
-    "distanceKm": 1,
-    "ascentM": 0,
+    "level": "easy",
+    "distanceKm": 8.6,
+    "ascentM": 181,
     "surface": "Dirt road"
   },
   "howTo": [
@@ -187,7 +177,7 @@
         "checked": "2026-12-27"
       },
       {
-        "url": "https://www.inaturalist.org/observations?lat=-36.67&lng=149.99&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "url": "https://www.inaturalist.org/observations?lat=-36.6632&lng=149.988&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 2000 m",
         "checked": "2026-12-27"
       }

@@ -14,6 +14,16 @@
     "note": "Dirt road edge. Pull right off the road.",
     "nightGate": {
       "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 5,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-27"
+      }
     }
   },
   "walkInKm": 0,
@@ -83,11 +93,6 @@
         },
         {
           "speciesId": "screaming-tree-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
-          "speciesId": "verreauxs-tree-frog",
           "group": "frogs",
           "likelihood": "occasional"
         },

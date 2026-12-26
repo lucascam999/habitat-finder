@@ -14,6 +14,16 @@
     "note": "Pull off beside River Forest Road, clear of the track. The picnic area is a few hundred metres in.",
     "nightGate": {
       "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 2,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-27"
+      }
     }
   },
   "walkInKm": 0,
@@ -93,11 +103,6 @@
         },
         {
           "speciesId": "screaming-tree-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
-          "speciesId": "verreauxs-tree-frog",
           "group": "frogs",
           "likelihood": "occasional"
         },
