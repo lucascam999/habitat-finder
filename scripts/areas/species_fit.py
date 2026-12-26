@@ -120,6 +120,7 @@ def region_points(taxon, box):
 
 def main():
     d, out = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
+    out.mkdir(parents=True, exist_ok=True)
     cache = Path(sys.argv[3])
     got = json.loads(cache.read_text()) if cache.exists() else {}
     spots = [r for r in d['spots'] if r['habitatScore'] >= SPEC['minHabitatScore']]
