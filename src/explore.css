@@ -38,7 +38,7 @@
 .ex-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.84rem; color: var(--text-soft); }
 .ex-key span { display: inline-flex; align-items: center; gap: 6px; }
 .ex-key .ex-m { width: 16px; height: 16px; border: 1px solid var(--line); }
-.ex-months { position: sticky; top: 0; z-index: 1; padding: 6px 0 7px; background: var(--bg); box-shadow: 0 -26px 0 var(--bg); border-bottom: 1px solid var(--line); }
+.ex-months { position: sticky; top: 0; z-index: 1; margin: 0 -4px; padding: 6px 4px 7px; background: var(--bg); box-shadow: 0 -26px 0 var(--bg); border-bottom: 1px solid var(--line); }
 .ex-months .ex-letters { margin: 0; }
 .ex-calendar { padding-top: 2px; }
 .ex-row { display: block; width: 100%; padding: 11px 0 14px; background: none; border: 0; }
