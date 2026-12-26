@@ -25,6 +25,7 @@ import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
 import { betterRating, dayRating, ratingWhy } from './scoring/day-rating.js';
+import { whySpot } from './scoring/why.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
@@ -810,6 +811,10 @@ function openSpot(id, optionId, fit = true) {
     scoreView: view,
     night: row?.score.night,
     site,
+    // Worked out from the score on screen each time, for whatever the filter shows.
+    why: row ? whySpot({ spot, score: scoreShown(spot, row.score), site, speciesById: species, profiles: scorer.profilesAt(spot), route, check: (appData['spot-habitat'] || []).find((c) => c.id === id), km: kmTo(spot), targets: starred, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } }) : null,
+    photosOf: (sid) => (appData['species-photos'] || []).find((p) => p.id === sid)?.photos || [],
+    onOpenSpecies: (sid) => { intelApi?.open(sid); showTab('intel'); },
     selected,
     noRouteReason: route?.notMapped,
     onSelect: (opt) => openSpot(id, opt),

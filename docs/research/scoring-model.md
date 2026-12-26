@@ -186,6 +186,18 @@ Record share measures how often people meet and photograph a species, not true a
 
 **First results (20 Dec, a cool 19.6 C night for snakes, from Wahroonga)**: Bobbin Head roads 7.7, West Head Rd 7.2, the Duckhole 6.6, Darri 6.3. Frog-heavy spots with few rarities now sit low even with a 99% frog chance: Frog Hollow 3.6, Warriewood Wetlands 2.6. Refuge Rock is lowest at 0.3. The biggest contributors are Red-crowned Toadlet, Giant Burrowing Frog, Thick-tailed Gecko, Wallum Rocket Frog, Golden-crowned Snake and Bandy-bandy.
 
+### Why this spot (Lucas, 26 Dec 2026)
+
+Each spot page opens with two or three reasons for its score and up to three notable species. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
+
+- **Habitat**: what is mapped along the spot's own main route and measured beside it (habitat share, creek crossings, rock walls, sandstone), how many kinds of the leading group are likely or possible there, and where its best-night potential sits among the region's spots. Better than 60% of them is a plus, below 40% a minus.
+- **Weather that helps**: for the group adding most to the score, the factor furthest above its own worst value. **Weather that hurts**: each group's lowest multiplier (0.7 or less), sized by the points out of 10 that group loses to season and weather, and shown from 0.3 points. A factor only one species uses counts as no effect for the rest of its group.
+- **Trip**: only when it costs 0.3 points or more, or the spot is within 10 km.
+- A species or Snakes / Frogs filter looks at those animals alone. A night over a safety limit leads with the limit.
+- **Notable species**: snakes (not blind snakes), monitors, dragons, native geckos that are not house geckos, blue-tongues and other very large skinks, frogs with a novelty of 0.5 or more, and starred targets. They need a 3% chance or better today and must be under 10% of all records (that leaves out the Water Dragon). Best chance first, with a place kept for a second group. When none qualifies, the card says so.
+
+All these cut-offs are judgement calls about what is worth saying. None of them changes a score.
+
 **To evolve**: once Lucas's walk logs hold enough nights, check the snake bonus and scale against which trips he rates as good.
 
 ## Planner (20 Dec 2026)

@@ -41,6 +41,7 @@ function sections({ spotCount, speciesCount }) {
       ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
+      ['Why this spot', 'On each spot page: what helps the score today, what holds it back, and the most exciting animals with a real chance there.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
       ['Words and colours', 'Good, Fair and so on rate a day or a night. Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
       ['Best times chart', 'How the score moves from sunrise until late, from the weather and when animals are usually out. Day reptiles until dusk, night animals after.'],
