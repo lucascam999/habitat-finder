@@ -450,15 +450,18 @@ function eveningLine() {
 // Open on Plan, right under the days, so tapping a day shows the crosshair move.
 const fitState = { tonight: { open: false }, plan: { open: true } };
 let commonCounts = null;
-function fitCard(data, tab, { spot, score = null, which, scores, groups, day, when, only = null, kind = null }) {
+/** `part` and `start` follow the page's own filters; the chart's bubbles then change only the chart. */
+function fitCard(data, tab, { spot, score = null, which, scores, part, day, when, only = null, kind = null }) {
   if (!scorer || !spot) return null;
-  const dusk = groups.length === 1 && groups[0] === 'dusk';
+  const f = currentFilter;
+  const start = only ? 'one' : kind ? kind.id : f.targetsOnly ? 'targets' : f.unseen ? 'unseen' : 'close';
   return forecastCard({
-    ids: only ? [only] : chartSpecies(scores, groups).filter((id) => !kind || taxonOf(id) === kind.taxon), wx: scorer.weatherAt(spot, day), place: `${which}, ${spot.name}`, when, hours: windowText(dusk ? 'day' : 'night', score ?? scores[0]),
+    ids: only ? [...new Set([only, ...chartSpecies(scores, ALL_GROUPS)])] : chartSpecies(scores, ALL_GROUPS), wx: scorer.weatherAt(spot, day), place: `${which}, ${spot.name}`, when, part, start, seen: new Set(seenIds()),
+    hours: { day: windowText('day', score ?? scores[0]), night: windowText('night', score ?? scores[0]) },
     speciesById, groupModels: scorer.groupModels, targets: starred, common: (commonCounts ??= recordCounts(data['local-records'])), state: only ? Object.assign(fitState[tab], { focus: only }) : fitState[tab], mark: (id) => targetMark(id, starred)
   });
 }
-const NIGHT_GROUPS = ['snakes', 'geckos', 'frogs'];
+const ALL_GROUPS = ['snakes', 'geckos', 'frogs', DAY_GROUP];
 
 /**
  * Best times, averaged over every spot in the radius that passes the filters
@@ -643,7 +646,7 @@ function drawTonight() {
   const fitPart = first ? (f.speciesId ? targetTime(speciesById.get(f.speciesId)) : focusOf(first.score)?.part ?? first.site.part) : 'night';
   const fit = first ? fitCard(data, 'tonight', {
     spot: first.spot, score: first.score, which: 'the top spot in your list', scores: scoredRows.map((r) => r.score), day: scorer.date, when: fitPart === 'day' ? 'today' : 'tonight', only: f.speciesId || null,
-    groups: fitPart === 'day' ? [DAY_GROUP] : NIGHT_GROUPS, kind: kindOf(f.group)
+    part: fitPart, kind: kindOf(f.group)
   }) : null;
   let times = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
@@ -901,7 +904,7 @@ async function drawPlanner() {
   const fitDay = !chasing ? (top?.part ?? (byDay ? 'day' : 'night')) === 'day' : byDay;
   const fit = fitCard(data, 'plan', {
     spot: top?.row.spot ?? spots[0], score: top?.row.score, which: 'the top spot in the list that day', scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
-    when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, groups: fitDay ? [DAY_GROUP] : NIGHT_GROUPS, kind
+    when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, part: fitDay ? 'day' : 'night', kind
   });
 
   // Best outings this week.

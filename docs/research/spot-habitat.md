@@ -120,3 +120,18 @@ Lucas asked for fire to count in scoring, species by species, wherever there is 
   - FESM fire extent and severity: DCCEEW with NSW RFS, from Sentinel 2 imagery, seasons 2016-17 to 2025-26.
 - **Unknown, not unburnt.** `parkPct` is the share of the walk inside NPWS estate, where every fire is mapped. Outside parks the maps hold only what other agencies sent in, so a walk there with no fire recorded is unknown, and is never scored as long unburnt.
 - **Scoring.** Not scored yet. The research thread is collecting how each species responds by years since fire. Fire is scored only where that evidence exists and holds up on held-out records. When it changes a score noticeably, it shows only in "How this score is worked out".
+
+## Tidal water for Water Dragon and Eastern Water Skink (27 Dec 2026)
+
+Lucas expected Bobbin Head (Gibberagong Track) to score well by day, but it sat 44th of 84. The cause: Water Dragon and Eastern Water Skink need water beside the trail, and only fresh water counted. Gibberagong runs beside tidal Cowan Creek, so for these two lizards it read as nearly dry.
+
+- **Evidence.** In public iNaturalist records within 300 m of our walks, Water Dragon was recorded at all 7 walks beside tidal creeks with little fresh water, and at 32 of 46 beside fresh water. Eastern Water Skink was recorded at 6 of the 7 tidal walks. NSW National Parks lists Water Dragon in "waterways and coastal habitats", with its photo taken at Reef Beach on Sydney Harbour. Red-bellied Black Snake was recorded at only 3 of the 7 tidal walks against 29 of 46 fresh ones, so it stays fresh only, as do frogs.
+- **Change.** A new profile field, `needs.brackish`, is set for those two species. trailwater.py now also measures `nearAll` and `wideAll`, which count tidal creeks and estuary water as well as fresh water. waterShare reads those two measures for brackish species only.
+- **Effect, by day on 27 Dec (within 30 km).**
+  - Gibberagong Track moved from 44th to 14th. Water Dragon went from 13% to 37%, and Eastern Water Skink from 7% to 23%.
+  - Lime Kiln Bay went from 4.9 to 5.2, and Puckeys Estate from 3.2 to 3.5.
+- **Urban walks checked.** Across the 84 walks within 30 km, the day score showed no lean towards busy, well-recorded or house-lined walks:
+  - correlation with the log of the record count was -0.10, and with the share of the walk beside houses -0.15;
+  - the 14 busiest walks (300 or more records) averaged 3.6, and the 25 quietest (under 60) averaged 3.8.
+
+  Water decides the top of the day list: water dragons, water skinks and goannas. Studies of small urban bushland remnants found that common generalist lizards persist whatever the remnant size, while specialists need the larger reserves (Jellinek et al. 2004). So small reserves get no blanket cut, and specialists are left to their own habitat needs.

@@ -2,7 +2,7 @@
 // (Lucas, 24 Dec 2026): the same chart as the night review, with the crosshair
 // at the forecast.
 import { nightFit } from './walk-fit.js';
-import { matrixNodes } from './walk-matrix.js';
+import { matrixNodes, viewRows } from './walk-matrix.js';
 
 /** Sighting records per species summed over the spots' own counts. */
 export function recordCounts(localRecords = []) {
@@ -17,15 +17,18 @@ export function chartSpecies(scores, groups) {
 }
 
 /**
- * @param {object} o { ids, wx: { night, dusk }, place, when, hours, speciesById, groupModels, targets: string[], common, state, mark }
+ * @param {object} o { ids, wx: { night, dusk }, place, when, part: 'day'|'night', start, seen: Set, hours: { day, night }, speciesById, groupModels, targets: string[], common, state, mark }
  * @returns {Node|null}  null when there is no forecast or nothing to show
  */
-export function forecastCard({ ids, wx, place, when, hours, speciesById, groupModels, targets, common, state, mark }) {
+export function forecastCard({ ids, wx, place, when, part, start, seen, hours, speciesById, groupModels, targets, common, state, mark }) {
   if (!wx) return null;
   const name = (id) => speciesById.get(id)?.commonName ?? id;
   const { rows } = nightFit(ids, { groupOf: (id) => speciesById.get(id)?.group, groupModels, wx, targets: new Set(targets) });
   if (!rows.length) return null;
-  const top = [...rows].sort((a, b) => b.fit - a.fit)[0];
+  const kind = (id) => speciesById.get(id)?.taxon;
+  // Named for the page's own filter, whichever bubble is on.
+  const [top] = start === 'one' ? rows.filter((r) => r.id === state.focus) : viewRows(rows, start, { part, common, kind, seen });
+  if (!top) return null;
   const card = document.createElement('details');
   card.className = 'card wm-day';
   card.dataset.forecastFit = '';
@@ -40,7 +43,7 @@ export function forecastCard({ ids, wx, place, when, hours, speciesById, groupMo
   head.append(title, line);
   const note = document.createElement('p');
   note.className = 'meta';
-  note.textContent = `Forecast for ${place}, ${hours}. Weather only, so a close match can still be a slim chance. The ideals are estimates.`;
-  card.append(head, matrixNodes(rows, name, { common, state, mark, words: { had: 'Forecast', lines: 'the forecast', x: `Temperature, ${hours}` } }), note);
+  note.textContent = `Forecast for ${place}, ${hours[part]}. Weather only, so a close match can still be a slim chance. The ideals are estimates.`;
+  card.append(head, matrixNodes(rows, name, { start, part, common, kind, seen, state, mark, words: { had: 'Forecast', lines: 'the forecast', x: { day: `Temperature, ${hours.day}`, night: `Temperature, ${hours.night}` } } }), note);
   return card;
 }

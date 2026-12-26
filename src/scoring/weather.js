@@ -199,6 +199,16 @@ export function nightInputs(om, date, window, place) {
     return round1(mean(day));
   });
 
+  // The hottest it gets in daylight, 8am to 7pm: a night after a hot day has more snakes out.
+  const dayMax = once(om, `day max ${date}`, () => {
+    const day = [];
+    for (let h = 8; h <= 19; h++) {
+      const v = om.hourly.temperature_2m[idx(`${date}T${String(h).padStart(2, '0')}:00`)];
+      if (Number.isFinite(v)) day.push(v);
+    }
+    return day.length ? round1(max(day)) : null;
+  });
+
   // Moonlight averaged over the window, with an offset for the place's zone.
   const offsetSec = om.utc_offset_seconds ?? 0;
   const moon = hours.map((i) => once(om, `moon ${i} ${place.lat} ${place.lng}`, () => {
@@ -220,6 +230,7 @@ export function nightInputs(om, date, window, place) {
     rain24: round1(rainBack(24)),
     rain72: round1(rainBack(72)),
     meanMin10,
+    dayMax,
     cloudDay,
     cloudWindow: round1(mean(pick('cloud_cover'))),
     // Where the middle of the window sits between sunrise (0) and sunset (1).

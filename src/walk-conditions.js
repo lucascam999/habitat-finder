@@ -10,7 +10,7 @@ import { localIso, pastWeatherUrl, sunsetMinutes, walkWindows, windowInputs } fr
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 
 export const WALK_WX_KEY = 'hf.walkWeather.v1';
-const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax'];
+const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax', 'rainDuring', 'cloudWindow', 'dayMax'];
 const slim = (w) => (w ? Object.fromEntries(KEEP.map((k) => [k, w[k] ?? null])) : null);
 const isTimed = (log) => Boolean(log.startedAt && log.endedAt);
 
