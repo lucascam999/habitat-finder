@@ -567,6 +567,23 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   await expect(page.locator('#tab-tonight .as-of')).toContainText('Forecast from Open-Meteo as of');
 });
 
+test('the ideal weather chart uses the top spot in the list, as sorted, and says so', async ({ page }) => {
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Today' }).click();
+  const tab = page.locator('#tab-tonight');
+  for (const group of ['all', 'frogs']) {
+    await page.evaluate((g) => window.__hfMap.setFilter({ group: g, radiusKm: 100 }), group);
+    await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+    for (const sort of ['site', 'distance', 'best']) {
+      await tab.locator('.tool-fold').evaluate((d) => { d.open = true; });
+      await tab.getByLabel('Sort spots by').selectOption(sort);
+      const top = await tab.locator('.q-item .name').first().evaluate((n) => n.childNodes[0].textContent);
+      await expect(tab.locator('[data-forecast-fit]')).toContainText(`Forecast for the top spot in your list, ${top}, `);
+    }
+  }
+});
+
 test('audit: one score everywhere, and filters survive a refresh @site', async ({ page }) => {
   await openMap(page);
   const map = page.locator('#map');

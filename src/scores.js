@@ -25,7 +25,7 @@ import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds 
 import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
-import { runoffSpots, freshShare, freshWaterFrog } from './spot-habitat.js';
+import { runoffSpots, waterShare, waterNeed } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 
 const CONCURRENCY = 4;
@@ -89,13 +89,13 @@ export function createScorer(data, opts = {}) {
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
   const besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
-  const freshAt = freshShare(data['spot-habitat'] || [], data.routes || []);
+  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterNeed(data['species-profiles'] || [], (id) => speciesGroup.get(id)));
   // Share of the walk worth searching for a species: away from houses, and for
-  // fresh-water frogs, beside fresh rather than tidal creek.
+  // species tied to fresh water, within reach of it (26 Dec).
   const searchedAt = (spotId) => {
     const bush = besideHouses(spotId);
-    const fresh = freshAt(spotId);
-    return fresh === null ? bush : (id) => bush(id) * (freshWaterFrog(id, speciesGroup.get(id)) ? fresh : 1);
+    const water = waterAt(spotId);
+    return (id) => bush(id) * water(id);
   };
   const unscored = new Map(); // spot id -> reason it could not be scored
   // Fair in any climate: each spot's own region gives its rarity, best months

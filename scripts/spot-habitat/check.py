@@ -18,6 +18,7 @@ For every route option it measures:
   Frogs breed in these, not in the big creek.
 - habitat: which of the 4 mapped habitats lie within 100 m of the route.
 - rock: share of the route on sandstone, and the ground within 100 m (ground.py).
+- fresh water: share of the route within 100 m and 300 m of fresh water (water.py).
 - fire: share of the route burnt in the last 10 years (NPWS map, parks only).
 
 Results go to data/spot-habitat.json. tests/unit/spot-habitat.test.js applies
@@ -67,6 +68,9 @@ spec.loader.exec_module(streams)
 spec = importlib.util.spec_from_file_location('ground', ROOT / 'scripts' / 'spot-habitat' / 'ground.py')
 ground = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ground)
+spec = importlib.util.spec_from_file_location('water', ROOT / 'scripts' / 'spot-habitat' / 'water.py')
+water = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(water)
 
 load = lambda name: json.loads((ROOT / 'data' / name).read_text())
 metres = lambda g: transform(g, lambda a: a[:, :2] * K)
@@ -270,11 +274,14 @@ def main(cache, ids):
     with ThreadPoolExecutor(4) as pool:  # the rock map is slow to download: get every spot's piece at once
         rocks = dict(zip(todo, pool.map(lambda i: sandstone(routes[i], cache), todo)))
         grounds = dict(zip(todo, pool.map(lambda i: ground.ground(routes[i], cache), todo)))
+        waters = dict(zip(todo, pool.map(lambda i: water.water(routes[i], cache), todo)))
     for area, members in groups.items():
         net = creeks(cache, area)
         tree = STRtree([c['g'] for c in net])
         for i in members:
             rec = {'id': i, 'checked': date.today().isoformat(), 'options': [measure(o, net, tree, rocks[i], fires) for o in routes[i]['options']]}
+            for o in rec['options']:
+                o.update(waters[i].get(o['id'], {}))
             if grounds[i]:
                 rec['ground'] = grounds[i]
             was = old.get(i, {})

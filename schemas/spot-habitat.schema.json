@@ -47,6 +47,8 @@
                 "properties": { "wet-forest-gully": { "$ref": "#/$defs/pct" }, "woodland-ridge": { "$ref": "#/$defs/pct" }, "heath-rock": { "$ref": "#/$defs/pct" }, "wetland-creek": { "$ref": "#/$defs/pct" }, "grassy-woodland": { "$ref": "#/$defs/pct" } }
               },
               "sandstonePct": { "$ref": "#/$defs/pct" },
+              "freshNearPct": { "$ref": "#/$defs/pct", "description": "Share of the line within 100 m of fresh water: a mapped creek, lake, pond, dam, swamp or freshwater wetland not in tidal water (scripts/spot-habitat/water.py). Soaks too small to map are missed." },
+              "freshWidePct": { "$ref": "#/$defs/pct", "description": "The same within 300 m." },
               "burntPct": { "$ref": "#/$defs/pct" }
             }
           }

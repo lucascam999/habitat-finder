@@ -1,0 +1,148 @@
+{
+  "id": "old-yagon-fire-trail-myall-lakes",
+  "name": "Old Yagon Fire Trail, Myall Lakes",
+  "subareaId": "myall-lakes-coast",
+  "location": {
+    "lat": -32.422,
+    "lng": 152.479,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Parking area on Seal Rocks Road at the fire trails",
+    "lat": -32.41602,
+    "lng": 152.47578,
+    "note": "Mapped pull-in beside Seal Rocks Road where the fire trails cross. Keep the trails clear.",
+    "nightGate": {
+      "status": "none",
+      "why": "No gate is mapped on the drive in, and National Parks lists the park as always open."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "myall-lakes-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Old Yagon Fire Trail",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.422&lng=152.479&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 272,
+    "last90Days": 44,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Coastal blackbutt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "stephens-banded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 5.0,
+    "ascentM": 8,
+    "surface": "Sandy fire trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Seal Rocks Road is signed 80 km/h: pull right off before you stop",
+    "Little or no phone signal",
+    "Park entry fee applies"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/myall-lakes-national-park/visitor-info",
+        "title": "NPWS: Myall Lakes National Park, always open, may close for poor weather or fire danger",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/mining-road-to-old-gibber-road-cycling-trail",
+        "title": "NPWS: Mining Road fire trail starts at Seal Rocks Road and runs through coastal forest",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.livetraffic.com/traffic/hazards/regional/lga-incidents-open.json",
+        "title": "Live Traffic NSW council road incidents: no closure on the roads in, 26 Dec 2026",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.422&lng=152.479&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

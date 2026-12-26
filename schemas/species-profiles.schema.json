@@ -50,13 +50,14 @@
           "const": true
         },
         "needs": {
-          "description": "What the species cannot live without, where a source in this profile says so: Sydney Basin sandstone, hard rock that makes outcrops, any ground but clay, or running water. It is never estimated at a spot whose geology and creek maps show none, and a listed label is capped at occasional there (src/scoring/habitat-prior.js needsMet). Left out when no source ties it to one.",
+          "description": "What the species cannot live without, where a source in this profile says so: Sydney Basin sandstone, hard rock that makes outcrops, any ground but clay, or running water. `water` says how close to fresh water it lives, and decides how much of a walk counts for it. It is never estimated at a spot whose geology and creek maps show none, and a listed label is capped at occasional there (src/scoring/habitat-prior.js needsMet). Left out when no source ties it to one.",
           "type": "object",
           "required": ["why"],
           "additionalProperties": false,
           "properties": {
             "ground": { "enum": ["sandstone", "rock", "not-clay"] },
             "stream": { "const": true },
+            "water": { "enum": ["near", "wide"], "description": "How close to fresh water (creek, pond, dam, swamp, freshwater wetland) the source says it lives: near = beside it (scored on the share of the walk within 100 m), wide = within a few hundred metres (share within 300 m). Frogs without it count as near unless they breed in brackish water (src/spot-habitat.js waterNeed)." },
             "why": { "type": "string", "minLength": 20, "description": "The source's words, with the source named. The source must be in this profile's sources." }
           }
         },
