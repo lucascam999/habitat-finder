@@ -137,7 +137,14 @@ jobs:
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
       - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-first.json
       - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-named.json
-      - run: python -I scripts/areas/mark_houses.py shortlist-named.json shortlist-ranked.json
+      - run: python -I scripts/areas/mark_houses.py shortlist-named.json shortlist-marked.json
+      # Water, gullies, rock, ridges and sunny ground beside each line, and which animals each place suits.
+      - run: python -m pip install pysheds pyproj scipy
+      - name: Land shapes
+        env: { HABITAT_DIR: habitat }
+        run: |
+          [ -f habitat/index.json ] || python3 -c "import json,pathlib; print(json.dumps({'tiles': sorted(p.stem for p in pathlib.Path('habitat/zones').glob('*.json'))}))" > habitat/index.json
+          python -I scripts/areas/terrain.py rank shortlist-marked.json terrain-cache shortlist-ranked.json --workers 10
       # An artifact, not a release: a working list should not sit on a public page.
       - uses: actions/upload-artifact@v7
         with: { name: shortlist, path: shortlist-ranked.json, retention-days: 7 }
