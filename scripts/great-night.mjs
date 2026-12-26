@@ -20,6 +20,7 @@ import { closuresFor } from '../src/closures.js';
 import { alertIssue, GREAT, strictFetcher } from '../src/great-night.js';
 import { createScorer } from '../src/scores.js';
 import { sync } from './records/sync.mjs';
+import { SHARED_URL } from '../src/scoring/forecast.js';
 
 sync();
 
@@ -44,7 +45,10 @@ const closures = closuresFor(data.spots, data.access, data['park-alerts'], route
 
 // Only the walks in the repo teach these scores: the ones on Lucas's phone stay there.
 const { run: fetcher, state } = strictFetcher();
-const scorer = createScorer(data, { date, fetcher, storage: null });
+// The app's shared forecast first (same numbers as every phone, no Open-Meteo
+// calls); a missing or stale feed is not a failure: it asks Open-Meteo instead.
+const quiet = (url, o) => (url === SHARED_URL ? fetch(url, o) : fetcher(url, o));
+const scorer = createScorer(data, { date, fetcher: quiet, storage: null, sharedUrl: SHARED_URL });
 scorer.setPlace(origin);
 await scorer.whenAll();
 
