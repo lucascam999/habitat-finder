@@ -1,0 +1,172 @@
+{
+  "id": "antarctic-beech-forest-walk-gloucester-tops",
+  "name": "Antarctic Beech Forest walk, Gloucester Tops",
+  "subareaId": "barrington-gloucester-tops",
+  "location": {
+    "lat": -32.089,
+    "lng": 151.596,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Antarctic Beech Forest car park",
+    "lat": -32.0896,
+    "lng": 151.5944,
+    "note": "Car park opposite the start of the track, named by NPWS.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "barrington-tops-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Beech Forest Walk",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/antarctic-beech-forest-walking-track/visitor-info",
+      "title": "NPWS: Antarctic Beech Forest walking track visitor info: car park opposite the track head, road suits two-wheel drives in all weather",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.089&lng=151.596&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 62,
+    "last90Days": 3,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Cool beech forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-stream-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "davies-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "stephens-banded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "angle-headed-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.2,
+    "ascentM": 48,
+    "surface": "Formed track with many steps"
+  },
+  "howTo": [
+    "Drive up in daylight: it is about 40 minutes of gravel past the river.",
+    "Pick a mild, wet night. It is about 1,250 m up and gets cold fast.",
+    "Listen at the creek and soaks. Stay on the track: the mossy ground is easily damaged.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Fog and cold at any time of year",
+    "Slippery steps and roots",
+    "Snow or ice can close the road in winter",
+    "Wallabies and wombats on the road",
+    "No phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/antarctic-beech-forest-walking-track/visitor-info",
+        "title": "NPWS: Antarctic Beech Forest walking track visitor info: car park opposite the track head, road suits two-wheel drives in all weather",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/barrington-tops-national-park/visitor-info",
+        "title": "NPWS: Barrington Tops National Park visitor info (always open, may close for weather or fire danger)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.miragenews.com/roadworks-update-151226-1794371/",
+        "title": "MidCoast Council roads update, 15 December 2026: Gloucester Tops Road works finishing, no closure listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.089&lng=151.596&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
