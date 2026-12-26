@@ -323,6 +323,25 @@ export function mountMap(el, options = {}) {
     }
   }
 
+  // Wide builds tile the coarse view too (bushlandTiles, web zoom 8), so a phone
+  // loads only the part in view however far the map reaches.
+  const bushTiles = L.featureGroup();
+  const bushLoaded = new Set();
+  async function loadBushTiles() {
+    const b = map.getBounds().pad(0.3);
+    const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() }, index.bushlandZoom)
+      .filter((k) => index.bushlandTiles.includes(k) && !bushLoaded.has(k));
+    await Promise.all(want.map(async (k) => {
+      bushLoaded.add(k);
+      try {
+        bushTiles.addLayer(L.geoJSON(await fetchJson(`${habitatDir}/bushland/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+      } catch (err) {
+        bushLoaded.delete(k);
+        onIssue(`bushland tile ${k} failed: ${err.message}`);
+      }
+    }));
+  }
+
   const overview = L.featureGroup();
   const overviewLoaded = new Set();
   async function loadOverview() {
@@ -374,25 +393,36 @@ export function mountMap(el, options = {}) {
       selected = null;
       zones.remove();
       bushland.remove();
+      bushTiles.remove();
       overview.remove();
       return;
     }
     // Wide areas (100 km builds) add a middle level: overview tiles at zoom 11
     // and 12, one coarse bushland.json further out.
     const middle = !zoomedIn && index?.overviewTiles && map.getZoom() > 10;
+    const tiledBush = Boolean(index?.bushlandTiles);
     if (zoomedIn) {
       bushland.remove();
+      bushTiles.remove();
       overview.remove();
       zones.addTo(map);
       loadVisibleZones();
     } else if (middle) {
       zones.remove();
       bushland.remove();
+      bushTiles.remove();
       overview.addTo(map);
       loadOverview();
+    } else if (tiledBush) {
+      zones.remove();
+      overview.remove();
+      bushland.remove();
+      bushTiles.addTo(map);
+      loadBushTiles();
     } else {
       zones.remove();
       overview.remove();
+      bushTiles.remove();
       bushland.addTo(map);
     }
   }
@@ -663,6 +693,7 @@ export function mountMap(el, options = {}) {
     zones.eachLayer((tile) => tile.eachLayer(restyle));
     bushland.setStyle(zoneStyle);
     overview.eachLayer((tile) => tile.setStyle(zoneStyle));
+    bushTiles.eachLayer((tile) => tile.setStyle(zoneStyle));
   }
   // Light or dark theme changed: redraw everything painted on canvas.
   function refreshTheme() {
