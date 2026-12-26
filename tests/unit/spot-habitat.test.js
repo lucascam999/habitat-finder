@@ -227,3 +227,24 @@ test('fire: only tested preferences count; unmapped outside parks stays unknown 
   assert.equal(at('town')('copper-tailed-skink'), 1, 'no fire mapped outside parks: unknown');
   assert.equal(at('old')('untested'), 1, 'a preference that failed the records test is not scored');
 });
+
+test('bush around the walk: species whose records follow bush are marked down where little surrounds the walk, never up (27 Dec)', async () => {
+  const { coverShare, BUSH_FLOOR } = await import('../../src/spot-habitat.js');
+  // Made-up walks and species.
+  const opt = (id, m1000) => ({ id, bushCover: { m500: m1000, m1000, m2000: m1000 } });
+  const checks = [{ id: 'park', options: [opt('a', 10)] }, { id: 'bush', options: [opt('a', 95)] }, { id: 'edge', options: [opt('a', 60)] }, { id: 'old', options: [{ id: 'a' }] }];
+  const profiles = [{ id: 'bush-snake', bush: { slope: 3, ref: 0.9, walks: 20, source: 'made up' } }, { id: 'yard-skink' }];
+  const at = coverShare(checks, [], profiles);
+  assert.equal(at('bush')('bush-snake'), 1, 'more bush than where it is usually recorded: never lifted');
+  assert.ok(Math.abs(at('edge')('bush-snake') - Math.exp(3 * (0.6 - 0.9))) < 1e-9);
+  assert.equal(at('park')('bush-snake'), BUSH_FLOOR, 'almost no bush: the floor');
+  assert.equal(at('park')('yard-skink'), 1, 'no fitted need for bush: unchanged');
+  assert.equal(at('old')('bush-snake'), 1, 'never measured: unknown, unchanged');
+});
+
+test('every walk has its bush measured', () => {
+  const routes = new Map(readJson('data/routes.json').routes.map((r) => [r.id, r]));
+  const missing = readJson('data/spot-habitat.json').checks
+    .filter((c) => routes.has(c.id) && c.options.some((o) => !o.bushCover || !o.bushBeside)).map((c) => c.id);
+  assert.deepEqual(missing, [], 'run python3 -I scripts/spot-habitat/cover.py <cacheDir> <spotId>');
+});

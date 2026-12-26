@@ -27,7 +27,7 @@ import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
 import { visitLift } from './scoring/fidelity.js';
-import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare } from './spot-habitat.js';
+import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare, coverShare } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 import { timeLeft } from './gate-hours.js';
 import { kindChance, kindOf } from './animals.js';
@@ -88,16 +88,19 @@ export function createScorer(data, opts = {}) {
   const ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
   const fireAt = fireShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], Number(String(date ?? '').slice(0, 4)) || new Date().getFullYear());
   const landAt = landShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
+  const coverAt = coverShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || []);
   // Share of the walk worth searching for a species: away from houses, for
   // species tied to fresh water within reach of it, in its own habitat and on
-  // the shape of land its sources name (26 Dec).
+  // the shape of land its sources name (26 Dec), and with enough bush around
+  // the walk for species whose records follow bush (27 Dec).
   const searchedAt = (spotId, inputs = {}) => {
     const bush = besideHouses(spotId);
     const water = waterAt(spotId, inputs?.frogs?.rain72 ?? 0);
     const own = ownAt(spotId);
     const land = landAt(spotId);
     const burnt = fireAt(spotId);
-    return (id) => bush(id) * water(id) * own(id) * land(id) * burnt(id);
+    const around = coverAt(spotId);
+    return (id) => bush(id) * water(id) * own(id) * land(id) * burnt(id) * around(id);
   };
   const unscored = new Map(); // spot id -> reason it could not be scored
   // Fair in any climate: each spot's own region gives its rarity, best months

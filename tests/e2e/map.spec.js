@@ -175,11 +175,34 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#layers-panel .zone-key')).toHaveCount(7);
   await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
   await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
+  // Map styles have their own round button beside Legend, not a row inside it.
+  await expect(page.locator('#layers-panel [data-basemap]')).toHaveCount(0);
+  const styles = page.locator('#basemap-panel');
+  await page.locator('#basemap-btn').click();
+  await expect(styles).toBeVisible();
+  await expect(page.locator('#layers-panel')).toBeHidden(); // one panel at a time
+  await expect(styles.locator('button')).toHaveText(['Plain', 'Topo', 'Rock', 'Satellite']);
+  const spot = await page.locator('#basemap-btn').boundingBox();
+  const wide = page.viewportSize().width;
+  expect(spot.x + spot.width).toBeLessThanOrEqual(wide);
+  expect(wide - spot.x - spot.width).toBeLessThan(20);
+  // On a narrow phone it still sits clear of Legend.
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 360, height: 740 });
+  const legendBox = await page.locator('#layers-btn').boundingBox();
+  expect((await page.locator('#basemap-btn').boundingBox()).x).toBeGreaterThanOrEqual(legendBox.x + legendBox.width);
+  await page.setViewportSize(size);
   await page.locator('[data-basemap="rock"]').click();
+  await expect(styles).toBeHidden();
   await expect(box).toHaveAttribute('data-rock', 'on');
+  await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel .rock-key')).toBeVisible();
+  await expect(page.locator('#layers-panel .zone-keys')).toBeHidden();
+  await page.locator('#basemap-btn').click();
   await page.locator('[data-basemap="satellite"]').click();
+  await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel .rock-key')).toBeHidden();
+  await expect(page.locator('#layers-panel .zone-keys')).toBeVisible();
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
 });
 

@@ -624,6 +624,16 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
               linear-gradient(90deg, var(--zone-heath-rock) 0 50%, var(--zone-wetland-creek) 50%) bottom / 100% 50% no-repeat; }
 .map-chips { -webkit-mask-image: none; mask-image: none; }
 .layers-panel { top: calc(var(--topbar-h) + 68px + env(safe-area-inset-top)); }
+/* Map styles: a round layers button at the top right, always in reach (Lucas, 27 Dec 2026). */
+.map-chips .chip.basemap-btn { position: sticky; right: 0; margin-left: auto; width: 38px; height: 38px; padding: 0; justify-content: center; }
+/* Narrow phones: drop the little arrows so all four buttons fit without overlapping. */
+@media (max-width: 389px) { .map-chips .chip .caret { display: none; } .map-chips { gap: 6px; } }
+.basemap-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+.map-chips .chip.basemap-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.basemap-panel { position: fixed; z-index: 5; right: 12px; top: calc(var(--topbar-h) + 68px + env(safe-area-inset-top)); width: 132px; margin: 0; padding: 5px; box-shadow: 0 8px 24px var(--shadow); }
+.basemap-panel[hidden] { display: none; }
+.basemap-panel button { display: block; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.basemap-panel button[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); font-weight: 700; }
 /* Target chip on: dark chip, green edge and text (was green on green, Lucas 21 Dec). */
 .map-chips .chip.target[aria-pressed="true"] { background: var(--float); }
 .map-chips .chip.target[aria-pressed="true"] .x { color: var(--text); font-size: 1.05rem; padding: 0 2px 0 4px; }

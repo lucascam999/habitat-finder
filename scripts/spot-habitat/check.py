@@ -68,6 +68,9 @@ spec.loader.exec_module(streams)
 spec = importlib.util.spec_from_file_location('ground', ROOT / 'scripts' / 'spot-habitat' / 'ground.py')
 ground = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ground)
+spec = importlib.util.spec_from_file_location('bushcover', ROOT / 'scripts' / 'spot-habitat' / 'cover.py')
+bushcover = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bushcover)
 spec = importlib.util.spec_from_file_location('firehistory', ROOT / 'scripts' / 'spot-habitat' / 'fire.py')
 firehistory = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(firehistory)
@@ -283,6 +286,8 @@ def main(cache, ids):
         waters = dict(zip(todo, pool.map(lambda i: water.water(routes[i], cache), todo)))
         trails = dict(zip(todo, pool.map(lambda i: trailwater.trail_water(routes[i], cache), todo)))
         burns = dict(zip(todo, pool.map(lambda i: firehistory.fire(routes[i], cache), todo)))
+        around = dict(zip(todo, pool.map(lambda i: bushcover.cover(routes[i], cache), todo)))
+        beside = dict(zip(todo, pool.map(lambda i: bushcover.beside(routes[i], cache), todo)))
     for area, members in groups.items():
         net = creeks(cache, area)
         tree = STRtree([c['g'] for c in net])
@@ -298,6 +303,9 @@ def main(cache, ids):
                     o['trailLand'] = land
                 if o['id'] in burns[i]:
                     o['fire'] = burns[i][o['id']]
+                if o['id'] in around[i] and o['id'] in beside[i]:
+                    o['bushCover'] = around[i][o['id']]
+                    o['bushBeside'] = beside[i][o['id']]
             if grounds[i]:
                 rec['ground'] = grounds[i]
             was = old.get(i, {})
