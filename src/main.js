@@ -8,7 +8,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { START, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesTime, hasTarget } from './spot-filter.js';
+import { START, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -455,7 +455,7 @@ function drawTonight() {
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {
-      list.append(el('li', { class: 'row', 'data-spot-id': spot.id, 'data-unscored': '' }, el('div', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name), el('div', { class: 'meta' }, `Not scored ${whenWord()}: ${r.why || 'no forecast'}. ${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
+      list.append(el('li', { class: 'row', 'data-spot-id': spot.id, 'data-unscored': '' }, el('div', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name), el('div', { class: 'meta' }, `Not scored ${whenWord()}: ${r.why || 'no forecast'}. ${wayIn(spot)}, ${spot.difficulty.level}`)));
     }
   }
   // With every spot vetoed the list is empty but the night is still scored.
@@ -486,7 +486,7 @@ function drawTonight() {
     restList.append(el('li', { class: 'row', 'data-spot-id': spot.id },
       el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, el('small', { class: 'q-km' }, `${km} km`)),
         site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
-      el('div', { class: 'meta' }, `${veto ? `Not ${whenWord()}: ${veto.label.toLowerCase()}. ` : ''}${spot.walkInKm} km walk in, ${spot.difficulty.level}`)));
+      el('div', { class: 'meta' }, `${veto ? `Not ${whenWord()}: ${veto.label.toLowerCase()}. ` : ''}${wayIn(spot)}, ${spot.difficulty.level}`)));
   }
   // Say so when more spots are over a safety limit (West Head on a gusty night).
   const vetoLine = vetoed.length ? el('div', { class: 'meta', 'data-vetoed-count': String(vetoed.length) },
@@ -524,7 +524,7 @@ function drawTonight() {
     t.body);
   t.fill();
   t.body.replaceChildren(
-    el('h3', { class: 'q-section' }, savedIds ? 'Saved spots' : `${currentFilter.mode === 'cruise' ? 'Cruise spots' : 'Walks'}${filterWords()}`),
+    el('h3', { class: 'q-section' }, savedIds ? 'Saved spots' : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
     ...(rough ? [rough] : []),
     spots.length ? list : emptyCard(savedIds ? 'No saved spots yet. Tap the \u2606 on any spot page to save it.' : 'No verified spots match the map filters.'),
     ...(vetoLine ? [vetoLine] : []),
@@ -550,7 +550,7 @@ function timeSwitch() {
   }
   return seg;
 }
-const TIMES_ON = [['day', 'Day'], ['night', 'Night'], ['all', 'All']];
+const TIMES_ON = [['all', 'All'], ['day', 'Day'], ['night', 'Night']];
 function pressTime(value) {
   const tog = document.querySelector('[data-toggle="time"]');
   const btn = tog?.querySelector(`[data-value="${value}"]`);
@@ -878,13 +878,15 @@ function loadFilter() {
     const o = kept?.filter?.origin;
     // Dusk became Day on 26 Dec 2026.
     if (kept?.filter?.time === 'dusk') kept.filter.time = 'day';
+    // Walks and cruises are searched together since the same day: start there once.
+    if (kept?.filter && !kept.modes) kept.filter.mode = DEFAULT_FILTER.mode;
     if (kept?.date === localDate()) return { ...DEFAULT_FILTER, ...kept.filter, origin: isHomeStart(o) ? home() : o };
     return { ...DEFAULT_FILTER, origin: nextDayStart(o, home()) };
   } catch { /* private mode or an old shape: defaults */ }
   return { ...DEFAULT_FILTER, origin: home() };
 }
 function keepFilter(f) {
-  try { localStorage.setItem(FILTER_KEY, JSON.stringify({ date: localDate(), filter: f })); } catch { /* private mode */ }
+  try { localStorage.setItem(FILTER_KEY, JSON.stringify({ date: localDate(), modes: 1, filter: f })); } catch { /* private mode */ }
 }
 let currentFilter = loadFilter();
 let rankingText = 'ranked on habitat';
@@ -947,7 +949,9 @@ function cruiseLoopCard(data) {
       el('div', { class: 'meta' }, missing.length ? "Working out tonight's chances on the cruise roads..." : `No cruise road has a real chance tonight (${any.length} in range). Check Plan for a better night.`));
   }
   // A couple of the best roads on their own, each with its score (Lucas, 20 Dec).
-  const rows = roads.slice(0, 3).map((r) => {
+  // Roads already in the list above are not said twice.
+  const listed = new Set(tonightSavedOnly ? [] : picked.map((p) => p.spot.id));
+  const rows = roads.slice(0, 3).filter((r) => !listed.has(r.spot.id)).map((r) => {
     const km = Math.round(kmBetween(origin, r.spot.location) * 10) / 10;
     const site = scorer ? scorer.site(r.spot.id, km) : null;
     return el('li', { class: 'row', 'data-spot-id': r.spot.id },
@@ -962,7 +966,9 @@ function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
 }
 
-const MODE_TEXT = { walk: 'walk', cruise: 'road cruise' };
+const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
+/** How you get around a spot: the length of the walk in, or a drive. */
+const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.walkInKm} km walk in` : 'road cruise');
 const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
 const GROUP_TEXT = { all: '', snakes: 'snakes, ', frogs: 'frogs, ' };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
@@ -1225,7 +1231,7 @@ function keepChip(key, label, title) {
 const keepChips = () => [keepChip('unseen', 'Unseen only', 'Score only species you have not seen yet'), keepChip('targetsOnly', 'Targets only', 'Score only your starred target species')];
 
 // Filter sheet: the summary pill names the current picks.
-const SUMMARY = { mode: { walk: 'Walk', cruise: 'Cruise' }, time: { day: 'Day', night: 'Night', all: 'Day and night' }, group: { all: 'All', snakes: 'Snakes', frogs: 'Frogs' }, effort: { easy: 'Easy', any: 'Any', hard: 'Hard' } };
+const SUMMARY = { mode: { all: 'Walks and cruises', walk: 'Walk', cruise: 'Cruise' }, time: { day: 'Day', night: 'Night', all: 'Day and night' }, group: { all: 'All animals', snakes: 'Snakes', frogs: 'Frogs' }, effort: { any: 'Any difficulty', easy: 'Easy', hard: 'Hard' } };
 function drawSummary(f) {
   const btn = document.getElementById('filter-btn');
   if (!btn) return;
@@ -1237,7 +1243,7 @@ function drawSummary(f) {
   btn.replaceChildren(el('span', { class: 'tune', 'aria-hidden': 'true' }), 'Filter', el('span', { class: 'caret', 'aria-hidden': 'true' }));
   btn.setAttribute('aria-label', `Filters: ${bits.join(', ')}`);
   btn.title = bits.join(' \u00b7 ');
-  btn.classList.toggle('changed', bits.join() !== 'Walk,Day and night,All,Any');
+  btn.classList.toggle('changed', bits.join() !== 'Walks and cruises,Day and night,All animals,Any difficulty');
   const done = document.querySelector('[data-filter-done]');
   if (done) done.textContent = picked.length ? `Show ${picked.length} spot${picked.length === 1 ? '' : 's'}` : 'No spots match: close';
 }
@@ -1397,7 +1403,7 @@ function spotCard(p) {
     el('span', { class: 'rk' }, String(p.rank)),
     el('span', { class: 'body' },
       el('b', {}, ...[savedMark(s.id)].filter(Boolean), s.name),
-      el('small', {}, `${p.km} km away \u00b7 walk in ${s.walkInKm} km \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
+      el('small', {}, `${p.km} km away \u00b7 ${matchesMode(s, 'walk') ? `walk in ${s.walkInKm} km` : 'road cruise'} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(unsafe ? [el('small', { class: 'unsafe', 'data-unsafe': '' }, unsafe.text)] : []),
       ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${Math.max(4, Math.round(go.fill * 100))}%` }))] : [])),
     el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number));
@@ -1541,10 +1547,10 @@ const RENDERERS = {
     const summary = el('button', { type: 'button', id: 'filter-btn', class: 'chip summary', 'aria-expanded': 'false', 'aria-controls': 'filter-panel' });
     summary.addEventListener('click', () => (document.getElementById('filter-panel')?.hidden === false ? closeFilters() : openFilters()));
     const TOGGLES = [
-      ['mode', 'How', [['walk', 'Walk'], ['cruise', 'Road cruise']]],
+      ['mode', 'How', [['all', 'All'], ['walk', 'Walk'], ['cruise', 'Road cruise']]],
       ['time', 'When', TIMES_ON],
       ['group', 'Animals', [['all', 'All'], ['snakes', 'Snakes'], ['frogs', 'Frogs']]],
-      ['effort', 'Difficulty', [['easy', 'Easy'], ['any', 'Any'], ['hard', 'Hard']]],
+      ['effort', 'Difficulty', [['any', 'All'], ['easy', 'Easy'], ['hard', 'Hard']]],
       ['top', 'Show', [[10, 'Top 10'], [20, 'Top 20']]]
     ];
     const body = el('div', { class: 'filter-body' });

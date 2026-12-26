@@ -20,20 +20,26 @@ const SPOTS = [
 const ids = (list) => list.map((x) => x.spot.id);
 
 test('walk at night ranks walks by habitat and drops cruises, dusk-only and far spots', () => {
-  assert.deepEqual(ids(pickSpots(SPOTS, { ...DEFAULT_FILTER, time: 'night' })), ['frog-walk', 'gecko-walk-hard']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { ...DEFAULT_FILTER, mode: 'walk', time: 'night' })), ['frog-walk', 'gecko-walk-hard']);
+});
+
+test('walks and cruises are ranked together unless one is picked', () => {
+  assert.equal(DEFAULT_FILTER.mode, 'all');
+  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'night' })), ['frog-walk', 'cruise', 'gecko-walk-hard']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'night', top: 2 })), ['frog-walk', 'cruise'], 'one top list, not one each');
 });
 
 test('cruise, day and effort toggles', () => {
   assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'cruise' })), ['cruise']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'day' })), ['dusk-only']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { effort: 'hard' })), ['gecko-walk-hard']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { effort: 'easy' })), ['frog-walk', 'dusk-only']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'all' })), ['frog-walk', 'dusk-only', 'gecko-walk-hard'], 'All is day and night together');
+  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', time: 'day' })), ['dusk-only']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', effort: 'hard' })), ['gecko-walk-hard']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', effort: 'easy' })), ['frog-walk', 'dusk-only']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', time: 'all' })), ['frog-walk', 'dusk-only', 'gecko-walk-hard'], 'All is day and night together');
 });
 
 test('radius and top N limit the pins', () => {
-  assert.ok(ids(pickSpots(SPOTS, { radiusKm: 100 })).includes('far-away'));
-  assert.equal(pickSpots(SPOTS, { top: 1 }).length, 1);
+  assert.ok(ids(pickSpots(SPOTS, { mode: 'walk', radiusKm: 100 })).includes('far-away'));
+  assert.equal(pickSpots(SPOTS, { mode: 'walk', top: 1 }).length, 1);
   assert.equal(pickSpots(SPOTS, {})[0].rank, 1);
 });
 
@@ -59,13 +65,13 @@ test('Snakes / Frogs toggle keeps only that taxon, at night and by day', async (
     { id: 'd', taxon: 'snake' }, { id: 'e', taxon: 'snake' }
   ]);
   try {
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs' })), ['frog-walk']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', time: 'night' })), []);
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes' })), ['dusk-only']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'frogs' })), ['frog-walk']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes', time: 'night' })), []);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes' })), ['dusk-only']);
     assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', mode: 'cruise' })), ['cruise']);
     // e is a made-up diurnal snake: a day target only.
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', time: 'day' })), ['dusk-only']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs', time: 'day' })), []);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes', time: 'day' })), ['dusk-only']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'frogs', time: 'day' })), []);
   } finally {
     useSpecies([]);
   }
@@ -75,8 +81,8 @@ test('New spots only hides walked spots', async () => {
   const { useWalked } = await import('../../src/spot-filter.js');
   useWalked(['frog-walk']);
   try {
-    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: true, time: 'night' })), ['gecko-walk-hard']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: false, time: 'night' })), ['frog-walk', 'gecko-walk-hard']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', newOnly: true, time: 'night' })), ['gecko-walk-hard']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', newOnly: false, time: 'night' })), ['frog-walk', 'gecko-walk-hard']);
   } finally {
     useWalked([]);
   }

@@ -68,14 +68,25 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await openMap(page, '?data=tests/fixtures/good');
   const box = page.locator('#map');
   // Walk, day and night: only the made-up gully walk.
-  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(box).toHaveAttribute('data-spot-count', '2');
   await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeVisible();
   // Filters live in one sheet behind the summary pill.
-  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', 'Filters: Walk, Day and night, All, Any');
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', 'Filters: Walks and cruises, Day and night, All animals, Any difficulty');
   await expect(page.locator('#filter-btn')).toHaveText('Filter');
   await page.locator('#filter-btn').click();
   await expect(page.locator('#filter-panel')).toBeVisible();
+  // All is the first choice in every row that has one, and it is on.
+  for (const key of ['mode', 'time', 'group', 'effort']) {
+    const first = page.locator(`[data-toggle="${key}"] button`).first();
+    await expect(first).toHaveText('All');
+    await expect(first).toHaveAttribute('aria-pressed', 'true');
+  }
+  // Walks and cruises share the map by default.
+  await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
+  await page.locator('[data-toggle="mode"] [data-value="walk"]').click();
+  await expect(page.locator('[data-map-spot="test-park-cruise"]')).toHaveCount(0);
   await page.locator('[data-toggle="mode"] [data-value="cruise"]').click();
+  await expect(page.locator('[data-map-spot="test-gully-walk"]')).toHaveCount(0);
   await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Cruise, Day and night/);
   await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
   await expect(box).toHaveAttribute('data-spot-count', '1');
@@ -133,7 +144,7 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   // A diurnal species is a day target only: the time toggle follows it.
   await expect(page.locator('[data-toggle="time"] [data-value="day"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#map-info')).toContainText('Test Day Snake today');
-  await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '1');
+  await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '2');
 
   // Star a target, then clear the chip.
   await chip.click();
@@ -152,7 +163,7 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await page.locator('[data-target-clear]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('[data-toggle="time"] [data-value="all"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Top 10: walk, day and night');
+  await expect(page.locator('#map-info')).toContainText('Top 10: walks and cruises, day and night');
 });
 
 test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {
@@ -238,10 +249,14 @@ test('map: New spots only hides spots already walked on this phone', async ({ pa
   await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'x', date: '2026-01-01', spotId: 'test-gully-walk' }])));
   await openMap(page, '?data=tests/fixtures/good');
   const box = page.locator('#map');
-  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(box).toHaveAttribute('data-spot-count', '2');
   await page.locator('#filter-btn').click();
   await page.locator('#new-only').click();
   await expect(page.locator('#new-only')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-filter-done]')).toHaveText('Show 1 spot');
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  // The one left is a cruise, so Walk has nothing new.
+  await page.locator('[data-toggle="mode"] [data-value="walk"]').click();
   await expect(page.locator('[data-filter-done]')).toHaveText('No spots match: close');
   await expect(box).toHaveAttribute('data-spot-count', '0');
   await expect(page.locator('#map-info')).toContainText('you have walked them all');
@@ -378,9 +393,13 @@ test('today: Day, Night and All each score their own animals, and the map follow
   await expect(tab.locator('.q-g', { hasText: 'Day' })).toHaveCount(0);
   await expect(tab.locator('.evening')).toContainText('8 to 11pm');
   // The choice survives a reload, and the old Dusk choice comes back as Day.
-  await page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; localStorage.setItem(k, JSON.stringify(f)); });
+  await page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; f.filter.mode = 'walk'; delete f.modes; localStorage.setItem(k, JSON.stringify(f)); });
   await page.reload();
-  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Walk, Day, All/);
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Walks and cruises, Day, All animals/);
+  // From then on the choice is kept.
+  await page.evaluate(() => window.__hfMap.setFilter({ mode: 'walk' }));
+  await page.reload();
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Filters: Walk, Day/);
 });
 
 test('today: once the sun is down, All is the night @site', async ({ page }) => {
