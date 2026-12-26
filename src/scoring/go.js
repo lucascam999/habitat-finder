@@ -39,7 +39,8 @@ export function goLevel(pct, vetoed = false, unit = 'night') {
   if (pct === null || pct === undefined) return { level: 'na', word: 'No forecast', fill: 0, pct: null, why: 'No forecast yet' };
   const p = vetoed ? 0 : pct;
   const level = BANDS.filter((b) => p >= b.fromPercentile).length - 1;
-  const tens = Math.min(10, Math.max(0, Math.round(p / 10)));
+  // Rounded down: 85 is better than 8 in 10, never 9 in 10 (that is Definitely go).
+  const tens = p >= 95 ? 10 : Math.floor(p / 10 + 1e-9);
   const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)` : tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`;
   return { level, word: BANDS[level].word, fill: p / 100, pct: p, why };
 }
@@ -162,7 +163,7 @@ export function spotPercentile(arr, v) {
 export function combine(night, spotPct) {
   if (spotPct === null || spotPct === undefined || night.level === 'na') return night;
   const spot = goLevel(spotPct);
-  const tens = Math.min(10, Math.max(0, Math.round(spotPct / 10)));
+  const tens = Math.floor(spotPct / 10 + 1e-9);
   const spotWhy = spotPct >= 90 ? 'one of the best spots in range' : `better than ${tens} in 10 spots in range`;
   const level = Math.min(night.level, spot.level);
   return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, why: `${night.unit === 'day' ? 'Day' : 'Night'}: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };

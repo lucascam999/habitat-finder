@@ -14,9 +14,9 @@ test('no alert below the bar', () => {
 test('alert rates the night, lists the best spots, notifies the owner and links the app', () => {
   const issue = alertIssue(night, { owner: 'someone' });
   // The workflow finds repeats by the text before ":" and the date in brackets.
-  assert.equal(issue.title, 'Great night tonight: 9.2/10 (Tue 22 Dec)');
+  assert.equal(issue.title, 'Great night tonight: better than 9 in 10 nights (Tue 22 Dec)');
   assert.equal(issue.assignees, undefined);
-  assert.match(issue.body, /^@someone tonight rates 9\.2\/10/);
+  assert.match(issue.body, /^@someone tonight is one of the best nights of the year/);
   assert.match(issue.body, /#spot=possum-gully\)/);
   assert.match(issue.body, /never a guarantee/);
 });
@@ -24,7 +24,7 @@ test('alert rates the night, lists the best spots, notifies the owner and links 
 test('a test alert says it is one', () => {
   const issue = alertIssue({ ...night, threshold: 4, rating: 4.4 }, { owner: 'someone', test: true });
   assert.match(issue.title, /^Test alert: /);
-  assert.match(issue.body, /bar lowered to 4\/10/);
+  assert.match(issue.body, /bar lowered\. Tonight is better than about 4 in 10/);
 });
 
 test('strict fetcher retries, then records the failure', async () => {

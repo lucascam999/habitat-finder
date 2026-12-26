@@ -1,7 +1,7 @@
 // One rating per day. Spots, animals and numbers here are made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betterRating, dayRating, nearRows, unsafeShare } from '../../src/scoring/day-rating.js';
+import { betterRating, dayRating, nearRows, ratingWhy, unsafeShare } from '../../src/scoring/day-rating.js';
 
 const gust = { id: 'gust-veto', label: 'Gusts over 40 km/h' };
 const row = (pct, { km = 5, vetoed = false, snakes = pct } = {}) => ({
@@ -46,4 +46,10 @@ test('rates a group, a species or the day, and says nothing without a forecast',
   assert.equal(dayRating(rows, { group: 'frogs' }), null);
   assert.equal(betterRating([dayRating(rows, { part: 'day' }), dayRating(rows)]).part, 'night');
   assert.equal(betterRating([null]), null);
+});
+
+test('says what the word rests on, without a comparison once marked down for unsafe spots', () => {
+  assert.equal(ratingWhy(dayRating(many(10, 90))), 'better than 9 in 10 nights');
+  assert.equal(ratingWhy(dayRating([...many(8, 90), ...many(2, 90, { vetoed: true })])), 'better than 9 in 10 nights, 20% of spots near you too gusty');
+  assert.equal(ratingWhy(dayRating([...many(2, 90), ...many(8, 90, { vetoed: true })])), '80% of spots near you too gusty');
 });
