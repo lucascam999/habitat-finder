@@ -49,6 +49,16 @@ def polys(g):
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
+def cut(a, b):
+    """a clipped to b. Now and then GEOS trips over two edges that nearly touch
+    (TopologyException: Border Ranges run, 27 Dec 2026). Those are done again
+    snapped to a 1 cm grid, far finer than anything drawn here."""
+    try:
+        return shapely.intersection(a, b)
+    except shapely.errors.GEOSException:
+        return shapely.intersection(shapely.make_valid(a), shapely.make_valid(b), grid_size=0.01)
+
+
 def cell_box(x, y, z):
     n = 2 ** z
     lon = lambda tx: tx / n * 360 - 180
@@ -86,7 +96,7 @@ def seamless(public, x, y, k):
     edges = [cell_box(tx, ty, TILE_ZOOM).boundary for tx in range(x * k, x * k + k) for ty in range(y * k, y * k + k)]
     strips = shapely.union_all(edges).buffer(30, cap_style='flat')
     closed = public.buffer(30, quad_segs=2).buffer(-30, quad_segs=2)
-    return polys(shapely.union(public, closed.intersection(strips)))
+    return polys(shapely.union(public, cut(closed, strips)))
 
 
 def overview_cell(cell):
@@ -102,7 +112,7 @@ def overview_cell(cell):
     # Neighbouring tiles' public land too, so the seams on the cell's own edge close.
     around = [g for g in (load_public(f'{tx}_{ty}') for tx in range(x * k - 1, x * k + k + 1) for ty in range(y * k - 1, y * k + k + 1)
                           if not (x * k <= tx < x * k + k and y * k <= ty < y * k + k)) if g is not None]
-    public = seamless(polys(shapely.union_all(pub + around)), x, y, k).intersection(cell_box(x, y, OVERVIEW_ZOOM).buffer(1))
+    public = cut(seamless(polys(shapely.union_all(pub + around)), x, y, k), cell_box(x, y, OVERVIEW_ZOOM).buffer(1))
     # One ring of neighbouring tiles, so closing works across the cell edge.
     ring = [f'{tx}_{ty}' for tx in range(x * k - 1, x * k + k + 1) for ty in range(y * k - 1, y * k + k + 1)]
     by_zone = {}
@@ -112,7 +122,7 @@ def overview_cell(cell):
     out = {}
     for z, gs in by_zone.items():
         g = shapely.union_all(gs).buffer(30, quad_segs=1).buffer(-30, quad_segs=1).simplify(OVERVIEW_SIMPLIFY_M)
-        g = polys(g.intersection(box).intersection(public))
+        g = polys(cut(cut(g, box), public))
         if not g.is_empty:
             out[z] = shapely.to_wkb(g)
     return cell, out, shapely.to_wkb(public)
@@ -124,7 +134,7 @@ def coarse_cell(args):
     public = shapely.from_wkb(public_wkb)
     out = {}
     for z, g in CLOSED.items():
-        part = polys(g.intersection(box).intersection(public))
+        part = polys(cut(cut(g, box), public))
         if not part.is_empty:
             out[z] = shapely.to_wkb(part)
     return out
@@ -206,8 +216,8 @@ if __name__ == '__main__':
             pieces = [shapely.from_wkb(p[z]) for p in group if z in p]
             if pieces:
                 g = shapely.union_all(pieces).buffer(COARSE_CLOSE_M, quad_segs=2).buffer(-COARSE_CLOSE_M, quad_segs=2)
-                g = polys(g.intersection(public)).simplify(COARSE_SIMPLIFY_M, preserve_topology=True)
-                coarse[z] = polys(g.intersection(public))
+                g = polys(cut(g, public)).simplify(COARSE_SIMPLIFY_M, preserve_topology=True)
+                coarse[z] = polys(cut(g, public))
         path = os.path.join(OUT, 'bushland', f'{bx}_{by}.json')
         if write_fc(path, coarse, 1e-4, COARSE_MIN_M2):
             bush_tiles.append(f'{bx}_{by}')
