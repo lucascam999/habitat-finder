@@ -1,0 +1,170 @@
+{
+  "id": "ridge-road-night-cruise-werombi",
+  "name": "Ridge Road night cruise, Werombi",
+  "subareaId": "werombi-ridge-road",
+  "location": {
+    "lat": -34.026,
+    "lng": 150.506,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ridge Road at the W10H Firetrail",
+    "lat": -34.01616,
+    "lng": 150.50523,
+    "note": "Pull fully off on the verge beside the road, clear of the trail gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "burragorang-sca",
+  "route": {
+    "kind": "public-road",
+    "name": "Ridge Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/burragorang-state-conservation-area/visitor-info",
+      "title": "NPWS: Burragorang State Conservation Area visitor info (7am to 7pm)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/burragorang-state-conservation-area/visitor-info",
+      "title": "NPWS: Burragorang State Conservation Area visitor info (7am to 7pm)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.026&lng=150.506&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 5.9,
+    "ascentM": 9,
+    "surface": "Sealed road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Local traffic: let cars pass and never stop on the road",
+    "Wallabies and wombats on the road",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/burragorang-state-conservation-area/visitor-info",
+        "title": "NPWS: Burragorang State Conservation Area visitor info (7am to 7pm)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.026&lng=150.506&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through to homes at its far end. No gate is mapped across it.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/burragorang-state-conservation-area/visitor-info",
+      "title": "NPWS: Burragorang State Conservation Area visitor info (7am to 7pm)",
+      "checked": "2026-12-26"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "10n-trail-dharawal",
+  "name": "10N Trail, Dharawal",
+  "subareaId": "dharawal-appin-road",
+  "location": {
+    "lat": -34.232,
+    "lng": 150.835,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Side road off Appin Road at the 10N Trail",
+    "lat": -34.23701,
+    "lng": 150.83354,
+    "note": "Pull fully off on the wide shoulder, clear of the trail gate. Trucks use this road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "dharawal-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Firetrail No. 10N",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info",
+      "title": "NPWS: Dharawal National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info",
+      "title": "NPWS: Dharawal National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.232&lng=150.835&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 27,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.2,
+    "ascentM": 19,
+    "surface": "Dirt fire trail"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Follow the fire trail north.",
+    "Scan logs, low branches and the bare edges of the trail.",
+    "Turn back at the marked point.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Trucks on the road beside the start",
+    "Rough, steep sections and washed out ruts",
+    "Little or no phone signal",
+    "Ticks in the undergrowth"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info",
+        "title": "NPWS: Dharawal National Park visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.232&lng=150.835&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
