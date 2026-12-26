@@ -20,6 +20,13 @@ function picture(name, photo) {
   return box;
 }
 
+/** The plain reasons on their own: also the top of an opened spot on Today. */
+export function whyList(why) {
+  return el('ul', { class: 'why-list' }, ...why.reasons.map((r) => el('li', { class: r.good ? 'good' : 'bad', 'data-reason': r.id },
+    el('i', { role: 'img', 'aria-label': r.good ? 'Helps' : 'Holds it back' }, r.good ? '+' : '\u2212'),
+    el('span', {}, `${r.text}.`))));
+}
+
 /**
  * @param {object|null} why  whySpot() result.
  * @param {{photosOf?: (id: string) => object[], onOpenSpecies?: (id: string) => void}} o
@@ -27,9 +34,7 @@ function picture(name, photo) {
  */
 export function whyCard(why, { photosOf = () => [], onOpenSpecies } = {}) {
   if (!why?.reasons.length) return null;
-  const reasons = el('ul', { class: 'why-list' }, ...why.reasons.map((r) => el('li', { class: r.good ? 'good' : 'bad', 'data-reason': r.id },
-    el('i', { role: 'img', 'aria-label': r.good ? 'Helps' : 'Holds it back' }, r.good ? '+' : '\u2212'),
-    el('span', {}, `${r.text}.`))));
+  const reasons = whyList(why);
   const species = why.notable.map((s) => {
     const b = el('button', { type: 'button', class: 'why-sp', 'data-notable': s.id },
       picture(s.name, photosOf(s.id)[0]),
