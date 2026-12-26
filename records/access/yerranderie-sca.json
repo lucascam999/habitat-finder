@@ -1,0 +1,34 @@
+{
+  "id": "yerranderie-sca",
+  "name": "Yerranderie State Conservation Area",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Yerranderie State Conservation Area",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull fully off the road beside the trail, clear of any gate."
+  },
+  "notes": "NPWS lists the stock route and Yerranderie Regional Park next door as always open, but they may close for poor weather or fire danger. No separate hours were found for the conservation area, so check signs on the night. Very remote: carry spare fuel and water.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route visitor info (always open, unsealed, AWD or 4WD)",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://www.nationalparks.nsw.gov.au//visit-a-park/parks/yerranderie-regional-park/visitor-info",
+      "title": "NPWS: Yerranderie Regional Park visitor info (always open, reached by the Oberon Colong stock route)",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by NPWS, Yerranderie State Conservation Area",
+      "checked": "2026-12-26"
+    }
+  ]
+}
