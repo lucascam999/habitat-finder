@@ -4952,6 +4952,284 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "boarding-house-dam-watagans",
+   "options": [
+    {
+     "id": "track",
+     "label": "Circuit and Turners walking tracks",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "The rainforest creek loop first, then the lower part of Turners Track and back to the car.",
+     "waypoints": [
+      [
+       151.405659,
+       -32.998264
+      ],
+      [
+       151.404355,
+       -32.998848
+      ],
+      [
+       151.403847,
+       -32.999477
+      ],
+      [
+       151.404918,
+       -33.000174
+      ],
+      [
+       151.404401,
+       -32.999324
+      ],
+      [
+       151.405141,
+       -32.999021
+      ],
+      [
+       151.405659,
+       -32.998264
+      ],
+      [
+       151.406374,
+       -32.997749
+      ],
+      [
+       151.405791,
+       -32.99539
+      ],
+      [
+       151.406374,
+       -32.997749
+      ],
+      [
+       151.405659,
+       -32.998264
+      ]
+     ],
+     "return": "loop",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "mount-sugarloaf-west-track",
+   "options": [
+    {
+     "id": "track",
+     "label": "Mount Sugarloaf walking tracks",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the summit car park, west through the forest below the towers, then along the ridge edge and back the same way.",
+     "waypoints": [
+      [
+       151.539419,
+       -32.890356
+      ],
+      [
+       151.539587,
+       -32.888973
+      ],
+      [
+       151.536404,
+       -32.88934
+      ],
+      [
+       151.533947,
+       -32.889887
+      ],
+      [
+       151.53442,
+       -32.889343
+      ],
+      [
+       151.53903,
+       -32.887519
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "astills-road-trail-werakata",
+   "options": [
+    {
+     "id": "track",
+     "label": "Fire trail off Astills Road",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Straight in along the fire trail through flat ironbark forest, and back the same way.",
+     "waypoints": [
+      [
+       151.369865,
+       -32.796131
+      ],
+      [
+       151.372958,
+       -32.795121
+      ],
+      [
+       151.379953,
+       -32.792789
+      ],
+      [
+       151.383907,
+       -32.791342
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "cutAtM": 1200
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "wildflower-walk-belmont-wetlands",
+   "options": [
+    {
+     "id": "track",
+     "label": "Wildflower Walk",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Out through the sand plain on the signposted walk and back the same way.",
+     "waypoints": [
+      [
+       151.685544,
+       -33.022192
+      ],
+      [
+       151.683902,
+       -33.02362
+      ],
+      [
+       151.681508,
+       -33.026111
+      ],
+      [
+       151.679578,
+       -33.028332
+      ],
+      [
+       151.67792,
+       -33.02972
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true,
+   "noRockStops": "Flat coastal sand plain, no rock."
+  },
+  {
+   "spotId": "finchley-track-cruise-yengo",
+   "options": [
+    {
+     "id": "track",
+     "label": "Finchley Track",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive along the unsealed ridge road from Upper Yango Creek Road to the Finchley lookout car park and back.",
+     "waypoints": [
+      [
+       151.078439,
+       -32.988554
+      ],
+      [
+       151.026162,
+       -32.980527
+      ],
+      [
+       151.020995,
+       -32.977725
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "putty-road-trail-yengo-west",
+   "options": [
+    {
+     "id": "track",
+     "label": "Fire trail off Putty Road",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the ridge trail into the national park and back the same way.",
+     "waypoints": [
+      [
+       150.687632,
+       -32.973852
+      ],
+      [
+       150.689568,
+       -32.973394
+      ],
+      [
+       150.691392,
+       -32.96959
+      ],
+      [
+       150.696857,
+       -32.964572
+      ],
+      [
+       150.699497,
+       -32.959458
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "cutAtM": 1900
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "nullo-mountain-road-cruise",
+   "options": [
+    {
+     "id": "track",
+     "label": "Nullo Mountain Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive across the top of the mountain through cool, tall forest, turning back before the farms.",
+     "waypoints": [
+      [
+       150.222437,
+       -32.749788
+      ],
+      [
+       150.222818,
+       -32.733416
+      ],
+      [
+       150.225077,
+       -32.72377
+      ],
+      [
+       150.229033,
+       -32.706497
+      ],
+      [
+       150.230307,
+       -32.698089
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},
