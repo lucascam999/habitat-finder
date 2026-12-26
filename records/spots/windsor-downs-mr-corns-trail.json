@@ -1,0 +1,257 @@
+{
+  "id": "windsor-downs-mr-corns-trail",
+  "name": "Mr Corns Trail, Windsor Downs",
+  "subareaId": "windsor-downs",
+  "location": {
+    "lat": -33.6555,
+    "lng": 150.8055,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Sanctuary Drive verge at the trail gate, Windsor Downs",
+    "lat": -33.66122,
+    "lng": 150.80345,
+    "note": "Street parking beside the signposted National Parks trail. Leave the gate clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "windsor-downs-nr",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Mr Corns Trail",
+    "source": {
+      "url": "https://www.discoverthehawkesbury.com.au/trending/windsordowns",
+      "title": "Discover the Hawkesbury: Exploring Windsor Downs Nature Reserve, park on Sanctuary Drive by the signposted trail, water tank about 2 km in",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/windsor-downs-nature-reserve",
+      "title": "NPWS: Windsor Downs Nature Reserve, open, access by Sanctuary Drive and Surprise Crescent",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6555&lng=150.8055&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 97,
+    "last90Days": 9,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Castlereagh woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Wet hollows and small creeks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3,
+    "ascentM": 12,
+    "surface": "Flat, wide management trail"
+  },
+  "howTo": [
+    "Walk in slowly and scan the bare trail ahead for snakes and geckos crossing.",
+    "Look over fallen timber, bark and tree bases beside the trail by headlamp. Leave logs and bark where they are.",
+    "After heavy rain, stop at pools and wet hollows to listen for burrowing frogs and toadlets.",
+    "Turn back at the clearing near the old water tank, where several trails meet. Small side tracks are easy to confuse at night: stay on the wide trail."
+  ],
+  "hazards": [
+    "Many side tracks: easy to lose your way in the dark",
+    "Ticks and mosquitoes in warm weather",
+    "Kangaroos on the trail after dark"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.discoverthehawkesbury.com.au/trending/windsordowns",
+        "title": "Discover the Hawkesbury: Exploring Windsor Downs Nature Reserve, park on Sanctuary Drive by the signposted trail, water tank about 2 km in",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/castlereagh-agnes-banks-windsor-downs-nature-reserves-plan-of-management-990089.pdf",
+        "title": "NPWS: Plan of management, walking on formed management trails, planned for day use, public entrances on Sanctuary Drive, Surprise Crescent and Alex Place",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/windsor-downs-nature-reserve",
+        "title": "NPWS: Windsor Downs Nature Reserve, open, access by Sanctuary Drive and Surprise Crescent",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6555&lng=150.8055&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
