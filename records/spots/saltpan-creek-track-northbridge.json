@@ -1,0 +1,161 @@
+{
+  "id": "saltpan-creek-track-northbridge",
+  "name": "Saltpan Creek Track, Northbridge",
+  "subareaId": "saltpan-creek-northbridge",
+  "location": {
+    "lat": -33.8155,
+    "lng": 151.222,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Dorset Road, Northbridge",
+    "lat": -33.81437,
+    "lng": 151.22674,
+    "note": "Park legally at the end of Dorset Road, where the track starts. Houses nearby: keep noise and torches down."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "willoughby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Saltpan Creek Track",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.8155/151.2220",
+      "title": "OpenStreetMap: Saltpan Creek Track from the end of Dorset Road, Northbridge",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Willoughby City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: the route runs on RE1 public recreation lots 687 and 688//DP752067 along Saltpan Creek",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.815&lng=151.222&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1200 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.2,
+    "allTime": 148,
+    "last90Days": 11,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone slopes above the creek",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Moist gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.0,
+    "ascentM": 78,
+    "surface": "Bush track with steps"
+  },
+  "howTo": [
+    "Park at the end of Dorset Road and take the Saltpan Creek Track down into the bush.",
+    "Follow the track west along the slopes above the creek, scanning sandstone ledges for geckos and listening for frogs in the gullies.",
+    "Turn around where this map line ends before Tunks Park and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Steps and rocky sections: slippery when wet",
+    "Mangrove mud by the creek: stay on the track"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://willoughby.nsw.gov.au/Environment/Bushland-and-Wildlife/Bushwalking-Tracks/The-Round-Willoughby-Walk/Tracks/Route-2-Northbridge",
+        "title": "Willoughby City Council: Round Willoughby Walk route 2, Northbridge, past Salt Pan Creek with views over Tunks Park",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning zones: the route runs on RE1 public recreation lots 687 and 688//DP752067 along Saltpan Creek",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8155/151.2220",
+        "title": "OpenStreetMap: Saltpan Creek Track from the end of Dorset Road, Northbridge",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.815&lng=151.222&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1200 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
