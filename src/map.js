@@ -5,6 +5,7 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter.js';
 import { TILE_ZOOM, tilesFor } from './tiles.js';
+import { optionBounds } from './route-lines.js';
 
 export { tilesFor };
 
@@ -664,7 +665,7 @@ export function mountMap(el, options = {}) {
   let afterGate = null;
   // Zoom out to the whole walk in from the parking outside the gate.
   function showAfterGate() {
-    if (!afterGate) return;
+    if (!afterGate?.path) return;
     const h = map.getSize().y;
     map.fitBounds(L.latLngBounds(afterGate.path), { paddingTopLeft: [24, 90], paddingBottomRight: [24, Math.round(h * 0.5) + 16], maxZoom: 16 });
   }
@@ -674,8 +675,12 @@ export function mountMap(el, options = {}) {
     const bounds = L.latLngBounds([[spot.location.lat, spot.location.lng], [spot.parking.lat, spot.parking.lng]]);
     const opts = route ? route.options : [];
     const sel = opts.find((o) => o.id === selectedId) || opts[0];
+    // The line of a spot just opened may still be on its way: frame its box, draw it when it is here.
+    if (sel) bounds.extend(optionBounds(sel));
     // Others first, so the chosen route draws on top.
     for (const o of [...opts.filter((x) => x !== sel), ...(sel ? [sel] : [])]) {
+      if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
+      if (!o.path) continue;
       const on = o === sel;
       const colour = colours[o.pick] || 'var(--route-main)';
       // Search corridor: a soft wide band either side of the chosen route.
@@ -684,15 +689,13 @@ export function mountMap(el, options = {}) {
       const line = L.polyline(o.path, { renderer: siteRenderer, color: colour, weight: on ? 5 : 3, opacity: on ? 1 : 0.55, dashArray: o.pick === 'flat' ? '6 7' : null, className: `hf-route${on ? ' on' : ''}` });
       line.on('click', (e) => { L.DomEvent.stopPropagation(e); onRouteTap(o.id); });
       site.addLayer(line);
-      if (on) bounds.extend(line.getBounds());
-      if (o.parking) site.addLayer(L.marker([o.parking.lat, o.parking.lng], { icon: pinIcon('P', 'park alt'), title: o.parking.name, keyboard: false }));
     }
     // Access leg: from the car to where the walk starts (a gate), not part of the walk.
-    if (sel?.accessLeg) {
+    if (sel?.accessLeg?.path) {
       site.addLayer(L.polyline(sel.accessLeg.path, { renderer: siteRenderer, color: 'var(--route-case)', weight: 6, opacity: 0.5, interactive: false }));
       site.addLayer(L.polyline(sel.accessLeg.path, { renderer: siteRenderer, color: '#f4f1e8', weight: 3, opacity: 0.95, dashArray: '1 8', lineCap: 'round', interactive: false, className: 'hf-access' }));
     }
-    for (const st of sel?.stops || []) {
+    for (const st of sel?.path ? sel.stops || [] : []) {
       const pin = L.marker(st.at, { icon: pinIcon(String(st.n), `stop k-${st.kind || 'note'}`), title: st.title, keyboard: false, riseOnHover: true });
       pin.on('click', (e) => { L.DomEvent.stopPropagation(e); focusStop(st.n, false); onStopTap(st.n); });
       stopPins.set(st.n, pin);
@@ -702,8 +705,10 @@ export function mountMap(el, options = {}) {
     // After the gate locks: the outside parking and the dotted walk in from it.
     afterGate = route?.afterGate || null;
     if (afterGate) {
-      site.addLayer(L.polyline(afterGate.path, { renderer: siteRenderer, color: 'var(--route-case)', weight: 6, opacity: 0.5, interactive: false }));
-      site.addLayer(L.polyline(afterGate.path, { renderer: siteRenderer, color: '#f4f1e8', weight: 3, opacity: 0.95, dashArray: '1 8', lineCap: 'round', interactive: false, className: 'hf-aftergate' }));
+      if (afterGate.path) {
+        site.addLayer(L.polyline(afterGate.path, { renderer: siteRenderer, color: 'var(--route-case)', weight: 6, opacity: 0.5, interactive: false }));
+        site.addLayer(L.polyline(afterGate.path, { renderer: siteRenderer, color: '#f4f1e8', weight: 3, opacity: 0.95, dashArray: '1 8', lineCap: 'round', interactive: false, className: 'hf-aftergate' }));
+      }
       site.addLayer(L.marker([afterGate.parking.lat, afterGate.parking.lng], { icon: pinIcon(afterGate.parking.unconfirmed ? 'P?' : 'P', 'park after'), title: `After the gate locks: ${afterGate.parking.name}${afterGate.parking.unconfirmed ? ' (unconfirmed)' : ''}`, keyboard: false }));
     }
     if (!opts.length) {

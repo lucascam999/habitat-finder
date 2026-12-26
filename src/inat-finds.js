@@ -104,6 +104,15 @@ export function spotOf(o, spots) {
   return { id: near[0].id, m: Math.round(near[0].m) };
 }
 
+/** Degrees, well over a kilometre: further from the box round a track than this, spotOf() never picks it. */
+const FAR = 0.02;
+/** Spots with a track near one of this phone's sightings: the only ones whose lines placing them needs. */
+export function spotsNearFinds(spots, boundsOf, store = globalThis.localStorage) {
+  const at = cachedFindObs(store).filter((o) => !o.hidden && typeof o.lat === 'number');
+  if (!at.length) return [];
+  return spots.filter((s) => boundsOf(s.id).some(([[south, west], [north, east]]) => at.some((o) => o.lat > south - FAR && o.lat < north + FAR && o.lng > west - FAR && o.lng < east + FAR))).map((s) => s.id);
+}
+
 /**
  * Everything worked out about this phone's sightings, newest first.
  * @param {object} o { speciesByTaxon, spots: [{id, paths}], walks: [{log, loc, trails}], store }

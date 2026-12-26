@@ -17,9 +17,11 @@
 // every script that reads these files run it by themselves. --add saves the
 // records in a file with the same layout as the joined one, such as what
 // scripts/routes/build.py writes, and leaves every other record alone.
+// data/routes-light.json is made from the routes as well (slim-routes.mjs).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { slimRoutes } from './slim-routes.mjs';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -34,6 +36,8 @@ export const SETS = {
   'local-records': { file: 'data/local-records.json', key: 'spots', pad: 4 },
   recipes: { file: 'scripts/routes/recipes.json', key: 'routes', pad: 2, id: 'spotId' }
 };
+/** Also made here, from data/routes.json: what the app loads at the start. Never edited, so it is only ever written. */
+export const LIGHT_ROUTES = 'data/routes-light.json';
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
 /** The text of each item in the list called key, and the file with that list emptied. Text, not values, so numbers like 3.0 stay as written. */
@@ -138,6 +142,7 @@ export function add(name, file, { root = ROOT } = {}) {
 
 const hash = (text) => createHash('sha1').update(text).digest('hex');
 const readOr = (f, or) => { try { return readFileSync(f, 'utf8'); } catch { return or; } };
+const lightText = (root) => slimRoutes(readFileSync(root + SETS.routes.file, 'utf8'));
 function put(file, text) {
   const tmp = `${file}.${process.pid}.tmp`;
   writeFileSync(tmp, text);
@@ -164,7 +169,8 @@ function locked(root, work) {
 export function sync({ root = ROOT, take = null, names = Object.keys(SETS) } = {}) {
   // Nearly always there is nothing to do, and then nobody has to wait.
   const known = JSON.parse(readOr(`${root}records/.sync.json`, '{}'));
-  if (names.every((name) => { const now = readOr(root + SETS[name].file, null); return now !== null && known[name] === hash(now) && now === joined(name, root); })) return {};
+  if (names.every((name) => { const now = readOr(root + SETS[name].file, null); return now !== null && known[name] === hash(now) && now === joined(name, root); })
+    && (!names.includes('routes') || readOr(root + LIGHT_ROUTES, null) === lightText(root))) return {};
   return locked(root, () => {
     const stateFile = `${root}records/.sync.json`;
     const state = JSON.parse(readOr(stateFile, '{}'));
@@ -186,6 +192,10 @@ export function sync({ root = ROOT, take = null, names = Object.keys(SETS) } = {
         if (want !== now) put(file, want);
       }
       state[name] = hash(want);
+    }
+    if (names.includes('routes')) {
+      const light = lightText(root);
+      if (readOr(root + LIGHT_ROUTES, null) !== light) put(root + LIGHT_ROUTES, light);
     }
     const next = JSON.stringify(state);
     if (next !== readOr(stateFile, '')) put(stateFile, next);

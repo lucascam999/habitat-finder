@@ -19,7 +19,7 @@ function sections({ spotCount, speciesCount }) {
   return [
     ['start', 'Quick start', () => [steps(
       'Set your home on Me. To start somewhere else, tap the place name at the top.',
-      'Open Today. The best spots are listed first. Day, Night, Late night or All is under Filter and sort.',
+      'Open Today. The best spots are listed first. Tap the bubbles at the top for day or night, and for frogs, lizards or snakes.',
       'Tap a spot, then Open spot for the route, parking and closing times.',
       'Not a good day or night? Open Plan to find a better one this week.')]],
     ['tabs', 'What each tab does', () => [list([
@@ -45,7 +45,9 @@ function sections({ spotCount, speciesCount }) {
       ['Why this spot', 'On each spot page: what helps the score today, what holds it back, and the most exciting animals with a real chance there.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
       ['Words and colours', 'Good, Fair and so on rate a day or a night. Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
-      ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after.'],
+      ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after. It follows the bubbles above it.'],
+      ['Lizards and Snakes', 'Every kind, day and night: Lizards is geckos after dark and skinks, dragons and monitors by day. Pick Day or Night to count only those. Turtles are under All.'],
+      ['How close to ideal weather', 'The dashed lines cross at the forecast. On Plan, tap a day and they move to that day.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],

@@ -25,7 +25,7 @@ import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
 import { regionalContext } from './scoring/regions.js';
-import { addFinds, fillFindWeather, findSummary, placedFinds } from './inat-finds.js';
+import { addFinds, fillFindWeather, findSummary, placedFinds, spotsNearFinds } from './inat-finds.js';
 import { LOGGED_WINDOW } from './scoring/day.js';
 import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
 
@@ -607,8 +607,21 @@ export function renderIntel(root, data, ctx = {}) {
     filling ??= fillFindWeather(cachedFindObs(store), { today: localDate(), store }).finally(() => { filling = null; });
     return filling;
   }
+  // Placing his finds takes the mapped lines near them, which come when asked for.
+  const linesLeft = () => (ctx.lines && cachedFindObs(store).length ? [...readLogs().map((l) => l.spotId), ...spotsNearFinds(data.spots, ctx.lines.bounds, store)].filter((id) => !ctx.lines.has(id)) : []);
+  let asking = false;
+  /** Placed finds for the life list, or null while lines are on their way: the list is then drawn again. */
+  function findsNow() {
+    const want = linesLeft();
+    if (!want.length) return myFinds();
+    if (!asking) {
+      asking = true;
+      ctx.lines.loadAll(want).then(() => { asking = false; if (state.lifeView && want.some(ctx.lines.has)) draw(); });
+    }
+    return null;
+  }
   function myFinds() {
-    const paths = (id) => (ctx.routeFor?.(id)?.options || []).map((o) => o.path);
+    const paths = (id) => (ctx.lines?.whole(id)?.options || []).map((o) => o.path);
     const walks = readLogs().map((log) => ({ log, loc: data.spots.find((s) => s.id === log.spotId)?.location || log.place || null, trails: paths(log.spotId) }));
     return placedFinds({ speciesByTaxon: byTaxon, spots: data.spots.map((s) => ({ id: s.id, paths: paths(s.id) })), walks, store });
   }
@@ -636,6 +649,7 @@ export function renderIntel(root, data, ctx = {}) {
         });
         const noPlace = logs.filter((l) => !locOf(l)).length;
         await fillFinds();
+        await ctx.lines?.loadAll(linesLeft());
         const all = addFinds(rows, myFinds(), { speciesId: sp.id, rainInput: m.rain.input, valueAt: m.at, fitOf, dayAnimal: sp.group === 'dusk' });
         return { rows: all.rows, finds: all.finds, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - rows.length, noTime: all.noTime, noWeather: all.noWeather } };
       }
@@ -737,7 +751,7 @@ export function renderIntel(root, data, ctx = {}) {
       sort.append(b);
     }
     const seen = entries.filter(([, l]) => l.seen).length;
-    const worked = findSummary(myFinds());
+    const worked = findSummary(findsNow() || []);
     const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
     const list = el('ul', { class: 'in-list in-lifelist' }, ...entries.map(([id, l]) => {
       const sp = byId.get(id);

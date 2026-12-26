@@ -230,7 +230,6 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .score-tile { background: var(--panel-2); border-radius: 10px; padding: 7px 4px; text-align: center; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; }
 .score-tile b { font-size: 17px; color: var(--text); margin: 2px 0; }
 .score-tile.g-frogs b { color: var(--accent); }
-.score-tile.g-dusk b { color: var(--accent-2); }
 .score-species { list-style: none; margin: 0; padding: 0; }
 .score-species li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
 .score-species small { display: block; color: var(--muted); font-size: 11px; }
@@ -246,7 +245,6 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .q-g { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.72rem; color: var(--muted); }
 .q-g b { font-size: 0.8rem; color: var(--text); font-weight: 650; }
 .q-g.g-frogs b { color: var(--accent); }
-.q-g.g-dusk b { color: var(--accent-2); }
 .q-pills .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .q-pills .q-groups { flex-wrap: wrap; margin-top: 6px; }
 .q-pills .q-g { background: var(--panel-2); border-radius: 999px; padding: 3px 8px; }
@@ -288,6 +286,7 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-stats span { font-size: 0.68rem; color: var(--muted); }
 .profile-box { position: relative; }
 .profile { display: block; width: 100%; height: 64px; }
+.profile-wait { height: 64px; }
 .profile-axis { position: absolute; left: 2px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.62rem; color: var(--muted); pointer-events: none; }
 .sd-gap { margin-top: 10px; }
 .sd-mix { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 4px; background: var(--panel-2); }
@@ -464,6 +463,8 @@ body[data-view="map"] .map-fab { display: block; }
 .hf-spot-faint { opacity: 0.45; }
 /* Planner (20 Dec): day strip with the best outings underneath. */
 .plan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; align-items: center; }
+/* Animals start their own line under When. */
+.chips-break { flex-basis: 100%; height: 0; }
 .plan-chips button { font: inherit; font-size: 0.78rem; padding: 6px 11px; border-radius: 999px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
 .plan-chips button[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); border-color: var(--accent); }
 .plan-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
