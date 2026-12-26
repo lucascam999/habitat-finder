@@ -1,0 +1,139 @@
+{
+  "id": "grassy-gully-trail-morton-sca",
+  "name": "Grassy Gully trail, west of Nowra",
+  "subareaId": "west-nowra-morton-sca",
+  "location": {
+    "lat": -34.861,
+    "lng": 150.402,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Grassy Gully Road at the trail",
+    "lat": -34.85679,
+    "lng": 150.40888,
+    "note": "Dirt pull-off where the trail leaves the road. Pull right off the road.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "morton-sca",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Grassy Gully Logging Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-state-conservation-area",
+      "title": "NPWS: Morton State Conservation Area park page",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-state-conservation-area",
+      "title": "NPWS: Morton State Conservation Area park page",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.861&lng=150.402&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 2,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.2,
+    "ascentM": 45,
+    "surface": "Dirt fire trail"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Follow the old trail west from the road.",
+    "Scan logs, tree trunks and the bare sides of the trail.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Remote: little or no phone signal, and few cars pass",
+    "No signs on this trail: keep to the map line",
+    "Washed out ruts"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-state-conservation-area",
+        "title": "NPWS: Morton State Conservation Area park page",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.861&lng=150.402&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
