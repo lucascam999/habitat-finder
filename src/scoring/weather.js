@@ -29,6 +29,26 @@ export function forecastUrl(lat, lng, timezone = 'Australia/Sydney') {
   return `https://api.open-meteo.com/v1/forecast?${p}`;
 }
 
+/**
+ * Where a time sits in a forecast's list of times, or -1. Searching the list
+ * itself was two thirds of the time Plan took to draw (26 Dec 2026: hundreds of
+ * spots, 7 days), so each list is indexed once. A list is never edited after.
+ */
+const indexes = new WeakMap();
+export function timeIndex(times, iso) {
+  let at = indexes.get(times);
+  if (!at) indexes.set(times, (at = new Map(times.map((t, i) => [t, i]))));
+  return at.get(iso) ?? -1;
+}
+
+/** The forecast's label for an hour of a date; 24 and on fall on the next day. */
+const labels = new Map();
+function hourLabel(date, hour) {
+  const key = `${date}|${hour}`;
+  if (!labels.has(key)) labels.set(key, `${new Date(Date.parse(`${date}T00:00:00Z`) + hour * 3600000).toISOString().slice(0, 13)}:00`);
+  return labels.get(key);
+}
+
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const max = (xs) => (xs.length ? Math.max(...xs) : null);
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
@@ -52,9 +72,17 @@ export function resolveWindow(window, sunsetMin, sunriseMin = null) {
   return { start: one(window.start), end: one(window.end) };
 }
 
+const lights = new WeakMap(); // forecast -> its days worked out so far
 /** Sunrise and sunset on a date, in minutes after local midnight. */
 export function daylight(om, date, place) {
-  const iso = om.daily.sunset[om.daily.time.indexOf(date)];
+  if (!lights.has(om)) lights.set(om, new Map());
+  const done = lights.get(om);
+  const key = `${date}|${place.lat}|${place.lng}`;
+  if (!done.has(key)) done.set(key, daylightOf(om, date, place));
+  return done.get(key);
+}
+function daylightOf(om, date, place) {
+  const iso = om.daily.sunset[timeIndex(om.daily.time, date)];
   const sunset = iso ? hhmmToMin(iso.slice(11, 16)) : 20 * 60;
   return { sunset, sunrise: sunset - Math.round(dayLengthMin(date, place.lat, place.lng)) };
 }
@@ -65,11 +93,11 @@ export function daylight(om, date, place) {
  * @returns {{hour: number, gust: number|null, rain: number|null, thunder: boolean}[]}
  */
 export function windowHours(om, date, window) {
-  const sunset = om.daily.sunset[om.daily.time.indexOf(date)];
+  const sunset = om.daily.sunset[timeIndex(om.daily.time, date)];
   const win = 'startMin' in window ? { start: window.startMin, end: window.endMin } : resolveWindow(window, sunset ? hhmmToMin(sunset.slice(11, 16)) : 20 * 60);
   const out = [];
   for (let hour = Math.floor(win.start / 60); hour * 60 < win.end; hour++) {
-    const i = om.hourly.time.indexOf(`${date}T${String(hour).padStart(2, '0')}:00`);
+    const i = timeIndex(om.hourly.time, `${date}T${String(hour).padStart(2, '0')}:00`);
     if (i < 0) continue;
     out.push({ hour, gust: om.hourly.wind_gusts_10m[i + 1] ?? null, rain: om.hourly.precipitation[i + 1] ?? null, thunder: om.hourly.weather_code[i] >= 95 });
   }
@@ -115,8 +143,8 @@ export function roughLines(spots, gustLimit = null) {
  */
 export function nightInputs(om, date, window, place) {
   const t = om.hourly.time;
-  const idx = (iso) => t.indexOf(iso);
-  const dayIdx = om.daily.time.indexOf(date);
+  const idx = (iso) => timeIndex(t, iso);
+  const dayIdx = timeIndex(om.daily.time, date);
   if (dayIdx < 0) throw new Error(`no daily data for ${date}`);
   const light = daylight(om, date, place);
   const win = resolveWindow(window, light.sunset, light.sunrise);
@@ -124,10 +152,7 @@ export function nightInputs(om, date, window, place) {
   // Hours inside the window: each hourly value stands for its whole hour.
   const hours = [];
   for (let m = Math.floor(win.start / 60) * 60; m < win.end; m += 60) {
-    const d = new Date(`${date}T00:00:00Z`);
-    d.setUTCMinutes(m);
-    const iso = d.toISOString().slice(0, 13) + ':00';
-    const i = idx(iso);
+    const i = idx(hourLabel(date, m / 60));
     if (i >= 0) hours.push(i);
   }
   if (!hours.length) throw new Error(`no hourly data in the window on ${date}`);

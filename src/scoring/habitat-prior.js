@@ -88,14 +88,21 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
       .filter((x) => x.rate >= ADD_FROM)
       .sort((a, b) => b.rate - a.rate);
   }
-  // Which spots each species is recorded at (not for threatened species).
-  const where = new Map();
-  for (const spot of spots) {
-    if (skip.has(spot.id)) continue;
-    for (const [id, r] of Object.entries(records.get(spot.id)?.local ?? {})) if (!hidden.has(id) && (r.allTime ?? 0) > 0) (where.get(id) ?? where.set(id, []).get(id)).push(spot);
-  }
-  const near = (spot, id) => Boolean(spot.location) && (where.get(id) ?? [])
-    .some((other) => other.id !== spot.id && other.location && kmBetween(other.location, spot.location) <= NEAR_KM);
+  // What is recorded at each spot (not threatened species), and per spot what
+  // is recorded at the others near it: worked out once, as every day scored asks.
+  const at = spots.filter((s) => s.location && !skip.has(s.id))
+    .map((s) => ({ spot: s, ids: Object.entries(records.get(s.id)?.local ?? {}).filter(([id, r]) => !hidden.has(id) && (r.allTime ?? 0) > 0).map(([id]) => id) }));
+  const nearby = new Map();
+  const near = (spot, id) => {
+    if (!spot.location) return false;
+    if (!nearby.has(spot.id)) {
+      nearby.set(spot.id, new Set(at
+        // A degree of latitude is over 110 km, so most spots are ruled out without the full distance.
+        .filter(({ spot: o }) => o.id !== spot.id && Math.abs(o.location.lat - spot.location.lat) * 110 <= NEAR_KM && kmBetween(o.location, spot.location) <= NEAR_KM)
+        .flatMap((x) => x.ids)));
+    }
+    return nearby.get(spot.id).has(id);
+  };
   return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
 }
 

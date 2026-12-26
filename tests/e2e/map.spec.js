@@ -656,6 +656,20 @@ test('cruise: a walk that parks on the road is a numbered stop that opens the wa
   await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', 'gibberagong-track-bobbin-head');
 });
 
+test('a spot page redrawn right after a tap keeps the sections that tap opened @site', async ({ page }) => {
+  // A score arriving redraws the page, sometimes before the browser has reported what was just opened.
+  await page.goto('/index.html#spot=bobbin-head-roads-night-cruise');
+  await expect(page.locator('#tab-spot .sd-score')).toHaveCount(1, { timeout: 15000 });
+  const [open, all] = await page.evaluate(() => {
+    document.querySelector('#tab-spot [data-open-all]').click();
+    document.querySelector('#tab-spot .sd-save').click(); // saving redraws the page
+    const boxes = [...document.querySelectorAll('#tab-spot details[data-fold]')];
+    return [boxes.filter((b) => b.open).length, boxes.length];
+  });
+  expect(all).toBeGreaterThan(2);
+  expect(open).toBe(all);
+});
+
 test('the kept forecast stays out of the space walks are saved in, however many spots there are @site', async ({ page }) => {
   // Kept for every spot at once, it once filled localStorage, and then a walk could not be saved.
   await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hf.forecast.v2', '{"old":true}'); } });
