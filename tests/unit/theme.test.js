@@ -30,7 +30,7 @@ test('light and dark define the same colours', () => {
 
 test('every colour a stylesheet or module uses is defined', () => {
   const missing = new Set();
-  const local = new Set(['radius', 'topbar-h', 'dock-h', 'go', 'go-bar', 'h']);
+  const local = new Set(['radius', 'fill', 'topbar-h', 'dock-h', 'go', 'go-bar', 'h']);
   for (const f of readdirSync(join(ROOT, 'src')).filter((n) => /\.(css|js)$/.test(n))) {
     const text = readFileSync(join(ROOT, 'src', f), 'utf8');
     for (const m of text.matchAll(/var\(--([\w-]+)[),]/g)) if (!local.has(m[1]) && !(m[1] in THEMES.light) && !text.includes(`--${m[1]}:`)) missing.add(`${f}: --${m[1]}`);

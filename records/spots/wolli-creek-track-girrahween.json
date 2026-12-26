@@ -1,0 +1,186 @@
+{
+  "id": "wolli-creek-track-girrahween",
+  "name": "Wolli Creek walking track, Girrahween",
+  "subareaId": "wolli-creek-valley",
+  "location": {
+    "lat": -33.93,
+    "lng": 151.13,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Finlays Avenue, Earlwood",
+    "lat": -33.9283,
+    "lng": 151.13594,
+    "note": "Park on Finlays Avenue or nearby Arncliffe Road and take the path down to the walking track. Houses nearby: keep noise and torches down."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "wolli-creek-rp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Two Valley Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wolli-creek-walking-track/visitor-info",
+      "title": "NPWS: Wolli Creek walking track, 2 km one way between Girrahween picnic area and Turrella Reserve; parking at Bray Ave, Fauna St, Arncliffe Rd and Henderson St; path to Turrella Reserve from Arncliffe Rd",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Wolli Creek Regional Park along the whole route",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.93&lng=151.13&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 165,
+    "last90Days": 23,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Wolli Creek and its banks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone slopes and overhangs",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.3,
+    "ascentM": 20,
+    "surface": "Rocky bush track with some steps"
+  },
+  "howTo": [
+    "Park on Finlays Avenue and take the path down to the Wolli Creek walking track.",
+    "Walk west through Girrahween, scanning the sandstone overhangs for geckos and the creek edge for frogs.",
+    "Turn around at the end of this map line, a couple of hundred metres before Hartill-Law Avenue, a busy road, and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Rocky, uneven track with narrow pinch points: slow down in the dark",
+    "Hartill-Law Avenue past the turnaround is a busy road: don't cross it"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wolli-creek-regional-park/visitor-info",
+        "title": "NPWS: Wolli Creek Regional Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wolli-creek-walking-track/visitor-info",
+        "title": "NPWS: Wolli Creek walking track, 2 km one way between Girrahween picnic area and Turrella Reserve; parking at Bray Ave, Fauna St, Arncliffe Rd and Henderson St; path to Turrella Reserve from Arncliffe Rd",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Wolli Creek Regional Park along the whole route",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.9300/151.1300",
+        "title": "OpenStreetMap: Wolli Creek Walking Track and Two Valley Trail from Finlays Avenue, Earlwood",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.93&lng=151.13&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

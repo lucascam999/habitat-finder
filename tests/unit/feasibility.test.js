@@ -50,7 +50,7 @@ test('no walk or cruise breaks a limit without a written reason', () => {
 test('a made-up walk along a main road, behind houses, with a bad pin, is caught', () => {
   const spot = { route: { name: 'Test Track' }, difficulty: { distanceKm: 2 } };
   const route = { options: [{ id: 'a', pick: 'main', lengthKm: 5 }] };
-  const good = { parkingToRoadM: 5, options: [{ id: 'a', mode: 'walk', oneWayM: 1000, trackM: 1000, footpathM: 0, streetM: 0, busyM: 0, unmappedM: 0, parkingToStartM: 5, endToBusyRoadM: 100, onNamedTrackPct: 100, housesPct: 10, bushStartM: 40, roads: {} }] };
+  const good = { parkingToRoadM: 5, options: [{ id: 'a', mode: 'walk', oneWayM: 1000, trackM: 1000, footpathM: 0, streetM: 0, busyM: 0, unmappedM: 0, parkingToStartM: 5, endToBusyRoadM: 100, onNamedTrackPct: 100, housesPct: 10, bushStartM: 40, noEntryM: 0, aboriginalPlace: 'clear', roads: {} }] };
   const near = { ...spot, difficulty: { distanceKm: 5 } };
   assert.deepEqual(problems(near, route, good), []);
   const bad = { parkingToRoadM: 90, afterGateBusyM: 400, options: [{ ...good.options[0], busyM: 700, streetM: 300, unmappedM: 200, parkingToStartM: 160, endToBusyRoadM: 5, onNamedTrackPct: 0, housesPct: 61, bushStartM: 950, accessBusyM: 300, roads: { 'Main Rd': 700 } }] };
@@ -59,4 +59,22 @@ test('a made-up walk along a main road, behind houses, with a bad pin, is caught
   const { housesPct, ...unmeasured } = good.options[0];
   assert.deepEqual(problems(near, route, { ...good, options: [unmeasured] }).map((p) => p.issue), ['houses']);
   assert.ok(unsettled(found, [{ issue: 'parking' }]).every((p) => p.issue !== 'parking'));
+});
+
+test('a catchment or an Aboriginal Place stops a walk and a cruise, and only a near miss can be settled', () => {
+  const spot = { route: { name: 'Test Track' }, difficulty: {} };
+  const route = { options: [{ id: 'a', pick: 'main' }] };
+  const schema = readJson('schemas/feasibility.schema.json');
+  const canReview = schema.$defs.record.properties.reviewed.items.properties.issue.enum;
+  const walk = { id: 'a', mode: 'walk', oneWayM: 1000, trackM: 1000, footpathM: 0, streetM: 0, busyM: 0, unmappedM: 0, parkingToStartM: 5, endToBusyRoadM: 100, housesPct: 0, bushStartM: 0 };
+  const cruise = { id: 'a', mode: 'cruise', oneWayM: 1000, gatesOnRoad: 0, publicCarParks: 1 };
+  for (const o of [walk, cruise]) {
+    const issues = (more) => problems(spot, route, { parkingToRoadM: 0, options: [{ ...o, ...more }] }).map((p) => p.issue);
+    assert.deepEqual(issues({ noEntryM: 0, aboriginalPlace: 'clear' }), []);
+    assert.deepEqual(issues({ noEntryM: 1, aboriginalPlace: 'inside' }), ['no-entry', 'aboriginal-inside']);
+    assert.deepEqual(issues({ noEntryM: 0, aboriginalPlace: 'near' }), ['aboriginal-place']);
+    assert.deepEqual(issues({}), ['no-entry', 'aboriginal-untested']);
+  }
+  assert.ok(canReview.includes('aboriginal-place'));
+  for (const never of ['no-entry', 'aboriginal-inside', 'aboriginal-untested']) assert.ok(!canReview.includes(never), never);
 });

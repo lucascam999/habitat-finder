@@ -1,5 +1,7 @@
 // One rating per day (Lucas, 26 Dec 2026): how good a day or a night is near
-// the start point, out of 10. It answers WHEN to go; spot scores answer WHERE.
+// the start point. On screen it is a word and a colour, never a number: only
+// spots show scores out of 10 (Lucas, 26 Dec: a 9 for a day beside a 5 for
+// its best spot made no sense). It answers WHEN to go; spot scores answer WHERE.
 // Plan used to show the best single spot anywhere, and with 200 spots one is
 // always decent, so every day looked alike.
 //
@@ -64,4 +66,16 @@ export function unsafeShare(r) {
   const words = [...new Set(r.vetoes.map(word))];
   const pct = Math.max(1, Math.round((1 - r.safe / r.total) * 100));
   return `${r.safe ? `${Math.min(99, pct)}% of` : 'all'} spots near you ${words.join(' or ') || 'unsafe'}`;
+}
+
+/**
+ * What the word rests on: "better than 9 in 10 nights, 23% of spots near you
+ * too gusty". The comparison is left out once too few spots are safe, because
+ * the rating has then been marked down for that.
+ */
+export function ratingWhy(r) {
+  if (!r) return '';
+  const { why } = r.go;
+  const beats = r.safe / r.total >= SAFE_SHARE ? why.charAt(0).toLowerCase() + why.slice(1) : '';
+  return [beats, unsafeShare(r)].filter(Boolean).join(', ');
 }

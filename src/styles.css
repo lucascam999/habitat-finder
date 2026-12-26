@@ -382,7 +382,9 @@ body[data-view="spot"] .topbar { display: none; }
 .filter-body .label { margin-top: 8px; }
 .filter-body .tog { background: var(--panel-2); }
 .filter-body .tog button { min-height: 38px; padding: 6px 16px; }
-.filter-body #new-only { min-height: 38px; margin-top: 2px; }
+.only-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+.only-chips .chip { min-height: 40px; padding: 6px 4px; text-align: center; }
+.filter-body > [data-unseen-note]:empty { display: none; }
 .filter-panel .done {
   font: inherit; font-weight: 650; font-size: 0.95rem; width: 100%; min-height: 46px; border: 0; border-radius: 14px;
   background: var(--accent); color: var(--on-accent); margin-top: 4px;
@@ -453,10 +455,12 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-chips button { font: inherit; font-size: 0.78rem; padding: 6px 11px; border-radius: 999px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
 .plan-chips button[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); border-color: var(--accent); }
 .plan-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.plan-day { flex: none; width: 64px; font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 0.7rem; cursor: pointer; }
+.plan-day { flex: none; width: 70px; font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 0.7rem; cursor: pointer; }
 .plan-day b { color: var(--text); font-size: 0.78rem; }
 .plan-day .t { color: var(--text); font-size: 0.8rem; margin-top: 3px; }
-.plan-day .sc { font-size: 1.15rem; font-weight: 750; color: var(--accent); margin-top: 2px; }
+.plan-day .sc { font-size: 0.78rem; line-height: 1.1; font-weight: 750; color: var(--accent); margin-top: auto; min-height: 2.2em; display: grid; place-items: center; }
+.plan-bar { width: 44px; height: 6px; border-radius: 4px; margin-top: 3px; overflow: hidden; background: color-mix(in srgb, var(--muted) 20%, transparent); }
+.plan-bar i { display: block; height: 100%; background: var(--go-bar); }
 .plan-day.on { border-color: var(--accent); background: var(--accent-soft); }
 .plan-day.lo .sc { color: var(--muted); }
 .plan-daycard { margin-top: 10px; }
@@ -465,7 +469,7 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-spots .row { cursor: pointer; }
 .plan-out { background: var(--panel); border-radius: 14px; padding: 10px 12px; margin-top: 8px; border-left: 3px solid var(--accent); cursor: pointer; }
 .plan-out.s { border-left-color: var(--coral); }
-.plan-out > div:first-child b { font-size: 1.3rem; color: var(--accent); }
+.plan-out > div:first-child b { font-size: 1.1rem; color: var(--accent); }
 .plan-out.s > div:first-child b { color: var(--coral); }
 .plan-out .name { margin-top: 2px; font-weight: 600; }
 .plan-out .tag { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); margin: 5px 4px 0 0; }

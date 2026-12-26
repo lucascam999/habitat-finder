@@ -7,7 +7,8 @@ import { clockFactor, nightClock } from '../../src/scoring/night-clock.js';
 import { bestStretch, clockText, evening, inputsAt, runs, spanText } from '../../src/scoring/times.js';
 import { scoreSpot } from '../../src/scoring/model.js';
 import { groupInputs } from '../../src/scoring/day.js';
-import { bothHeadline, headline, scaleTop, series, smoothPath } from '../../src/best-times.js';
+import { bothHeadline, headline, scaleTop, smoothPath } from '../../src/best-times.js';
+import { averageDay, averageRows } from '../../src/scoring/average-times.js';
 
 const groupModels = new Map(readJson('data/scoring-model.json').groups.map((g) => [g.id, g]));
 const profiles = new Map(readJson('data/activity-profiles.json').profiles.map((p) => [p.id, p]));
@@ -99,15 +100,16 @@ test('weather is read at the time: temperature between hours, gusts for their ow
   assert.equal(inputsAt(om, DATE, 22 * 60, place).gustMax, 10);
 });
 
-const valueOf = (s) => ({ value: s.today, label: 'x' });
+const oneSpot = (eve, value = (s, part) => (part === 'day' ? s.groups.dusk.today : s.today)) => ({ evening: eve, value });
+const series = (...eves) => averageRows(averageDay(eves.map((e) => oneSpot(e))), 'all').map((r) => ({ ...r, label: 'x' }));
 test('unsafe hours score 0, keep the calm value, and lead the headline on an unsafe night', () => {
   const om = forecast((h) => ({ wind_gusts_10m: h >= 21 && h <= 22 ? 60 : 10 }));
   const { eve } = night(om);
-  const rows = series(eve.points, 'all', valueOf);
+  const rows = series(eve);
   assert.deepEqual(rows.filter((r) => r.value === 0).map((r) => r.min), [1200, 1230, 1260, 1290]);
   assert.ok(rows.every((r) => r.calm > 0));
   assert.equal(headline(rows, { nightUnsafe: true }).title, 'Not safe 8 to 10pm');
-  const all = series(night(forecast(() => ({ wind_gusts_10m: 64 }))).eve.points, 'all', valueOf);
+  const all = series(night(forecast(() => ({ wind_gusts_10m: 64 }))).eve);
   const h = headline(all, { nightUnsafe: true });
   assert.equal(h.title, 'No safe time tonight');
   assert.match(h.line, /gusts to 64 km\/h/);
@@ -121,10 +123,53 @@ test('day and night together: the better outing still ahead leads, and both are 
   const outs = [{ part: 'day', rows: day, floor: 0, unsafe: false }, { part: 'night', rows: dark, floor: 0, unsafe: false }];
   const am = bothHeadline([...day, ...dark], outs, 400);
   assert.equal(am.title, 'Best 9:30 to 10am');
-  assert.equal(am.line, 'By day: 9:30 to 10am, 8.0/10. After dark: 8:30 to 9pm, 5.0/10.');
-  assert.equal(bothHeadline([...day, ...dark], outs, 900).title, 'Best 8:30 to 9pm', 'a time that has gone never leads');
+  assert.equal(am.line, 'By day: 9:30 to 10am. After dark: 8:30 to 9pm.', 'no score out of 10: the chart is an average, not a spot');
+  assert.equal(bothHeadline([...day, ...dark], outs, 900).title, 'Best from now 8:30 to 9pm', 'a time that has gone never leads');
   const unsafe = bothHeadline([...day, ...dark], [outs[0], { ...outs[1], unsafe: true }], 400);
   assert.match(unsafe.line, /After dark: not safe/);
+});
+
+test('the chart is the average of every spot, not the best one', () => {
+  const warm = night(forecast(() => ({ temperature_2m: 26 }))).eve;
+  const cool = night(forecast(() => ({ temperature_2m: 14 }))).eve;
+  const at = (rows, min) => rows.find((r) => r.min === min).calm;
+  const [a, b] = [at(series(warm), 1290), at(series(cool), 1290)];
+  assert.ok(a > b);
+  assert.ok(Math.abs(at(series(warm, cool), 1290) - (a + b) / 2) < 1e-9);
+  assert.ok(Math.abs(at(series(warm, cool, cool), 1290) - (a + 2 * b) / 3) < 1e-9);
+  const snakes = averageRows(averageDay([oneSpot(warm), oneSpot(cool)]), 'snakes');
+  assert.ok(Math.abs(at(snakes, 1290) - (at(averageRows(averageDay([oneSpot(warm)]), 'snakes'), 1290) + at(averageRows(averageDay([oneSpot(cool)]), 'snakes'), 1290)) / 2) < 1e-9);
+});
+
+test('a spot over a safety limit is left out of that hour, and most of them make the hour unsafe', () => {
+  const calm = night(forecast()).eve;
+  const gusty = night(forecast((h) => ({ wind_gusts_10m: h === 22 ? 60 : 10 }))).eve; // 9 to 10pm
+  const row = (rows) => rows.find((r) => r.min === 1260);
+  const one = row(series(calm, calm, gusty));
+  assert.deepEqual([one.safe, one.total, one.vetoes.length], [2, 3, 0]);
+  assert.ok(Math.abs(one.value - row(series(calm)).value) < 1e-9, 'left out, not counted as 0');
+  const most = row(series(calm, gusty, gusty));
+  assert.equal(most.value, 0);
+  assert.ok(most.vetoes.length > 0 && most.calm > 0);
+});
+
+test('species follow the average: chance over all the spots, activity where they live', () => {
+  const { eve } = night(forecast());
+  const empty = { ...eve, points: eve.points.map((p) => ({ ...p, score: { ...p.score, groups: { frogs: p.score.groups.frogs } } })) };
+  const both = averageDay([oneSpot(eve), oneSpot(empty)]).species.get('golden-crowned-snake');
+  const alone = averageDay([oneSpot(eve)]).species.get('golden-crowned-snake');
+  both.run.forEach((r, i) => {
+    assert.ok(Math.abs(r.chance - alone.run[i].chance / 2) < 1e-9);
+    assert.ok(Math.abs(r.value - alone.run[i].value) < 1e-9);
+  });
+});
+
+test('a best time that has passed never leads the title', () => {
+  const rows = [3, 9, 5, 4].map((value, i) => ({ min: 720 + i * 30, value, calm: value, vetoes: [], label: `${value}%` }));
+  assert.equal(headline(rows, { nowMin: 725 }).title, 'Best 12:30 to 1pm');
+  const h = headline(rows, { nowMin: 785 });
+  assert.match(h.title, /^Best from now 1/);
+  assert.equal(h.line, "The day's best was 12:30 to 1pm.");
 });
 
 test('best stretch, runs and clock words', () => {

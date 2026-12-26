@@ -12,10 +12,10 @@ export const GREAT = 9;
 
 /**
  * Issue payload for the GitHub API, or null when tonight is not a great night.
- * @param {{date: string, threshold: number, rating: number, great: boolean, best: object[]}} result  From scripts/great-night.mjs.
+ * @param {{date: string, rating: number, great: boolean, best: object[]}} result  From scripts/great-night.mjs.
  * @param {{owner: string, test?: boolean}} opts  owner: GitHub login to notify.
  */
-export function alertIssue({ date, threshold, rating, great, best }, { owner, test = false }) {
+export function alertIssue({ date, rating, great, best }, { owner, test = false }) {
   if (!great) return null;
   const ten = (n) => Number(n).toFixed(1);
   const spots = best.map((r) => [
@@ -26,12 +26,12 @@ export function alertIssue({ date, threshold, rating, great, best }, { owner, te
     ...(r.vetoes.length ? [`- Watch out: ${r.vetoes.join(', ')}`] : [])
   ].join('\n'));
   return {
-    title: `${test ? 'Test alert' : 'Great night tonight'}: ${ten(rating)}/10 (${dayLabel(date)})`,
+    title: `${test ? 'Test alert' : 'Great night tonight'}: better than ${Math.floor(rating)} in 10 nights (${dayLabel(date)})`,
     body: [
       test
-        ? `@${owner} this is a test of the great-night alert, with the bar lowered to ${threshold}/10. Tonight rates ${ten(rating)}/10.`
-        : `@${owner} tonight rates ${ten(rating)}/10, one of the best nights of the year for the animals near you.`,
-      ...(spots.length ? ['The best spots tonight, each with its own score:'] : []),
+        ? `@${owner} this is a test of the great-night alert, with the bar lowered. Tonight is better than about ${Math.floor(rating)} in 10 nights.`
+        : `@${owner} tonight is one of the best nights of the year for the animals near you, better than about ${Math.floor(rating)} in 10.`,
+      ...(spots.length ? ['The best spots tonight, with their scores:'] : []),
       ...spots,
       `[Open Habitat Finder](${APP_URL})`,
       'Potential, never a guarantee. Ratings and scores are estimates from the afternoon forecast. Check access and weather before you go.'
