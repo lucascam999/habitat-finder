@@ -23,8 +23,17 @@ import { alertIssue, strictFetcher } from '../src/great-night.js';
 import { recordsFromFile } from '../src/scores.js';
 import { regionalPriors, notFieldTargets, profileZones } from '../src/scoring/habitat-prior.js';
 import { sync } from './records/sync.mjs';
+import { SHARED_URL, sharedMaxH, unpackFeed, feedFetcher } from '../src/scoring/forecast.js';
 
 sync();
+
+// The app's shared forecast when it is fresh, so the alert gives the app's numbers.
+let feed = null;
+try {
+  const res = await fetch(SHARED_URL);
+  if (res.ok) feed = unpackFeed(await res.json());
+  if (feed && Date.now() - Date.parse(feed.asOf) >= sharedMaxH(feed) * 3600000) feed = null;
+} catch { /* ask Open-Meteo per spot */ }
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
@@ -64,7 +73,7 @@ for (const mode of ['walk', 'cruise']) for (const s of candidates(data.spots, { 
 const rows = [];
 for (const spot of pool.values()) {
   try {
-    const { run: fetcher, state } = strictFetcher();
+    const { run: fetcher, state } = strictFetcher({ fetcher: feedFetcher(date === localDate() ? feed : null) });
     const region = regional.regionOf(spot.location);
     const score = await scoreSpotLive({ spot, data, groupModels: regional.modelsFor(region, date), profiles: regional.profilesFor(region), date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat: habitatFor(spot), mix: spotMix(spot, routesById.get(spot.id)), runoff: runoff.has(spot.id), searched: searchedAt(spot.id) });
     if (state.failed) throw new Error(state.failed);

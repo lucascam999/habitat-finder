@@ -1,0 +1,87 @@
+// The shared forecast feed and the request limits. Places and weather are made up.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { getSnapshot, unpackFeed, feedFetcher, gridKey, CHUNK, sharedMaxH } from '../../src/scoring/forecast.js';
+import { packFeed, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
+
+const NOW = Date.parse('2026-12-26T05:00:00Z');
+const om = (k) => ({ timezone: 'Australia/Sydney', utc_offset_seconds: 39600, elevation: 100, hourly: { time: ['2026-12-26T00:00', '2026-12-26T01:00'], temperature_2m: [k.length, 20], relative_humidity_2m: [80, 80], precipitation: [0, 0], wind_speed_10m: [5, 5], wind_gusts_10m: [10, 10], cloud_cover: [50, 50], weather_code: [1, 1] }, daily: { time: ['2026-12-26'], temperature_2m_min: [15], sunset: ['2026-12-26T20:05'] } });
+const places = (n) => Array.from({ length: n }, (_, i) => ({ lat: -33 - i * 0.01, lng: 151 }));
+const keysOf = (ps) => ps.map((p) => gridKey(p.lat, p.lng));
+const ok = (body) => ({ ok: true, status: 200, json: async () => body });
+const mem = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+function openMeteo(calls) {
+  return async (url) => {
+    calls.push(url);
+    const u = new URL(url);
+    const lat = u.searchParams.get('latitude').split(',');
+    const lng = u.searchParams.get('longitude').split(',');
+    return ok(lat.map((a, i) => om(`${a},${lng[i]}`)));
+  };
+}
+
+test('the feed packs and unpacks to the same forecast', () => {
+  const ks = keysOf(places(3));
+  const byKey = Object.fromEntries(ks.map((k) => [k, om(k)]));
+  const back = unpackFeed(JSON.parse(JSON.stringify(packFeed(byKey, '2026-12-26T04:00:00.000Z'))));
+  for (const k of ks) {
+    assert.deepEqual(back.byKey[k].hourly, byKey[k].hourly);
+    assert.deepEqual(back.byKey[k].daily, byKey[k].daily);
+  }
+  assert.equal(unpackFeed({}), null);
+});
+
+test('a phone reads the shared feed and asks Open-Meteo for nothing', async () => {
+  const ps = places(150);
+  const feed = packFeed(Object.fromEntries(keysOf(ps).map((k) => [k, om(k)])), new Date(NOW - 3600000).toISOString());
+  const calls = [];
+  const fetcher = async (url) => (url.startsWith('https://feed/') ? (calls.push(url), ok(feed)) : openMeteo(calls)(url));
+  const snap = await getSnapshot({ places: ps, fetcher, storage: mem(), now: () => NOW, sharedUrl: 'https://feed/f.json' });
+  assert.equal(calls.filter((u) => u.includes('open-meteo')).length, 0);
+  assert.equal(snap.asOf, feed.asOf);
+  assert.equal(Object.keys(snap.byKey).length, 150);
+});
+
+test('spots added since the feed ran are fetched alone; an old feed is not used', async () => {
+  const ps = places(5);
+  const feed = packFeed(Object.fromEntries(keysOf(ps.slice(0, 3)).map((k) => [k, om(k)])), new Date(NOW - 3600000).toISOString());
+  const calls = [];
+  const fetcher = async (url) => (url.startsWith('https://feed/') ? ok(feed) : openMeteo(calls)(url));
+  const snap = await getSnapshot({ places: ps, fetcher, storage: mem(), now: () => NOW, sharedUrl: 'https://feed/f.json' });
+  assert.equal(calls.length, 1);
+  assert.equal(new URL(calls[0]).searchParams.get('latitude').split(',').length, 2);
+  assert.equal(Object.keys(snap.byKey).length, 5);
+  const old = { ...feed, asOf: new Date(NOW - (sharedMaxH(feed) + 1) * 3600000).toISOString() };
+  const calls2 = [];
+  await getSnapshot({ places: ps.slice(0, 3), fetcher: async (url) => (url.startsWith('https://feed/') ? ok(old) : openMeteo(calls2)(url)), storage: mem(), now: () => NOW, sharedUrl: 'https://feed/f.json' });
+  assert.equal(calls2.length, 1, 'too old: asked directly');
+});
+
+test('without the feed, a phone asks in pieces of 100 places, never all at once', async () => {
+  const ps = places(250);
+  const calls = [];
+  const snap = await getSnapshot({ places: ps, fetcher: openMeteo(calls), storage: mem(), now: () => NOW });
+  assert.equal(calls.length, Math.ceil(250 / CHUNK));
+  for (const u of calls) assert.ok(new URL(u).searchParams.get('latitude').split(',').length <= CHUNK);
+  assert.equal(Object.keys(snap.byKey).length, 250);
+});
+
+test('the feed stays inside the daily limit as spots grow', () => {
+  for (const n of [229, 500, 1000, 2000]) {
+    const perDay = (24 / everyHours(n)) * n * callsPerPlace();
+    assert.ok(perDay <= DAILY_BUDGET + 1, `${n} spots: ${Math.round(perDay)} a day`);
+  }
+  assert.equal(everyHours(229), 3);
+});
+
+test('the alert reads tonight from the feed, the same numbers as the app', async () => {
+  const k = gridKey(-33.5, 151.2);
+  const snap = { byKey: { [k]: om(k) } };
+  let passed = 0;
+  const f = feedFetcher(snap, async () => { passed += 1; return ok(null); });
+  const res = await f('https://api.open-meteo.com/v1/forecast?latitude=-33.5&longitude=151.2&past_days=11');
+  assert.deepEqual(await res.json(), om(k));
+  await f('https://api.open-meteo.com/v1/forecast?latitude=-34&longitude=150&past_days=11');
+  await f('https://api.inaturalist.org/v1/x');
+  assert.equal(passed, 2);
+});

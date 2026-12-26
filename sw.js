@@ -7,6 +7,8 @@
 const SAVED = 'hf-offline-v1';
 const FORECAST = 'hf-forecast-v1';
 const SIX_TOPO = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/';
+// The shared forecast (src/scoring/forecast.js SHARED_URL): kept like Open-Meteo's for offline.
+const SHARED_FORECAST = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/';
 // Weak signal can hang a request for a minute: give up and use the saved copy.
 const STALL_MS = 7000;
 
@@ -73,5 +75,5 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
   else if (url.hostname === 'tile.openstreetmap.org') e.respondWith(osmTile(req));
-  else if (url.hostname === 'api.open-meteo.com') e.respondWith(forecast(req));
+  else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST)) e.respondWith(forecast(req));
 });

@@ -21,6 +21,28 @@ export const BACKUP_BASE_H = 48;
 /** Where the forecast came from, shown in the app. */
 export const SOURCE = { name: 'Open-Meteo', url: 'https://open-meteo.com/' };
 const KEY = 'hf.forecast.v2';
+/**
+ * The shared forecast every phone reads first (scripts/forecast-feed.mjs, on
+ * a schedule), so phones rarely ask Open-Meteo themselves: each spot in a
+ * request counts against the free limit (600 a minute, 10,000 a day).
+ */
+export const SHARED_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/forecast.json';
+/** A shared forecast is used while younger than its refresh interval plus this (GitHub starts jobs late). */
+export const SHARED_SLACK_H = 3;
+/** Hours a feed stays usable: its own interval (3 or more as spots grow) plus the slack. */
+export const sharedMaxH = (feed) => (Number(feed?.everyH) || 3) + SHARED_SLACK_H;
+/** Places per direct request, so a phone's own fallback never asks for hundreds at once. */
+export const CHUNK = 100;
+
+/** Unpack the shared feed into the usual Open-Meteo shape, per grid key. */
+export function unpackFeed(feed) {
+  if (!feed?.places || !feed.asOf || !feed.hourlyTime?.length || !feed.dailyTime?.length) return null;
+  const byKey = {};
+  for (const [k, p] of Object.entries(feed.places)) {
+    byKey[k] = { timezone: feed.timezone, utc_offset_seconds: p.o, elevation: p.e, hourly: { time: feed.hourlyTime, ...p.h }, daily: { time: feed.dailyTime, ...p.d } };
+  }
+  return { asOf: feed.asOf, everyH: feed.everyH, source: feed.source || SOURCE.name, byKey };
+}
 
 /** Grid key for a place. */
 export function gridKey(lat, lng) {
@@ -65,20 +87,30 @@ async function writeStore(storage, snap) {
  * The forecast snapshot for these places.
  * @returns {Promise<{ asOf: string, stale: boolean, byKey: Record<string, object> } | null>}
  */
-export async function getSnapshot({ places, fetcher = fetch, storage = null, now = () => Date.now(), timezone = 'Australia/Sydney' }) {
+export async function getSnapshot({ places, fetcher = fetch, storage = null, now = () => Date.now(), timezone = 'Australia/Sydney', sharedUrl = null }) {
   const need = new Set(places.map((p) => gridKey(p.lat, p.lng)));
   const kept = await readStore(storage);
   const covers = (s) => s && [...need].every((k) => s.byKey?.[k]);
   if (covers(kept) && now() - Date.parse(kept.asOf) < MAX_AGE_MIN * 60000) return { ...kept, stale: false };
-  const { url, keys } = batchUrl(need, timezone);
+  // The shared forecast first; only spots it lacks (new since its last run) are asked for directly.
+  let shared = null;
+  if (sharedUrl) {
+    try {
+      const res = await fetcher(sharedUrl);
+      if (res.ok) shared = unpackFeed(await res.json());
+    } catch { /* ask Open-Meteo below */ }
+    if (shared && now() - Date.parse(shared.asOf) >= sharedMaxH(shared) * 3600000) shared = null;
+    // A kept copy at least as new as the feed gives the same numbers with no change.
+    if (shared && covers(kept) && Date.parse(kept.asOf) >= Date.parse(shared.asOf)) return { ...kept, stale: false };
+  }
+  const missing = [...need].filter((k) => !shared?.byKey[k]);
   let fresh = null;
-  try {
-    const res = await fetcher(url);
-    if (res.ok) {
-      const byKey = splitBatch(await res.json(), keys);
-      if (byKey) fresh = { asOf: new Date(now()).toISOString(), source: SOURCE.name, byKey };
-    }
-  } catch { /* fall back below */ }
+  if (!missing.length) fresh = shared;
+  else {
+    const got = await fetchDirect(missing, fetcher, timezone);
+    // Spots the feed lacks are fetched now; the feed's own time is kept as the older one.
+    if (got) fresh = shared ? { ...shared, byKey: { ...shared.byKey, ...got } } : { asOf: new Date(now()).toISOString(), source: SOURCE.name, byKey: got };
+  }
   if (fresh) { await writeStore(storage, fresh); return { ...fresh, stale: false }; }
   // Open-Meteo failed. Backup: MET Norway refreshes the hours ahead inside the
   // last good Open-Meteo forecast (it has no past weather of its own).
@@ -90,6 +122,20 @@ export async function getSnapshot({ places, fetcher = fetch, storage = null, now
   // Refresh failed: the last good snapshot, if it covers these places and is from the last 12 hours.
   if (covers(kept) && now() - Date.parse(kept.asOf) < 12 * 3600000) return { ...kept, stale: true };
   return null;
+}
+
+/** Open-Meteo directly, CHUNK places a request (side by side); null unless every part answers. */
+async function fetchDirect(keysNeeded, fetcher, timezone) {
+  const sorted = [...keysNeeded].sort();
+  const parts = [];
+  for (let i = 0; i < sorted.length; i += CHUNK) parts.push(batchUrl(sorted.slice(i, i + CHUNK), timezone));
+  const got = await Promise.all(parts.map(async ({ url, keys }) => {
+    try {
+      const res = await fetcher(url);
+      return res.ok ? splitBatch(await res.json(), keys) : null;
+    } catch { return null; }
+  }));
+  return got.every(Boolean) ? Object.assign({}, ...got) : null;
 }
 
 /**
@@ -126,5 +172,22 @@ async function metnoSnapshot(base, need, fetcher, now, timezone) {
     note: `hours ahead from ${METNO.name} (CC BY 4.0); past rain and temperatures from Open-Meteo as of ${base.asOf}${estimatedGusts ? '; gusts estimated from wind' : ''}`,
     base: { asOf: base.asOf, source: base.source, byKey: base.byKey },
     byKey
+  };
+}
+
+/**
+ * A fetcher that answers single-place Open-Meteo forecast requests from the
+ * shared feed (same numbers as the app), passing anything else on. Used by the
+ * great-night alert so it and the app agree and it costs no Open-Meteo calls.
+ * Only for tonight: the feed holds the last 10 days and the next 7.
+ */
+export function feedFetcher(snapshot, fetcher = fetch) {
+  return async (url, opts) => {
+    const u = new URL(url);
+    if (snapshot && u.hostname === 'api.open-meteo.com' && u.pathname === '/v1/forecast') {
+      const om = snapshot.byKey[gridKey(Number(u.searchParams.get('latitude')), Number(u.searchParams.get('longitude')))];
+      if (om) return { ok: true, status: 200, json: async () => om };
+    }
+    return fetcher(url, opts);
   };
 }

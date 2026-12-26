@@ -1,0 +1,56 @@
+name: Shared forecast
+
+# One forecast for every phone and the great-night alert
+# (scripts/forecast-feed.mjs). Each spot in an Open-Meteo request counts as a
+# call against the free limit (600 a minute, 10,000 a day), so phones read
+# this file instead of asking for every spot themselves. Checks hourly; the
+# script refreshes about every 3 hours, less often as spots grow, to stay
+# within the daily limit. The file lives alone on the `forecast` branch, one
+# commit, replaced each time, so the repository's history stays clean.
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Refresh now even if the last one is recent'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Join the spot records
+        run: node scripts/records/sync.mjs
+      - name: Last published forecast
+        run: curl -sfL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/forecast/forecast.json" -o "$RUNNER_TEMP/previous.json" || true
+      - name: Fetch every spot's forecast
+        run: node scripts/forecast-feed.mjs --out "$RUNNER_TEMP/forecast.json" --previous "$RUNNER_TEMP/previous.json" ${{ inputs.force && '--force' || '' }}
+      - name: Publish to the forecast branch
+        run: |
+          if [ ! -f "$RUNNER_TEMP/forecast.json" ]; then echo "Nothing new to publish"; exit 0; fi
+          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          cp "$RUNNER_TEMP/forecast.json" forecast.json
+          printf 'Shared forecast for Habitat Finder, written by .github/workflows/forecast.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/), CC BY 4.0.\n' > README.md
+          git init -q -b forecast
+          git config user.name "habitat-finder-forecast"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecast.json README.md
+          git commit -qm "Shared forecast $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" forecast
+        env:
+          GH_TOKEN: ${{ github.token }}
