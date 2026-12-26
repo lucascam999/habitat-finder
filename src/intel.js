@@ -8,6 +8,7 @@
 
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
+import { speciesNear } from './species-range.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
@@ -323,7 +324,7 @@ export function renderIntel(root, data, ctx = {}) {
       spotsFor.get(t.speciesId).set(spot.id, spot);
     }
   }
-  const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set() };
+  const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set(['spots']) };
   const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
 
   // Targets are shared with the map's target picker through ctx when mounted
@@ -373,6 +374,18 @@ export function renderIntel(root, data, ctx = {}) {
     setTargets([...targets]);
   }
 
+  // What lives near the start point. Null where the ranges don't reach, and
+  // then every species is listed.
+  let near = null;
+  function findNear() {
+    const start = ctx.getStart?.();
+    near = speciesNear(data['species-ranges'], start, start?.radiusKm);
+    if (!near) return;
+    for (const [id, spots] of spotsFor) if ([...spots.values()].some((s) => ctx.inRange?.(s))) near.add(id);
+  }
+  // Searching, targets and the life list look through every species.
+  const nearOnly = () => Boolean(near) && state.filters.has('spots') && !state.q && !['targets', 'life'].some((k) => state.filters.has(k));
+
   function matches(sp) {
     if (state.group !== 'all' && sp.taxon !== state.group) return false;
     const f = state.filters;
@@ -380,8 +393,7 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
-    // Spots in the map's range, so it follows the start point.
-    if (f.has('spots') && ![...(spotsFor.get(sp.id)?.values() || [])].some((s) => ctx.inRange?.(s) ?? true)) return false;
+    if (nearOnly() && !near.has(sp.id)) return false;
     if (f.has('threatened') && !sp.threatened) return false;
     if (!state.q) return true;
     const q = state.q.toLowerCase();
@@ -442,7 +454,7 @@ export function renderIntel(root, data, ctx = {}) {
   // What is at its best this month, his targets first (Lucas, 24 Dec). Shut
   // until tapped so the list stays uncluttered; the summary has the answer.
   function peakCard() {
-    const list = peakingList(all, seasons, {
+    const list = peakingList(near ? all.filter((sp) => near.has(sp.id) || targets.has(sp.id)) : all, seasons, {
       month: nowMonth, targets, atSpots: spotsFor,
       skip: (sp) => (profiles.get(sp.id)?.how?.methods || []).includes('not-a-field-target')
     });
@@ -484,7 +496,7 @@ export function renderIntel(root, data, ctx = {}) {
   let countEl = null;
   function fillList() {
     const shown = sorted(all.filter(matches));
-    countEl.textContent = `${shown.length} of ${all.length} species`;
+    countEl.textContent = nearOnly() ? `${shown.length} of ${all.length} species, near ${ctx.getStart().label}` : `${shown.length} of ${all.length} species`;
     const rows = [];
     let fam = null;
     for (const sp of shown) {
@@ -496,9 +508,9 @@ export function renderIntel(root, data, ctx = {}) {
     }
     const why = state.q ? `No species match "${state.q}"` : 'No species match these filters';
     const empty = el('li', { class: 'card empty muted' }, `${why}.`);
-    if (state.filters.size || state.group !== 'all') {
+    if ([...state.filters].some((k) => k !== 'spots') || state.group !== 'all') {
       const clear = el('button', { type: 'button', class: 'linkish' }, 'Clear filters');
-      clear.addEventListener('click', () => { state.filters.clear(); state.group = 'all'; draw(); });
+      clear.addEventListener('click', () => { state.filters = new Set(['spots']); state.group = 'all'; draw(); });
       empty.append(' ', clear);
     }
     listEl.replaceChildren(...(shown.length ? rows : [empty]));
@@ -543,7 +555,7 @@ export function renderIntel(root, data, ctx = {}) {
       filters.append(b);
     }
     const fold = toolFold('intel', 'Filter and sort', 0, filters, sort, sortNote);
-    function sayFold() { fold.say(state.filters.size + (state.sort === 'az' ? 0 : 1)); }
+    function sayFold() { fold.say([...state.filters].filter((k) => k !== 'spots').length + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
     const seenCount = [...life.values()].filter((l) => l.seen).length;
     const lifeBtn = el('button', { type: 'button', class: 'in-lifecount', 'aria-label': `Life list: ${life.size} species found, ${seenCount} seen. Show them.` },
@@ -557,6 +569,7 @@ export function renderIntel(root, data, ctx = {}) {
       root.querySelector('h2')?.focus({ preventScroll: true });
     });
     countEl = el('span', { class: 'meta', role: 'status' });
+    findNear();
     listEl = el('ul', { class: 'in-list' });
     fillList();
     return [
@@ -630,6 +643,7 @@ export function renderIntel(root, data, ctx = {}) {
     const hero = photosFor.has(id)
       ? photoGallery(sp, photosFor.get(id))
       : el('div', { class: `in-hero none g-${sp.group}`, 'aria-hidden': 'true' }, el('span', {}, sp.commonName[0]));
+    const noPhotos = sp.noOpenPhotos ? el('p', { class: 'meta' }, 'No photo yet: nobody has shared one with a licence that lets us show it.') : null;
     const facts = el('div', { class: 'in-facts' });
     const fact = (value, label) => value && facts.append(el('div', {}, el('b', {}, value), el('span', {}, label)));
     fact(p.identification?.size?.replace(/^About /, ''), 'size');
@@ -666,7 +680,7 @@ export function renderIntel(root, data, ctx = {}) {
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
     return [
       back,
-      hero,
+      hero, noPhotos,
       el('div', { class: 'in-title' },
         el('h2', { tabindex: '-1' }, sp.commonName),
         el('div', { class: 'meta' }, el('i', {}, sp.scientificName), sp.threatened ? ' · Threatened' : '')),

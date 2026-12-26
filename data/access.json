@@ -863,6 +863,130 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "nattai-np",
+      "name": "Nattai National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Nattai National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the car park at the end of Wattle Ridge Road, clear of the management gate."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/nattai-national-park/visitor-info",
+          "title": "NPWS: Nattai National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bargo-river-sca",
+      "name": "Bargo River State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Bargo River State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the car park off Wilson Drive."
+      },
+      "notes": "NPWS gives no opening hours for this reserve. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-river-state-conservation-area",
+          "title": "NPWS: Bargo River State Conservation Area (no opening hours given)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "camden-council-riverside",
+      "name": "Camden Council riverside reserves",
+      "landManager": "Camden Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park on Ulmarra Avenue or in the small car park at its end."
+      },
+      "notes": "No opening hours were found for the riverside path. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+          "title": "Camden Council: Nepean River Cycleway",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "scheyville-np",
+      "name": "Scheyville National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Scheyville National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "08:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park outside the park on the public road verge, never inside a gated area."
+      },
+      "notes": "NPWS: open 8am to 8pm September to April and 8am to 6pm May to August; may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/longneck-lagoon-walking-track",
+          "title": "NPWS: Longneck Lagoon walking track, Scheyville NP, 4 km along the banks of a permanent freshwater wetland through forest; park open 8am to 8pm Sep to Apr, 8am to 6pm May to Aug",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "hawkesbury-council-bushland",
+      "name": "Hawkesbury City Council reserves",
+      "landManager": "Hawkesbury City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park in the reserve's own car park or legally off the road, and check signs on the night."
+      },
+      "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+          "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,7 @@ import { nightInputs, windowHours, roughLines } from './scoring/weather.js';
 import { DAY_GROUP, groupInputs, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
 import { getSnapshot, gridKey } from './scoring/forecast.js';
+import { forecastStore } from './forecast-store.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
 import { rankSpots, scoreSpot } from './scoring/model.js';
@@ -47,7 +48,7 @@ export function recordsFromFile(rec) {
 export function createScorer(data, opts = {}) {
   const date = opts.date || localDate();
   const fetcher = opts.fetcher || ((u, i) => fetch(u, i));
-  const storage = 'storage' in opts ? opts.storage : globalThis.localStorage;
+  const storage = 'storage' in opts ? opts.storage : forecastStore;
   const now = opts.now || (() => Date.now());
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
