@@ -239,6 +239,39 @@ export function fireShare(checks = [], routes = [], profiles = [], year = new Da
   };
 }
 
+/** Lowest bush factor (judgement call): a walk with almost no bush around it still gets some search time. */
+export const BUSH_FLOOR = 0.1;
+
+/**
+ * Bush around the walk (27 Dec 2026, after Lucas saw Duck River, a strip of
+ * park in the suburbs, top the day list). For a species whose profile carries
+ * `bush` (fitted on Sydney walks with effort held constant, kept only where it
+ * held up on later years: scripts/fit-bush-cover/fit.py), search time is
+ * multiplied by exp(slope x (share - ref)), the share being bush within 1 km of
+ * the main walk (spot-habitat bushCover.m1000, scripts/spot-habitat/cover.py)
+ * and ref the median share where the species was recorded. Never above 1: a
+ * species recorded more in built-up places is never lifted there, because those
+ * records follow people. Never below BUSH_FLOOR. Unmeasured walks are unknown: 1.
+ * @returns {(spotId: string) => (speciesId: string) => number}
+ */
+export function coverShare(checks = [], routes = [], profiles = []) {
+  const fit = new Map(profiles.filter((p) => p.bush).map((p) => [p.id, p.bush]));
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const share = new Map();
+  for (const c of checks) {
+    const o = c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0];
+    if (o?.bushCover) share.set(c.id, o.bushCover.m1000 / 100);
+  }
+  return (spotId) => {
+    const c = share.get(spotId);
+    return (id) => {
+      const f = fit.get(id);
+      if (!f || c === undefined) return 1;
+      return Math.min(1, Math.max(BUSH_FLOOR, Math.exp(f.slope * (c - f.ref))));
+    };
+  };
+}
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...
