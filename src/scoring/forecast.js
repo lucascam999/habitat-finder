@@ -10,6 +10,7 @@
 // weather is never treated as a good night.
 
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
+import { addStorms, stormCells, stormUrl } from './storms.js';
 import { METNO, cellKey, metnoUrl, mergeMetno } from './metno.js';
 
 export const GRID = 0.001;
@@ -135,7 +136,28 @@ async function fetchDirect(keysNeeded, fetcher, timezone) {
       return res.ok ? splitBatch(await res.json(), keys) : null;
     } catch { return null; }
   }));
-  return got.every(Boolean) ? Object.assign({}, ...got) : null;
+  if (!got.every(Boolean)) return null;
+  return addStorms(Object.assign({}, ...got), await fetchStorms(sorted, fetcher, timezone));
+}
+
+/** The storm check for these places, cell -> answer; a part that fails is left out. */
+async function fetchStorms(keys, fetcher, timezone) {
+  const cells = stormCells(keys);
+  const parts = [];
+  for (let i = 0; i < cells.length; i += CHUNK) parts.push(cells.slice(i, i + CHUNK));
+  const got = await Promise.all(parts.map(async (part) => {
+    try {
+      const res = await fetcher(stormUrl(part, timezone));
+      return res.ok ? splitStorms(await res.json(), part) : {};
+    } catch { return {}; }
+  }));
+  return Object.assign({}, ...got);
+}
+
+/** Storm answers by cell; empty when the answer does not match the request. */
+export function splitStorms(body, cells) {
+  const list = Array.isArray(body) ? body : [body];
+  return list.length === cells.length ? Object.fromEntries(cells.map((c, i) => [c, list[i]])) : {};
 }
 
 /**

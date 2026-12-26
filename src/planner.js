@@ -62,7 +62,7 @@ export function vetoesFor(score, { group, speciesId, part = 'night' } = {}) {
 /** A tripped safety limit in a few words, with the forecast figure. */
 export function vetoText(v) {
   if (/gust/i.test(v.id) && Number.isFinite(v.value)) return `gusts to ${Math.round(v.value)} km/h`;
-  if (/storm/i.test(v.id)) return 'thunderstorms forecast';
+  if (/storm/i.test(v.id)) return 'storms likely';
   if (/flood/i.test(v.id) && Number.isFinite(v.value)) return `${Math.round(v.value)} mm of rain in an hour`;
   if (/heat/i.test(v.id) && Number.isFinite(v.value)) return `${Math.round(v.value)} degrees`;
   return v.label.toLowerCase();

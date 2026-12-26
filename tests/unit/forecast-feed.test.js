@@ -12,8 +12,9 @@ const ok = (body) => ({ ok: true, status: 200, json: async () => body });
 const mem = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
 function openMeteo(calls) {
   return async (url) => {
-    calls.push(url);
     const u = new URL(url);
+    if (u.searchParams.has('models')) return ok({}); // the storm check: storms.test.js
+    calls.push(url);
     const lat = u.searchParams.get('latitude').split(',');
     const lng = u.searchParams.get('longitude').split(',');
     return ok(lat.map((a, i) => om(`${a},${lng[i]}`)));
@@ -68,7 +69,7 @@ test('without the feed, a phone asks in pieces of 100 places, never all at once'
 
 test('the feed stays inside the daily limit as spots grow', () => {
   for (const n of [229, 500, 1000, 2000]) {
-    const perDay = (24 / everyHours(n)) * n * callsPerPlace();
+    const perDay = (24 / everyHours(n)) * n * (callsPerPlace() + 1);
     assert.ok(perDay <= DAILY_BUDGET + 1, `${n} spots: ${Math.round(perDay)} a day`);
   }
   assert.equal(everyHours(229), 3);
