@@ -248,3 +248,11 @@ test('every walk has its bush measured', () => {
     .filter((c) => routes.has(c.id) && c.options.some((o) => !o.bushCover || !o.bushBeside)).map((c) => c.id);
   assert.deepEqual(missing, [], 'run python3 -I scripts/spot-habitat/cover.py <cacheDir> <spotId>');
 });
+
+test('water after visits: two or more finds near a walk show water the map missed; one does not (27 Dec)', async () => {
+  const { waterAfterVisits, WATER_FLOOR } = await import('../../src/spot-habitat.js');
+  assert.equal(waterAfterVisits(WATER_FLOOR, 0, 0.4), WATER_FLOOR);
+  assert.equal(waterAfterVisits(WATER_FLOOR, 1, 0.4), WATER_FLOOR, 'one find can be a frog on the move');
+  assert.ok(Math.abs(waterAfterVisits(WATER_FLOOR, 2, 0.4) - 0.64) < 1e-9);
+  assert.equal(waterAfterVisits(0.9, 2, 0.4), 0.9, 'never lowers a share');
+});
