@@ -355,14 +355,15 @@ The heat map on Today, Plan and the walk review: temperature across, and up the 
 | Frogs | Rain over 3 days | Their own scoring curve. Unchanged. |
 | Day lizards, day snakes, turtles | Sun or cloud | Their scoring curve: full cloud 0.75 of clear sky, goannas 0.43. |
 | Dusk and dawn lizards | Wind | Cloud made no difference to them in the day fit. |
-| Night snakes | How hot the day got | New fit, below. |
+| Night snakes | Rain falling while you are out | Their scoring curve, checked again below. |
+| Diamond Python | How hot the day got | Its own scoring curve, below. |
 | Geckos | Wind | Their scoring curve ([Chukwuka et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9868685/), Lardner et al. 2016). Sydney records lean the same way (0.76 times at 25 km/h, 95% interval 0.56 to 1.05) but do not settle it. |
 | A species with curves of its own | Its own humidity, 3-day rain or wind curve, in that order | Golden-crowned Snake humidity, Death Adder 3-day rain, and so on. |
 | Frogs with reptiles | Rain over 3 days | Rain moves frogs most. A reptile sits level with the forecast, as any rain suits it, until it is tapped. |
 
-- **The day's heat and night snakes.** `scripts/fit-day-heat.py`, results in [`day-heat-fit.json`](day-heat-fit.json): 2,786 Sydney evenings, 592 snake records. At the same evening temperature, records rose 2.4 times (1.6 to 3.6) for each 10 C the day passed 24 C, and left-out years were predicted better in 7 or 8 of 11. Rain falling also counts (0.35 times at 3 mm an hour), but most nights are dry, so it says little on a chart. Cloud, wind and past rain added nothing.
-- **Chart only.** The day's heat is a `chartFactors` entry, which the scores do not read. Adding it to them means refitting the night colours.
-- **Match %** on the chart counts every weather curve, for reptiles also sun or cloud, the day's heat and rain falling.
+- **Night snakes, checked apart from the python** (`scripts/fit-day-heat.py`, [`day-heat-fit.json`](day-heat-fit.json), 2,786 Sydney evenings). The chart first used the day's heat for every night snake, from a pooled fit that 142 Diamond Python records of 592 leaned on. Apart, at the same evening temperature: Diamond Python 3.6 times (1.7 to 7.6) per 10 C the day passed 24 C; the night snakes with no curves of their own 1.6 times (0.78 to 3.3), with no gain on left-out years. So only the python uses it.
+- **Rain falling** is what holds for the rest: 0.57 times the records (0.40 to 0.81) on evenings with rain, better in 10 of 11 left-out years, in line with Eskew and Todd (2017). On the 165 records of snakes with no curves of their own it leans the same way (0.66, 0.38 to 1.14) but is not settled. The python shows no drop (1.08, 0.66 to 1.78), though its scoring curve still has the group's.
+- **Match %** on the chart counts every weather curve, for reptiles also sun or cloud, rain falling and, for the Diamond Python, the day's heat.
 - **Judgement calls.** The order of a species' own curves, and flat below 24 C and past 34 C.
 
 ## Best times (Lucas, 24 Dec 2026)
@@ -464,5 +465,5 @@ Lucas saw that the ideal weather chart's rain axis was blank for snakes and liza
 
 The day-heat finding (night snake records rise after a hot day, on equally warm evenings) was checked species by species before it went into the scores. Method: Poisson model per evening with season, year, and a smooth curve for evening temperature, then each year left out in turn.
 - **Diamond Python:** 4.6 times as many records per 10 C the day got past 24 C (95% interval 1.8 to 11.8, 143 records), and 7 of 11 left-out years were predicted better. It now has a `day-heat` factor in its own guild, shrunk halfway towards no effect and flat outside 24 to 34 C (judgement calls).
-- **The other night snakes together:** 1.7 times (0.92 to 3.1, 449 records) with no gain on left-out years, and no single species clear. Their curves are unchanged. The group's `chartFactors` entry still shows the pooled curve on the ideal weather chart.
+- **The other night snakes together:** 1.7 times (0.92 to 3.1, 449 records) with no gain on left-out years, and no single species clear. Their curves are unchanged. The ideal weather chart no longer uses the pooled curve either.
 - **Night bands refitted** (`scripts/fit-night-bands.mjs`). Diamond Python's colours now include the day's heat. The small skinks' colours include their new 3-day rain curve, and bands were added for species profiled since the last fit.

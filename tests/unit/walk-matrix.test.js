@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { blend, idealPoint, shortfall, sortRows, spread, viewRows } from '../../src/walk-matrix.js';
 import { nightFit } from '../../src/walk-fit.js';
 import { chartSpecies, recordCounts } from '../../src/forecast-fit.js';
-import { CLOUD, DAY_MAX, GROUP_AXIS, HUMIDITY, RAIN72, TEMP_DAY, WIND, effect, matrix, sharedAxis, speciesAxis, speciesConditions } from '../../src/scoring/conditions.js';
+import { CLOUD, DAY_MAX, GROUP_AXIS, HUMIDITY, RAIN72, RAIN_NOW, TEMP_DAY, WIND, effect, matrix, sharedAxis, speciesAxis, speciesConditions } from '../../src/scoring/conditions.js';
 import { readJson } from './helpers.js';
 
 const groupModels = new Map(readJson('data/scoring-model.json').groups.map((g) => [g.id, g]));
@@ -67,11 +67,11 @@ test('the side of the chart is what matters to the animals on it, never a condit
   assert.equal(side('lace-monitor'), CLOUD.input);
   assert.equal(side('diamond-python'), DAY_MAX.input);
   assert.equal(side('golden-crowned-snake'), HUMIDITY.input);
-  assert.equal(side('broad-headed-snake'), DAY_MAX.input);
+  assert.equal(side('broad-headed-snake'), RAIN_NOW.input);
   assert.equal(side('lesueurs-velvet-gecko'), WIND.input);
   for (const s of species.values()) if (groupModels.has(s.group)) assert.ok(effect(cond(s.id), speciesAxis(cond(s.id), s.group)) >= 0.1, s.id);
   const row = (id) => ({ group: species.get(id).group });
-  assert.equal(sharedAxis([row('lace-monitor'), row('diamond-python'), row('diamond-python')]).input, DAY_MAX.input);
+  assert.equal(sharedAxis([row('lace-monitor'), row('diamond-python'), row('diamond-python')]).input, RAIN_NOW.input);
   assert.equal(sharedAxis([row('diamond-python'), row('diamond-python'), row('red-crowned-toadlet')]).input, RAIN72.input);
 });
 
@@ -89,7 +89,8 @@ test('a cloudy day and a cool day before the night count against reptiles, in wo
   assert.match(shortfall(row('lace-monitor', { cloudWindow: 100 })), /too cloudy/);
   assert.ok(row('lace-monitor', { cloudWindow: 100 }).fit < 0.5);
   assert.match(shortfall(row('diamond-python', { dayMax: 25 })), /short on heat through the day/);
-  assert.match(shortfall(row('diamond-python', { rainDuring: 2 })), /rain falling/);
+  assert.doesNotMatch(shortfall(row('broad-headed-snake', { dayMax: 25 })), /heat/, 'only the python is known to follow the day');
+  assert.match(shortfall(row('broad-headed-snake', { rainDuring: 2 })), /rain falling/);
   const { cloudWindow, dayMax, rainDuring, ...old } = wx();
   assert.ok(nightFit(['diamond-python'], { groupOf: () => 'snakes', groupModels, wx: { night: old } }).rows[0].fit > 0.9, 'an older walk with no such readings is not marked down');
 });

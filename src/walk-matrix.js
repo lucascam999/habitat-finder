@@ -2,7 +2,7 @@
 // numbered, coloured bubble at each species' ideal, and the weather there was.
 // Temperature runs across; up the side is what matters most to the animals on
 // it, so it changes with the filter or the species tapped (Lucas, 27 Dec 2026).
-import { CLOUD, DAY_MAX, HUMIDITY, RAIN72, TEMP, TEMP_DAY, WIND, effect, shade, sharedAxis, speciesAxis, strip } from './scoring/conditions.js';
+import { CLOUD, DAY_MAX, HUMIDITY, RAIN72, RAIN_NOW, TEMP, TEMP_DAY, WIND, effect, shade, sharedAxis, speciesAxis, strip } from './scoring/conditions.js';
 
 const COLS = 21;
 const ROWS = 17;
@@ -37,6 +37,7 @@ const SIDE = {
   [CLOUD.input]: { label: 'Sun or cloud', ends: ['Clear', 'Cloudy'], ideal: () => 'mostly clear sky', now: (v) => `${v}% cloud`, any: 'any sky' },
   [WIND.input]: { label: 'Wind', ends: ['Calm', '30 km/h'], ideal: () => 'calm air', now: (v) => `${v} km/h wind`, any: 'any wind' },
   [HUMIDITY.input]: { label: 'Humidity', ends: ['40%', '100%'], ideal: (v) => `${v}% humidity`, now: (v) => `${v}% humidity`, any: 'any humidity' },
+  [RAIN_NOW.input]: { label: 'Rain while out', ends: ['Dry', '2 mm/h+'], ideal: () => 'dry', now: (v) => (v < 0.1 ? 'dry' : `${Math.round(v * 10) / 10} mm/h of rain`), exact: true, any: 'rain or dry' },
   [DAY_MAX.input]: { label: 'Hottest that day', ends: ['15\u00b0', '40\u00b0'], ideal: (v) => `after a ${v}\u00b0 day`, now: (v) => `after a ${v}\u00b0 day`, any: 'after any day' }
 };
 
@@ -88,7 +89,8 @@ const WHY = {
   [CLOUD.input]: 'Up the side is sun or cloud: day reptiles bask, and fewer are seen under cloud.',
   [WIND.input]: 'Up the side is wind: geckos and lizards show less as it picks up.',
   [HUMIDITY.input]: 'Up the side is humidity, which matters to this species.',
-  [DAY_MAX.input]: 'Up the side is how hot the day got: on equally warm evenings, more night snakes are seen after a hot day.'
+  [DAY_MAX.input]: 'Up the side is how hot the day got: on equally warm evenings, more of this species are seen after a hot day.',
+  [RAIN_NOW.input]: 'Up the side is rain falling while you are out: fewer night snakes are seen in it. Rain on the days before makes no clear difference to most.'
 };
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -225,7 +227,7 @@ export function matrixNodes(rows, name, { words = PAST, start = 'close', part = 
         el('div', { class: 'cc-y wm-y' }, ...(up.flip ? side.ends : [...side.ends].reverse()).map((t, i) => [el('span', {}, t), i ? null : el('span', { class: 'cc-ylab' }, side.label)]).flat()),
         el('div', { class: 'cc-plot' }, plot, el('div', { class: 'cc-x' }, el('span', {}, `${across.min}\u00b0`), el('span', {}, typeof words.x === 'string' ? words.x : words.x[night ? 'night' : 'day']), el('span', {}, `${across.max}\u00b0`)))),
       el('p', { class: 'wm-say', role: 'status' }, ...(f
-        ? [el('b', {}, name(f.id)), `: best from ${Math.round(best.temp)}\u00b0, ${sideText}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 ${up === DAY_MAX ? '' : 'and '}${side.now(Math.round(f.wx[up.input]))}: ${shortfall(f)}.`]
+        ? [el('b', {}, name(f.id)), `: best from ${Math.round(best.temp)}\u00b0, ${sideText}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 ${up === DAY_MAX ? '' : 'and '}${side.now(side.exact ? f.wx[up.input] : Math.round(f.wx[up.input]))}: ${shortfall(f)}.`]
         : [mixed ? 'Rain is what frogs go by. Tap a lizard or snake and the chart changes to what it goes by.' : 'Tap a species to see its best weather. Green is best.'])),
       el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => on.has(r.id)).map(chip), items.length > first.size ? more : null),
       el('details', { class: 'wm-read' }, el('summary', { class: 'meta' }, 'How to read this chart'), el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines before dark.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best. ${WHY[up.input]}${free.length ? ` ${free.length} here ${free.length > 1 ? 'have' : 'has'} no clear preference for that, so only left to right counts for ${free.length > 1 ? 'them' : 'it'}.` : ''} Bubbles that would overlap sit side by side.${state.view === 'common' ? ' Common means most sighting records near the spots.' : ''}`)));

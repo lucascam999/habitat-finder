@@ -93,7 +93,6 @@
         "factors": { "type": "array", "items": { "$ref": "#/$defs/factor" } },
         "vetoes": { "type": "array", "items": { "$ref": "#/$defs/veto" } },
         "cruise": { "$ref": "#/$defs/cruise" },
-        "chartFactors": { "description": "Conditions the ideal weather chart uses that the scores do not count yet. Not used for species with a guild of their own.", "type": "array", "items": { "$ref": "#/$defs/factor" } },
         "guilds": { "type": "array", "items": { "$ref": "#/$defs/guild" } }
       }
     }

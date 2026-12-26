@@ -6,7 +6,8 @@ evening's temperature does not? Picks the side of the ideal weather chart.
 
 day-cache.json: the cache scripts/fit-day-weather.mjs writes (hourly weather in
 UTC and iNaturalist records of everything, "effort"). night-counts.json:
-{snakes, geckos}: iNaturalist hourly histograms for the same box.
+{group: iNaturalist hourly histogram for the same box}. Diamond Python and the
+other night snakes go in apart: pooled, the python speaks for all of them.
 
 One row per evening: the group's share of records timed 7pm to midnight, with
 season (2 harmonics), a year trend and evening temperature held constant. Each
@@ -101,6 +102,7 @@ def main(cache_path, counts_path, out_path):
     bases = {"temperature in 2 C bins": np.stack(season + bins, 1), "smooth temperature": np.stack(season + bins + [warm, warm**2], 1)}
     extras = {
         "dayMax, per 10 C past 24 C": np.clip(col("dayMax") - 24, 0, 12) / 10,
+        "any rain falling": (col("rain") >= 0.2).astype(float),
         "rain of 3 mm an hour or more": np.minimum(col("rain"), 3) / 3,
         "wind at 25 km/h against 5": np.clip(col("wind") - 5, 0, 20) / 20,
         "full cloud by day against 60%": np.maximum(col("cloud") - 60, 0) / 40,
