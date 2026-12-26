@@ -171,9 +171,9 @@ const siteAt = (id, km) => scorer.site(id, km, currentFilter.time);
 const PART_WORD = { day: 'by day', night: 'after dark' };
 /** A road open only by day has no night animals to offer when All is on. */
 const scoreShown = (spot, score) => (spot.openHoursOnly && currentFilter.time !== 'night' ? onlyParts(score, 'day') : score);
-const viewOf = (spot, score, site, species) => spotView(scoreShown(spot, score), species, { time: nightOnly() ? 'night' : currentFilter.time, part: site?.part });
+const viewOf = (spot, score, site, species) => spotView(scoreShown(spot, score), species, { time: nightOnly() && site?.part !== 'day' ? 'night' : currentFilter.time, part: site?.part });
 /** "/10", with day or night beside it while both are being compared. */
-const outOfTen = (site) => el('small', {}, `/10${partsNow().length > 1 ? ` ${site.part}` : ''}`);
+const outOfTen = (site) => el('small', {}, `/10${partsNow().length > 1 || (site.part === 'day' && currentFilter.time === 'all') ? ` ${site.part}` : ''}`);
 const isRanked = () => /^ranked on to(day|night)/.test(rankingText);
 
 /** A meter as long as its number, in the go colour (Lucas, 26 Dec: bar and number must agree). */
@@ -201,14 +201,14 @@ const kmTo = (spot) => Math.round(kmBetween(currentFilter.origin || START, spot.
  * What the current filter chases, for the headline number: one species, or
  * snakes or frogs. Null when everything counts (the site score is shown).
  */
-function focusOf(score) {
+function focusOf(score, spot = scorer?.rows.get(score.spotId)?.spot) {
   const f = currentFilter;
   if (f.speciesId) return { name: speciesById.get(f.speciesId)?.commonName || f.speciesId, chance: targetChance(score, f.speciesId), best: targetChance(score, f.speciesId, 'bestDay'), who: { speciesId: f.speciesId }, part: targetTime(speciesById.get(f.speciesId)) };
   if (f.group === 'all') return null;
   // Snakes or Frogs: the better of the outings on, by day or after dark.
   const kind = { snakes: 'snake', frogs: 'frog' }[f.group];
   const test = (id) => speciesById.get(id)?.taxon === kind;
-  const parts = partsNow();
+  const parts = spot ? scorer.partsFor(spot, f.time) : partsNow();
   const one = (part) => ({ name: parts.length > 1 || part === 'day' ? `${f.group} ${PART_WORD[part]}` : f.group, part, chance: partChance(score, part, test), best: partChance(score, part, test, 'bestDay'), who: part === 'day' ? { group: DAY_GROUP, table: `day-${kind}` } : { group: f.group } });
   return parts.map(one).reduce((a, b) => (b.chance >= a.chance ? b : a));
 }

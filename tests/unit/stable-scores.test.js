@@ -134,7 +134,10 @@ test('a failed forecast scores nothing (never a perfect night); a kept snapshot 
   assert.equal(failed.order, null, 'no ranking from nothing');
   // Next load 90 minutes later: refresh fails, the kept snapshot is used and labelled.
   const later = await load(9, { storage, fail: 'forecast', now: NOW + 90 * 60000 });
-  assert.deepEqual(later.snap, good.snap);
+  // Only roads behind a gate, judged on what is left of their day, move with the clock.
+  const gated = new Set(data.spots.filter((s) => s.openHoursOnly).map((s) => s.id));
+  const steady = (x) => x.snap.filter((line) => !gated.has(line.split(' ')[0]));
+  assert.deepEqual(steady(later), steady(good));
   assert.equal(later.scorer.status().forecastStale, true);
   // Opened again a few minutes later: no new request at all.
   const soon = await load(11, { storage, now: NOW + 5 * 60000 });
@@ -171,7 +174,7 @@ test('a spot with no stored records is looked up once; a failed lookup is not sc
   assert.equal(scorer.rows.size, data.spots.length - 1);
 });
 
-for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm, too late for a day trip', NOW, false]]) test(`best spots are the true best of every matching spot, for each filter, at ${clock}`, async () => {
+for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm, too late for a day trip', NOW, false], ['8pm, too late for the gate', NOW + 3600000, false]]) test(`best spots are the true best of every matching spot, for each filter, at ${clock}`, async () => {
   const { DEFAULT_FILTER, candidates, pickSpots, useSpecies } = await import('../../src/spot-filter.js');
   useSpecies(data.species);
   const { kmBetween } = await import('../../src/data.js');
@@ -180,13 +183,15 @@ for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm,
   const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
   // Brute force: the value of one spot for a filter, worked out on its own.
   const truth = (s, f) => {
+    // A road behind a gate keeps its day until one drive no longer fits.
+    const gateOpen = s.openHoursOnly && now <= NOW;
     const g = scorer.rows.get(s.id)?.score.groups;
     if (!g) return 0;
     if (f.speciesId) return anyOf(Object.values(g).flatMap((x) => x.species).filter((x) => x.speciesId === f.speciesId).map((x) => x.today));
     const kind = (groups) => anyOf(groups.flatMap((k) => g[k]?.species ?? []).filter((x) => taxon.get(x.speciesId) === { snakes: 'snake', frogs: 'frog' }[f.group]).map((x) => x.today));
     // All leaves the day out once a day trip no longer fits before sunset.
-    const [day, night] = [f.time === 'day' || (f.time === 'all' && dayFits), f.time !== 'day'];
-    if (f.group !== 'all') return Math.max(day ? kind(['dusk']) : 0, night ? kind(['frogs', 'snakes', 'geckos']) : 0);
+    const [day, night] = [f.time === 'day' || (f.time === 'all' && (dayFits || gateOpen)), f.time !== 'day'];
+    if (f.group !== 'all') return Math.max(day ? kind(['dusk']) : 0, night && !(gateOpen && !dayFits && f.time === 'all') ? kind(['frogs', 'snakes', 'geckos']) : 0);
     const site = (time) => scorer.site(s.id, kmBetween(f.origin, s.location), time).value;
     return Math.max(day ? site('day') : 0, night && !(s.openHoursOnly && f.time === 'all') ? site('night') : 0);
   };
@@ -206,8 +211,8 @@ for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm,
       .filter((x) => x.v > 0).sort((a, b) => b.v - a.v || a.km - b.km).slice(0, f.top).map((x) => x.id);
     // Spots with a chance come first, in true order; spots at 0 only fill what is left.
     assert.deepEqual(shown.slice(0, all.length), all, `filter ${JSON.stringify(extra)}`);
-    // Too late for a day trip, roads open only by day leave All, as they do Night.
-    const open = candidates(data.spots, f).filter((s) => dayFits || f.time !== 'all' || !s.openHoursOnly);
+    // Only roads behind a gate ever leave All, once one drive no longer fits.
+    const open = candidates(data.spots, f).filter((s) => dayFits || now <= NOW || f.time !== 'all' || !s.openHoursOnly);
     assert.equal(shown.length, Math.min(f.top, open.length), `matching spots always show ${JSON.stringify(extra)}`);
   }
 });

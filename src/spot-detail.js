@@ -6,6 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { outByMin, sydneyDst } from './gate-hours.js';
 import { roadInNote } from './road-in.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
@@ -311,13 +312,6 @@ export function speciesChanceList(items, first = 6, night = undefined) {
  * Live NPWS closure or alert for a spot (src/closures.js), with each alert's
  * reason and a link to the NPWS page. Returns null when there is none.
  */
-/** Is daylight saving on in Sydney at this moment? */
-export function sydneyDst(now = new Date()) {
-  const name = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', timeZoneName: 'shortOffset' })
-    .formatToParts(now).find((x) => x.type === 'timeZoneName')?.value || '';
-  return name.includes('+11');
-}
-
 /** "20:30" as "8:30pm". */
 export function gateClock(t) {
   const [h, m] = t.split(':').map(Number);
@@ -378,8 +372,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
   const only = spot.openHoursOnly;
   let outBy = '';
   if (only) {
-    const [ch, cm] = h.close.split(':').map(Number);
-    const t = ch * 60 + cm - (only.outByMinutes || 0);
+    const t = outByMin(spot, access, now);
     outBy = ` This spot only works while it is open: be out by ${gateClock(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`)}.`;
   }
   if (!cruise) {

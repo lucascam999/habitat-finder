@@ -10,7 +10,7 @@
 import { localDate } from './scoring/live.js';
 import { stormLevel } from './scoring/storms.js';
 import { nightInputs, timeIndex, windowHours, roughLines } from './scoring/weather.js';
-import { DAY_GROUP, groupInputs, onlyParts, partChance, partsOf } from './scoring/day.js';
+import { DAY_GROUP, groupInputs, hhmm, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
 import { getSnapshot, gridKey, SHARED_URL } from './scoring/forecast.js';
 import { forecastStore } from './forecast-store.js';
@@ -27,6 +27,7 @@ import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpo
 import { kmBetween } from './data.js';
 import { runoffSpots, waterShare, waterNeed } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
+import { timeLeft } from './gate-hours.js';
 
 const CONCURRENCY = 4;
 /**
@@ -142,7 +143,7 @@ export function createScorer(data, opts = {}) {
       const read = new Map();
       for (const gm of groupModels.values()) {
         const key = gm.window.best ? gm.id : `${gm.window.start}|${gm.window.end}`;
-        if (!read.has(key)) read.set(key, groupInputs(om, day, gm, spot.location));
+        if (!read.has(key)) read.set(key, inputsAt(om, day, gm, spot));
         inputs[gm.id] = read.get(key);
       }
     } catch {
@@ -174,7 +175,7 @@ export function createScorer(data, opts = {}) {
   /** The forecast at one spot on a date, for night and day (`dusk`) animals; null when there is none. */
   function weatherAt(spot, day = date) {
     const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
-    const at = (id) => { try { return groupInputs(om, day, groupModels.get(id), spot.location); } catch { return null; } };
+    const at = (id) => { try { return inputsAt(om, day, groupModels.get(id), spot); } catch { return null; } };
     return om ? { night: at('snakes'), dusk: at('dusk') } : null;
   }
 
@@ -216,6 +217,7 @@ export function createScorer(data, opts = {}) {
     return roughLines(hours, gm.vetoes.find((v) => v.input === 'gustMax')?.above ?? null);
   }
 
+  const accessById = new Map((data.access || []).map((a) => [a.id, a]));
   const routesById = new Map((data.routes || []).map((r) => [r.id, r]));
   const mixFor = (spot) => spotMix(spot, routesById.get(spot.id));
   const gateWalks = new Map();
@@ -230,19 +232,30 @@ export function createScorer(data, opts = {}) {
     && now() > sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng) - (groupModels.get(DAY_GROUP)?.window.best ?? 0) * 3600000;
   /** The outings a Day / Night / All choice still covers. */
   const partsNow = (time, day = date) => (time === 'all' && dayOver(day) ? ['night'] : partsOf(time));
+  /** Late in the day, what is left for a road behind a gate; null when it is not late, not such a road, or one drive no longer fits. */
+  const gateLeft = (spot, day = date) => (spot.openHoursOnly && dayOver(day) ? timeLeft(spot, accessById.get(spot.accessId), routesById.get(spot.id), new Date(now())) : null);
+  /** The outings a choice still covers at one spot: under All, a road behind a gate keeps its day until one drive no longer fits (Lucas: spots do not disappear). */
+  const partsFor = (spot, time, day = date) => (time === 'all' && gateLeft(spot, day) ? ['day'] : partsNow(time, day));
+  /** The weather a group is judged on at a spot: what is left before the gate shuts, late in the day, else its usual window. */
+  const inputsAt = (om, day, gm, spot) => {
+    const left = gm.window.best ? gateLeft(spot, day) : null;
+    return left ? nightInputs(om, day, { start: hhmm(left.startMin), end: hhmm(left.endMin) }, spot.location) : groupInputs(om, day, gm, spot.location);
+  };
 
   /**
    * Site score of a score at a spot, for a Day / Night / All choice. All is the
    * better of the two outings, never the sum: one trip is one or the other.
    */
-  function siteOf(spot, full, km, time, parts = partsNow(time, full.date)) {
+  function siteOf(spot, full, km, time, given = null) {
+    const outings = given ?? partsNow(time, full.date); // what its colour is compared with
+    const parts = given ?? partsFor(spot, time, full.date);
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
       const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part });
       const s = of(score);
       // Over a safety limit the score is 0; ifCalm is what it would be without it.
-      return { ...s, night: score.night, date: full.date, outings: parts, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
+      return { ...s, night: score.night, date: full.date, outings, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
     };
     return parts.map(one).reduce((a, b) => (b.value > a.value || (b.value === a.value && (b.ifCalm ?? b).value >= (a.ifCalm ?? a).value) ? b : a));
   }
@@ -256,6 +269,9 @@ export function createScorer(data, opts = {}) {
   const region = regionsOf(allSpots, regions);
   let area = null; // region compared, null: every spot
   const inArea = (spot) => area === null || region.get(spot.id) === area;
+  // Spots that set the colours. A road behind a gate is scored on what is left of its day, so it
+  // is coloured against the others but never moves their colours as the afternoon goes on.
+  const inScale = (r) => inArea(r.spot) && !r.spot.openHoursOnly;
   const rows = new Map(); // spot id -> { spot, score }, with Unseen only applied
   const raw = new Map(); // spot id -> { spot, score } as scored
   const pending = new Map(); // spot id -> promise
@@ -269,7 +285,7 @@ export function createScorer(data, opts = {}) {
   // is often nothing like a Sydney one.
   const refresh = () => {
     if (!resolved()) return;
-    setCurrentNight([...rows.values()].filter((r) => inArea(r.spot)).map((r) => r.score.night));
+    setCurrentNight([...rows.values()].filter(inScale).map((r) => r.score.night));
     // Spot tables: each spot's best-night potential, for the spot half of a colour.
     const t = { site: [], siteDay: [], groups: {}, species: {} };
     for (const [id, r] of rows) {
@@ -296,7 +312,7 @@ export function createScorer(data, opts = {}) {
   function goScale(day) {
     if (scales.has(day)) return scales.get(day);
     if (!resolved()) return null;
-    const list = (day === date ? [...rows.values()] : allSpots.map((s) => weekRows.get(`${s.id}|${day}`)).filter(Boolean)).filter((r) => inArea(r.spot));
+    const list = (day === date ? [...rows.values()] : allSpots.map((s) => weekRows.get(`${s.id}|${day}`)).filter(Boolean)).filter(inScale);
     const memo = new Map();
     const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return memo.get(key); };
     const sorted = (xs) => xs.sort((a, b) => a - b);
@@ -394,7 +410,7 @@ export function createScorer(data, opts = {}) {
     const taxon = { snakes: 'snake', frogs: 'frog' }[filter.group];
     if (taxon && !filter.speciesId) {
       // Snakes or Frogs only: chance of any of that taxon's species, by day or by night.
-      return new Map(spots.map((s) => [s.id, Math.max(...partsNow(filter.time).map((part) => partChance(scoreOf(s), part, (id) => taxonOf.get(id) === taxon)))]));
+      return new Map(spots.map((s) => [s.id, Math.max(...partsFor(s, filter.time).map((part) => partChance(scoreOf(s), part, (id) => taxonOf.get(id) === taxon)))]));
     }
     if (!filter.speciesId) {
       // Overall: the site score, so travel, track and Lucas's targets count.
@@ -512,5 +528,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, partsFor, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }
