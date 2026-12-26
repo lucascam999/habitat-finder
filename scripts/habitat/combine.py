@@ -31,7 +31,11 @@ OVERVIEW_SIMPLIFY_M = 50
 OVERVIEW_MIN_M2 = 30000
 OVERVIEW_ZOOM = 10
 BUSHLAND_ZOOM = 8
-COARSE_SIMPLIFY_M = 250
+# Zoomed out (map zoom 10 and less). 250 m with coordinates rounded to 0.001
+# degrees drew jagged triangles and spikes (Lucas, 26 Dec 2026). Now: gaps under
+# 300 m closed, back to public land, simplified at 80 m, rounded to 0.0001.
+COARSE_SIMPLIFY_M = 80
+COARSE_CLOSE_M = 150
 COARSE_MIN_M2 = 500000
 TILE_ZOOM = 12
 # One metre grid for the whole area (the scale changes by about 1% a degree of latitude).
@@ -175,18 +179,23 @@ if __name__ == '__main__':
     shutil.rmtree(os.path.join(OUT, 'bushland'), ignore_errors=True)
     os.makedirs(os.path.join(OUT, 'bushland'))
     shift = OVERVIEW_ZOOM - BUSHLAND_ZOOM
-    groups = {}
-    for (cell, _), part in zip(cells_pub, parts):
-        groups.setdefault((cell[0] >> shift, cell[1] >> shift), []).append(part)
+    groups, group_pub = {}, {}
+    for (cell, pub), part in zip(cells_pub, parts):
+        key = (cell[0] >> shift, cell[1] >> shift)
+        groups.setdefault(key, []).append(part)
+        group_pub.setdefault(key, []).append(shapely.from_wkb(pub))
     bush_tiles, bush_bytes = [], 0
     for (bx, by), group in sorted(groups.items()):
+        public = polys(shapely.union_all(group_pub[(bx, by)]))
         coarse = {}
         for z in CLOSED:
             pieces = [shapely.from_wkb(p[z]) for p in group if z in p]
             if pieces:
-                coarse[z] = polys(shapely.union_all(pieces).simplify(COARSE_SIMPLIFY_M))
+                g = shapely.union_all(pieces).buffer(COARSE_CLOSE_M, quad_segs=2).buffer(-COARSE_CLOSE_M, quad_segs=2)
+                g = polys(g.intersection(public)).simplify(COARSE_SIMPLIFY_M, preserve_topology=True)
+                coarse[z] = polys(g.intersection(public))
         path = os.path.join(OUT, 'bushland', f'{bx}_{by}.json')
-        if write_fc(path, coarse, 1e-3, COARSE_MIN_M2):
+        if write_fc(path, coarse, 1e-4, COARSE_MIN_M2):
             bush_tiles.append(f'{bx}_{by}')
             bush_bytes += os.path.getsize(path)
     with open(os.path.join(OUT, 'bushland.json'), 'w') as out:
