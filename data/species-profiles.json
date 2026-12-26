@@ -1318,6 +1318,10 @@
           }
         ],
         "unknown": "Movement away from breeding patches outside the breeding season is not covered."
+      },
+      "needs": {
+        "ephemeral": true,
+        "why": "Nests on land; eggs hatch when rain floods the nest (FrogID)."
       }
     },
     {
@@ -1737,6 +1741,10 @@
           }
         ],
         "unknown": "Home range size and how long individuals stay at one pond are not known."
+      },
+      "needs": {
+        "ephemeral": true,
+        "why": "Flooded ditches and grassland as well as ponds (FrogID)."
       }
     },
     {
@@ -3323,8 +3331,9 @@
       "needs": {
         "ground": "not-clay",
         "stream": true,
+        "ephemeral": true,
         "water": "wide",
-        "why": "Sandy soil, any soil except clay; breeds in soaks and pools in first and second order streams and lives up to 300 m from them (NSW BioNet). In Sydney restricted to Hawkesbury Sandstone (FrogID)."
+        "why": "Sandy soil, any soil except clay; breeds in soaks and pools in first and second order streams and lives up to 300 m from them (NSW BioNet). In Sydney restricted to Hawkesbury Sandstone (FrogID). Ephemeral flowing streams with pools; survey within about a week of heavy rain (NSW survey guide for threatened frogs)."
       },
       "summary": "Big, dark burrowing frog of Sydney sandstone with an owl-like call. Spends most of its life underground and comes to breeding seeps around heavy rain.",
       "when": {
@@ -3395,6 +3404,11 @@
           "url": "https://doi.org/10.1071/ZO08077",
           "title": "Penman, Lemckert & Mahony 2008, Australian Journal of Zoology 56: 179-186",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-19"
         }
       ],
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -3830,6 +3844,10 @@
           }
         ],
         "unknown": "Movement over seasons or years, and how far frogs travel to breeding pools, are not known."
+      },
+      "needs": {
+        "ephemeral": true,
+        "why": "Breeds in flooded sites after heavy rain (NSW survey guide for threatened frogs)."
       }
     },
     {
@@ -6445,8 +6463,9 @@
       },
       "needs": {
         "ground": "sandstone",
+        "ephemeral": true,
         "water": "wide",
-        "why": "Open forest on Hawkesbury and Narrabeen sandstones (NSW BioNet); sandstone ridges with temporary water along drainage lines (FrogID). Periodically wet drainage lines below sandstone ridges (BioNet), so within a few hundred metres of water."
+        "why": "Open forest on Hawkesbury and Narrabeen sandstones (NSW BioNet); sandstone ridges with temporary water along drainage lines (FrogID). Periodically wet drainage lines below sandstone ridges (BioNet), so within a few hundred metres of water. Ephemeral streams and pools in sandstone drainage lines (NSW survey guide for threatened frogs)."
       },
       "sources": [
         {
@@ -6478,6 +6497,11 @@
           "url": "https://doi.org/10.3389/fcosc.2023.1226658",
           "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-19"
         }
       ],
       "notes": "Row sums to 350 while the printed total is 348; counts kept as printed.",
