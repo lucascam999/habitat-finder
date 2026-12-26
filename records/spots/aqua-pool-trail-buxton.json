@@ -1,0 +1,125 @@
+{
+  "id": "aqua-pool-trail-buxton",
+  "name": "Aqua Pool Trail, Buxton",
+  "subareaId": "little-river-buxton",
+  "location": {
+    "lat": -34.262,
+    "lng": 150.5168,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Boundary Road, Buxton",
+    "lat": -34.26068,
+    "lng": 150.51885,
+    "note": "Informal parking at the end of Boundary Road by the National Parks gate. Keep the gate clear and be quiet near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "bargo-sca",
+  "route": {
+    "kind": "walking-track",
+    "name": "Aqua Pool Trail",
+    "source": {
+      "url": "https://www.visitwollondilly.com.au/experience/outdoors-and-wildlife/little-river-cascades-and-aqua-pool-trail/",
+      "title": "Visit Wollondilly: Little River Cascades and Aqua Pool Trail, start and gate",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.visitwollondilly.com.au/experience/outdoors-and-wildlife/little-river-cascades-and-aqua-pool-trail/",
+      "title": "Visit Wollondilly: Little River Cascades and Aqua Pool Trail, start and gate",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.262&lng=150.5168&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 12,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry sandstone ridge",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.1,
+    "ascentM": 29,
+    "surface": "Bush track, sandy and rocky"
+  },
+  "howTo": [
+    "Start through the National Parks gate and follow the track into the bush.",
+    "Scan the sandy track, logs, rock ledges and tree trunks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends. Below that the track drops steeply into the canyon."
+  ],
+  "hazards": [
+    "Steep, rocky drop into the canyon past the turnaround: do not go on in the dark",
+    "Limited phone signal",
+    "Popular with swimmers by day, so parking can be tight until evening"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.visitwollondilly.com.au/experience/outdoors-and-wildlife/little-river-cascades-and-aqua-pool-trail/",
+        "title": "Visit Wollondilly: Little River Cascades and Aqua Pool Trail, start and gate",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
+        "title": "NPWS: Bargo State Conservation Area visitor info, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.262&lng=150.5168&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
