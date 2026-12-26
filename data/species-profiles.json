@@ -278,7 +278,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha. Its prey, blind snakes, is patchy and eaten rarely (Shine 1980), which fits a wide forager but is not a measurement.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026 (OpenAlex, Google, Shine lab paper lists)."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -364,6 +364,18 @@
             "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
             "checked": "2026-12-26"
           }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -436,7 +448,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "gardens": true,
       "claimChecks": [
@@ -513,6 +525,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ],
       "land": {
@@ -867,7 +891,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). The only Crinia figure seen was for the related Common Eastern Froglet in tableland farmland (Pulsford 2017): 14 recaptures, one moved 30 m; too small a sample to use."
       },
       "claimChecks": [
         {
@@ -939,6 +963,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/crinia-parinsignifera",
             "title": "FrogID: Beeping Froglet",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. The only Crinia figure seen was for the related Common Eastern Froglet in tableland farmland (Pulsford 2017): 14 recaptures, one moved 30 m; too small a sample to use.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -1179,7 +1215,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -1227,6 +1263,18 @@
           "source": {
             "url": "https://australian.museum/learn/animals/reptiles/blind-snake/",
             "title": "Australian Museum: Blind Snake",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -2691,7 +2739,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). Hamer et al. 2014 (Animal Conservation) tested it in an experimental road tunnel only, which gives no field movement figure."
       },
       "claimChecks": [
         {
@@ -2787,6 +2835,18 @@
           "source": {
             "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
             "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. Hamer et al. 2014 (Animal Conservation) tested it in an experimental road tunnel only, which gives no field movement figure.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -2908,7 +2968,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Geckos default to high fidelity: the studied Australian geckos mostly stay within about 30 m for years.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -2972,6 +3032,18 @@
           "status": "judgement",
           "changed": false,
           "note": "No movement study found for Phyllurus platurus."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ],
       "land": {
@@ -3381,13 +3453,58 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=27686&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: brown-tree-snake",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.3391/mbi.2017.8.4.01",
+          "title": "Christy et al. 2017, Experimental landscape reduction of wild rodents increases movements in the invasive brown treesnake (Boiga irregularis) (Management of Biological Invasions)",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
         "fidelity": "low",
-        "basis": "group-default",
-        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "basis": "species",
+        "summary": "Wide-ranging. On Guam, where it is introduced, radio-tracked adults covered activity areas of about 90 to 100 ha within 40 days, ended up about 600 m from where they were caught, and moved about 20 to 30 m an hour in the first half of the night. No tracking study from its native Australian range was found.",
+        "figures": [
+          {
+            "measure": "activity-area",
+            "value": "About 99 ha in 40 days (100% MCP, snakes on untreated plots); 35 ha over the first 16 days",
+            "metres": 992000,
+            "studied": "Boiga irregularis",
+            "what": "24 adult snakes with implanted radio transmitters, tracked day and night for up to 40 days on a 300 ha grassland study area, 2003; full text read",
+            "region": "Guam (introduced population)",
+            "source": {
+              "url": "https://doi.org/10.3391/mbi.2017.8.4.01",
+              "title": "Christy et al. 2017, Experimental landscape reduction of wild rodents increases movements in the invasive brown treesnake (Boiga irregularis) (Management of Biological Invasions)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "dispersal",
+            "value": "Mean 613 to 631 m from the capture plot centre 6 to 30 days after release (untreated plots)",
+            "metres": 631,
+            "studied": "Boiga irregularis",
+            "what": "Same 24 radio-tracked snakes; distance from capture plot centre to each snake's activity centre",
+            "region": "Guam (introduced population)",
+            "source": {
+              "url": "https://doi.org/10.3391/mbi.2017.8.4.01",
+              "title": "Christy et al. 2017, Experimental landscape reduction of wild rodents increases movements in the invasive brown treesnake (Boiga irregularis) (Management of Biological Invasions)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "nightly-move",
+            "value": "About 21 m an hour from dusk to midnight and 9 m an hour after midnight (untreated plots); rodent removal raised this by about 40%",
+            "studied": "Boiga irregularis",
+            "what": "Same radio-tracked snakes, movement rates between hourly-scale night fixes",
+            "region": "Guam (introduced population)",
+            "source": {
+              "url": "https://doi.org/10.3391/mbi.2017.8.4.01",
+              "title": "Christy et al. 2017, Experimental landscape reduction of wild rodents increases movements in the invasive brown treesnake (Boiga irregularis) (Management of Biological Invasions)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement study in the native Australian range was found in searches on 2026-12-27 (OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo)). Guam has high prey density and open grassland, so figures may differ in NSW forest."
       },
       "claimChecks": [
         {
@@ -3411,6 +3528,18 @@
           "source": {
             "url": "https://en.wikipedia.org/wiki/Brown_tree_snake",
             "title": "Wikipedia: Brown Tree Snake (used only for statements it cites to a named source)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Not studied; group default low",
+          "status": "full",
+          "changed": true,
+          "note": "Replaced: well studied on Guam. Christy et al. 2017 full text gives 40-day activity areas of about 90 to 100 ha and night movement of about 20 to 30 m per hour. Fidelity stays low.",
+          "source": {
+            "url": "https://doi.org/10.3391/mbi.2017.8.4.01",
+            "title": "Christy et al. 2017, Experimental landscape reduction of wild rodents increases movements in the invasive brown treesnake (Boiga irregularis) (Management of Biological Invasions)",
             "checked": "2026-12-26"
           }
         }
@@ -3789,7 +3918,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). The related Eastern Banjo Frog has only a tiny farmland recapture sample (Pulsford 2017: 6 recaptures, 2 moved 30 m)."
       },
       "claimChecks": [
         {
@@ -3849,6 +3978,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/limnodynastes-superciliaris",
             "title": "FrogID: Coastal Banjo Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. The related Eastern Banjo Frog has only a tiny farmland recapture sample (Pulsford 2017: 6 recaptures, 2 moved 30 m).",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -4128,7 +4269,7 @@
         "fidelity": "medium",
         "basis": "group-default",
         "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -4156,6 +4297,18 @@
           "status": "judgement",
           "changed": false,
           "note": "No movement study found for Pygopus lepidopodus."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity medium)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -4224,7 +4377,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. Fearn and Trembath 2011 (Australian Journal of Zoology) is a 7-year natural history study of 131 snakes near Townsville, but its abstract gives no movement data and the full text was not freely readable."
       },
       "claimChecks": [
         {
@@ -4272,6 +4425,18 @@
           "source": {
             "url": "https://doi.org/10.1071/ZO10059",
             "title": "Fearn & Trembath 2011, Natural history of the common tree snake, Dendrelaphis punctulatus, in the wet-dry tropics of north Queensland, Australian Journal of Zoology 58: 384-389 (abstract via OpenAlex)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -4705,7 +4870,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "callingRecordsByMonth": {
         "counts": [
@@ -4771,6 +4936,18 @@
           "source": {
             "url": "https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf",
             "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -4840,7 +5017,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. Studies in Hawaii and New Zealand, where it is introduced, were not readable in full (University of Hawaii repository refused automated access)."
       },
       "claimChecks": [
         {
@@ -4892,6 +5069,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -5247,7 +5436,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -5307,6 +5496,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/uperoleia-fusca",
             "title": "FrogID: Dusky Toadlet",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -5371,7 +5572,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. 'Notes on the ecology of the Dwarf Crowned Snake in northeastern NSW' (Herpetofauna 1994) may hold recapture notes but the Biodiversity Heritage Library copy refused automated access."
       },
       "claimChecks": [
         {
@@ -5407,6 +5608,18 @@
           "source": {
             "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
             "title": "Australian Museum: Golden-crowned Snake",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -5663,7 +5876,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -5723,6 +5936,18 @@
           "source": {
             "url": "https://www.fats.org.au/images/Publications/frogs-of-sydney.pdf",
             "title": "FATS (Anstis): Frogs of Sydney poster",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -5789,13 +6014,18 @@
           "url": "https://doi.org/10.1071/ZO00031",
           "title": "Amey & Whittier 2000, Australian Journal of Zoology 48: 411-419, reproductive cycle of Pogona barbata (abstract)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1007/s10980-019-00795-x",
+          "title": "Doherty, Fist and Driscoll 2019, Animal movement varies with resource availability, landscape configuration and body size (Landscape Ecology)",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Dragons default to low fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. A radio-tracking study exists: Doherty, Fist and Driscoll (2019) tracked eastern bearded dragons (2301 fixes, 59 lizard-months) in farmland remnants near Pulletop Nature Reserve, NSW, and found smaller activity areas and daily movement in narrow linear remnants and larger ones in bigger lizards, but the abstract gives no figures and the full text is paywalled (the Deakin copy is under permanent embargo). A Western Sydney University thesis (Wotherspoon 2007) on this species was not readable."
       },
       "claimChecks": [
         {
@@ -5828,6 +6058,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Museums Victoria refused automated visits on 26 Dec 2026 (bot challenge on both the site and its API), so this was not re-read; kept from the 19 Dec read."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found. A species study exists (Doherty et al. 2019, radio-tracking) but no figures could be read; left at the group default rather than guess.",
+          "source": {
+            "url": "https://doi.org/10.1007/s10980-019-00795-x",
+            "title": "Doherty, Fist and Driscoll 2019, Animal movement varies with resource availability, landscape configuration and body size (Landscape Ecology)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -6273,7 +6515,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -6333,6 +6575,18 @@
           "source": {
             "url": "https://www.fats.org.au/images/Publications/frogs-of-sydney.pdf",
             "title": "FATS (Anstis): Frogs of Sydney poster",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -6417,6 +6671,16 @@
           "url": "https://iucn-tftsg.org/wp-content/uploads/file/Accounts/crm_5_031_longicollis_v1_2009.pdf",
           "title": "Kennett, Roe, Hodges & Georges 2009, Chelonian Research Monographs 5: 031, Chelodina longicollis account",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1071/MF23226",
+          "title": "Deppe et al. 2024, Impact of severe drought on movement and survival of freshwater turtles in the Gwydir Wetlands, Australia (Marine and Freshwater Research)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/aec.13450",
+          "title": "Effects of wetland connectivity on overwintering and movement behaviours of Australian freshwater turtles (Austral Ecology 2023)",
+          "checked": "2026-12-26"
         }
       ],
       "needs": {
@@ -6424,10 +6688,50 @@
         "why": "Coastal NSW rivers; almost entirely aquatic (NSW Environment; Hutchinson 2018)."
       },
       "movement": {
-        "fidelity": "low",
-        "basis": "group-default",
-        "summary": "Not studied. Turtles default to low fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Stays in one waterhole or wetland for long spells and moves little from day to day (about 3 m a day on average through a drought), but travels hundreds of metres to kilometres when wetlands dry, flood or cool, including over land. Tagged females returned to their home wetlands each spring.",
+        "figures": [
+          {
+            "measure": "nightly-move",
+            "value": "Mean 3.2 m a day (median 0) while the waterhole was dry; mean 38.7 m a day (median 5.5 m) once flood water arrived",
+            "metres": 3.2,
+            "studied": "Emydura macquarii",
+            "what": "15 radio-tracked turtles at one waterhole, straight-line distance between fixes divided by days, through a severe drought and the following flood, 2019 to 2020; full text read",
+            "region": "Gwydir Wetlands, northern NSW",
+            "source": {
+              "url": "https://doi.org/10.1071/MF23226",
+              "title": "Deppe et al. 2024, Impact of severe drought on movement and survival of freshwater turtles in the Gwydir Wetlands, Australia (Marine and Freshwater Research)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "One turtle walked 1.7 km overland up the watercourse to a dam that held water",
+            "metres": 1700,
+            "studied": "Emydura macquarii",
+            "what": "Same radio-tracking study; five of 15 turtles never left the drying waterhole and sat in the mud for 102 days",
+            "region": "Gwydir Wetlands, northern NSW",
+            "source": {
+              "url": "https://doi.org/10.1071/MF23226",
+              "title": "Deppe et al. 2024, Impact of severe drought on movement and survival of freshwater turtles in the Gwydir Wetlands, Australia (Marine and Freshwater Research)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "site-fidelity",
+            "value": "Females left disconnected wetlands before winter for the river and re-entered their home wetlands the next spring; males tended to leave the area",
+            "studied": "Emydura macquarii",
+            "what": "Acoustic telemetry across wetlands of differing connection to the river; abstract only",
+            "region": "Edward/Kolety-Wakool River, southern NSW",
+            "source": {
+              "url": "https://doi.org/10.1111/aec.13450",
+              "title": "Effects of wetland connectivity on overwintering and movement behaviours of Australian freshwater turtles (Austral Ecology 2023)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No study from coastal Sydney creeks or dams was found; all figures come from inland Murray-Darling wetlands."
       },
       "claimChecks": [
         {
@@ -6508,6 +6812,18 @@
           "status": "judgement",
           "changed": false,
           "note": "No movement study for coastal NSW Emydura found; inland acoustic telemetry studies exist but were not read in full."
+        },
+        {
+          "field": "movement",
+          "claim": "Not studied; turtles default to low fidelity",
+          "status": "full",
+          "changed": true,
+          "note": "Replaced with species figures. Deppe et al. 2024 full text: mean 3.2 m a day in drought, 38.7 m a day in flood, one 1.7 km overland move. Set to medium because turtles keep to a home waterbody and females return to it each spring (Austral Ecology 2023 abstract), though they can move kilometres.",
+          "source": {
+            "url": "https://doi.org/10.1071/MF23226",
+            "title": "Deppe et al. 2024, Impact of severe drought on movement and survival of freshwater turtles in the Gwydir Wetlands, Australia (Marine and Freshwater Research)",
+            "checked": "2026-12-26"
+          }
         }
       ],
       "land": {
@@ -8364,7 +8680,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha. It is an active night forager that searches out sleeping skinks (Australian Museum; Shine 1980), not an ambusher.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -8448,6 +8764,18 @@
           "source": {
             "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
             "title": "NSW DPE 2022, Threatened reptiles: Biodiversity Assessment Method survey guide (full text)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -9198,14 +9526,65 @@
           "url": "https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf",
           "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/aec.12158",
+          "title": "Ocock, Kingsford, Penman & Rowley 2014, Austral Ecology 39: 929-940, Frogs during the flood (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://australian.museum/learn/news/blog/amri-radio-tracking-frogs-in-the-marshes/",
+          "title": "Australian Museum blog (Ocock): Radio-tracking frogs in the Macquarie Marshes",
+          "checked": "2026-12-26"
         }
       ],
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
       "movement": {
-        "fidelity": "high",
-        "basis": "group-default",
-        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Radio-tracked frogs on an inland floodplain used activity areas of about 200 m2 during a flood and about 1950 m2 after it, and moved farther after rain on warmer nights. The longest move in one night was 226 m.",
+        "figures": [
+          {
+            "measure": "activity-area",
+            "value": "Mean 207 m2 (SE 68) during the flood",
+            "metres": 207,
+            "studied": "Litoria caerulea",
+            "what": "Radio-tracking of 25 frogs through and after a flood (abstract only; full text not open)",
+            "region": "Macquarie Marshes, inland NSW",
+            "source": {
+              "url": "https://doi.org/10.1111/aec.12158",
+              "title": "Ocock, Kingsford, Penman & Rowley 2014, Austral Ecology 39: 929-940, Frogs during the flood (abstract)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "activity-area",
+            "value": "Mean 1946 m2 (SE 530) after the flood",
+            "metres": 1946,
+            "studied": "Litoria caerulea",
+            "what": "Same radio-tracking study (abstract only)",
+            "region": "Macquarie Marshes, inland NSW",
+            "source": {
+              "url": "https://doi.org/10.1111/aec.12158",
+              "title": "Ocock, Kingsford, Penman & Rowley 2014, Austral Ecology 39: 929-940, Frogs during the flood (abstract)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "nightly-move",
+            "value": "Longest move in one night 226 m",
+            "metres": 226,
+            "studied": "Litoria caerulea",
+            "what": "Same radio-tracking study, as reported by the lead researcher (frogs found by day and twice each night)",
+            "region": "Macquarie Marshes, inland NSW",
+            "source": {
+              "url": "https://australian.museum/learn/news/blog/amri-radio-tracking-frogs-in-the-marshes/",
+              "title": "Australian Museum blog (Ocock): Radio-tracking frogs in the Macquarie Marshes",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Mean nightly distances are in the paper but only its abstract was read (publisher page not open). No coastal or Sydney study; a tropical radio-tracking study (Pizzatto & Shine 2014, PLOS ONE, full text read) gives microhabitat but no distances."
       },
       "callingRecordsByMonth": {
         "counts": [
@@ -9297,6 +9676,18 @@
             "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
             "checked": "2026-12-26"
           }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "abstract",
+          "changed": true,
+          "note": "Activity areas from the Ocock et al. 2014 abstract (Crossref and OpenAlex); 226 m nightly maximum from the lead researcher's Australian Museum blog. Fidelity set to medium: areas of 0.02 to 0.2 ha with moves up to 226 m in a night.",
+          "source": {
+            "url": "https://doi.org/10.1111/aec.12158",
+            "title": "Ocock, Kingsford, Penman & Rowley 2014, Austral Ecology 39: 929-940, Frogs during the flood (abstract)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -9369,7 +9760,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "gardens": true,
       "claimChecks": [
@@ -9453,6 +9844,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ],
       "land": {
@@ -10336,13 +10739,18 @@
           "url": "https://doi.org/10.1163/157075511X566515",
           "title": "Hitchen, Burgin, Ridgeway & Wotherspoon 2011, Animal Biology 61: 185-197, jacky lizards in an urban Sydney remnant (abstract)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1439-0310.2008.01475.x",
+          "title": "Warner and Shine 2008, Determinants of dispersal distance in free-ranging juvenile lizards (Ethology)",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Dragons default to low fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. Warner and Shine (2008) measured dispersal of marked hatchlings by mark-recapture (early hatchlings dispersed further) and a 2011 urban study traced adults with thread spools, but neither abstract gives distances and the full texts are not free."
       },
       "claimChecks": [
         {
@@ -10373,6 +10781,18 @@
           "source": {
             "url": "https://doi.org/10.1163/157075511X566515",
             "title": "Hitchen, Burgin, Ridgeway & Wotherspoon 2011, Animal Biology 61: 185-197, jacky lizards in an urban Sydney remnant (abstract)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found. Species studies exist (hatchling dispersal, thread-trailing) but give no readable figures.",
+          "source": {
+            "url": "https://doi.org/10.1111/j.1439-0310.2008.01475.x",
+            "title": "Warner and Shine 2008, Determinants of dispersal distance in free-ranging juvenile lizards (Ethology)",
             "checked": "2026-12-26"
           }
         }
@@ -10447,7 +10867,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -10507,6 +10927,18 @@
           "source": {
             "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
             "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -11081,7 +11513,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -11141,6 +11573,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/litoria-phyllochroa",
             "title": "FrogID: Leaf-green Tree Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -12101,13 +12545,32 @@
           "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
           "title": "NSW DPE 2022, Threatened reptiles: Biodiversity Assessment Method survey guide",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.agee.2016.10.019",
+          "title": "Kay et al. 2017, Pasture height and crop direction influence reptile movement in an agricultural matrix (Agriculture, Ecosystems and Environment); abstract read on Figshare",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
         "fidelity": "high",
         "basis": "group-default",
-        "summary": "Not studied. Geckos default to high fidelity: the studied Australian geckos mostly stay within about 30 m for years.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "summary": "Home range not studied; geckos default to high fidelity: the studied Australian geckos mostly stay within about 30 m for years. In farmland experiments, released marbled geckos could find and head for a tree 40 to 80 m away (Kay et al. 2017), which shows how far they can cross open ground, not how far they usually roam.",
+        "unknown": "No home-range, site-fidelity or recapture-distance study was found in searches on 2026-12-27 (OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo)). Kearney and Predavec 2000 studied retreat-site choice under rocks but give no movement figures in the abstract.",
+        "figures": [
+          {
+            "measure": "dispersal",
+            "value": "Perceptual range of 40 to 80 m: geckos released in paddocks found and moved to trees up to this distance",
+            "studied": "Christinus marmoratus",
+            "what": "20 geckos released at set distances from isolated trees, then 36 translocated into six pasture and crop settings and their tracks recorded; abstract only",
+            "region": "Farmland, south-eastern Australia",
+            "source": {
+              "url": "https://doi.org/10.1016/j.agee.2016.10.019",
+              "title": "Kay et al. 2017, Pasture height and crop direction influence reptile movement in an agricultural matrix (Agriculture, Ecosystems and Environment); abstract read on Figshare",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "claimChecks": [
         {
@@ -12147,6 +12610,18 @@
           "status": "judgement",
           "changed": false,
           "note": "No movement study found for Christinus marmoratus."
+        },
+        {
+          "field": "movement",
+          "claim": "Not studied; group default high",
+          "status": "abstract",
+          "changed": true,
+          "note": "Added an experimental movement figure (perceptual range 40 to 80 m, abstract only). It measures orientation of released animals, not site fidelity, so fidelity and basis stay at the group default.",
+          "source": {
+            "url": "https://doi.org/10.1016/j.agee.2016.10.019",
+            "title": "Kay et al. 2017, Pasture height and crop direction influence reptile movement in an agricultural matrix (Agriculture, Ecosystems and Environment); abstract read on Figshare",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -12234,7 +12709,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -12306,6 +12781,18 @@
           "source": {
             "url": "https://www.snakecatchers.com.au/marsh-snake.php",
             "title": "Snake Catchers: Marsh Snake",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -12559,7 +13046,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Dragons default to low fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. A 2012 University of Tasmania thesis on its ecology is a metadata-only record with no file."
       },
       "claimChecks": [
         {
@@ -12595,6 +13082,18 @@
           "source": {
             "url": "https://doi.org/10.26749/rstpp.139.23",
             "title": "Stuart-Smith, Swain & Welling 2005, Papers and Proceedings of the Royal Society of Tasmania 139: 23-28",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -12826,7 +13325,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -12898,6 +13397,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/dryopsophus-nudidigitus",
             "title": "FrogID: Narrow-fringed Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -13443,7 +13954,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). A Brisbane fauna overpass study recorded it using the overpass but gives no distances (abstract read)."
       },
       "claimChecks": [
         {
@@ -13515,6 +14026,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/platyplectrum-ornatum",
             "title": "FrogID: Ornate Burrowing Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. A Brisbane fauna overpass study recorded it using the overpass but gives no distances (abstract read).",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -13592,7 +14115,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. 'Some aspects of the population dynamics of Lampropholis guichenoti in Toohey Forest near Brisbane' (1980) may hold recapture data, but the Biodiversity Heritage Library copy refused automated access."
       },
       "claimChecks": [
         {
@@ -13637,6 +14160,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -13942,7 +14477,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -14014,6 +14549,18 @@
           "source": {
             "url": "https://www.fats.org.au/images/Publications/frogs-of-sydney.pdf",
             "title": "FATS (Anstis): Frogs of Sydney poster",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -14531,7 +15078,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -14583,6 +15130,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -15428,7 +15987,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -15488,6 +16047,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/litoria-chloris",
             "title": "FrogID: Red-eyed Tree Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -15551,7 +16122,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -15575,6 +16146,18 @@
           "source": {
             "url": "https://doi.org/10.2307/1563384",
             "title": "Shine 1981, Ecology of Australian elapid snakes of the genera Furina and Glyphodon, Journal of Herpetology 15: 219-224 (abstract via OpenAlex)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -15651,7 +16234,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -15691,6 +16274,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ],
       "land": {
@@ -15765,7 +16360,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -15810,6 +16405,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -16413,7 +17020,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -16473,6 +17080,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/litoria-quiritatus",
             "title": "FrogID: Screaming Tree Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -16550,7 +17169,7 @@
         "fidelity": "medium",
         "basis": "group-default",
         "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -16610,6 +17229,18 @@
           "source": {
             "url": "https://journals.australian.museum/media/Uploads/Journals/17054/1_complete.pdf",
             "title": "Shea 1995, A taxonomic revision of the Cyclodomorphus casuarinae complex, Records of the Australian Museum 47: 83-115",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity medium)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -16830,13 +17461,18 @@
           "url": "https://doi.org/10.1371/journal.pone.0037982",
           "title": "Croak, Pike, Webb & Shine 2012, PLOS ONE 7: e37982 (full text)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1046/j.1440-1703.2002.00463.x",
+          "title": "Webb, Brook and Shine 2002, What makes a species vulnerable to extinction? Comparative life-history traits of two sympatric snakes (Ecological Research)",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. A 16-year mark-recapture study in Morton National Park (Webb, Brook and Shine 2002; Webb and Shine 2008) recaptured many small-eyed snakes on the same sandstone plateaux, but the abstracts report only survival and maturity, not distances; the full texts are not free."
       },
       "claimChecks": [
         {
@@ -16910,6 +17546,18 @@
             "title": "Australian Museum: Small-eyed Snake",
             "checked": "2026-12-26"
           }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found. Long-term mark-recapture exists (Morton NP) but the abstracts give survival only (adult survival 74%), not movement.",
+          "source": {
+            "url": "https://doi.org/10.1046/j.1440-1703.2002.00463.x",
+            "title": "Webb, Brook and Shine 2002, What makes a species vulnerable to extinction? Comparative life-history traits of two sympatric snakes (Ecological Research)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -16953,6 +17601,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25281&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: smooth-toadlet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.25911/5d70f0e486a24",
+          "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+          "checked": "2026-12-26"
         }
       ],
       "summary": "Small brown toadlet with red thighs, breeding at any time of year after rain.",
@@ -16994,10 +17647,51 @@
       "conservation": "Least Concern.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
       "movement": {
-        "fidelity": "high",
-        "basis": "group-default",
-        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Mostly stays put: in tableland farmland 74% of recaptured toadlets were caught again at the same trap array; those that moved went on average 69 m within five days and 183 m over a month or more, up to 437 m. They moved more inside woodland remnants than in paddocks.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "77 of 104 recaptures (74%) were at the same trap array as before; arrays were 30 m or more apart",
+            "metres": 30,
+            "studied": "Uperoleia laevigata",
+            "what": "Pitfall and funnel trap mark-recapture with elastomer tags, 12 farms, five survey rounds 2014 to 2015",
+            "region": "Southern and Central Tablelands, NSW (grazing land with Box-Gum woodland remnants)",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 240 m between captures within the same five-day survey (mean 69.4 m for movers)",
+            "metres": 240,
+            "studied": "Uperoleia laevigata",
+            "what": "Same study, 27 recaptured toadlets that changed trap array",
+            "region": "Southern and Central Tablelands, NSW",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 437 m between captures a month to a year apart (mean 183 m for movers)",
+            "metres": 437,
+            "studied": "Uperoleia laevigata",
+            "what": "Same study",
+            "region": "Southern and Central Tablelands, NSW",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No coastal or Sydney study. Distances are between trap arrays, so moves under 30 m were not measured."
       },
       "claimChecks": [
         {
@@ -17057,6 +17751,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/uperoleia-laevigata",
             "title": "FrogID: Smooth Toadlet",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "full",
+          "changed": true,
+          "note": "Replaced with mark-recapture figures from Table 2 and text of Pulsford 2017 chapter 5 (full thesis read). Same data published as Pulsford et al. 2018, Austral Ecology.",
+          "source": {
+            "url": "https://doi.org/10.25911/5d70f0e486a24",
+            "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
             "checked": "2026-12-26"
           }
         }
@@ -17131,7 +17837,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -17179,6 +17885,18 @@
           "source": {
             "url": "https://australian.museum/learn/animals/reptiles/fence-skink/",
             "title": "Australian Museum: Fence Skink",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -17260,7 +17978,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -17320,6 +18038,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/litoria-ewingii",
             "title": "FrogID: Southern Brown Tree Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -17388,13 +18118,18 @@
           "url": "https://doi.org/10.1371/journal.pone.0094216",
           "title": "Shine, Spencer & Keogh 2014, Morphology, reproduction and diet in Australian and Papuan death adders, PLOS ONE 9: e94216 (full text)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://espace.library.uq.edu.au/view/UQ:ba875e4",
+          "title": "Zdenek, Hay and Michael 2021, Recommendations for using the subdermal stitch method to attach external transmitters on snakes (Herpetological Conservation and Biology)",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied in this species. It is a sit-and-wait ambusher that stays put for long spells (Australian Museum; Shine et al. 2014), so night-to-night movement is probably small, but no home range has been measured. Snakes default to low fidelity.",
-        "unknown": "No movement or home-range study on Acanthophis antarcticus was found in searches on 26 Dec 2026. Northern death adder studies near Darwin (Webb and others) were not readable in full."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. A radio-tracking pilot on this species exists: Zdenek, Hay and Michael (2021) tracked five adders on Magnetic Island, Queensland, for 5 to 33 days to test a transmitter attachment; the abstract gives no distances and the full text (Herpetological Conservation and Biology) refused automated access. A news report on the same Magnetic Island project says the adders move such short distances that GPS was not useful, with one adder moving 3.3 m in a day, but no published home-range results were found. Northern death adder (Acanthophis praelongus) tracking papers near Darwin were not readable in full (publisher pages refused or were down), so no related-species figure is used."
       },
       "claimChecks": [
         {
@@ -17478,6 +18213,30 @@
           "source": {
             "url": "https://doi.org/10.1371/journal.pone.0094216",
             "title": "Shine, Spencer & Keogh 2014, Morphology, reproduction and diet in Australian and Papuan death adders, PLOS ONE 9: e94216 (full text)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement or home-range study on Acanthophis antarcticus",
+          "status": "abstract",
+          "changed": true,
+          "note": "Not quite true: a 5-snake, 5 to 33 day radio-tracking pilot on Magnetic Island exists (abstract only, no distances). Unknown updated; fidelity left at the group default because no figure could be read.",
+          "source": {
+            "url": "https://espace.library.uq.edu.au/view/UQ:ba875e4",
+            "title": "Zdenek, Hay and Michael 2021, Recommendations for using the subdermal stitch method to attach external transmitters on snakes (Herpetological Conservation and Biology)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Night-to-night movement is probably small",
+          "status": "relative",
+          "changed": false,
+          "note": "Consistent with a news report on the Magnetic Island project (one adder moved 3.3 m in a day; moves too small for GPS). Anecdotal, so not entered as a figure.",
+          "source": {
+            "url": "https://www.inkl.com/news/death-adder-study-explores-impact-of-snake-relocation",
+            "title": "ABC News (via inkl), Death adder study explores impact of snake relocation",
             "checked": "2026-12-26"
           }
         }
@@ -17666,7 +18425,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -17711,6 +18470,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -18410,14 +19181,60 @@
           "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
           "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.25911/5d70f0e486a24",
+          "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+          "checked": "2026-12-26"
         }
       ],
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
       "movement": {
-        "fidelity": "high",
-        "basis": "group-default",
-        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Mostly stays put but can wander: in tableland farmland 71% of recaptured frogs were caught again at the same trap array, while those that moved went on average 85 m within five days and 166 m over a month or more, up to 719 m.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "101 of 142 recaptures (71%) were at the same trap array as before; arrays were 30 m or more apart",
+            "metres": 30,
+            "studied": "Limnodynastes tasmaniensis",
+            "what": "Pitfall and funnel trap mark-recapture with elastomer tags, 12 farms, five survey rounds 2014 to 2015",
+            "region": "Southern and Central Tablelands, NSW (grazing land with Box-Gum woodland remnants)",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 252 m between captures within the same five-day survey (mean 85.3 m for movers)",
+            "metres": 252,
+            "studied": "Limnodynastes tasmaniensis",
+            "what": "Same study, 41 recaptured frogs that changed trap array",
+            "region": "Southern and Central Tablelands, NSW",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 719 m between captures a month to a year apart (mean 166.2 m for movers); the longest move of any frog in the study",
+            "metres": 719,
+            "studied": "Limnodynastes tasmaniensis",
+            "what": "Same study",
+            "region": "Southern and Central Tablelands, NSW",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No coastal or Sydney study. Distances are between trap arrays, so moves under 30 m were not measured."
       },
       "claimChecks": [
         {
@@ -18501,6 +19318,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/limnodynastes-tasmaniensis",
             "title": "FrogID: Spotted Marsh Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "full",
+          "changed": true,
+          "note": "Replaced with mark-recapture figures from Table 2 and text of Pulsford 2017 chapter 5 (full thesis read). Same data published as Pulsford et al. 2018, Austral Ecology.",
+          "source": {
+            "url": "https://doi.org/10.25911/5d70f0e486a24",
+            "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
             "checked": "2026-12-26"
           }
         }
@@ -18848,7 +19677,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). Hamer et al. 2014 (Animal Conservation) tested it in an experimental road tunnel only, which gives no field movement figure."
       },
       "claimChecks": [
         {
@@ -18908,6 +19737,18 @@
           "source": {
             "url": "https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf",
             "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. Hamer et al. 2014 (Animal Conservation) tested it in an experimental road tunnel only, which gives no field movement figure.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -18982,7 +19823,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -19030,6 +19871,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/litoria-nasuta",
             "title": "FrogID: Striped Rocket Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -19290,7 +20143,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Geckos default to high fidelity: the studied Australian geckos mostly stay within about 30 m for years.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found. An experimental study of retreat-site choice by thick-tailed geckos (Macquarie University) is a laboratory study and gives no field movement."
       },
       "claimChecks": [
         {
@@ -19390,6 +20243,18 @@
           "status": "judgement",
           "changed": false,
           "note": "No movement study found for Underwoodisaurus milii (OpenAlex and web searches, 26 Dec 2026). Kept as group default."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -19457,7 +20322,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -19502,6 +20367,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -19588,7 +20465,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -19667,6 +20544,18 @@
           "source": {
             "url": "https://publish.csiro.au/ZO/ZO97023",
             "title": "Smith & Shine 1997, Australian Journal of Zoology 45: 435-445 (abstract)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -19940,7 +20829,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -19973,6 +20862,18 @@
           "status": "judgement",
           "changed": false,
           "note": "No source read states its activity time; Singh et al. 2002 measured body temperatures at capture in open forest but the abstract gives no times. Kept as group default."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -20210,7 +21111,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -20265,6 +21166,18 @@
           "source": {
             "url": "https://collections.museumsvictoria.com.au/species/6455",
             "title": "Museums Victoria: Trunk-climbing Cool-skink",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -20404,7 +21317,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). Brisbane City Council's 2010 action statement also says there is no detailed information on its dispersal or movement."
       },
       "claimChecks": [
         {
@@ -20488,6 +21401,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/adelotus-brevis",
             "title": "FrogID: Tusked Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. Brisbane City Council's 2010 action statement also says there is no detailed information on its dispersal or movement.",
+          "source": {
+            "url": "https://brisbane.qld.gov.au/content/dam/brisbanecitycouncil/corpwebsite/environment-and-water/documents/tusked-frog-conservation-action-statement.pdf.coredownload.pdf",
+            "title": "Brisbane City Council 2010, Tusked frog conservation action statement",
             "checked": "2026-12-26"
           }
         }
@@ -21066,7 +21991,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "callingRecordsByMonth": {
         "counts": [
@@ -21158,6 +22083,18 @@
             "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
             "checked": "2026-12-26"
           }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -21239,7 +22176,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). Mark-recapture work on the related Alpine Tree Frog (Litoria verreauxii alpina) looked at disease and survival, not distances moved."
       },
       "callingRecordsByMonth": {
         "counts": [
@@ -21331,6 +22268,18 @@
             "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
             "checked": "2026-12-26"
           }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. Mark-recapture work on the related Alpine Tree Frog (Litoria verreauxii alpina) looked at disease and survival, not distances moved.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -21399,6 +22348,11 @@
           "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10183",
           "title": "NSW BioNet threatened species profile: Wallum Froglet",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://qld.gov.au/environment/assets/documents/plants-animals/biodiversity/wallum-froglet.pdf",
+          "title": "Queensland Government, Targeted species survey guidelines: Wallum froglet Crinia tinnula",
+          "checked": "2026-12-26"
         }
       ],
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -21406,7 +22360,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE). The Queensland survey guideline says dispersing or non-breeding animals have been found in forest and dry heath, sometimes a considerable distance from water, but gives no figure; the NSW survey guide draws its species polygon 50 m from the top of bank (a survey rule, not a measured move)."
       },
       "claimChecks": [
         {
@@ -21478,6 +22432,18 @@
           "source": {
             "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
             "title": "NSW Survey Guide for Threatened Frogs (2020)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays. The Queensland survey guideline says dispersing or non-breeding animals have been found in forest and dry heath, sometimes a considerable distance from water, but gives no figure; the NSW survey guide draws its species polygon 50 m from the top of bank (a survey rule, not a measured move).",
+          "source": {
+            "url": "https://qld.gov.au/environment/assets/documents/plants-animals/biodiversity/wallum-froglet.pdf",
+            "title": "Queensland Government, Targeted species survey guidelines: Wallum froglet Crinia tinnula",
             "checked": "2026-12-26"
           }
         }
@@ -21565,7 +22531,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "callingRecordsByMonth": {
         "counts": [
@@ -21643,6 +22609,18 @@
           "source": {
             "url": "https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf",
             "title": "Lemckert & Mahony 2008, Herpetological Conservation and Biology 3: 71-76",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -21915,7 +22893,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -21972,6 +22950,18 @@
           "status": "judgement",
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity high)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
+            "checked": "2026-12-26"
+          }
         }
       ]
     },
@@ -22161,7 +23151,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -22209,6 +23199,18 @@
           "source": {
             "url": "https://doi.org/10.2307/1444037",
             "title": "Shine 1981, Venomous snakes in cold climates: ecology of the Australian genus Drysdalia, Copeia 1981: 14-25 (full text, scanned copy on kingsnake.com)",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -22445,7 +23447,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -22517,6 +23519,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/uperoleia-rugosa",
             "title": "FrogID: Wrinkled Toadlet",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
@@ -22805,7 +23819,7 @@
         "fidelity": "low",
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "Searched again on 2026-12-27: OpenAlex title and abstract searches on the scientific name with home range, movement, telemetry, recapture and dispersal terms, Crossref, web searches, and the species list of the Crane et al. 2021 reptile home-range review dataset (Zenodo). No movement, home-range, site-fidelity or recapture-distance figures for this species were found."
       },
       "claimChecks": [
         {
@@ -22865,6 +23879,18 @@
           "source": {
             "url": "https://australian.museum/learn/animals/reptiles/yellow-faced-whip-snake/",
             "title": "Australian Museum: Yellow-faced Whip Snake",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "No movement study on this species (group-default, fidelity low)",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched 2026-12-27; nothing found.",
+          "source": {
+            "url": "https://zenodo.org/records/4303887",
+            "title": "Crane et al. 2021, supplementary data for 'Lots of movement, little progress: a review of reptile home range literature' (PeerJ)",
             "checked": "2026-12-26"
           }
         }
@@ -22948,7 +23974,7 @@
         "fidelity": "high",
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+        "unknown": "No movement, home-range or mark-recapture study on this species was found on 27 Dec 2026 (2026-12-27) after OpenAlex and Crossref keyword searches (scientific and common names with movement, home range, radio-tracking, mark-recapture), web searches and the full texts of Pulsford 2017 (ANU thesis) and Pizzatto & Shine 2014 (PLOS ONE)."
       },
       "claimChecks": [
         {
@@ -23032,6 +24058,18 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/colleeneremia-pyrina",
             "title": "FrogID: Ruddy Tree Frog",
+            "checked": "2026-12-26"
+          }
+        },
+        {
+          "field": "movement",
+          "claim": "Group default: high fidelity, not studied",
+          "status": "judgement",
+          "changed": false,
+          "note": "Searched again on 27 Dec 2026; no study with movement figures found, so the group default stays.",
+          "source": {
+            "url": "https://api.openalex.org/works",
+            "title": "OpenAlex works search (species name with movement, home range, radio-tracking, mark-recapture)",
             "checked": "2026-12-26"
           }
         }
