@@ -1229,6 +1229,27 @@
               "judgementCall": true,
               "why": "Sydney records 2016 to 2026: on equally warm evenings, 4.6 times more Diamond Pythons per 10 C the day got past 24 C (95% interval 1.8 to 11.8), and 7 of 11 left-out years were predicted better. Shrunk halfway towards no effect, and flat below 24 C and past 34 C (judgement calls).",
               "affects": "activity"
+            },
+            {
+              "key": "rain-now",
+              "label": "Rain while out",
+              "input": "rainDuring",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-heat-fit"
+              ],
+              "judgementCall": false,
+              "why": "Sydney records 2016 to 2026: Diamond Python records did not drop while rain was falling (1.08 times, 95% interval 0.66 to 1.78), unlike the other night snakes (0.57 times). So rain while out does not mark it down.",
+              "affects": "activity"
             }
           ]
         }
