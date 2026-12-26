@@ -122,6 +122,15 @@ def polys(g):
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
+def empty_tile(key, out):
+    """No public land in the tile: still leave a check file, so the tile store
+    counts it as built and the next run skips it."""
+    os.makedirs(os.path.join(out, 'checks'), exist_ok=True)
+    with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
+        json.dump({'tile': key, 'shapes': 0, 'overlaps': 0, 'unmapped': {}}, f)
+    return None
+
+
 def build_tile(key, by_form, by_unit, out, with_forests=False):
     x, y = map(int, key.split('_'))
     w, s, e, n = tile_bounds(x, y)
@@ -136,11 +145,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
     public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
     forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')] if with_forests else []
     if not public and not forests:
-        # Still leave a check file, so the tile counts as built in the tile store.
-        os.makedirs(os.path.join(out, 'checks'), exist_ok=True)
-        with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
-            json.dump({'tile': key, 'shapes': 0, 'overlaps': 0, 'unmapped': {}}, f)
-        return None
+        return empty_tile(key, out)
     private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     if any(code(f) == 'C2' for f in zoning):
         private += [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
@@ -157,7 +162,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
         pub = shapely.union(pub, polys(forest))
     pub = polys(pub)
     if pub.is_empty:
-        return None
+        return empty_tile(key, out)
     shapely.prepare(pub)
 
     # Vegetation: Sydney Metro first, statewide map for what it leaves out.

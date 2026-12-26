@@ -20807,6 +20807,1075 @@
       }
     },
     {
+      "id": "clover-hill-macquarie-pass",
+      "name": "Clover Hill Road, Macquarie Pass",
+      "subareaId": "macquarie-pass",
+      "location": {
+        "lat": -34.567,
+        "lng": 150.655,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Clover Hill Road car park, off the Illawarra Highway",
+        "lat": -34.56579,
+        "lng": 150.66198,
+        "note": "Small gravel car park outside the gate. The turn-off is on a bend of the highway, so slow down early."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "macquarie-pass-np",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Clover Hill Road (Clover Hill trail)",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+          "title": "NPWS: Clover Hill trail visitor info, 6 km return, always open",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+          "title": "NPWS: Clover Hill trail visitor info, 6 km return, always open",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.567&lng=150.655&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 92,
+        "last90Days": 6,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Escarpment rainforest and wet forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mccoys-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Creek crossings and Macquarie Rivulet",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "narrow-fringed-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "tiger-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.9,
+        "ascentM": 38,
+        "surface": "Closed gravel road, steady climb"
+      },
+      "howTo": [
+        "Walk past the gate and follow the old road through the rainforest. It is wide and easy to scan.",
+        "Stop at each creek crossing, turn your light off and listen. Stream frogs sit on the rocks and road edges here.",
+        "Check tree trunks, vines and the road surface for pythons on warm nights.",
+        "Turn around where the map line ends. The rest is a rough, unsigned track to the falls, not one for the dark."
+      ],
+      "hazards": [
+        "Busy, narrow highway at the car park: take care pulling in and out",
+        "Leeches, and slippery rock at the creeks",
+        "The highway can close after heavy rain: check Live Traffic before you go",
+        "Little phone signal"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+            "title": "NPWS: Clover Hill trail visitor info, 6 km return, always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/macquarie-pass-national-park/local-alerts",
+            "title": "NPWS: Macquarie Pass alerts, rivulet access only from Clover Hill Road",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.567&lng=150.655&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yena-track-kurnell-dusk",
+      "name": "Yena Track dusk walk, Kurnell",
+      "subareaId": "kurnell-heath",
+      "location": {
+        "lat": -34.0125,
+        "lng": 151.2252,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Polo Street, Kurnell",
+        "lat": -34.0101,
+        "lng": 151.2221,
+        "note": "Street parking near the end of Polo Street, outside the park gate. Keep quiet near the houses."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "kamay-botany-bay-np-kurnell",
+      "route": {
+        "kind": "walking-track",
+        "name": "Yena Track and Polo Trail",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/muru-and-yena-tracks/visitor-info",
+          "title": "NPWS: Muru and Yena tracks visitor info, 2.5 km loop, 7am to 7:30pm all year",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/muru-and-yena-tracks/visitor-info",
+          "title": "NPWS: Muru and Yena tracks visitor info, 2.5 km loop, 7am to 7:30pm all year",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.0125&lng=151.2252&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 199,
+        "last90Days": 10,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Coastal heath and scrub",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "jervis-bay-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "wallum-froglet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Low forest behind the heath",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.0,
+        "ascentM": 26,
+        "surface": "Sandy track, mostly flat"
+      },
+      "howTo": [
+        "Take the foot track from the end of Polo Street to the Yena Track and turn right.",
+        "Scan the sandy track and its edges: snakes cross here at dusk.",
+        "After rain, stop at wet patches and listen for frogs.",
+        "Turn around where the map line ends and come back the same way."
+      ],
+      "hazards": [
+        "Sea cliffs further east: do not go on towards the coast in the dark",
+        "Limited signs: keep to the map line"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/muru-and-yena-tracks/visitor-info",
+            "title": "NPWS: Muru and Yena tracks visitor info, 2.5 km loop, 7am to 7:30pm all year",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park/visitor-info",
+            "title": "NPWS: Kamay Botany Bay National Park, Kurnell area 7am to 7:30pm all year",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.0125&lng=151.2252&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackbutt-forest-shellharbour",
+      "name": "Blackbutt Forest Reserve, Shellharbour",
+      "subareaId": "shellharbour-blackbutt",
+      "location": {
+        "lat": -34.569,
+        "lng": 150.85,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Mimosa Way, Shellharbour",
+        "lat": -34.5664,
+        "lng": 150.84675,
+        "note": "Street parking on Mimosa Way or Clematis Crescent. The reserve car park off Wattle Road is behind a gate, so do not leave the car there at night. Keep quiet near the houses."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "shellharbour-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Blackbutt West Firetrail",
+        "source": {
+          "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+          "title": "Visit Shellharbour: Blackbutt Forest Reserve, 250 acres, last large coastal plain forest in the Illawarra",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Shellharbour City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+          "title": "Visit Shellharbour: Blackbutt Forest Reserve, 250 acres, last large coastal plain forest in the Illawarra",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.569&lng=150.85&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 43,
+        "last90Days": 4,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Tall coastal forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marbled-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Damp gully forest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Creek and dam edges",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-short-necked-turtle",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.3,
+        "ascentM": 46,
+        "surface": "Foot track and fire trail"
+      },
+      "howTo": [
+        "Take the footpath from Mimosa Way, turn left on the shared path, then right on the foot track into the forest. Turn left when you reach the fire trail.",
+        "Scan trunks and low branches: tree frogs and pythons use them.",
+        "Stop at the damp dips, turn your light off and listen.",
+        "Turn around where the map line ends and come back the same way."
+      ],
+      "hazards": [
+        "Many side trails: keep to the map line",
+        "Suburbs all around: expect other people and dogs"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+            "title": "Visit Shellharbour: Blackbutt Forest Reserve, 250 acres, last large coastal plain forest in the Illawarra",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.theillawarraflame.com.au/science--nature/urban-jungle-blackbutt-forest-reserve-shellharbour",
+            "title": "The Illawarra Flame: a walk in Blackbutt Forest Reserve, many trails, Marsh Snake seen",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.569&lng=150.85&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kanangra-walls-road-night-cruise",
+      "name": "Kanangra Walls Road night cruise",
+      "subareaId": "kanangra-boyd-plateau",
+      "location": {
+        "lat": -33.98,
+        "lng": 150.07,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Boyd River campground, Kanangra Walls Road",
+        "lat": -33.9718,
+        "lng": 150.0567,
+        "note": "Campground beside the road. Start and finish the drive here."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "kanangra-boyd-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Kanangra Walls Road",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+          "title": "NPWS: Kanangra-Boyd National Park visitor info, always open",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+          "title": "NPWS: Kanangra-Boyd National Park visitor info, always open",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.98&lng=150.07&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 20,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Tall high-country forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "small-eyed-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "trunk-climbing-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "three-toed-earless-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Heath and rock near the walls",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "black-rock-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-grass-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Swampy flats and creek crossings",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "yellow-bellied-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "southern-water-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 14.2,
+        "ascentM": 227,
+        "surface": "Unsealed park road"
+      },
+      "howTo": [
+        "Drive slowly from Boyd River campground towards the walls and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Best on a warm, still summer night after rain. Stop at the swampy flats, engine off, and listen.",
+        "Stop only where you can pull fully off, then search on foot beside the road.",
+        "Few people search here at night, so low record counts mean few observers, not few animals."
+      ],
+      "hazards": [
+        "Cliffs at the end of the road: do not walk around the lookouts in the dark",
+        "High country, about 1,000 to 1,200 m: nights are much colder than Sydney, so pick the warmest night you can.",
+        "Wombats and kangaroos on the road",
+        "Remote: fuel up in Oberon and expect no phone signal"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+            "title": "NPWS: Kanangra-Boyd National Park visitor info, always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/kanangraboyd-lookout/visitor-info",
+            "title": "NPWS: Kanangra-Boyd lookout visitor info, reached by Kanangra Walls Road",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.98&lng=150.07&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS lists the park as always open and names no gate on this road, the only way to the campground and the lookouts. No gate is mapped on it.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+          "title": "NPWS: Kanangra-Boyd National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "colong-stock-route-night-cruise",
+      "name": "Colong Stock Route night cruise, Mount Werong",
+      "subareaId": "mount-werong-colong",
+      "location": {
+        "lat": -34.085,
+        "lng": 149.94,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Mount Werong campground",
+        "lat": -34.0797,
+        "lng": 149.9267,
+        "note": "Campground and picnic area beside Mount Werong Road."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "road-cruise"
+      ],
+      "accessId": "blue-mountains-np",
+      "route": {
+        "kind": "public-road",
+        "name": "Colong Stock Route",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+          "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+          "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.085&lng=149.94&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 3,
+        "last90Days": 0,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "High ridge forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Damp gully heads beside the road",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blue-mountains-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 22.1,
+        "ascentM": 302,
+        "surface": "Unsealed road, AWD or 4WD recommended"
+      },
+      "howTo": [
+        "Drive slowly east from Mount Werong campground along the stock route and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+        "Go on a warm night after rain, when frogs cross between the gully heads.",
+        "Stop only where you can pull fully off, turn the engine off and listen.",
+        "Few people search here at night, so low record counts mean few observers, not few animals."
+      ],
+      "hazards": [
+        "Very remote, no phone signal in most places: tell someone your plan and carry a spare tyre",
+        "Dirt road, slippery when wet: NPWS recommends AWD or 4WD",
+        "High country, about 1,000 to 1,200 m: nights are much colder than Sydney, so pick the warmest night you can.",
+        "Wombats, kangaroos and fallen trees on the road"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+            "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground/visitor-info",
+            "title": "NPWS: Mount Werong campground visitor info, area always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.085&lng=149.94&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "roadGate": {
+        "status": "none",
+        "note": "NPWS publishes it as a touring route, lists the area as always open and names no gate on it. No gate is mapped on it.",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+          "title": "NPWS: 4WD Oberon Colong historic stock route visitor info",
+          "checked": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "mares-forest-creek-wombeyan",
+      "name": "Mares Forest Creek Track, Wombeyan",
+      "subareaId": "wombeyan-caves",
+      "location": {
+        "lat": -34.309,
+        "lng": 149.967,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Wombeyan Caves campground",
+        "lat": -34.3049,
+        "lng": 149.9713,
+        "note": "Park near the campground, not in the day car park, which NPWS locks from 4:30pm to 9am."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "creek",
+        "listening"
+      ],
+      "accessId": "wombeyan-kcr",
+      "route": {
+        "kind": "walking-track",
+        "name": "Mares Forest Creek walking track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+          "title": "NPWS: Mares Forest Creek walking track visitor info, 3.2 km return, Grade 4, always open",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+          "title": "NPWS: Mares Forest Creek walking track visitor info, 3.2 km return, Grade 4, always open",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.309&lng=149.967&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 21,
+        "last90Days": 2,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Creek and rock pools",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-banjo-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Dry limestone woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "mustard-bellied-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 2.8,
+        "ascentM": 59,
+        "surface": "Reserve road, then a formed track with short steep parts"
+      },
+      "howTo": [
+        "Walk down the reserve road from the campground and join the Mares Forest Creek track.",
+        "Listen at the creek crossings and scan the rocks along the water for stream frogs.",
+        "Turn around where the map line ends, before the steep drop into the gorge.",
+        "It is a long drive, so it suits a night camping at the caves."
+      ],
+      "hazards": [
+        "Steep drops into the gorge past the turnaround: turn back where the map says",
+        "Caves are off limits without a guide or ticket",
+        "The road in from Mittagong is closed until further notice: come through Goulburn and Taralga",
+        "Little phone signal and no fuel"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+            "title": "NPWS: Mares Forest Creek walking track visitor info, 3.2 km return, Grade 4, always open",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track",
+            "title": "NPWS: Mares Forest Creek walking track, limestone and marble gorge",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.309&lng=149.967&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
       "id": "marley-track-bundeena-dusk",
       "name": "Marley Track from Bundeena Drive (Royal NP)",
       "subareaId": "royal-np-bundeena-heath",

@@ -297,7 +297,13 @@ test('site score: rare species, diversity and snakes count; one common species c
   assert.ok(diverse.value > rare.value, 'more species, higher score');
   const snake = siteScore(mk({ snakes: [sp('snake', 0.3)] }), opts);
   assert.ok(snake.value > rare.value * 2, 'a snake counts far more than a frog at the same odds');
-  assert.ok(worthOf(speciesById.get('snake'), profiles.get('snake'), 'dusk') < worthOf(speciesById.get('snake'), profiles.get('snake'), 'snakes'));
+  assert.ok(worthOf(speciesById.get('snake'), profiles.get('snake')) > worthOf(speciesById.get('rare-frog'), profiles.get('rare-frog')));
+  // Day and night are two outings: neither lends the other a point.
+  const both = mk({ snakes: [sp('snake', 0.3)], dusk: [sp('rare-frog', 0.5)] });
+  assert.equal(siteScore(both, opts).value, snake.value, 'day animals never lift a night score');
+  const byDay = siteScore(both, { ...opts, part: 'day' });
+  assert.equal(byDay.part, 'day');
+  assert.deepEqual(byDay.top.map((x) => x.speciesId), ['rare-frog'], 'night animals never lift a day score');
   const far = siteScore(mk({ snakes: [sp('snake', 0.3)] }), { ...opts, km: 30 });
   assert.ok(far.value < snake.value, 'a long drive leaves less search time');
   assert.ok(searchHours(0, 'hard').hours < searchHours(0, 'easy').hours);

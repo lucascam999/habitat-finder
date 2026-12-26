@@ -19,7 +19,7 @@ export function alertIssue({ date, threshold, great }, { owner, test = false }) 
   const spots = great.map((r) => [
     `### [${r.name}](${APP_URL}#spot=${r.id}): ${ten(r.score)}/10`,
     `- About ${Math.round(r.km)} km away in a straight line`,
-    `- Estimated chance tonight: snakes ${r.snakes}%, frogs ${r.frogs}%, geckos ${r.geckos}%, dusk lizards ${r.dusk}%`,
+    `- Estimated chance tonight: snakes ${r.snakes}%, frogs ${r.frogs}%, geckos ${r.geckos}%, day reptiles ${r.dusk}%`,
     `- Most likely: ${r.likely.join(', ')}`,
     ...(r.vetoes.length ? [`- Watch out: ${r.vetoes.join(', ')}`] : [])
   ].join('\n'));
