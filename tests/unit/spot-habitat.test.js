@@ -43,7 +43,12 @@ test('a species listed at several spots has records at one of them at least', ()
   const listed = new Map();
   for (const s of spots) for (const id of new Set(s.zones.flatMap((z) => z.targets.map((t) => t.speciesId)))) listed.set(id, (listed.get(id) ?? 0) + 1);
   const recorded = new Set([...records.values()].flatMap((r) => r.species.map((x) => x.id)));
-  assert.deepEqual([...listed].filter(([id, n]) => n >= 3 && !recorded.has(id)).map(([id]) => id), []);
+  // A species with no stored record anywhere is fine only when every spot that
+  // lists it carries a dated, written review of the records found by hand
+  // (for example ALA records in the wider square). Anything else is a broken lookup.
+  const handChecked = (id) => spots.every((s) => !s.zones.some((z) => z.targets.some((t) => t.speciesId === id))
+    || (checks.get(s.id)?.reviewed ?? []).some((r) => r.issue === 'no-records' && r.item === id && r.reason && r.date));
+  assert.deepEqual([...listed].filter(([id, n]) => n >= 3 && !recorded.has(id) && !handChecked(id)).map(([id]) => id), []);
 });
 
 test('a species we list as a subspecies is counted from its iNaturalist species total', () => {
