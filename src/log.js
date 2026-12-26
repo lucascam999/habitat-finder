@@ -41,6 +41,7 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 const OTHER = '__other';
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'place';
 import { localDate } from './scoring/live.js';
+import { LOGGED_WINDOW } from './scoring/day.js';
 import * as calib from './scoring/calibrate.js';
 
 const trackLabel = (t) => `${trackKm(t)} km, ${t.length} point${t.length === 1 ? '' : 's'}`;
@@ -303,7 +304,7 @@ export function renderLog(root, data, ctx = {}) {
     if (!row) return null;
     const spot = spots.get(spotId);
     const km = ctx.kmTo?.(spot) ?? null;
-    return { kind, savedAt: nowTime(), date: scorer.date, forecastAsOf: scorer.status().forecastAsOf, km, ...slimScore(row.score, scorer.site(spotId, km)?.ten ?? null), weather: scorer.inputsNear(spot.location, 'frogs') };
+    return { kind, savedAt: nowTime(), date: scorer.date, forecastAsOf: scorer.status().forecastAsOf, km, ...slimScore(row.score, scorer.site(spotId, km, scorer.partsNow('all')[0])?.ten ?? null), weather: scorer.inputsNear(spot.location, 'frogs') };
   }
 
   // The weather for the last hours is still a forecast until the next day.
@@ -343,7 +344,7 @@ export function renderLog(root, data, ctx = {}) {
           const windows = timed ? walkWindows(log.date, log.startedAt, log.endedAt, sunsetMinutes(om, log.date)) : null;
           const frogs = (data['scoring-model'] || []).find((g) => g.id === 'frogs')?.window || { start: '20:00', end: '23:00' };
           patch.weather = (windows && windowInputs(om, log.date, windows.night || windows.dusk, loc)) || nightInputs(om, log.date, frogs, loc);
-          patch.nightWx = walkInputs(om, log, loc, { night: frogs, dusk: groupModels.get('dusk')?.window ?? { start: 'sunset-60', end: 'sunset+30' } });
+          patch.nightWx = walkInputs(om, log, loc, { night: frogs, dusk: LOGGED_WINDOW });
           patch.weatherAt = nowTime();
           patch.weatherFrom = url.includes('archive-api') ? 'archive' : 'forecast';
           patch.weatherSettled = Date.now() > settledBy(log);
@@ -935,7 +936,7 @@ export function renderLog(root, data, ctx = {}) {
       const before = scoreNow(spotId, 'start');
       setActive({ spotId, date: nightDate(startedAt), startedAt, gps: tracker.available, ...(before ? { before } : {}), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
       flashMsg = null;
-      // Scores still loading: save the one from tonight as soon as it is in.
+      // Scores still loading: save today's as soon as it is in.
       if (!before) getScorer()?.whenAll().then(() => { const w = active(); const b = w?.startedAt === startedAt && !w.before && scoreNow(spotId, 'start'); if (b) { w.before = b; setActive(w); } }, () => {});
       draw({ top: true });
       openLiveMap();

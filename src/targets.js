@@ -6,18 +6,18 @@ import { candidates } from './spot-filter.js';
 export const DEFAULT_TARGETS = Object.freeze(['bandy-bandy', 'golden-crowned-snake']);
 const KEY = 'hf-targets';
 
-const GROUP_TEXT = { frogs: 'Frog', snakes: 'Snake', geckos: 'Gecko', dusk: 'Dusk species' };
+const GROUP_TEXT = { frogs: 'Frog', snakes: 'Snake', geckos: 'Gecko', dusk: 'Day reptile' };
 const TAXON_TEXT = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle' };
 
-/** Diurnal species are dusk targets only, so picking one switches the map to Dusk. */
+/** Day species are day targets only, so picking one switches the map to Day. */
 export function targetTime(species) {
-  return species?.group === 'dusk' || species?.activity === 'diurnal' ? 'dusk' : 'night';
+  return species?.group === 'dusk' || species?.activity === 'diurnal' ? 'day' : 'night';
 }
 
 export function describe(species) {
   const kind = species.group === 'geckos' ? 'Gecko' : TAXON_TEXT[species.taxon] || GROUP_TEXT[species.group] || species.group;
   const bits = [kind];
-  bits.push(targetTime(species) === 'dusk' ? 'dusk only' : 'night');
+  bits.push(targetTime(species));
   if (species.threatened) bits.push('threatened, area level only');
   return bits.join(', ');
 }

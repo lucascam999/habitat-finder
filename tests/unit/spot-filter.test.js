@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickSpots, habitatScore, DEFAULT_FILTER, HOME } from '../../src/spot-filter.js';
+import { pickSpots, habitatScore, DEFAULT_FILTER, START } from '../../src/spot-filter.js';
 import { readJson } from './helpers.js';
 
 // Made-up spots for the filter rules.
@@ -20,14 +20,15 @@ const SPOTS = [
 const ids = (list) => list.map((x) => x.spot.id);
 
 test('walk at night ranks walks by habitat and drops cruises, dusk-only and far spots', () => {
-  assert.deepEqual(ids(pickSpots(SPOTS, DEFAULT_FILTER)), ['frog-walk', 'gecko-walk-hard']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { ...DEFAULT_FILTER, time: 'night' })), ['frog-walk', 'gecko-walk-hard']);
 });
 
-test('cruise, dusk and effort toggles', () => {
+test('cruise, day and effort toggles', () => {
   assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'cruise' })), ['cruise']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'dusk' })), ['dusk-only']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'day' })), ['dusk-only']);
   assert.deepEqual(ids(pickSpots(SPOTS, { effort: 'hard' })), ['gecko-walk-hard']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { effort: 'easy' })), ['frog-walk']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { effort: 'easy' })), ['frog-walk', 'dusk-only']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { time: 'all' })), ['frog-walk', 'dusk-only', 'gecko-walk-hard'], 'All is day and night together');
 });
 
 test('radius and top N limit the pins', () => {
@@ -39,19 +40,19 @@ test('radius and top N limit the pins', () => {
 test('a species counts once at its best likelihood', () => {
   const s = spot('x', { targets: [t('a', 'frogs', 'possible'), t('a', 'frogs', 'likely'), t('b', 'dusk', 'likely')] });
   assert.equal(habitatScore(s, 'night'), 3);
-  assert.equal(habitatScore(s, 'dusk'), 3);
+  assert.equal(habitatScore(s, 'day'), 3);
 });
 
 test('real spots: never more pins than asked, all within the radius', () => {
   const spots = readJson('data/spots.json').spots;
   for (const top of [10, 20]) {
-    const list = pickSpots(spots, { top, radiusKm: 100, origin: HOME });
+    const list = pickSpots(spots, { top, radiusKm: 100, origin: START });
     assert.ok(list.length <= top);
     for (const p of list) assert.ok(p.km <= 100);
   }
 });
 
-test('Snakes / Frogs toggle keeps only that taxon, at night and at dusk', async () => {
+test('Snakes / Frogs toggle keeps only that taxon, at night and by day', async () => {
   const { useSpecies } = await import('../../src/spot-filter.js');
   useSpecies([
     { id: 'a', taxon: 'frog' }, { id: 'b', taxon: 'frog' }, { id: 'c', taxon: 'lizard' },
@@ -59,11 +60,12 @@ test('Snakes / Frogs toggle keeps only that taxon, at night and at dusk', async 
   ]);
   try {
     assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs' })), ['frog-walk']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes' })), []);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', time: 'night' })), []);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes' })), ['dusk-only']);
     assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', mode: 'cruise' })), ['cruise']);
-    // e is a made-up diurnal snake: a dusk target only.
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', time: 'dusk' })), ['dusk-only']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs', time: 'dusk' })), []);
+    // e is a made-up diurnal snake: a day target only.
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', time: 'day' })), ['dusk-only']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'frogs', time: 'day' })), []);
   } finally {
     useSpecies([]);
   }
@@ -73,15 +75,15 @@ test('New spots only hides walked spots', async () => {
   const { useWalked } = await import('../../src/spot-filter.js');
   useWalked(['frog-walk']);
   try {
-    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: true })), ['gecko-walk-hard']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: false })), ['frog-walk', 'gecko-walk-hard']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: true, time: 'night' })), ['gecko-walk-hard']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { newOnly: false, time: 'night' })), ['frog-walk', 'gecko-walk-hard']);
   } finally {
     useWalked([]);
   }
 });
 
-test('a gated road locked at dusk is never a night cruise, only a dusk one', () => {
+test('a gated road locked around dark is never a night cruise, only a day one', () => {
   const gated = { ...spot('gated', { methods: ['road-cruise'], targets: [t('d', 'snakes', 'likely'), t('e', 'dusk', 'likely')] }), openHoursOnly: { reason: 'x' } };
-  assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise' })), []);
-  assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise', time: 'dusk' })), ['gated']);
+  assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise', time: 'night' })), []);
+  assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise', time: 'day' })), ['gated']);
 });

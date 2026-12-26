@@ -53,20 +53,21 @@ export function splitBatch(body, keys) {
   return Object.fromEntries(keys.map((k, i) => [k, list[i]]));
 }
 
-function readStore(storage) {
-  try { return JSON.parse(storage?.getItem(KEY) ?? 'null'); } catch { return null; }
+// The app keeps it in IndexedDB (forecast-store.js), tests in a plain object: await covers both.
+async function readStore(storage) {
+  try { return JSON.parse((await storage?.getItem(KEY)) ?? 'null'); } catch { return null; }
 }
-function writeStore(storage, snap) {
-  try { storage?.setItem(KEY, JSON.stringify(snap)); } catch { /* full or private mode: keep it in memory */ }
+async function writeStore(storage, snap) {
+  try { await storage?.setItem(KEY, JSON.stringify(snap)); } catch { /* full or private mode: keep it in memory */ }
 }
 
 /**
  * The forecast snapshot for these places.
  * @returns {Promise<{ asOf: string, stale: boolean, byKey: Record<string, object> } | null>}
  */
-export async function getSnapshot({ places, fetcher = fetch, storage = globalThis.localStorage, now = () => Date.now(), timezone = 'Australia/Sydney' }) {
+export async function getSnapshot({ places, fetcher = fetch, storage = null, now = () => Date.now(), timezone = 'Australia/Sydney' }) {
   const need = new Set(places.map((p) => gridKey(p.lat, p.lng)));
-  const kept = readStore(storage);
+  const kept = await readStore(storage);
   const covers = (s) => s && [...need].every((k) => s.byKey?.[k]);
   if (covers(kept) && now() - Date.parse(kept.asOf) < MAX_AGE_MIN * 60000) return { ...kept, stale: false };
   const { url, keys } = batchUrl(need, timezone);
@@ -78,13 +79,13 @@ export async function getSnapshot({ places, fetcher = fetch, storage = globalThi
       if (byKey) fresh = { asOf: new Date(now()).toISOString(), source: SOURCE.name, byKey };
     }
   } catch { /* fall back below */ }
-  if (fresh) { writeStore(storage, fresh); return { ...fresh, stale: false }; }
+  if (fresh) { await writeStore(storage, fresh); return { ...fresh, stale: false }; }
   // Open-Meteo failed. Backup: MET Norway refreshes the hours ahead inside the
   // last good Open-Meteo forecast (it has no past weather of its own).
   const base = kept?.base ?? kept;
   if (covers(base) && now() - Date.parse(base.asOf) < BACKUP_BASE_H * 3600000) {
     const backup = await metnoSnapshot(base, need, fetcher, now, timezone);
-    if (backup) { writeStore(storage, backup); return { ...backup, stale: false }; }
+    if (backup) { await writeStore(storage, backup); return { ...backup, stale: false }; }
   }
   // Refresh failed: the last good snapshot, if it covers these places and is from the last 12 hours.
   if (covers(kept) && now() - Date.parse(kept.asOf) < 12 * 3600000) return { ...kept, stale: true };

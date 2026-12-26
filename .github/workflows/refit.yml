@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - name: Rebuild activity profiles from iNaturalist
         run: node scripts/refit-profiles.mjs --cache "$RUNNER_TEMP/inat-cache.json"
+      - name: Regional rarity and best months (fair in any climate)
+        run: node scripts/fit-regions.mjs --cache "$RUNNER_TEMP/regions-cache.json"
       - name: Check weather curves against history
         run: node scripts/fit-weather.mjs --cache "$RUNNER_TEMP/inat-cache.json" --out docs/research/weather-fit.json
       - name: Unit and data tests
@@ -40,7 +42,7 @@ jobs:
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "habitat-finder-refit"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/activity-profiles.json docs/research/weather-fit.json
+          git add data/activity-profiles.json data/regional-profiles.json docs/research/weather-fit.json
           git commit -m "Weekly refit: activity profiles and weather check from new iNaturalist records"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

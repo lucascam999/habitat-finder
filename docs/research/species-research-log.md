@@ -49,3 +49,25 @@ Night bands refitted.
 ## Next
 1. Intel conditions chart (matrix plus strips) for every species.
 2. Weekly: recheck the curves as records grow; small-count species first (stone gecko, Marsh Snake, Small-eyed Snake).
+
+## 26 Dec 2026 (every species within 100 km of Mount Wilson)
+Listed first from published lists and ranges, with records as support: Greater Blue Mountains World Heritage Area reptile and frog checklists (May 2021), NPWS Vertebrate fauna of north-western Wollemi, FrogID, NSW threatened species profiles; then Atlas of Living Australia and iNaturalist counts.
+
+- **20 added.** Frogs: Booroolong, Beeping Froglet, Barking Marsh, Sudell's, Wrinkled Toadlet, Southern Brown Tree Frog, Southern Heath Frog. Snakes: Dwyer's, Proximus Blind Snake, Brown-snouted Blind Snake. Lizards: Trunk-climbing Skink, Southern Forest Cool-skink, Boulenger's Skink, Tree Skink, Bougainville's Skink, Two-clawed Worm-skink, Pink-tailed Worm-lizard, Bathurst Grassland Earless Dragon, Nobbi, Leaden Delma.
+- **10 corrected or filled out.** Shingleback, Lively Rainbow Skink and Tree-base Litter-skink are native here, not escapees or strays.
+- **Left out, with the reason.** Moritz's Leaf-tailed Gecko (stops at the Hunter River); Blue-bellied Black Snake (not on the checklist, doubtful records); Lowland Copperhead; Little Whip Snake (northern limit Crookwell); Hunter Valley Delma (Maitland to Muswellbrook); Yellow-spotted and Southern Bell Frogs (old records only); White's relative Liopholis modesta (checklist only, no record within 100 km); Central Bearded Dragon (pets); Giant Banjo Frog, Desert Tree Frog and other inland species with stray records only.
+- **Weather curves** for the new species are borrowed from their group (share 0), so Intel labels them as estimates. The weekly refit gives a species its own once it has enough records.
+- **Bathurst Grassland Earless Dragon** has no openly licensed photo (`noOpenPhotos`).
+- **Near the start point.** `scripts/species-ranges.py` keeps the 20 km squares each species has 2 or more Atlas records in since 1980. Intel uses them only to choose what to list. Search, targets and the life list still cover every species. Records can include strays, so a listed species is not proof of a wild population.
+
+## 26 Dec 2026 (every species recorded around a live spot)
+Compared Intel with every name the Atlas of Living Australia holds per 20 km square over the whole area (`scripts/species-coverage/`).
+
+- **Added**: Ruddy Tree Frog (split from the Red or Desert Tree Frog in 2025).
+- **Corrected**: Rough-scaled Snake is native on the Central Coast (Australian Museum) and is now a night snake, not a stray. Striped Rocket Frog lives here at its southern edge. All six sea turtles are now marked threatened (nationally listed). Dubious Dtella and Three-toed Snake-skink are strays and hidden.
+- **Filled out**: sea turtles, sea snakes, missing sizes, frog diets. Where research found nothing the profile says so.
+- **Left out**: pets, zoo animals and misfiled names, each with a reason in `scripts/species-coverage/names.json`.
+- `tests/unit/species-coverage.test.js` fails when a new spot's area has a species with no full profile.
+
+## 26 Dec 2026 (for the northern spots)
+Nine species that the new spots north to about 32.4 S need: Hunter Valley Delma (endangered), Friendly Sunskink, Eastern Ranges Rock Skink, Eastern Shovel-nosed Snake, Red-tailed Calyptotis, Eastern Crevice Skink, Moritz's Leaf-tailed Gecko (endangered), Blue-speckled Forest Skink, Mountain Stream Frog. All are native there by published range; three were left out this morning only because no spot was near them. Weather curves are borrowed from their groups. No source read gives a season for most of the skinks, and the profiles say so.

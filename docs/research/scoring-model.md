@@ -29,7 +29,7 @@ Weather and season multiply, as in a log-link count model of night transects ([L
 ### From species to the headline
 
 - **Group chance** (frogs, nocturnal snakes, geckos, dusk): the chance of at least one of the group's targets, 1 - product of (1 - P). Species are treated as independent, a **judgement call**.
-- **Night headline**: the chance of at least one night target. Dusk species are never in it (Lucas's rule); they get their own dusk line, scored from an hour before sunset to 30 minutes after.
+- **Night headline**: the chance of at least one night target. Day reptiles are never in it (Lucas's rule); they have a day score of their own (see "Day").
 - **Expected finds**: the sum of the species chances, which is the average number of target species a walk like this turns up.
 - **Best-day potential**: the same sum with season and weather at 1. It depends only on habitat, records and effort.
 - **Target mode**: any one species' chance, for lifers (Bandy-bandy, Golden-crowned Snake, Diamond Python).
@@ -65,7 +65,7 @@ Each group has piecewise curves from an input to a multiplier, with the evidence
 | Frogs | Evening temperature, 72 h rain, humidity, 10-day warmth, heavy rain during the walk, wind, moon | 72 h rain matters more than the old cap (dry spell about 0.5 of a soaking); humid nights clearly better; 10-day warmth added nothing beyond tonight's temperature, so it only flags real cold spells; light rain during the walk did not hurt |
 | Nocturnal snakes | Evening temperature, rain during the search, moon | Temperature keeps paying up to 24 C (0.22 at 18 to 20 C, 0.62 at 22 to 24 C), so 18 C is a floor, not the sweet spot. No gain after rain and no humidity effect once temperature is counted, so both were dropped despite the NSW guide (conflict noted). Rain during the evening cuts records hard |
 | Geckos | Evening temperature, wind, humidity, moon | Same steady rise with temperature to 24 C; humidity effect not seen in Sydney, kept small; moon kept at 20% at most from Lardner et al. (Sydney data mixed) |
-| Dusk | Late afternoon temperature, daytime cloud, rain at dusk | Not yet fitted (needs daytime effort); literature only |
+| Day reptiles (id `dusk`) | Temperature, time of day, cloud, rain, wind over the best 3 daylight hours | Fitted on daylight records 26 Dec 2026, see "Day" |
 
 How this answers the six audit fixes:
 
@@ -151,7 +151,7 @@ Record share measures how often people meet and photograph a species, not true a
 
 **Target species.** With a species picked in the target filter, the map ranks spots on that species' chance (rankSpots), and Tonight shows and sorts by it.
 
-**Judgement calls, marked as such**: the novelty bounds, the x5 snake bonus, the dusk discount, the scale, the 3-hour evening, 40 km/h and the difficulty factors. The road factor of 1.35 is a little under the about 1.4 that Boscoe, Henry and Zdeb 2012 (https://doi.org/10.1080/00330124.2011.583586) report for US driving versus straight-line distance. Only the title was checked here, so treat it as unverified.
+**Judgement calls, marked as such**: the novelty bounds, the x5 snake bonus, the scales, the 3-hour evening, 40 km/h and the difficulty factors. The road factor of 1.35 is a little under the about 1.4 that Boscoe, Henry and Zdeb 2012 (https://doi.org/10.1080/00330124.2011.583586) report for US driving versus straight-line distance. Only the title was checked here, so treat it as unverified.
 
 **First results (20 Dec, a cool 19.6 C night for snakes, from Wahroonga)**: Bobbin Head roads 7.7, West Head Rd 7.2, the Duckhole 6.6, Darri 6.3. Frog-heavy spots with few rarities now sit low even with a 99% frog chance: Frog Hollow 3.6, Warriewood Wetlands 2.6. Refuge Rock is lowest at 0.3. The biggest contributors are Red-crowned Toadlet, Giant Burrowing Frog, Thick-tailed Gecko, Wallum Rocket Frog, Golden-crowned Snake and Bandy-bandy.
 
@@ -266,15 +266,44 @@ Lucas asked for the patterns in his walks to be used in the scoring and in how e
 - **Stable.** Learnt once when the app opens. The same logs always give the same numbers.
 - **Not circular.** When a walk is reviewed, its chances are worked out without its own finds.
 
+## Day (Lucas, 26 Dec 2026)
+
+Lucas asked for the Tonight page to become Today, with a Day / Night / All choice, ratings to match, and one score line over nearly the whole day. Day herping is judged on its own evidence, not on night curves turned round. Code: `src/scoring/day.js`, `scripts/fit-day-weather.mjs`, results in [`day-weather-fit.json`](day-weather-fit.json).
+
+- **Two outings, never added.** A spot has a day score from day reptiles and a night score from frogs, geckos and night snakes. All shows the better one and says which. Day animals used to add half their worth to the night score; that is gone. After sunset, All is the night.
+- **The group** keeps its old id `dusk`, so spot and species records did not change. It now covers sunrise to sunset.
+- **Best 3 hours.** Nobody searches all day, so a day is scored on its best 3 hours in a row (a judgement call on the length, matching the night's 8 to 11pm). A 40 C day is judged on its morning.
+- **The fit.** Every daylight hour in Sydney since 2016: records of day reptiles against all other records in that hour, with season and a year trend held constant. Temperature is best at 25 to 28 C (0.42 at 13 to 16 C, 0.68 at 19 to 22 C, 0.82 past 34 C). Records peak early in the afternoon. Full cloud 0.75 of clear sky. Wind over 15 km/h 0.83 to 0.88. Light rain costs little.
+- **Checked on later years.** Fitted on 2016 to 2022, then tried on 2023 to 2026: the best fifth of hours had 4.5 times the record rate of the worst (goannas 19, dragons 5, big skinks 4.4, small skinks 3.7, snakes 2.4, turtles 1.7). Dusk and dawn lizards did not sort, and their guild says so.
+- **Guilds.** Day snakes, monitors, big skinks, turtles, and dusk and dawn lizards have their own curves from the same fit. Dragons and small skinks use the group's.
+- **Judgement calls.** The early hours are set above the raw fit, because birdwatchers swell the early count and the Australian survey guidelines say to start before 9am on hot days. Curves past 35 C, in heavy rain and past 25 km/h of wind. No outing over 38 C (safety). The other limits are the night's: gusts over 40 km/h, storms, over 15 mm an hour.
+- **Find rates.** `p2` for day reptiles is now the share of herp outings by day (7am to 7pm, 2 or more herp records) that logged the species, in place of late afternoons only. Day snakes have the night snakes' floor of 0.03, not 0.1.
+- **Scale.** `DAY_SCALE` 1.2 makes the best spot worth as much on a perfect day as the best one on a perfect night, so All leans neither way by itself.
+- **Colours.** The day's colour compares it with Sydney days in 2016 to 2022, scored by the same model (`night-bands.json`, group `dusk`).
+- **Limits.** Records show when people find animals. One weather point stands for Sydney.
+
 ## Best times (Lucas, 24 Dec 2026)
 
-The chart on Tonight scores the top listed spot again for every half hour from an hour before sunset to 1am. Each point answers "what if the whole 2-hour search were like this moment", so it reads on the same scale as the score in the list. Code: `src/scoring/times.js`, `src/scoring/night-clock.js`, `src/best-times.js`.
+The chart on Today scores the top listed spot again for every half hour: day animals from sunrise to 30 minutes after sunset, night animals from an hour before sunset to 1am. With All on, the line is the better of the two. Each point answers "what if the whole 2-hour search were like this moment", so it reads on the same scale as the score in the list. Code: `src/scoring/times.js`, `src/scoring/night-clock.js`, `src/best-times.js`.
 
 - **Weather at that time.** The same curves and safety limits as the night's score, fed that half hour's temperature, humidity and wind (read between the hourly values), and that hour's gusts, rain, storms and moon.
 - **Time of night per species.** `afterSunset` in `data/activity-profiles.json`: Sydney iNaturalist records since 2015 by hours after that day's sunset, divided by everyone's records at the same hours (the season method, Phillips et al. 2009), smoothed, and leaning on the group's curve when records are few (weight n / (n + 60)). Sunset rather than the clock, because a clock curve mixes June evenings with December ones. Rebuilt by the weekly refit.
-- **Scale.** The find rates behind the scores are averages over an evening's search, so the time of night is set to average 1 over the usual window (8 to 11pm, or around sunset for dusk). A better hour goes above it, but exposure is capped at 1, so no hour beats the spot's best-day chance.
-- **Dusk animals** are left out of the night chart (never night targets). With the dusk filter they get their own, around sunset, and count only until their window shuts 30 minutes after it. So the peak here can sit under the list's score, which counts both.
+- **Scale.** The find rates behind the scores are averages over an evening's search, so the time of night is set to average 1 over the usual window (8 to 11pm). A better hour goes above it, but exposure is capped at 1, so no hour beats the spot's best-day chance.
+- **Day animals** carry their time of day in their own curve (`dayPart`) and count towards the day part of the line only.
 - **Unsafe hours** score 0. The dashed line is the score without the limit. When the night itself is over a limit the headline says when it is not safe and never names a best time.
 - **Judgement calls:** "best" means within 10% of the peak, measured above the score the place earns with nothing active; the season words (peak from 0.8, in season from 0.5, quiet from 0.25); stopping at 1am, where records thin out.
 - **What it shows (24 Dec, 48,740 records).** Most night species peak 1 to 3 hours after sunset. Later ones: Broad-headed Snake (about 3 to 5 hours), Brown Tree Snake and Green and Golden Bell Frog (about 3 to 4).
 - **Limits.** Records show when people find animals, not only when animals move. Late at night many of the other records come from moth lights, which may make the late fall look steeper than it is. Not corrected, because no size for it was found.
+
+## Fair in any climate (26 Dec 2026)
+
+Lucas: scores must work the same everywhere, any time. The season curves, rarity ("rarest first") and temperature curves were all fitted on Sydney records, so a cool mountain night scored low for animals that live with cool nights, and a mountain species rare in Sydney (Blue Mountains Tree Frog, Yellow-bellied Water Skink) counted as a great rarity where it is common. Code: `src/scoring/regions.js`; data: `data/regional-profiles.json`, built by `scripts/fit-regions.mjs` (weekly in refit.yml).
+
+- **Regions are fixed circles** (centre and radius), so a spot's region never depends on which other spots exist. Sydney is the reference: its profiles and curves are the base, and nothing changes there. Anywhere outside every circle also uses the base. To carry this to the rest of Australia, add a region and run the script.
+- **Rarity per region.** A species' share of all herp records inside the circle, shrunk toward its Sydney share with the weight of 500 records (judgement call), so a thinly recorded region stays near Sydney.
+- **Best months per region.** Records per month over all-taxa records per month inside the circle (the same effort correction as the Sydney fit, Phillips et al. 2009), shrunk toward the Sydney season by n / (n + 60), the weight the Sydney fit gives its group. Fewer than 5 regional records: the Sydney season stands.
+- **Temperature, papers first.** Across ectotherms cold tolerance falls about 4.22 C per km of elevation and 0.41 C per degree of latitude, while heat tolerance barely moves (Sunday et al. 2014, evidence `sunday-2014-thermal-margins`). Air cools about 6.5 C per km, so animals track about 0.65 of a colder climate at the cool end and none at the hot end. So in a region the cool side of every temperature curve (evening temperature and the frogs' 10-day minimum) moves by 0.65 x (Sydney's normal minus the region's normal for that time of year), capped at 6 C (judgement call); the peak and the hot side stay. Normals: mean 8 to 11pm temperature and mean daily minimum per month, 2016 to 2025, Open-Meteo archive at the region centre (Sydney at the point its curves were fitted).
+- **Records second (check, 26 Dec).** Effort-corrected frog share of evening records (frogs over all taxa recorded 7pm to midnight, October to March, 2016 to 2025), by evening temperature from the archive. Sydney frogs reach their plateau (85% of the top bins) at about 19 C; Blue Mountains frogs (around Mount Wilson, about 6 C cooler evenings) at about 11 C. That gap (about 8 C) is larger than 0.65 of the climate gap (about 4 C), so the records back the direction and say the paper value is, if anything, cautious. Kept at 0.65 (papers first; mountain samples are small, 49 to 85 frog records per 2 C bin).
+- **Normals (2016 to 2025, gap to Sydney's evenings).** Upper Blue Mountains (986 m) 5 to 6.5 C cooler; Kanangra (1,101 m) 6 to 7.5 cooler; Southern Highlands (668 m) 4 to 5 cooler; Capertee and Rylstone 1 to 4 cooler in winter, near Sydney in summer; Watagans the same; Central Coast and lower Hunter about 1 C warmer.
+- **What changed (26 Dec, same forecast before and after).** All 76 Sydney spots unchanged. Mountain frog chances up (Mount Wilson walks about 55% to 70% tonight), but site scores down a little (for example Darwins Walk 3.5 to 3.3), because species common in the mountains (Blue Mountains Tree Frog, Yellow-bellied Water Skink, Mountain Dragon) no longer count as great rarities. Central Coast frogs a little down (warmer normal). Southern Highlands up (Starlights 1.6 to 2.0).
+- **Limits.** One climate per region, taken at its centre: a spot well above or below it is not adjusted for its own elevation. Intel's condition charts, season bars and "peaking this month" follow the start point's region (26 Dec); a species with its own regional season counts its regional records, so it is not called borrowed there. Night bands (go colours) are still percentiles of Sydney nights, but since the curves now sit in local climate a mountain night is judged against what its own animals are used to.

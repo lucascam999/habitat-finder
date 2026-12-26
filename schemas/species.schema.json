@@ -19,6 +19,7 @@
         "threatened": { "type": "boolean" },
         "escapee": { "type": "boolean", "description": "Escaped, released or translocated pet with no wild population here. Hidden from Intel (Lucas, 19 Dec)." },
         "inatTaxonId": { "type": ["integer", "null"], "minimum": 1 },
+        "noOpenPhotos": { "type": "boolean", "description": "No openly licensed photo of this species could be found, so it is the one case allowed fewer than 3 ID photos. Intel says so." },
         "inatRollupId": { "type": "integer", "minimum": 1, "description": "Set when inatTaxonId is a subspecies: the iNaturalist species it belongs to. iNaturalist groups its counts by species, so without this every count for the subspecies reads as zero." },
         "notes": { "type": "string" },
         "sources": { "$ref": "#/$defs/sources" }
