@@ -1,0 +1,152 @@
+{
+  "id": "mount-cameron-trail-wollemi",
+  "name": "Mount Cameron Trail, Wollemi",
+  "subareaId": "mount-cameron-wollemi",
+  "location": {
+    "lat": -33.32,
+    "lng": 150.311,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Car park at the end of the Mount Cameron road",
+    "lat": -33.32424,
+    "lng": 150.3068,
+    "note": "Room to park at the dead end. The last part of the road suits a four-wheel drive best."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "wollemi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Cameron Trail",
+    "source": {
+      "url": "https://pioneerwalks.com.au/?p=599",
+      "title": "Pioneer Walks: Mount Cameron track notes: dead end road with room to park, track north from there",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.32&lng=150.311&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 9,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "High sandstone ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 40,
+    "surface": "Bush track"
+  },
+  "howTo": [
+    "Arrive in daylight and look over the road and the start of the track.",
+    "Check trunks, fallen timber and rock beside the track by headlamp. Look only: never lift or flip rocks.",
+    "Turn back where this map line ends. Side tracks lead to canyons: do not follow them at night.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Canyon and cliff country beyond this line: stay on the track",
+    "The road in is rough and may need a four-wheel drive",
+    "Very remote: carry an offline map, water and warm clothes",
+    "Cold nights",
+    "No phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://pioneerwalks.com.au/?p=599",
+        "title": "Pioneer Walks: Mount Cameron track notes: dead end road with room to park, track north from there",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park/visitor-info",
+        "title": "NPWS: Wollemi National Park visitor info (always open, may close for weather or fire danger)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.32&lng=150.311&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

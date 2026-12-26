@@ -14,7 +14,9 @@ test('planner ranks spots per night and picks the best nights', () => {
   const days = planDays(rows, ['d1', 'd2'], 'snakes', siteFor);
   assert.equal(days[0].best.row.spot.id, 'b');
   assert.equal(days[1].ranked.length, 1, 'no-chance spots drop out');
-  assert.deepEqual(bestOutings(days, 2).map((d) => d.date), ['d2', 'd1']);
+  // The best days go by their own rating, not by their best spot.
+  const rated = days.map((d, i) => ({ ...d, rating: { ten: i ? 4 : 8, part: 'night' } }));
+  assert.deepEqual(bestOutings(rated, 2).map((d) => d.date), ['d1', 'd2']);
   assert.equal(planDays(rows, ['d1'], 'frogs', siteFor)[0].best.row.spot.id, 'a');
 });
 

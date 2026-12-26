@@ -1,0 +1,182 @@
+{
+  "id": "garigal-kamber-road-track-dusk",
+  "name": "Garigal from Kamber Road, Terrey Hills (dusk)",
+  "subareaId": "terrey-hills-smiths-creek",
+  "location": {
+    "lat": -33.701,
+    "lng": 151.229,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Kamber Road, Terrey Hills",
+    "lat": -33.69398,
+    "lng": 151.22394,
+    "note": "Street parking at the end of Kamber Road, clear of any gate or driveway."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "garigal-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Kamber Road track, Garigal NP",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=15/-33.7010/151.2290",
+      "title": "OpenStreetMap: bush track from the end of Kamber Road south into Garigal National Park",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Garigal National Park (lots 1 and 2//DP794191) from about 100 m past the Kamber Road end, which is unparcelled road reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.701&lng=151.229&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 136,
+    "last90Days": 17,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Creek gully forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Ridge woodland and heath",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5.0,
+    "ascentM": 202,
+    "surface": "Bush track and fire trail"
+  },
+  "howTo": [
+    "Park at the end of Kamber Road and follow the track south down into the valley.",
+    "Scan rock and logs at the track edge with a torch, and listen for frogs along the creek.",
+    "Turn around where this map line ends and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Garigal National Park closes at night: this is a dusk walk, so be out by closing time",
+    "Mountain bikers use these tracks: wear a light",
+    "Rocky creek crossings: slippery when wet"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+        "title": "NPWS: Garigal National Park visitor info",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=15/-33.7010/151.2290",
+        "title": "OpenStreetMap: bush track from the end of Kamber Road south into Garigal National Park",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Garigal National Park (lots 1 and 2//DP794191) from about 100 m past the Kamber Road end, which is unparcelled road reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.701&lng=151.229&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

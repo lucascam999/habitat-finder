@@ -1,0 +1,28 @@
+{
+  "id": "megalong-reserve",
+  "name": "Megalong Reserve",
+  "landManager": "NSW Crown Lands",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Pull right off Megalong Road onto the dirt verge, clear of the driveway beside the reserve."
+  },
+  "notes": "Crown land zoned for public recreation. No opening hours or gate were found. That is absence of a stated closure, not a written permission, so check signs on the night.",
+  "sources": [
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: Megalong Reserve is zoned RE1 Public Recreation",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+      "title": "NSW cadastre: lot 175 DP751657 is Crown land",
+      "checked": "2026-12-26"
+    }
+  ]
+}

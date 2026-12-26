@@ -1,0 +1,186 @@
+{
+  "id": "field-of-mars-kunzea-track",
+  "name": "Field of Mars, Kunzea and Sand Tracks",
+  "subareaId": "field-of-mars",
+  "location": {
+    "lat": -33.816,
+    "lng": 151.128,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Kennedy Street, East Ryde",
+    "lat": -33.81556,
+    "lng": 151.13458,
+    "note": "Street parking at the end of Kennedy Street, where steps lead into the reserve. Houses nearby: keep noise and torches down."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "ryde-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Kunzea Track",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.8160/151.1290",
+      "title": "OpenStreetMap: Kunzea Track, Doyle Track and Sand Track along Buffalo Creek, Field of Mars Reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "City of Ryde",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.ryde.nsw.gov.au/Recreation/Parks-and-Sportsgrounds/Find-a-Park-or-Sportsground/Field-of-Mars-Reserve",
+      "title": "City of Ryde: Field of Mars Reserve, 51 ha bushland reserve on Pittwater Road, East Ryde, with walking paths; no hours listed",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.816&lng=151.128&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 260,
+    "last90Days": 24,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Buffalo Creek gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone slopes",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.7,
+    "ascentM": 34,
+    "surface": "Bush track with steps"
+  },
+  "howTo": [
+    "Park at the end of Kennedy Street and take the steps down into the reserve to the Kunzea Track.",
+    "Follow the track west along Buffalo Creek, scanning sandstone ledges for geckos and listening for frogs.",
+    "Turn around where this map line ends near Wellington Road and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Steps and uneven track: slippery when wet",
+    "Buffalo Creek rises quickly in heavy rain"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.ryde.nsw.gov.au/Recreation/Parks-and-Sportsgrounds/Find-a-Park-or-Sportsground/Field-of-Mars-Reserve",
+        "title": "City of Ryde: Field of Mars Reserve, 51 ha bushland reserve on Pittwater Road, East Ryde, with walking paths; no hours listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://fieldofmar-e.schools.nsw.gov.au/about-us/maps-and-vehicle-access/field-of-mars-reserve-car-map.html",
+        "title": "Field of Mars Environmental Education Centre: street parking on Kennedy Street and Westminster Road, with steps into the reserve at the end of each street",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://fieldofmar-e.schools.nsw.gov.au/about-us/location-information/field-of-mars-reserve",
+        "title": "Field of Mars EEC: Buffalo Creek boardwalk, Doyle, Warada and Strangers Creek tracks; eucalypt forest, creeks and wetlands",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8160/151.1290",
+        "title": "OpenStreetMap: Kunzea Track, Doyle Track and Sand Track along Buffalo Creek, Field of Mars Reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.816&lng=151.128&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

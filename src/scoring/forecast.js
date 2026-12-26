@@ -175,19 +175,3 @@ async function metnoSnapshot(base, need, fetcher, now, timezone) {
   };
 }
 
-/**
- * A fetcher that answers single-place Open-Meteo forecast requests from the
- * shared feed (same numbers as the app), passing anything else on. Used by the
- * great-night alert so it and the app agree and it costs no Open-Meteo calls.
- * Only for tonight: the feed holds the last 10 days and the next 7.
- */
-export function feedFetcher(snapshot, fetcher = fetch) {
-  return async (url, opts) => {
-    const u = new URL(url);
-    if (snapshot && u.hostname === 'api.open-meteo.com' && u.pathname === '/v1/forecast') {
-      const om = snapshot.byKey[gridKey(Number(u.searchParams.get('latitude')), Number(u.searchParams.get('longitude')))];
-      if (om) return { ok: true, status: 200, json: async () => om };
-    }
-    return fetcher(url, opts);
-  };
-}

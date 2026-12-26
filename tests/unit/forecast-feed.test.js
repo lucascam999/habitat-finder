@@ -1,7 +1,7 @@
 // The shared forecast feed and the request limits. Places and weather are made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getSnapshot, unpackFeed, feedFetcher, gridKey, CHUNK, sharedMaxH } from '../../src/scoring/forecast.js';
+import { getSnapshot, unpackFeed, gridKey, CHUNK, sharedMaxH } from '../../src/scoring/forecast.js';
 import { packFeed, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
 
 const NOW = Date.parse('2026-12-26T05:00:00Z');
@@ -72,16 +72,4 @@ test('the feed stays inside the daily limit as spots grow', () => {
     assert.ok(perDay <= DAILY_BUDGET + 1, `${n} spots: ${Math.round(perDay)} a day`);
   }
   assert.equal(everyHours(229), 3);
-});
-
-test('the alert reads tonight from the feed, the same numbers as the app', async () => {
-  const k = gridKey(-33.5, 151.2);
-  const snap = { byKey: { [k]: om(k) } };
-  let passed = 0;
-  const f = feedFetcher(snap, async () => { passed += 1; return ok(null); });
-  const res = await f('https://api.open-meteo.com/v1/forecast?latitude=-33.5&longitude=151.2&past_days=11');
-  assert.deepEqual(await res.json(), om(k));
-  await f('https://api.open-meteo.com/v1/forecast?latitude=-34&longitude=150&past_days=11');
-  await f('https://api.inaturalist.org/v1/x');
-  assert.equal(passed, 2);
 });

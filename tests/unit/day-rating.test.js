@@ -1,0 +1,49 @@
+// One rating per day. Spots, animals and numbers here are made up.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { betterRating, dayRating, nearRows, unsafeShare } from '../../src/scoring/day-rating.js';
+
+const gust = { id: 'gust-veto', label: 'Gusts over 40 km/h' };
+const row = (pct, { km = 5, vetoed = false, snakes = pct } = {}) => ({
+  km,
+  score: {
+    night: { overall: vetoed ? 0 : pct, overallVetoed: vetoed, groups: { snakes: { pct: snakes, vetoed } }, species: { 'test-snake': { pct: snakes, vetoed } }, day: { pct: 40, vetoed: false } },
+    groups: { snakes: { id: 'snakes', species: [{ speciesId: 'test-snake' }], conditions: { vetoes: vetoed ? [gust] : [] } }, dusk: { id: 'dusk', species: [], conditions: { vetoes: [] } } }
+  }
+});
+const many = (n, ...a) => Array.from({ length: n }, () => row(...a));
+
+test('gusty spots are left out, not counted as zero', () => {
+  const r = dayRating([...many(8, 90), ...many(2, 90, { vetoed: true })]);
+  assert.equal(r.ten, 9);
+  assert.equal(r.go.level, 4);
+  assert.equal(unsafeShare(r), '20% of spots near you too gusty');
+});
+
+test('the rating drops when under half the spots are safe, and is 0 with none', () => {
+  assert.equal(dayRating([...many(5, 80), ...many(5, 80, { vetoed: true })]).ten, 8);
+  assert.equal(dayRating([...many(2, 80), ...many(8, 80, { vetoed: true })]).ten, 3.2);
+  const none = dayRating(many(10, 80, { vetoed: true }));
+  assert.equal(none.ten, 0);
+  assert.equal(none.go.level, 0);
+  assert.equal(unsafeShare(none), 'all spots near you too gusty');
+});
+
+test('the same number is always the same colour', () => {
+  assert.equal(dayRating(many(10, 89.96)).go.level, dayRating(many(10, 90.04)).go.level);
+});
+
+test('only near spots count, or the nearest few where spots are sparse', () => {
+  assert.equal(dayRating([...many(10, 50), ...many(50, 95, { km: 90 })]).ten, 5);
+  assert.equal(nearRows([...many(3, 50, { km: 80 }), ...many(20, 50, { km: 200 })]).length, 10);
+});
+
+test('rates a group, a species or the day, and says nothing without a forecast', () => {
+  const rows = many(10, 90, { snakes: 20 });
+  assert.equal(dayRating(rows, { group: 'snakes' }).ten, 2);
+  assert.equal(dayRating(rows, { speciesId: 'test-snake' }).ten, 2);
+  assert.equal(dayRating(rows, { part: 'day' }).ten, 4);
+  assert.equal(dayRating(rows, { group: 'frogs' }), null);
+  assert.equal(betterRating([dayRating(rows, { part: 'day' }), dayRating(rows)]).part, 'night');
+  assert.equal(betterRating([null]), null);
+});

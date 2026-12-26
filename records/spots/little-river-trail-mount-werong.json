@@ -1,0 +1,122 @@
+{
+  "id": "little-river-trail-mount-werong",
+  "name": "Little River Trail, Mount Werong Road end",
+  "subareaId": "mount-werong-colong",
+  "location": {
+    "lat": -34.116,
+    "lng": 149.91,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Little River Trail junction, Mount Werong Road",
+    "lat": -34.1114,
+    "lng": 149.91315,
+    "note": "Pull fully off the road beside the trail. Keep the trail clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Little River Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+      "title": "NPWS: Southern Blue Mountains area visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+      "title": "NPWS: Southern Blue Mountains area visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.116&lng=149.91&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Wet forest gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.5,
+    "ascentM": 0,
+    "surface": "Dirt fire trail"
+  },
+  "howTo": [
+    "Follow the trail south-west from the road.",
+    "Scan the trail edges, logs and tree trunks.",
+    "Go on a warm, still night: ridge country cools fast.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Very remote: little or no phone signal, fuel up in Oberon or Taralga",
+    "No signs on this trail: keep to the map line",
+    "Kangaroos and wombats on the drive in"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+        "title": "NPWS: Southern Blue Mountains area visitor info, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.116&lng=149.91&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

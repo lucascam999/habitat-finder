@@ -335,5 +335,18 @@ Open-Meteo's free tier allows 600 calls a minute, 5,000 an hour and 10,000 a day
 - **Before.** Every phone asked for every spot in one request: about 280 calls a load at 229 spots, 600 at about 500 spots (the per-minute limit, so loads would start failing) and 1,200 at 1,000. People sharing one connection (a home, or a mobile carrier that puts many phones behind one address) share the limits.
 - **Now.** `.github/workflows/forecast.yml` runs `scripts/forecast-feed.mjs` hourly; it fetches every spot in requests of 100 places, 30 seconds apart, about every 3 hours (more spaced out as spots grow, so the feed stays under 7,000 calls a day), and publishes one packed file on the `forecast` branch. The live app reads that file first (`SHARED_URL` in `src/scoring/forecast.js`), so a phone makes no Open-Meteo calls at all. Everyone gets the same forecast, so the same spot shows the same score on every phone.
 - **Fallbacks, unchanged in what they show.** A spot added since the feed ran is fetched directly on its own. A feed older than its own refresh interval plus 3 hours, or missing, means the phone asks Open-Meteo itself, in requests of 100 places. Then MET Norway, then the last kept forecast, as before.
-- **Great-night alert** reads tonight's weather from the same feed (`feedFetcher`), so it agrees with the app and costs no Open-Meteo calls; it falls back to its own requests if the feed is stale.
+- **Great-night alert** scores with the app's own scorer and reads the same feed, so it agrees with the app and costs no Open-Meteo calls; it falls back to its own requests if the feed is stale.
 - **Cost at a glance (calls a day):** feed about 2,200 at 229 spots, about 4,900 at 500 and about 5,800 at 1,000 (refreshing every 5 hours), whatever the number of phones.
+## Day rating (26 Dec 2026)
+
+Lucas asked why Plan's scores were so similar every day. Plan showed the best single spot anywhere. With about 200 spots one is nearly always around 5, 30% of a spot's score never moves with the weather, and the 1 - exp curve flattens the rest. Now each day has one rating out of 10 for how good it is near the start (`src/scoring/day-rating.js`). Today's verdict and the great-night alert use the same rating. Spot scores are unchanged.
+
+**Formula.** Rating = mean over the safe spots within 30 km (the nearest 10 where spots are sparse) of the night's percentile among past nights for that spot's animals (docs/research/night-bands.md), divided by 10, times min(1, share of spots safe / 0.5). Day and night are rated apart and Everything shows the better one. The colour comes from the rounded number.
+
+**Why safe spots only.** Checked on 1,356 Sydney nights from 2023 with archive weather at 8 points within 30 km, against iNaturalist night snake records per 100 other night records. Counting gusty spots as 0 sorted summer nights hardly at all (AUC 0.535, top fifth 1.0 to 1.3 times the bottom fifth). Leaving them out gave AUC 0.616 and 2.5 to 2.9 times. The gain in AUC was 0.04 to 0.13 (95% bootstrap).
+
+**Judgement calls.** The 30 km, the 10 spots, and where the drop starts. Starting it at 0.6, 0.75 or 0.9 sorted summer nights worse (0.612, 0.579, 0.560). A quarter did as well as a half (0.617), but only 36 of 1,448 nights were patchy with under half safe, so the more cautious half stays.
+
+**Limits.** Records say what people met, not what was out. The check is for nights and snakes only: the by day rating and how it drops have not been checked the same way. The percentiles compare with the whole year, so most midsummer nights rate well.
+
+**Great-night alert.** It waited for a spot at 8/10, which cannot happen: the best spot reaches 6.8 on a perfect night with the drive counted. It now goes by the night's rating, 9 or more, about 15 nights a year on the same weather, with about twice the snake records of an average night.
