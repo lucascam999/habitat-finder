@@ -80,7 +80,7 @@ export function toSchemaRecord(log, { threatened = new Set(), micro = () => [] }
     found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.count ? { count: f.count } : {}), ...place(f), ...(micro(log, f.speciesId).length ? { micro: micro(log, f.speciesId) } : {}) })),
     targets: log.targets || [],
     modelVersion: log.modelVersion || 'none',
-    source: log.source || 'Logged in the Habitat Finder app'
+    source: log.source || 'Logged in the Herp Finder app'
   };
   if (Date.parse(log.startedAt) && Date.parse(log.endedAt)) { out.startTime = localTime(log.startedAt); out.endTime = localTime(log.endedAt); }
   if (log.where?.mix) out.habitatMix = log.where.mix;
@@ -168,7 +168,7 @@ const xml = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt
 export function toGpx(log, name) {
   const pts = (log.track || []).map(([lat, lng, t, gap], i) => `${gap && i ? '    </trkseg>\n    <trkseg>\n' : ''}      <trkpt lat="${lat}" lon="${lng}">${t ? `<time>${xml(t)}</time>` : ''}</trkpt>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Habitat Finder" xmlns="http://www.topografix.com/GPX/1/1">
+<gpx version="1.1" creator="Herp Finder" xmlns="http://www.topografix.com/GPX/1/1">
   <trk>
     <name>${xml(name)} ${xml(log.date)}</name>
     <trkseg>

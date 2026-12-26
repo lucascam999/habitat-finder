@@ -403,7 +403,7 @@ export function renderLog(root, data, ctx = {}) {
       found: foundFrom(finds),
       ...(otherFinds ? { otherFinds } : {}),
       ...(notes ? { notes } : {}),
-      targets: [], modelVersion: 'pending', source: 'Logged in the Habitat Finder app',
+      targets: [], modelVersion: 'pending', source: 'Logged in the Herp Finder app',
       ...(startedAt ? { startedAt } : {}), ...(endedAt ? { endedAt } : {}),
       ...(track?.length > 1 ? { track, km: trackKm(track) } : {}), ...(before ? { before } : {})
     });
@@ -998,7 +998,7 @@ export function renderLog(root, data, ctx = {}) {
       list.append(walkCard(log));
     }
     const csv = el('button', { type: 'button', class: 'chip' }, 'Export CSV');
-    csv.addEventListener('click', () => download(`habitat-finder-walks-${localDate()}.csv`, logsToCsv(everyLog(), {
+    csv.addEventListener('click', () => download(`herp-finder-walks-${localDate()}.csv`, logsToCsv(everyLog(), {
       spotName, speciesName, targetsFor: (log) => spotTargets(spots.get(log.spotId)).map((t) => t.speciesId)
     }), 'text/csv'));
     const json = el('button', { type: 'button', class: 'chip' }, 'Export everything');

@@ -33,7 +33,7 @@ export function alertIssue({ date, rating, great, best }, { owner, test = false 
         : `@${owner} tonight is one of the best nights of the year for the animals near you, better than about ${Math.floor(rating)} in 10.`,
       ...(spots.length ? ['The best spots tonight, with their scores:'] : []),
       ...spots,
-      `[Open Habitat Finder](${APP_URL})`,
+      `[Open Herp Finder](${APP_URL})`,
       'Potential, never a guarantee. Ratings and scores are estimates from the afternoon forecast. Check access and weather before you go.'
     ].join('\n\n'),
     // The mention alone notifies the owner. Assigning them too sends a second email.

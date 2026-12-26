@@ -59,7 +59,7 @@ export function peopleCard(sharing, getLog) {
   async function send() {
     const url = joinUrl(location.origin + location.pathname, await sharing.newLink(getLog()));
     link = url;
-    if (navigator.share) { try { await navigator.share({ title: 'Habitat Finder', text: 'Join our walk on Habitat Finder', url }); return ''; } catch { /* closed the share sheet: the link shows below */ } }
+    if (navigator.share) { try { await navigator.share({ title: 'Herp Finder', text: 'Join our walk on Herp Finder', url }); return ''; } catch { /* closed the share sheet: the link shows below */ } }
     return '';
   }
   function row(p) {
