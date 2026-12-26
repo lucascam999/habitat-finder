@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validate } from '../../src/validate.js';
+import { DATASETS } from '../../src/data.js';
+import { problems, validate } from '../../src/validate.js';
+import { loadFiles, loadSchemas } from './helpers.js';
 
 test('accepts a valid object', () => {
   const schema = { type: 'object', required: ['a'], additionalProperties: false, properties: { a: { type: 'integer', minimum: 1 } } };
@@ -40,4 +42,33 @@ test('resolves $defs references and checks array items', () => {
 
 test('throws on keywords it does not support, so schemas cannot silently skip checks', () => {
   assert.throws(() => validate({}, { oneOf: [] }), /not supported/);
+});
+
+test('the quick check and the full one agree on every record, good or spoilt', () => {
+  const files = loadFiles('data');
+  const schemas = loadSchemas();
+  // One thing changed at a time, anywhere in a record: gone, unknown, or the wrong value.
+  const spoil = (record, n) => {
+    const copy = structuredClone(record);
+    const places = [];
+    const walk = (x) => { for (const k of Object.keys(x)) { places.push([x, k]); if (x[k] && typeof x[k] === 'object') walk(x[k]); } };
+    walk(copy);
+    const [at, k] = places[(n * 7919) % places.length];
+    const how = n % 6;
+    if (how === 0) delete at[k]; else if (how === 1 && !Array.isArray(at)) at.notInTheSchema = 1; else at[k] = [null, '', -1e9, 1e9, 'x y', {}][how];
+    return copy;
+  };
+  let bad = 0;
+  for (const name of DATASETS) {
+    const schema = schemas[name];
+    const records = files[name][schema.file.key];
+    records.slice(0, 40).forEach((record, i) => {
+      for (const r of [record, spoil(record, i), spoil(record, i + 101), spoil(record, i + 1003)]) {
+        const full = problems(r, schema.$defs.record, schema);
+        if (full.length) bad++;
+        assert.deepEqual(validate(r, schema.$defs.record, schema), full, `${name} ${record.id}`);
+      }
+    });
+  }
+  assert.ok(bad > 200, `only ${bad} spoilt records`);
 });

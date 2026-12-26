@@ -45,6 +45,16 @@ export function packFeed(byKey, asOf, everyH = MIN_EVERY_H) {
   return { schemaVersion: 1, asOf, everyH, source: SOURCE.name, timezone: first.timezone, hourlyTime: first.hourly.time, dailyTime: first.daily.time, places };
 }
 
+/** Days of past hours in the feed. Scores look back 72 hours from the start of a day or night; the 10-day mean uses the daily values. */
+export const PAST_HOURS_DAYS = 4;
+
+/** The same forecast without the past hours nothing reads: about a third less for a phone to download. */
+export function trimPast(om) {
+  const today = om.daily.time.length - (DAYS - PAST_DAYS);
+  const from = om.hourly.time.indexOf(`${om.daily.time[today - PAST_HOURS_DAYS]}T00:00`);
+  return from > 0 ? { ...om, hourly: Object.fromEntries(Object.entries(om.hourly).map(([k, v]) => [k, v.slice(from)])) } : om;
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
@@ -93,7 +103,8 @@ async function main() {
     }
   } catch (err) { console.error(`Storm check incomplete: ${err.message}`); }
   console.log(`storm check: ${Object.keys(answers).length} of ${cells.length} cells`);
-  const feed = packFeed(addStorms(byKey, answers), new Date().toISOString(), every);
+  const slim = Object.fromEntries(Object.entries(byKey).map(([k, om]) => [k, trimPast(om)]));
+  const feed = packFeed(addStorms(slim, answers), new Date().toISOString(), every);
   writeFileSync(out, JSON.stringify(feed));
   console.log(`${keys.length} places, about ${Math.round(keys.length * callsPerPlace() + cells.length)} calls, refresh every ${every} h`);
 }

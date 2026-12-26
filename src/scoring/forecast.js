@@ -11,6 +11,7 @@
 
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
 import { addStorms, stormCells, stormUrl } from './storms.js';
+import { breather } from '../breathe.js';
 import { METNO, cellKey, metnoUrl, mergeMetno } from './metno.js';
 
 export const GRID = 0.001;
@@ -28,6 +29,22 @@ const KEY = 'hf.forecast.v2';
  * request counts against the free limit (600 a minute, 10,000 a day).
  */
 export const SHARED_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/forecast.json';
+/** The live app's shared forecast; null for tests and local runs, which ask Open-Meteo. */
+export const liveSharedUrl = () => (globalThis.location?.hostname?.endsWith('github.io') ? SHARED_URL : null);
+// It is the biggest file the app reads, so it starts downloading with the app, not once the spots are in.
+let early = null;
+export function prefetchShared(url = liveSharedUrl()) {
+  if (!url || early) return;
+  early = { url, res: fetch(url, { priority: 'low' }) };
+  early.res.catch(() => {}); // dealt with where it is used
+}
+/** fetch(), handing over the download already under way (once: asking again asks anew). */
+export function fetchEarly(url) {
+  if (early?.url !== url) return fetch(url);
+  const { res } = early;
+  early = { url: null };
+  return res;
+}
 /** A shared forecast is used while younger than its refresh interval plus this (GitHub starts jobs late). */
 export const SHARED_SLACK_H = 3;
 /** Hours a feed stays usable: its own interval (3 or more as spots grow) plus the slack. */
@@ -78,10 +95,42 @@ export function splitBatch(body, keys) {
 
 // The app keeps it in IndexedDB (forecast-store.js), tests in a plain object: await covers both.
 async function readStore(storage) {
-  try { return JSON.parse((await storage?.getItem(KEY)) ?? 'null'); } catch { return null; }
+  try { return unpackKept(JSON.parse((await storage?.getItem(KEY)) ?? 'null')); } catch { return null; }
 }
 async function writeStore(storage, snap) {
-  try { await storage?.setItem(KEY, JSON.stringify(snap)); } catch { /* full or private mode: keep it in memory */ }
+  try { await storage?.setItem(KEY, await packKept(snap)); } catch { /* full or private mode: keep it in memory */ }
+}
+/** Keep a new forecast. On the phone the scores don't wait for it (forecast-store.js `later`). */
+const keep = (storage, snap) => (storage?.later ? void writeStore(storage, snap) : writeStore(storage, snap));
+
+/**
+ * The kept copy as text, a place at a time so hundreds of spots never freeze the
+ * screen. Every place has the same hours, so those are written once.
+ */
+export async function packKept(snap) {
+  const breathe = breather(30);
+  const { byKey, ...rest } = snap;
+  const list = Object.values(byKey);
+  const [time, days] = [list[0]?.hourly.time, list[0]?.daily.time];
+  const same = (a, b) => a === b || (a.length === b.length && a.every((x, i) => x === b[i]));
+  const parts = [];
+  for (const [k, om] of Object.entries(byKey)) {
+    await breathe();
+    const shared = same(om.hourly.time, time) && same(om.daily.time, days);
+    parts.push(`${JSON.stringify(k)}:${JSON.stringify(shared ? { ...om, hourly: { ...om.hourly, time: undefined }, daily: { ...om.daily, time: undefined } } : om)}`);
+  }
+  return `${JSON.stringify({ ...rest, hourlyTime: time, dailyTime: days }).slice(0, -1)},"byKey":{${parts.join()}}}`;
+}
+
+/** The kept copy as it was; copies from before the hours were shared come through unchanged. */
+export function unpackKept(kept) {
+  if (!kept?.byKey || !kept.hourlyTime) return kept;
+  const { hourlyTime, dailyTime, ...snap } = kept;
+  for (const om of Object.values(snap.byKey)) {
+    om.hourly.time ??= hourlyTime;
+    om.daily.time ??= dailyTime;
+  }
+  return snap;
 }
 
 /**
@@ -112,13 +161,13 @@ export async function getSnapshot({ places, fetcher = fetch, storage = null, now
     // Spots the feed lacks are fetched now; the feed's own time is kept as the older one.
     if (got) fresh = shared ? { ...shared, byKey: { ...shared.byKey, ...got } } : { asOf: new Date(now()).toISOString(), source: SOURCE.name, byKey: got };
   }
-  if (fresh) { await writeStore(storage, fresh); return { ...fresh, stale: false }; }
+  if (fresh) { await keep(storage, fresh); return { ...fresh, stale: false }; }
   // Open-Meteo failed. Backup: MET Norway refreshes the hours ahead inside the
   // last good Open-Meteo forecast (it has no past weather of its own).
   const base = kept?.base ?? kept;
   if (covers(base) && now() - Date.parse(base.asOf) < BACKUP_BASE_H * 3600000) {
     const backup = await metnoSnapshot(base, need, fetcher, now, timezone);
-    if (backup) { await writeStore(storage, backup); return { ...backup, stale: false }; }
+    if (backup) { await keep(storage, backup); return { ...backup, stale: false }; }
   }
   // Refresh failed: the last good snapshot, if it covers these places and is from the last 12 hours.
   if (covers(kept) && now() - Date.parse(kept.asOf) < 12 * 3600000) return { ...kept, stale: true };

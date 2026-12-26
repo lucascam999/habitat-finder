@@ -25,6 +25,7 @@ function run(mode, fn) {
 }
 
 export const forecastStore = {
+  later: true, // scores don't wait for a forecast to be kept
   async getItem(key) {
     // Older versions kept it in localStorage: clear that copy to free the space.
     try { globalThis.localStorage?.removeItem(key); } catch { /* private mode */ }

@@ -52,7 +52,6 @@ function hourLabel(date, hour) {
 
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const max = (xs) => (xs.length ? Math.max(...xs) : null);
-const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const round1 = (x) => (x === null ? null : Math.round(x * 10) / 10);
 
 function hhmmToMin(s) {
@@ -137,6 +136,16 @@ export function roughLines(spots, gustLimit = null) {
   return lines;
 }
 
+// A day is tried hour by hour for its best window, so what those windows share
+// is worked out once per forecast: `make` runs the first time a key is asked for.
+const shared = new WeakMap();
+function once(om, key, make) {
+  if (!shared.has(om)) shared.set(om, new Map());
+  const done = shared.get(om);
+  if (!done.has(key)) done.set(key, make());
+  return done.get(key);
+}
+
 /**
  * Inputs for one night and one search window.
  * @param {object} om      Open-Meteo JSON (hourly times are local, "YYYY-MM-DDTHH:MM").
@@ -168,25 +177,35 @@ export function nightInputs(om, date, window, place) {
   // and including the start label (it holds the hour just before it).
   const startIso = om.hourly.time[hours[0]];
   const s = idx(startIso);
-  const rainBack = (h) => sum(om.hourly.precipitation.slice(Math.max(0, s - h + 1), s + 1).map((v) => v ?? 0));
+  const rainBack = (h) => {
+    let mm = 0;
+    for (let i = Math.max(0, s - h + 1); i <= s; i++) mm += om.hourly.precipitation[i] ?? 0;
+    return mm;
+  };
 
   // 10-day mean of daily minimum temperature, ending on the scored date.
-  const mins = om.daily.temperature_2m_min.slice(Math.max(0, dayIdx - 9), dayIdx + 1).filter((v) => v !== null);
+  const meanMin10 = once(om, `min ${date}`, () => {
+    const mins = om.daily.temperature_2m_min.slice(Math.max(0, dayIdx - 9), dayIdx + 1).filter((v) => v !== null);
+    return mins.length >= 5 ? round1(mean(mins)) : null;
+  });
 
   // Daytime cloud 9am to 5pm for the dusk group.
-  const day = [];
-  for (let h = 9; h <= 17; h++) {
-    const i = idx(`${date}T${String(h).padStart(2, '0')}:00`);
-    if (i >= 0 && om.hourly.cloud_cover[i] !== null) day.push(om.hourly.cloud_cover[i]);
-  }
+  const cloudDay = once(om, `cloud ${date}`, () => {
+    const day = [];
+    for (let h = 9; h <= 17; h++) {
+      const i = idx(`${date}T${String(h).padStart(2, '0')}:00`);
+      if (i >= 0 && om.hourly.cloud_cover[i] !== null) day.push(om.hourly.cloud_cover[i]);
+    }
+    return round1(mean(day));
+  });
 
   // Moonlight averaged over the window, with an offset for the place's zone.
   const offsetSec = om.utc_offset_seconds ?? 0;
-  const moon = hours.map((i) => {
+  const moon = hours.map((i) => once(om, `moon ${i} ${place.lat} ${place.lng}`, () => {
     const local = Date.parse(`${om.hourly.time[i]}:00Z`);
     const utc = new Date(local - offsetSec * 1000 + 30 * 60000);
     return moonlight(utc, place.lat, place.lng, om.hourly.cloud_cover[i]);
-  });
+  }));
 
   return {
     date,
@@ -200,8 +219,8 @@ export function nightInputs(om, date, window, place) {
     thunder: hours.some((i) => stormLevel(om, i) === 2) ? 1 : 0,
     rain24: round1(rainBack(24)),
     rain72: round1(rainBack(72)),
-    meanMin10: mins.length >= 5 ? round1(mean(mins)) : null,
-    cloudDay: round1(mean(day)),
+    meanMin10,
+    cloudDay,
     cloudWindow: round1(mean(pick('cloud_cover'))),
     // Where the middle of the window sits between sunrise (0) and sunset (1).
     dayPart: Math.round((((win.start + win.end) / 2 - light.sunrise) / Math.max(1, light.sunset - light.sunrise)) * 100) / 100,
