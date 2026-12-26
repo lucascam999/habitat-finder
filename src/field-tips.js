@@ -25,10 +25,10 @@ function sourceLine(first, sources) {
 const tipList = (tips) => el('ol', { class: 'ft-tips' }, ...tips.map((t) => el('li', {},
   el('div', {}, el('b', {}, t.title), el('p', {}, t.text), sourceLine(BASIS[t.basis], t.sources)))));
 
-/** The steps for one species, or null when none are written yet. */
+/** The steps for one species, or null when none are written yet. Tips are null for species nobody should go looking for. */
 export function speciesTips(id, records = []) {
   const r = records.find((x) => x.kind === 'species' && x.id === id);
-  return r ? { tips: tipList(r.tips), facts: r.facts?.length ? el('ul', { class: 'ft-facts' }, ...r.facts.map((f) => el('li', {}, `${f.text} `, sourceLine('Source', f.sources)))) : null } : null;
+  return r ? { tips: r.tips.length ? tipList(r.tips) : null, facts: r.facts?.length ? el('ul', { class: 'ft-facts' }, ...r.facts.map((f) => el('li', {}, `${f.text} `, sourceLine('Source', f.sources)))) : null } : null;
 }
 
 /**

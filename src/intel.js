@@ -750,7 +750,7 @@ export function renderIntel(root, data, ctx = {}) {
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
       facts.childElementCount ? facts : null,
-      section('How to find it', methods, tips ? tips.tips : para(p.how?.text)),
+      section('How to find it', methods, tips?.tips || para(p.how?.text)),
       section('Good to know', tips?.facts),
       months,
       section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),

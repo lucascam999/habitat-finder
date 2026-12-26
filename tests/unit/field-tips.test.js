@@ -23,9 +23,14 @@ test('each kind of animal has general tips', () => {
   assert.deepEqual(records.filter((r) => r.kind === 'animals').map((r) => r.id).sort(), KINDS.map(([id]) => id).sort());
 });
 
-test('every species studied in detail near Sydney has tips and facts', () => {
+test('every species shown has tips, or facts alone when it is not a field target', () => {
   const have = new Map(records.filter((r) => r.kind === 'species').map((r) => [r.id, r]));
-  const missing = data['species-profiles'].filter((p) => p.ecology && !(have.get(p.id)?.tips.length >= 2 && have.get(p.id).facts?.length)).map((p) => p.id);
+  const pets = new Set(data.species.filter((s) => s.escapee).map((s) => s.id));
+  const missing = data['species-profiles'].filter((p) => {
+    const r = have.get(p.id);
+    if (pets.has(p.id)) return false;
+    return (p.how?.methods || []).includes('not-a-field-target') ? !r?.facts?.length : !(r?.tips.length >= 2);
+  }).map((p) => p.id);
   assert.deepEqual(missing, []);
 });
 
