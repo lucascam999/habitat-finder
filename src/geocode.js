@@ -3,7 +3,7 @@
 import { kmBetween } from './data.js';
 
 /**
- * Places with that name, the one closest to a spot of ours first: there is a
+ * Places with that name, exact names and then the closest to a spot of ours first: there is a
  * Hornsby in Tennessee and a Richmond in three countries. Australia is asked
  * first, and the rest of the world only if it has none.
  * @param {string} name
@@ -26,7 +26,9 @@ export async function searchPlaces(name, { spots = [], fetcher = fetch } = {}) {
   }));
   if (spots.length) {
     const away = new Map(places.map((p) => [p, Math.min(...spots.map((s) => kmBetween(p, s.location)))]));
-    places.sort((a, b) => away.get(a) - away.get(b));
+    // The name as typed beats a longer one: Hornsby before Hornsby Park.
+    const exact = (p) => (p.name.split(',')[0].toLowerCase() === q.toLowerCase() ? 0 : 1);
+    places.sort((a, b) => exact(a) - exact(b) || away.get(a) - away.get(b));
   }
   // The same name in the same state twice helps nobody: keep the closer one.
   return places.filter((p, i) => places.findIndex((x) => x.name === p.name) === i).slice(0, 6);
