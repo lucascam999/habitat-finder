@@ -1,0 +1,136 @@
+{
+  "id": "banshea-hill-trail-night-cruise",
+  "name": "Banshea Hill trail night cruise, Kanangra-Boyd",
+  "subareaId": "kanangra-banshea-hill",
+  "location": {
+    "lat": -34.019,
+    "lng": 149.934,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Banshea Hill trail at the forest edge",
+    "lat": -34.01772,
+    "lng": 149.91478,
+    "note": "Pull off on the wide bare ground at the junction, clear of both roads."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kanangra-boyd-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Banshea Hill trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dingo-dell-campground/visitor-info",
+      "title": "NPWS: Dingo Dell campground, reached by 4WD from Mount Werong Road along Banshea Road and Banshea Hill trail, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dingo-dell-campground/visitor-info",
+      "title": "NPWS: Dingo Dell campground, reached by 4WD from Mount Werong Road along Banshea Road and Banshea Hill trail, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.019&lng=149.934&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 11.5,
+    "ascentM": 149,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "NPWS says 4WD only",
+    "Slippery clay after rain",
+    "Wombats and kangaroos on the road",
+    "Little or no phone signal, a long way from help"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dingo-dell-campground/visitor-info",
+        "title": "NPWS: Dingo Dell campground, reached by 4WD from Mount Werong Road along Banshea Road and Banshea Hill trail, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.019&lng=149.934&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS gives this trail as the way in to Dingo Dell campground and lists the area as always open. No gate is mapped on this section.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dingo-dell-campground/visitor-info",
+      "title": "NPWS: Dingo Dell campground, reached by 4WD from Mount Werong Road along Banshea Road and Banshea Hill trail, always open",
+      "checked": "2026-12-26"
+    }
+  }
+}
