@@ -168,3 +168,28 @@ test('trail water: water beside the trail, small streams over rivers, gullies af
   assert.equal(at('ridge', 60)('river-dragon'), WATER_FLOOR, 'gullies never count for water species that are not frogs');
   assert.equal(at('old')('pond-frog'), 0.6, 'trail not measured yet: the 100 m share');
 });
+
+test('land shape: each species gains on the land its sources name, never on land it avoids (26 Dec)', async () => {
+  const { landShare, LAND } = await import('../../src/spot-habitat.js');
+  // Made-up walks and species.
+  const checks = [
+    { id: 'ridge-walk', options: [{ id: 'a', trailLand: { ridge: 60, valley: 0, rockFace: 30, sunny: 40, flat: 20, cellM: 5 } }] },
+    { id: 'gully-walk', options: [{ id: 'a', trailLand: { ridge: 0, valley: 70, rockFace: 0, sunny: 0, flat: 30, cellM: 5 } }] },
+    { id: 'plain-walk', options: [{ id: 'a', trailLand: { ridge: 10, valley: 10, rockFace: 0, sunny: 10, flat: 80, cellM: 5 } }] },
+    { id: 'unmeasured', options: [{ id: 'a' }] }
+  ];
+  const profiles = [
+    { id: 'rock-gecko', land: { likes: ['rockFace', 'ridge'], avoids: ['valley'] } },
+    { id: 'stream-frog', land: { likes: ['valley'], avoids: [] } },
+    { id: 'no-land' }
+  ];
+  const at = landShare(checks, [], profiles, (id) => (id === 'stream-frog' ? 'near' : null));
+  assert.equal(at('plain-walk')('rock-gecko'), 1, 'its median walk keeps its chance');
+  assert.ok(at('ridge-walk')('rock-gecko') > 1, 'its own land lifts it');
+  assert.ok(at('ridge-walk')('rock-gecko') <= LAND.cap);
+  assert.ok(at('gully-walk')('rock-gecko') < 1, 'no liked land and mostly avoided: cut');
+  assert.ok(at('gully-walk')('rock-gecko') < at('ridge-walk')('rock-gecko'), 'a dry-ridge species never gains from a gully');
+  assert.equal(at('ridge-walk')('stream-frog'), 1, 'water species score on water, not counted twice');
+  assert.equal(at('ridge-walk')('no-land'), 1, 'no sourced land: unknown, left alone');
+  assert.equal(at('unmeasured')('rock-gecko'), 1, 'walk not measured: unknown, never zero');
+});

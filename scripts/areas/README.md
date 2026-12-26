@@ -77,6 +77,20 @@ reason is a fault in the search, so the place goes on the list as kind `place`.
 named on the NSW government map. Ones OpenStreetMap does not name go through the
 same test, and named reserves with no mapped track are listed as left out.
 
+Last, `terrain.py rank` measures the lie of the land beside every walk and cruise
+with the same script as every spot's check (`scripts/spot-habitat/trailwater.py`,
+NSW 5 m ground model): water right beside the line (small streams count more than
+rivers), unmapped gullies and dips that hold water after rain, rock faces, ridges,
+sunny north slopes and flat ground. Each place gets a fit from 0 to 10 for frogs,
+night snakes, geckos and rock lizards, and day reptiles, lists in `suits` the
+ones it fits well, and goes up the rank by up to 2.5 for its best fit and a little
+for its second. So creek and gully walks rise, and so do rock and ridge walks: no
+one kind of walk takes over. Where the ground model was read coarse (10 or 20 m)
+the place says so in `check`. The weights are judgement calls, in `terrain.py`.
+`terrain.py compare` does the same for the legs one spot could take, to pick the
+route that follows the creek, gully, rock or ridge best. Needs pysheds and
+HABITAT_DIR (see `scripts/spot-habitat/water.py`).
+
 Three more scripts, run by hand on the finished list. None of them changes which
 places are found or how they rank.
 

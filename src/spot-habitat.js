@@ -129,6 +129,64 @@ export function habitatShare(checks = [], routes = [], profiles = [], water = ()
   };
 }
 
+/**
+ * The shape of the land beside the trail that a species' own sources tie it
+ * to (profile land.likes and land.avoids: ridge, valley, rockFace, sunny,
+ * flat; research thread, 26 Dec). Shares come from trailLand, measured from
+ * the NSW 5 m ground model by scripts/spot-habitat/landform.py. A walk with
+ * none of the liked land beside it keeps LAND.floor of its search time, rising
+ * to full once LAND.full of the walk is beside it; avoided land cuts up to
+ * LAND.avoid. That is then set against the species' median walk, so a walk
+ * with more of its land than usual lifts (up to LAND.cap) and one with less
+ * cuts. Species that follow water already score on the water beside the
+ * trail, so their likes are not counted twice; their avoids still are.
+ * Species with no land field, and walks never measured, stay at 1 (unknown,
+ * never zero). All three numbers are judgement calls: the held-out check
+ * (docs/research/spot-habitat.md) found records sit only somewhat more on
+ * liked land (weighted AUC 0.6), so the effect is kept gentle.
+ */
+export const LAND = { floor: 0.6, full: 0.4, avoid: 0.4, cap: 1.5 };
+
+/** @returns {(spotId: string) => (speciesId: string) => number} */
+export function landShare(checks = [], routes = [], profiles = [], water = () => null) {
+  const land = new Map(profiles.filter((p) => p.land && (p.land.likes?.length || p.land.avoids?.length)).map((p) => [p.id, p.land]));
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const at = new Map();
+  for (const c of checks) {
+    const o = c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0];
+    if (o?.trailLand) at.set(c.id, o.trailLand);
+  }
+  const raw = (t, l, id) => {
+    let f = 1;
+    if (l.likes?.length && !water(id)) {
+      const liked = Math.max(...l.likes.map((k) => t[k] ?? 0)) / 100;
+      f *= LAND.floor + (1 - LAND.floor) * Math.min(1, liked / LAND.full);
+    }
+    if (l.avoids?.length) f *= 1 - LAND.avoid * (Math.max(...l.avoids.map((k) => t[k] ?? 0)) / 100);
+    return f;
+  };
+  // A typical walk keeps its chance: each species is scored against its median
+  // walk, so better land lifts and poorer land cuts, and the chance shown stays
+  // a real chance rather than drifting down everywhere (most walks have little
+  // rock face, for example).
+  const typical = new Map();
+  const median = (id, l) => {
+    if (!typical.has(id)) {
+      const v = [...at.values()].map((t) => raw(t, l, id)).sort((a, b) => a - b);
+      typical.set(id, v.length ? v[Math.floor(v.length / 2)] : 1);
+    }
+    return typical.get(id);
+  };
+  return (spotId) => {
+    const t = at.get(spotId);
+    return (id) => {
+      const l = t && land.get(id);
+      if (!l) return 1;
+      return Math.min(raw(t, l, id) / median(id, l), LAND.cap);
+    };
+  };
+}
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...
