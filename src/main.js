@@ -2148,6 +2148,7 @@ async function start() {
         drawSummary(f);
         drawTonight();
         // A spot opened from a link before scoring finished gets its score now.
+        if (ranking === 'tonight') intelApi?.weatherIn();
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();

@@ -728,7 +728,12 @@ export function renderIntel(root, data, ctx = {}) {
     const look = (p.identification?.lookAlikes || []).length
       ? el('ul', { class: 'in-look' }, ...p.identification.lookAlikes.map((l) => el('li', {}, el('b', {}, l.name), ` ${l.howToTell}`)))
       : null;
-    const tips = speciesTips(id, data['field-tips']);
+    const byDay = sp.group === 'dusk';
+    const weather = ctx.getTonight?.(sp.group) ?? null;
+    state.sawWeather = Boolean(weather);
+    const tips = speciesTips(id, data['field-tips'], { weather, day: byDay, place: ctx.getStart?.()?.label });
+    // Some day-group lizards are also out around dark.
+    const whenNow = sp.activity === 'nocturnal' ? 'tonight' : sp.activity === 'diurnal' ? 'today' : 'today or tonight';
     const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
@@ -744,7 +749,10 @@ export function renderIntel(root, data, ctx = {}) {
     // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
     const panes = [
       ['find', 'Find it', [
-        section('How to find it', methods, tips?.tips || para(p.how?.text)),
+        ...(tips?.look ? [
+          section(`Where to look ${whenNow}`, tips.weather && el('p', { class: 'meta' }, tips.weather), tips.look),
+          section('How to find it', methods, tips.spot)
+        ] : [section('How to find it', methods, para(p.how?.text))]),
         section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
         section('Spots where it is a target', spotList),
         ...fromWalks(sp, p)]],
@@ -766,6 +774,7 @@ export function renderIntel(root, data, ctx = {}) {
         months,
         section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
         modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
+        section('Planning a trip', tips?.plan),
         section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null)]]
     ].map(([key, label, body]) => [key, label, body.filter(Boolean)]).filter(([, , body]) => body.length);
     const bar = el('div', { class: 'seg in-tabs', role: 'group', 'aria-label': `About ${sp.commonName}` });
@@ -917,6 +926,14 @@ export function renderIntel(root, data, ctx = {}) {
     isOpen: () => !!state.open,
     place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters] }),
     refresh: () => draw(),
+    // The forecast can land after a species page is open: redraw once, where they were reading.
+    weatherIn: () => {
+      if (!state.open || state.sawWeather || !ctx.getTonight?.(byId.get(state.open)?.group)) return;
+      const sheet = root.closest('.sheet');
+      const at = sheet?.scrollTop || 0;
+      draw();
+      if (sheet) sheet.scrollTop = at;
+    },
     // A new username: fetch that person's iNat list now, then redraw.
     userChanged: () => { draw(); return syncInat(true); },
     getLife: () => life,

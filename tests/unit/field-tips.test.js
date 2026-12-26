@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson, loadFiles, loadSchemas } from './helpers.js';
 import { checkAll } from '../../src/data.js';
-import { KINDS, TICKS_KEY, readTicks } from '../../src/field-tips.js';
+import { KINDS, TICKS_KEY, conditionsNow, readTicks, sortTips, weatherLine } from '../../src/field-tips.js';
 
 const { records } = readJson('data/field-tips.json');
 const { data, issues } = checkAll(loadFiles('data'), loadSchemas());
@@ -25,6 +25,34 @@ test('each kind of animal has general tips', () => {
 
 test('general tips say when they apply, so the checklist can group them; species tips do not', () => {
   for (const r of records) for (const t of r.tips) assert.equal(Boolean(t.when), r.kind === 'animals', `${r.id}: ${t.title}`);
+});
+
+test('species tips say what they are about, and each species has somewhere to look in any weather', () => {
+  for (const r of records) {
+    for (const t of r.tips) {
+      assert.equal(Boolean(t.about), r.kind === 'species', `${r.id}: ${t.title}`);
+      assert.ok(!t.if || t.about === 'look', `${r.id}: ${t.title}`);
+    }
+    if (r.kind !== 'species' || !r.tips.length) continue;
+    const look = r.tips.filter((t) => t.about === 'look');
+    assert.ok(look.length >= 2 && look.some((t) => !t.if), `${r.id}: needs 2 look tips, one for any weather`);
+  }
+});
+
+test('where to look follows the weather, and nothing is lost', () => {
+  const tips = [{ title: 'any', about: 'look' }, { title: 'rain', about: 'look', if: ['wet'] }, { title: 'heat', about: 'look', if: ['hot'] }, { title: 'months', about: 'plan' }, { title: 'eyes', about: 'spot' }];
+  const names = (w) => Object.values(sortTips(tips, conditionsNow(w))).map((l) => l.map((t) => t.title));
+  assert.deepEqual(names({ rain72: 14, tempWindow: 18, dayMax: 24 }), [['rain', 'any'], ['eyes'], ['months', 'heat']]);
+  assert.deepEqual(names(null), [['any'], ['eyes'], ['months', 'rain', 'heat']]);
+  // Missing weather is unknown, not dry or cool.
+  assert.equal(conditionsNow({ rain72: null, tempWindow: undefined, dayMax: NaN }).size, 0);
+  assert.deepEqual([...conditionsNow({ dayMax: 26, cloudDay: 20, rain72: 5 }, true)], ['warm', 'sunny']);
+});
+
+test('the weather behind the tips is said in one line', () => {
+  assert.equal(weatherLine({ tempWindow: 18.6, rain72: 12.2 }, false, 'Hornsby'), 'Near Hornsby tonight: about 19 °C, 12 mm of rain in the last 3 days.');
+  assert.equal(weatherLine({ dayMax: 27, cloudDay: 10, rain72: 0 }, true, ''), 'Today: up to 27 °C, mostly sunny, no rain in the last 3 days.');
+  assert.equal(weatherLine(null, false, 'Hornsby'), null);
 });
 
 test('ticks last one outing, past midnight included', () => {
