@@ -11,6 +11,7 @@ import { lookalikeCards } from './lookalikes.js';
 import { speciesNear } from './species-range.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
+import { readJoined } from './shared-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { speciesFromWalks } from './walk-species.js';
 import {
@@ -342,6 +343,8 @@ export function renderIntel(root, data, ctx = {}) {
     const ids = new Set(local.map((l) => l.id)); // phone edits replace repo walks
     return [...repoWalksFor(data, ctx.storage || globalThis.localStorage).filter((l) => !ids.has(l.id)), ...local];
   };
+  // The life list also counts walks he joined, since he was there.
+  const lifeLogs = () => [...readLogs(), ...readJoined(ctx.storage || globalThis.localStorage)];
   // His own walks beside the research, worked out on the phone.
   function fromWalks(sp, p) {
     const logs = readLogs();
@@ -363,7 +366,7 @@ export function renderIntel(root, data, ctx = {}) {
   const byTaxon = taxonMap(data.species);
   const store = ctx.storage || globalThis.localStorage;
   const inatRows = () => inatLifeRows(cachedInatLife(store)?.observations, byTaxon);
-  let life = lifeList(readLogs(), inatRows());
+  let life = lifeList(lifeLogs(), inatRows());
   // Refresh from iNaturalist in the background; redraw if anything changed.
   const syncInat = (force = false) => refreshInatLife({ store, force }).then((c) => {
     if (c && JSON.stringify(inatLifeRows(c.observations, byTaxon)) !== JSON.stringify(inatRows.last)) draw();
@@ -769,7 +772,7 @@ export function renderIntel(root, data, ctx = {}) {
   function draw({ focus = false } = {}) {
     targets = getTargets();
     inatRows.last = inatRows();
-    life = lifeList(readLogs(), inatRows.last);
+    life = lifeList(lifeLogs(), inatRows.last);
     if (state.walksFor !== state.open) state.walksFor = null;
     const sheet = root.closest('.sheet');
     if (state.open && byId.has(state.open)) {
@@ -817,7 +820,7 @@ export function renderIntel(root, data, ctx = {}) {
     getLife: () => life,
     // The life list for the Me tab, without Intel's back button. Rows open
     // the species overview here in Intel.
-    lifeNodes: () => { life = lifeList(readLogs(), inatRows()); return lifeView().slice(1); },
+    lifeNodes: () => { life = lifeList(lifeLogs(), inatRows()); return lifeView().slice(1); },
     showLife: () => { state.open = null; state.lifeView = true; draw(); }
   };
 }

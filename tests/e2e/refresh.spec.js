@@ -40,6 +40,8 @@ async function refresh(page) {
   await ready(page);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(document.getElementById('sheet').scrollTop));
+// The app stops correcting within 2 px, so allow a few either way.
+const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scrolled(page)) - top)).toBeLessThanOrEqual(5);
 
 test('refresh: every tab stays put with its scroll, filters and search @site', async ({ page }) => {
   await page.goto('/index.html');
@@ -50,7 +52,7 @@ test('refresh: every tab stays put with its scroll, filters and search @site', a
   await scrollTo(page, 400);
   await refresh(page);
   await view(page, 'tonight');
-  await expect.poll(() => scrolled(page)).toBe(400);
+  await scrolledNear(page, 400);
 
   await tab(page, 'plan').click();
   await page.locator('#tab-plan [data-metric="frogs"]').click();
@@ -97,7 +99,7 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
   await refresh(page);
   await view(page, 'spot');
   await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', spot);
-  await expect.poll(() => scrolled(page)).toBe(300);
+  await scrolledNear(page, 300);
   await page.locator('#tab-spot .sd-back').first().click();
   await view(page, 'tonight');
 });
