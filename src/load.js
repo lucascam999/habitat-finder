@@ -19,17 +19,18 @@ export function dataDir(search = location.search) {
 
 export async function loadAll(dir = dataDir()) {
   const issues = [];
-  const common = await fetchJson('schemas/common.json');
+  const common = fetchJson('schemas/common.json');
   const schemas = {};
   const files = {};
   await Promise.all(DATASETS.map(async (name) => {
-    schemas[name] = buildSchema(await fetchJson(`schemas/${name}.schema.json`), common);
-    try {
-      files[name] = await fetchJson(`${dir}/${name}.json`);
-    } catch (err) {
-      files[name] = null;
-      issues.push({ dataset: name, path: '$', message: `could not load: ${err.message}` });
-    }
+    // Rules and data side by side: waiting for one before asking for the next costs a phone a second.
+    await Promise.all([
+      Promise.all([fetchJson(`schemas/${name}.schema.json`), common]).then(([own, shared]) => { schemas[name] = buildSchema(own, shared); }),
+      fetchJson(`${dir}/${name}.json`).then((file) => { files[name] = file; }, (err) => {
+        files[name] = null;
+        issues.push({ dataset: name, path: '$', message: `could not load: ${err.message}` });
+      })
+    ]);
   }));
   const result = checkAll(files, schemas);
   // A file that failed to load is already reported above, so skip the

@@ -111,6 +111,52 @@ function check(value, schema, root, path, errors) {
   }
 }
 
+// Nearly every record is good, so a yes or no comes first, from tests built once
+// per schema; check() above then says what is wrong and where. The two must
+// agree (tests/unit/validate.test.js runs both on the same good and bad values).
+const built = new WeakMap(); // root -> schema -> its test (a shared $def can mean another thing in another file)
+function testOf(schema, root) {
+  if (!built.has(root)) built.set(root, new WeakMap());
+  const tests = built.get(root);
+  if (!tests.has(schema)) tests.set(schema, build(schema, root));
+  return tests.get(schema);
+}
+function build(schema, root) {
+  for (const key of Object.keys(schema)) if (!SUPPORTED.has(key)) return () => false; // check() names it
+  if (schema.$ref) {
+    let to = null; // looked up on first use, so a schema may refer to itself
+    return (v) => (to ??= testOf(resolveRef(schema.$ref, root), root))(v);
+  }
+  const types = schema.type === undefined ? null : [].concat(schema.type);
+  const allowed = schema.enum ? new Set(schema.enum) : null;
+  const pattern = schema.pattern ? new RegExp(schema.pattern) : null;
+  const format = schema.format ? FORMATS[schema.format] ?? (() => false) : null;
+  const props = Object.entries(schema.properties || {}).map(([key, sub]) => [key, testOf(sub, root)]);
+  const known = new Set(Object.keys(schema.properties || {}));
+  const required = schema.required || [];
+  const closed = schema.additionalProperties === false;
+  const oddExtra = !closed && schema.additionalProperties !== undefined && schema.additionalProperties !== true;
+  const each = schema.items ? testOf(schema.items, root) : null;
+  return (v) => {
+    if (types && !types.some((t) => typeMatches(v, t))) return false;
+    if (schema.const !== undefined && v !== schema.const) return false;
+    if (allowed && !allowed.has(v)) return false;
+    if (typeof v === 'string') return !(v.length < schema.minLength) && !(pattern && !pattern.test(v)) && !(format && !format(v));
+    if (typeof v === 'number') return !(v < schema.minimum) && !(v > schema.maximum);
+    if (Array.isArray(v)) return !(v.length < schema.minItems) && !(v.length > schema.maxItems) && (!each || v.every(each));
+    if (v === null || typeof v !== 'object') return true;
+    if (oddExtra) return false;
+    return required.every((key) => key in v) && props.every(([key, ok]) => !(key in v) || ok(v[key])) && (!closed || Object.keys(v).every((key) => known.has(key)));
+  };
+}
+
+/** The long way, for every value: every problem with where it is. */
+export function problems(value, schema, root = schema, path = '$') {
+  const errors = [];
+  check(value, schema, root, path, errors);
+  return errors;
+}
+
 /**
  * Validate a value against a schema.
  * @param {unknown} value
@@ -120,7 +166,5 @@ function check(value, schema, root, path, errors) {
  * @returns {{path: string, message: string}[]} An empty array when valid.
  */
 export function validate(value, schema, root = schema, path = '$') {
-  const errors = [];
-  check(value, schema, root, path, errors);
-  return errors;
+  return testOf(schema, root)(value) ? [] : problems(value, schema, root, path);
 }
