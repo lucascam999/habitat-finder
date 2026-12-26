@@ -1,0 +1,30 @@
+{
+  "id": "royal-np",
+  "name": "Royal National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Royal National Park",
+  "closure": "whole-park",
+  "hours": {
+    "daylightSaving": {
+      "open": "07:00",
+      "close": "20:30"
+    },
+    "standard": {
+      "open": "07:00",
+      "close": "20:30"
+    }
+  },
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "No after-dark walk-ins. Cruise public through roads only and stop only where legal parking exists."
+  },
+  "notes": "NPWS gives one set of hours (7am to 8:30pm) with no seasonal split. Through roads staying open for cruising is Lucas's rule; the NPWS page does not address it, so confirm per road before listing a cruise.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+      "title": "NPWS: Royal National Park visitor info",
+      "checked": "2026-12-19"
+    }
+  ]
+}

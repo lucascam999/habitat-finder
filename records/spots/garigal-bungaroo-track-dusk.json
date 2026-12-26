@@ -1,0 +1,184 @@
+{
+  "id": "garigal-bungaroo-track-dusk",
+  "name": "Pipeline and Bungaroo tracks to Stepping Stones (Garigal)",
+  "subareaId": "garigal-upper-middle-harbour",
+  "location": {
+    "lat": -33.7445,
+    "lng": 151.183,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hunter Ave, St Ives (street parking at the trackhead)",
+    "lat": -33.7431,
+    "lng": 151.1761,
+    "note": "On-street parking on Hunter Ave, outside the park (NPWS)."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek"
+  ],
+  "accessId": "garigal-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Pipeline and Bungaroo tracks",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pipeline-and-bungaroo-tracks-to-stepping-stones-crossing/visitor-info",
+      "title": "NPWS: Pipeline and Bungaroo tracks to Stepping Stones Crossing (Hunter Ave trackhead, St Ives; 3.6 km return, grade 4, rough track, short steep hills, many steps)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7445&lng=151.183&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 79,
+    "last90Days": 9,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Middle Harbour Creek at the Stepping Stones",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ],
+      "tidal": true
+    },
+    {
+      "name": "Sheltered forest slopes on the Bungaroo Track",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.6,
+    "ascentM": null,
+    "surface": "Rough track with many obstacles, short steep hills and many steps (NPWS: 3.6 km return, grade 4)"
+  },
+  "howTo": [
+    "Park on Hunter Ave and take the Pipeline Track, then the Bungaroo Track down to the Stepping Stones on Middle Harbour Creek, back the same way. Allow 1 to 1.5 hours by day (NPWS), more at herping pace. Garigal National Park closes at 8pm in daylight saving (6pm otherwise) and NPWS treats entering after close as an offence: the app shows a closing-time warning.",
+    "Torch the forest slopes and rock faces for Broad-tailed Geckos, Brown Tree Snakes and Diamond Pythons; listen for frogs at the creek.",
+    "Do not cross the Stepping Stones if they are under water (NPWS).",
+    "Threatened frogs are at reserve level only. Look, never touch or lift."
+  ],
+  "hazards": [
+    "Park closes at 8pm in daylight saving, 6pm otherwise (NPWS)",
+    "Rough grade 4 track with many steps: slow going in fading light",
+    "Middle Harbour Creek can be unsafe to cross after heavy rain (NPWS)",
+    "Limited mobile reception (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pipeline-and-bungaroo-tracks-to-stepping-stones-crossing/visitor-info",
+        "title": "NPWS: Pipeline and Bungaroo tracks to Stepping Stones Crossing (Hunter Ave trackhead, St Ives; 3.6 km return, grade 4, rough track, short steep hills, many steps)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+        "title": "NPWS: Garigal National Park is open 6am to 6pm, 8pm in daylight saving",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7445&lng=151.183&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

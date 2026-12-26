@@ -1,0 +1,119 @@
+{
+  "id": "mount-bouddi-track",
+  "name": "Mount Bouddi walking track to Little Beach",
+  "subareaId": "bouddi-peninsula",
+  "location": {
+    "lat": -33.521,
+    "lng": 151.401,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Bouddi (Dingeldei) picnic area car park",
+    "lat": -33.5164,
+    "lng": 151.4033,
+    "note": "NPWS picnic area car park, $8 vehicle entry. No gate listed."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "bouddi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Bouddi walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-bouddi-walking-track/visitor-info",
+      "title": "NPWS: Mount Bouddi walking track (from the Mount Bouddi (Dingeldei) picnic area car park; 2.4 km return, grade 3, many steps)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Bouddi National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.401&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 16,
+    "last90Days": 0,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Rainforest gully down to Little Beach",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 2.4,
+    "ascentM": null,
+    "surface": "Formed track with some obstacles, short steep hills, many steps (NPWS: 2.4 km return, grade 3)"
+  },
+  "howTo": [
+    "Walk down from the picnic area through the gully to the junction with the Bouddi Coastal Walk and back up. Turn around at the junction at night: the coastal track runs along unfenced sea cliffs.",
+    "Few records because few people search here at night, not because it is empty: the gully habitat matches the Maitland Bay side. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+  ],
+  "hazards": [
+    "Many steps, steep climb back",
+    "Limited mobile reception (NPWS)",
+    "Unfenced sea cliffs just past the bottom junction: turn back there"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-bouddi-walking-track/visitor-info",
+        "title": "NPWS: Mount Bouddi walking track (from the Mount Bouddi (Dingeldei) picnic area car park; 2.4 km return, grade 3, many steps)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+        "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Bouddi National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.401&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

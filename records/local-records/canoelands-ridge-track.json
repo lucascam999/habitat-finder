@@ -1,0 +1,44 @@
+{
+  "id": "canoelands-ridge-track",
+  "asOf": "2026-12-26",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "heath-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "tylers-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.488&lng=151.1&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

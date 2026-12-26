@@ -1,0 +1,185 @@
+{
+  "id": "bundeena-drive-night-cruise",
+  "name": "Bundeena Drive night cruise, Royal National Park",
+  "subareaId": "royal-np-coast",
+  "location": {
+    "lat": -34.095,
+    "lng": 151.13,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bundeena Drive, near the edge of Bundeena village",
+    "lat": -34.0858,
+    "lng": 151.1429,
+    "note": "Street parking in Bundeena village. Start and finish the drive here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "royal-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Bundeena Drive",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+      "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+      "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.095&lng=151.13&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 80,
+    "last90Days": 6,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Coastal heath and rock",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 15.0,
+    "ascentM": 174,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly west from the edge of Bundeena and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day, when the road holds its heat.",
+    "Stop only where you can pull fully off the road, and stay on the road: the park closes at 8:30pm.",
+    "Let residents and faster cars pass."
+  ],
+  "hazards": [
+    "Village traffic runs all night: pull right off before you stop",
+    "Deer and wallabies on the road at night",
+    "Fog and strong wind on the heath"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+        "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk/visitor-info",
+        "title": "NPWS: Bundeena Drive to Marley walk, road directions and roadside car park",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+        "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.095&lng=151.13&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "The only road to the villages of Bundeena and Maianbar. The park's plan of management says the public roads give access to both suburbs, and no gate is mapped on it. The park itself closes at 8:30pm, so stay on the road.",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+      "title": "NPWS: Royal and Heathcote plan of management, public roads give access to Bundeena and Maianbar",
+      "checked": "2026-12-26"
+    }
+  }
+}

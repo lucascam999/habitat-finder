@@ -1,0 +1,68 @@
+{
+ "spotId": "long-trail-duffys-forest",
+ "options": [
+  {
+   "id": "ridge",
+   "label": "Ridge, first 3 km",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Perimeter Trail from Cullamine Rd to the Long Trail, then north along the ridge and back.",
+   "waypoints": [
+    [
+     151.1897,
+     -33.66312
+    ],
+    [
+     151.19307,
+     -33.6597
+    ],
+    [
+     151.18723,
+     -33.65491
+    ],
+    [
+     151.18273,
+     -33.64838
+    ]
+   ],
+   "cutAtM": 3000,
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Turn back",
+     "habitat": "heath-rock",
+     "text": "Turn back here, or go on to Peach Trees lookout."
+    }
+   ]
+  },
+  {
+   "id": "peach",
+   "label": "To Peach Trees",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "The whole Long Trail to Peach Trees lookout over Cowan Creek and back.",
+   "waypoints": [
+    [
+     151.1897,
+     -33.66312
+    ],
+    [
+     151.19307,
+     -33.6597
+    ],
+    [
+     151.18723,
+     -33.65491
+    ],
+    [
+     151.18273,
+     -33.64838
+    ],
+    [
+     151.17804,
+     -33.6307
+    ]
+   ]
+  }
+ ]
+}

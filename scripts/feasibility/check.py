@@ -22,7 +22,7 @@ so a new or edited spot cannot go live unchecked. "reviewed" entries (a reason
 for a measured problem that a source or an aerial photo has settled) are kept
 until the route or parking changes, then dropped so someone looks again.
 """
-import hashlib, json, math, os, sys
+import hashlib, json, math, os, subprocess, sys
 from datetime import date
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
 from shapely import wkb, transform
@@ -32,6 +32,8 @@ from shapely.strtree import STRtree
 RELEASE = '2026-12-16.0'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = os.path.join(ROOT, 'data', 'feasibility.json')
 KX, KY = 111320 * math.cos(math.radians(-33.65)), 110574
 STEP = 10
@@ -173,6 +175,7 @@ def main(ids):
     with open(OUT, 'w') as f:
         f.write('{"schemaVersion":1,"source":"OpenStreetMap contributors, ODbL, via Overture Maps %s","checks":[\n' % RELEASE)
         f.write(',\n'.join(json.dumps(c, separators=(',', ':')) for c in checks) + '\n]}\n')
+    subprocess.run(SYNC, check=True)  # save the records that changed
     print(f'{len(todo)} spots checked. Now run: node --test tests/unit/feasibility.test.js')
 
 if __name__ == '__main__':

@@ -1,0 +1,242 @@
+{
+  "id": "salvation-loop-trail-west-head",
+  "name": "Salvation Loop Trail heath and hanging swamps (West Head)",
+  "subareaId": "west-head-plateau",
+  "location": {
+    "lat": -33.624,
+    "lng": 151.255,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Roadside at the Salvation Loop trackhead, West Head Rd (inside the gate)",
+    "lat": -33.6259,
+    "lng": 151.2606,
+    "insideGate": true,
+    "note": "Inside the West Head gate (NPWS: park near the start on West Head Rd or at Salvation Creek picnic area). Car out through the gate before it locks at 8:30pm in daylight saving, 6pm otherwise."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "walking-track",
+    "name": "Salvation Loop Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/salvation-loop-trail/visitor-info",
+      "title": "NPWS: Salvation Loop Trail (starts on the left of West Head Rd 3.5 km in, just past Salvation Creek picnic area; 4 km loop, grade 3, formed track through hanging swamps and heathland; limited mobile reception)",
+      "checked": "2026-12-23"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.624&lng=151.255&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 105,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone heath and rock outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Hanging swamp and wet heath",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.9,
+    "ascentM": null,
+    "surface": "Formed track and management trail with gentle hills and occasional steps (NPWS: 4 km loop, grade 3)"
+  },
+  "howTo": [
+    "Drive in through the West Head gate in the last hour of light, park near the trackhead or at Salvation Creek picnic area, and walk the loop slowly through the heath.",
+    "The car must be back out through the gate before it locks (8:30pm in daylight saving, 6pm otherwise). After the gate locks you can still reach the heath on foot from the West Head Rd night walk start outside the gate.",
+    "This is sandstone heath with a hanging swamp: scan the trail edges for snakes crossing at dusk, and after rain stop at the swamp and listen for frogs before using a torch. Threatened frogs are listen only, at area level. Look, never touch or lift."
+  ],
+  "hazards": [
+    "West Head gate locks at 8:30pm in daylight saving, 6pm otherwise: being late means being locked in",
+    "Limited mobile reception (NPWS)",
+    "Very hot in summer (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/salvation-loop-trail/visitor-info",
+        "title": "NPWS: Salvation Loop Trail (starts on the left of West Head Rd 3.5 km in, just past Salvation Creek picnic area; 4 km loop, grade 3, formed track through hanging swamps and heathland; limited mobile reception)",
+        "checked": "2026-12-23"
+      },
+      {
+        "url": "https://www.trailhiking.com.au/hikes/salvation-loop-track/",
+        "title": "trailhiking.com.au: Salvation Loop Track (trailhead -33.6266, 151.2580; 4 km circuit on road or management trail past wet heath and a hanging swamp)",
+        "checked": "2026-12-23"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.624&lng=151.255&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

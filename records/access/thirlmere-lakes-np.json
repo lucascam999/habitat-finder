@@ -1,0 +1,35 @@
+{
+  "id": "thirlmere-lakes-np",
+  "name": "Thirlmere Lakes National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Thirlmere Lakes National Park",
+  "closure": "whole-park",
+  "hours": {
+    "daylightSaving": {
+      "open": "05:30",
+      "close": "20:00"
+    },
+    "standard": {
+      "open": "05:30",
+      "close": "18:00"
+    }
+  },
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Park outside the park gates in the evening. The Slades Road and Pumphouse Road entries lead to car parks inside the park."
+  },
+  "notes": "NPWS gives the hours as 5:30am to 8pm in daylight saving and 5:30am to 6pm for the rest of the year. Pumphouse Road has been closed to cars since 3 April 2026.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+      "title": "NPWS: Thirlmere Lakes National Park visitor info (5:30am to 8pm daylight saving, 6pm otherwise)",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/local-alerts",
+      "title": "NPWS alert: Pumphouse Road closed to vehicles from 3 April 2026",
+      "checked": "2026-12-26"
+    }
+  ]
+}

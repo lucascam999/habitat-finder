@@ -1,0 +1,51 @@
+{
+ "spotId": "nepean-river-camden-south",
+ "options": [
+  {
+   "id": "track",
+   "label": "Nepean River Cycleway",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Flat path beside the Nepean River and its wetlands, and back.",
+   "waypoints": [
+    [
+     150.700578,
+     -34.077646
+    ],
+    [
+     150.70109,
+     -34.075554
+    ],
+    [
+     150.699822,
+     -34.07307
+    ],
+    [
+     150.699194,
+     -34.070385
+    ],
+    [
+     150.699136,
+     -34.067462
+    ],
+    [
+     150.699359,
+     -34.064746
+    ],
+    [
+     150.700495,
+     -34.06229
+    ],
+    [
+     150.700916,
+     -34.060755
+    ]
+   ],
+   "return": "same-way",
+   "cutAtM": 2000,
+   "source": "osm",
+   "allowOffBushland": "The path runs through council riverside parks, which the bushland layer leaves out. Camden Council publishes it as the public Nepean River Cycleway."
+  }
+ ],
+ "noBestHabitat": true
+}

@@ -1,0 +1,135 @@
+{
+  "id": "the-sink-abercrombie-river",
+  "name": "The Sink, Abercrombie River",
+  "subareaId": "abercrombie-river",
+  "location": {
+    "lat": -34.095,
+    "lng": 149.655,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "The Sink campground",
+    "lat": -34.09555,
+    "lng": 149.65805,
+    "note": "Parking at the campground by the river. 4WD needed to get there."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "creek",
+    "trail",
+    "listening"
+  ],
+  "accessId": "abercrombie-river-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Retreat Fire Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-sink-campground/visitor-info",
+      "title": "NPWS: The Sink campground visitor info, parking at the camp, 4WD access",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-sink-campground/visitor-info",
+      "title": "NPWS: The Sink campground visitor info, parking at the camp, 4WD access",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.095&lng=149.655&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 2,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "River bank and pools",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Dry forest on the slope",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.1,
+    "ascentM": 150,
+    "surface": "Dirt camp road, then a fire trail"
+  },
+  "howTo": [
+    "Start at the river: turn your light off and listen, then scan the banks and gravel near the camp.",
+    "Follow the camp road, then turn left onto the Retreat Fire Trail.",
+    "Scan the track and fallen timber on the slope.",
+    "It is a long drive, so make it a camping night.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "4WD only, in all weather (NPWS)",
+    "River can rise fast after rain: never cross a flooded creek",
+    "Vehicles use this trail: wear something bright and step off for cars",
+    "Very remote, no phone signal in most places: tell someone your plan"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-sink-campground/visitor-info",
+        "title": "NPWS: The Sink campground visitor info, parking at the camp, 4WD access",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/abercrombie-river-national-park/visitor-info",
+        "title": "NPWS: Abercrombie River National Park visitor info, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.095&lng=149.655&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

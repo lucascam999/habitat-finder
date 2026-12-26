@@ -1,0 +1,138 @@
+{
+  "id": "america-bay-track-dusk",
+  "name": "America Bay track, dusk only (West Head)",
+  "subareaId": "west-head-plateau",
+  "location": {
+    "lat": -33.599,
+    "lng": 151.268,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "America Bay track car park, West Head Rd (inside the gate)",
+    "lat": -33.6009,
+    "lng": 151.2723,
+    "insideGate": true,
+    "note": "Inside the West Head gate. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "walking-track",
+    "name": "America Bay walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track/visitor-info",
+      "title": "NPWS: America Bay walking track (small gravel car park on West Head Rd at the start; 1.8 km return, grade 3; short steep hills, 3 large steps, one rock-hop creek crossing, water over the track after rain)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park, West Head precinct",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.599&lng=151.268&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 45,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Creek crossing and gully above the falls",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.4,
+    "ascentM": null,
+    "surface": "Bush track with short steep hills, 3 large steps and a rock-hop creek crossing (NPWS: 1.8 km return, grade 3)"
+  },
+  "howTo": [
+    "Daylight saving only. Drive in through the West Head gate after about 7:15pm, pay the $12 vehicle entry in the Park'nPay app, and park at the track's own car park.",
+    "Hard rule: be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+    "Walk down to the creek crossing and listen there as the light goes. Threatened frogs here are listen only, at area level.",
+    "Turn back at the creek or the top of the falls. Do not go down to the bay at dusk."
+  ],
+  "hazards": [
+    "Gate locks at 8:30pm: being late means being locked in",
+    "Rock-hop creek crossing and water over the track after rain (NPWS)",
+    "Steep hills and large steps, narrow rocky sections"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track/visitor-info",
+        "title": "NPWS: America Bay walking track (small gravel car park on West Head Rd at the start; 1.8 km return, grade 3; short steep hills, 3 large steps, one rock-hop creek crossing, water over the track after rain)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park, West Head precinct",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.599&lng=151.268&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

@@ -14,8 +14,10 @@ concurrency:
   # Pull requests only: on main each merge would cancel the publish before it.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# The tests run side by side, each part on its own machine. Every test still runs
+# in every run. "test" at the end passes only if all of them did.
 jobs:
-  test:
+  unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,12 +28,47 @@ jobs:
       - run: npm ci
       - name: Unit and data schema tests
         run: npm run test:unit
+
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Install headless Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser tests
-        run: npm run test:e2e
+      - name: Browser tests, part ${{ matrix.part }} of 4
+        run: npm run test:e2e -- --shard=${{ matrix.part }}/4
         env:
           CI: true
+      - name: Keep the browser report if anything failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.part }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium
       - name: Browser tests against the built, cache-stamped site
         run: |
           scripts/build.sh _site "${GITHUB_SHA::8}"
@@ -42,11 +79,19 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-site
           path: |
             playwright-report/
             test-results/
           retention-days: 14
+
+  test:
+    if: always()
+    needs: [unit, browser, site]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.unit.result }} ${{ needs.browser.result }} ${{ needs.site.result }}" = "success success success"
 
   deploy:
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'

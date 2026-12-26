@@ -1,0 +1,168 @@
+{
+  "id": "patonga-drive-night-cruise",
+  "name": "Patonga Drive night cruise (Brisbane Water NP)",
+  "subareaId": "brisbane-water-patonga",
+  "location": {
+    "lat": -33.543,
+    "lng": 151.29,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Patonga wharf or boat ramp parking",
+    "lat": -33.5505,
+    "lng": 151.2725,
+    "note": "Public parking in Patonga village at the road end (NPWS). Turn around here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "brisbane-water-np",
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS says areas of Brisbane Water NP other than the Girrakool and Somersby Falls picnic areas are open at all times and names no gate on this road, a public road to a town. Patonga village is reached only by this road.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+      "title": "NPWS: Brisbane Water NP open at all times except the Girrakool and Somersby Falls picnic areas",
+      "checked": "2026-12-22"
+    }
+  },
+  "route": {
+    "kind": "public-road",
+    "name": "Patonga Dr, Brisbane Water NP",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-brisbane-water-national-park/visitor-info",
+      "title": "NPWS: Great North Walk, Brisbane Water NP (reach Patonga by Patonga Drive from Umina Beach; parking at Patonga wharf or boat ramp)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Brisbane Water National Park (road runs through the park)",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.543&lng=151.29&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 152,
+    "last90Days": 10,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone heath and woodland both sides of the road",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Creek crossings and soaks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 12,
+    "ascentM": null,
+    "surface": "Sealed public road through the park (length from NSW road data, estimate)"
+  },
+  "howTo": [
+    "Drive Patonga Dr from Umina toward Patonga and back slowly, without holding up traffic. Use fitted driving lamps only; no hand-held spotlight while moving. Pull fully off the road before stopping, then search on foot with a headlamp.",
+    "Bandy-bandy, Golden-crowned Snake and Death Adder are all recorded within 2 km: best on warm, still nights after rain. Keep threatened records at park level."
+  ],
+  "hazards": [
+    "Regional road with bends and no wide verge in places: stop only where you can pull fully off",
+    "Wildlife and cyclists on the road at dusk",
+    "Limited mobile reception"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-brisbane-water-national-park/visitor-info",
+        "title": "NPWS: Great North Walk, Brisbane Water NP (reach Patonga by Patonga Drive from Umina Beach; parking at Patonga wharf or boat ramp)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+        "title": "NPWS: Brisbane Water NP open at all times except the Girrakool and Somersby Falls picnic areas",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: road and track network",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Brisbane Water National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.543&lng=151.29&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

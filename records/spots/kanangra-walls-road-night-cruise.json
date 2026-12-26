@@ -1,0 +1,207 @@
+{
+  "id": "kanangra-walls-road-night-cruise",
+  "name": "Kanangra Walls Road night cruise",
+  "subareaId": "kanangra-boyd-plateau",
+  "location": {
+    "lat": -33.98,
+    "lng": 150.07,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Boyd River campground, Kanangra Walls Road",
+    "lat": -33.9718,
+    "lng": 150.0567,
+    "note": "Campground beside the road. Start and finish the drive here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kanangra-boyd-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Kanangra Walls Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+      "title": "NPWS: Kanangra-Boyd National Park visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+      "title": "NPWS: Kanangra-Boyd National Park visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.98&lng=150.07&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 20,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall high-country forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Heath and rock near the walls",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "black-rock-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Swampy flats and creek crossings",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 14.2,
+    "ascentM": 227,
+    "surface": "Unsealed park road"
+  },
+  "howTo": [
+    "Drive slowly from Boyd River campground towards the walls and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still summer night after rain. Stop at the swampy flats, engine off, and listen.",
+    "Stop only where you can pull fully off, then search on foot beside the road.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cliffs at the end of the road: do not walk around the lookouts in the dark",
+    "High country, about 1,000 to 1,200 m: nights are much colder than Sydney, so pick the warmest night you can.",
+    "Wombats and kangaroos on the road",
+    "Remote: fuel up in Oberon and expect no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+        "title": "NPWS: Kanangra-Boyd National Park visitor info, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/kanangraboyd-lookout/visitor-info",
+        "title": "NPWS: Kanangra-Boyd lookout visitor info, reached by Kanangra Walls Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.98&lng=150.07&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS lists the park as always open and names no gate on this road, the only way to the campground and the lookouts. No gate is mapped on it.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+      "title": "NPWS: Kanangra-Boyd National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  }
+}

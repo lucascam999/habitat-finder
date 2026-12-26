@@ -1,0 +1,57 @@
+{
+ "spotId": "refuge-rock-trail-trevors-lane",
+ "options": [
+  {
+   "id": "refuge-trail",
+   "label": "Refuge Rock Trail",
+   "mode": "walk",
+   "pick": "main",
+   "source": "osm",
+   "summary": "Trevors Lane Trail and Refuge Rock Trail along the ridge, turning back before the rock platform.",
+   "waypoints": [
+    [
+     151.05789,
+     -33.70837
+    ],
+    [
+     151.0595,
+     -33.7092
+    ],
+    [
+     151.06218,
+     -33.70712
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Before Refuge Rock",
+     "habitat": "heath-rock",
+     "text": "Turn back here. Do not go out onto the rock platform or down to the arch at night: the cliffs are not all fenced."
+    }
+   ]
+  },
+  {
+   "id": "powerline-trail",
+   "label": "Trevors Lane Trail south",
+   "mode": "walk",
+   "pick": "long",
+   "source": "osm",
+   "summary": "Trevors Lane Trail south under the powerlines, back the same way.",
+   "waypoints": [
+    [
+     151.05789,
+     -33.70837
+    ],
+    [
+     151.0595,
+     -33.7092
+    ],
+    [
+     151.06025,
+     -33.71274
+    ]
+   ]
+  }
+ ]
+}

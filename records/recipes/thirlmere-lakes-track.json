@@ -1,0 +1,88 @@
+{
+ "spotId": "thirlmere-lakes-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Thirlmere Lakes Track",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From the northern gate along the closed part of Dry Lakes Road, then the lakes track past the first two lakes and back.",
+   "waypoints": [
+    [
+     150.543459,
+     -34.208771
+    ],
+    [
+     150.547525,
+     -34.212805
+    ],
+    [
+     150.546662,
+     -34.212799
+    ],
+    [
+     150.545638,
+     -34.21378
+    ],
+    [
+     150.544833,
+     -34.21551
+    ],
+    [
+     150.543766,
+     -34.216375
+    ],
+    [
+     150.543154,
+     -34.217315
+    ],
+    [
+     150.542044,
+     -34.218358
+    ],
+    [
+     150.540692,
+     -34.219728
+    ],
+    [
+     150.540064,
+     -34.220686
+    ],
+    [
+     150.540032,
+     -34.222163
+    ],
+    [
+     150.54052,
+     -34.224434
+    ],
+    [
+     150.540772,
+     -34.225557
+    ],
+    [
+     150.541255,
+     -34.22718
+    ]
+   ],
+   "return": "same-way",
+   "cutAtM": 2300,
+   "source": "osm",
+   "stops": [
+    {
+     "atM": 1150,
+     "title": "First lake (Gandangarra)",
+     "habitat": "wetland-creek",
+     "text": "The track comes beside the first lake here. Torch off, listen for a few minutes for calling frogs, then scan the reeds and the lake edge from the track. The edge is soft: stay off it."
+    },
+    {
+     "atM": 1800,
+     "title": "Second lake (Werri Berri)",
+     "habitat": "wetland-creek",
+     "text": "The longest open water beside the track. Listen first, then scan the reeds, fallen logs and leaf litter along the bank."
+    }
+   ]
+  }
+ ],
+ "noBestHabitat": true
+}

@@ -1,0 +1,216 @@
+{
+  "id": "duckhole-mccarrs-creek",
+  "name": "The Duckhole, lower McCarrs Creek pools",
+  "subareaId": "mccarrs-creek-west-head",
+  "location": {
+    "lat": -33.6638,
+    "lng": 151.2547,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Duckholes picnic area car park",
+    "lat": -33.6636,
+    "lng": 151.2541,
+    "note": "Limited spaces, near the corner of West Head Rd and McCarrs Creek Rd, outside the West Head gate. Never park on the side of McCarrs Creek Rd: it is illegal and the limit is 80 km/h."
+  },
+  "walkInKm": 0.1,
+  "methods": [
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "walking-track",
+    "name": "Short paths from Duckholes picnic area to the creek",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/duckholes-picnic-area",
+      "title": "NPWS: Duckholes picnic area",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6638&lng=151.2547&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1.5 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1.5,
+    "allTime": 192,
+    "last90Days": 11,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "McCarrs Creek pools at the Duckhole",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone platforms and heath beside the creek",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 0.8,
+    "ascentM": null,
+    "surface": "Short informal paths and sandstone platforms beside the creek"
+  },
+  "howTo": [
+    "Park in the Duckholes picnic area car park before the West Head gate. Never walk along McCarrs Creek Rd. West Head Rd can be walked only after the gate locks: see the West Head Rd night walk spot.",
+    "Arrive before dark the first time to learn the way down to the pools. On 10 Dec 2026 a first visit could only reach about 50 m of habitat in the dark.",
+    "Listen first: stand still at the pool edge for a few minutes before using a torch. Threatened frogs here are listen only, at area level.",
+    "Scan the sandstone platforms and their edges slowly by headlamp for Bandy-bandies and geckos on warm, humid nights.",
+    "Stay off wet rock and out of the water, especially after rain."
+  ],
+  "hazards": [
+    "Slippery sandstone and steep drops to the pools",
+    "Swimming not recommended, especially after rain; emergency access is difficult",
+    "Climbing at Lower Gledhills Falls is prohibited",
+    "Limited mobile reception nearby",
+    "Fast traffic on McCarrs Creek Rd and West Head Rd"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/duckholes-picnic-area",
+        "title": "NPWS: Duckholes picnic area",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/upper-gledhills-falls",
+        "title": "NPWS: Upper Gledhills Falls (no safe roadside parking, no approved track)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27DUCKHOLE+PICNIC+AREA%27&outFields=*&outSR=4326&f=json",
+        "title": "NSW Spatial Services POI: Duckhole Picnic Area position",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NSW NPWS Estate layer (Duckhole picnic area is inside Ku-ring-gai Chase NP)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6638&lng=151.2547&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1.5 km of the Duckhole",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

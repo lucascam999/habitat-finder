@@ -5,6 +5,9 @@
 // Run: node scripts/refresh-sightings.mjs [YYYY-MM-DD]
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { sync } from './records/sync.mjs';
+
+sync();
 
 const FILE = new URL('../data/spots.json', import.meta.url);
 const today = process.argv[2] ?? new Date().toISOString().slice(0, 10);
@@ -39,4 +42,5 @@ for (const spot of file.spots) {
   await new Promise((r) => setTimeout(r, 1100)); // stay well under iNaturalist's rate limit
 }
 writeFileSync(FILE, `${JSON.stringify(file, null, 2)}\n`);
+sync(); // save the records that changed
 console.log(`${changed} spot(s) changed`);

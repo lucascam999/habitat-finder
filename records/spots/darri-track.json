@@ -1,0 +1,247 @@
+{
+  "id": "darri-track",
+  "name": "Darri Track, upper Cowan Creek",
+  "subareaId": "cowan-creek-headwaters",
+  "location": {
+    "lat": -33.7193,
+    "lng": 151.1501,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bedford Ave, North Turramurra (street)",
+    "lat": -33.7193,
+    "lng": 151.1501,
+    "note": "Official start. Free street parking per Wild Walks. The end of Toolang Rd, St Ives, is a dead end with no track (checked first-hand, 27 Nov 2026)."
+  },
+  "walkInKm": 0.5,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Darri Track",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Darri-Track",
+      "title": "Ku-ring-gai Council: Darri Track",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Darri-Track",
+      "title": "Ku-ring-gai Council track page; NPWS Estate layer shows the Bedford Ave start is outside the national park",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.71&lng=151.158&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 514,
+    "last90Days": 34,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Cowan Creek pools and crossings",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coachwood gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone walls, steps and she-oak slopes",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3,
+    "ascentM": 146,
+    "surface": "Bush track with rock steps, a metal staircase, boardwalk and small creek crossings"
+  },
+  "howTo": [
+    "Park on Bedford Ave, North Turramurra, and enter at the Darri Track start. Do not use the end of Toolang Rd, St Ives: it is a dead end.",
+    "Walk down about 1.5 km along Cowan Creek and come back the same way. That covers the pools and the coachwood gully without reaching the national park.",
+    "Stop at each pool and crossing for a few minutes of listening. Red-crowned Toadlets call from soaks beside the creek: listen, do not search for the site.",
+    "Scan sandstone walls and step edges by headlamp for Broad-tailed Geckos.",
+    "Walk the gully sections slowly and watch the track edge and leaf litter for small elapids on warm, humid nights."
+  ],
+  "hazards": [
+    "Steep rock steps and a metal staircase, slippery when wet",
+    "Not all cliff edges are fenced",
+    "Small creek crossings rise after heavy rain",
+    "Dogs are not allowed past the national park boundary"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Darri-Track",
+        "title": "Ku-ring-gai Council: Darri Track",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.bushwalk.com/j/1QQPNF",
+        "title": "Wild Walks: Darri Track (start and finish coordinates, 4.3 km, 146 m climb, Class 3)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/darri-track-brochure.pdf",
+        "title": "Ku-ring-gai Council: Darri Track brochure (vegetation, coachwood gullies)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.71&lng=151.158&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2 km of the Darri Track",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

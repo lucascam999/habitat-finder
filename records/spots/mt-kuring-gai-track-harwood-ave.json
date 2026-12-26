@@ -1,0 +1,184 @@
+{
+  "id": "mt-kuring-gai-track-harwood-ave",
+  "name": "Mt Kuring-gai Track, Harwood Ave ridge to Cowan Creek",
+  "subareaId": "bobbin-head-cowan-creek",
+  "location": {
+    "lat": -33.6506,
+    "lng": 151.146,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Harwood Ave, Mount Kuring-gai (street, east end, before the track gate)",
+    "lat": -33.65437,
+    "lng": 151.1407,
+    "note": "Residential street: park legally and quietly. Mount Kuring-gai station is about 500 m west if you come by train."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Ku-ring-gai Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kuringgai-track-to-berowra-station",
+      "title": "NPWS: Mount Ku-ring-gai track (woodland, branches at Cowan Creek; park always open)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the track east of the Harwood Ave gate is in Ku-ring-gai Chase NP",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6506&lng=151.146&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 73,
+    "last90Days": 7,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge, lookouts and rock steps",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Gully descent to Cowan Creek",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5,
+    "ascentM": null,
+    "surface": "Bush track with rock steps and stone stairs; about 2.5 km each way to Cowan Creek (NSW track data), with a 190 m climb back"
+  },
+  "howTo": [
+    "Park on Harwood Ave, Mount Kuring-gai, and walk through the gate at its east end onto the Mount Ku-ring-gai Track. The park is open at night.",
+    "Work the ridge slowly: scan rock faces, step edges and overhangs by headlamp for geckos.",
+    "Turn back at Cowan Creek. The Berowra Track south from the junction to Apple Tree Bay is closed for rockfall risk (NPWS alert to 31 Dec 2026): check the alert before going that way.",
+    "Listen at the gully seeps on the way down rather than searching them."
+  ],
+  "hazards": [
+    "Not all cliffs and lookouts are fenced (Wild Walks)",
+    "Steep rock steps and stairs, slippery when wet",
+    "Rockfall closure on the Berowra Track toward Apple Tree Bay",
+    "1080 fox baiting in Ku-ring-gai Chase NP until 1 Feb 2027 (NPWS): keep dogs out"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kuringgai-track-to-berowra-station",
+        "title": "NPWS: Mount Ku-ring-gai track (woodland, branches at Cowan Creek; park always open)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.bushwalk.com/j/494B5L",
+        "title": "Wild Walks: Darri and Warrimoo Tracks to Mt Kuring-gai (Mt Kuring-gai Track climbs past lookouts to a gate at Harwood Ave; not all cliffs fenced)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/apple-tree-picnic-area/local-alerts",
+        "title": "NPWS alerts: Berowra walking track closed between Apple Tree Bay and the Mount Kuring-gai access track, 1 Jan 2025 to 31 Dec 2026",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the track east of the Harwood Ave gate is in Ku-ring-gai Chase NP",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=17/-33.6544/151.1413",
+        "title": "OpenStreetMap: Mount Ku-ring-gai Track leaves the east end of Harwood Ave through a gate",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6506&lng=151.146&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1 km",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "canoelands-ridge-track",
+  "name": "Canoelands Ridge walking track, first 3 km (Marramarra NP)",
+  "subareaId": "marramarra-canoelands",
+  "location": {
+    "lat": -33.488,
+    "lng": 151.1,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Canoelands Ridge car park, off Canoelands Rd",
+    "lat": -33.491,
+    "lng": 151.1106,
+    "note": "NPWS car park at the trackhead. No gate listed (park always open)."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "marramarra-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Canoelands Ridge walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/canoelands-ridge-walking-track/visitor-info",
+      "title": "NPWS: Canoelands Ridge walking track (car park off Canoelands Rd; 21 km return, grade 4, short steep hills, formed track; remote, limited signage and mobile reception)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Marramarra National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.488&lng=151.1&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 3,
+    "allTime": 11,
+    "last90Days": 1,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge heath and woodland",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully heads off the ridge",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4,
+    "ascentM": null,
+    "surface": "Formed track with short steep hills and occasional steps (NPWS: grade 4 for the full 21 km; this spot is the first 2 km and back)"
+  },
+  "howTo": [
+    "Park at the Canoelands Ridge car park and walk about 2 km out along the ridge, then back the same way. The full track is 21 km: do not attempt it at night.",
+    "Torch rock outcrops and the track edge slowly for snakes and geckos. Evidence here is thin: only about 11 research-grade herp records within 3 km, because very few people search this remote ridge, not because it is empty. The heath and woodland match the Smugglers Ridge spot. Look, never touch or lift."
+  ],
+  "hazards": [
+    "Remote, limited signage and mobile reception (NPWS): carry a map or GPS and tell someone your plans",
+    "Short steep hills and rock steps"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/canoelands-ridge-walking-track/visitor-info",
+        "title": "NPWS: Canoelands Ridge walking track (car park off Canoelands Rd; 21 km return, grade 4, short steep hills, formed track; remote, limited signage and mobile reception)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/marramarra-national-park",
+        "title": "NPWS: Marramarra National Park is always open",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://aussiepythons.com/threads/herping-in-sydney.220701",
+        "title": "Aussie Pythons forum: Herping in Sydney (Marramarra fire trails; long-unburnt areas best)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Marramarra National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.488&lng=151.1&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}
