@@ -318,9 +318,12 @@ test('conditions chart: iNaturalist finds are plotted with the weather at their 
   await expect(past.locator('[data-find-id="1"]')).toContainText('9:30pm');
   await expect(past.locator('[data-find-id="3"]')).toContainText('Position hidden');
   // Never the sighting's own position.
-  const single = asked.filter((u) => !new URL(u).searchParams.get('latitude').includes(','));
+  // The spots' own forecast goes out in batches, and the last batch can hold a single spot.
+  const spots = (await (await page.request.get('/data/spots.json')).json()).spots.map((s) => `${s.location.lat.toFixed(3)},${s.location.lng.toFixed(3)}`);
+  const lat = (u) => new URL(u).searchParams.get('latitude');
+  const single = asked.filter((u) => !lat(u).includes(',') && !spots.includes(`${Number(lat(u)).toFixed(3)},${Number(new URL(u).searchParams.get('longitude')).toFixed(3)}`));
   expect(single.length).toBeGreaterThan(0);
-  for (const u of single) expect(['-33.510', '-33.500']).toContain(new URL(u).searchParams.get('latitude'));
+  for (const u of single) expect(['-33.510', '-33.500']).toContain(lat(u));
   await page.getByRole('button', { name: 'Show my walks and finds' }).click();
   await expect(page.locator('.cc-walk')).toHaveCount(0);
 });
