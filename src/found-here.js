@@ -9,6 +9,7 @@
 // - expected from the habitat with no record yet, labelled an estimate.
 // Records follow people, so a short list is worded as unknown, never as empty.
 import { targetMark } from './marks.js';
+import { levelOf, levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
 
 export const PARK_SPECIES = 'data/park-species.json';
@@ -39,7 +40,7 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
  */
 export function foundHere({ spot, record, speciesById, park = null, suited = null }) {
   const usable = (id) => speciesById.has(id) && !speciesById.get(id).escapee;
-  const of = (id) => { const s = speciesById.get(id); return { id, name: s.commonName, night: s.activity !== 'diurnal', threatened: Boolean(s.threatened) }; };
+  const of = (id) => { const s = speciesById.get(id); return { id, name: s.commonName, night: s.activity !== 'diurnal', threatened: Boolean(s.threatened), level: levelOf(s) }; };
   const byName = (a, b) => a.name.localeCompare(b.name);
   const here = (record?.species ?? []).filter((r) => usable(r.id) && (r.allTime > 0 || r.visits > 0))
     .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0 }));
@@ -133,12 +134,12 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
   const name = (r) => {
     const b = el('button', { type: 'button', class: 'linkish fh-go' }, targetMark(r.id), r.name);
     b.addEventListener('click', () => onOpenSpecies?.(r.id));
-    return b;
+    return r.level ? el('span', { class: 'fh-tagged' }, b, levelTag(r.level)) : b;
   };
   const row = (r) => {
     const b = el('button', { type: 'button', class: 'fh-row', 'data-found-species': r.id },
       picture(r.name, photosOf(r.id)[0]),
-      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name), el('small', {}, closeLine(r, beside))),
+      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), el('small', {}, closeLine(r, beside))),
       el('span', { class: 'fh-n' }, el('b', {}, String(r.records)), el('small', {}, r.records === 1 ? 'record' : 'records')));
     b.addEventListener('click', () => onOpenSpecies?.(r.id));
     return el('li', {}, b);
