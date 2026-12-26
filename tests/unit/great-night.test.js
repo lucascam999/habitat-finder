@@ -5,23 +5,26 @@ import { alertIssue, strictFetcher } from '../../src/great-night.js';
 // Made-up spot.
 const row = { id: 'possum-gully', name: 'Possum Gully Track', km: 4.6, score: 8, snakes: 40, frogs: 90, geckos: 30, dusk: 0, likely: ['Example Frog 70%'], vetoes: [] };
 
-test('no alert when nothing reaches the threshold', () => {
-  assert.equal(alertIssue({ date: '2026-12-22', threshold: 8, great: [] }, { owner: 'someone' }), null);
+const night = { date: '2026-12-22', threshold: 9, rating: 9.2, great: true, best: [row, { ...row, id: 'b', name: 'B' }] };
+
+test('no alert below the bar', () => {
+  assert.equal(alertIssue({ ...night, rating: 8.9, great: false }, { owner: 'someone' }), null);
 });
 
-test('alert names the best spot, notifies the owner and links the app', () => {
-  const issue = alertIssue({ date: '2026-12-22', threshold: 8, great: [row, { ...row, id: 'b', name: 'B' }] }, { owner: 'someone' });
-  assert.equal(issue.title, 'Great night tonight: Possum Gully Track 8.0/10 (Tue 22 Dec)');
+test('alert rates the night, lists the best spots, notifies the owner and links the app', () => {
+  const issue = alertIssue(night, { owner: 'someone' });
+  // The workflow finds repeats by the text before ":" and the date in brackets.
+  assert.equal(issue.title, 'Great night tonight: 9.2/10 (Tue 22 Dec)');
   assert.equal(issue.assignees, undefined);
-  assert.match(issue.body, /^@someone 2 spots score 8\/10 or better/);
+  assert.match(issue.body, /^@someone tonight rates 9\.2\/10/);
   assert.match(issue.body, /#spot=possum-gully\)/);
   assert.match(issue.body, /never a guarantee/);
 });
 
 test('a test alert says it is one', () => {
-  const issue = alertIssue({ date: '2026-12-22', threshold: 4, great: [row] }, { owner: 'someone', test: true });
+  const issue = alertIssue({ ...night, threshold: 4, rating: 4.4 }, { owner: 'someone', test: true });
   assert.match(issue.title, /^Test alert: /);
-  assert.match(issue.body, /not a great night/);
+  assert.match(issue.body, /bar lowered to 4\/10/);
 });
 
 test('strict fetcher retries, then records the failure', async () => {

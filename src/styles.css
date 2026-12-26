@@ -460,6 +460,8 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-day.on { border-color: var(--accent); background: var(--accent-soft); }
 .plan-day.lo .sc { color: var(--muted); }
 .plan-daycard { margin-top: 10px; }
+.plan-rate { margin: 4px 0 8px; font-size: 0.82rem; }
+.plan-rate b { color: var(--go, inherit); }
 .plan-spots .row { cursor: pointer; }
 .plan-out { background: var(--panel); border-radius: 14px; padding: 10px 12px; margin-top: 8px; border-left: 3px solid var(--accent); cursor: pointer; }
 .plan-out.s { border-left-color: var(--coral); }
