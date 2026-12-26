@@ -3,7 +3,7 @@
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
-import { DEFAULT_FILTER, pickSpots, candidates } from './spot-filter.js';
+import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter.js';
 import { TILE_ZOOM, tilesFor } from './tiles.js';
 
 export { tilesFor };
@@ -439,18 +439,17 @@ export function mountMap(el, options = {}) {
     handleText();
     redrawHabitat();
   }
-  const snap = (km) => Math.min(100, Math.max(5, Math.round(km / 5) * 5));
-  handle.on('drag', () => {
-    const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
+  const handleKm = () => snapRadius(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
+  // Show a distance while it is still being dragged, before spots are ranked on it.
+  function previewRadius(km) {
     ring.setRadius(km * 1000);
     if (km !== dragKm) { dragKm = km; redrawHabitat(); }
     const n = handle.getElement()?.querySelector('span');
     if (n) n.textContent = `${km} km`;
-  });
+  }
+  handle.on('drag', () => previewRadius(handleKm()));
   handle.on('dragend', () => {
-    dragKm = null;
-    const km = snap(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
-    setFilter({ radiusKm: km });
+    setFilter({ radiusKm: handleKm() });
   });
 
   // Rank with tonight's scores once every candidate is scored; until then
@@ -536,13 +535,14 @@ export function mountMap(el, options = {}) {
   }
   map.on('moveend zoomend', () => drawExtras());
 
-  function setFilter(patch) {
+  function setFilter(patch, { fit = false } = {}) {
     const before = filter.origin;
+    if (patch.radiusKm) dragKm = null; // the real distance takes over from the preview
     filter = { ...filter, ...patch };
     if (patch.origin) options.scorer?.setPlace?.(filter.origin);
     placeRing();
     drawSpots();
-    if (patch.origin && patch.origin !== before) {
+    if ((patch.origin && patch.origin !== before) || (fit && !siteOn)) {
       map.fitBounds(radiusBounds(filter), FIT);
     }
   }
@@ -685,6 +685,8 @@ export function mountMap(el, options = {}) {
     setBasemap,
     getBasemap: () => el.dataset.basemap,
     setZoneFade,
+    /** Move the ring only, while the distance slider is being dragged. */
+    previewRadius,
     setFilter,
     getFilter: () => filter,
     picked: () => picked,

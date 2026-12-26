@@ -5,7 +5,10 @@ import { DAY_GROUP } from './scoring/day.js';
 
 /** Used only until someone sets a home or picks a place. */
 export const START = { lat: -33.8688, lng: 151.2093, name: 'Sydney' };
-export const RADIUS_STEPS = [10, 30, 50, 100];
+/** Search distance in whole km, any value in this range (Lucas, 26 Dec 2026). */
+export const RADIUS_MIN = 1;
+export const RADIUS_MAX = 100;
+export const snapRadius = (km) => Math.min(RADIUS_MAX, Math.max(RADIUS_MIN, Math.round(km)));
 
 export const DEFAULT_FILTER = Object.freeze({
   mode: 'all', // all | walk | cruise

@@ -382,7 +382,9 @@ body[data-view="spot"] .topbar { display: none; }
 .filter-body .label { margin-top: 8px; }
 .filter-body .tog { background: var(--panel-2); }
 .filter-body .tog button { min-height: 38px; padding: 6px 16px; }
-.filter-body #new-only { min-height: 38px; margin-top: 2px; }
+.only-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+.only-chips .chip { min-height: 40px; padding: 6px 4px; text-align: center; }
+.filter-body > [data-unseen-note]:empty { display: none; }
 .filter-panel .done {
   font: inherit; font-weight: 650; font-size: 0.95rem; width: 100%; min-height: 46px; border: 0; border-radius: 14px;
   background: var(--accent); color: var(--on-accent); margin-top: 4px;
