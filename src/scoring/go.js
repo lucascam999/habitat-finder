@@ -48,18 +48,21 @@ export function goLevel(pct, vetoed = false, unit = 'night') {
 let ctx = { bands: new Map(), profiles: new Map(), speciesById: new Map(), groupSpecies: {} };
 let currentNight = { groups: {}, species: {}, overall: null, day: { pct: null, vetoed: false } };
 
-export function configureGo({ bands = [], profiles = new Map(), species = [] }) {
+export function configureGo({ bands = [], profiles = new Map(), species = [], profilesFor = null }) {
   const groupSpecies = {};
   for (const s of species) if (profiles.has(s.id)) (groupSpecies[s.group] ??= []).push(s.id);
-  ctx = { bands: new Map(bands.map((b) => [b.id, b])), profiles, speciesById: new Map(species.map((s) => [s.id, s])), groupSpecies };
+  ctx = { bands: new Map(bands.map((b) => [b.id, b])), profiles, speciesById: new Map(species.map((s) => [s.id, s])), groupSpecies, profilesFor };
 }
 
+/** Profiles for a score's region (its own rarity and season), else the base ones. */
+const profilesOf = (score) => (score?.region && ctx.profilesFor ? ctx.profilesFor(score.region) : ctx.profiles);
+
 /** Group season: record-share weighted mean of its species (as the fit). */
-function groupSeason(gid, date) {
+function groupSeason(gid, date, profiles = ctx.profiles) {
   let w = 0;
   let sum = 0;
   for (const id of ctx.groupSpecies[gid] ?? []) {
-    const p = ctx.profiles.get(id);
+    const p = profiles.get(id);
     const share = Math.max(p.share ?? 0, 1e-4);
     w += share;
     sum += share * seasonOn(p.season, date);
@@ -75,6 +78,7 @@ function groupSeason(gid, date) {
 export function nightOf(score) {
   const out = { groups: {}, species: {}, overall: null, overallVetoed: false, day: { pct: null, vetoed: false } };
   if (!score?.groups) return out;
+  const profs = profilesOf(score);
   let wSum = 0;
   let pSum = 0;
   let vetoedAll = true;
@@ -85,14 +89,14 @@ export function nightOf(score) {
     if (!cond) continue;
     const vetoed = cond.vetoes.length > 0;
     const band = ctx.bands.get(gid);
-    const x = vetoed ? 0 : cond.activity * cond.detection * groupSeason(gid, score.date);
+    const x = vetoed ? 0 : cond.activity * cond.detection * groupSeason(gid, score.date, profs);
     out.groups[gid] = { pct: band ? percentileIn(band.q, x) : null, vetoed };
     for (const s of g.species) {
       const sb = ctx.bands.get(s.speciesId) ?? band;
       const pct = sb ? percentileIn(sb.q, vetoed ? 0 : s.season * s.weather) : null;
       out.species[s.speciesId] = { pct, vetoed, basis: ctx.bands.get(s.speciesId)?.basis ?? 'group' };
       if (pct === null) continue;
-      const w = Math.max(1e-6, s.bestDay * worthOf(ctx.speciesById.get(s.speciesId), ctx.profiles.get(s.speciesId)));
+      const w = Math.max(1e-6, s.bestDay * worthOf(ctx.speciesById.get(s.speciesId), profs.get(s.speciesId)));
       if (gid === DAY_GROUP) {
         dayW += w;
         dayP += w * (vetoed ? 0 : pct);
