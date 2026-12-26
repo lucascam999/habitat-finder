@@ -68,6 +68,9 @@ spec.loader.exec_module(streams)
 spec = importlib.util.spec_from_file_location('ground', ROOT / 'scripts' / 'spot-habitat' / 'ground.py')
 ground = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ground)
+spec = importlib.util.spec_from_file_location('trailwater', ROOT / 'scripts' / 'spot-habitat' / 'trailwater.py')
+trailwater = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(trailwater)
 spec = importlib.util.spec_from_file_location('water', ROOT / 'scripts' / 'spot-habitat' / 'water.py')
 water = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(water)
@@ -275,6 +278,7 @@ def main(cache, ids):
         rocks = dict(zip(todo, pool.map(lambda i: sandstone(routes[i], cache), todo)))
         grounds = dict(zip(todo, pool.map(lambda i: ground.ground(routes[i], cache), todo)))
         waters = dict(zip(todo, pool.map(lambda i: water.water(routes[i], cache), todo)))
+        trails = dict(zip(todo, pool.map(lambda i: trailwater.trail_water(routes[i], cache), todo)))
     for area, members in groups.items():
         net = creeks(cache, area)
         tree = STRtree([c['g'] for c in net])
@@ -282,6 +286,12 @@ def main(cache, ids):
             rec = {'id': i, 'checked': date.today().isoformat(), 'options': [measure(o, net, tree, rocks[i], fires) for o in routes[i]['options']]}
             for o in rec['options']:
                 o.update(waters[i].get(o['id'], {}))
+                tw = dict(trails[i].get(o['id'], {}))
+                land = tw.pop('land', None)
+                if tw:
+                    o['trailWater'] = tw
+                if land:
+                    o['trailLand'] = land
             if grounds[i]:
                 rec['ground'] = grounds[i]
             was = old.get(i, {})
