@@ -14,7 +14,7 @@
  */
 export const CLEAN_WATER_FROGS = new Set(['red-crowned-toadlet', 'giant-burrowing-frog']);
 
-/** Frogs shown to breed in brackish water (same evidence as model.js). */
+/** Frogs that breed in water a little salty (model.js SALT_TOLERANT): a zone may list them beside a tidal creek. */
 const SALT_OK = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
 
 /** Least share of a walk counted for a water species: soaks, seeps and pools too small for any map (judgement call). */
@@ -24,13 +24,17 @@ export const WATER_FLOOR = 0.25;
  * How close to fresh water each species lives: 'near' (within 100 m), 'wide'
  * (within 300 m) or null when water does not decide where it is. From the
  * profile's needs.water, sourced; frogs without one count as near, since they
- * breed in fresh water, except SALT_OK frogs, which breed in brackish water
- * too (26 Dec, Lucas: frogs = actual water, every species by its own needs).
+ * breed in fresh water (26 Dec, Lucas: frogs = actual water, every species by
+ * its own needs). That includes Common Eastern Froglet and Green and Golden
+ * Bell Frog: they breed in water only a little salty (up to about 5 ppt,
+ * model.js SALT_TOLERANT), while a tidal mangrove creek runs near seawater
+ * (about 35 ppt), so tidal water beside a walk does not count for them either
+ * (27 Dec, after Lucas saw Gibberagong still high for frogs).
  * @returns {(speciesId: string) => 'near'|'wide'|null}
  */
 export function waterNeed(profiles = [], groupOf = () => null) {
   const own = new Map(profiles.filter((p) => p.needs?.water).map((p) => [p.id, p.needs.water]));
-  return (id) => own.get(id) ?? (groupOf(id) === 'frogs' && !SALT_OK.has(id) ? 'near' : null);
+  return (id) => own.get(id) ?? (groupOf(id) === 'frogs' ? 'near' : null);
 }
 
 /** Size weights for water species that are not frogs: they keep their own needs (rivers count in full for Water Dragon and turtles). */

@@ -98,7 +98,7 @@ test('water share: frogs and water species are searched only within reach of fre
   const need = waterNeed(profiles, (id) => group[id]);
   assert.equal(need('pond-frog'), 'near', 'a frog with no water need of its own');
   assert.equal(need('sandy-frog'), 'wide', 'its source says it lives a few hundred metres from water');
-  assert.equal(need('common-eastern-froglet'), null, 'breeds in brackish water too');
+  assert.equal(need('common-eastern-froglet'), 'near', 'breeds only in water a little salty (27 Dec): a tidal creek does not count for it');
   assert.equal(need('ridge-snake'), null, 'no source ties it to water');
   const at = waterShare(checks, routes, need);
   assert.equal(at('creek')('pond-frog'), 0.8, 'the main walk, not the longest');
@@ -108,6 +108,11 @@ test('water share: frogs and water species are searched only within reach of fre
   assert.equal(at('ridge')('ridge-snake'), 1);
   assert.equal(at('old')('pond-frog'), 1, 'never measured: unknown, unchanged');
   assert.equal(at('nowhere')('pond-frog'), 1);
+  // A walk beside a tidal creek only (made up): the tidal water and its flats count for no frog.
+  const tidal = [{ id: 'mangrove', options: [{ id: 'a', trailWater: { near: 5, nearAny: 5, wide: 10, wideAny: 10, nearAll: 95, wideAll: 100, gully: 0 } }] }];
+  const t = waterShare(tidal, [], need, (id) => group[id]);
+  assert.equal(t('mangrove')('common-eastern-froglet'), WATER_FLOOR);
+  assert.equal(t('mangrove')('pond-frog'), WATER_FLOOR);
 });
 
 test('a zone researched as woodland stands where the map now says grassy woodland', () => {
