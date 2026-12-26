@@ -54,6 +54,9 @@ test('refresh: Today, Plan and Me stay put with their scroll and filters @site',
   await view(page, 'map');
   await tab(page, 'tonight').click();
   await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible({ timeout: 15000 });
+  // The day chart fills in after the list and pushes it down. The browser then moves the scroll to
+  // keep the same spots in view, so scroll only once the chart is in.
+  await expect(page.locator('#tab-tonight .bt')).not.toHaveClass(/bt-wait/, { timeout: 15000 });
   await scrollTo(page, 400);
   await refresh(page);
   await view(page, 'tonight');
