@@ -1,0 +1,177 @@
+{
+  "id": "georges-head-track-chowder-bay-dusk",
+  "name": "Georges Head track from Chowder Bay (dusk)",
+  "subareaId": "middle-head-georges-head",
+  "location": {
+    "lat": -33.832,
+    "lng": 151.261,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Chowder Bay Road, Mosman",
+    "lat": -33.8371,
+    "lng": 151.26014,
+    "note": "Street parking on Chowder Bay Road where the walking track starts. Check the signs: some bays are timed."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "sydney-harbour-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Middle and Georges Head Walking Track",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.8320/151.2610",
+      "title": "OpenStreetMap: Middle and Georges Head Walking Track from Chowder Bay Road",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Sydney Harbour National Park along the whole route",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.832&lng=151.261&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1200 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.2,
+    "allTime": 219,
+    "last90Days": 16,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Harbour-side sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Damp gully below the track",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.8,
+    "ascentM": 54,
+    "surface": "Bush track with steps"
+  },
+  "howTo": [
+    "Park on Chowder Bay Road and take the Middle and Georges Head Walking Track north into the bush.",
+    "Walk at dusk, scanning sandstone ledges for geckos and the track edges for skinks and snakes.",
+    "Turn around past Georges Head, before the track reaches the Middle Head buildings, and come back the same way.",
+    "The park closes at sunset: be out by closing time.",
+    "Look only: no rock or log flipping. Middle Head, Gubbuh Gubbuh, is a place of Aboriginal significance: stay on the track."
+  ],
+  "hazards": [
+    "The park closes at sunset: this is a dusk walk, so be out by closing time",
+    "Steps and rocky sections near the harbour edge: stay on the track"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/visitor-info",
+        "title": "NPWS: Sydney Harbour National Park is open sunrise to sunset but may close in poor weather or fire danger; Middle Head - Gubbuh Gubbuh to Georges Head walking track listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Sydney Harbour National Park along the whole route",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8320/151.2610",
+        "title": "OpenStreetMap: Middle and Georges Head Walking Track from Chowder Bay Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.832&lng=151.261&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1200 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
