@@ -28781,6 +28781,791 @@
           }
         ]
       }
+    },
+    {
+      "id": "marley-track-bundeena-dusk",
+      "name": "Marley Track from Bundeena Drive (Royal NP)",
+      "subareaId": "royal-np-bundeena-heath",
+      "location": {
+        "lat": -34.111,
+        "lng": 151.122,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Marley track start on Bundeena Drive",
+        "lat": -34.10296,
+        "lng": 151.11553,
+        "note": "Small roadside parking area at the track start on Bundeena Drive, a public through road to Bundeena. Limited spaces."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "royal-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Marley Track (Bundeena Drive to Deer Pool)",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk",
+          "title": "NPWS: Bundeena Drive to Marley walk, Royal NP, 7.8 km return through ridgetop heath past freshwater pools and creeks to Deer Pool; park open 7am to 8.30pm",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: Royal National Park",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-34.111&lng=151.122&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 79,
+        "last90Days": 8,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Ridgetop sandstone heath and rock",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "broad-headed-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "whites-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-throated-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Freshwater pools and creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "wallum-rocket-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 5.0,
+        "ascentM": 97,
+        "surface": "Sandy heath track and rock"
+      },
+      "howTo": [
+        "Park at the track start on Bundeena Drive and follow the Marley Track south-east through the heath.",
+        "Scan the track and rock edges with a torch for snakes and geckos on warm nights; listen for frogs at the pools and creek.",
+        "Turn around where this map line ends, before Deer Pool and the beach, and come back the same way.",
+        "Royal NP is open 7am to 8.30pm: this is listed as a dusk walk with a closing-time note."
+      ],
+      "hazards": [
+        "Do not climb on the rock ledges around Deer Pool at night: drops into deep water",
+        "Exposed heath: no shade by day, strong wind on the ridge",
+        "Snakes cross the sandy track on warm evenings: watch your feet"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk",
+            "title": "NPWS: Bundeena Drive to Marley walk, Royal NP, 7.8 km return through ridgetop heath past freshwater pools and creeks to Deer Pool; park open 7am to 8.30pm",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: Royal National Park",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-34.111&lng=151.122&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sandy-trail-agnes-banks",
+      "name": "Sandy Trail, Agnes Banks Nature Reserve",
+      "subareaId": "agnes-banks-sand-plain",
+      "location": {
+        "lat": -33.641,
+        "lng": 150.694,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Rickards Road verge at the reserve entrance",
+        "lat": -33.64026,
+        "lng": 150.68713,
+        "note": "NPWS says to park along Rickards Road near the reserve entrance. No car park."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "agnes-banks-nr",
+      "route": {
+        "kind": "fire-trail",
+        "name": "Sandy Trail",
+        "source": {
+          "url": "https://www.openstreetmap.org/#map=16/-33.6410/150.6940",
+          "title": "OpenStreetMap: Sandy Trail from Rickards Road into the reserve",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+          "title": "NPWS Estate layer: the walk stays inside Agnes Banks Nature Reserve",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.641&lng=150.694&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 38,
+        "last90Days": 4,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Banksia sand heath",
+          "habitat": "heath-rock",
+          "targets": [
+            {
+              "speciesId": "ornate-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "smooth-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "yellow-faced-whipsnake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "sand-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Castlereagh woodland",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "easy",
+        "distanceKm": 2.0,
+        "ascentM": 2,
+        "surface": "Soft sand fire trail"
+      },
+      "howTo": [
+        "Park on Rickards Road near the reserve entrance and walk east along Sandy Trail.",
+        "Walk slowly and scan the sand with a torch: burrowing frogs come up after warm rain, and small snakes cross the track on warm, humid nights.",
+        "Turn around where this map line ends, before the trail leaves the reserve, and come back the same way.",
+        "Look only: no rock or log flipping, and leave the sand and leaf litter as you found it."
+      ],
+      "hazards": [
+        "Soft sand: slow going, and hard to run from in an emergency",
+        "Snakes, including venomous species, on the track at night: watch your feet",
+        "Flat and featureless at night: stay on the trail and carry a map"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://nationalparks.nsw.gov.au/things-to-do/guided-tours/agnes-banks-guided-bird-and-nature-walks/visitor-info",
+            "title": "NPWS: Agnes Banks guided walks, reserve open; parking along Rickards Road near the reserve entrance",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/agnes-banks-nature-reserve",
+            "title": "NPWS: Agnes Banks Nature Reserve, status open; no opening hours or gate listed",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+            "title": "NPWS Estate layer: the walk stays inside Agnes Banks Nature Reserve",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=16/-33.6410/150.6940",
+            "title": "OpenStreetMap: Sandy Trail from Rickards Road into the reserve",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.641&lng=150.694&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "birdwood-gully-springwood",
+      "name": "Birdwood Gully, Springwood",
+      "subareaId": "springwood-gullies",
+      "location": {
+        "lat": -33.6948,
+        "lng": 150.5615,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Bednal Road at Lucinda Avenue",
+        "lat": -33.6932,
+        "lng": 150.5581,
+        "note": "Street parking at the corner, no fee or time limit. Quiet houses nearby: keep noise and torches down."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "blue-mountains-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Birdwood Gully track and Round Link",
+        "source": {
+          "url": "https://walkmyworld.com/posts/birdwood-gully",
+          "title": "Walk My World: Birdwood Gully by night, park at Bednal Road and Lucinda Avenue, 2.7 km circuit past caves, creek and a small waterfall",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Blue Mountains City Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://landcare.nsw.gov.au/groups/birdwood-gully-bushcare-group/resources",
+          "title": "Landcare NSW: Birdwood Gully Bushcare group, council bushcare site",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.6948&lng=150.5615&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 342,
+        "last90Days": 48,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Rainforest gully and creek",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "verreauxs-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-stony-creek-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "pink-tongued-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone ridge and overhangs",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "mountain-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "hard",
+        "distanceKm": 3.2,
+        "ascentM": 163,
+        "surface": "Bush track with steps and rock"
+      },
+      "howTo": [
+        "Park at Bednal Road and Lucinda Avenue and take the track steeply down into the gully.",
+        "Follow the creek past the first cave and on to the small waterfall cave, continue along the Round Link to where this map line ends, then come back the same way.",
+        "Listen for frogs along the creek, and scan rock overhangs and the track for geckos and small snakes on warm nights.",
+        "Glow worms live in the caves: keep torches dim and pointed at the ground there.",
+        "Look only: no rock or log flipping."
+      ],
+      "hazards": [
+        "Uneven stairs on the first descent with bits of metal sticking up: go slowly at night",
+        "Slippery rocks at the creek crossing near the waterfall cave",
+        "Steep steps out of the gully on the way back: allow time and rest as needed"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://walkmyworld.com/posts/birdwood-gully",
+            "title": "Walk My World: Birdwood Gully by night, park at Bednal Road and Lucinda Avenue, 2.7 km circuit past caves, creek and a small waterfall",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://landcare.nsw.gov.au/groups/birdwood-gully-bushcare-group/resources",
+            "title": "Landcare NSW: Birdwood Gully Bushcare group, council bushcare site",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+            "title": "NSW Cadastre: reserve lots along the gully, Crown lot 7004//DP94065 at the start",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.6948&lng=150.5615&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "upper-lake-track-lake-parramatta",
+      "name": "Upper Lake Track, Lake Parramatta",
+      "subareaId": "lake-parramatta",
+      "location": {
+        "lat": -33.786,
+        "lng": 151.0125,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Lackey Street at Illawong Drive, North Parramatta",
+        "lat": -33.7935,
+        "lng": 151.0061,
+        "note": "Street parking outside the reserve. The reserve road's car gate locks at 7.30pm in daylight saving (5.30pm otherwise), so never park inside it."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "parramatta-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Upper Lake Track",
+        "source": {
+          "url": "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/bushwalks-of-parramatta/lake-parramatta-walks-and-tracks",
+          "title": "City of Parramatta: Lake Parramatta walks and tracks, Upper Lake Track and 4.2 km Lake Circuit (grade 3); creek crossings impassable after rain",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "City of Parramatta",
+        "publicLand": true,
+        "source": {
+          "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+          "title": "NSW Cadastre: Lake Parramatta Reserve, Crown lot 7023//DP1124101",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.786&lng=151.0125&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 448,
+        "last90Days": 37,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Sandstone ridge and ledges",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-stone-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        },
+        {
+          "name": "Hunts Creek gully and lake edge",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-snake-necked-turtle",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 3.6,
+        "ascentM": 96,
+        "surface": "Bush track with steps and rock"
+      },
+      "howTo": [
+        "Park on Lackey Street, walk up Illawong Drive past the car gate to the dam wall, and take the Upper Lake Track north along the lake.",
+        "Listen for frogs along Hunts Creek and the upper lake, and scan sandstone ledges for geckos on warm nights.",
+        "Turn around where this map line ends and come back the same way.",
+        "The reserve road's car gate locks at 7.30pm in daylight saving and 5.30pm otherwise, which is why you park outside on the street. Look only: no rock or log flipping."
+      ],
+      "hazards": [
+        "Creek crossings can be impassable during and after rain: turn back if water is over the stepping stones",
+        "Steps and rocky sections: slow going at night",
+        "Deep water at the lake edge: stay on the track",
+        "Illawong Drive is the reserve's access road: walk on the edge and watch for cars leaving before the gate locks"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/bushwalks-of-parramatta/lake-parramatta-walks-and-tracks",
+            "title": "City of Parramatta: Lake Parramatta walks and tracks, Upper Lake Track and 4.2 km Lake Circuit (grade 3); creek crossings impassable after rain",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.cityofparramatta.nsw.gov.au/sites/council/files/2021-07/lake%20parramatta%20master%20map.pdf",
+            "title": "City of Parramatta: Lake Parramatta master map, gate locked 17.30 AEST / 19.30 AEDT, entry from Lackey Street and Illawong Drive",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=16/-33.7840/151.0130",
+            "title": "OpenStreetMap: tracks from Tallwood Drive, North Rocks, into the reserve and the Upper Lake Track",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+            "title": "NSW Cadastre: Lake Parramatta Reserve, Crown lot 7023//DP1124101",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.786&lng=151.0125&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
     }
   ]
 }

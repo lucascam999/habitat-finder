@@ -5659,6 +5659,140 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "marley-track-bundeena-dusk",
+   "options": [
+    {
+     "id": "track",
+     "label": "Marley Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Bundeena Drive through the heath towards Deer Pool and back.",
+     "waypoints": [
+      [
+       151.11578,
+       -34.10306
+      ],
+      [
+       151.1171,
+       -34.10792
+      ],
+      [
+       151.12068,
+       -34.11095
+      ],
+      [
+       151.1245,
+       -34.11414
+      ],
+      [
+       151.12885,
+       -34.11938
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "sandy-trail-agnes-banks",
+   "options": [
+    {
+     "id": "track",
+     "label": "Sandy Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Rickards Road east along Sandy Trail through the sand heath and back.",
+     "waypoints": [
+      [
+       150.687126,
+       -33.640264
+      ],
+      [
+       150.689824,
+       -33.64075
+      ],
+      [
+       150.697578,
+       -33.641831
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "birdwood-gully-springwood",
+   "options": [
+    {
+     "id": "track",
+     "label": "Birdwood Gully",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down the gully past the caves and the waterfall, along the Round Link, then back the same way.",
+     "waypoints": [
+      [
+       150.558,
+       -33.69315
+      ],
+      [
+       150.5644,
+       -33.69156
+      ],
+      [
+       150.56291,
+       -33.69771
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The documented start (Walk My World) leaves the Bednal Road and Lucinda Avenue corner on an unparcelled road reserve strip, then enters Crown reserve lot 7004//DP94065. NSW Cadastre checked: no private lot is crossed. The bushland layer leaves out this edge."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "upper-lake-track-lake-parramatta",
+   "options": [
+    {
+     "id": "track",
+     "label": "Upper Lake Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Lackey Street up Illawong Drive to the dam, then north along the Upper Lake Track and back.",
+     "waypoints": [
+      [
+       151.00616,
+       -33.79345
+      ],
+      [
+       151.00735,
+       -33.79131
+      ],
+      [
+       151.00525,
+       -33.79105
+      ],
+      [
+       151.00865,
+       -33.78999
+      ],
+      [
+       151.00995,
+       -33.78645
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "Illawong Drive and the mown visitor area by the dam wall are part of Lake Parramatta Reserve (Crown lots 7022 and 7023//DP1124101 and 7028//DP1124167, NSW Cadastre), not private land. The bushland layer leaves out cleared parts of the reserve."
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},
