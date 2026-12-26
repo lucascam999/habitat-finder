@@ -45,9 +45,13 @@ export function localHour(iso, timezone = 'Australia/Sydney') {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:00`;
 }
 
-/** WMO weather code from a MET Norway symbol: thunder 95, heavy rain 65, rain 61, else keep. */
+/**
+ * WMO weather code from a MET Norway symbol: thunder 95, heavy rain 65, rain 61,
+ * else keep. MET Norway gives no thunder outside the Nordics (0 of 38 places
+ * asked, 26 Dec 2026), so a storm already forecast stays.
+ */
 function code(symbol, prev) {
-  if (!symbol) return prev;
+  if (!symbol || prev >= 95) return prev;
   if (symbol.includes('thunder')) return 95;
   if (symbol.includes('heavyrain')) return 65;
   if (symbol.includes('rain') || symbol.includes('sleet')) return 61;

@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll } from '../../src/data.js';
+import { stormCells } from '../../src/scoring/storms.js';
 import { createScorer } from '../../src/scores.js';
 import { siteGo, goFor, getCurrentNight } from '../../src/scoring/go.js';
 import { batchUrl, gridKey, splitBatch, CHUNK } from '../../src/scoring/forecast.js';
@@ -114,7 +115,8 @@ test('ten loads with slow, out of order requests give identical scores, order an
   const first = await load(1);
   assert.equal(first.scorer.rows.size, data.spots.length, 'every spot scored');
   const keys = new Set(data.spots.map((s) => gridKey(s.location.lat, s.location.lng)));
-  assert.equal(first.calls.filter((u) => u.includes('open-meteo')).length, Math.ceil(keys.size / CHUNK), 'one forecast request per 100 places, never one per spot');
+  assert.equal(first.calls.filter((u) => u.includes('open-meteo') && !u.includes('models=')).length, Math.ceil(keys.size / CHUNK), 'one forecast request per 100 places, never one per spot');
+  assert.equal(first.calls.filter((u) => u.includes('models=')).length, Math.ceil(stormCells(keys).length / CHUNK), 'and one storm check per 100 cells');
   assert.equal(first.calls.filter((u) => u.includes('inaturalist')).length, 0, 'no live record lookups');
   for (let seed = 2; seed <= 10; seed++) {
     const again = await load(seed * 7919);

@@ -54,7 +54,7 @@ function sections({ spotCount, speciesCount }) {
       ['2. Season and weather', 'Temperature, rain, humidity, wind and moon from 8 to 11pm, or the warmth, sun and rain of the best 3 hours by day, set for each kind of animal from published studies and past records.'],
       ['3. Sightings', 'They back up the habitat. Few sightings means unknown, not empty.'],
       ['4. The trip', 'Driving time and how hard the walk is.'],
-      ['Safety', 'Storms, gusts over 40 km/h or very heavy rain set the score to 0.']])]],
+      ['Safety', 'Likely storms (at least 2 of 3 forecasts agree), gusts over 40 km/h or very heavy rain set the score to 0.']])]],
     ['data', 'Where the data comes from', () => [el('ul', { class: 'help-list' },
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),

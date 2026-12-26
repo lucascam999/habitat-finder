@@ -624,7 +624,7 @@ test('a stormy night leaves a good day alone: no red 0%, the reason once, bars m
   await page.getByRole('tab', { name: 'Today' }).click();
   const item = page.locator('#tab-tonight [data-score-id]').first();
   await expect(item.locator('.q-pct')).toContainText('day');
-  await expect(item.locator('[data-other-unsafe]')).toHaveText('After dark: not safe, thunderstorms forecast.');
+  await expect(item.locator('[data-other-unsafe]')).toHaveText('After dark: not safe, storms likely.');
   await expect(item.locator('.q-g')).toHaveCount(1);
   await item.locator('summary').first().click();
   await expect(item.locator('.score-tile')).toHaveCount(1);
@@ -644,6 +644,30 @@ test('a stormy night leaves a good day alone: no red 0%, the reason once, bars m
     return Object.entries(by).filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s]}`);
   });
   expect(colours).toEqual([]);
+});
+
+test('one forecast of three with a storm: said as possible, and the night keeps its score', async ({ page }) => {
+  await atHour(page, 9);
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
+    const { fakeForecastBody } = await import('./fake-forecast.js');
+    const { STORM_MODELS } = await import('../../src/scoring/storms.js');
+    const url = route.request().url();
+    const body = JSON.parse(fakeForecastBody(url));
+    for (const om of [body].flat()) {
+      const storm = om.hourly.time.map((t) => (t.endsWith('T21:00') ? 95 : 1));
+      om.hourly.weather_code = storm;
+      // Only the first model shows it.
+      if (url.includes('models=')) STORM_MODELS.forEach((m, i) => { om.hourly[`weather_code_${m}`] = i ? storm.map(() => 1) : storm; });
+    }
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight .storm-note')).toHaveText('Storm possible near some spots, 8pm to 11pm (1 of 3 forecasts).');
+  await expect(page.locator('#tab-tonight [data-score-id]').first()).toBeVisible();
+  await expect(page.locator('#tab-tonight [data-other-unsafe]')).toHaveCount(0);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
 });
 
 test('audit: a gusty day and night never look like a go, and say why @site', async ({ page }) => {

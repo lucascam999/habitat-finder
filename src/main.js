@@ -224,10 +224,12 @@ function asOfLine() {
 const staleForecast = () => { const st = scorer.status(); return Boolean(st.forecastStale || st.forecastNote); };
 /** Safety first: storms in the forecast and the official warnings stay at the top. */
 function warningsLine() {
-  const storms = scorer.stormHours(undefined, nightOnly() ? 15 : 6);
-  const clock = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const { likely, possible } = scorer.stormHours(undefined, nightOnly() ? 15 : 6);
+  const clock = (h) => `${((h + 11) % 12) + 1}${h % 24 < 12 ? 'am' : 'pm'}`;
+  const span = (hs) => `${clock(hs[0])} to ${clock(hs.at(-1) + 1)}`;
   return el('div', { class: 'meta warnings-line' },
-    storms.length ? el('b', { class: 'storm-note', 'data-storms': storms.join(',') }, ` Thunderstorms forecast near some spots from ${clock(storms[0])} to ${clock(storms.at(-1) + 1)}. `) : '',
+    likely.length ? el('b', { class: 'storm-note', 'data-storms': likely.join(',') }, ` Storms likely near some spots, ${span(likely)}. `)
+      : possible.length ? el('span', { class: 'storm-note', 'data-storms-possible': possible.join(',') }, ` Storm possible near some spots, ${span(possible)} (1 of 3 forecasts). `) : '',
     el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
 /**
