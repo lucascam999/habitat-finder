@@ -338,6 +338,13 @@ test('map: zoomed in, the other spots in view show as plain dots, and go again z
   await expect(dots.first()).toBeVisible();
   await expect(dots.first().locator('.hf-rank')).toHaveText('');
   expect(await page.locator('[data-map-spot]:not([data-extra])').count()).toBe(ranked);
+  // Filters narrow the numbered list, never the dots: a spot that doesn't fit
+  // them still shows, fainter (Lucas, 26 Dec 2026).
+  await page.evaluate(() => window.__hfMap.setFilter({ effort: 'hard' }));
+  await expect(page.locator('[data-map-spot][data-extra][data-fits="false"]').first()).toBeAttached();
+  const faint = await page.locator('[data-map-spot][data-fits="false"]').first().evaluate((n) => Number(getComputedStyle(n).opacity));
+  expect(faint).toBeLessThan(0.6);
+  await page.evaluate(() => window.__hfMap.setFilter({ effort: 'any' }));
   await page.evaluate(() => window.__hfMap.map.setZoom(10, { animate: false }));
   await expect(box).toHaveAttribute('data-extra-count', '0');
   await expect(dots).toHaveCount(0);
