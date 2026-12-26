@@ -94,7 +94,10 @@ export function profilesIn(region, base) {
   for (const s of region.species) {
     const p = base.get(s.id);
     if (!p) continue;
-    out.set(s.id, { ...p, share: s.share, ...(s.season ? { season: s.season } : {}), region: region.id });
+    // A season of its own counts the region's records too, so a mountain
+    // species thin in Sydney's records is not called borrowed there.
+    const own = s.season ? { season: s.season, records: { ...p.records, total: Math.max(p.records?.total ?? 0, s.records) } } : {};
+    out.set(s.id, { ...p, share: s.share, ...own, region: region.id });
   }
   return out;
 }
