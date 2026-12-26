@@ -26,6 +26,7 @@ function sections({ spotCount, speciesCount }) {
       ['Map', 'The best spots near you, numbered. Tap green bush to see the habitat.'],
       ['Today', 'Every spot ranked for today, by day or after dark, and the best hours to be out.'],
       ['Plan', 'How good each of the next 7 days and nights is, for everything or one animal.'],
+      ['Explore', 'Regions worth a trip, with photos, the best months, what lives there and the walks to do.'],
       ['Me', 'Your saved spots, walk log, targets and life list.'],
       ['Intel', `A guide to ${speciesCount} local species, with photos and lookalikes.`]])]],
     ['find', 'How do I...', () => [list([
