@@ -1,0 +1,125 @@
+{
+  "id": "mount-werong-road-night-cruise",
+  "name": "Mount Werong Road night cruise",
+  "subareaId": "mount-werong-colong",
+  "location": {
+    "lat": -34.071,
+    "lng": 149.913,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Werong campground",
+    "lat": -34.0797,
+    "lng": 149.9267,
+    "note": "Campground and picnic area beside Mount Werong Road. Start and finish the drive here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Mount Werong Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.071&lng=149.913&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 3,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "High-country forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Wet forest in the dips",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 15.3,
+    "ascentM": 164,
+    "surface": "Unsealed public road"
+  },
+  "howTo": [
+    "Drive slowly from the campground towards Oberon and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still summer night after rain. Stop in the dips, engine off, and listen.",
+    "Stop only where you can pull fully off, then search on foot beside the road.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cold at night even in summer: about 1,000 m up",
+    "Wombats and kangaroos on the road",
+    "Remote: fuel up in Oberon and expect no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+        "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground/visitor-info",
+        "title": "NPWS: Mount Werong campground visitor info, area always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.071&lng=149.913&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "The public road from Oberon to Mount Werong campground. NPWS lists the area as always open and names no gate on it. No gate is mapped on it.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground/visitor-info",
+      "title": "NPWS: Mount Werong campground visitor info, area always open",
+      "checked": "2026-12-26"
+    }
+  }
+}

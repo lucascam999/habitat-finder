@@ -38,16 +38,16 @@ test('a new record in the joined file is saved to one new file and nothing else 
     const dir = `${root}records/${name}/`;
     const before = Object.fromEntries(readdirSync(dir).map((f) => [f, read(dir + f)]));
     const file = JSON.parse(read(root + set.file));
-    file[set.key].push({ ...file[set.key][0], [set.id || 'id']: 'aa-made-up-spot' });
+    file[set.key].push({ ...file[set.key][0], [set.id || 'id']: 'zz-made-up-spot' });
     writeFileSync(root + set.file, `${JSON.stringify(file)}\n`); // laid out differently on purpose
     sync({ root });
     const after = readdirSync(dir);
-    assert.deepEqual(after.filter((f) => !(f in before)), ['aa-made-up-spot.json'], name);
+    assert.deepEqual(after.filter((f) => !(f in before)), ['zz-made-up-spot.json'], name);
     for (const [f, text] of Object.entries(before)) {
       if (f === '_file.json') continue; // the layout above changed it
       assert.deepEqual(JSON.parse(read(dir + f)), JSON.parse(text), `${name}/${f}`);
     }
-    assert.equal(JSON.parse(read(root + set.file))[set.key].at(-1)[set.id || 'id'], 'aa-made-up-spot', 'newer records follow the older ones');
+    assert.equal(JSON.parse(read(root + set.file))[set.key].at(-1)[set.id || 'id'], 'zz-made-up-spot', 'newer records follow the older ones');
   }
 });
 
