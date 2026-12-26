@@ -18,7 +18,7 @@ import urllib.request
 OUT = pathlib.Path(__file__).resolve().parent / 'recorded.json'
 CELL = 0.2
 # Tenths of a degree, so the edges stay exact.
-BOX = {'south': -348, 'north': -322, 'west': 1490, 'east': 1526}
+BOX = {'south': -358, 'north': -312, 'west': 1480, 'east': 1530}
 MIN_RECORDS = 2
 
 
