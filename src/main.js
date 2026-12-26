@@ -229,6 +229,19 @@ function ratingFor(spots, scoreOf, part, chase = {}) {
   const fits = (s) => (chase.speciesId ? hasTarget(s, chase.speciesId) : matchesTime(s, part)) && !(part === 'night' && s.openHoursOnly);
   return dayRating(spots.filter((s) => !isClosed(s.id) && fits(s)).map((s) => ({ km: kmBetween(origin, s.location), score: scoreOf(s) })).filter((r) => r.score), { part, ...chase });
 }
+/**
+ * The Today icon wears today's rating (Lucas, 26 Dec), so it can be read from
+ * any tab. Only nightVerdict sets it, so it always matches the word on Today.
+ * Plain with no forecast.
+ */
+function markTodayTab(go) {
+  const tab = document.querySelector('.dock [data-tab="tonight"]');
+  if (!tab) return;
+  const rated = Number.isInteger(go?.level);
+  tab.classList.remove('go-0', 'go-1', 'go-2', 'go-3', 'go-4');
+  if (rated) tab.classList.add(`go-${go.level}`);
+  tab.setAttribute('aria-label', rated ? `Today, ${go.word}` : 'Today');
+}
 /** The day and the night by themselves, before any spot: overall and per night group. */
 function nightVerdict(data) {
   const parts = partsNow();
@@ -236,6 +249,7 @@ function nightVerdict(data) {
   const none = { go: { level: 'na', word: 'No forecast', why: 'No forecast yet' } };
   const verdicts = parts.map((p) => rate(p) ?? none);
   const all = betterRating(verdicts.filter((v) => v !== none)) ?? none;
+  markTodayTab(all.go);
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
   const part = (g) => { const v = (rate('night', { group: g }) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, SHORT[g]), el('b', {}, v.word)); };
   const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v); return w.charAt(0).toUpperCase() + w.slice(1); });
@@ -578,6 +592,7 @@ function drawTonight() {
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS today`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
+  if (!scored) markTodayTab(null);
   const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores today: the forecast could not be loaded. Spots below are ranked on habitat only.' : '';
   const rough = roughBox(scoredRows);
   const f = currentFilter;

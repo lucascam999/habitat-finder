@@ -77,6 +77,9 @@ h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 .dock svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dock button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
 .dock button[aria-selected="true"] svg { stroke-width: 2.3; }
+/* The Today icon wears today's rating; the word under it still shows which tab is on. */
+.dock button[class*="go-"] svg { stroke: var(--go-bar); fill: color-mix(in srgb, var(--go-bar) 22%, transparent); stroke-width: 2.6; }
+.dock button[class*="go-"][aria-selected="true"] svg { stroke-width: 3.1; }
 
 /* Tiles. */
 .muted { color: var(--muted); font-size: 0.9rem; }
