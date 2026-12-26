@@ -163,7 +163,7 @@ const SHORT = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Snakes', dusk: 'Day' 
 
 // Day, night or all (Lucas, 26 Dec 2026). Day and night are separate outings
 // with their own animals and scores; All shows the better one and says which.
-// Once the sun is down, All is the night.
+// Once a day outing no longer fits before sunset, All is the night.
 const partsNow = () => (scorer ? scorer.partsNow(currentFilter.time) : partsOf(currentFilter.time));
 const nightOnly = (f = currentFilter) => (scorer ? scorer.partsNow(f.time) : partsOf(f.time)).every((p) => p === 'night');
 const whenWord = (f) => (nightOnly(f) ? 'tonight' : 'today');

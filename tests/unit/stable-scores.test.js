@@ -171,11 +171,11 @@ test('a spot with no stored records is looked up once; a failed lookup is not sc
   assert.equal(scorer.rows.size, data.spots.length - 1);
 });
 
-test('best spots are the true best of every matching spot, for each filter', async () => {
+for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm, too late for a day trip', NOW, false]]) test(`best spots are the true best of every matching spot, for each filter, at ${clock}`, async () => {
   const { DEFAULT_FILTER, candidates, pickSpots, useSpecies } = await import('../../src/spot-filter.js');
   useSpecies(data.species);
   const { kmBetween } = await import('../../src/data.js');
-  const { scorer } = await load(13);
+  const { scorer } = await load(13, { now });
   const taxon = new Map(data.species.map((s) => [s.id, s.taxon]));
   const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
   // Brute force: the value of one spot for a filter, worked out on its own.
@@ -184,10 +184,11 @@ test('best spots are the true best of every matching spot, for each filter', asy
     if (!g) return 0;
     if (f.speciesId) return anyOf(Object.values(g).flatMap((x) => x.species).filter((x) => x.speciesId === f.speciesId).map((x) => x.today));
     const kind = (groups) => anyOf(groups.flatMap((k) => g[k]?.species ?? []).filter((x) => taxon.get(x.speciesId) === { snakes: 'snake', frogs: 'frog' }[f.group]).map((x) => x.today));
-    const [day, night] = [f.time !== 'night', f.time !== 'day'];
+    // All leaves the day out once a day trip no longer fits before sunset.
+    const [day, night] = [f.time === 'day' || (f.time === 'all' && dayFits), f.time !== 'day'];
     if (f.group !== 'all') return Math.max(day ? kind(['dusk']) : 0, night ? kind(['frogs', 'snakes', 'geckos']) : 0);
     const site = (time) => scorer.site(s.id, kmBetween(f.origin, s.location), time).value;
-    return Math.max(day ? site('day') : 0, night && !(s.openHoursOnly && day) ? site('night') : 0);
+    return Math.max(day ? site('day') : 0, night && !(s.openHoursOnly && f.time === 'all') ? site('night') : 0);
   };
   const filters = [
     {}, { top: 20 }, { radiusKm: 10 }, { radiusKm: 50 }, { mode: 'cruise' }, { effort: 'easy' }, { effort: 'hard' },
@@ -205,7 +206,9 @@ test('best spots are the true best of every matching spot, for each filter', asy
       .filter((x) => x.v > 0).sort((a, b) => b.v - a.v || a.km - b.km).slice(0, f.top).map((x) => x.id);
     // Spots with a chance come first, in true order; spots at 0 only fill what is left.
     assert.deepEqual(shown.slice(0, all.length), all, `filter ${JSON.stringify(extra)}`);
-    assert.equal(shown.length, Math.min(f.top, candidates(data.spots, f).length), 'matching spots always show');
+    // Too late for a day trip, roads open only by day leave All, as they do Night.
+    const open = candidates(data.spots, f).filter((s) => dayFits || f.time !== 'all' || !s.openHoursOnly);
+    assert.equal(shown.length, Math.min(f.top, open.length), `matching spots always show ${JSON.stringify(extra)}`);
   }
 });
 

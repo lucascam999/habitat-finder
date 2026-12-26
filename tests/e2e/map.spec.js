@@ -493,6 +493,22 @@ test('today: once the sun is down, All is the night @site', async ({ page }) => 
   await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
 });
 
+test('today: All is the night once a day trip no longer fits before sunset, Day still works', async ({ page }) => {
+  const evening = page.locator('#tab-tonight .evening');
+  for (const [hour, parts] of [[11, 'sunrise to sunset and 8 to 11pm'], [18, '8 to 11pm']]) {
+    await atHour(page, hour);
+    await openMap(page);
+    await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+    await page.getByRole('tab', { name: 'Today' }).click();
+    await expect(evening).toHaveText(new RegExp(`, ${parts}$`));
+  }
+  await expect(page.locator('#tab-tonight .nv-top')).toHaveText([/^Tonight as a night/]);
+  await expect(page.locator('#tab-tonight [data-forecast-fit]')).toContainText('8 to 11pm');
+  await page.evaluate(() => window.__hfMap.setFilter({ time: 'day' }));
+  await expect(evening).toHaveText(/, sunrise to sunset$/);
+  await expect(page.locator('#tab-tonight .q-item').first()).toBeVisible();
+});
+
 test('plan: a week of days and nights, pick a day and a group @site', async ({ page }) => {
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
