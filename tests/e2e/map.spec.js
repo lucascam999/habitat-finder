@@ -139,7 +139,9 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
 
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
-  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(5);
+  await expect(page.locator('#layers-panel')).toContainText('Grassy woodland');
+  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(7);
+  await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
   await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
   await page.locator('[data-basemap="rock"]').click();
   await expect(box).toHaveAttribute('data-rock', 'on');
@@ -337,6 +339,13 @@ test('map: zoomed in, the other spots in view show as plain dots, and go again z
   await expect(dots.first()).toBeVisible();
   await expect(dots.first().locator('.hf-rank')).toHaveText('');
   expect(await page.locator('[data-map-spot]:not([data-extra])').count()).toBe(ranked);
+  // Filters narrow the numbered list, never the dots: a spot that doesn't fit
+  // them still shows, fainter (Lucas, 26 Dec 2026).
+  await page.evaluate(() => window.__hfMap.setFilter({ effort: 'hard' }));
+  await expect(page.locator('[data-map-spot][data-extra][data-fits="false"]').first()).toBeAttached();
+  const faint = await page.locator('[data-map-spot][data-fits="false"]').first().evaluate((n) => Number(getComputedStyle(n).opacity));
+  expect(faint).toBeLessThan(0.6);
+  await page.evaluate(() => window.__hfMap.setFilter({ effort: 'any' }));
   await page.evaluate(() => window.__hfMap.map.setZoom(10, { animate: false }));
   await expect(box).toHaveAttribute('data-extra-count', '0');
   await expect(dots).toHaveCount(0);
@@ -812,4 +821,26 @@ test('why this spot: reasons and notable species head the spot page, and a speci
   await first.click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
   await expect(page.locator('#tab-intel h2').first()).toContainText(await page.evaluate(async (x) => (await (await fetch('/data/species.json')).json()).species.find((s) => s.id === x).commonName, id));
+});
+
+test('map: private bush shows as a faint grey hatch from zoom 13, and the key explains it @site', async ({ page }) => {
+  // Made-up private bush square, not real land: only checks the drawing.
+  await page.route(/data\/habitat\/index\.json/, async (route) => {
+    const res = await route.fetch();
+    const index = await res.json();
+    await route.fulfill({ response: res, json: { ...index, privateTiles: ['3767_2455'] } });
+  });
+  await page.route(/data\/habitat\/private\/3767_2455\.json/, (route) => route.fulfill({ json: { type: 'FeatureCollection', features: [
+    { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[151.14, -33.725], [151.145, -33.725], [151.145, -33.72], [151.14, -33.72], [151.14, -33.725]]] } }
+  ] } }));
+  await openMap(page);
+  const box = page.locator('#map');
+  await page.evaluate(() => window.__hfMap.map.setView([-33.7225, 151.1425], 13, { animate: false }));
+  await expect(box).toHaveAttribute('data-zone-mode', 'zones');
+  await expect(box).toHaveAttribute('data-private-tiles', '1');
+  // Zoomed out it goes with the zones.
+  await page.evaluate(() => window.__hfMap.map.setZoom(10, { animate: false }));
+  await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
+  await page.locator('#layers-btn').click();
+  await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
 });

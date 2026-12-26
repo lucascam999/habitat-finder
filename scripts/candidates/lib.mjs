@@ -137,7 +137,7 @@ export function tileOf(pt, z = 12) {
 }
 
 /** Habitat value of each zone for herps (judgement call, see README in scripts/candidates). */
-export const ZONE_WEIGHT = { 'heath-rock': 1, 'wet-forest-gully': 1, 'wetland-creek': 0.9, 'woodland-ridge': 0.6, none: 0 };
+export const ZONE_WEIGHT = { 'heath-rock': 1, 'wet-forest-gully': 1, 'wetland-creek': 0.9, 'woodland-ridge': 0.6, 'grassy-woodland': 0.6, none: 0 };
 
 /** Percent of samples in each zone. */
 export function habitatMix(zones) {

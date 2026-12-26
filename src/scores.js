@@ -25,7 +25,7 @@ import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds 
 import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
-import { runoffSpots } from './spot-habitat.js';
+import { runoffSpots, freshShare, freshWaterFrog } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 
 const CONCURRENCY = 4;
@@ -88,7 +88,15 @@ export function createScorer(data, opts = {}) {
   const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []) });
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
-  const searchedAt = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
+  const besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
+  const freshAt = freshShare(data['spot-habitat'] || [], data.routes || []);
+  // Share of the walk worth searching for a species: away from houses, and for
+  // fresh-water frogs, beside fresh rather than tidal creek.
+  const searchedAt = (spotId) => {
+    const bush = besideHouses(spotId);
+    const fresh = freshAt(spotId);
+    return fresh === null ? bush : (id) => bush(id) * (freshWaterFrog(id, speciesGroup.get(id)) ? fresh : 1);
+  };
   const unscored = new Map(); // spot id -> reason it could not be scored
   // Fair in any climate: each spot's own region gives its rarity, best months
   // and how cool a night its animals are used to (scoring/regions.js).

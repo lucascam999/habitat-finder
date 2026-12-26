@@ -30,18 +30,22 @@ const ready = (page) => expect(page.locator('body')).toHaveAttribute('data-ready
 const tab = (page, id) => page.locator(`[role="tab"][data-tab="${id}"]`);
 const view = (page, v) => expect(page.locator('body')).toHaveAttribute('data-view', v);
 const scrollTo = (page, y) => page.evaluate((top) => { document.getElementById('sheet').scrollTop = top; }, y);
-// A refresh cancels whatever is still loading, which the browser reports as aborted requests.
-// Only those, and only while refreshing, are dropped: anything else still fails the test.
-async function refresh(page) {
+// Leaving or refreshing cancels whatever is still loading, which the browser reports as aborted requests.
+// Only those, and only while leaving, are dropped: anything else still fails the test.
+async function leaving(page, go) {
   const before = page.errors_.length;
-  await page.reload();
+  await go();
   const during = page.errors_.splice(before);
   page.errors_.push(...during.filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
+}
+async function refresh(page) {
+  await leaving(page, () => page.reload());
   await ready(page);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(document.getElementById('sheet').scrollTop));
-// The app stops correcting within 2 px, so allow a few either way.
-const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scrolled(page)) - top)).toBeLessThanOrEqual(5);
+// The app stops correcting within 2 px, so allow a few either way. The place comes back once the list
+// is drawn, which needs every spot scored: allow the same wait as the first load of Today below.
+const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scrolled(page)) - top), { timeout: 15000 }).toBeLessThanOrEqual(5);
 
 // Two tests, not one: each refresh loads the whole app again, and six loads ran close to the time limit.
 test('refresh: Today, Plan and Me stay put with their scroll and filters @site', async ({ page }) => {
@@ -130,7 +134,7 @@ test('opening the app fresh starts on the map', async ({ page }) => {
   await page.goto('/index.html');
   await ready(page);
   await tab(page, 'plan').click();
-  await page.goto('about:blank');
+  await leaving(page, () => page.goto('about:blank'));
   await page.goto('/index.html');
   await ready(page);
   await view(page, 'map');

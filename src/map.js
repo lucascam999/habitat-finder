@@ -21,7 +21,8 @@ export const ZONES = {
   'wet-forest-gully': 'Wet forest / gully',
   'woodland-ridge': 'Woodland / ridge',
   'heath-rock': 'Heath and rock',
-  'wetland-creek': 'Wetland / creek'
+  'wetland-creek': 'Wetland / creek',
+  'grassy-woodland': 'Grassy woodland / grassland'
 };
 
 export const BASEMAPS = {
@@ -182,10 +183,28 @@ export function mountMap(el, options = {}) {
       accent: cssVar('--accent', '#7cc47f'),
       text: cssVar('--text', '#e6eee8'),
       zoneOpacity: Number(cssVar('--zone-opacity', '0.82')),
+      privateBush: cssVar('--private-bush', 'rgba(120, 120, 120, 0.55)'),
       target: document.documentElement.dataset.theme === 'light' ? 0 : 255
     };
   }
   readTheme();
+  // Native bush on private land: a faint grey hatch, "private, no access" (Lucas,
+  // 26 Dec 2026: blank bush looked like a fault). Not tappable, never habitat.
+  function privatePattern() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 8;
+    const x = c.getContext('2d');
+    x.strokeStyle = ink.privateBush;
+    x.lineWidth = 1.2;
+    x.beginPath();
+    x.moveTo(0, 8); x.lineTo(8, 0);
+    x.moveTo(-2, 2); x.lineTo(2, -2);
+    x.moveTo(6, 10); x.lineTo(10, 6);
+    x.stroke();
+    return x.createPattern(c, 'repeat');
+  }
+  let privateFill = privatePattern();
+  const privateStyle = () => ({ stroke: false, fill: true, fillColor: privateFill, fillOpacity: 1 });
   // Zone tiles hold one joined shape per zone (Lucas, 20 Dec: no breaks inside the
   // same woodland), plus outline-only swamp and soak shapes ({ s: 1 }).
   const zoneStyle = (f) => (f.properties.s
@@ -266,6 +285,7 @@ export function mountMap(el, options = {}) {
   };
   function restyle(l) {
     if (!l.feature) return;
+    if (l.hfPrivate) { l.setStyle(privateStyle()); return; }
     l.setStyle(l.feature.properties.g !== undefined && l.feature.properties.g === selectedGroup ? selectedStyle(l.feature) : zoneStyle(l.feature));
   }
   function select(group) {
@@ -310,6 +330,34 @@ export function mountMap(el, options = {}) {
     const b = map.getBounds().pad(pad);
     return tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
       .filter((k) => index.tiles.includes(k));
+  }
+
+  const privLoaded = new Map(); // tile key -> 'loading' | L.GeoJSON
+  async function loadVisiblePrivate() {
+    if (!index?.privateTiles) return;
+    const b = map.getBounds();
+    const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() })
+      .filter((k) => index.privateTiles.includes(k) && !privLoaded.has(k));
+    await Promise.all(want.map(async (k) => {
+      privLoaded.set(k, 'loading');
+      try {
+        const layer = L.geoJSON(await fetchJson(`${habitatDir}/private/${k}.json`), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
+        if (privLoaded.get(k) !== 'loading') return;
+        privLoaded.set(k, layer);
+        zones.addLayer(layer);
+      } catch (err) {
+        privLoaded.delete(k);
+        onIssue(`private bush tile ${k} failed: ${err.message}`);
+      }
+    }));
+    el.dataset.privateTiles = String([...privLoaded.values()].filter((l) => l !== 'loading').length);
+    if (privLoaded.size <= KEEP_TILES) return;
+    const keep = new Set(tilesFor({ west: b.pad(1).getWest(), east: b.pad(1).getEast(), north: b.pad(1).getNorth(), south: b.pad(1).getSouth() }));
+    for (const [k, layer] of privLoaded) {
+      if (keep.has(k) || layer === 'loading') continue;
+      zones.removeLayer(layer);
+      privLoaded.delete(k);
+    }
   }
 
   function pruneTiles() {
@@ -407,6 +455,7 @@ export function mountMap(el, options = {}) {
       overview.remove();
       zones.addTo(map);
       loadVisibleZones();
+      loadVisiblePrivate();
     } else if (middle) {
       zones.remove();
       bushland.remove();
@@ -535,11 +584,12 @@ export function mountMap(el, options = {}) {
     onPicked(picked, filter, ranking);
   }
 
-  // Zoomed in to a few suburbs across (12+), every other spot that fits the
-  // toggles and sits in view also gets a small plain dot, however low it ranks
-  // and even past the radius ring (Lucas, 26 Dec 2026: the numbered top 10 stays
-  // the same, but he still wants to see the rest when he zooms in). Zoomed out
-  // they go again, so the map never fills with dots.
+  // Zoomed in to a few suburbs across (12+), every other live spot in view
+  // also gets a small plain dot, however low it ranks, even past the radius
+  // ring and whatever the filters say (Lucas, 26 Dec 2026: the numbered top 10
+  // stays the same, but he still wants to see the rest when he zooms in). Spots
+  // that don't fit the filters get a fainter dot. Zoomed out they go again, so
+  // the map never fills with dots.
   const extras = L.layerGroup().addTo(map);
   function drawExtras() {
     extras.clearLayers();
@@ -547,14 +597,17 @@ export function mountMap(el, options = {}) {
     const shown = new Set(picked.map((p) => p.spot.id));
     const view = map.getBounds().pad(0.2);
     let n = 0;
-    for (const s of candidates(spots, { ...filter, radiusKm: Infinity })) {
+    const fits = new Set(candidates(spots, { ...filter, radiusKm: Infinity }).map((s) => s.id));
+    for (const s of spots) {
       if (shown.has(s.id) || !view.contains([s.location.lat, s.location.lng])) continue;
-      const icon = L.divIcon({ className: 'hf-spot hf-spot-extra', html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
+      const faint = fits.has(s.id) ? '' : ' hf-spot-faint';
+      const icon = L.divIcon({ className: `hf-spot hf-spot-extra${faint}`, html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
       const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });
       m.on('add', () => {
         const node = m.getElement();
         node.dataset.mapSpot = s.id;
         node.dataset.extra = 'true';
+        node.dataset.fits = String(fits.has(s.id));
         node.querySelector('.hf-name').textContent = s.name;
       });
       m.on('click', (e) => { L.DomEvent.stopPropagation(e); onSpotTap(s); });
@@ -698,6 +751,7 @@ export function mountMap(el, options = {}) {
   // Light or dark theme changed: redraw everything painted on canvas.
   function refreshTheme() {
     readTheme();
+    privateFill = privatePattern();
     restyleZones();
     rockLayer.setStyle({ color: cssVar('--rock-line', '#0e1411') });
     ring.setStyle({ color: ink.accent });

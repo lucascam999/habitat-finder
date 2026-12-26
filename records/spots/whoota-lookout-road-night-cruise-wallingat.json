@@ -1,0 +1,169 @@
+{
+  "id": "whoota-lookout-road-night-cruise-wallingat",
+  "name": "Whoota Lookout Road night cruise, Wallingat",
+  "subareaId": "wallingat",
+  "location": {
+    "lat": -32.298,
+    "lng": 152.446,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Whoota Whoota lookout car park",
+    "lat": -32.2993,
+    "lng": 152.4645,
+    "note": "Turning loop at the lookout. Keep the gate beyond it clear.",
+    "nightGate": {
+      "status": "none",
+      "why": "No gate is mapped on the drive in or at the stopping place, and National Parks lists the park as always open."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "wallingat-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Whoota Lookout Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/whoota-whoota-lookout",
+      "title": "NPWS: Whoota Whoota lookout, drive right up to the lookout",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.298&lng=152.446&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 24,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall wet forest and palms both sides",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-backed-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "moritzs-leaf-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 9.6,
+    "ascentM": 396,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Watch the pale gravel for snakes and geckos on warm nights.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Narrow road shared with bikes and horses by day",
+    "Kangaroos and wombats on the road",
+    "Unsealed: slippery after rain",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/whoota-whoota-lookout",
+        "title": "NPWS: Whoota Whoota lookout, drive right up to the lookout",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/driving-routes/wallingat-forest-drive",
+        "title": "NPWS: Wallingat Forest Drive, 25 km loop on narrow two-way roads shared with bikes, hikers and horses",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wallingat-national-park/visitor-info",
+        "title": "NPWS: Wallingat National Park, always open, may close for extreme weather or fire danger",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.livetraffic.com/traffic/hazards/regional/lga-incidents-open.json",
+        "title": "Live Traffic NSW council road incidents: no closure on the roads in, 26 Dec 2026",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.298&lng=152.446&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS says you can drive right up to the lookout and lists the park as always open. OpenStreetMap maps no gate on this stretch.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wallingat-national-park/visitor-info",
+      "title": "NPWS: Wallingat National Park, always open, may close for extreme weather or fire danger",
+      "checked": "2026-12-26"
+    }
+  }
+}

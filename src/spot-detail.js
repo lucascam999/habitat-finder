@@ -20,6 +20,7 @@ const PICK_ORDER = ['habitat', 'short', 'main', 'long', 'flat'];
 const ZONE_LABEL = {
   'wet-forest-gully': 'Wet forest, gully',
   'woodland-ridge': 'Woodland, ridge',
+  'grassy-woodland': 'Grassy woodland, grassland',
   'heath-rock': 'Heath and rock',
   'wetland-creek': 'Wetland, creek',
   none: 'Unmapped or cleared'

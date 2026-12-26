@@ -14,12 +14,12 @@ the shortest path over the NSW segments, so every metre of geometry is a
 mapped public track or road, never a line drawn across the bush.
 Checks (the build fails on any of them):
 - every walking stretch off a public road lies on public bushland
-  (data/habitat/bushland.json, which already excludes house lots) or the NPWS
+  (data/habitat/bushland.json or its tiles, which already excludes house lots) or the NPWS
   estate (EDP/Estate layer) or is zoned RE1, C1 or C2, apart from short links of at most 120 m (footpaths, car park edges).
 - the route starts within 250 m of the spot's parking point.
 Requires shapely 2.
 """
-import heapq, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import glob, heapq, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import unary_union, substring, linemerge
@@ -504,7 +504,9 @@ def after_gate(spot, spots, access, extra=()):
 def main():
     recipes = json.load(open(RECIPES))
     spots = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data/spots.json')))['spots']}
-    bush = shape({'type': 'GeometryCollection', 'geometries': [f['geometry'] for f in json.load(open(os.path.join(ROOT, 'data/habitat/bushland.json')))['features']]})
+    # The built map keeps bushland in tiles, with an empty bushland.json beside them.
+    bush_files = [os.path.join(ROOT, 'data/habitat/bushland.json'), *sorted(glob.glob(os.path.join(ROOT, 'data/habitat/bushland/*.json')))]
+    bush = shape({'type': 'GeometryCollection', 'geometries': [f['geometry'] for p in bush_files for f in json.load(open(p))['features']]})
     bush_m = unary_union([g for g in getattr(bush, 'geoms', [bush])])
     from shapely import affinity
     bush_m = affinity.scale(bush_m, xfact=KX, yfact=KY, origin=(0, 0)).buffer(12)
@@ -743,7 +745,7 @@ def main():
                     # habitat the map shows there.
                     zd = min(samples, key=lambda x: abs(x[0] - one_way / 2))
                     z = zd[1] if zd[1] != 'none' else 'woodland-ridge'
-                    znames = {'wet-forest-gully': 'Wet forest', 'woodland-ridge': 'Woodland on the ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland'}
+                    znames = {'wet-forest-gully': 'Wet forest', 'woodland-ridge': 'Woodland on the ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland', 'grassy-woodland': 'Grassy woodland'}
                     stops.append({'kind': 'habitat', 'd': zd[0], 'title': znames[z], 'habitat': z,
                                   'text': 'No creek or rock wall is mapped on this stretch. Walk the track edges slowly for snakes crossing, and scan any rock outcrops and fallen timber by headlamp without moving them.'})
                 stops.sort(key=lambda s: s['d'])
