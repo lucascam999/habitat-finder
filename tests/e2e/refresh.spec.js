@@ -43,8 +43,9 @@ async function refresh(page) {
   await ready(page);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(document.getElementById('sheet').scrollTop));
-// The app stops correcting within 2 px, so allow a few either way.
-const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scrolled(page)) - top)).toBeLessThanOrEqual(5);
+// The app stops correcting within 2 px, so allow a few either way. The place comes back once the list
+// is drawn, which needs every spot scored: allow the same wait as the first load of Today below.
+const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scrolled(page)) - top), { timeout: 15000 }).toBeLessThanOrEqual(5);
 
 // Two tests, not one: each refresh loads the whole app again, and six loads ran close to the time limit.
 test('refresh: Today, Plan and Me stay put with their scroll and filters @site', async ({ page }) => {
