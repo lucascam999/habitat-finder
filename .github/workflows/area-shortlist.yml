@@ -125,7 +125,8 @@ jobs:
         with: { name: reserves, path: named }
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
       - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-first.json
-      - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-ranked.json
+      - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-named.json
+      - run: python -I scripts/areas/mark_houses.py shortlist-named.json shortlist-ranked.json
       # An artifact, not a release: a working list should not sit on a public page.
       - uses: actions/upload-artifact@v7
         with: { name: shortlist, path: shortlist-ranked.json, retention-days: 7 }
