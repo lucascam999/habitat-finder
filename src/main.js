@@ -2,6 +2,7 @@ import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
+import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
@@ -987,6 +988,9 @@ function openSpot(id, optionId, fit = true) {
     rockTypes: appData['rock-types'] || [],
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
+    localRecord: (appData['local-records'] || []).find((r) => r.id === id) || null,
+    parkSpecies: dataDir() === 'data' ? loadParkSpecies : null,
+    suited: row ? Object.values(row.score.groups).flatMap((g) => g.species) : null,
     scoreView: view,
     night: row?.score.night,
     site,
@@ -2050,7 +2054,7 @@ async function start() {
     });
     window.__hfMap = mapCtl;
     // Offline mode B (Lucas, 20 Dec): keep today's spots saved on the phone.
-    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES] : [] });
+    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES, PARK_SPECIES] : [] });
     window.__hfOffline = offlineApi;
     offlineApi.spotsChanged();
   } catch (err) {

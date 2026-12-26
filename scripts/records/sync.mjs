@@ -17,10 +17,12 @@
 // every script that reads these files run it by themselves. --add saves the
 // records in a file with the same layout as the joined one, such as what
 // scripts/routes/build.py writes, and leaves every other record alone.
-// data/routes-light.json is made from the routes as well (slim-routes.mjs).
+// data/routes-light.json is made from the routes as well (slim-routes.mjs), and
+// data/park-species.json from data/published-records.json (park-species.mjs).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parkSpecies } from './park-species.mjs';
 import { slimRoutes } from './slim-routes.mjs';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -38,6 +40,9 @@ export const SETS = {
 };
 /** Also made here, from data/routes.json: what the app loads at the start. Never edited, so it is only ever written. */
 export const LIGHT_ROUTES = 'data/routes-light.json';
+/** Made from PUBLISHED, for the spot page. Never edited either. */
+export const PARK_SPECIES = 'data/park-species.json';
+const PUBLISHED = 'data/published-records.json';
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
 /** The text of each item in the list called key, and the file with that list emptied. Text, not values, so numbers like 3.0 stay as written. */
@@ -143,6 +148,8 @@ export function add(name, file, { root = ROOT } = {}) {
 const hash = (text) => createHash('sha1').update(text).digest('hex');
 const readOr = (f, or) => { try { return readFileSync(f, 'utf8'); } catch { return or; } };
 const lightText = (root) => slimRoutes(readFileSync(root + SETS.routes.file, 'utf8'));
+/** Null where there are no published records (a test folder). */
+const parkText = (root) => { const all = readOr(root + PUBLISHED, null); return all === null ? null : parkSpecies(all); };
 function put(file, text) {
   const tmp = `${file}.${process.pid}.tmp`;
   writeFileSync(tmp, text);
@@ -167,6 +174,8 @@ function locked(root, work) {
 
 /** Bring the record files and the joined files into line. Returns what was done, by set. */
 export function sync({ root = ROOT, take = null, names = Object.keys(SETS) } = {}) {
+  const park = parkText(root);
+  if (park !== null && readOr(root + PARK_SPECIES, null) !== park) put(root + PARK_SPECIES, park);
   // Nearly always there is nothing to do, and then nobody has to wait.
   const known = JSON.parse(readOr(`${root}records/.sync.json`, '{}'));
   if (names.every((name) => { const now = readOr(root + SETS[name].file, null); return now !== null && known[name] === hash(now) && now === joined(name, root); })
