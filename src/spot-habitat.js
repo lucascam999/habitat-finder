@@ -17,39 +17,20 @@ export const CLEAN_WATER_FROGS = new Set(['red-crowned-toadlet', 'giant-burrowin
 /** Frogs shown to breed in brackish water (same evidence as model.js). */
 const SALT_OK = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
 
-/** Freshwater wetland within 100 m, percent, that counts as standing fresh water beside a walk (judgement call). */
-export const WETLAND_PCT = 5;
-/** Least fresh share where freshwater wetland is mapped, and where none is (unmapped soaks; judgement calls). */
-export const WETLAND_FLOOR = 0.5;
-export const SOAK_FLOOR = 0.25;
-/** Creek beside a walk, in metres, below which its fresh share is not judged (judgement call, as the tidal check). */
-export const WATER_M = 100;
+/** Least share of a walk counted for a water species: soaks, seeps and pools too small for any map (judgement call). */
+export const WATER_FLOOR = 0.25;
 
 /**
- * Share of the creek beside a spot's main walk that is fresh, from the
- * mapped creeks within 100 m (DCCEEW Estuaries marks the tidal reaches). Frogs
- * other than SALT_OK breed only in fresh water, so the time spent beside tidal
- * water finds them no faster than not searching, the same rule as time beside
- * houses (26 Dec, after Lucas saw Gibberagong Track, mostly a mangrove creek,
- * top the frogs). Never below SOAK_FLOOR, or WETLAND_FLOOR beside mapped
- * freshwater wetland. Null when there is too little water to judge.
- * @returns {(spotId: string) => number|null}
+ * How close to fresh water each species lives: 'near' (within 100 m), 'wide'
+ * (within 300 m) or null when water does not decide where it is. From the
+ * profile's needs.water, sourced; frogs without one count as near, since they
+ * breed in fresh water, except SALT_OK frogs, which breed in brackish water
+ * too (26 Dec, Lucas: frogs = actual water, every species by its own needs).
+ * @returns {(speciesId: string) => 'near'|'wide'|null}
  */
-export function freshShare(checks = [], routes = []) {
-  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
-  const share = new Map();
-  for (const c of checks) {
-    const o = c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0];
-    const water = (o?.freshM ?? 0) + (o?.tidalM ?? 0);
-    if (!o || water < WATER_M || !o.tidalM) continue;
-    // Ponds, swamps and soaks are not on the creek map. Freshwater wetland
-    // mapped within 100 m (the vegetation map keeps saltmarsh and mangrove
-    // apart) says standing fresh water is there; with none mapped, soaks may
-    // still be: unknown, never no frogs.
-    const wetland = (o.habitatNear?.['wetland-creek'] ?? 0) >= WETLAND_PCT;
-    share.set(c.id, Math.max(o.freshM / water, wetland ? WETLAND_FLOOR : SOAK_FLOOR));
-  }
-  return (spotId) => share.get(spotId) ?? null;
+export function waterNeed(profiles = [], groupOf = () => null) {
+  const own = new Map(profiles.filter((p) => p.needs?.water).map((p) => [p.id, p.needs.water]));
+  return (id) => own.get(id) ?? (groupOf(id) === 'frogs' && !SALT_OK.has(id) ? 'near' : null);
 }
 
 /**
