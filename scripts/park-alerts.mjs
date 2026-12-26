@@ -10,6 +10,9 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { sync } from './records/sync.mjs';
+
+sync();
 
 export const FEED_URL = 'https://www.nationalparks.nsw.gov.au/api/rssfeed/get';
 export const ALERTS_PAGE = 'https://www.nationalparks.nsw.gov.au/alerts/alerts-list';

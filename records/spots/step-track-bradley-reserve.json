@@ -1,0 +1,199 @@
+{
+  "id": "step-track-bradley-reserve",
+  "name": "STEP Track, Bradley Reserve (council section)",
+  "subareaId": "lane-cove-headwaters",
+  "location": {
+    "lat": -33.7526,
+    "lng": 151.103,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Canoon Rd, South Turramurra (street, before the courts)",
+    "lat": -33.7494,
+    "lng": 151.1036,
+    "note": "Park on Canoon Rd itself, outside the gates to the netball courts car parks, which may be locked at night. Walk in along the access road, about 120 m."
+  },
+  "walkInKm": 0.4,
+  "methods": [
+    "trail",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "STEP Track",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/STEP-Track",
+      "title": "Ku-ring-gai Council: STEP Track",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NSW NPWS Estate layer: Bradley Reserve is outside Lane Cove NP, which runs along the river",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.752&lng=151.103&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 662,
+    "last90Days": 68,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge, hanging swamp and heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Coachwood gully and waterfall (above the river flat)",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.7,
+    "ascentM": 98,
+    "surface": "Service trail, boardwalk and stepped bush track with short steep hills"
+  },
+  "howTo": [
+    "Park on Canoon Rd before the courts, walk in past the car parks and follow the track into Bradley Reserve.",
+    "Stay on the council section after dark: turn back before the river flat and the Great North Walk junction. The river corridor is Lane Cove NP, which closes at 7pm in daylight saving and 6pm otherwise.",
+    "On the ridge, scan sandstone outcrops and the hanging swamp edges by headlamp for Broad-tailed Geckos and small snakes. Never turn rocks.",
+    "In the gully, stop at the waterfall and boardwalk to listen for frogs before using a torch.",
+    "Golden-crowned Snakes have been recorded here recently: walk the gully track slowly on warm, humid nights and watch the leaf litter at the track edge."
+  ],
+  "hazards": [
+    "Short steep hills and not all cliff edges are fenced",
+    "Slippery boardwalk and rock after rain",
+    "Crossing into Lane Cove NP after closing time is not allowed"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/STEP-Track",
+        "title": "Ku-ring-gai Council: STEP Track (Kingsford Ave start, Canoon Rd and Cove St entries)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.bushwalk.com/j/N781GD",
+        "title": "Wild Walks: STEP Track circuit (Canoon courts start coordinates, 2.7 km, 98 m climb, Class 3)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27BRADLEY+RESERVE%27&outFields=*&outSR=4326&f=json",
+        "title": "NSW Spatial Services POI: Bradley Reserve position",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NSW NPWS Estate layer: Lane Cove NP runs along the river west of Bradley Reserve",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park/visitor-info",
+        "title": "NPWS: Lane Cove NP hours (9am to 7pm daylight saving, to 6pm otherwise)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.752&lng=151.103&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1 km of Bradley Reserve",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

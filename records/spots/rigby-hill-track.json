@@ -1,0 +1,182 @@
+{
+  "id": "rigby-hill-track",
+  "name": "Rigby Hill Track, Pierces Pass",
+  "subareaId": "bells-line-mount-banks",
+  "location": {
+    "lat": -33.571,
+    "lng": 150.337,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Pierces Pass picnic area, lower car park",
+    "lat": -33.57019,
+    "lng": 150.33822,
+    "note": "At the bottom of the steep unsealed road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Rigby Hill Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/rigby-hill-walking-track",
+      "title": "NPWS: Rigby Hill walking track, 1.2 km return from Pierces Pass picnic area, unfenced cliffs over 200 m",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Blue Mountains National Park",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.337&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 50,
+    "last90Days": 4,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Rock and heath near the top",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 0.9,
+    "ascentM": 30,
+    "surface": "Rough track with a dip and a gentle climb"
+  },
+  "howTo": [
+    "Follow the Rigby Hill track from the picnic area. Do not take the Pierces Pass track down into the valley.",
+    "Scan the rock beside the track by headlamp for geckos. Look only, never lift rock.",
+    "Stop before the hilltop lookout and come back the same way. It is short, so pair it with Walls Lookout.",
+    "The route sits at about 860 to 890 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "Cliffs here are over 200 m high and unfenced (NPWS): this route stops before the lookout",
+    "Steep unsealed road down to the car park",
+    "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/rigby-hill-walking-track",
+        "title": "NPWS: Rigby Hill walking track, 1.2 km return from Pierces Pass picnic area, unfenced cliffs over 200 m",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.mtwilson.com.au/walks-along-bells-line-of-road/walls-lookout-rigby-hill",
+        "title": "Mt Wilson Progress Association: Walls Lookout and Rigby Hill (which car park for which walk)",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+        "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Blue Mountains National Park",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.571&lng=150.337&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  }
+}

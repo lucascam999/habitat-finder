@@ -1,0 +1,166 @@
+{
+  "id": "yena-track-kurnell-dusk",
+  "name": "Yena Track dusk walk, Kurnell",
+  "subareaId": "kurnell-heath",
+  "location": {
+    "lat": -34.0125,
+    "lng": 151.2252,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Polo Street, Kurnell",
+    "lat": -34.0101,
+    "lng": 151.2221,
+    "note": "Street parking near the end of Polo Street, outside the park gate. Keep quiet near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kamay-botany-bay-np-kurnell",
+  "route": {
+    "kind": "walking-track",
+    "name": "Yena Track and Polo Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/muru-and-yena-tracks/visitor-info",
+      "title": "NPWS: Muru and Yena tracks visitor info, 2.5 km loop, 7am to 7:30pm all year",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/muru-and-yena-tracks/visitor-info",
+      "title": "NPWS: Muru and Yena tracks visitor info, 2.5 km loop, 7am to 7:30pm all year",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.0125&lng=151.2252&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 199,
+    "last90Days": 10,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Coastal heath and scrub",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "jervis-bay-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Low forest behind the heath",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.0,
+    "ascentM": 26,
+    "surface": "Sandy track, mostly flat"
+  },
+  "howTo": [
+    "Take the foot track from the end of Polo Street to the Yena Track and turn right.",
+    "Scan the sandy track and its edges: snakes cross here at dusk.",
+    "After rain, stop at wet patches and listen for frogs.",
+    "Turn around where the map line ends and come back the same way."
+  ],
+  "hazards": [
+    "Sea cliffs further east: do not go on towards the coast in the dark",
+    "Limited signs: keep to the map line"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/muru-and-yena-tracks/visitor-info",
+        "title": "NPWS: Muru and Yena tracks visitor info, 2.5 km loop, 7am to 7:30pm all year",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park/visitor-info",
+        "title": "NPWS: Kamay Botany Bay National Park, Kurnell area 7am to 7:30pm all year",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.0125&lng=151.2252&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

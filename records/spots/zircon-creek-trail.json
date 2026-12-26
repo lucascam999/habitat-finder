@@ -1,0 +1,169 @@
+{
+  "id": "zircon-creek-trail",
+  "name": "Zircon Creek Trail, Mount Wilson",
+  "subareaId": "mount-wilson-village",
+  "location": {
+    "lat": -33.502,
+    "lng": 150.418,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Zircon Creek bend, Mount Irvine Road",
+    "lat": -33.49876,
+    "lng": 150.41414,
+    "note": "Broad, tight corner. Park on the left, right off the road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "blue-mountains-council-bushland",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Zircon Creek Trail",
+    "source": {
+      "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+      "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "Blue Mountains City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+      "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.418&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 3,
+    "last90Days": 1,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Mountain ash and rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Drier forest up top",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 37,
+    "surface": "Old logging trail through tall forest and rainforest"
+  },
+  "howTo": [
+    "Take the trail off the bend and follow it down through tall mountain ash forest towards the creek.",
+    "Listen on the wetter lower half for tree frogs and scan logs and the trail edge.",
+    "Come back the same way. Do not finish the old loop along Mount Irvine Road at night: it is narrow with no footpath.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "The route sits at about 900 to 930 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "Do not walk along Mount Irvine Road in the dark",
+    "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light",
+    "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+        "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+        "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+        "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.418&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "waratah-track-dusk",
+  "name": "Waratah track heath, dusk only (West Head)",
+  "subareaId": "west-head-plateau",
+  "location": {
+    "lat": -33.635,
+    "lng": 151.248,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Number 2 post, West Head Rd",
+    "lat": -33.6411,
+    "lng": 151.2581,
+    "insideGate": true,
+    "note": "Treated as inside the West Head gate (NPWS does not publish the gate's exact place). Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "walking-track",
+    "name": "Waratah walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/waratah-walking-track/visitor-info",
+      "title": "NPWS: Waratah walking track (starts at Number 2 post on West Head Rd, parking near the post; 10 km return, grade 4, formed track with gentle hills; limited signage)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.248&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1200 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1.2,
+    "allTime": 90,
+    "last90Days": 8,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone heath and rock outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Heath soaks and swales",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 3,
+    "ascentM": null,
+    "surface": "Formed track with gentle hills (NPWS: 10 km return, grade 4)"
+  },
+  "howTo": [
+    "Daylight saving only. Drive in through the West Head gate after about 7pm, pay the $12 vehicle entry in the Park'nPay app, and park at the trackhead.",
+    "Hard rule: be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+    "Walk about 1.5 km out across the heath and turn back; the full track is too long for the dusk window.",
+    "Same plateau heath as the West Head Rd Bandy-bandy and Death Adder stretch. Scan the track edges and outcrops slowly in the last light. Look, never touch or lift."
+  ],
+  "hazards": [
+    "Gate locks at 8:30pm: being late means being locked in",
+    "Limited signage and mobile reception (NPWS)",
+    "Rock outcrops: keep to the track in poor light"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/waratah-walking-track/visitor-info",
+        "title": "NPWS: Waratah walking track (starts at Number 2 post on West Head Rd, parking near the post; 10 km return, grade 4, formed track with gentle hills; limited signage)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.635&lng=151.248&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1200 m",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

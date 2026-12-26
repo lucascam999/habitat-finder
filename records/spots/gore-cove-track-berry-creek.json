@@ -1,0 +1,138 @@
+{
+  "id": "gore-cove-track-berry-creek",
+  "name": "Gore Cove Track, Berry Creek (Wollstonecraft)",
+  "subareaId": "lower-north-shore-harbour",
+  "location": {
+    "lat": -33.8345,
+    "lng": 151.1895,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Shirley Rd, Wollstonecraft (street, at the Berry Island end)",
+    "lat": -33.8371,
+    "lng": 151.1894,
+    "note": "Street parking is limited (North Sydney Council). Or start from Smoothey Park near Wollstonecraft station and come by train."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "north-sydney-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Gore Cove Track",
+    "source": {
+      "url": "https://www.aussiebushwalking.com/nsw/gore-cove-track",
+      "title": "Aussie Bushwalking: Gore Cove Track (creek-line track from Smoothey Park to Shirley Rd and Berry Island, 1.5 km one way, easy; GPS -33.83707, 151.189438)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "North Sydney Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.northsydney.nsw.gov.au/directory-record/1541/gore-cove-reserve",
+      "title": "North Sydney Council: Gore Cove Reserve walk (links Smoothey, Greendale and Holloway Parks to Berry Island Reserve; limited street parking)",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.8355&lng=151.1905&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 700 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.7,
+    "allTime": 99,
+    "last90Days": 6,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Berry Creek gully and sandstone walls",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.1,
+    "ascentM": 36,
+    "surface": "Bush track along the creek line with steps (Aussie Bushwalking: 1.5 km one way, easy)"
+  },
+  "howTo": [
+    "Park on Shirley Rd (or come by train to Wollstonecraft and start at Smoothey Park) and walk the Gore Cove Track along Berry Creek.",
+    "Scan the sandstone walls and overhangs by headlamp for Broad-tailed Geckos: 9 research-grade records within 700 m.",
+    "On warm, humid nights watch the track edge and leaf litter for Golden-crowned Snakes (4 records within 700 m). Look, never pick up.",
+    "Stay on the track: it runs close behind houses on Milray Ave, so keep torches pointed down and voices low."
+  ],
+  "hazards": [
+    "Track passes close to backyards: keep to the formed track and keep light off houses",
+    "Steps and uneven ground (mind your step)",
+    "Creek crossing slippery after rain"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.northsydney.nsw.gov.au/directory-record/1541/gore-cove-reserve",
+        "title": "North Sydney Council: Gore Cove Reserve walk (links Smoothey, Greendale and Holloway Parks to Berry Island Reserve; limited street parking)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.aussiebushwalking.com/nsw/gore-cove-track",
+        "title": "Aussie Bushwalking: Gore Cove Track (creek-line track from Smoothey Park to Shirley Rd and Berry Island, 1.5 km one way, easy; GPS -33.83707, 151.189438)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Gore Cove Reserve is not national park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8345/151.1895",
+        "title": "OpenStreetMap: Gore Cove Track along Berry Creek from Smoothey Park to Shirley Rd",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.8355&lng=151.1905&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 700 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "spotId": "frog-hollow-wahroonga-reserve",
+ "options": [
+  {
+   "id": "brook",
+   "label": "Down to Frasers Brook",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "Frog Hollow Fire Trail from Lister Street down to the Frasers Brook crossing and back.",
+   "waypoints": [
+    [
+     151.12821,
+     -33.70401
+    ],
+    [
+     151.1307,
+     -33.70056
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Frasers Brook crossing",
+     "habitat": "wetland-creek",
+     "text": "Stand still a few minutes and listen before using a torch. Keep hands out of the water: there is a sewage overflow warning here."
+    }
+   ]
+  },
+  {
+   "id": "gibberagong",
+   "label": "Through to the Gibberagong Track",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Across Frasers Brook and on along the fire trail to the Gibberagong Track junction near the national park, back the same way.",
+   "waypoints": [
+    [
+     151.12821,
+     -33.70401
+    ],
+    [
+     151.1307,
+     -33.70056
+    ],
+    [
+     151.12923,
+     -33.69954
+    ],
+    [
+     151.12668,
+     -33.69651
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Gibberagong Track junction",
+     "habitat": "woodland-ridge",
+     "text": "Turn back here. Stay on the fire trail at night and skip the informal side tracks and the Peninsula Track cliff line."
+    }
+   ]
+  }
+ ]
+}

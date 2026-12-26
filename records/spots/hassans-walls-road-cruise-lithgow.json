@@ -1,0 +1,211 @@
+{
+  "id": "hassans-walls-road-cruise-lithgow",
+  "name": "Hassans Walls Road night cruise, Lithgow",
+  "subareaId": "lithgow-hassans-walls",
+  "location": {
+    "lat": -33.506,
+    "lng": 150.157,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hassans Walls Lookout car park, end of the road",
+    "lat": -33.51425,
+    "lng": 150.15096,
+    "note": "Turn around here. Cliff edge beyond the car park."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "lithgow-council-bushland",
+  "route": {
+    "kind": "public-road",
+    "name": "Hassans Walls Road",
+    "source": {
+      "url": "https://council.lithgow.com/download/8459",
+      "title": "Lithgow City Council: Hassans Walls Reserve Plan of Management 2017, Hassans Walls Road suits 2WD and is the main access, network of roads, fire trails and tracks",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Lithgow City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://council.lithgow.com/download/8459",
+      "title": "Lithgow City Council: Hassans Walls Reserve Plan of Management 2017, Hassans Walls Road suits 2WD and is the main access, network of roads, fire trails and tracks",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.506&lng=150.157&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 56,
+    "last90Days": 10,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Forest both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Sheltered gully below Lithgow",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 9.4,
+    "ascentM": 275,
+    "surface": "Unsealed reserve road, suits 2WD (council)"
+  },
+  "howTo": [
+    "Drive up from Lithgow at a crawl after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "The low stretch out of town runs beside a damp gully: best chance of frogs on the road after rain.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "The reserve sits at about 1,000 m, so pick the warmest nights. Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cliffs at the lookouts: stay in the car park after dark",
+    "Narrow, winding unsealed road with no shoulder in places",
+    "Mountain bikes and walkers share the reserve",
+    "Wallabies and wombats on the road"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://council.lithgow.com/download/8459",
+        "title": "Lithgow City Council: Hassans Walls Reserve Plan of Management 2017, Hassans Walls Road suits 2WD and is the main access, network of roads, fire trails and tracks",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.506&lng=150.157&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "OpenStreetMap maps no gate on the road, and the council plan of management describes it as the main public access with no closing time.",
+    "source": {
+      "url": "https://council.lithgow.com/download/8459",
+      "title": "Lithgow City Council: Hassans Walls Reserve Plan of Management 2017, Hassans Walls Road suits 2WD and is the main access, network of roads, fire trails and tracks",
+      "checked": "2026-12-26"
+    }
+  }
+}

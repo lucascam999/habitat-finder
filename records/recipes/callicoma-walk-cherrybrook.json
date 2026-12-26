@@ -1,0 +1,57 @@
+{
+ "spotId": "callicoma-walk-cherrybrook",
+ "options": [
+  {
+   "id": "berowra-creek",
+   "label": "Down to Berowra Creek",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Blackwattle and Callicoma tracks from the Lakes of Cherrybrook down to Berowra Creek, back the same way.",
+   "waypoints": [
+    [
+     151.04615,
+     -33.72104
+    ],
+    [
+     151.05208,
+     -33.71906
+    ],
+    [
+     151.05365,
+     -33.71957
+    ],
+    [
+     151.05697,
+     -33.71982
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Berowra Creek",
+     "habitat": "wetland-creek",
+     "text": "Stand still and listen for frogs before using a torch, then return the same way."
+    }
+   ],
+   "source": "osm"
+  },
+  {
+   "id": "blackwattle",
+   "label": "Blackwattle track only",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The council section of the Blackwattle track from the Lakes of Cherrybrook to the Callicoma track junction, then back.",
+   "waypoints": [
+    [
+     151.04615,
+     -33.72104
+    ],
+    [
+     151.05208,
+     -33.71906
+    ]
+   ],
+   "source": "osm"
+  }
+ ]
+}

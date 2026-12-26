@@ -1,0 +1,190 @@
+{
+  "id": "happy-valley-track-mount-wilson",
+  "name": "Happy Valley Track, Mount Wilson",
+  "subareaId": "mount-wilson-village",
+  "location": {
+    "lat": -33.502,
+    "lng": 150.4,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Happy Valley picnic area, Mount Irvine Road",
+    "lat": -33.4994,
+    "lng": 150.3979,
+    "note": "Pull right off the narrow road at the picnic area. The track starts across the road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "blue-mountains-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Happy Valley Track",
+    "source": {
+      "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+      "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "Blue Mountains City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+      "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.4&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 13,
+    "last90Days": 2,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Rainforest and tree fern gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Waterfall Creek at the bottom",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 1.4,
+    "ascentM": 173,
+    "surface": "Steep rainforest track, slippery at the bottom"
+  },
+  "howTo": [
+    "Cross Mount Irvine Road from the picnic area and take the left track down through the rainforest.",
+    "Take your time: it is short but steep. Listen at the stream and small waterfall at the bottom, then scan banks and tree fern trunks from the track.",
+    "Turn around at the stream and climb back the same way.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "The route sits at about 760 to 920 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "Steep, and slippery at the bottom: skip it after rain",
+    "A fallen tree lies across the start (Mt Wilson Progress Association)",
+    "Look both ways crossing the narrow road at night",
+    "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://mtwilson.com.au/17-walks/the-mt-wilson-village-walks",
+        "title": "Mt Wilson Progress Association: the village walks (starts, times, difficulty)",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mtwilson.com.au/18-walks/outside-the-village-or-towards-mt-irvine",
+        "title": "Mt Wilson Progress Association: walks outside the village or towards Mt Irvine",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+        "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/312",
+        "title": "NSW Crown Land layer: reserve under the walk (Mount Wilson: Group Sights Reserves)",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.502&lng=150.4&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  }
+}

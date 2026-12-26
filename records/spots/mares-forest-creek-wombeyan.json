@@ -1,0 +1,169 @@
+{
+  "id": "mares-forest-creek-wombeyan",
+  "name": "Mares Forest Creek Track, Wombeyan",
+  "subareaId": "wombeyan-caves",
+  "location": {
+    "lat": -34.309,
+    "lng": 149.967,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Wombeyan Caves campground",
+    "lat": -34.3049,
+    "lng": 149.9713,
+    "note": "Park near the campground, not in the day car park, which NPWS locks from 4:30pm to 9am."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "wombeyan-kcr",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mares Forest Creek walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+      "title": "NPWS: Mares Forest Creek walking track visitor info, 3.2 km return, Grade 4, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+      "title": "NPWS: Mares Forest Creek walking track visitor info, 3.2 km return, Grade 4, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.309&lng=149.967&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 21,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Creek and rock pools",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry limestone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.8,
+    "ascentM": 59,
+    "surface": "Reserve road, then a formed track with short steep parts"
+  },
+  "howTo": [
+    "Walk down the reserve road from the campground and join the Mares Forest Creek track.",
+    "Listen at the creek crossings and scan the rocks along the water for stream frogs.",
+    "Turn around where the map line ends, before the steep drop into the gorge.",
+    "It is a long drive, so it suits a night camping at the caves."
+  ],
+  "hazards": [
+    "Steep drops into the gorge past the turnaround: turn back where the map says",
+    "Caves are off limits without a guide or ticket",
+    "The road in from Mittagong is closed until further notice: come through Goulburn and Taralga",
+    "Little phone signal and no fuel"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+        "title": "NPWS: Mares Forest Creek walking track visitor info, 3.2 km return, Grade 4, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track",
+        "title": "NPWS: Mares Forest Creek walking track, limestone and marble gorge",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.309&lng=149.967&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

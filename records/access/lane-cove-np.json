@@ -1,0 +1,35 @@
+{
+  "id": "lane-cove-np",
+  "name": "Lane Cove National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Lane Cove National Park",
+  "closure": "whole-park",
+  "hours": {
+    "daylightSaving": {
+      "open": "09:00",
+      "close": "19:00"
+    },
+    "standard": {
+      "open": "09:00",
+      "close": "18:00"
+    }
+  },
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "No evening parking inside the park."
+  },
+  "notes": "NPWS states the park is open 9am to 7pm in daylight saving and until 6pm otherwise, so after-dark walk-ins inside the NP boundary are treated as not legal until shown otherwise. Ungated street entries (for example Kingsford Ave for the STEP Track) may lead onto council land first: those parts need their own access record.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park/visitor-info",
+      "title": "NPWS: Lane Cove National Park visitor info",
+      "checked": "2026-12-19"
+    },
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-lane-cove-national-park/visitor-info",
+      "title": "NPWS: Great North Walk, Lane Cove NP visitor info",
+      "checked": "2026-12-19"
+    }
+  ]
+}

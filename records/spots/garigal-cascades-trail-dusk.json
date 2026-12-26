@@ -1,0 +1,187 @@
+{
+  "id": "garigal-cascades-trail-dusk",
+  "name": "Cascades Trail to Middle Harbour Creek (Garigal)",
+  "subareaId": "garigal-upper-middle-harbour",
+  "location": {
+    "lat": -33.728,
+    "lng": 151.186,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Douglas St, St Ives (street parking near Acron Oval)",
+    "lat": -33.7258,
+    "lng": 151.1774,
+    "note": "Street parking on Douglas St, outside the park. NPWS lists Douglas St as a park entry."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek"
+  ],
+  "accessId": "garigal-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Cascades Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/cascades-trail/visitor-info",
+      "title": "NPWS: Cascades trail (starts at the oval at the end of Douglas St and Gwyn Close, St Ives; medium fire trail; street parking on Douglas St; limited mobile reception)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.728&lng=151.186&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 190,
+    "last90Days": 14,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Middle Harbour Creek pools and cascades",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone woodland along the fire trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.2,
+    "ascentM": null,
+    "surface": "Fire trail, medium difficulty (NPWS), down to the creek and back up"
+  },
+  "howTo": [
+    "Park on Douglas St and walk the fire trail down from the oval to Middle Harbour Creek, back the same way. Garigal National Park closes at 8pm in daylight saving (6pm otherwise) and NPWS treats entering after close as an offence: the app shows a closing-time warning.",
+    "Late light: scan the trail for Lace Monitors, then the creek rocks for Water Dragons and Water Skinks.",
+    "After dark: listen at the creek and soaks before using a torch. Striped Marsh Frog, Common Eastern Froglet, Red-crowned Toadlet and Leaf-green Tree Frog were logged here on 14 Nov 2026. Threatened frogs (Red-crowned Toadlet, Giant Burrowing Frog) are at reserve level only: listen and look, never handle.",
+    "Look, never touch or lift. Check rock faces with a torch for Broad-tailed Geckos."
+  ],
+  "hazards": [
+    "Park closes at 8pm in daylight saving, 6pm otherwise (NPWS)",
+    "Limited mobile reception (NPWS)",
+    "Creek rocks are slippery; creeks rise fast after rain"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/cascades-trail/visitor-info",
+        "title": "NPWS: Cascades trail (starts at the oval at the end of Douglas St and Gwyn Close, St Ives; medium fire trail; street parking on Douglas St; limited mobile reception)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+        "title": "NPWS: Garigal National Park is open 6am to 6pm, 8pm in daylight saving",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Garigal National Park (first few hundred metres of each track are Ku-ring-gai council land)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.728&lng=151.186&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

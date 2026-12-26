@@ -1,0 +1,159 @@
+{
+  "id": "little-digger-track-moores-creek",
+  "name": "Little Digger Track, Moores Creek (Roseville)",
+  "subareaId": "middle-harbour-lindfield-roseville",
+  "location": {
+    "lat": -33.7735,
+    "lng": 151.1915,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Roseville Ave at Amarna Pde, Roseville (street)",
+    "lat": -33.7782,
+    "lng": 151.1865,
+    "note": "Track start under the old oak opposite Little Digger Park. Residential street: park legally and quietly."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Little Digger Track",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Little-Digger-Track",
+      "title": "Ku-ring-gai Council: Little Digger Track (starts at Roseville Ave and Amarna Pde opposite Little Digger Park, follows Moores Creek past the golf course into a sandstone gully to the Carlyle Rd fire trail junction; 2 km return, medium)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the Moores Creek valley from Roseville Ave to Moores Creek Reserve is outside Garigal NP",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7735&lng=151.1915&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 53,
+    "last90Days": 4,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Moores Creek pools and small falls",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Ferny sandstone gully and overhangs",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2,
+    "ascentM": null,
+    "surface": "Bush track with steps down into a sandstone gully (KRG: 2 km return, medium)"
+  },
+  "howTo": [
+    "Park on Roseville Ave and start at the oak tree opposite Little Digger Park, at the corner of Amarna Pde.",
+    "Follow the signed track past the golf course (about 350 m of it is on street footpaths around Carnarvon Rd) and down into the Moores Creek gully, stopping at each pool to listen for frogs.",
+    "Scan the sandstone overhangs by headlamp for geckos, without touching or lifting anything.",
+    "Turn back at the Carlyle Rd fire trail junction. Do not carry on along the Two Creeks Track to Middle Harbour at night: the council brochure says that track passes through Garigal NP, which is closed after dark."
+  ],
+  "hazards": [
+    "Track is impassable during rain (KRG brochure)",
+    "Steps and slippery sandstone in the gully",
+    "Urban runoff: litter and a sewage smell reported at the first pool, so keep hands out of the water"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Little-Digger-Track",
+        "title": "Ku-ring-gai Council: Little Digger Track (starts at Roseville Ave and Amarna Pde opposite Little Digger Park, follows Moores Creek past the golf course into a sandstone gully to the Carlyle Rd fire trail junction; 2 km return, medium)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/ia-things-to-do/two-creeks-track.pdf",
+        "title": "Ku-ring-gai Council: Two Creeks Track brochure (Moores Creek; impassable during rain; the track passes through Garigal National Park)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://hikingtheworld.blog/2021/09/05/two-creeks-track-loop-a-short-but-scenic-circuit/",
+        "title": "Hiking the World: Two Creeks Track loop (Little Digger Track: ferny gully, sandstone overhangs, side tracks to Babbage Falls and Little Falls; litter and a sewage smell at the first pool)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the Moores Creek valley from Roseville Ave to Moores Creek Reserve is outside Garigal NP",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0",
+        "title": "NSW POI layer: Little Digger Park (-33.7773, 151.1866) and Moores Creek Reserve",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7735&lng=151.1915&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

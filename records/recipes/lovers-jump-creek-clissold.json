@@ -1,0 +1,53 @@
+{
+ "spotId": "lovers-jump-creek-clissold",
+ "options": [
+  {
+   "id": "footbridge",
+   "label": "Creek to the footbridge",
+   "mode": "walk",
+   "pick": "main",
+   "source": "osm",
+   "summary": "Down the management trail from Clissold Rd and along Lovers Jump Creek to the metal footbridge, back the same way.",
+   "waypoints": [
+    [
+     151.1416,
+     -33.7082
+    ],
+    [
+     151.14265,
+     -33.70531
+    ],
+    [
+     151.14469,
+     -33.70147
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Metal footbridge",
+     "habitat": "wetland-creek",
+     "text": "Turn back here and return the same way."
+    }
+   ]
+  },
+  {
+   "id": "first-ford",
+   "label": "Down to the creek",
+   "mode": "walk",
+   "pick": "short",
+   "source": "osm",
+   "summary": "The management trail down to Lovers Jump Creek and back.",
+   "waypoints": [
+    [
+     151.1416,
+     -33.7082
+    ],
+    [
+     151.14265,
+     -33.70531
+    ]
+   ]
+  }
+ ]
+}

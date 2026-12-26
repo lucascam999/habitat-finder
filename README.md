@@ -9,7 +9,8 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 | Folder | What is in it |
 |---|---|
 | `index.html`, `src/` | App logic and UI. Plain ES modules, no build step. |
-| `data/` | Spots, species, subareas and access records. Data only, no logic. |
+| `records/` | One small file per spot for its details, route, checks and local records, and one per subarea and access record. Add and change spots here. |
+| `data/` | Species, habitat and the rest. Data only, no logic. `spots.json`, `routes.json`, `access.json`, `subareas.json`, `feasibility.json`, `spot-habitat.json` and `local-records.json` are joined from `records/` and are not in git. |
 | `schemas/` | JSON schemas every data record is checked against when the app loads. |
 | `tests/unit/` | Node tests: validator, schemas, cross-file rules, house style. |
 | `tests/e2e/` | Headless Chromium tests of the real app. Fail on any console error. |
@@ -30,7 +31,7 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 
 `build.py` draws a route; it does not prove a person can walk it. `scripts/feasibility/check.py` lays every route over a second map (OpenStreetMap) and measures what is under it: main roads, streets, gaps with no track, how far the parking pin is from a road, any gap between the car and the start, turnarounds on a road, and whether a cruise has a public car park. Limits are in `src/feasibility.js`. `tests/unit/feasibility.test.js` fails when a spot breaks one, or when its route or parking changed after its last check.
 
-After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <spotId>`. Fix what it finds. Only add a `reviewed` reason to `data/feasibility.json` when a source or an aerial photo settles it, and take the spot out if nothing does.
+After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <spotId>`. Fix what it finds. Only add a `reviewed` reason to `records/feasibility/<spotId>.json` when a source or an aerial photo settles it, and take the spot out if nothing does.
 
 ## Edit spot details
 

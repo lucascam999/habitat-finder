@@ -1,0 +1,196 @@
+{
+  "id": "nullo-mountain-road-cruise",
+  "name": "Nullo Mountain Road night cruise, Rylstone",
+  "subareaId": "nullo-mountain",
+  "location": {
+    "lat": -32.7315,
+    "lng": 150.2245,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Large clearing beside Nullo Mountain Road",
+    "lat": -32.74865,
+    "lng": 150.2214,
+    "note": "Turn in to the old quarry clearing on the west side of the road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "nullo-mountain-state-forest",
+  "route": {
+    "kind": "public-road",
+    "name": "Nullo Mountain Road",
+    "source": {
+      "url": "https://www.midwestern.nsw.gov.au/files/assets/public/v/1/council-meetings/2024/1.-21-february-2024/report-council-meeting-21-february-2024-6.4-nullo-mountain-road-maintenance.pdf",
+      "title": "Mid-Western Regional Council, February 2024: Nullo Mountain Road maintenance, partly sealed council road",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: mapped road and track",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.7315&lng=150.2245&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Cool, tall mountain forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 12.5,
+    "ascentM": 180,
+    "surface": "Council road, part sealed, part gravel"
+  },
+  "howTo": [
+    "Drive up in daylight: council has been told parts of the climb are dangerous. Cruise only the flat top after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Pull right off the road to search on foot with a headlamp.",
+    "Turn back where this map line ends, before the first farmhouse.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "It is about 1,000 m up, so only the warmest nights suit reptiles."
+  ],
+  "hazards": [
+    "Steep, narrow climb up the mountain: residents call parts of it dangerous",
+    "Fog and ice in the cooler months",
+    "Wildlife on the road",
+    "No phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.midwestern.nsw.gov.au/files/assets/public/v/1/council-meetings/2024/1.-21-february-2024/report-council-meeting-21-february-2024-6.4-nullo-mountain-road-maintenance.pdf",
+        "title": "Mid-Western Regional Council, February 2024: Nullo Mountain Road maintenance, partly sealed council road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.forestrycorporation.com.au/visit/closures/nullo-mountain-state-forest-closed-for-pest-control-operations",
+        "title": "Forestry Corporation: Nullo Mountain State Forest closure notice, 2 to 4 June 2025 (public entry shut only for those days)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: mapped road and track",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.7315&lng=150.2245&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Council road and the only way in for the farms at the top. No gate is mentioned by council; the one mapped gate is beside the road, not across it.",
+    "source": {
+      "url": "https://www.midwestern.nsw.gov.au/files/assets/public/v/1/council-meetings/2024/1.-21-february-2024/report-council-meeting-21-february-2024-6.4-nullo-mountain-road-maintenance.pdf",
+      "title": "Mid-Western Regional Council: Nullo Mountain Road maintenance report",
+      "checked": "2026-12-26"
+    }
+  }
+}

@@ -5,3 +5,15 @@ playwright-report/
 scripts/routes/cache/
 firestore-debug.log
 __pycache__/
+# Made from records/ by scripts/records/sync.mjs
+/data/spots.json
+/data/routes.json
+/data/access.json
+/data/subareas.json
+/data/feasibility.json
+/data/spot-habitat.json
+/data/local-records.json
+/scripts/routes/recipes.json
+/records/.lock/
+/records/.sync.json
+*.tmp

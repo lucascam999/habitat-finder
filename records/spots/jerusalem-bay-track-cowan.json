@@ -1,0 +1,166 @@
+{
+  "id": "jerusalem-bay-track-cowan",
+  "name": "Jerusalem Bay track from Cowan (Great North Walk)",
+  "subareaId": "cowan-jerusalem-bay",
+  "location": {
+    "lat": -33.592,
+    "lng": 151.182,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cowan station car park, Pacific Hwy (station side)",
+    "lat": -33.59375,
+    "lng": 151.17161,
+    "note": "Public commuter car park at Cowan station, outside any gate. Cross the line by the station footbridge."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Jerusalem Bay track (Great North Walk)",
+    "source": {
+      "url": "https://www.trailhiking.com.au/hikes/jerusalem-bay-track-to-jerusalem-bay-and-back/",
+      "title": "Trail Hiking Australia: Jerusalem Bay track (start Cowan station, Pacific Hwy, -33.5938, 151.1717; 4.9 km return, grade 3, moderate inclines, uneven terrain)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.592&lng=151.182&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 43,
+    "last90Days": 7,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and sandstone outcrops on the way down",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Gully creek and soaks above Jerusalem Bay",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.7,
+    "ascentM": null,
+    "surface": "Uneven bush track with moderate inclines (Trail Hiking Australia: 4.9 km return, grade 3)"
+  },
+  "howTo": [
+    "Park at Cowan station and follow the Great North Walk signs down to Jerusalem Bay, back the same way. Do not go north past the park boundary into Muogamarra Nature Reserve, which is closed except on open days.",
+    "Torch the sandstone outcrops on the ridge for snakes and geckos, then listen along the gully creek above the bay for frogs. Look, never touch or lift. Threatened species at area level only."
+  ],
+  "hazards": [
+    "Steep climb back up from the bay",
+    "Uneven, rocky track: slow going at night",
+    "Pacific Hwy at the station: cross only at the station footbridge"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.trailhiking.com.au/hikes/jerusalem-bay-track-to-jerusalem-bay-and-back/",
+        "title": "Trail Hiking Australia: Jerusalem Bay track (start Cowan station, Pacific Hwy, -33.5938, 151.1717; 4.9 km return, grade 3, moderate inclines, uneven terrain)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park",
+        "title": "NPWS: Great North Walk, Ku-ring-gai Chase NP",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.592&lng=151.182&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

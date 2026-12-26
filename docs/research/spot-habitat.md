@@ -1,6 +1,6 @@
 # Water and habitat at each spot
 
-Checked 24 Dec 2026, after Lucas asked us to assess everything everywhere, water quality included. Data: `data/spot-habitat.json` (measured), `data/water-tests.json` (published tests). Rules: `src/spot-habitat.js`.
+Checked 24 Dec 2026, after Lucas asked us to assess everything everywhere, water quality included. Data: `records/spot-habitat/` (measured), `data/water-tests.json` (published tests). Rules: `src/spot-habitat.js`.
 
 ## What is measured, for every route option
 

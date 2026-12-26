@@ -1,0 +1,144 @@
+{
+  "id": "rocky-point-trail-bouddi",
+  "name": "Rocky Point trail to Allen Strom lookout (Bouddi)",
+  "subareaId": "bouddi-peninsula",
+  "location": {
+    "lat": -33.516,
+    "lng": 151.365,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Unsealed car park at the top of Wards Hill Rd",
+    "lat": -33.51406,
+    "lng": 151.36949,
+    "note": "NPWS: opposite Maitland Bay Dr at the top of Wards Hill Rd. No gate listed."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "bouddi-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Rocky Point trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/rocky-point-trail",
+      "title": "NPWS: Rocky Point trail (from the unsealed car park at the top of Wards Hill Rd, opposite Maitland Bay Dr; 1 km one way to Allen Strom lookout; trails suitable for walking)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Bouddi National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.365&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 17,
+    "last90Days": 0,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and sandstone outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Damp heath and soaks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2,
+    "ascentM": null,
+    "surface": "Easy fire trail, 1 km each way to Allen Strom lookout (NPWS)"
+  },
+  "howTo": [
+    "Walk the fire trail west from Wards Hill Rd to Allen Strom lookout and back.",
+    "Diamond Pythons (6 records within 1 km) use the sandstone outcrops: torch the rock edges slowly. Stay back from the lookout edge. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+  ],
+  "hazards": [
+    "Lookout cliff edge at the end: stay on the track",
+    "Mountain bikes share the trail by day"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/rocky-point-trail",
+        "title": "NPWS: Rocky Point trail (from the unsealed car park at the top of Wards Hill Rd, opposite Maitland Bay Dr; 1 km one way to Allen Strom lookout; trails suitable for walking)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+        "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Bouddi National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.365&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

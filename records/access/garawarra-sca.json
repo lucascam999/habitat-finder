@@ -1,0 +1,30 @@
+{
+  "id": "garawarra-sca",
+  "name": "Garawarra State Conservation Area",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Garawarra State Conservation Area",
+  "closure": "whole-park",
+  "hours": {
+    "daylightSaving": {
+      "open": "06:00",
+      "close": "20:00"
+    },
+    "standard": {
+      "open": "07:00",
+      "close": "17:00"
+    }
+  },
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Street parking in Helensburgh, outside the reserve."
+  },
+  "notes": "NPWS gives the hours as sunrise to sunset, so the clock times here are approximate (Sydney sunset is about 8pm in summer and 5pm in winter).",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garawarra-state-conservation-area/visitor-info",
+      "title": "NPWS: Garawarra State Conservation Area visitor info (open sunrise to sunset)",
+      "checked": "2026-12-26"
+    }
+  ]
+}

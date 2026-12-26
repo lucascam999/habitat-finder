@@ -1,0 +1,213 @@
+{
+  "id": "blue-gum-walk",
+  "name": "Blue Gum Walk, Joes Mountain and Waitara Creek",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.7005,
+    "lng": 151.0868,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Rosemead Rd, Hornsby (street)",
+    "lat": -33.7005,
+    "lng": 151.0868,
+    "note": "Walk start per Hornsby Council. Street parking; check signs."
+  },
+  "walkInKm": 0.3,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "hornsby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Blue Gum Walk",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+      "title": "Hornsby Shire Council: Blue Gum Walk",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Hornsby Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NSW NPWS Estate layer: start is council land, lower walk is Berowra Valley NP",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.697&lng=151.085&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1.5 km",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1.5,
+    "allTime": 381,
+    "last90Days": 29,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Blue gum forest and gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Waitara Creek cascades and pools",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone walls and boulders",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4,
+    "ascentM": 200,
+    "surface": "Bush track with steep descents, loose surfaces and creek crossings"
+  },
+  "howTo": [
+    "Park on Rosemead Rd, Hornsby, and start down the Blue Gum Walk into the blue gum forest.",
+    "Work the gully floor slowly. Golden-crowned Snakes hunt in leaf litter on warm, humid nights: look along track edges, never turn rocks or logs.",
+    "At Waitara Creek, stop at each cascade and pool to listen before using a torch.",
+    "Scan sandstone walls and boulders by headlamp for Broad-tailed Geckos.",
+    "Turn back the way you came, or before any crossing that looks high."
+  ],
+  "hazards": [
+    "Creek crossings may be impassable after heavy rain (check the Waitara Creek crossing near Ginger Meggs Park)",
+    "Fishponds stepping stones flood, and the pool has a history of swimming deaths",
+    "Steep, slippery or loose sections and fallen timber",
+    "Limited mobile coverage: download the map first",
+    "Do not walk on Total Fire Ban days"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Blue-Gum-Walk",
+        "title": "Hornsby Shire Council: Blue Gum Walk",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.trailhiking.com.au/hikes/blue-gum-walk-joes-mountain-circuit/",
+        "title": "Trail Hiking Australia: Blue Gum Walk, Joes Mountain circuit (trailhead coordinates)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://bushwalk.com/j/RGA5XX",
+        "title": "Wild Walks: Hornsby to Mt Kuring-gai (Fishponds stepping stones, swimming fatalities)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NSW NPWS Estate layer (trailhead outside the NP, Fishponds inside Berowra Valley NP)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.697&lng=151.085&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1.5 km of the Blue Gum Walk",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}
