@@ -1,0 +1,129 @@
+{
+  "id": "baldy-billy-track-guula-ngurra",
+  "name": "Baldy Billy track, Guula Ngurra National Park",
+  "subareaId": "guula-ngurra-tugalong",
+  "location": {
+    "lat": -34.424,
+    "lng": 150.128,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tugalong Road, outside the park gate",
+    "lat": -34.42588,
+    "lng": 150.13514,
+    "note": "Roadside beside the entry to the Dirrang trail. Pull right off the road and keep the gate clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "guula-ngurra-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Baldy Billy Peak Walking Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/guula-ngurra-national-park/visitor-info",
+      "title": "NPWS: Guula Ngurra National Park visitor info (open to the public, no cars inside)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/guula-ngurra-national-park/visitor-info",
+      "title": "NPWS: Guula Ngurra National Park visitor info (open to the public, no cars inside)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.424&lng=150.128&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 10,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry rocky woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.1,
+    "ascentM": 234,
+    "surface": "Rough walking track"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Walk through the entry and past the locked gate, then follow the walking track.",
+    "Scan logs, tree trunks and rock beside the track. Do not move rocks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Rough track with few signs: keep to the map line",
+    "NPWS rates the full track very steep, for experienced walkers",
+    "Remote: little or no phone signal, and few cars pass"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/guula-ngurra-national-park/visitor-info",
+        "title": "NPWS: Guula Ngurra National Park visitor info (open to the public, no cars inside)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/baldy-billy-peak-walking-track/visitor-info",
+        "title": "NPWS: Baldy Billy Peak walking track visitor info (2WD road, all weather)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.424&lng=150.128&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

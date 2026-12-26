@@ -56,8 +56,8 @@ jobs:
           python -I scripts/habitat/region.py tiles ${{ inputs.areas }} > wanted.txt
           comm -23 wanted.txt built.txt > tiles.txt
           echo "$(wc -l < wanted.txt) tiles wanted, $(wc -l < tiles.txt) to build"
-          # 24 shards, tiles dealt round robin so each gets a mix of busy and empty ones.
-          python3 -c "import json; t=open('tiles.txt').read().split(); print('shards=' + json.dumps([' '.join(t[i::24]) for i in range(24) if t[i::24]]))" >> "$GITHUB_OUTPUT"
+          # About 40 tiles a shard (at most 64), dealt round robin so each gets a mix of busy and empty ones.
+          python3 -c "import json; t=open('tiles.txt').read().split(); n=max(1, min(64, -(-len(t) // 40))); print('shards=' + json.dumps([' '.join(t[i::n]) for i in range(n) if t[i::n]]))" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
@@ -66,7 +66,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 20
       matrix:
         tiles: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
