@@ -3,6 +3,7 @@
 
 import { DAY_GROUP, onlyParts, partChance, partsOf, partVetoes } from './day.js';
 import { KINDS, kindChance } from '../animals.js';
+import { levelOf } from '../status.js';
 
 const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Snakes', geckos: 'Geckos', dusk: 'Day' };
 const GROUP_NOUN = { frogs: 'frog', snakes: 'snake', geckos: 'gecko', dusk: 'day' };
@@ -67,6 +68,7 @@ export function spotView(full, speciesById, { top = 5, time = 'all', part = time
     walks: walkNote(s),
     drive: driveNote(s),
     threatened: Boolean(speciesById.get(s.speciesId)?.threatened),
+    level: levelOf(speciesById.get(s.speciesId)),
     chance: s.today,
     best: s.bestDay,
     pct: pct(s.today)

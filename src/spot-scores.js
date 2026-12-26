@@ -107,7 +107,7 @@ export function spotScores({ score, sites, taxonOf, start, onPick, whyOf, specie
     const safe = vetoed ? ` on a safe ${b.part}` : '';
     const byId = new Map(mine.map((s) => [s.id, s]));
     // Coloured as in every list, unless they show a safe outing instead of this one.
-    const pics = (kind ? chance.slice(0, FIRST) : why?.notable ?? []).map(({ id, name, pct: p, threatened }) => ({ id, name, pct: p, threatened, go: vetoed || !byId.has(id) ? null : goFor(byId.get(id).chance, { speciesId: id, spotBest: byId.get(id).best }, score.night) }));
+    const pics = (kind ? chance.slice(0, FIRST) : why?.notable ?? []).map(({ id, name, pct: p, threatened, level }) => ({ id, name, pct: p, threatened, level, go: vetoed || !byId.has(id) ? null : goFor(byId.get(id).chance, { speciesId: id, spotBest: byId.get(id).best }, score.night) }));
     const list = kind ? (chance.length > FIRST ? chanceList(chance, 0) : null) : chance.length ? chanceList(chance, FIRST) : null;
     const estimate = el('small', {}, 'Estimated chance in 2 hours, never a guarantee');
     under.dataset.under = `${b.part}-${b.kind}`;

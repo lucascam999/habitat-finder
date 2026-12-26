@@ -12,6 +12,7 @@ import { roadInNote } from './road-in.js';
 import { hasLines } from './route-lines.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
+import { levelOf, levelTag } from './status.js';
 import { goFor } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { waterView } from './spot-habitat.js';
@@ -119,7 +120,8 @@ export function speciesByZone(spot, speciesById) {
         group: GROUP_LABEL[t.group],
         dusk: t.group === 'dusk',
         likelihood: t.likelihood,
-        threatened: Boolean(speciesById.get(t.speciesId)?.threatened)
+        threatened: Boolean(speciesById.get(t.speciesId)?.threatened),
+        level: levelOf(speciesById.get(t.speciesId))
       }))
     };
   });
@@ -301,7 +303,7 @@ export function speciesChanceList(items, first = 6, night = undefined) {
   const some = items.some((s) => s.chance > 0);
   const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${s.chance > 0 || !some ? go.level : 'na'}` },
     el('div', { class: 'sc-top' },
-      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), speciesLink(s.id, s.name)),
+      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), speciesLink(s.id, s.name), s.level ? levelTag(s.level) : ''),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
     el('div', { class: 'sc-bar' }, el('i', { style: `width: ${s.pct}%` })),
     el('small', {}, [s.kind, s.estimate ? `${s.likelihood}, estimate from its habitat` : s.likelihood, s.walks, s.drive, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
@@ -572,7 +574,7 @@ export function renderSpotDetail(root, ctx) {
     const list = el('ul', { class: 'sd-species' });
     for (const s of z.species) {
       list.append(el('li', { class: s.dusk ? 'dusk' : '' },
-        el('span', {}, speciesLink(s.id, s.name), s.threatened ? el('em', {}, ' threatened, area level only') : null),
+        el('span', {}, speciesLink(s.id, s.name), s.level ? levelTag(s.level) : null, s.threatened ? el('em', {}, ' threatened, area level only') : null),
         el('span', { class: `lk ${s.likelihood}` }, s.dusk ? `day, ${s.likelihood}` : s.likelihood)));
     }
     zones.append(el('details', { class: 'sd-zone' },

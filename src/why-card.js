@@ -2,6 +2,7 @@
 // an opened spot on Today (Lucas, 26 Dec 2026). The wording and numbers come
 // from src/scoring/why.js; src/spot-scores.js puts them on the spot page.
 import { targetMark } from './marks.js';
+import { levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -30,13 +31,13 @@ export function whyList(why) {
 /**
  * A row of species with photos. A tap on one opens its Intel page, which also
  * credits the photo.
- * @param {{id: string, name: string, pct: number, threatened: boolean, go?: object|null}[]} species
+ * @param {{id: string, name: string, pct: number, threatened: boolean, level?: string|null, go?: object|null}[]} species
  */
 export function speciesPics(species, { photosOf = () => [], onOpenSpecies } = {}) {
   return el('div', { class: 'why-row' }, ...species.map((s) => {
     const b = el('button', { type: 'button', class: 'why-sp', 'data-notable': s.id },
       picture(s.name, photosOf(s.id)[0]),
-      el('span', { class: 'why-name' }, targetMark(s.id), s.name),
+      el('span', { class: 'why-name' }, targetMark(s.id), s.name, s.level ? levelTag(s.level) : null),
       el('b', s.go ? { class: `go-${s.go.level}`, title: `${s.go.word}: ${s.go.why}` } : {}, `${s.pct}%`),
       s.threatened ? el('small', {}, 'threatened, area level only') : null);
     b.addEventListener('click', () => onOpenSpecies?.(s.id));

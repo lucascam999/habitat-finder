@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Threatened status of every species, from the official lists.
+
+  python3 -I scripts/conservation-status.py           compare data/species.json with the lists
+  python3 -I scripts/conservation-status.py --write   write the statuses into data/species.json
+
+NSW and national: the NSW Government's BioNet species names service (one call).
+World: the IUCN Red List, read through GBIF, which hosts a copy.
+BioNet does not name the Indo-Pacific House Gecko (introduced), so it is always reported.
+Where BioNet is behind or leaves an animal out, FIXES below holds the answer
+from the primary source. Check each of those by hand when this is run again.
+Escaped pets are skipped: they are not wild here and the app hides them.
+"""
+import datetime
+import json
+import sys
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+FILE = Path(__file__).resolve().parent.parent / 'data' / 'species.json'
+TODAY = datetime.datetime.now(ZoneInfo('Australia/Sydney')).date().isoformat()
+BIONET = 'https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames'
+LEVEL = {'Not Listed': 'NL', 'Vulnerable': 'V', 'Endangered': 'E', 'Critically Endangered': 'CE'}
+RED = {'LEAST_CONCERN': 'LC', 'NEAR_THREATENED': 'NT', 'VULNERABLE': 'V', 'ENDANGERED': 'E', 'CRITICALLY_ENDANGERED': 'CE', 'DATA_DEFICIENT': 'DD'}
+LISTED = {'V', 'E', 'CE'}
+
+# BioNet keeps tree frogs in Litoria and a few others under older names.
+OLD_NAME = {
+    'fletchers-frog': 'Lechriodus fletcheri', 'sudells-frog': 'Neobatrachus sudellae', 'whites-skink': 'Liopholis whitii',
+    'giant-burrowing-frog': 'Heleioporus australiacus australiacus', 'southern-stuttering-frog': 'Mixophyes balbus',
+    'robust-velvet-gecko': 'Nebulifera robusta'
+}
+
+TURTLES = {'url': 'https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles', 'title': 'Australian Government: Marine turtles in Australia', 'checked': '2026-12-27'}
+FIXES = {
+    # The Sydney subspecies was moved up on 30 Oct 2026. BioNet still said Vulnerable on 27 Dec 2026.
+    'giant-burrowing-frog': {'nsw': {'level': 'E', 'listedAs': 'Heleioporus australiacus australiacus', 'source': {
+        'url': 'https://www.environment.nsw.gov.au/sites/default/files/2026-10/final-determination-heleioporus-australiacus-australiacus-301026.pdf',
+        'title': 'NSW Threatened Species Scientific Committee, final determination, 30 October 2026', 'checked': '2026-12-27'}}},
+    # BioNet carries no national status for these two.
+    'olive-ridley-sea-turtle': {'national': {'level': 'E', 'source': TURTLES}},
+    'flatback-sea-turtle': {'national': {'level': 'V', 'source': TURTLES}}
+}
+
+
+def get(url):
+    for left in (2, 1, 0):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return json.load(r)
+        except OSError:
+            if not left:
+                raise
+
+
+def bionet():
+    q = urllib.parse.urlencode({
+        '$filter': "class eq 'Reptilia' or class eq 'Amphibia'",
+        '$select': 'scientificName,class,isCurrent,stateConservation,countryConservation,TSProfileID'}, quote_via=urllib.parse.quote)
+    rows = get(f'{BIONET}?{q}')['value']
+    out = {}
+    for r in sorted(rows, key=lambda r: r['isCurrent'] == 'true'):  # a current name wins over an old one
+        out[r['scientificName']] = r
+    return out
+
+
+def stem(word):
+    for end in ('us', 'um', 'is', 'a', 'e'):
+        if word.endswith(end):
+            return word[:-len(end)]
+    return word
+
+
+def bionet_row(sp, rows):
+    name = OLD_NAME.get(sp['id'], sp['scientificName'])
+    if name in rows:
+        return rows[name]
+    ep = stem(name.split()[1])
+    hits = [r for n, r in rows.items() if n.startswith('Litoria ') and len(n.split()) == 2 and stem(n.split()[1]) == ep]
+    return hits[0] if sp['family'] == 'Pelodryadidae' and len(hits) == 1 else None
+
+
+def red_list(names):
+    """(level, GBIF key) under the first name GBIF knows as a species."""
+    for name in names:
+        m = get('https://api.gbif.org/v1/species/match?' + urllib.parse.urlencode({'name': name}))
+        if m.get('rank') not in ('SPECIES', 'SUBSPECIES'):
+            continue
+        key = m.get('acceptedUsageKey') if m['rank'] == 'SPECIES' and m.get('acceptedUsageKey') else m.get('speciesKey', m['usageKey'])
+        level = RED.get(get(f'https://api.gbif.org/v1/species/{key}/iucnRedListCategory').get('category'))
+        # Known but not assessed: an older, wider name's category is not this animal's.
+        return (level, key) if level else None
+    return None
+
+
+def status_for(sp, rows):
+    row = bionet_row(sp, rows)
+    if not row:
+        return None, 'no BioNet name matched'
+    out = {}
+    renamed = {'listedAs': row['scientificName']} if row['scientificName'] != sp['scientificName'] else {}
+    page = f"https://threatenedspecies.bionet.nsw.gov.au/profile?id={row['TSProfileID']}" if row['TSProfileID'] else BIONET
+    for key, field in (('nsw', 'stateConservation'), ('national', 'countryConservation')):
+        out[key] = {'level': LEVEL[row[field]], **renamed, 'source': {'url': page, 'title': 'NSW Government BioNet', 'checked': TODAY}}
+    out.update(FIXES.get(sp['id'], {}))
+    red = red_list([sp['scientificName'], row['scientificName']])
+    if red:
+        out['redList'] = {'level': red[0], 'source': {'url': f'https://www.gbif.org/species/{red[1]}', 'title': 'IUCN Red List, through GBIF', 'checked': TODAY}}
+    listed = {out['nsw']['level'], out['national']['level']} & LISTED
+    return (out if listed or (red and red[0] in LISTED | {'NT'}) else None), None
+
+
+def levels(status):
+    return {k: v['level'] for k, v in (status or {}).items()}
+
+
+def main():
+    raw = json.loads(FILE.read_text())
+    rows = bionet()
+    wild = [s for s in raw['species'] if not s.get('escapee')]
+    with ThreadPoolExecutor(6) as pool:
+        found = list(pool.map(lambda s: status_for(s, rows), wild))
+    changed = 0
+    for sp, (status, problem) in zip(wild, found):
+        if problem:
+            print(f"{sp['id']}: {problem}, check by hand")
+            continue
+        if levels(status) != levels(sp.get('status')):
+            changed += 1
+            print(f"{sp['id']}: {levels(sp.get('status')) or 'none'} -> {levels(status) or 'none'}")
+        on_a_list = bool(status and {status['nsw']['level'], status['national']['level']} & LISTED)
+        if on_a_list != sp['threatened']:
+            print(f"{sp['id']}: threatened is {sp['threatened']} but the lists say {on_a_list}, check by hand")
+        if '--write' in sys.argv:
+            sp.pop('status', None)
+            if status:
+                items = list(sp.items())
+                at = [k for k, _ in items].index('threatened') + 1
+                sp.clear()
+                sp.update(items[:at] + [('status', status)] + items[at:])
+    print(f'{len(wild)} species checked, {changed} different from data/species.json')
+    if '--write' in sys.argv:
+        FILE.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + '\n')
+
+
+if __name__ == '__main__':
+    main()
