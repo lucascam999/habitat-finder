@@ -188,7 +188,26 @@ for (const k of [...Object.keys(kinds), 'all']) {
   const rate = fifths.map((f) => f.reduce((a, x) => a + x.y, 0) / f.reduce((a, x) => a + x.e, 0));
   result[k] = { records: y.reduce((a, b) => a + b, 0), overdispersion: Math.round(phi * 100) / 100, effects, heldOut: { from: SPLIT, records: late.reduce((a, x) => a + x.y, 0), worstToBestFifth: rate.map((x) => Math.round((x / rate[2]) * 100) / 100) } };
 }
-writeFileSync(outPath, `${JSON.stringify({ generated: new Date().toISOString().slice(0, 10), point: POINT, from: START, to: rows.at(-1).date, daylightHours: rows.length, kinds: Object.fromEntries(Object.entries(kinds).map(([k, l]) => [k, l.map((s) => s.id)])), result }, null, 1)}\n`);
+// Hot days apart: does the best time move earlier? Records per 100 other
+// records by place in the day, on days reaching 32 C or more against the rest
+// of October to March (warm season both, so season is held roughly level).
+const peakOf = new Map();
+for (const r of rows) peakOf.set(r.date, Math.max(peakOf.get(r.date) ?? -99, r.w.temp));
+const PARTS = [0.25, 0.5, 0.75];
+const hotDays = {};
+for (const k of Object.keys(kinds)) {
+  const cell = () => Array.from({ length: 4 }, () => ({ records: 0, effort: 0 }));
+  const by = { hot: cell(), other: cell() };
+  for (const r of rows) {
+    if (![10, 11, 12, 1, 2, 3].includes(Number(r.date.slice(5, 7)))) continue;
+    const c = by[peakOf.get(r.date) >= 32 ? 'hot' : 'other'][binOf(r.w.dayPart, PARTS)];
+    c.records += cache.hist[k][r.key] ?? 0;
+    c.effort += r.effort;
+  }
+  hotDays[k] = Object.fromEntries(Object.entries(by).map(([n, cs]) => [n, cs.map((c, i) => ({ dayPart: label(PARTS, i), records: c.records, per100: Math.round((c.records / c.effort) * 1000) / 10 }))]));
+}
+for (const [k, h] of Object.entries(hotDays)) console.log(`${k}: hot ${h.hot.map((c) => `${c.per100} (${c.records})`).join(', ')} | other ${h.other.map((c) => `${c.per100} (${c.records})`).join(', ')}`);
+writeFileSync(outPath, `${JSON.stringify({ generated: new Date().toISOString().slice(0, 10), point: POINT, from: START, to: rows.at(-1).date, daylightHours: rows.length, kinds: Object.fromEntries(Object.entries(kinds).map(([k, l]) => [k, l.map((s) => s.id)])), result, hotDays }, null, 1)}\n`);
 for (const [k, r] of Object.entries(result)) {
   console.log(`\n${k}: ${r.records} records, dispersion ${r.overdispersion}, held-out fifths ${r.heldOut.worstToBestFifth.join(' ')}`);
   for (const [n, bins] of Object.entries(r.effects)) console.log(`  ${n}: ${bins.map((b) => `${b.bin}=${b.multiplier}${b.records < 30 ? '?' : ''}`).join('  ')}`);

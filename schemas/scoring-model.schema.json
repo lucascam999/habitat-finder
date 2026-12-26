@@ -5,7 +5,7 @@
   "file": { "key": "groups" },
   "$defs": {
     "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
-    "input": { "enum": ["tempWindow", "meanMin10", "rain24", "rain72", "rainDuring", "windMax", "gustMax", "rhWindow", "moonlight", "cloudDay", "cloudWindow", "dayPart", "thunder"] },
+    "input": { "enum": ["tempWindow", "tempMax", "meanMin10", "rain24", "rain72", "rainDuring", "windMax", "gustMax", "rhWindow", "moonlight", "cloudDay", "cloudWindow", "dayPart", "thunder"] },
     "factor": {
       "type": "object",
       "required": ["key", "label", "input", "points", "evidence", "judgementCall", "why", "affects"],

@@ -4,7 +4,7 @@
 // Day animals never count towards a night score, nor night animals towards a
 // day score. Pure functions, no DOM. docs/research/scoring-model.md, "Day".
 import { groupConditions, NIGHT_GROUPS } from './model.js';
-import { daylight, nightInputs } from './weather.js';
+import { daylight, nightInputs, resolveWindow } from './weather.js';
 
 export const DAY_GROUP = 'dusk';
 /** Hours assumed for day animals on a logged walk with no times: his walks are evenings. */
@@ -26,8 +26,9 @@ export function groupInputs(om, date, gm, place) {
   const { best } = gm.window;
   if (!best) return nightInputs(om, date, gm.window, place);
   const light = daylight(om, date, place);
-  const from = Math.ceil((light.sunrise + 30) / 60);
-  const to = Math.floor(light.sunset / 60);
+  const day = resolveWindow(gm.window, light.sunset, light.sunrise);
+  const from = Math.ceil(day.start / 60);
+  const to = Math.floor(day.end / 60);
   let top = null;
   for (let h = from; h + best <= Math.max(to, from + best); h++) {
     let inputs;

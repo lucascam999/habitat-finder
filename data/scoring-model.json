@@ -1688,52 +1688,137 @@
       "id": "dusk",
       "label": "Day reptiles",
       "window": {
-        "start": "sunrise+30",
+        "start": "sunrise+0",
         "end": "sunset+0",
         "best": 3
       },
-      "why": "Diurnal species are only dusk targets (Lucas's rule). Their Sydney records fall away after 7pm.",
+      "why": "Day reptiles are searched for by day only, never at night (Lucas's rule). The day is judged on its best 3 hours between sunrise and sunset, so a hot day counts its morning and a cool one its middle.",
       "windowEvidence": [
-        "inat-sydney-effort-profiles"
+        "au-threatened-reptile-survey-guidelines",
+        "inat-sydney-day-fit"
       ],
       "factors": [
         {
           "key": "temp",
-          "label": "Late afternoon temperature",
+          "label": "Temperature",
           "input": "tempWindow",
           "points": [
             [
-              15,
-              0.2
+              8,
+              0.33
             ],
             [
-              20,
-              0.6
+              12,
+              0.35
             ],
             [
-              24,
+              14.5,
+              0.42
+            ],
+            [
+              17.5,
+              0.53
+            ],
+            [
+              20.5,
+              0.68
+            ],
+            [
+              23.5,
+              0.89
+            ],
+            [
+              26.5,
               1
             ],
             [
-              30,
-              1
+              29.5,
+              0.96
             ],
             [
-              34,
-              0.7
+              32.5,
+              0.9
+            ],
+            [
+              35,
+              0.82
+            ],
+            [
+              42,
+              0.3
             ]
           ],
           "evidence": [
+            "inat-sydney-day-fit",
+            "au-threatened-reptile-survey-guidelines",
             "spence-bailey-2010-trapping",
             "butler-malone-clemann-2005"
           ],
           "judgementCall": true,
-          "why": "Reptile captures rose with temperature, best with maxima of about 25 to 30 C; tiger snakes were more active on warmer days.",
+          "why": "Sydney day records per other record rise to 25 to 28 C and ease off above it. The fall past 35 C is a judgement call: too few records, but the survey guidelines say very high temperatures cut reptile activity.",
+          "affects": "activity"
+        },
+        {
+          "key": "time",
+          "label": "Time of day",
+          "input": "dayPart",
+          "points": [
+            [
+              0,
+              0.35
+            ],
+            [
+              0.1,
+              0.45
+            ],
+            [
+              0.2,
+              0.6
+            ],
+            [
+              0.3,
+              0.75
+            ],
+            [
+              0.4,
+              0.86
+            ],
+            [
+              0.5,
+              0.95
+            ],
+            [
+              0.6,
+              1
+            ],
+            [
+              0.7,
+              0.97
+            ],
+            [
+              0.8,
+              0.82
+            ],
+            [
+              0.9,
+              0.68
+            ],
+            [
+              1,
+              0.5
+            ]
+          ],
+          "evidence": [
+            "inat-sydney-day-fit",
+            "au-threatened-reptile-survey-guidelines"
+          ],
+          "judgementCall": true,
+          "why": "0 is sunrise, 1 is sunset. Sydney records peak early in the afternoon, and the guidelines say 10am to 4pm is usually best. The early hours are set a little above the raw fit, a judgement call, because birdwatchers swell the early record count everything is compared with.",
           "affects": "activity"
         },
         {
           "key": "sun",
-          "label": "Daytime cloud",
+          "label": "Cloud",
           "input": "cloudWindow",
           "points": [
             [
@@ -1741,24 +1826,34 @@
               1
             ],
             [
-              50,
+              40,
+              0.97
+            ],
+            [
+              80,
               0.9
             ],
             [
-              90,
-              0.6
+              95,
+              0.86
+            ],
+            [
+              100,
+              0.75
             ]
           ],
           "evidence": [
-            "butler-malone-clemann-2005"
+            "inat-sydney-day-fit",
+            "butler-malone-clemann-2005",
+            "au-threatened-reptile-survey-guidelines"
           ],
           "judgementCall": true,
-          "why": "Tiger snakes were more active on days with less cloud. Points are a judgement call.",
+          "why": "A fully overcast hour had about three quarters of the records of a sunny one. Tiger snakes were also more active on days with less cloud.",
           "affects": "activity"
         },
         {
           "key": "rain-now",
-          "label": "Rain at dusk",
+          "label": "Rain while out",
           "input": "rainDuring",
           "points": [
             [
@@ -1766,16 +1861,59 @@
               1
             ],
             [
+              0.5,
+              0.93
+            ],
+            [
               2,
-              0.6
+              0.85
+            ],
+            [
+              6,
+              0.5
             ]
           ],
           "evidence": [
-            "butler-malone-clemann-2005"
+            "inat-sydney-day-fit",
+            "au-threatened-reptile-survey-guidelines"
           ],
           "judgementCall": true,
-          "why": "Rain had no significant effect on tiger snake activity, but basking lizards leave the open when it rains. Judgement call.",
-          "affects": "detection"
+          "why": "Light rain cost under 10% in the Sydney records. The fall in heavier rain is a judgement call: hardly anyone is out logging in it, and the guidelines say rain cuts reptile activity.",
+          "affects": "activity"
+        },
+        {
+          "key": "wind",
+          "label": "Wind",
+          "input": "windMax",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              17,
+              0.88
+            ],
+            [
+              25,
+              0.83
+            ],
+            [
+              40,
+              0.75
+            ]
+          ],
+          "evidence": [
+            "inat-sydney-day-fit",
+            "au-threatened-reptile-survey-guidelines"
+          ],
+          "judgementCall": true,
+          "why": "Records ease by 10 to 20% in steady wind over 15 km/h. Past 25 km/h the curve is a judgement call.",
+          "affects": "activity"
         }
       ],
       "vetoes": [
@@ -1796,6 +1934,24 @@
           "above": 0,
           "label": "Thunderstorm forecast",
           "why": "Lightning risk on exposed tracks. Safety rule, not an activity effect.",
+          "evidence": [],
+          "judgementCall": true
+        },
+        {
+          "id": "flood-veto",
+          "input": "rainDuring",
+          "above": 15,
+          "label": "Over 15 mm an hour of rain",
+          "why": "Flash flooding at creek crossings. Safety rule and judgement call.",
+          "evidence": [],
+          "judgementCall": true
+        },
+        {
+          "id": "heat-veto",
+          "input": "tempMax",
+          "above": 38,
+          "label": "Over 38 degrees",
+          "why": "Heat is a danger to people on exposed tracks, and reptiles shelter from it. Safety rule and judgement call. Cooler hours of the same day still count.",
           "evidence": [],
           "judgementCall": true
         }
@@ -1834,7 +1990,848 @@
             "why": "Big or long reptiles that bask on or cross roads: as easy to see from a slow car as on foot."
           }
         ]
-      }
+      },
+      "guilds": [
+        {
+          "id": "day-snakes",
+          "label": "Day snakes",
+          "species": [
+            "red-bellied-black-snake",
+            "eastern-brown-snake",
+            "tiger-snake",
+            "common-tree-snake",
+            "yellow-faced-whipsnake",
+            "highlands-copperhead",
+            "white-lipped-snake",
+            "mustard-bellied-snake",
+            "rough-scaled-snake"
+          ],
+          "why": "Day snakes stay findable over a wider spread of temperature than lizards and show no loss in wind (2,634 records). Weaker fit than for lizards.",
+          "evidence": [
+            "inat-sydney-day-fit",
+            "butler-malone-clemann-2005"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature",
+              "input": "tempWindow",
+              "points": [
+                [
+                  8,
+                  0.4
+                ],
+                [
+                  14.5,
+                  0.65
+                ],
+                [
+                  20.5,
+                  0.7
+                ],
+                [
+                  23.5,
+                  0.8
+                ],
+                [
+                  26.5,
+                  1
+                ],
+                [
+                  32.5,
+                  0.85
+                ],
+                [
+                  36,
+                  0.8
+                ],
+                [
+                  42,
+                  0.3
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "butler-malone-clemann-2005"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Tiger snakes were more active on warmer days. Ends of the curve are a judgement call.",
+              "affects": "activity"
+            },
+            {
+              "key": "time",
+              "label": "Time of day",
+              "input": "dayPart",
+              "points": [
+                [
+                  0,
+                  0.3
+                ],
+                [
+                  0.15,
+                  0.5
+                ],
+                [
+                  0.25,
+                  0.78
+                ],
+                [
+                  0.45,
+                  0.92
+                ],
+                [
+                  0.65,
+                  1
+                ],
+                [
+                  0.85,
+                  0.84
+                ],
+                [
+                  1,
+                  0.55
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "sun",
+              "label": "Cloud",
+              "input": "cloudWindow",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  50,
+                  0.88
+                ],
+                [
+                  100,
+                  0.79
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "butler-malone-clemann-2005"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Agrees in direction with tiger snakes in Melbourne.",
+              "affects": "activity"
+            },
+            {
+              "key": "rain-now",
+              "label": "Rain while out",
+              "input": "rainDuring",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.5,
+                  0.86
+                ],
+                [
+                  2,
+                  0.85
+                ],
+                [
+                  6,
+                  0.5
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Heavier rain is a judgement call.",
+              "affects": "activity"
+            },
+            {
+              "key": "wind",
+              "label": "Wind",
+              "input": "windMax",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  40,
+                  1
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "butler-malone-clemann-2005"
+              ],
+              "judgementCall": true,
+              "why": "No loss in wind in the Sydney records, nor for tiger snakes in Melbourne.",
+              "affects": "activity"
+            }
+          ]
+        },
+        {
+          "id": "monitors",
+          "label": "Monitors",
+          "species": [
+            "lace-monitor",
+            "heath-monitor",
+            "sand-monitor"
+          ],
+          "why": "Goannas are the strongest sun and warmth followers: few records under 16 C, early, late or under full cloud (2,293 records).",
+          "evidence": [
+            "inat-sydney-day-fit",
+            "seebacher-grigg-2001"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature",
+              "input": "tempWindow",
+              "points": [
+                [
+                  9,
+                  0.03
+                ],
+                [
+                  11.5,
+                  0.05
+                ],
+                [
+                  14.5,
+                  0.19
+                ],
+                [
+                  17.5,
+                  0.36
+                ],
+                [
+                  20.5,
+                  0.59
+                ],
+                [
+                  23.5,
+                  0.8
+                ],
+                [
+                  26.5,
+                  1
+                ],
+                [
+                  29.5,
+                  0.92
+                ],
+                [
+                  32.5,
+                  0.85
+                ],
+                [
+                  36,
+                  0.69
+                ],
+                [
+                  42,
+                  0.3
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "seebacher-grigg-2001"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "time",
+              "label": "Time of day",
+              "input": "dayPart",
+              "points": [
+                [
+                  0,
+                  0.15
+                ],
+                [
+                  0.15,
+                  0.25
+                ],
+                [
+                  0.25,
+                  0.45
+                ],
+                [
+                  0.35,
+                  0.63
+                ],
+                [
+                  0.45,
+                  0.87
+                ],
+                [
+                  0.55,
+                  1
+                ],
+                [
+                  0.65,
+                  1
+                ],
+                [
+                  0.75,
+                  0.6
+                ],
+                [
+                  0.85,
+                  0.3
+                ],
+                [
+                  1,
+                  0.07
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "seebacher-grigg-2001"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Lace Monitors bask in the morning, are active through the day and shelter by evening.",
+              "affects": "activity"
+            },
+            {
+              "key": "sun",
+              "label": "Cloud",
+              "input": "cloudWindow",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  40,
+                  0.79
+                ],
+                [
+                  80,
+                  0.71
+                ],
+                [
+                  95,
+                  0.55
+                ],
+                [
+                  100,
+                  0.43
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "rain-now",
+              "label": "Rain while out",
+              "input": "rainDuring",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.3,
+                  0.7
+                ],
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  6,
+                  0.4
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Heavier rain is a judgement call.",
+              "affects": "activity"
+            }
+          ]
+        },
+        {
+          "id": "big-skinks",
+          "label": "Blue-tongues and other big skinks",
+          "species": [
+            "eastern-blue-tongue",
+            "cunninghams-skink",
+            "black-rock-skink",
+            "blotched-blue-tongue",
+            "land-mullet",
+            "pink-tongued-skink",
+            "shingleback"
+          ],
+          "why": "More tolerant of cool air than small skinks, less of rain (2,661 records).",
+          "evidence": [
+            "inat-sydney-day-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature",
+              "input": "tempWindow",
+              "points": [
+                [
+                  8,
+                  0.5
+                ],
+                [
+                  14.5,
+                  0.6
+                ],
+                [
+                  17.5,
+                  0.72
+                ],
+                [
+                  23.5,
+                  0.8
+                ],
+                [
+                  26.5,
+                  0.87
+                ],
+                [
+                  29.5,
+                  0.93
+                ],
+                [
+                  32.5,
+                  1
+                ],
+                [
+                  36,
+                  0.81
+                ],
+                [
+                  42,
+                  0.3
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "time",
+              "label": "Time of day",
+              "input": "dayPart",
+              "points": [
+                [
+                  0,
+                  0.2
+                ],
+                [
+                  0.15,
+                  0.35
+                ],
+                [
+                  0.25,
+                  0.5
+                ],
+                [
+                  0.35,
+                  0.66
+                ],
+                [
+                  0.45,
+                  0.8
+                ],
+                [
+                  0.55,
+                  0.93
+                ],
+                [
+                  0.65,
+                  1
+                ],
+                [
+                  0.75,
+                  0.74
+                ],
+                [
+                  0.85,
+                  0.55
+                ],
+                [
+                  1,
+                  0.28
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "rain-now",
+              "label": "Rain while out",
+              "input": "rainDuring",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.3,
+                  0.78
+                ],
+                [
+                  2,
+                  0.7
+                ],
+                [
+                  6,
+                  0.5
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Heavier rain is a judgement call.",
+              "affects": "activity"
+            }
+          ]
+        },
+        {
+          "id": "turtles",
+          "label": "Turtles",
+          "species": [
+            "eastern-snake-necked-turtle",
+            "eastern-short-necked-turtle",
+            "saw-shelled-turtle",
+            "mary-river-turtle",
+            "broad-shelled-turtle"
+          ],
+          "why": "Seen basking or crossing. Warmth matters, light rain does not (1,342 records).",
+          "evidence": [
+            "inat-sydney-day-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature",
+              "input": "tempWindow",
+              "points": [
+                [
+                  8,
+                  0.05
+                ],
+                [
+                  11.5,
+                  0.27
+                ],
+                [
+                  14.5,
+                  0.4
+                ],
+                [
+                  17.5,
+                  0.64
+                ],
+                [
+                  20.5,
+                  0.77
+                ],
+                [
+                  24,
+                  0.87
+                ],
+                [
+                  29.5,
+                  0.92
+                ],
+                [
+                  32.5,
+                  1
+                ],
+                [
+                  36,
+                  0.87
+                ],
+                [
+                  42,
+                  0.4
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "time",
+              "label": "Time of day",
+              "input": "dayPart",
+              "points": [
+                [
+                  0,
+                  0.4
+                ],
+                [
+                  0.15,
+                  0.58
+                ],
+                [
+                  0.35,
+                  0.64
+                ],
+                [
+                  0.45,
+                  0.8
+                ],
+                [
+                  0.55,
+                  0.91
+                ],
+                [
+                  0.65,
+                  1
+                ],
+                [
+                  0.75,
+                  0.92
+                ],
+                [
+                  0.85,
+                  0.74
+                ],
+                [
+                  1,
+                  0.66
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "sun",
+              "label": "Cloud",
+              "input": "cloudWindow",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  100,
+                  0.87
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. No clear trend, so kept small.",
+              "affects": "activity"
+            },
+            {
+              "key": "rain-now",
+              "label": "Rain while out",
+              "input": "rainDuring",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  6,
+                  0.7
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. Heavier rain is a judgement call.",
+              "affects": "activity"
+            }
+          ]
+        },
+        {
+          "id": "dusk-and-dawn",
+          "label": "Dusk and dawn lizards",
+          "species": [
+            "common-scaly-foot",
+            "weasel-skink",
+            "burtons-legless-lizard",
+            "three-toed-skink",
+            "punctate-worm-skink"
+          ],
+          "why": "Weasel Skinks, scaly-foots and the like: records are spread over the day and highest near its two ends, cloud makes no odds and heat over 31 C does (843 records, a weak fit that failed to sort later years, so read as an estimate).",
+          "evidence": [
+            "inat-sydney-day-fit",
+            "sazima-2025-weasel-skink"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature",
+              "input": "tempWindow",
+              "points": [
+                [
+                  8,
+                  0.7
+                ],
+                [
+                  17.5,
+                  0.7
+                ],
+                [
+                  20.5,
+                  0.8
+                ],
+                [
+                  24,
+                  1
+                ],
+                [
+                  29.5,
+                  0.84
+                ],
+                [
+                  32.5,
+                  0.6
+                ],
+                [
+                  36,
+                  0.2
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone.",
+              "affects": "activity"
+            },
+            {
+              "key": "time",
+              "label": "Time of day",
+              "input": "dayPart",
+              "points": [
+                [
+                  0,
+                  0.9
+                ],
+                [
+                  0.15,
+                  0.78
+                ],
+                [
+                  0.35,
+                  0.7
+                ],
+                [
+                  0.7,
+                  0.65
+                ],
+                [
+                  0.85,
+                  0.88
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "sazima-2025-weasel-skink"
+              ],
+              "judgementCall": true,
+              "why": "From the same Sydney fit, for these animals alone. A Weasel Skink watched in western Sydney was out in the morning, afternoon, after sunset and at dawn.",
+              "affects": "activity"
+            },
+            {
+              "key": "sun",
+              "label": "Cloud",
+              "input": "cloudWindow",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  100,
+                  1
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit"
+              ],
+              "judgementCall": true,
+              "why": "No effect of cloud in the Sydney records.",
+              "affects": "activity"
+            },
+            {
+              "key": "rain-now",
+              "label": "Rain while out",
+              "input": "rainDuring",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.5,
+                  1
+                ],
+                [
+                  2,
+                  0.85
+                ],
+                [
+                  6,
+                  0.5
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-fit",
+                "sazima-2025-weasel-skink"
+              ],
+              "judgementCall": true,
+              "why": "The Weasel Skink watched in western Sydney was active in light rain and avoided heavy rain.",
+              "affects": "activity"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -41,7 +41,8 @@ export function inputsAt(om, date, min, place) {
   };
   const light = daylight(om, date, place);
   const dayPart = Math.round(((min + STEP / 2 - light.sunrise) / Math.max(1, light.sunset - light.sunrise)) * 100) / 100;
-  return { ...w, dayPart, tempWindow: between('temperature_2m'), rhWindow: between('relative_humidity_2m'), windMax: between('wind_speed_10m') };
+  const temp = between('temperature_2m');
+  return { ...w, dayPart, tempWindow: temp, tempMax: temp, rhWindow: between('relative_humidity_2m'), windMax: between('wind_speed_10m') };
 }
 
 /**

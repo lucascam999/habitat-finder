@@ -40,7 +40,7 @@ export function goLevel(pct, vetoed = false, unit = 'night') {
   const p = vetoed ? 0 : pct;
   const level = BANDS.filter((b) => p >= b.fromPercentile).length - 1;
   const tens = Math.min(10, Math.max(0, Math.round(p / 10)));
-  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm or flood rain)` : tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`;
+  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)` : tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`;
   return { level, word: BANDS[level].word, fill: p / 100, pct: p, why };
 }
 

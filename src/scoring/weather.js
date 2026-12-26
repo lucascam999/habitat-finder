@@ -164,6 +164,7 @@ export function nightInputs(om, date, window, place) {
     date,
     window: { startMin: win.start, endMin: win.end, hours: hours.length },
     tempWindow: round1(mean(pick('temperature_2m'))),
+    tempMax: round1(max(pick('temperature_2m'))),
     rhWindow: round1(mean(pick('relative_humidity_2m'))),
     windMax: round1(max(pick('wind_speed_10m'))),
     gustMax: round1(max(pickAfter('wind_gusts_10m'))),

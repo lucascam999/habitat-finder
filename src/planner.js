@@ -64,6 +64,7 @@ export function vetoText(v) {
   if (/gust/i.test(v.id) && Number.isFinite(v.value)) return `gusts to ${Math.round(v.value)} km/h`;
   if (/storm/i.test(v.id)) return 'thunderstorms forecast';
   if (/flood/i.test(v.id) && Number.isFinite(v.value)) return `${Math.round(v.value)} mm of rain in an hour`;
+  if (/heat/i.test(v.id) && Number.isFinite(v.value)) return `${Math.round(v.value)} degrees`;
   return v.label.toLowerCase();
 }
 

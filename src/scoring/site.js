@@ -51,8 +51,12 @@ export const BONUS = Object.freeze({ snakeFloor: 0.6, snake: 5 });
 
 /** Interest that gives a part of 1 - 1/e (about 0.63). */
 export const SCALE = 1.5;
-/** The same for a day outing, set by the same rule: the best spot on a perfect day at Place 0.8. */
-export const DAY_SCALE = 1.5;
+/**
+ * The same for a day outing, set so the best verified spot is worth as much on
+ * a perfect day as the best one on a perfect night (26 Dec 2026: interest 1.11
+ * by day, 1.38 by night). Otherwise All would lean to one of them everywhere.
+ */
+export const DAY_SCALE = 1.2;
 
 /** Trip time assumptions (judgement calls). */
 export const TRIP = Object.freeze({
