@@ -11,9 +11,12 @@ inside it raise a flag: records next door are mostly houses. The result names re
 """
 import csv, json, math, sys, time, urllib.request
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from pathlib import Path
 
 NEAR_KM, VAGUE_M = 1.0, 300
+STRIPS = 3  # asked at once, which stays near iNaturalist's limit of about 1 request a second
 MANY = 5  # this many kinds inside a reserve is worth a second look (judgement call)
 SCARCE = 60  # a kind with fewer records than this in the whole area is named, whatever it is
 
@@ -24,6 +27,15 @@ def get(src, out):
     dx = (d['radiusKm'] + 2) / 92.0
     c = d['centres']
     s, n, w, e = min(x[0] for x in c) - dy, max(x[0] for x in c) + dy, min(x[1] for x in c) - dx, max(x[1] for x in c) + dx
+    step = (n - s) / STRIPS
+    with ThreadPoolExecutor(STRIPS) as pool:
+        strips = list(pool.map(lambda i: strip(s + i * step, w, s + (i + 1) * step, e), range(STRIPS)))
+    rows = [r for x in strips for r in x]
+    Path(out).write_text(json.dumps(rows, separators=(',', ':')))
+    print(len(rows), 'records')
+
+
+def strip(s, w, n, e):
     rows, last = [], 0
     while True:
         url = (f'https://api.inaturalist.org/v1/observations?iconic_taxa=Reptilia,Amphibia&quality_grade=research&swlat={s}&swlng={w}&nelat={n}&nelng={e}'
@@ -32,7 +44,7 @@ def get(src, out):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'area-shortlist'}), timeout=60) as r: got = json.load(r)['results']
                 break
-            except OSError:
+            except (OSError, HTTPException, ValueError):  # a busy or cut-off answer: ask again
                 time.sleep(5 * (i + 1))
         else:
             raise RuntimeError('iNaturalist did not answer')
@@ -41,12 +53,9 @@ def get(src, out):
                 a, b = map(float, o['location'].split(','))
                 t = o['taxon']
                 rows.append([round(a, 5), round(b, 5), (t.get('preferred_common_name') or t['name']), t['iconic_taxon_name'][0]])
-        if len(got) < 200: break
+        if len(got) < 200: return rows
         last = got[-1]['id']
-        Path(out).write_text(json.dumps(rows, separators=(',', ':')))
         time.sleep(0.8)
-    Path(out).write_text(json.dumps(rows, separators=(',', ':')))
-    print(len(rows), 'records')
 
 
 def flag(src, records, reserves, out):
