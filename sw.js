@@ -5,6 +5,8 @@
 // last forecast, so tonight's scores still work with no signal.
 
 const SAVED = 'hf-offline-v1';
+// Put in last by src/offline.js: a copy without it was cancelled or cut off.
+const DONE = 'https://saved.invalid/done';
 const FORECAST = 'hf-forecast-v1';
 const SIX_TOPO = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/';
 // The shared forecast (src/scoring/forecast.js SHARED_URL): kept like Open-Meteo's for offline.
@@ -23,8 +25,13 @@ function withTimeout(promise, ms) {
 }
 
 async function fromSaved(req, opts) {
-  const c = await caches.open(SAVED);
-  return c.match(req, opts);
+  const names = (await caches.keys()).filter((k) => k.startsWith(SAVED)).sort().reverse();
+  for (const k of names) {
+    const c = await caches.open(k);
+    // Plain SAVED is a finished copy from before copies were marked.
+    if (k === SAVED || await c.match(DONE)) return c.match(req, opts);
+  }
+  return undefined;
 }
 
 async function sameOrigin(req) {

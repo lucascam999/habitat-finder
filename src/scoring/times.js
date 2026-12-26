@@ -5,7 +5,7 @@
 // score in the list. Pure functions, no DOM. docs/research/scoring-model.md,
 // "Best times".
 import { anyOf, findChance, groupConditions, guildModel, guildOf, NIGHT_GROUPS } from './model.js';
-import { daylight, nightInputs, resolveWindow } from './weather.js';
+import { daylight, nightInputs, resolveWindow, timeIndex } from './weather.js';
 import { partOfGroup } from './day.js';
 
 export { clockText, spanText } from './clock-text.js';
@@ -19,7 +19,7 @@ const hhmm = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String
 
 /** Sunset on a date in minutes after local midnight, null when the forecast lacks it. */
 export function sunsetOf(om, date) {
-  const iso = om.daily.sunset[om.daily.time.indexOf(date)];
+  const iso = om.daily.sunset[timeIndex(om.daily.time, date)];
   return iso ? Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16)) : null;
 }
 
@@ -32,7 +32,7 @@ export function inputsAt(om, date, min, place) {
   const h = Math.floor(min / 60);
   const w = nightInputs(om, date, { start: hhmm(h * 60), end: hhmm((h + 1) * 60) }, place);
   const day = new Date(Date.parse(`${date}T00:00:00Z`) + h * 3600000).toISOString().slice(0, 13);
-  const i = om.hourly.time.indexOf(`${day}:00`);
+  const i = timeIndex(om.hourly.time, `${day}:00`);
   const f = (min + STEP / 2) / 60 - h;
   const between = (key) => {
     const [a, b] = [om.hourly[key][i], om.hourly[key][i + 1]];

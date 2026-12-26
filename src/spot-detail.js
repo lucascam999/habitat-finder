@@ -11,6 +11,7 @@ import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { waterView } from './spot-habitat.js';
+import { whyCard } from './why-card.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
 export const ROUTE_COLOURS = { main: 'var(--route-main)', short: 'var(--route-short)', long: 'var(--route-long)', flat: 'var(--route-flat)', habitat: 'var(--route-habitat)' };
@@ -450,7 +451,9 @@ export function renderSpotDetail(root, ctx) {
   }
 
   const parts = [head];
-  if (scoreView?.vetoed) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `The forecast trips a safety limit, so this spot scores 0. On its best ${scoreView.part}: ${scoreView.bestPct}% chance of any find.`)));
+  const why = whyCard(ctx.why, { photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies });
+  // The reasons card says it when there is one.
+  if (scoreView?.vetoed && !why) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `The forecast trips a safety limit, so this spot scores 0. On its best ${scoreView.part}: ${scoreView.bestPct}% chance of any find.`)));
   const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
@@ -461,6 +464,7 @@ export function renderSpotDetail(root, ctx) {
     gate.level === 'warn' ? gateBackup(ctx) : null));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   if (closed) parts.push(closed);
+  if (why) parts.push(why);
   // What people using the app added: unconfirmed, so kept apart from the checked access data.
   if (ctx.recceCard) parts.push(ctx.recceCard);
   if (ctx.editButton) parts.push(ctx.editButton);
@@ -644,11 +648,13 @@ export function renderSpotDetail(root, ctx) {
 // Folded sections (Lucas, 24 Dec): every information card on a spot page is a
 // heading that drops down, all closed when a spot opens, with one switch to open
 // or close them all. What is open stays open while you switch routes on the same spot.
-const openSections = { spot: null, names: new Set() };
+const openSections = { spot: null, names: new Set(), boxes: [] };
 
 /** Turn each `.card.sd-section` (a label then its content) into a closed dropdown. */
 export function foldSections(parts, spotId) {
-  if (openSections.spot !== spotId) { openSections.spot = spotId; openSections.names = new Set(); }
+  if (openSections.spot !== spotId) { openSections.spot = spotId; openSections.names = new Set(); openSections.boxes = []; }
+  // A page redrawn right after a tap (a score arriving) beats the toggle event, so read what is open now.
+  for (const b of openSections.boxes) openSections.names[b.open ? 'add' : 'delete'](b.dataset.fold);
   const allBtn = el('button', { type: 'button', class: 'sd-open-all', 'data-open-all': '' });
   const folded = [];
   const boxes = [];
@@ -677,6 +683,7 @@ export function foldSections(parts, spotId) {
     const open = !boxes.every((b) => b.open);
     for (const b of boxes) b.open = open; // each toggle event updates the label
   });
+  openSections.boxes = boxes;
   syncAll();
   return folded;
 }

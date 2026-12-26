@@ -26,6 +26,8 @@ export const ROUTE_SHARE = 10;
 export const NEAR_KM = 5;
 /** Habitat rate a species needs before it is added to a spot that lacks it. */
 export const ADD_FROM = 0.3;
+/** How many spots' worth a habitat's rate counts for when read on one kind of ground (judgement call). */
+export const GROUND_PRIOR = 4;
 /** Beta prior on the rate: a pseudo-presences, b pseudo-absences. */
 const PRIOR = { a: 0.5, b: 1.5 };
 
@@ -41,7 +43,7 @@ const PRIOR = { a: 0.5, b: 1.5 };
  *   says it uses (species-profiles where.zones): the science gate, so a species is only expected in its own habitat.
  * @returns {{rate: (habitat: string, speciesId: string) => number|null, pool: (habitat: string) => {speciesId: string, group: string, rate: number}[], n: Record<string, number>}}
  */
-export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set() } = {}) {
+export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set(), groundOf = null } = {}) {
   // A spot's habitats: its researched zones plus what the vegetation map shows
   // along its main route (the map misses soaks and rock; the zones can miss
   // whole ridges, as at Long Trail).
@@ -54,36 +56,54 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
   // (Sydney Metro vegetation map leaves Saline Wetlands out of the zones).
   const habitatsOf = (spot) => [...new Set([...spot.zones.filter((z) => !z.tidal).map((z) => z.habitat), ...(mapped.get(spot.id) ?? [])])];
   const usable = new Map(species.filter((s) => !s.escapee && !exclude.has(s.id)).map((s) => [s.id, s]));
-  const fits = (id, h) => !zones || (zones.get(id) ?? []).includes(h);
+  // A key is a habitat, or a habitat on one kind of ground ("woodland-ridge|clay").
+  const fits = (id, key) => !zones || (zones.get(id) ?? []).includes(key.split('|')[0]);
   const n = {};
   const k = {};
   for (const spot of spots) {
     if (skip.has(spot.id)) continue;
     const rec = records.get(spot.id);
     if (!rec || rec.herpTotal < WELL_SURVEYED) continue;
-    const habitats = new Set(habitatsOf(spot));
+    const g = groundOf?.(spot);
+    const habitats = new Set(habitatsOf(spot).flatMap((h) => (g ? [h, `${h}|${g}`] : [h])));
     for (const h of habitats) {
       n[h] = (n[h] ?? 0) + 1;
       k[h] ??= {};
       for (const [id, r] of Object.entries(rec.local)) if (usable.has(id) && fits(id, h) && (r.allTime ?? 0) > 0) k[h][id] = (k[h][id] ?? 0) + 1;
     }
   }
-  const rate = (h, id) => (n[h] && fits(id, h) ? ((k[h]?.[id] ?? 0) + PRIOR.a) / (n[h] + PRIOR.a + PRIOR.b) : null);
+  const plain = (h, id) => (n[h] && fits(id, h) ? ((k[h]?.[id] ?? 0) + PRIOR.a) / (n[h] + PRIOR.a + PRIOR.b) : null);
+  // On one kind of ground the habitat's own rate is the prior, worth
+  // GROUND_PRIOR spots, so a few clay spots (often side by side, sharing
+  // records) shift it rather than replace it.
+  const rate = (key, id) => {
+    const [h, g] = key.split('|');
+    if (!g) return plain(h, id);
+    const base = plain(h, id);
+    return base === null || !n[key] ? base : ((k[key]?.[id] ?? 0) + GROUND_PRIOR * base) / (n[key] + GROUND_PRIOR);
+  };
   const pools = {};
   for (const h of Object.keys(n)) {
-    pools[h] = Object.keys(k[h]).map((id) => ({ speciesId: id, group: usable.get(id).group, rate: rate(h, id) }))
+    pools[h] = [...new Set([...Object.keys(k[h]), ...Object.keys(k[h.split('|')[0]] ?? {})])].map((id) => ({ speciesId: id, group: usable.get(id).group, rate: rate(h, id) }))
       .filter((x) => x.rate >= ADD_FROM)
       .sort((a, b) => b.rate - a.rate);
   }
-  // Which spots each species is recorded at (not for threatened species).
-  const where = new Map();
-  for (const spot of spots) {
-    if (skip.has(spot.id)) continue;
-    for (const [id, r] of Object.entries(records.get(spot.id)?.local ?? {})) if (!hidden.has(id) && (r.allTime ?? 0) > 0) (where.get(id) ?? where.set(id, []).get(id)).push(spot);
-  }
-  const near = (spot, id) => Boolean(spot.location) && (where.get(id) ?? [])
-    .some((other) => other.id !== spot.id && other.location && kmBetween(other.location, spot.location) <= NEAR_KM);
-  return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near };
+  // What is recorded at each spot (not threatened species), and per spot what
+  // is recorded at the others near it: worked out once, as every day scored asks.
+  const at = spots.filter((s) => s.location && !skip.has(s.id))
+    .map((s) => ({ spot: s, ids: Object.entries(records.get(s.id)?.local ?? {}).filter(([id, r]) => !hidden.has(id) && (r.allTime ?? 0) > 0).map(([id]) => id) }));
+  const nearby = new Map();
+  const near = (spot, id) => {
+    if (!spot.location) return false;
+    if (!nearby.has(spot.id)) {
+      nearby.set(spot.id, new Set(at
+        // A degree of latitude is over 110 km, so most spots are ruled out without the full distance.
+        .filter(({ spot: o }) => o.id !== spot.id && Math.abs(o.location.lat - spot.location.lat) * 110 <= NEAR_KM && kmBetween(o.location, spot.location) <= NEAR_KM)
+        .flatMap((x) => x.ids)));
+    }
+    return nearby.get(spot.id).has(id);
+  };
+  return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
 }
 
 /**
@@ -97,13 +117,101 @@ export function regionsOf(spots, regions = []) {
   return new Map(spots.map((s) => [s.id, regionFor(s.location, regions)?.id ?? null]));
 }
 
-/** One habitat prior per region. @returns {(spot: object) => ReturnType<typeof buildHabitatPrior>} */
+/**
+ * Well-surveyed spots of a habitat a region needs before its own rates are
+ * used (judgement call). Thinly recorded country (the far west, Capertee,
+ * Bathurst) has none, and few records there mean unknown, never nothing here.
+ */
+export const MIN_SURVEYED = 3;
+/** A species counts as in range when one of its 20 km squares is centred this close (judgement call). */
+export const RANGE_KM = 20;
+const SQUARE = 0.2; // degrees, as in scripts/species-ranges.py
+
+/**
+ * The ground a spot stands on, from NSW Seamless Geology within 100 m of its
+ * routes (spot-habitat ground): the largest of sandstone, other hard rock,
+ * coastal sand and clay. Null when not measured.
+ */
+export function groundClass(check) {
+  const g = check?.ground;
+  if (!g) return null;
+  return [['sandstone', g.sandstonePct], ['rock', g.rockPct], ['sand', g.sandPct], ['clay', g.clayPct]].sort((a, b) => b[1] - a[1])[0][0];
+}
+
+/** Share of the ground near a spot a need takes to be met (judgement call, as ROUTE_SHARE). */
+export const NEED_SHARE = 10;
+
+/**
+ * Whether a spot has what a species needs (species-profiles needs: sandstone,
+ * hard rock, not clay, running water), from the spot's measured ground and
+ * creeks. Unmeasured counts as met: unknown, never nothing here.
+ */
+export function needsMet(need, check) {
+  if (!need || !check) return true;
+  const g = check.ground;
+  if (g && need.ground === 'sandstone' && g.sandstonePct < NEED_SHARE) return false;
+  if (g && need.ground === 'rock' && g.sandstonePct + g.rockPct < NEED_SHARE) return false;
+  if (g && need.ground === 'not-clay' && g.clayPct > 100 - NEED_SHARE) return false;
+  // A mapped creek within 100 m of the route, or a small one within 300 m.
+  if (need.stream && !check.options.some((o) => o.freshM > 0 || o.headwaters.wide > 0)) return false;
+  return true;
+}
+
+/** Species id to its profile's needs. */
+export const profileNeeds = (profiles = []) => new Map(profiles.filter((p) => p.needs).map((p) => [p.id, p.needs]));
+
+/**
+ * One habitat prior per region, then per spot:
+ * - Ground: where a region has well-surveyed spots of a habitat on the
+ *   spot's kind of ground, rates lean on those (GROUND_PRIOR), so woodland on
+ *   Cumberland clay is not read from woodland on Hawkesbury sandstone (26 Dec,
+ *   after Mr Corns Trail at Windsor Downs was credited sandstone frogs and geckos).
+ * - Needs: a species whose profile says it needs sandstone, rock, sandy ground
+ *   or running water is never estimated where the spot's geology and creek
+ *   data show it lacks them (lacks()).
+ * - Thin country: where a region has too few well-surveyed spots of a habitat,
+ *   that habitat's rates come from the same habitat across every region, but
+ *   only for species whose known range (data/species-ranges.json: museum,
+ *   survey and citizen science records in the Atlas of Living Australia)
+ *   reaches the spot.
+ * All of these are labelled estimates, like every habitat inference.
+ * @param {{checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[]}} [opts]
+ * @returns {(spot: object) => ReturnType<typeof buildHabitatPrior> & {lacks: (id: string) => boolean}}
+ */
 export function regionalPriors(spots, records, species, opts = {}) {
   const region = regionsOf(spots, opts.regions);
+  const checks = new Map((opts.checks ?? []).map((c) => [c.id, c]));
+  const groundOf = (spot) => groundClass(checks.get(spot.id));
+  const needs = opts.needs ?? new Map();
+  const o = { ...opts, groundOf };
   const priors = new Map();
-  for (const n of new Set(region.values())) priors.set(n, buildHabitatPrior(spots.filter((s) => region.get(s.id) === n), records, species, opts));
-  const empty = buildHabitatPrior([], records, species, opts);
-  return (spot) => priors.get(region.get(spot.id)) ?? empty;
+  for (const n of new Set(region.values())) priors.set(n, buildHabitatPrior(spots.filter((s) => region.get(s.id) === n), records, species, o));
+  const empty = buildHabitatPrior([], records, species, o);
+  const ranges = opts.ranges?.length ? new Map(opts.ranges.map((r) => [r.id, r.squares])) : null;
+  const everywhere = ranges ? buildHabitatPrior(spots, records, species, o) : null;
+  const cache = new Map();
+  return (spot) => {
+    if (cache.has(spot.id)) return cache.get(spot.id);
+    const own = priors.get(region.get(spot.id)) ?? empty;
+    const g = groundOf(spot);
+    const check = checks.get(spot.id);
+    const lacks = (id) => !needsMet(needs.get(id), check);
+    const thin = (h) => Boolean(everywhere && spot.location) && (own.n[h] ?? 0) < MIN_SURVEYED;
+    const inRange = (id) => (ranges.get(id) ?? []).some(([lat, lng]) => kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM);
+    // The habitat on this ground when enough spots show it, else the habitat.
+    const key = (p, h) => (g && p.n[`${h}|${g}`] ? `${h}|${g}` : h);
+    // A species the wider pool never saw in this habitat (one found only out here) keeps its own label.
+    const rate = (h, id) => {
+      if (lacks(id)) return null;
+      if (!thin(h)) return own.rate(key(own, h), id);
+      const k = key(everywhere, h);
+      return inRange(id) && everywhere.seen(k, id) ? everywhere.rate(k, id) : null;
+    };
+    const pool = (h) => (thin(h) ? everywhere.pool(key(everywhere, h)).filter((x) => inRange(x.speciesId)) : own.pool(key(own, h))).filter((x) => !lacks(x.speciesId));
+    const prior = { ...own, rate, pool, lacks, ground: g };
+    cache.set(spot.id, prior);
+    return prior;
+  };
 }
 
 /** Species that are not field targets (strays, pets, marine), from species-profiles. */

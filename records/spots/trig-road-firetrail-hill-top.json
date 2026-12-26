@@ -1,0 +1,146 @@
+{
+  "id": "trig-road-firetrail-hill-top",
+  "name": "Trig Road Firetrail, Hill Top",
+  "subareaId": "bargo-forest",
+  "location": {
+    "lat": -34.357,
+    "lng": 150.474,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Charles Street, by the water tank",
+    "lat": -34.35976,
+    "lng": 150.48045,
+    "note": "Park on the edge of the dirt road near the water tank. Keep the tank gate and the trails clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "bargo-sca",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trig Road Firetrail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
+      "title": "NPWS: Bargo State Conservation Area visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
+      "title": "NPWS: Bargo State Conservation Area visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.357&lng=150.474&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 3,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.8,
+    "ascentM": 36,
+    "surface": "Dirt fire trail"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Follow the trail west from the water tank.",
+    "Keep straight on where the Trig Trail turns off to the north.",
+    "Scan logs, tree trunks and the bare edges of the trail.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Rough, steep sections and washed out ruts",
+    "Little or no phone signal",
+    "Ticks in the undergrowth"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
+        "title": "NPWS: Bargo State Conservation Area visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.357&lng=150.474&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

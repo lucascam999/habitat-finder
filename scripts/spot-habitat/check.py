@@ -17,7 +17,7 @@ For every route option it measures:
   how many have a clean catchment. Red-crowned Toadlets and Giant Burrowing
   Frogs breed in these, not in the big creek.
 - habitat: which of the 4 mapped habitats lie within 100 m of the route.
-- rock: share of the route on sandstone.
+- rock: share of the route on sandstone, and the ground within 100 m (ground.py).
 - fire: share of the route burnt in the last 10 years (NPWS map, parks only).
 
 Results go to data/spot-habitat.json. tests/unit/spot-habitat.test.js applies
@@ -64,6 +64,9 @@ HABITATS = ('wet-forest-gully', 'woodland-ridge', 'heath-rock', 'wetland-creek')
 spec = importlib.util.spec_from_file_location('streams', ROOT / 'scripts' / 'streams' / 'build.py')
 streams = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(streams)
+spec = importlib.util.spec_from_file_location('ground', ROOT / 'scripts' / 'spot-habitat' / 'ground.py')
+ground = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ground)
 
 load = lambda name: json.loads((ROOT / 'data' / name).read_text())
 metres = lambda g: transform(g, lambda a: a[:, :2] * K)
@@ -266,11 +269,14 @@ def main(cache, ids):
     fires = [(f['properties']['FireYear'], metres(shape(f['geometry']).buffer(0))) for f in streams.query(FIRES, box, f'FireYear >= {since}00', 'FireYear', cache, name) if f['geometry']]
     with ThreadPoolExecutor(4) as pool:  # the rock map is slow to download: get every spot's piece at once
         rocks = dict(zip(todo, pool.map(lambda i: sandstone(routes[i], cache), todo)))
+        grounds = dict(zip(todo, pool.map(lambda i: ground.ground(routes[i], cache), todo)))
     for area, members in groups.items():
         net = creeks(cache, area)
         tree = STRtree([c['g'] for c in net])
         for i in members:
             rec = {'id': i, 'checked': date.today().isoformat(), 'options': [measure(o, net, tree, rocks[i], fires) for o in routes[i]['options']]}
+            if grounds[i]:
+                rec['ground'] = grounds[i]
             was = old.get(i, {})
             if was.get('reviewed'):
                 if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]:

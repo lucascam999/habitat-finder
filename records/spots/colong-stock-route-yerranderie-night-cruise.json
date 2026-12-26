@@ -1,0 +1,130 @@
+{
+  "id": "colong-stock-route-yerranderie-night-cruise",
+  "name": "Colong Stock Route night cruise, Yerranderie",
+  "subareaId": "yerranderie-centre-ridge",
+  "location": {
+    "lat": -34.147,
+    "lng": 150.226,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Colong Stock Route at the Sheepwalk Trail",
+    "lat": -34.13738,
+    "lng": 150.24163,
+    "note": "Pull fully off beside the junction, clear of the gate and the road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "yerranderie-sca",
+  "route": {
+    "kind": "public-road",
+    "name": "Colong Stock Route",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route visitor info (always open, unsealed, AWD or 4WD)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route visitor info (always open, unsealed, AWD or 4WD)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.147&lng=150.226&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 17.1,
+    "ascentM": 428,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Narrow, steep and slippery after rain",
+    "Wombats, kangaroos and fallen trees on the road",
+    "Little or no phone signal, a long way from help"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+        "title": "NPWS: 4WD Oberon Colong historic stock route visitor info (always open, unsealed, AWD or 4WD)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.147&lng=150.226&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS lists this as a public 4WD touring route, always open. The gate at the junction is on the Sheepwalk Trail, not across this road.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route visitor info (always open, unsealed, AWD or 4WD)",
+      "checked": "2026-12-26"
+    }
+  }
+}

@@ -11,6 +11,10 @@
 import { kmBetween } from './data.js';
 
 export const SAVED = 'hf-offline-v1';
+// Each save fills its own cache, named SAVED plus a time. DONE is put in last,
+// so a cancelled or cut-off save is never mistaken for a finished one. sw.js
+// reads the same marker. A cache named plain SAVED is a copy from before this.
+export const DONE = 'https://saved.invalid/done';
 export const META_KEY = 'hf-offline';
 export const MODE_KEY = 'hf-offline-mode';
 export const MODES = [['always', 'Wi-Fi and mobile'], ['wifi', 'Wi-Fi only'], ['off', 'Off']];
@@ -104,11 +108,25 @@ export function readMode() {
   } catch { return 'off'; }
 }
 
+const copies = async () => (await caches.keys()).filter((k) => k.startsWith(SAVED)).sort().reverse();
+
+/** Name of the newest finished copy, or null. */
+async function finishedCopy() {
+  const names = await copies();
+  for (const k of names) if (k !== SAVED && await (await caches.open(k)).match(DONE)) return k;
+  return names.includes(SAVED) ? SAVED : null;
+}
+
+/** Delete every copy, finished or not, except the ones named. */
+async function clearCopies(keep = []) {
+  for (const k of await copies()) if (!keep.includes(k)) await caches.delete(k);
+}
+
 /** Turn offline saving off and delete the saved copy. */
 export async function removeOffline() {
   saveMode('off');
   try { localStorage.removeItem(META_KEY); } catch { /* private mode */ }
-  try { await caches.delete(SAVED); } catch { /* no cache API */ }
+  try { await clearCopies(); } catch { /* no cache API */ }
 }
 
 /** Ask the browser not to clear saved data when the phone runs low on space. */
@@ -141,9 +159,9 @@ export function register() {
 
 /**
  * Save the app and tonight's spots. Fresh copy each time: the old saved set is
- * replaced only after the new one is complete, so a failed save never leaves
- * the phone with nothing.
- * @param {{ spots: object[], routesById: Map, zoneKeys: string[], habitatDir: string, onProgress?: (done, total) => void }} o
+ * dropped only after the new one is complete, so a failed or cancelled save
+ * leaves the earlier copy working. Rejects with an AbortError if o.signal aborts.
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], habitatDir: string, signal?: AbortSignal, onProgress?: (done, total) => void }} o
  */
 export async function saveOffline(o) {
   const plan = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
@@ -157,43 +175,52 @@ export async function saveOffline(o) {
   }
   for (const k of plan.zones) app.add(new URL(`${o.habitatDir}/zones/${k}.json`, here).href);
   const urls = [...app, ...plan.topo];
-  const tmp = `${SAVED}-new`;
-  await caches.delete(tmp);
-  const cache = await caches.open(tmp);
-  const old = await caches.open(SAVED);
+  const { signal } = o;
+  signal?.throwIfAborted();
+  const oldName = await finishedCopy();
+  await clearCopies([oldName]); // leftovers of a save cut off when the app closed
+  const old = oldName && await caches.open(oldName);
+  const name = `${SAVED}-${Date.now()}`;
+  const cache = await caches.open(name);
   let done = 0;
   let failed = 0;
   let next = 0;
   const worker = async () => {
-    while (next < urls.length) {
+    while (next < urls.length && !signal?.aborted) {
       const url = urls[next++];
       try {
         const cross = !url.startsWith(location.origin);
         // Topo tiles hardly ever change: keep the ones already saved, so an update is light on data.
-        const kept = cross && await old.match(url);
+        const kept = cross && await old?.match(url);
         if (kept) { await cache.put(url, kept); done++; o.onProgress?.(done, urls.length); continue; }
-        const res = await fetch(url, cross ? { mode: 'cors' } : { cache: 'no-cache' });
+        const res = await fetch(url, cross ? { mode: 'cors', signal } : { cache: 'no-cache', signal });
         if (res.ok) await cache.put(url, res);
         else failed++;
       } catch {
         failed++;
       }
       done++;
-      o.onProgress?.(done, urls.length);
+      if (!signal?.aborted) o.onProgress?.(done, urls.length);
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));
+  if (signal?.aborted) {
+    await caches.delete(name);
+    signal.throwIfAborted();
+  }
   // Too much missing (lost signal half way): keep the previous save.
   if (failed > urls.length * 0.2) {
-    await caches.delete(tmp);
+    await caches.delete(name);
     throw new Error(`${failed} of ${urls.length} files failed`);
   }
-  // Copy into the live cache name in one go.
-  await caches.delete(SAVED);
-  const live = await caches.open(SAVED);
-  for (const req of await cache.keys()) await live.put(req, await cache.match(req));
-  await caches.delete(tmp);
+  // The marker makes it the saved copy.
+  await cache.put(DONE, new Response('ok'));
+  if (signal?.aborted) {
+    await caches.delete(name);
+    signal.throwIfAborted();
+  }
   const meta = { at: Date.now(), spotIds: o.spots.map((s) => s.id), names: o.spots.map((s) => s.name), files: urls.length - failed, tiles: plan.topo.length };
   try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
+  await clearCopies([name]);
   return meta;
 }

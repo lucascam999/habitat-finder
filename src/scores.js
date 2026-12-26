@@ -8,18 +8,18 @@
 //   perfect night or as zero records), and says why.
 // Display stays elsewhere: this only returns rows.
 import { localDate } from './scoring/live.js';
-import { nightInputs, windowHours, roughLines } from './scoring/weather.js';
+import { nightInputs, timeIndex, windowHours, roughLines } from './scoring/weather.js';
 import { DAY_GROUP, groupInputs, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
 import { getSnapshot, gridKey, SHARED_URL } from './scoring/forecast.js';
 import { forecastStore } from './forecast-store.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
-import { rankSpots, scoreSpot } from './scoring/model.js';
+import { rankSpots, scoreSpot, spotSpecies } from './scoring/model.js';
 import { withoutVeto } from './planner.js';
 import { evening } from './scoring/times.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
-import { regionalPriors, regionsOf, notFieldTargets, profileZones } from './scoring/habitat-prior.js';
+import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds } from './scoring/habitat-prior.js';
 import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setSpotTables } from './scoring/go.js';
 import { kmBetween } from './data.js';
@@ -27,6 +27,19 @@ import { runoffSpots } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 
 const CONCURRENCY = 4;
+/**
+ * Hundreds of spots take a moment on a phone: score in short bursts, so a tap
+ * or scroll in the middle of it still answers. Await the returned function
+ * between spots.
+ */
+function breather(burst = 60) {
+  let until = performance.now() + burst;
+  let rest = null;
+  return () => {
+    if (!rest && performance.now() >= until) rest = new Promise((done) => { setTimeout(() => { rest = null; until = performance.now() + burst; done(); }); });
+    return rest;
+  };
+}
 const DAY_TAXA = ['snake', 'lizard', 'turtle'];
 
 /** The same score with every species at its best-night chance. */
@@ -70,7 +83,7 @@ export function createScorer(data, opts = {}) {
   const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
   const allSpots = data.spots || [];
   // What similar habitat nearby supports (23 Dec): science first, records refine.
-  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [] });
+  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []) });
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
   const searchedAt = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
@@ -105,6 +118,7 @@ export function createScorer(data, opts = {}) {
     return liveRecords.get(spot.id);
   }
 
+  const listed = new Map(); // spot id -> its species, the same on every date
   /** Score a spot on a date from the snapshot, or { reason } when it cannot be. */
   async function scoreFor(spot, day) {
     const [s, rec] = await Promise.all([snapshot(), recordsFor(spot)]);
@@ -114,11 +128,18 @@ export function createScorer(data, opts = {}) {
     const om = s.byKey[gridKey(spot.location.lat, spot.location.lng)];
     const inputs = {};
     try {
-      for (const gm of groupModels.values()) inputs[gm.id] = groupInputs(om, day, gm, spot.location);
+      // The night groups share a search window, so its weather is read once.
+      const read = new Map();
+      for (const gm of groupModels.values()) {
+        const key = gm.window.best ? gm.id : `${gm.window.start}|${gm.window.end}`;
+        if (!read.has(key)) read.set(key, groupInputs(om, day, gm, spot.location));
+        inputs[gm.id] = read.get(key);
+      }
     } catch {
       return { reason: `No forecast for ${day}` };
     }
-    const score = scoreSpot({ spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id) });
+    if (!listed.has(spot.id)) listed.set(spot.id, spotSpecies({ spot, profiles: profilesAt(spot), local: rec.local, herpTotal: rec.herpTotal, threatened, habitat: habitatFor(spot), speciesGroup, runoff: runoff.has(spot.id) }));
+    const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id) });
     return { score: { ...score, region: regionAt(spot)?.id ?? null } };
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [], profilesFor: (id) => regional.profilesFor((data['regional-profiles'] || []).find((r) => r.id === id) ?? null) });
@@ -164,7 +185,7 @@ export function createScorer(data, opts = {}) {
     const hours = new Set();
     for (const om of new Set(allSpots.filter(inArea).map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean))) {
       for (let h = from; h < 24; h++) {
-        const i = om.hourly.time.indexOf(`${day}T${String(h).padStart(2, '0')}:00`);
+        const i = timeIndex(om.hourly.time, `${day}T${String(h).padStart(2, '0')}:00`);
         if (i >= 0 && om.hourly.weather_code[i] >= 95) hours.add(h);
       }
     }
@@ -294,8 +315,11 @@ export function createScorer(data, opts = {}) {
   async function scoreAll(spots) {
     const queue = [...spots];
     const out = [];
+    const breathe = breather();
     const worker = async () => {
       while (queue.length) {
+        await breathe();
+        if (!queue.length) break;
         const row = await scoreOne(queue.shift());
         if (row) out.push(row);
       }
@@ -357,7 +381,9 @@ export function createScorer(data, opts = {}) {
     const key = `${spot.id}|${day}`;
     if (weekRows.has(key)) return Promise.resolve(weekRows.get(key));
     if (!weekPending.has(key)) {
-      weekPending.set(key, scoreFor(spot, day)
+      // Today's score is already worked out for the Today tab, the same way.
+      const today = day === date ? raw.get(spot.id) : null;
+      weekPending.set(key, (today ? Promise.resolve(today) : scoreFor(spot, day))
         .then((r) => { if (!r.score) return null; const score = r.score; weekRaw.set(key, { spot, date: day, score }); const row = shown({ spot, date: day, score }); weekRows.set(key, row); return row; })
         .catch((err) => { console.warn('[habitat-finder] planner score failed', spot.id, day, err); return null; })
         .finally(() => weekPending.delete(key)));
@@ -369,8 +395,11 @@ export function createScorer(data, opts = {}) {
   async function scoreWeek(spots, dates = nextDates()) {
     const jobs = spots.flatMap((s) => dates.map((d) => [s, d]));
     const out = [];
+    const breathe = breather();
     const worker = async () => {
       while (jobs.length) {
+        await breathe();
+        if (!jobs.length) break;
         const [s, d] = jobs.shift();
         const row = await scoreDay(s, d);
         if (row) out.push(row);
@@ -427,5 +456,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

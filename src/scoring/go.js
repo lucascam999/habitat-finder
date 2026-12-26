@@ -26,10 +26,11 @@ export const GO_LEVELS = BANDS.map((b) => ({ min: b.fromPercentile / 100, word: 
 const NIGHT = ['frogs', 'snakes', 'geckos'];
 
 /** Percentile (0 to 100) of x in a table of values at `ps` percentiles. */
-export function percentileIn(q, x, ps = q.map((_, i) => (i * 100) / (q.length - 1))) {
+export function percentileIn(q, x, ps = null) {
+  const at = (i) => (ps ? ps[i] : (i * 100) / (q.length - 1));
   if (x <= q[0]) return 0;
   for (let i = 1; i < q.length; i++) {
-    if (x <= q[i]) return ps[i - 1] + ((ps[i] - ps[i - 1]) * (x - q[i - 1])) / Math.max(1e-9, q[i] - q[i - 1]);
+    if (x <= q[i]) return at(i - 1) + ((at(i) - at(i - 1)) * (x - q[i - 1])) / Math.max(1e-9, q[i] - q[i - 1]);
   }
   return 100;
 }
@@ -52,14 +53,23 @@ let currentNight = { groups: {}, species: {}, overall: null, day: { pct: null, v
 export function configureGo({ bands = [], profiles = new Map(), species = [], profilesFor = null }) {
   const groupSpecies = {};
   for (const s of species) if (profiles.has(s.id)) (groupSpecies[s.group] ??= []).push(s.id);
-  ctx = { bands: new Map(bands.map((b) => [b.id, b])), profiles, speciesById: new Map(species.map((s) => [s.id, s])), groupSpecies, profilesFor };
+  ctx = { bands: new Map(bands.map((b) => [b.id, b])), profiles, speciesById: new Map(species.map((s) => [s.id, s])), groupSpecies, profilesFor, seasons: new WeakMap() };
 }
 
 /** Profiles for a score's region (its own rarity and season), else the base ones. */
 const profilesOf = (score) => (score?.region && ctx.profilesFor ? ctx.profilesFor(score.region) : ctx.profiles);
 
-/** Group season: record-share weighted mean of its species (as the fit). */
+/** Group season, worked out once per region and date: every spot in it asks. */
 function groupSeason(gid, date, profiles = ctx.profiles) {
+  if (!ctx.seasons) return groupSeasonOf(gid, date, profiles);
+  if (!ctx.seasons.has(profiles)) ctx.seasons.set(profiles, new Map());
+  const done = ctx.seasons.get(profiles);
+  const key = `${gid}|${date}`;
+  if (!done.has(key)) done.set(key, groupSeasonOf(gid, date, profiles));
+  return done.get(key);
+}
+/** Record-share weighted mean of its species (as the fit). */
+function groupSeasonOf(gid, date, profiles) {
   let w = 0;
   let sum = 0;
   for (const id of ctx.groupSpecies[gid] ?? []) {

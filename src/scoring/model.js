@@ -43,20 +43,26 @@ export function curve(points, x) {
   return points[points.length - 1][1];
 }
 
+let seasonDay = { date: null, i0: 0, f: 0 }; // the last date worked out: a night asks for every species
 /**
  * Season multiplier for a date from 12 monthly values (each centred mid-month),
  * interpolated around the year so 31 Dec and 1 Jan sit together.
  */
 export function seasonOn(months, date) {
+  if (seasonDay.date !== date) seasonDay = { date, ...monthsAt(date) };
+  const { i0, f } = seasonDay;
+  const a = months[((i0 % 12) + 12) % 12];
+  const b = months[(((i0 + 1) % 12) + 12) % 12];
+  return a + (b - a) * f;
+}
+/** Where a date sits between two mid-months: the month before it and how far past. */
+function monthsAt(date) {
   const d = new Date(`${date}T12:00:00Z`);
   const start = Date.UTC(d.getUTCFullYear(), 0, 1);
   const len = (Date.UTC(d.getUTCFullYear() + 1, 0, 1) - start) / 86400000;
   const pos = (((d - start) / 86400000 + 0.5) / len) * 12 - 0.5; // 0 = mid Jan
   const i0 = Math.floor(pos);
-  const f = pos - i0;
-  const a = months[((i0 % 12) + 12) % 12];
-  const b = months[(((i0 + 1) % 12) + 12) % 12];
-  return a + (b - a) * f;
+  return { i0, f: pos - i0 };
 }
 
 /**
@@ -74,12 +80,28 @@ export function groupConditions(groupModel, inputs) {
     const mult = raw === null ? 1 : raw;
     if (f.affects === 'detection') detection *= mult;
     else activity *= mult;
-    return { key: f.key, label: f.label, input: f.input, value: value ?? null, multiplier: round2(mult), missing: raw === null, affects: f.affects, judgementCall: f.judgementCall, evidence: f.evidence, why: f.why };
+    return { key: f.key, label: f.label, input: f.input, value: value ?? null, multiplier: round2(mult), low: Math.min(...f.points.map((p) => p[1])), missing: raw === null, affects: f.affects, judgementCall: f.judgementCall, evidence: f.evidence, why: f.why };
   });
   const vetoes = groupModel.vetoes
     .filter((v) => inputs[v.input] !== null && inputs[v.input] !== undefined && inputs[v.input] > v.above)
     .map((v) => ({ id: v.id, label: v.label, value: inputs[v.input], why: v.why }));
   return { activity, detection, factors, vetoes };
+}
+
+/**
+ * How good the weather is for a group, as one number: activity x detection,
+ * less 1 when over a safety limit. For comparing many hours without the working.
+ */
+export function weatherFit(groupModel, inputs) {
+  let activity = 1;
+  let detection = 1;
+  for (const f of groupModel.factors) {
+    const mult = curve(f.points, inputs[f.input]) ?? 1;
+    if (f.affects === 'detection') detection *= mult;
+    else activity *= mult;
+  }
+  const over = groupModel.vetoes.some((v) => inputs[v.input] !== null && inputs[v.input] !== undefined && inputs[v.input] > v.above);
+  return activity * detection - (over ? 1 : 0);
 }
 
 /** The guild a species belongs to within its group, or null. */
@@ -194,74 +216,14 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {boolean} [args.runoff]       Every small creek nearby takes street runoff (spot-habitat.js runoffSpots()).
  * @param {(speciesId: string) => number} [args.searched] Share of the walk worth searching for a species (feasibility.js searchedShare()).
  * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
+ * @param {object[]} [args.listed]       spotSpecies() for this spot, when it is already worked out.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null }) {
-  // Best likelihood per species and group across the spot's zones.
-  const targets = new Map();
-  for (const zone of spot.zones) {
-    for (let t of zone.targets) {
-      // Tidal water: frogs need fresh water, so a frog listed on a tidal zone
-      // counts as occasional at most, unless it is shown to breed in brackish
-      // water (SALT_TOLERANT).
-      if (zone.tidal && t.group === 'frogs' && !SALT_TOLERANT.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
-      if (zone.tidal && t.group === 'frogs') t = { ...t, tidal: true };
-      // Clean-water frogs where every small creek takes runoff: occasional at
-      // most, and no habitat rate lifts them.
-      if (runoff && CLEAN_WATER_FROGS.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
-      // Cruise roads behind a gate that locks around dark are scored on the
-      // dusk group alone, so they never rank for the night. Walks are scored
-      // as normal (Lucas, 22 Dec).
-      if (spot.openHoursOnly && t.group !== 'dusk') continue;
-      const key = `${t.group}:${t.speciesId}`;
-      const prev = targets.get(key);
-      if (!prev || HABITAT_USE[t.likelihood] > HABITAT_USE[prev.likelihood]) targets.set(key, { ...t, zone: zone.name, habitat: zone.habitat });
-    }
-  }
-  // Species that similar habitat supports but the spot's list lacks (its list
-  // comes from its own few records): added as estimates, from its researched
-  // zones and the habitat mapped along its route, then weighed down by however
-  // much searching nearby found nothing.
-  const habitats = habitat?.habitatsOf ? habitat.habitatsOf(spot) : spot.zones.map((z) => z.habitat);
-  // Habitats a frog estimate can come from: every one except those that only
-  // appear on tidal zones.
-  const freshHabitats = new Set(habitats.filter((h) => !spot.zones.some((z) => z.habitat === h) || spot.zones.some((z) => z.habitat === h && !z.tidal)));
-  if (habitat && speciesGroup) {
-    for (const h of habitats) {
-      const zone = spot.zones.find((z) => z.habitat === h)?.name ?? 'Mapped along the route';
-      for (const x of habitat.pool(h)) {
-        const group = speciesGroup.get(x.speciesId);
-        if (!group || (spot.openHoursOnly && group !== 'dusk')) continue;
-        if (group === 'frogs' && !freshHabitats.has(h)) continue;
-        if (runoff && CLEAN_WATER_FROGS.has(x.speciesId)) continue;
-        const key = `${group}:${x.speciesId}`;
-        if (!targets.has(key)) targets.set(key, { speciesId: x.speciesId, group, likelihood: 'possible', zone, habitat: h, inferred: true });
-      }
-    }
-  }
-  // Prior for a target: the best habitat rate across the spot's habitats.
-  const rateFor = (t) => {
-    if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;
-    const rs = habitats.map((h) => habitat.rate(h, t.speciesId)).filter((r) => r !== null);
-    return rs.length ? Math.max(...rs) : null;
-  };
-
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null, listed = spotSpecies({ spot, profiles, local, herpTotal, threatened, habitat, speciesGroup, runoff }) }) {
   const groups = {};
-  for (let t of targets.values()) {
+  for (const { t, pres } of listed) {
     const gm = groupModels.get(t.group);
     const prof = profiles.get(t.speciesId);
-    if (!gm || !prof) continue;
-    const r = rateFor(t);
-    const secret = threatened.has(t.speciesId);
-    const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, secret, r, !secret && Boolean(habitat?.near?.(spot, t.speciesId)));
-    // Listed only on salt water: never above its (capped) label.
-    if (t.tidal) pres.psi = Math.min(pres.psi, HABITAT_USE[t.likelihood]);
-    // The label shown follows the habitat, not the count of records behind it.
-    if (!secret && !t.tidal && r !== null) {
-      const word = labelFor(pres.psi);
-      if (word !== t.likelihood) t = { ...t, likelihood: word };
-    }
-    // A habitat estimate too faint to matter is left off the list.
-    if (t.inferred && pres.basis !== 'record' && pres.psi < MIN_ESTIMATE) continue;
+    if (!gm) continue;
     if (!groups[t.group]) {
       const cond = inputs?.[t.group] ? groupConditions(gm, inputs[t.group]) : null;
       groups[t.group] = { id: t.group, label: gm.label, conditions: cond, window: inputs?.[t.group]?.window ?? null, guilds: {}, species: [] };
@@ -330,6 +292,87 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     dayVetoes: groups.dusk?.conditions?.vetoes ?? [],
     forecast: Boolean(inputs)
   };
+}
+
+/**
+ * The species a spot can hold and how likely each is to live there: the half of
+ * a score that no weather or date changes, so Plan works it out once per spot,
+ * not once per day. Arguments as scoreSpot().
+ * @returns {{ t: object, pres: ReturnType<typeof presence> }[]}
+ */
+export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threatened = new Set(), habitat = null, speciesGroup = null, runoff = false }) {
+  // Best likelihood per species and group across the spot's zones.
+  const targets = new Map();
+  for (const zone of spot.zones) {
+    for (let t of zone.targets) {
+      // Tidal water: frogs need fresh water, so a frog listed on a tidal zone
+      // counts as occasional at most, unless it is shown to breed in brackish
+      // water (SALT_TOLERANT).
+      if (zone.tidal && t.group === 'frogs' && !SALT_TOLERANT.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
+      if (zone.tidal && t.group === 'frogs') t = { ...t, tidal: true };
+      // Clean-water frogs where every small creek takes runoff: occasional at
+      // most, and no habitat rate lifts them.
+      if (runoff && CLEAN_WATER_FROGS.has(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
+      // A species whose profile says it needs sandstone, rock, sandy ground or
+      // running water, where the spot's geology and creek maps show none:
+      // occasional at most, and no habitat rate lifts it (habitat-prior.js lacks()).
+      if (habitat?.lacks?.(t.speciesId) && HABITAT_USE[t.likelihood] > HABITAT_USE.occasional) t = { ...t, likelihood: 'occasional' };
+      // Cruise roads behind a gate that locks around dark are scored on the
+      // dusk group alone, so they never rank for the night. Walks are scored
+      // as normal (Lucas, 22 Dec).
+      if (spot.openHoursOnly && t.group !== 'dusk') continue;
+      const key = `${t.group}:${t.speciesId}`;
+      const prev = targets.get(key);
+      if (!prev || HABITAT_USE[t.likelihood] > HABITAT_USE[prev.likelihood]) targets.set(key, { ...t, zone: zone.name, habitat: zone.habitat });
+    }
+  }
+  // Species that similar habitat supports but the spot's list lacks (its list
+  // comes from its own few records): added as estimates, from its researched
+  // zones and the habitat mapped along its route, then weighed down by however
+  // much searching nearby found nothing.
+  const habitats = habitat?.habitatsOf ? habitat.habitatsOf(spot) : spot.zones.map((z) => z.habitat);
+  // Habitats a frog estimate can come from: every one except those that only
+  // appear on tidal zones.
+  const freshHabitats = new Set(habitats.filter((h) => !spot.zones.some((z) => z.habitat === h) || spot.zones.some((z) => z.habitat === h && !z.tidal)));
+  if (habitat && speciesGroup) {
+    for (const h of habitats) {
+      const zone = spot.zones.find((z) => z.habitat === h)?.name ?? 'Mapped along the route';
+      for (const x of habitat.pool(h)) {
+        const group = speciesGroup.get(x.speciesId);
+        if (!group || (spot.openHoursOnly && group !== 'dusk')) continue;
+        if (group === 'frogs' && !freshHabitats.has(h)) continue;
+        if (runoff && CLEAN_WATER_FROGS.has(x.speciesId)) continue;
+        const key = `${group}:${x.speciesId}`;
+        if (!targets.has(key)) targets.set(key, { speciesId: x.speciesId, group, likelihood: 'possible', zone, habitat: h, inferred: true });
+      }
+    }
+  }
+  // Prior for a target: the best habitat rate across the spot's habitats.
+  const rateFor = (t) => {
+    if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;
+    const rs = habitats.map((h) => habitat.rate(h, t.speciesId)).filter((r) => r !== null);
+    return rs.length ? Math.max(...rs) : null;
+  };
+
+  const listed = [];
+  for (let t of targets.values()) {
+    const prof = profiles.get(t.speciesId);
+    if (!prof) continue;
+    const r = rateFor(t);
+    const secret = threatened.has(t.speciesId);
+    const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, secret, r, !secret && Boolean(habitat?.near?.(spot, t.speciesId)));
+    // Listed only on salt water: never above its (capped) label.
+    if (t.tidal) pres.psi = Math.min(pres.psi, HABITAT_USE[t.likelihood]);
+    // The label shown follows the habitat, not the count of records behind it.
+    if (!secret && !t.tidal && r !== null) {
+      const word = labelFor(pres.psi);
+      if (word !== t.likelihood) t = { ...t, likelihood: word };
+    }
+    // A habitat estimate too faint to matter is left off the list.
+    if (t.inferred && pres.basis !== 'record' && pres.psi < MIN_ESTIMATE) continue;
+    listed.push({ t, pres });
+  }
+  return listed;
 }
 
 /** A 0 to 10 display score with one decimal: 10 only for a certain find. */

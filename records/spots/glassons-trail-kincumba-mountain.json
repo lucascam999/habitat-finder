@@ -1,0 +1,193 @@
+{
+  "id": "glassons-trail-kincumba-mountain",
+  "name": "Glasson's Trail, Kincumba Mountain",
+  "subareaId": "kincumba-mountain",
+  "location": {
+    "lat": -33.4625,
+    "lng": 151.384,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Foot of Glasson's Trail, Island View Drive, Kincumber",
+    "lat": -33.46649,
+    "lng": 151.37815,
+    "note": "Park legally on the street at the foot of Glasson's Trail, just off Avoca Drive. Houses nearby: keep noise and torches down. Don't drive up into the reserve: the road is shut to cars from sunset to sunrise."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "central-coast-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Glasson's Trail",
+    "source": {
+      "url": "https://www.trailhiking.com.au/hikes/glassons-trail/",
+      "title": "Trail Hiking Australia: Glasson's Trail, 1.7 km one way from the reserve entrance near Kincumber Street to Honeman's Rock picnic area, grade 3",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Central Coast Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://cdn.centralcoast.nsw.gov.au/sites/default/files/2023-05/plan_of_management_-_kincumba_mountain_regional_reserve.pdf",
+      "title": "Central Coast Council: Kincumba Mountain Regional Reserve plan of management; closed to vehicles sunset to sunrise, walkers may enter 24 hours unless the reserve is closed for a total fire ban; Glasson's Trail runs from the entrance on Island View Drive near the reserve entrance",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.4625&lng=151.384&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 54,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Moist forest gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.3,
+    "ascentM": 144,
+    "surface": "Bush track and management trail, steep in parts"
+  },
+  "howTo": [
+    "Park at the foot of Glasson's Trail on Island View Drive, just off Avoca Drive, and walk up the trail.",
+    "Walk up Glasson's Trail through the forest, scanning sandstone ledges for geckos and the trail edges for snakes.",
+    "The trail crosses Island View Drive a few times: watch for cars coming down before dark.",
+    "Turn around where this map line ends below Honeman's Rock picnic area and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Steep, rough sections: slippery when wet",
+    "Road crossings on Island View Drive",
+    "Reserve closes on total fire ban days"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://cdn.centralcoast.nsw.gov.au/sites/default/files/2023-05/plan_of_management_-_kincumba_mountain_regional_reserve.pdf",
+        "title": "Central Coast Council: Kincumba Mountain Regional Reserve plan of management; closed to vehicles sunset to sunrise, walkers may enter 24 hours unless the reserve is closed for a total fire ban; Glasson's Trail runs from the entrance on Island View Drive near the reserve entrance",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.trailhiking.com.au/hikes/glassons-trail/",
+        "title": "Trail Hiking Australia: Glasson's Trail, 1.7 km one way from the reserve entrance near Kincumber Street to Honeman's Rock picnic area, grade 3",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning zones: the route runs from road reserve onto RE1 and C2 environmental conservation lots of the reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.4625/151.3840",
+        "title": "OpenStreetMap: Glasson's Trail from Island View Drive, Kincumber",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.4625&lng=151.384&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
