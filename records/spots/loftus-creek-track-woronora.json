@@ -3,7 +3,7 @@
   "name": "Loftus Creek track, Woronora",
   "subareaId": "loftus-creek-woronora",
   "location": {
-    "lat": -34.033,
+    "lat": -34.032,
     "lng": 151.042,
     "precision": "area"
   },
@@ -57,12 +57,12 @@
         {
           "speciesId": "common-eastern-froglet",
           "group": "frogs",
-          "likelihood": "likely"
+          "likelihood": "occasional"
         },
         {
           "speciesId": "leaf-green-tree-frog",
           "group": "frogs",
-          "likelihood": "likely"
+          "likelihood": "occasional"
         },
         {
           "speciesId": "golden-crowned-snake",
@@ -124,7 +124,8 @@
           "group": "dusk",
           "likelihood": "occasional"
         }
-      ]
+      ],
+      "tidal": true
     },
     {
       "name": "Dry sandstone slopes",
@@ -200,7 +201,7 @@
   ],
   "difficulty": {
     "level": "moderate",
-    "distanceKm": 1.7,
+    "distanceKm": 1,
     "ascentM": 32,
     "surface": "Dirt track, then a rough bush path"
   },
@@ -208,7 +209,7 @@
     "Cross Prince Edward Park Road from the park and take the track into the bush.",
     "Scan rock faces, tree trunks and the creek edge.",
     "Stop beside the creek, turn your light off and listen.",
-    "Turn around where the map line ends, before the scout camp."
+    "Turn around where the map line ends."
   ],
   "hazards": [
     "Rough, narrow path past the pool",
