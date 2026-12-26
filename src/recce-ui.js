@@ -80,7 +80,7 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     return el('div', { class: 'recce-card', role: 'note', 'data-recce': String(items.length) },
       el('div', { class: 'rc-title' }, 'Added details, not confirmed'),
       el('ul', {}, ...items.map(row)),
-      el('div', { class: 'meta' }, 'Habitat Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores.'));
+      el('div', { class: 'meta' }, 'Herp Finder has not checked any of this. Read the signs yourself before you park or drive in. It does not change the gate times, access rules or scores.'));
   }
 
   /** The edit button near the top of the spot page. */

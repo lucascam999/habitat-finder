@@ -19,7 +19,7 @@ export function showWelcome(o) {
   const box = el('div', { id: 'welcome', class: 'welcome', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Welcome' },
     el('div', { class: 'card' },
       el('img', { src: 'icons/logo.svg', alt: '', width: '44', height: '44' }),
-      el('h2', {}, 'Welcome to Habitat Finder'),
+      el('h2', {}, 'Welcome to Herp Finder'),
       el('p', {}, 'Find out when and where to look for wild frogs, snakes and lizards after dark, around Sydney and the upper Blue Mountains.'),
       el('div', { class: 'label' }, 'Where do your trips start from?'),
       gps, input, results, status,
