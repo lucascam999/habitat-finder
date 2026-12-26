@@ -1,0 +1,122 @@
+{
+  "id": "culmaran-valley-track-richmond-range",
+  "name": "Culmaran Valley track",
+  "subareaId": "richmond-range-cambridge-plateau",
+  "location": {
+    "lat": -28.808,
+    "lng": 152.74,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cambridge Plateau picnic area",
+    "lat": -28.80695,
+    "lng": 152.74355,
+    "note": "Flat grass beside the road at the picnic area, named by NPWS.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park is always open, though it can shut for bad weather or fire danger, and NPWS lists no night gate on this road."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 12,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/culmaran-valley-track/visitor-info",
+        "title": "NPWS: Culmaran Valley track visitor info",
+        "checked": "2026-12-26"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "richmond-range-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Culmaran Walking Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/culmaran-valley-track/visitor-info",
+      "title": "NPWS: Culmaran Valley track visitor info: starts at Cambridge Plateau picnic area, reached from the south off the Bruxner Highway",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.808&lng=152.74&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 11,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Culmaran Creek rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 2.4,
+    "ascentM": 169,
+    "surface": "Narrow formed track"
+  },
+  "howTo": [
+    "Drive in from the Bruxner Highway end. NPWS says the northern way in can close in bad weather.",
+    "Check trunks, ferns, logs and the track edge by headlamp. Look only: never lift or flip anything.",
+    "Listen at the creek crossings after rain.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The road gets boggy and slippery in rain",
+    "Slippery roots and rocks",
+    "Leeches and ticks, more so after rain",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/culmaran-valley-track/visitor-info",
+        "title": "NPWS: Culmaran Valley track visitor info: starts at Cambridge Plateau picnic area, reached from the south off the Bruxner Highway",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.808&lng=152.74&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "suburb": "Cambridge Plateau"
+}

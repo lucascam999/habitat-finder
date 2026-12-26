@@ -1,0 +1,123 @@
+{
+  "id": "boggy-creek-walk-rummery-park",
+  "name": "Boggy Creek walk",
+  "subareaId": "nightcap-rummery",
+  "location": {
+    "lat": -28.605,
+    "lng": 153.383,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Rummery Park campground",
+    "lat": -28.59905,
+    "lng": 153.37815,
+    "note": "Campground car park beside the start of the walk.",
+    "nightGate": {
+      "status": "none",
+      "why": "It is an overnight campground, and NPWS says the area is always open."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "dirtKm": 6,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/rummery-park-campground/visitor-info",
+        "title": "NPWS: Rummery Park campground visitor info: unsealed, 2WD, can become boggy when it rains",
+        "checked": "2026-12-26"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "whian-whian-sca",
+  "route": {
+    "kind": "walking-track",
+    "name": "Boggy Creek Walk",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boggy-creek-walk/visitor-info",
+      "title": "NPWS: Boggy Creek walk visitor info: 4 km return between Minyon Falls and Rummery Park",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.605&lng=153.383&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 296,
+    "last90Days": 9,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Boggy Creek wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.9,
+    "ascentM": 54,
+    "surface": "Formed track with creek crossings"
+  },
+  "howTo": [
+    "Come in by Minyon Drive from the Rosebank side.",
+    "Start at the campground, not at the falls: the falls end has very high cliffs.",
+    "Listen at each creek crossing on a warm, wet night.",
+    "Check trunks, ferns, logs and the track edge by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends. Never go on to the falls in the dark.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "High cliffs at Minyon Falls beyond the end of this line",
+    "Slippery creek crossings, and the creek rises fast in heavy rain",
+    "Leeches and ticks, more so after rain",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boggy-creek-walk/visitor-info",
+        "title": "NPWS: Boggy Creek walk visitor info: 4 km return between Minyon Falls and Rummery Park",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.605&lng=153.383&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "suburb": "Whian Whian"
+}

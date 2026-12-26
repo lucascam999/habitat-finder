@@ -1,0 +1,124 @@
+{
+  "id": "byrrill-creek-walk-mebbin",
+  "name": "Byrrill Creek walk",
+  "subareaId": "mebbin-byrrill-creek",
+  "location": {
+    "lat": -28.444,
+    "lng": 153.196,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cutters Camp",
+    "lat": -28.44505,
+    "lng": 153.1944,
+    "note": "Day use area at the campground, named by NPWS as parking for the walk.",
+    "nightGate": {
+      "status": "none",
+      "why": "It is an overnight campground, and NPWS says the park is always open."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "dirtKm": 10,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cutters-camp-campground/visitor-info",
+        "title": "NPWS: Cutters Camp campground visitor info: unsealed, 2WD, 4WD required in wet weather",
+        "checked": "2026-12-26"
+      },
+      "wet": "4wd"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mebbin-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Byrrill Creek walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/byrrill-creek-walking-track/visitor-info",
+      "title": "NPWS: Byrrill Creek walking track visitor info: starts behind the camp kitchen at Cutters Camp",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.444&lng=153.196&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 85,
+    "last90Days": 11,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Byrrill Creek rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.5,
+    "ascentM": 53,
+    "surface": "Formed track, then an unsealed park road"
+  },
+  "howTo": [
+    "Start behind the camp kitchen at the top of the campground.",
+    "Listen beside the creek, best on a warm, wet night.",
+    "Check trunks, ferns, logs and the track edge by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The creek rises fast in heavy rain",
+    "An occasional vehicle may use the park road",
+    "Campers sleep near the start: keep your light and voice down",
+    "Leeches and ticks, more so after rain",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/byrrill-creek-walking-track/visitor-info",
+        "title": "NPWS: Byrrill Creek walking track visitor info: starts behind the camp kitchen at Cutters Camp",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.444&lng=153.196&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "suburb": "Mebbin"
+}

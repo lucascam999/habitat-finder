@@ -1,0 +1,122 @@
+{
+  "id": "big-scrub-loop-nightcap",
+  "name": "Big Scrub loop",
+  "subareaId": "nightcap-big-scrub",
+  "location": {
+    "lat": -28.639,
+    "lng": 153.333,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Gibbergunyah Range Road gate",
+    "lat": -28.64035,
+    "lng": 153.3361,
+    "note": "Open ground beside the information sign at the park gate, named by NPWS. Never block the gate.",
+    "nightGate": {
+      "status": "none",
+      "why": "NPWS says to park outside the park gate, so the gate cannot shut the car in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 2,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/big-scrub-loop-walking-track/visitor-info",
+        "title": "NPWS: Big Scrub loop walking track visitor info: unsealed road for 1 km to the park gate",
+        "checked": "2026-12-26"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "nightcap-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Big Scrub Loop",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/big-scrub-loop-walking-track/visitor-info",
+      "title": "NPWS: Big Scrub loop walking track visitor info: park at the information sign, then walk 300 m past the gate",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.639&lng=153.333&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 102,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Big Scrub rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.2,
+    "ascentM": 57,
+    "surface": "Management road, then a formed track"
+  },
+  "howTo": [
+    "Walk around the gate and about 300 m along the closed road to the loop.",
+    "Check trunks, ferns, logs and the track edge by headlamp. Look only: never lift or flip anything.",
+    "Listen in the low, wet parts after rain.",
+    "Come back out the way you came in.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cattle grids and farm animals on the road in",
+    "Slippery roots",
+    "Leeches and ticks, more so after rain",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/big-scrub-loop-walking-track/visitor-info",
+        "title": "NPWS: Big Scrub loop walking track visitor info: park at the information sign, then walk 300 m past the gate",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.639&lng=153.333&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "suburb": "Whian Whian"
+}

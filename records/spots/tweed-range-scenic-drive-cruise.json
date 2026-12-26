@@ -1,0 +1,131 @@
+{
+  "id": "tweed-range-scenic-drive-cruise",
+  "name": "Tweed Range Scenic Drive cruise",
+  "subareaId": "border-ranges-tweed-range",
+  "location": {
+    "lat": -28.47,
+    "lng": 153.14,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bar Mountain picnic area",
+    "lat": -28.45895,
+    "lng": 153.13325,
+    "note": "Unsealed gravel car park just off the drive, named by NPWS. Turn around here too.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park is always open, though it can shut for bad weather or fire danger, and NPWS lists no night gate on this road."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "dirtKm": 13,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bar-mountain-circuit/visitor-info",
+        "title": "NPWS: Bar Mountain circuit visitor info",
+        "checked": "2026-12-26"
+      },
+      "wet": "4wd"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "border-ranges-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Tweed Range Scenic Drive",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bar-mountain-circuit/visitor-info",
+      "title": "NPWS: Bar Mountain circuit visitor info: Tweed Range Scenic Drive is the way in, 2WD, 4WD required in wet weather",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.47&lng=153.14&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 32,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Range rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 9.4,
+    "ascentM": 505,
+    "surface": "Unsealed, narrow and winding"
+  },
+  "howTo": [
+    "Drive it by daylight first to learn the bends and passing places.",
+    "Cruise at a crawl on a warm, wet night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Narrow, winding and steep-sided in places",
+    "Fog is common",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bar-mountain-circuit/visitor-info",
+        "title": "NPWS: Bar Mountain circuit visitor info: Tweed Range Scenic Drive is the way in, 2WD, 4WD required in wet weather",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.47&lng=153.14&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS says the park is always open except in poor weather or fire danger, and lists no gate or closing time on the drive.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/border-ranges-national-park/visitor-info",
+      "title": "NPWS: Border Ranges National Park visitor info",
+      "checked": "2026-12-26"
+    }
+  },
+  "suburb": "Upper Horseshoe Creek"
+}
