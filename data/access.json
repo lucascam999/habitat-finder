@@ -416,6 +416,36 @@
       ]
     },
     {
+      "id": "georges-river-np",
+      "name": "Georges River National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Georges River National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "19:30"
+        },
+        "standard": {
+          "open": "06:00",
+          "close": "18:30"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "No evening parking inside the park."
+      },
+      "notes": "NPWS: open 6am to 7:30pm in daylight saving, 6am to 6:30pm otherwise. Public through-roads only for night cruising.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
+          "title": "NPWS: Georges River NP visitor info (6am to 7:30pm daylight saving, 6:30pm otherwise)",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "id": "manly-dam",
       "name": "Manly Dam (Manly Warringah War Memorial State Park)",
       "landManager": "Northern Beaches Council",
@@ -1203,31 +1233,72 @@
       ]
     },
     {
-      "id": "georges-river-np",
-      "name": "Georges River National Park",
-      "landManager": "NSW National Parks and Wildlife Service",
-      "npwsPark": "Georges River National Park",
-      "closure": "whole-park",
+      "id": "olney-state-forest",
+      "name": "Olney State Forest",
+      "landManager": "Forestry Corporation of NSW",
+      "closure": "none",
       "hours": {
-        "daylightSaving": {
-          "open": "06:00",
-          "close": "19:30"
-        },
-        "standard": {
-          "open": "06:00",
-          "close": "18:30"
-        }
+        "daylightSaving": null,
+        "standard": null
       },
-      "nightWalkInLegal": false,
-      "roadCruiseLegal": false,
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
       "parking": {
-        "rule": "Park on the street outside the park. The car parks inside are behind gates that close."
+        "rule": "Park in the campground or picnic area car park, clear of gates and logging roads."
       },
-      "notes": "NPWS lists the park as open 6am to 7:30pm in daylight saving and 6am to 6:30pm at other times.",
+      "notes": "No opening hours were found for the forest, and it has public campgrounds. That is absence of a stated closure, not a written permission, so check signs on the night. Sections can close for logging or fire: check the Forestry Corporation closures map the same day.",
       "sources": [
         {
-          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
-          "title": "NPWS: Georges River National Park visitor info",
+          "url": "https://www.forestrycorporation.com.au/visit/forests/olney-state-forest",
+          "title": "Forestry Corporation: Olney State Forest, camping and picnic areas, walking tracks from The Basin and The Pines",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "parr-sca",
+      "name": "Parr State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Parr State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Parr State Conservation Area is always open, but may close for poor weather or fire danger. Check the park alerts the same day.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/parr-state-conservation-area/visitor-info",
+          "title": "NPWS: Parr State Conservation Area visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "jilliby-sca",
+      "name": "Jilliby State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Jilliby State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Jilliby State Conservation Area is always open, but may close for poor weather or fire danger. Check the park alerts the same day. NPWS: its roads are unsealed, four-wheel drive only, and can shut when wet.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+          "title": "NPWS: Jilliby State Conservation Area visitor info (always open, may close for weather or fire danger)",
           "checked": "2026-12-26"
         }
       ]
