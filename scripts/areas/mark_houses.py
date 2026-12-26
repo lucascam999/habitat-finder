@@ -25,8 +25,8 @@ def main(src, out):
     homes = houses.Homes(houses.box_of([r['path'] for r in walks]))
 
     def one(r):
-        k, near = homes.near([r['path']])
-        return houses.measure(r['path'], k, near)
+        k, near, large = homes.near([r['path']])
+        return houses.measure(r['path'], k, near, large)
     with ThreadPoolExecutor(8) as pool:
         for r, m in zip(walks, pool.map(one, walks)):
             r.update(m)
