@@ -648,11 +648,13 @@ export function renderSpotDetail(root, ctx) {
 // Folded sections (Lucas, 24 Dec): every information card on a spot page is a
 // heading that drops down, all closed when a spot opens, with one switch to open
 // or close them all. What is open stays open while you switch routes on the same spot.
-const openSections = { spot: null, names: new Set() };
+const openSections = { spot: null, names: new Set(), boxes: [] };
 
 /** Turn each `.card.sd-section` (a label then its content) into a closed dropdown. */
 export function foldSections(parts, spotId) {
-  if (openSections.spot !== spotId) { openSections.spot = spotId; openSections.names = new Set(); }
+  if (openSections.spot !== spotId) { openSections.spot = spotId; openSections.names = new Set(); openSections.boxes = []; }
+  // A page redrawn right after a tap (a score arriving) beats the toggle event, so read what is open now.
+  for (const b of openSections.boxes) openSections.names[b.open ? 'add' : 'delete'](b.dataset.fold);
   const allBtn = el('button', { type: 'button', class: 'sd-open-all', 'data-open-all': '' });
   const folded = [];
   const boxes = [];
@@ -681,6 +683,7 @@ export function foldSections(parts, spotId) {
     const open = !boxes.every((b) => b.open);
     for (const b of boxes) b.open = open; // each toggle event updates the label
   });
+  openSections.boxes = boxes;
   syncAll();
   return folded;
 }
