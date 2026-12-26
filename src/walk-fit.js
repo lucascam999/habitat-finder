@@ -1,7 +1,7 @@
 // How close a night came to each species' ideal weather, for the night review
 // (Lucas, 24 Dec 2026). Read off the same curves as the scores and the Intel
 // chart, so the three always agree.
-import { HUMIDITY, TEMP, WIND, rainAxis, shade, speciesConditions, strip, stripAxes } from './scoring/conditions.js';
+import { CLOUD, DAY_MAX, HUMIDITY, RAIN_NOW, TEMP, TEMP_DAY, WIND, rainAxis, shade, speciesConditions, strip, stripAxes } from './scoring/conditions.js';
 import { matrixNodes } from './walk-matrix.js';
 
 const GOOD = 0.9; // within a tenth of the best counts as ideal: judgement call
@@ -39,11 +39,15 @@ export function nightFit(ids, { groupOf, groupModels, wx, found = new Map(), tar
     const w = wx?.[group === 'dusk' ? 'dusk' : 'night'];
     if (!w) { out.push(id); continue; }
     const cond = speciesConditions(model, id);
-    const parts = [TEMP, rainAxis(cond), HUMIDITY, WIND].map((a) => part(cond, a, w));
+    const temp = group === 'dusk' ? TEMP_DAY : TEMP;
+    const parts = [temp, rainAxis(cond), HUMIDITY, WIND].map((a) => part(cond, a, w));
     if (parts.some((p) => p.v === null && !p.any)) continue;
     // Both rain curves count where a species has two, though the grid shows its main one.
-    const all = stripAxes(cond).map((a) => part(cond, a, w).v ?? 1);
-    rows.push({ id, group, cond, wx: w, parts, fit: all.reduce((m, v) => m * v, 1), curves: !cond.guild ? 'group curve' : cond.guild.species.length > 1 ? 'shared curve' : null, how: found.get(id) ?? null, target: targets.has(id) });
+    const all = stripAxes(cond).map((a) => part(cond, a === TEMP ? temp : a, w).v ?? 1);
+    // What else counts for reptiles. Older logged walks may have no reading for these.
+    const extra = group === 'frogs' ? [] : [CLOUD, DAY_MAX, RAIN_NOW].map((a) => part(cond, a, w)).filter((p) => !p.any && p.v !== null);
+    all.push(...extra.map((p) => p.v));
+    rows.push({ id, group, cond, wx: w, parts, extra, fit: all.reduce((m, v) => m * v, 1), curves: !cond.guild ? 'group curve' : cond.guild.species.length > 1 ? 'shared curve' : null, how: found.get(id) ?? null, target: targets.has(id) });
   }
   const first = (r) => (r.how || r.target ? 0 : 1);
   rows.sort((a, b) => first(a) - first(b) || b.fit - a.fit || a.id.localeCompare(b.id));
@@ -73,9 +77,9 @@ const val = (x, u) => (Number.isFinite(x) ? `${Math.round(x)}${u}` : '-');
 /**
  * The grid: what each species wants, coloured by how near the night came.
  * @param {{ rows: object[], out: string[] }} fit
- * @param {object} o { name(id), chart(id, wx) -> Node[], common and mark as in matrixNodes() }
+ * @param {object} o { name(id), chart(id, wx) -> Node[], common, kind and mark as in matrixNodes() }
  */
-export function fitNodes({ rows, out }, { name, chart, common, mark }) {
+export function fitNodes({ rows, out }, { name, chart, common, kind, mark }) {
   const line = (r) => {
     const cell = (p) => el('span', { class: 'wf-cell' }, idealText(p), p.axis.input === 'rain24' ? el('small', {}, '24 h') : null,
       el('i', { style: `background:${p.any || p.v === null ? 'var(--line)' : shade(p.v)}` }));
@@ -95,7 +99,7 @@ export function fitNodes({ rows, out }, { name, chart, common, mark }) {
   const shown = Math.max(SHOWN, rows.filter((r) => r.how || r.target).length);
   const rest = rows.slice(shown);
   return [
-    matrixNodes(rows, name, { common, mark }),
+    matrixNodes(rows, name, { common, kind, mark }),
     el('div', { class: 'label rv-gap' }, 'Condition by condition'),
     el('div', { class: 'wf' }, head, night ? yours(dusk ? 'You had, after dark' : 'You had', night.wx) : null, dusk ? yours(night ? 'You had, before dark' : 'You had', dusk.wx) : null, ...rows.slice(0, shown).map(line)),
     rest.length ? el('details', { class: 'rv-fold' }, el('summary', {}, `${rest.length} more species, closest first`), el('div', { class: 'wf' }, ...rest.map(line))) : null,

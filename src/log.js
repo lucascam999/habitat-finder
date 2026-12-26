@@ -663,7 +663,7 @@ export function renderLog(root, data, ctx = {}) {
     const ids = [...listed, ...(spot?.zones || []).flatMap((z) => z.targets.map((t) => t.speciesId)), ...log.found.map((f) => f.speciesId)];
     const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()) });
     if (!fit.rows.length) return null;
-    return fitNodes(fit, { name: speciesName, common: recordCounts(data['local-records']), mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
+    return fitNodes(fit, { name: speciesName, common: recordCounts(data['local-records']), kind: (id) => species.get(id)?.taxon, mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
   }
   let peopleBox = null; // keeps a half-typed name through a redraw
   function peopleNode({ id, joined }) {
