@@ -145,6 +145,7 @@ export function weatherText(f, who, good, { part = 'night', window = null } = {}
     case 'rhWindow': return good ? (v >= 65 ? `Humid air, about ${Math.round(v)}%, suits ${who}` : `Dry air, about ${Math.round(v)}% humidity, suits ${who}`) : `${v >= 65 ? 'Humid' : 'Dry'} air, about ${Math.round(v)}% humidity, does not suit ${who}`;
     case 'moonlight': return good ? `A dark night, which suits ${who}` : `Bright moonlight makes ${who} harder to find`;
     case 'cloudWindow': case 'cloudDay': return good ? `Plenty of sun for ${who}` : `Cloudy, so less sun for ${who}`;
+    case 'dayMax': return good ? `A hot day, about ${Math.round(v)}\u00b0C, suits ${who}` : `Only about ${Math.round(v)}\u00b0C by day, cooler than ${who} like${who.startsWith('the ') ? 's' : ''} before a night out`;
     case 'meanMin10': return good ? `Warm nights lately suit ${who}` : `Cold nights lately, slow for ${who}`;
     case 'season': { const month = MONTHS[Number(String(v).slice(5, 7)) - 1]; return good ? `${month} is a good month for ${who}` : `${month} is a slow month for ${who}`; }
     default: return null;

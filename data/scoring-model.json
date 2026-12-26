@@ -1189,6 +1189,48 @@
               ]
             }
           ]
+        },
+        {
+          "id": "diamond-python",
+          "label": "Diamond Python",
+          "species": [
+            "diamond-python"
+          ],
+          "why": "Diamond Python night records rise after hot days, on equally warm evenings; the other night snakes did not show it on their own (27 Dec).",
+          "evidence": [
+            "inat-sydney-day-heat-fit"
+          ],
+          "factors": [
+            {
+              "key": "day-heat",
+              "label": "Hottest the day got",
+              "input": "dayMax",
+              "points": [
+                [
+                  24,
+                  0.36
+                ],
+                [
+                  27,
+                  0.49
+                ],
+                [
+                  30,
+                  0.67
+                ],
+                [
+                  34,
+                  1
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-day-heat-fit"
+              ],
+              "judgementCall": true,
+              "why": "Sydney records 2016 to 2026: on equally warm evenings, 4.6 times more Diamond Pythons per 10 C the day got past 24 C (95% interval 1.8 to 11.8), and 7 of 11 left-out years were predicted better. Shrunk halfway towards no effect, and flat below 24 C and past 34 C (judgement calls).",
+              "affects": "activity"
+            }
+          ]
         }
       ],
       "cruise": {
