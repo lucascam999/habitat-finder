@@ -881,9 +881,11 @@ async function drawPlanner() {
     shown.length ? list : el('div', { class: 'meta' }, 'No chance at these spots then.'));
   if (!day.best) list.classList.add('if-calm');
 
-  const fitDay = !chasing ? (shown[0]?.part ?? (byDay ? 'day' : 'night')) === 'day' : byDay;
+  // The spot at the top of the list below, as on Today.
+  const top = walks[0] ?? cruises[0];
+  const fitDay = !chasing ? (top?.part ?? (byDay ? 'day' : 'night')) === 'day' : byDay;
   const fit = fitCard(data, 'plan', {
-    spot: shown[0]?.row.spot ?? spots[0], score: shown[0]?.row.score, which: 'the best spot that day', scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
+    spot: top?.row.spot ?? spots[0], score: top?.row.score, which: 'the top spot in the list that day', scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
     when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, groups: fitDay ? [DAY_GROUP] : NIGHT_GROUPS, kind
   });
 

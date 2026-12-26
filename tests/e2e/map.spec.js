@@ -546,6 +546,9 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   // The chart follows the picked night and keeps the chosen species.
   const fit = page.locator('#tab-plan [data-forecast-fit]');
   await expect(fit.locator('.wm-cross path').first()).toBeVisible();
+  // It says whose forecast it is: the first spot in that day's list.
+  const first = await page.locator('#tab-plan .plan-spots .name').first().evaluate((n) => [...n.childNodes].find((x) => x.nodeType === 3).textContent);
+  await expect(fit).toContainText(`Forecast for the top spot in the list that day, ${first}, `);
   const id = await fit.locator('[data-wm-species]').first().getAttribute('data-wm-species');
   await fit.locator('[data-wm-species]').first().click();
   const at = await fit.locator('.wm-cross path').first().getAttribute('d');
