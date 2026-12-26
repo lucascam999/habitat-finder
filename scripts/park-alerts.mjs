@@ -182,13 +182,22 @@ export function parseApi(json, park, locationId, pageUrl, checked) {
     const locs = [...(a.Locations ?? []).map((l) => l.ContentDataFeedItemId), ...(listed.get(String(a.AlertId)) ?? [])];
     if (!locs.some(inPark)) continue;
     const category = plain(String(a.Type ?? 'Alert'));
-    const title = plain(String(a.Title ?? '')).replace(/[.:\s]+$/, '') || category;
-    const kind = kindOfType(category, title);
+    // The API title only names the reason ("Closure due to rockfall risk"); the
+    // place is in LocationDetail. Put both in the title, which is what the app
+    // matches a spot's track against, and mark a "some parts of" closure as
+    // partial so it shows as an alert rather than closing the spot.
+    const where = whereOf(a.LocationDetail);
+    const reason = plain(String(a.Title ?? '')).replace(/[.:\s]+$/, '') || category;
+    const title = where.names.length
+      ? `${reason}: ${where.names.join(', ')}${where.all ? '' : ` (partial${where.only ? `: ${where.only}` : ''})`}`
+      : reason;
+    const parkWide = where.all && where.names.some((n) => n.toLowerCase() === park.toLowerCase());
+    const kind = parkWide && /clos/i.test(category) ? 'park-closed' : kindOfType(category, reason);
     if (kind === 'other' && (!KEEP_OTHER.test(category) || DROP_OTHER.test(category))) continue;
     let id = slug(`${park}-${title}`);
     for (let k = 2; seen.has(id); k++) id = `${slug(`${park}-${title}`)}-${k}`;
     seen.add(id);
-    const text = [a.LocationDetail, a.AlertTimeText, a.Description].filter(Boolean).map((x) => plain(String(x))).join(' ').slice(0, 8000);
+    const text = [a.LocationDetail, a.AlertTimeText, a.Description].filter(Boolean).map((x) => plain(unmark(String(x)))).join(' ').slice(0, 8000);
     const published = a.LastReviewedDate || a.FirstPublishDate;
     out.push({
       id, park, category, kind, title, text,
@@ -197,6 +206,21 @@ export function parseApi(json, park, locationId, pageUrl, checked) {
     });
   }
   return out;
+}
+
+/** Markdown links and bold to plain text. */
+export const unmark = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '');
+
+/**
+ * Where an alert applies, from its LocationDetail
+ * ("**Where:** Some parts of [Name](/url) (see on map). Only applies to: X (see map).").
+ */
+export function whereOf(detail) {
+  const d = String(detail ?? '');
+  const head = d.split(/Only applies to:/i)[0];
+  const names = [...head.matchAll(/\[([^\]]+)\]\([^)]*\)/g)].map((m) => plain(m[1]).trim()).filter(Boolean);
+  const only = plain(unmark((d.match(/Only applies to:\s*([\s\S]*?)(?:\*\*|$)/i) || [])[1] || '')).replace(/\(see (on )?map\)/gi, '').replace(/[.\s]+$/, '').trim();
+  return { all: /\ball parts of\b/i.test(head) && !/\bsome parts of\b/i.test(head), names, only };
 }
 
 /** Newest date (YYYY-MM-DD, Sydney) in an RSS feed: its lastBuildDate or newest pubDate. */
