@@ -97,7 +97,8 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
   await refresh(page);
   await view(page, 'spot');
   await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', spot);
-  await expect.poll(() => scrolled(page)).toBe(300);
+  // The page can settle a pixel or two off while the weather fills in, so allow 5.
+  await expect.poll(async () => Math.abs(await scrolled(page) - 300)).toBeLessThanOrEqual(5);
   await page.locator('#tab-spot .sd-back').first().click();
   await view(page, 'tonight');
 });

@@ -4863,52 +4863,6 @@
    "noBestHabitat": true
   },
   {
-   "spotId": "georges-river-padstow-heights-dusk",
-   "options": [
-    {
-     "id": "track",
-     "label": "Burns Road ridge trail",
-     "mode": "walk",
-     "pick": "main",
-     "summary": "From the end of Burns Road along the ridge through sandstone bush, and back.",
-     "waypoints": [
-      [
-       151.011878,
-       -33.971184
-      ],
-      [
-       151.011899,
-       -33.972588
-      ],
-      [
-       151.011863,
-       -33.973797
-      ],
-      [
-       151.011506,
-       -33.975349
-      ],
-      [
-       151.012509,
-       -33.976548
-      ],
-      [
-       151.011773,
-       -33.977415
-      ],
-      [
-       151.010716,
-       -33.978503
-      ]
-     ],
-     "return": "same-way",
-     "cutAtM": 1500,
-     "source": "osm"
-    }
-   ],
-   "noBestHabitat": true
-  },
-  {
    "spotId": "engadine-lagoon-woronora",
    "options": [
     {
@@ -4955,6 +4909,52 @@
      "cutAtM": 1500,
      "source": "osm",
      "allowOffBushland": "The first 170 m is the public road reserve of Woronora Road, a concrete road past a vehicle gate that the published walk uses."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "yeramba-lagoon-dusk",
+   "options": [
+    {
+     "id": "track",
+     "label": "Yeramba Lagoon Loop Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the end of Drysdale Avenue down to the west side of Yeramba Lagoon, and back.",
+     "waypoints": [
+      [
+       151.004124,
+       -33.972488
+      ],
+      [
+       151.004147,
+       -33.973182
+      ],
+      [
+       151.003346,
+       -33.973259
+      ],
+      [
+       151.003907,
+       -33.974494
+      ],
+      [
+       151.003333,
+       -33.975935
+      ],
+      [
+       151.002815,
+       -33.977109
+      ],
+      [
+       151.002137,
+       -33.97789
+      ]
+     ],
+     "return": "same-way",
+     "cutAtM": 1000,
+     "source": "osm"
     }
    ],
    "noBestHabitat": true

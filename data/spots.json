@@ -24105,201 +24105,6 @@
       }
     },
     {
-      "id": "georges-river-padstow-heights-dusk",
-      "name": "Georges River dusk walk, Padstow Heights",
-      "subareaId": "georges-river-padstow",
-      "location": {
-        "lat": -33.973,
-        "lng": 151.013,
-        "precision": "area"
-      },
-      "parking": {
-        "name": "Burns Road, Padstow Heights",
-        "lat": -33.9711,
-        "lng": 151.01186,
-        "note": "Street parking near the end of Burns Road, clear of the park gate."
-      },
-      "walkInKm": 0,
-      "methods": [
-        "trail",
-        "listening"
-      ],
-      "accessId": "georges-river-np",
-      "route": {
-        "kind": "walking-track",
-        "name": "Burns Road ridge trail",
-        "source": {
-          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
-          "title": "NPWS: Georges River National Park visitor info, open 6am to 7:30pm in daylight saving",
-          "checked": "2026-12-26"
-        }
-      },
-      "tenure": {
-        "landManager": "NSW National Parks and Wildlife Service",
-        "publicLand": true,
-        "source": {
-          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
-          "title": "NPWS: Georges River National Park visitor info, open 6am to 7:30pm in daylight saving",
-          "checked": "2026-12-26"
-        }
-      },
-      "sightings": {
-        "source": {
-          "url": "https://www.inaturalist.org/observations?lat=-33.973&lng=151.013&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-          "title": "iNaturalist: research-grade herp records within 2000 m",
-          "checked": "2026-12-26"
-        },
-        "radiusKm": 2,
-        "allTime": 105,
-        "last90Days": 4,
-        "checked": "2026-12-26"
-      },
-      "zones": [
-        {
-          "name": "Dry sandstone forest",
-          "habitat": "woodland-ridge",
-          "targets": [
-            {
-              "speciesId": "perons-tree-frog",
-              "group": "frogs",
-              "likelihood": "likely"
-            },
-            {
-              "speciesId": "screaming-tree-frog",
-              "group": "frogs",
-              "likelihood": "occasional"
-            },
-            {
-              "speciesId": "diamond-python",
-              "group": "snakes",
-              "likelihood": "likely"
-            },
-            {
-              "speciesId": "bandy-bandy",
-              "group": "snakes",
-              "likelihood": "occasional"
-            },
-            {
-              "speciesId": "broad-tailed-gecko",
-              "group": "geckos",
-              "likelihood": "likely"
-            },
-            {
-              "speciesId": "lesueurs-velvet-gecko",
-              "group": "geckos",
-              "likelihood": "occasional"
-            },
-            {
-              "speciesId": "lace-monitor",
-              "group": "dusk",
-              "likelihood": "likely"
-            },
-            {
-              "speciesId": "dark-flecked-garden-skink",
-              "group": "dusk",
-              "likelihood": "likely"
-            },
-            {
-              "speciesId": "weasel-skink",
-              "group": "dusk",
-              "likelihood": "possible"
-            },
-            {
-              "speciesId": "snake-eyed-skink",
-              "group": "dusk",
-              "likelihood": "possible"
-            },
-            {
-              "speciesId": "three-toed-skink",
-              "group": "dusk",
-              "likelihood": "occasional"
-            },
-            {
-              "speciesId": "eastern-bearded-dragon",
-              "group": "dusk",
-              "likelihood": "occasional"
-            },
-            {
-              "speciesId": "bar-sided-skink",
-              "group": "dusk",
-              "likelihood": "occasional"
-            },
-            {
-              "speciesId": "jacky-dragon",
-              "group": "dusk",
-              "likelihood": "occasional"
-            }
-          ]
-        },
-        {
-          "name": "Rock and heath edges",
-          "habitat": "heath-rock",
-          "targets": [
-            {
-              "speciesId": "blackish-blind-snake",
-              "group": "snakes",
-              "likelihood": "possible"
-            },
-            {
-              "speciesId": "eastern-blue-tongue",
-              "group": "dusk",
-              "likelihood": "likely"
-            },
-            {
-              "speciesId": "copper-tailed-skink",
-              "group": "dusk",
-              "likelihood": "possible"
-            },
-            {
-              "speciesId": "pale-flecked-garden-skink",
-              "group": "dusk",
-              "likelihood": "occasional"
-            }
-          ]
-        }
-      ],
-      "difficulty": {
-        "level": "easy",
-        "distanceKm": 1.8,
-        "ascentM": 18,
-        "surface": "Fire trail, then a narrow bush track"
-      },
-      "howTo": [
-        "Start about an hour before sunset and walk the ridge trail from the end of Burns Road.",
-        "Watch rock edges and sunny gaps for the last lizards, then scan trunks and rock for geckos.",
-        "Turn around where the map line ends."
-      ],
-      "hazards": [
-        "Steep, rocky ground towards the river: stay on the trail",
-        "Side tracks are many and unsigned: keep to the map line"
-      ],
-      "verified": {
-        "date": "2026-12-26",
-        "sources": [
-          {
-            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
-            "title": "NPWS: Georges River National Park visitor info, open 6am to 7:30pm in daylight saving",
-            "checked": "2026-12-26"
-          },
-          {
-            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ridge-walking-track/visitor-info",
-            "title": "NPWS: Ridge walking track visitor info, Morgans Creek precinct",
-            "checked": "2026-12-26"
-          },
-          {
-            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
-            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
-            "checked": "2026-12-26"
-          },
-          {
-            "url": "https://www.inaturalist.org/observations?lat=-33.973&lng=151.013&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-            "title": "iNaturalist: research-grade herp records within 2000 m",
-            "checked": "2026-12-26"
-          }
-        ]
-      }
-    },
-    {
       "id": "engadine-lagoon-woronora",
       "name": "Engadine Lagoon and Woronora River",
       "subareaId": "woronora-engadine",
@@ -24527,6 +24332,227 @@
           },
           {
             "url": "https://www.inaturalist.org/observations?lat=-34.0495&lng=151.001&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yeramba-lagoon-dusk",
+      "name": "Yeramba Lagoon dusk walk, Padstow Heights",
+      "subareaId": "georges-river-padstow",
+      "location": {
+        "lat": -33.976,
+        "lng": 151.004,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "Drysdale Avenue, Padstow Heights",
+        "lat": -33.97225,
+        "lng": 151.00425,
+        "note": "Street parking near the end of Drysdale Avenue. The lagoon car park on Henry Lawson Drive only opens on weekend days."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "georges-river-np",
+      "route": {
+        "kind": "walking-track",
+        "name": "Yeramba Lagoon Loop Track",
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/yeramba-lagoon-loop-track/visitor-info",
+          "title": "NPWS: Yeramba Lagoon loop track visitor info, 1.8 km loop, Grade 4",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "NSW National Parks and Wildlife Service",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/yeramba-lagoon-loop-track/visitor-info",
+          "title": "NPWS: Yeramba Lagoon loop track visitor info, 1.8 km loop, Grade 4",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.976&lng=151.004&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 91,
+        "last90Days": 5,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Lagoon edge",
+          "habitat": "wetland-creek",
+          "targets": [
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-dwarf-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "screaming-tree-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "likely"
+            }
+          ]
+        },
+        {
+          "name": "Dry sandstone forest",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lesueurs-velvet-gecko",
+              "group": "geckos",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "dark-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "snake-eyed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "copper-tailed-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "three-toed-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "eastern-bearded-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "pale-flecked-garden-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "bar-sided-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "jacky-dragon",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.6,
+        "ascentM": 35,
+        "surface": "Formed track with many steps and some rough parts"
+      },
+      "howTo": [
+        "Start about an hour before sunset. Take the short path from the end of Drysdale Avenue to the loop track and turn right.",
+        "Scan rock edges and tree trunks on the way down.",
+        "Stop near the lagoon and listen for frogs as the light goes.",
+        "Turn around where the map line ends."
+      ],
+      "hazards": [
+        "Many steps, some steep",
+        "Limited signs and many side tracks: keep to the map line"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/yeramba-lagoon-loop-track/visitor-info",
+            "title": "NPWS: Yeramba Lagoon loop track visitor info, 1.8 km loop, Grade 4",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
+            "title": "NPWS: Georges River National Park visitor info, open 6am to 7:30pm in daylight saving",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.976&lng=151.004&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
             "title": "iNaturalist: research-grade herp records within 2000 m",
             "checked": "2026-12-26"
           }
