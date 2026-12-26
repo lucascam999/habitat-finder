@@ -25,7 +25,7 @@ function sections({ spotCount, speciesCount }) {
     ['tabs', 'What each tab does', () => [list([
       ['Map', 'The best spots near you, numbered. Tap green bush to see the habitat.'],
       ['Today', 'Every spot ranked for today, by day or after dark, and the best hours to be out.'],
-      ['Plan', 'The next 7 days and nights, for everything or one animal.'],
+      ['Plan', 'How good each of the next 7 days and nights is, for everything or one animal.'],
       ['Me', 'Your saved spots, walk log, targets and life list.'],
       ['Intel', `A guide to ${speciesCount} local species, with photos and lookalikes.`]])]],
     ['find', 'How do I...', () => [list([
@@ -42,7 +42,7 @@ function sections({ spotCount, speciesCount }) {
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
-      ['Colour', 'Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
+      ['Words and colours', 'Good, Fair and so on rate a day or a night. Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
       ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),

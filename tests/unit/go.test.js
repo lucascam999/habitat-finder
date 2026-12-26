@@ -23,7 +23,7 @@ test('percentiles and bands', () => {
   assert.equal(goLevel(10).word, "Don't bother");
   assert.equal(goLevel(80, true).word, "Don't bother");
   assert.equal(goLevel(null).level, 'na');
-  assert.match(goLevel(88).why, /9 in 10/);
+  assert.match(goLevel(89).why, /8 in 10/, 'rounded down, so 9 in 10 always means Definitely go');
 });
 
 test('a rare species goes green on its own good night even at a low chance', () => {

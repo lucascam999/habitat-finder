@@ -458,10 +458,12 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   // One rating per day (26 Dec): the better of day and night, and Today's own verdict agrees with Plan's.
   const lines = page.locator('#tab-plan [data-rate]');
   await expect(lines).toHaveCount(2);
-  const tens = (await lines.locator('b').allTextContents()).map(parseFloat);
-  await expect(page.locator('#tab-plan .plan-day').nth(3).locator('.sc')).toHaveText(Math.max(...tens).toFixed(1));
+  // Days get words, never a number: only spots have scores out of 10.
+  const shownWords = await lines.locator('b').allTextContents();
+  expect(shownWords).toContain(await page.locator('#tab-plan .plan-day').nth(3).locator('.sc').textContent());
+  expect(shownWords.join('')).not.toMatch(/\d/);
   await page.locator('#tab-plan .plan-day').first().click();
-  const words = (await lines.locator('b').allTextContents()).map((s) => s.replace(/^[\d.]+ /, ''));
+  const words = await lines.locator('b').allTextContents();
   expect((await page.locator('#tab-tonight .nv-top b').allTextContents())).toEqual(words);
   await page.locator('#tab-plan .plan-day').nth(3).click();
   await page.locator('#tab-plan [data-metric="snakes"]').click();
@@ -593,7 +595,7 @@ test('audit: a gusty day and night never look like a go, and say why @site', asy
   expect(wind.left).toBe('90%');
   await page.getByRole('tab', { name: 'Plan' }).click();
   await expect(page.locator('#tab-plan .plan-spots .q-pct.go-0').first()).toContainText('if it eases', { timeout: 15000 });
-  await expect(page.locator('#tab-plan .plan-day .sc').first()).toHaveText('0.0');
+  await expect(page.locator('#tab-plan .plan-day .sc').first()).toHaveText("Don't bother");
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/plan.png` });
   await page.getByRole('tab', { name: 'Today' }).click();
   await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('over a safety limit today');

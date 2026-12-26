@@ -24,7 +24,7 @@ import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './ta
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
-import { betterRating, dayRating, SAFE_SHARE, unsafeShare } from './scoring/day-rating.js';
+import { betterRating, dayRating, ratingWhy, SAFE_SHARE } from './scoring/day-rating.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
@@ -237,7 +237,7 @@ function nightVerdict(data) {
   const all = betterRating(verdicts.filter((v) => v !== none)) ?? none;
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
   const part = (g) => { const v = (rate('night', { group: g }) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, SHORT[g]), el('b', {}, v.word)); };
-  const why = verdicts.map((v) => [v.go.why, unsafeShare(v)].filter(Boolean).join(', '));
+  const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v); return w.charAt(0).toUpperCase() + w.slice(1); });
   return el('div', { class: `night-verdict go-${all.go.level}`, 'data-night-verdict': String(all.go.level) },
     ...parts.map((p, i) => el('div', { class: `nv-top go-${verdicts[i].go.level}`, 'data-part': p }, el('span', {}, titles[p]), el('b', {}, verdicts[i].go.word))),
     el('div', { class: 'meta' }, parts.length > 1 ? `${why.join('. ')}.` : `${why[0]}, for the animals near you.`),
@@ -769,7 +769,8 @@ async function drawPlanner() {
       el('b', {}, lab.day), el('span', {}, lab.num),
       el('span', { class: 't' }, w?.tempWindow != null ? `${Math.round(w.tempWindow)}\u00b0` : ''),
       el('span', { class: 'r' }, d.rating?.vetoes.length && !d.rating.safe ? vetoWord(d.rating.vetoes[0]) : !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
-      el('span', { class: `sc go-${d.rating?.go.level ?? 'na'}` }, d.rating ? d.rating.ten.toFixed(1) : ''));
+      el('span', { class: `sc go-${d.rating?.go.level ?? 'na'}` }, d.rating?.go.word ?? ''),
+      d.rating ? el('span', { class: `plan-bar go-${d.rating.go.level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${d.rating.ten * 10}%` })) : '');
     b.addEventListener('click', () => { planDay = d.date; drawPlanner(); });
     strip.append(b);
   }
@@ -794,7 +795,7 @@ async function drawPlanner() {
   const dayCard = el('div', { class: 'card plan-daycard' },
     el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`), el('span', { class: 'meta' }, weatherLine(wxOn(planDay)))),
     ...(day.ratings.length ? [el('div', { class: 'plan-rate' }, ...day.ratings.map((r) => el('div', { 'data-rate': r.part },
-      `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, `${r.ten.toFixed(1)} ${r.go.word}`), unsafeShare(r) ? `, ${unsafeShare(r)}` : '')))] : []),
+      `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, r.go.word), ratingWhy(r) ? `, ${ratingWhy(r)}` : '')))] : []),
     ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : planMetric === 'all' ? 'this day or night' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
     el('div', { class: 'label' }, planMetric === 'all' ? 'Best spots, day or night' : `Best spots, ${hoursOf(shown[0])}`),
     shown.length ? list : el('div', { class: 'meta' }, 'No chance at these spots then.'));
@@ -815,7 +816,7 @@ async function drawPlanner() {
     const lab = dayLabel(d.date, scorer.date);
     const top = v.allSpecies.filter((x) => x.chance >= 0.05).slice(0, 3);
     outs.append(el('div', { class: `plan-out${planMetric === 'snakes' || (r.score.groups.snakes?.today ?? 0) >= 0.15 ? ' s' : ''}`, 'data-spot-id': r.spot.id },
-      el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.ten.toFixed(1)), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
+      el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
       el('div', { class: 'meta' }, `${weatherLine((d.best.part === 'day' || byDay ? scorer.dayWeatherByDate : scorer.weatherByDate).get(d.date))}. ${v.headline}: ${v.finds}.`),
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, `${x.name} ${x.pct}%`)))));
