@@ -928,7 +928,7 @@ export function renderIntel(root, data, ctx = {}) {
     refresh: () => draw(),
     // The forecast can land after a species page is open: redraw once, where they were reading.
     weatherIn: () => {
-      if (!state.open || state.sawWeather || !ctx.getTonight?.(byId.get(state.open)?.group)) return;
+      if (document.body.dataset.view !== 'intel' || !state.open || state.sawWeather || !ctx.getTonight?.(byId.get(state.open)?.group)) return;
       const sheet = root.closest('.sheet');
       const at = sheet?.scrollTop || 0;
       draw();
