@@ -28,7 +28,7 @@ function sections({ spotCount, speciesCount }) {
       ['Plan', 'How good each of the next 7 days and nights is, for everything or one animal.'],
       ['Explore', 'Regions worth a trip, with photos, the best months, what lives there and the walks to do.'],
       ['Me', 'Your saved spots, walk log, targets and life list.'],
-      ['Intel', `A guide to ${speciesCount} local species, with photos and lookalikes.`]])]],
+      ['Intel', `A guide to ${speciesCount} local species, with photos, lookalikes and how to find each one. Field tips at the top is a checklist for any trip.`]])]],
     ['find', 'How do I...', () => [list([
       ['Chase one animal?', 'Map, then Target. Everything re-ranks for it.'],
       ['Show only frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
