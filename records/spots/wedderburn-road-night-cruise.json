@@ -1,0 +1,290 @@
+{
+  "id": "wedderburn-road-night-cruise",
+  "name": "Wedderburn Road night cruise, Campbelltown",
+  "subareaId": "dharawal-wedderburn",
+  "location": {
+    "lat": -34.115,
+    "lng": 150.816,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "South side of the bridge, Wedderburn Road",
+    "lat": -34.10895,
+    "lng": 150.8186,
+    "note": "Pull fully off on the cleared ground beside the road just south of the bridge."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "campbelltown-council-bushland",
+  "route": {
+    "kind": "public-road",
+    "name": "Wedderburn Road",
+    "source": {
+      "url": "https://www.campbelltown.nsw.gov.au/News/WorkstartsonWedderburnBridge",
+      "title": "Campbelltown City Council: Wedderburn bridge over the Georges River, the road link between Wedderburn and Campbelltown",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Campbelltown City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.campbelltown.nsw.gov.au/News/WorkstartsonWedderburnBridge",
+      "title": "Campbelltown City Council: Wedderburn bridge over the Georges River, the road link between Wedderburn and Campbelltown",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.115&lng=150.816&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 47,
+    "last90Days": 3,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-base-litter-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "River gully forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.1,
+    "ascentM": 134,
+    "surface": "Sealed road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off, then search on foot along the road edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Local traffic: let cars pass and never stop on the road",
+    "Narrow edges near the bridge",
+    "Koalas, wallabies and wombats on the road"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.campbelltown.nsw.gov.au/News/WorkstartsonWedderburnBridge",
+        "title": "Campbelltown City Council: Wedderburn bridge over the Georges River, the road link between Wedderburn and Campbelltown",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.115&lng=150.816&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "The council calls this road the vital link between Wedderburn and Campbelltown. No gate is mapped across it.",
+    "source": {
+      "url": "https://www.campbelltown.nsw.gov.au/News/WorkstartsonWedderburnBridge",
+      "title": "Campbelltown City Council: Wedderburn bridge over the Georges River, the road link between Wedderburn and Campbelltown",
+      "checked": "2026-12-26"
+    }
+  }
+}

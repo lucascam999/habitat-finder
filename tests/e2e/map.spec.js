@@ -75,6 +75,11 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#filter-btn')).toHaveText('Filter');
   await page.locator('#filter-btn').click();
   await expect(page.locator('#filter-panel')).toBeVisible();
+  // The three only-show switches come first, in one level row.
+  await expect(page.locator('#filter-panel .label').first()).toHaveText('Only show');
+  const tops = await page.locator('.only-chips .chip').evaluateAll((ns) => ns.map((n) => { const b = n.getBoundingClientRect(); return [b.top, b.height, b.width].map(Math.round).join(' '); }));
+  expect(tops).toHaveLength(3);
+  expect(new Set(tops).size).toBe(1);
   // All is the first choice in every row that has one, and it is on.
   for (const key of ['mode', 'time', 'group', 'effort']) {
     const first = page.locator(`[data-toggle="${key}"] button`).first();
@@ -109,12 +114,28 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
 
   // Radius from the start panel, then the ring handle shows it.
   await page.locator('#place-btn').click();
-  await page.locator('[data-radius="50"]').click();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 50 km');
-  await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
+  const slide = page.getByRole('slider', { name: 'Distance' });
+  await expect(slide).toHaveValue('30');
+  await expect(slide).toHaveAttribute('max', '100');
+  // Any distance, not just round ones. The ring follows before it is let go.
+  await slide.evaluate((n) => { n.value = '47'; n.dispatchEvent(new Event('input', { bubbles: true })); });
+  await expect(page.locator('.hf-ring-handle')).toHaveText('47 km');
+  await expect(page.locator('#start-panel output')).toHaveText('47 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
+  await slide.evaluate((n) => n.dispatchEvent(new Event('change', { bubbles: true })));
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 47 km');
+  await expect(page.locator('.hf-ring-handle')).toHaveText('47 km');
+  // A real drag to the end stops at 100 km, and the panel stays open.
+  const track = await slide.boundingBox();
+  await page.mouse.move(track.x + 14 + (track.width - 28) * (46 / 99), track.y + track.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width + 40, track.y + track.height / 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
+  await slide.press('Home');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
   await page.locator('#place-btn').click();
-  await page.locator('[data-radius="10"]').click();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 10 km');
+  await expect(page.locator('#start-panel')).toBeHidden();
 
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
@@ -200,7 +221,7 @@ test('map: any area with spots can be a start point with no signal, stays overni
   const place = page.locator('#place-btn');
   await place.click();
   await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS']);
-  await page.locator('#start-panel input').fill('test sub');
+  await page.locator('#start-panel input[type="search"]').fill('test sub');
   await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
   await expect(place).toHaveText('Test Subarea, 30 km');
@@ -212,7 +233,7 @@ test('map: any area with spots can be a start point with no signal, stays overni
   await page.reload();
   await expect(place).toHaveText('Test Subarea, 30 km');
   await place.click();
-  await page.locator('#start-panel input').fill('Fartown');
+  await page.locator('#start-panel input[type="search"]').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await expect(place).toHaveText('Fartown, 30 km');
   await place.click();
@@ -229,7 +250,7 @@ test('intel: lists what lives near the start point, and search still finds the r
   await expect(intel).toContainText('2 of 2 species, near Sydney');
   await page.locator('[data-tab="map"]').first().click();
   await page.locator('#place-btn').click();
-  await page.locator('#start-panel input').fill('Fartown');
+  await page.locator('#start-panel input[type="search"]').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await page.locator('[data-tab="intel"]').first().click();
   await expect(intel).toContainText('1 of 2 species, near Fartown');
@@ -281,7 +302,7 @@ test('map: search a place to start from', async ({ page }) => {
   }));
   await openMap(page, '?data=tests/fixtures/good');
   await page.locator('#place-btn').click();
-  await page.locator('#start-panel input').fill('Testville');
+  await page.locator('#start-panel input[type="search"]').fill('Testville');
   await page.locator('.place-results button', { hasText: 'Testville' }).click();
   await expect(page.locator('#place-btn')).toHaveText('Testville, 30 km');
   await expect(page.locator('#start-panel')).toBeHidden();

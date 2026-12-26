@@ -1,0 +1,28 @@
+{
+  "id": "liverpool-council-bushland",
+  "name": "Liverpool City Council reserves",
+  "landManager": "Liverpool City Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Park legally, and if a car park has a gate or a closing time on its sign, leave the car on the street."
+  },
+  "notes": "No opening hours were found. That is absence of a stated closure, not a written permission, so check signs on the night.",
+  "sources": [
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: Rossmore Grange is zoned RE1 Public Recreation",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://www.mypacer.com/parks/264809/rossmore-grange-rossmore",
+      "title": "Pacer: Rossmore Grange, 40 Ramsay Road, public park with car park and walking paths",
+      "checked": "2026-12-26"
+    }
+  ]
+}
