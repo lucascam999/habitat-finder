@@ -117,7 +117,7 @@ Lucas asked why the Bobbin Head cruise showed about 89% for frogs. The find rate
 | Geckos | 0.15 | Ground geckos 0.4 |
 | Dusk reptiles | 0.2 | Snakes, monitors, large lizards, legless lizards and turtles 1 |
 
-The direction for frogs comes from the national frog survey guidelines (road drives suit big mobile frogs and miss tree frogs and small ones) and for snakes from Hartmann et al. 2009. **Every size is a judgement call**: no Australian study found compares driving with walking per hour. Lucas's logged cruises carry the rate, so a blank drive counts less against a species a car rarely finds.
+The direction for frogs comes from the national frog survey guidelines (road drives suit big mobile frogs and miss tree frogs and small ones) and for snakes from five overseas studies, listed below. **Every size is an estimate**: no Australian study found compares driving with walking per hour. Lucas's logged cruises carry the rate, so a blank drive counts less against a species a car rarely finds.
 
 ### Are cruises scored too low against walks? (checked 26 Dec 2026)
 
@@ -125,8 +125,19 @@ Walks and cruises now share one top list, and no cruise made the top 10 near Syd
 
 - **For snakes, cruises already lead.** All spots 20 km away, made-up nights: with 24 C, humid and 8 mm of rain in 3 days, the best cruise has a 17% chance of a snake in 2 hours and the best walk 13%. Cruises fill 8 of the top 10 for snakes on that night, 5 on a warm dry night and 10 on a mild damp one.
 - **For everything, walks lead because of frogs.** Most frogs are found by call at water, which a car drives past. On the same humid night the best cruise is 15th (4.0 against 5.6), on a hot dry night 7th (4.3 against 5.0), and after 30 mm of rain 42nd.
-- **The one number that decides it is the snake rate, 1.5.** At 3, cruises would take 5 to 7 of the top 10 on every one of those nights. The only study found that gives both rates for one place works out at about 3 (Hartmann 2009, Brazil, road-killed snakes possibly counted, people in the car not given). In arid Australia a drive found roughly 1.3 to 1.9 snakes an hour, 91% of them alive (our sum from McDonald 2012: 375 snakes in 11,858 km at 40 to 60 km/h), but nobody walked there to compare. The Australian reptile guidelines cite Milton 1980 as finding road transects the most efficient method, with the most variable results (those reptile and arid figures were read through a page reader: [guidelines](https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-reptiles.pdf), [McDonald 2012](https://www.researchgate.net/publication/256941629_Snakes_on_roads_An_arid_Australian_perspective)).
-- **Why it stays.** The direction is right and well supported. The size is not measured for Sydney, and 1.5 already sits near half of the one estimate on a log scale (1.7), the same caution used for the species curves. Raising it would put cruises on top on the strength of one Brazilian forest.
+- **The one number that decides it is the snake rate, 1.5.** At 3, cruises would take 5 to 7 of the top 10 on every one of those nights. So the studies that measured both were looked for and read in part (26 Dec 2026, first found by Claude Duet, then each checked):
+
+| Study | By car, snakes an hour | On foot | Car against foot |
+|---|---|---|---|
+| [Outeiral 2005](https://tede2.pucrs.br/tede2/bitstream/tede/300/1/397522.pdf), hills, southern Brazil | 0.067 (29 snakes) | 0.038 (80) | 1.8 |
+| [Flesch et al. 2007](https://pubs.usgs.gov/of/2007/1296/of2007-1296.pdf), desert, Arizona | 0.56 (22) | 0.26 or 0.50 | 1.1 to 2.5 |
+| [Hartmann et al. 2009](https://labvert.ib.usp.br/snake-assemblage-picinguaba.pdf), rainforest, Brazil | 0.3 to 0.4 | 0.11 | about 3 (up to 3.6) |
+| [Persons et al. 2006](https://npshistory.com/publications/manz/ofr-2006-1232.pdf), desert, California | 0.050 (4) | 0.021 to 0.028 (3 or 4) | about 2 |
+| [Powell et al. 2006](https://pubs.usgs.gov/of/2005/1187/of2005-1187.pdf), river canyon, New Mexico | 0.085 (3) | 0.18 (about 20) | 0.5 |
+
+- **Why it stays at 1.5.** The rates are our sums from each study's totals. Their average (geometric, taking the middle of each range) is about 1.5, or about 2 without the river canyon. It is still an **estimate**: the counts are small, many walks were by day while most drives were at night, some road-killed snakes are in the car counts, hours are counted per person in some and not in others, and none of it is Australian.
+- **Along water, walking wins.** The one river study found twice as many on foot. No separate rate is set for creek roads: it rests on 3 road snakes and on gartersnakes, which live at the water's edge.
+- **Nearest Australian figure.** A drive near Alice Springs found roughly 1.3 to 1.9 snakes an hour, 91% of them alive (our sum from [McDonald 2012](https://www.researchgate.net/publication/256941629_Snakes_on_roads_An_arid_Australian_perspective): 375 snakes in 11,858 km at 40 to 60 km/h). Nobody walked there to compare. The [Australian reptile guidelines](https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-reptiles.pdf) cite Milton 1980 as finding road transects the most efficient method, with the most variable results.
 - **What would change it.** Logged drives, blank ones included, or a study of driving against walking for east coast snakes.
 
 ## How it keeps learning
