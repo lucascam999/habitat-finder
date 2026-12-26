@@ -9,7 +9,8 @@ cadastre and planning zones) or any other building of 60 square metres or more
 (Overture Maps). Both are needed: building maps miss houses under trees, and
 lots miss farm houses and schools. Every 10 m along the route is counted as
 beside houses when either is true:
-- two or more homes are within 50 m
+- two or more homes are within 50 m, or one building of 1,500 square metres or more
+  (a shopping centre, school or factory)
 - it is in a strip: homes on both sides, 150 m or less apart across the track
 The real bush starts at the first point with 150 m of track ahead clear of both.
 Outside NSW only the building map answers, so check the aerial photo there.
@@ -31,6 +32,7 @@ ZONES = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/E
 HOUSING = "SYM_CODE IN ('R1','R2','R3','R4','R5','C4','RU5')"
 NOT_HOMES = {'shed', 'garage', 'garages', 'carport', 'roof', 'toilets', 'greenhouse', 'hut', 'barn'}
 STEP, BESIDE_M, STRIP_M, CLEAR_M = 10, 50, 150, 150
+BIG_M2 = 1500
 PAD = 0.0025
 
 
@@ -90,25 +92,27 @@ class Homes:
             if here.row_groups: rows += here.to_table(filter=within(box), columns=['geometry', 'class']).to_pylist()
         buildings = [g for g in (metres(wkb.loads(r['geometry'])) for r in rows if r['class'] not in NOT_HOMES) if g.area >= 60]
         tree = STRtree(lots)
-        return k, lots + [g for g in buildings if not len(tree.query(g.centroid, predicate='within'))]
+        homes = lots + [g for g in buildings if not len(tree.query(g.centroid, predicate='within'))]
+        return k, homes, {n for n, g in enumerate(homes) if n >= len(lots) and g.area >= BIG_M2}
 
 
 def opposite(a, b):
     return abs((a - b + math.pi) % (2 * math.pi) - math.pi) > math.radians(120)
 
 
-def measure(path, k, homes):
+def measure(path, k, homes, large=frozenset()):
     """{housesPct, bushStartM} for one walk. bushStartM is the whole length when the bush never starts."""
     line, tree = LineString([(lng * k[0], lat * k[1]) for lat, lng in path]), STRtree(homes)
     beside = []
     for i in range(int(line.length // STEP) + 1):
-        p, seen = line.interpolate(i * STEP), []
+        p, seen, big = line.interpolate(i * STEP), [], False
         for j in tree.query(p, predicate='dwithin', distance=STRIP_M):
             d = homes[j].distance(p)
             c = homes[j].centroid if d < 1 else nearest_points(homes[j], p)[0]
             seen.append((d, math.atan2(c.y - p.y, c.x - p.x)))
+            big = big or (d <= BESIDE_M and j in large)
         strip = len(seen) >= 4 and any(d + e <= STRIP_M and opposite(a, b) for n, (d, a) in enumerate(seen) for e, b in seen[n + 1:])
-        beside.append(strip or sum(d <= BESIDE_M for d, _ in seen) >= 2)
+        beside.append(strip or big or sum(d <= BESIDE_M for d, _ in seen) >= 2)
     clear = next((i * STEP for i in range(len(beside)) if not any(beside[i:i + CLEAR_M // STEP])), None)
     return {'housesPct': round(100 * sum(beside) / len(beside)), 'bushStartM': round(line.length) if clear is None else clear}
 
@@ -121,8 +125,8 @@ def measure_all(routes):
     homes = Homes(box_of([o['path'] for os in walks.values() for o in os]))
 
     def one(options):
-        k, near = homes.near([o['path'] for o in options])
-        return {o['id']: measure(o['path'], k, near) for o in options}
+        k, near, large = homes.near([o['path'] for o in options])
+        return {o['id']: measure(o['path'], k, near, large) for o in options}
     with ThreadPoolExecutor(6) as pool:
         return dict(zip(walks, pool.map(one, walks.values())))
 
