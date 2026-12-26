@@ -9,6 +9,15 @@
   },
   "parking": {
     "name": "North end of Seabrook Road",
+    "roadIn": {
+      "level": "unsealed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -34.30425,
     "lng": 150.50403,
     "note": "Pull off at the end of the road. Keep the gate and driveways clear.",

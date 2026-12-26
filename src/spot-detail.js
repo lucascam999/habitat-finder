@@ -6,6 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { roadInNote } from './road-in.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
@@ -484,6 +485,10 @@ export function renderSpotDetail(root, ctx) {
       ctx.outside.walked && ctx.onShowAfterGate ? afterGateButton(ctx) : null,
       el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate')) : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
+  const road = roadInNote(spot);
+  if (road) parts.push(el('div', { class: `gate-warn note${road.strong ? '' : ' plain'}`, role: 'note', 'data-road-in': spot.parking.roadIn.level },
+    el('div', { class: 'gate-title' }, road.title),
+    el('div', {}, `${road.text} `, el('a', { href: road.source.url, target: '_blank', rel: 'noopener' }, 'Source'))));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   const stale = access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
   if (stale) parts.push(stale);

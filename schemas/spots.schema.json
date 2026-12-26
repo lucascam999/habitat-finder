@@ -142,6 +142,18 @@
             "note": {
               "type": "string"
             },
+            "roadIn": {
+              "type": "object",
+              "description": "What the road in is like (for a cruise, the road itself too), when it is 1 km or more of dirt or needs more than a normal car. The app words it the same way everywhere: src/road-in.js. Tested in tests/unit/road-in.test.js.",
+              "required": ["level", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "level": { "enum": ["4wd-only", "4wd-advised", "unsealed"] },
+                "wet": { "enum": ["4wd", "dry-only", "can-close"], "description": "In the wet: 4wd means a 4WD is needed, dry-only means don't drive it, can-close means it may be shut." },
+                "dirtKm": { "type": "integer", "minimum": 1, "description": "Dirt road between the main road and the car, from dirtOnDriveM (scripts/feasibility/dirt.py)." },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            },
             "nightGate": {
               "type": "object",
               "description": "Can a gate shut the car in or out overnight, here or on the road in (for a cruise, anywhere on the road)? none: no. locks: yes. unknown: nobody could show either, so say why. The Late night filter shows only none. Every spot needs it: tests/unit/night-gate.test.js.",

@@ -13,6 +13,7 @@
         "parkingToRoadM": { "type": "number", "minimum": 0 },
         "afterGateBusyM": { "type": "number", "minimum": 0 },
         "gatesOnDrive": { "type": ["array", "null"], "description": "Mapped gates between the parking and the main road with no way round: [metres from the car, OpenStreetMap tags]. null when no road out is mapped. From gates.py." },
+        "dirtOnDriveM": { "type": ["number", "null"], "minimum": 0, "description": "Metres of unsealed road between the main road and the parking. null when no road out is mapped. From dirt.py." },
         "options": {
           "type": "array",
           "items": {

@@ -9,6 +9,16 @@
   },
   "parking": {
     "name": "Wheeny Creek campground",
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "4wd",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/wheeny-creek-campground/visitor-info",
+        "title": "NPWS: Wheeny Creek campground visitor info",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -33.4562,
     "lng": 150.71916,
     "note": "Gravel car parks at the campground. Campers stay the night, so arrive quietly.",
@@ -209,7 +219,7 @@
     "level": "easy",
     "distanceKm": 11.2,
     "ascentM": 300,
-    "surface": "Unsealed road, 2WD when dry, 4WD when wet (NPWS)"
+    "surface": "Unsealed road"
   },
   "howTo": [
     "Park at the campground and listen along the creek first.",
@@ -220,7 +230,6 @@
   ],
   "hazards": [
     "Narrow, winding road with steep drops beside it",
-    "Four-wheel drive only after rain (NPWS)",
     "The creek crossing can flood",
     "Little phone signal"
   ],

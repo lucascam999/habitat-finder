@@ -9,6 +9,16 @@
   },
   "parking": {
     "name": "Point Pilcher car park, end of the road",
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "dry-only",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/adventure-sports-experiences/jugglers-canyon/visitor-info",
+        "title": "NPWS: Jugglers Canyon visitor info",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -33.65527,
     "lng": 150.33107,
     "note": "Gravel car park. Turn around here. Cliffs lie just beyond it, so stay by the car.",
@@ -253,7 +263,7 @@
     "level": "easy",
     "distanceKm": 7.7,
     "ascentM": 82,
-    "surface": "Unsealed, 2WD in dry weather only"
+    "surface": "Unsealed road"
   },
   "howTo": [
     "Drive at a crawl after dark, on fitted lamps only. No hand-held spotlight while moving.",
@@ -263,7 +273,7 @@
   ],
   "hazards": [
     "Unfenced cliffs just past the car park: do not walk out to the lookout in the dark",
-    "Boggy after rain: NPWS says 2WD in dry weather only",
+    "Boggy after rain",
     "Wallabies and wombats on the road"
   ],
   "verified": {

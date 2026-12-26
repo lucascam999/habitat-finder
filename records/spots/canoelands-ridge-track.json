@@ -9,6 +9,15 @@
   },
   "parking": {
     "name": "Canoelands Ridge car park, off Canoelands Rd",
+    "roadIn": {
+      "level": "unsealed",
+      "dirtKm": 3,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -33.491,
     "lng": 151.1106,
     "note": "NPWS car park at the trackhead. No gate listed (park always open).",

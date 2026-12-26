@@ -37,13 +37,14 @@ def fetch(bbox):
 
 class Roads:
     def __init__(self, segments, gates):
-        self.next, self.big, self.ends = {}, set(), []
+        self.next, self.big, self.tracks = {}, set(), set()
         for r in segments:
             line = [(round(x, 7), round(y, 7)) for x, y in wkb.loads(r['geometry']).coords]
             for a, b in zip(line, line[1:]):
                 self.next.setdefault(a, []).append(b)
                 self.next.setdefault(b, []).append(a)
             if r['class'] in BIG: self.big.update(line)
+            if r['class'] == 'track': self.tracks.update(frozenset(e) for e in zip(line, line[1:]))
         self.nodes = list(self.next)
         self.tree = STRtree([Point(p) for p in self.nodes])
         self.gates = {}
@@ -72,37 +73,53 @@ class Roads:
                     best = (d, ((q.x / k, q.y), a, b))
         return best[1]
 
-    def drive(self, lat, lng):
-        """Gates with no way round between the pin and a big road, or None when no road out is mapped."""
+    def way_out(self, lat, lng, gate=GATE, track=1):
+        """The cheapest drive from the pin to a big road, as points, or None when no road out is mapped.
+
+        gate is what passing a gate costs in metres, track how many times longer a track counts than a road.
+        """
         found = self.start(lat, lng)
         if not found: return None
         here, a, b = found
+        def cost_of(p, q, r): return self.metres(p, q) * (track if r in self.tracks else 1) + (gate if q in self.gates else 0)
         cost, back, queue = {}, {}, []
         for n in (a, b):
-            c = self.metres(here, n) + (GATE if n in self.gates else 0)
+            c = cost_of(here, n, frozenset((a, b)))
             if c < cost.get(n, math.inf): cost[n], back[n] = c, None; heapq.heappush(queue, (c, n))
         while queue:
             c, n = heapq.heappop(queue)
             if c > cost[n]: continue
             if n in self.big:
                 out = []
-                while n is not None:
-                    if n in self.gates: out.append([round(cost[n] % GATE), self.gates[n]])
-                    n = back[n]
-                return out[::-1]
+                while n is not None: out.append(n); n = back[n]
+                return [here] + out[::-1]
             for m in self.next[n]:
-                d = c + self.metres(n, m) + (GATE if m in self.gates else 0)
+                d = c + cost_of(n, m, frozenset((n, m)))
                 if d < cost.get(m, math.inf): cost[m], back[m] = d, n; heapq.heappush(queue, (d, m))
         return None
 
+    def drive(self, lat, lng):
+        """Gates with no way round between the pin and a big road, or None when no road out is mapped."""
+        way = self.way_out(lat, lng)
+        if way is None: return None
+        out, m = [], 0
+        for p, q in zip(way, way[1:]):
+            m += self.metres(p, q)
+            if q in self.gates: out.append([round(m), self.gates[q]])
+        return out
 
-def measure_all(spots):
+
+def roads_round(spots):
+    """The roads and gates round these spots, wide enough to reach a main road."""
+    lats, lngs = [s['parking']['lat'] for s in spots], [s['parking']['lng'] for s in spots]
+    return Roads(*fetch((min(lngs) - PAD, min(lats) - PAD, max(lngs) + PAD, max(lats) + PAD)))
+
+
+def measure_all(spots, roads=None):
     """{spot id: gatesOnDrive}"""
-    pins = {s['id']: (s['parking']['lat'], s['parking']['lng']) for s in spots}
-    if not pins: return {}
-    lats, lngs = [p[0] for p in pins.values()], [p[1] for p in pins.values()]
-    roads = Roads(*fetch((min(lngs) - PAD, min(lats) - PAD, max(lngs) + PAD, max(lats) + PAD)))
-    return {i: roads.drive(*p) for i, p in pins.items()}
+    if not spots: return {}
+    roads = roads or roads_round(spots)
+    return {s['id']: roads.drive(s['parking']['lat'], s['parking']['lng']) for s in spots}
 
 
 if __name__ == '__main__':
