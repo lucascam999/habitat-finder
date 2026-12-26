@@ -1,0 +1,149 @@
+{
+  "id": "grass-tree-track-coolah-tops",
+  "name": "Grass Tree track, Coolah Tops",
+  "subareaId": "coolah-tops",
+  "location": {
+    "lat": -31.732,
+    "lng": 150.019,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "The Barracks campground, The Pinnacle Road",
+    "lat": -31.7311,
+    "lng": 150.01586,
+    "note": "Hard-packed car park beside the campground.",
+    "nightGate": {
+      "status": "none",
+      "why": "A gate is mapped on the way in, marked open to the public, and National Parks lists the park as always open."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "normalCar": "fine",
+      "dirtKm": 18,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grass-tree-walking-track/visitor-info",
+        "title": "NPWS: Grass Tree walking track visitor info",
+        "checked": "2026-12-26"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "coolah-tops-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Grass Tree Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grass-tree-walking-track/visitor-info",
+      "title": "NPWS: Grass Tree walking track, car park at The Barracks, unsealed roads open in all weather",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.732&lng=150.019&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 9,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall cool forest beside the track",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.5,
+    "ascentM": 19,
+    "surface": "Bush track, rocky"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cold and windy, even in summer",
+    "Many embedded rocks to trip on",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grass-tree-walking-track/visitor-info",
+        "title": "NPWS: Grass Tree walking track, car park at The Barracks, unsealed roads open in all weather",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.732&lng=150.019&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
