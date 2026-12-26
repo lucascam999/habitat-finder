@@ -2841,6 +2841,71 @@
               "affects": "activity"
             }
           ]
+        },
+        {
+          "id": "small-skinks",
+          "label": "Small skinks",
+          "species": [
+            "eastern-water-skink",
+            "dark-flecked-garden-skink",
+            "pale-flecked-garden-skink",
+            "copper-tailed-skink",
+            "snake-eyed-skink",
+            "bar-sided-skink",
+            "gully-shadeskink",
+            "whites-skink",
+            "red-throated-skink",
+            "sheoak-skink",
+            "robust-ctenotus",
+            "blue-mountains-water-skink",
+            "southern-rainbow-skink",
+            "yellow-bellied-water-skink",
+            "southern-water-skink",
+            "eastern-three-lined-skink",
+            "mccoys-skink",
+            "tussock-skink",
+            "southern-grass-skink",
+            "three-toed-earless-skink",
+            "lively-rainbow-skink",
+            "tree-base-litter-skink",
+            "three-toed-snake-skink",
+            "dubious-dtella"
+          ],
+          "why": "Small skinks were found more after rain in the previous 3 days, and the held-out years agreed (9,356 records).",
+          "evidence": [
+            "inat-sydney-prior-rain-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "points": [
+                [
+                  0,
+                  0.87
+                ],
+                [
+                  2,
+                  0.9
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  50,
+                  1
+                ]
+              ],
+              "evidence": [
+                "inat-sydney-prior-rain-fit"
+              ],
+              "judgementCall": true,
+              "why": "Sydney records: about 1.2 to 1.4 times more small skinks after 1 to 50 mm in 72 hours than after a dry spell, shrunk halfway towards no effect because the fit is from records, not surveys.",
+              "affects": "activity"
+            }
+          ]
         }
       ]
     }

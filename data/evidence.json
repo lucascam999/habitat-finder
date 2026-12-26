@@ -2688,6 +2688,48 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "inat-sydney-prior-rain-fit",
+      "citation": "Habitat Finder analysis (scripts/fit-prior-rain.py): Sydney iNaturalist records per hour, 2016 to 2026, day reptiles 8am to 5pm and night snakes and geckos 7pm to midnight, against all-taxa effort and Open-Meteo hourly weather at 33.78 S 151.12 E. Poisson model with month, hour, temperature, rain in the hour and a year trend, then rain in the previous 24 hours, 72 hours or 7 days added; fitted on 2016 to 2022, scored on 2023 on. Results in docs/research/prior-rain-fit.json.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Small skinks: records per unit of effort were about 1.2 times higher after 1 mm or more of rain in the previous 72 hours (95% interval 1.07 to 1.39), about 1.37 after 5 to 25 mm, and the held-out years agreed.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "rain"
+          ]
+        },
+        {
+          "text": "Rain in the previous 1, 3 or 7 days did not help predict held-out years for day snakes, dragons, monitors, big skinks, dusk and dawn lizards, night snakes or geckos. Geckos were higher after a wet week, but the interval was wide (0.82 to 6.4). Turtles rose only after over 100 mm in a week.",
+          "groups": [
+            "dusk",
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "Records reflect people as well as animals. Birdwatchers swell the early morning count and people pick fine days. One weather point stands for all of Sydney. Read as direction and rough size.",
+      "sources": [
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&end_date=2026-12-20&hourly=temperature_2m,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&timezone=GMT&wind_speed_unit=kmh",
+          "title": "Open-Meteo historical weather API (query used)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://api.inaturalist.org/v1/observations/histogram?nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&verifiable=true&date_field=observed&interval=hour&d1=2016-01-01",
+          "title": "iNaturalist API: Sydney records by hour",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

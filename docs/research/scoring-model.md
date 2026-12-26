@@ -432,3 +432,11 @@ Lucas saw a road cruise top the list (2.4, "a find is a long shot") above walks 
 - SCALE 12 by night, 11 by day: the best verified spots on a perfect night or day come to about 0.8 (judgement call).
 - Same forecast, Unseen only with the everyday frogs, Diamond Python and Small-eyed Snake off: road cruises went from 5th and 9th to 49th and lower within 30 km; The Duckhole first. Without filters the top 10 barely changed.
 - The spot card says "Quiet here tonight" instead of "A quiet night", since it is about that spot, not the night.
+
+## Rain in the days before, for snakes and lizards (27 Dec 2026)
+
+Lucas saw that the ideal weather chart's rain axis was blank for snakes and lizards, and asked whether rain really does nothing for them. The earlier fits had only tested rain during the walk for day reptiles, and the night fit found no rain gain for snakes. `scripts/fit-prior-rain.py` now tests rain over the previous 24 hours, 72 hours and 7 days. It uses Sydney iNaturalist records per hour against all-taxa effort, fitted on 2016 to 2022 and scored on 2023 on. Results: `docs/research/prior-rain-fit.json`, evidence `inat-sydney-prior-rain-fit`.
+
+- **Small skinks:** kept. After 1 mm or more in 72 hours there were about 1.2 times as many records (95% interval 1.07 to 1.39), and about 1.37 times after 5 to 25 mm. The held-out years agreed. New day guild `small-skinks` with a `rain72` curve, shrunk halfway towards no effect (judgement call).
+- **Not kept:** day snakes, dragons, monitors, big skinks, dusk and dawn lizards, night snakes and geckos. Adding past rain made held-out years no better, or worse. This matches the studies the research thread found (`/mnt/project-files/research/weather-snakes-lizards.md`): Eskew and Todd 2017 found rain during the walk cuts night snake sightings while past rain adds little, and Michael et al. 2023 found 7-day rain not significant for Ngabi. Geckos were higher after a wet week, but the interval was too wide (0.82 to 6.4) to use. Turtles rose only after over 100 mm in a week, and the app has no 7-day rain input yet.
+- The species guilds that already carry a `rain72` curve keep it: death adder, Broad-tailed Gecko and Eastern Stone Gecko.
