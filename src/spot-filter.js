@@ -8,9 +8,9 @@ export const START = { lat: -33.8688, lng: 151.2093, name: 'Sydney' };
 export const RADIUS_STEPS = [10, 30, 50, 100];
 
 export const DEFAULT_FILTER = Object.freeze({
-  mode: 'walk', // walk | cruise
-  time: 'all', // day | night | all
-  effort: 'any', // easy | any | hard
+  mode: 'all', // all | walk | cruise
+  time: 'all', // all | day | night
+  effort: 'any', // any (labelled All) | easy | hard
   top: 10, // 10 | 20
   group: 'all', // all | snakes | frogs
   speciesId: null, // rank by one target species
@@ -49,6 +49,7 @@ export function targetFits(t, time, group = 'all') {
 const LIKELIHOOD_WEIGHT = { likely: 3, possible: 2, occasional: 1 };
 
 export function matchesMode(spot, mode) {
+  if (mode === 'all') return true;
   const cruise = spot.methods.includes('road-cruise');
   return mode === 'cruise' ? cruise : spot.methods.some((m) => m !== 'road-cruise');
 }
