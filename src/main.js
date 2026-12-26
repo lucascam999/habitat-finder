@@ -630,9 +630,10 @@ function drawTonight() {
   const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores today: the forecast could not be loaded. Spots below are ranked on habitat only.' : '';
   const rough = roughBox(scoredRows);
   const f = currentFilter;
-  // The spot at the top of the list, as sorted (Lucas, 26 Dec 2026).
+  // The spot at the top of the list, as sorted (Lucas, 26 Dec 2026). With one kind
+  // of animal picked, on that kind's outing: frogs are out at night, even at midday.
   const [first] = scoredRows;
-  const fitPart = first ? (f.speciesId ? targetTime(speciesById.get(f.speciesId)) : first.site.part) : 'night';
+  const fitPart = first ? (f.speciesId ? targetTime(speciesById.get(f.speciesId)) : focusOf(first.score)?.part ?? first.site.part) : 'night';
   const fit = first ? fitCard(data, 'tonight', {
     spot: first.spot, score: first.score, which: 'the top spot in your list', scores: scoredRows.map((r) => r.score), day: scorer.date, when: fitPart === 'day' ? 'today' : 'tonight', only: f.speciesId || null,
     groups: fitPart === 'day' ? [DAY_GROUP] : NIGHT_GROUPS, kind: kindOf(f.group)
