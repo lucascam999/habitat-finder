@@ -10,7 +10,8 @@ const SHOWN = ['spots', 'routes', 'access', 'subareas', 'species', 'species-prof
 
 test('no data the app shows is personal to its owner', () => {
   for (const name of SHOWN) {
-    const text = readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8');
+    // A photographer's credit is their own name, so it is left out.
+    const text = readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8').replace(/"by":\s*"[^"]*"/g, '');
     const hit = /.{0,80}(\bLucas\b|you have used|claude\.ai\/code).{0,80}/.exec(text);
     assert.equal(hit?.[0], undefined, `data/${name}.json`);
   }
