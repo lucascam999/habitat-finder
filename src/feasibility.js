@@ -17,13 +17,21 @@ export const LIMITS = {
   lengthRatio: 1.3 // stated distance against the mapped line
 };
 
-/** Every limit this spot breaks: [{ issue, option, text }]. */
+/**
+ * Every limit this spot breaks: [{ issue, option, text }]. No written reason can
+ * settle a no-entry catchment or a line inside an Aboriginal Place: the schema
+ * for reviews does not take those issues.
+ */
 export function problems(spot, route, check, limits = LIMITS) {
   const out = [];
   const add = (issue, option, text) => out.push({ issue, option, text });
   if (check.parkingToRoadM > limits.parkingToRoadM) add('parking', undefined, `parking pin is ${check.parkingToRoadM} m from any road or public car park`);
   if (check.afterGateBusyM > limits.busyRoadM) add('access-road', undefined, `the walk in from outside the gate has ${check.afterGateBusyM} m along a road with traffic`);
   for (const o of check.options) {
+    if (o.noEntryM !== 0) add('no-entry', o.id, o.noEntryM === undefined ? 'never tested against no-entry water catchments' : `${o.noEntryM} m is inside a no-entry water catchment`);
+    if (o.aboriginalPlace === undefined) add('aboriginal-untested', o.id, 'never tested against declared Aboriginal Places');
+    else if (o.aboriginalPlace === 'inside') add('aboriginal-inside', o.id, 'goes into a declared Aboriginal Place');
+    else if (o.aboriginalPlace === 'near') add('aboriginal-place', o.id, 'passes within 250 m of a declared Aboriginal Place: look at the map and the photo');
     if (o.mode === 'cruise') {
       if (o.gatesOnRoad && !spot.openHoursOnly) add('gate', o.id, `${o.gatesOnRoad} mapped gate(s) on the cruise road`);
       if (!o.publicCarParks) add('no-stopping', o.id, 'no public car park mapped beside the cruise road');
