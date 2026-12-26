@@ -64,7 +64,7 @@ test('set home on Me: the place picker shows only Home, GPS and recent searches'
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/me-home.png` });
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Otherton', latitude: -33.9, longitude: 151.1 }] } }));
   await place.click();
-  await page.locator('#start-panel input').fill('Otherton');
+  await page.locator('#start-panel input[type="search"]').fill('Otherton');
   await page.locator('.place-results button', { hasText: 'Otherton' }).click();
   await expect(place).toHaveText('Otherton, 30 km');
   await place.click();

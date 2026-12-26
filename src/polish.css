@@ -197,3 +197,13 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 
 /* Recent places line up with Home and GPS. */
 #start-panel [data-start-recent] { display: contents; }
+
+/* Distance slider in the start panel. */
+.km-head { display: flex; align-items: baseline; justify-content: space-between; }
+.km-head output { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.start-panel .km-slide { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.km-slide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+.km-slide::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+.km-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; border: 3px solid var(--panel); background: var(--accent); box-shadow: 0 1px 6px var(--shadow); }
+.km-slide::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--panel); background: var(--accent); box-shadow: 0 1px 6px var(--shadow); }
+.km-slide:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }

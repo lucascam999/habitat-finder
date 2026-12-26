@@ -8,7 +8,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { START, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget } from './spot-filter.js';
+import { START, RADIUS_MIN, RADIUS_MAX, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -998,18 +998,26 @@ const GROUP_TEXT = { all: '', snakes: 'snakes, ', frogs: 'frogs, ' };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
 // Start point and radius: the place button in the top pill opens this panel.
+let showRadius = () => {};
 function startPanel(data) {
   const areas = ownAreas(data);
   const place = document.getElementById('place-btn');
   if (!place || document.getElementById('start-panel')) return;
   const input = el('input', { type: 'search', placeholder: 'Search a place', 'aria-label': 'Search a place' });
   const results = el('ul', { class: 'place-results' });
-  const radius = el('div', { class: 'seg', role: 'group', 'aria-label': 'Radius' });
-  for (const km of RADIUS_STEPS) {
-    const b = el('button', { type: 'button', 'data-radius': String(km), 'aria-pressed': String(km === currentFilter.radiusKm) }, `${km} km`);
-    b.addEventListener('click', () => { mapCtl?.setFilter({ radiusKm: km }); close(); });
-    radius.append(b);
-  }
+  // Any distance up to 100 km (Lucas, 26 Dec). The ring follows the thumb; spots
+  // are ranked again once it is let go.
+  const radius = el('input', { type: 'range', id: 'radius-slide', class: 'km-slide', min: RADIUS_MIN, max: RADIUS_MAX, step: 1 });
+  const radiusText = el('output', { for: 'radius-slide' });
+  showRadius = (km) => {
+    radius.value = String(km);
+    radius.style.setProperty('--fill', `${((km - RADIUS_MIN) / (RADIUS_MAX - RADIUS_MIN)) * 100}%`);
+    radius.setAttribute('aria-valuetext', `${km} km`);
+    radiusText.value = `${km} km`;
+  };
+  showRadius(currentFilter.radiusKm);
+  radius.addEventListener('input', () => { const km = Number(radius.value); showRadius(km); mapCtl?.previewRadius(km); });
+  radius.addEventListener('change', () => mapCtl?.setFilter({ radiusKm: Number(radius.value) }, { fit: true }));
   // Only what this person has set or searched for (Lucas, 26 Dec): never a place of ours.
   const homeBtn = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
@@ -1038,7 +1046,7 @@ function startPanel(data) {
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, homeBtn, gps, recent),
-    el('div', { class: 'label' }, 'Radius (or drag the ring on the map)'), radius);
+    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), radiusText), radius);
   document.body.append(panel);
   function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
   place.setAttribute('aria-expanded', 'false');
@@ -1049,8 +1057,8 @@ function startPanel(data) {
     panel.hidden = !panel.hidden;
     place.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) {
+      // No focus on the search box: on a phone the keyboard would cover the map.
       drawRecent();
-      input.focus();
     }
   });
   let timer = null;
@@ -1821,7 +1829,7 @@ async function start() {
         keepFilter(f);
         const place = document.getElementById('place-btn');
         if (place) place.replaceChildren(shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
-        document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.radius) === f.radiusKm)));
+        showRadius(f.radiusKm);
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
