@@ -8,7 +8,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { START, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget } from './spot-filter.js';
+import { START, RADIUS_STEPS, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -22,9 +22,9 @@ import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
-import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partsOf, partVetoes } from './scoring/day.js';
+import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
-import { betterRating, dayRating, unsafeShare } from './scoring/day-rating.js';
+import { betterRating, dayRating, SAFE_SHARE, unsafeShare } from './scoring/day-rating.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
@@ -50,6 +50,7 @@ import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
+import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
 
@@ -401,26 +402,88 @@ function fitCard(data, tab, { spot, scores, groups, day, when, only = null }) {
 }
 const NIGHT_GROUPS = ['snakes', 'geckos', 'frogs'];
 
-// Best times through the evening at the top listed spot (Lucas, 24 Dec), for
-// whatever the filter chases. What he picks on it survives a redraw.
+/**
+ * Best times, averaged over every spot in the radius that passes the filters
+ * (Lucas, 26 Dec 2026), not the listed top few and never one spot. With Saved
+ * on, over the saved spots. Kept until a score, spot or start point changes.
+ */
+const evenings = new WeakMap(); // score -> its half hours, per Day / Night / All
+// What he picks on the chart survives a redraw.
 const timesState = {};
-function timesCard({ spot, km, score }) {
-  const f = currentFilter;
+let timesRun = 0;
+/**
+ * The card's place on the page. A few hundred spots take a moment on a phone, so
+ * their hours are worked out in short bursts that never hold up a tap, and the
+ * chart drops in when they are done. A redraw with nothing new is instant.
+ */
+function timesBox(data, savedSpots) {
+  const run = ++timesRun;
+  const items = timesItems(data, savedSpots);
+  if (!items.length) return null;
+  const waiting = items.filter((x) => x.kept[x.part]?.km !== x.km);
+  const card = () => timesCard(items, savedSpots);
+  if (!waiting.length) return card();
+  const box = el('section', { class: 'card bt bt-wait', 'data-best-times-wait': '', 'aria-busy': 'true' }, el('span', { class: 'meta' }, `Averaging the day over ${items.length} spots...`));
+  const step = () => {
+    if (run !== timesRun) return; // a newer draw has taken over
+    const until = performance.now() + 12;
+    try {
+      while (waiting.length && performance.now() < until) {
+        const x = waiting.pop();
+        x.kept[x.part] = spotDay(x);
+      }
+      if (waiting.length) { setTimeout(step); return; }
+      const done = card();
+      if (done) box.replaceWith(done); else box.remove();
+    } catch (err) { box.remove(); console.warn('[habitat-finder] best times', err); }
+  };
+  setTimeout(step);
+  return box;
+}
+let averaged = null;
+/** One spot's half hours with its site score at each, worked out once per distance. */
+function spotDay({ spot, part, km, kept }) {
+  const evening = kept[part]?.evening ?? scorer.eveningAt(spot, part);
+  const values = new WeakMap();
+  const value = (s, p) => {
+    if (!values.has(s)) values.set(s, {});
+    return (values.get(s)[p] ??= scorer.siteFor({ spot, score: s }, km, p, [p]).value);
+  };
+  for (const { score } of evening?.points ?? []) for (const p of new Set(Object.keys(score.groups).map(partOfGroup))) value(score, p);
+  return { evening, km, value };
+}
+const timesPart = () => (currentFilter.speciesId ? targetTime(speciesById.get(currentFilter.speciesId)) : currentFilter.time);
+function timesItems(data, savedSpots) {
   // One species is charted over its own hours; otherwise the Day / Night / All choice.
-  const time = f.speciesId ? targetTime(speciesById.get(f.speciesId)) : f.time;
-  const shown = scoreShown(spot, score);
-  const evening = scorer.eveningAt(spot, time);
+  const time = timesPart();
+  const origin = currentFilter.origin || START;
+  return (savedSpots || candidates(data.spots, currentFilter)).filter((s) => !isClosed(s.id) && scorer.rows.get(s.id)).map((spot) => {
+    const { score } = scorer.rows.get(spot.id);
+    if (!evenings.has(score)) evenings.set(score, {});
+    const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
+    // A road shut at dark has no night out.
+    return { spot, score, km, part: spot.openHoursOnly && time === 'all' ? 'day' : time, kept: evenings.get(score) };
+  });
+}
+function timesCard(all, savedSpots) {
+  const f = currentFilter;
+  const time = timesPart();
+  const items = all.map((x) => ({ ...x, ...x.kept[x.part] })).filter((x) => x.evening);
+  if (!items.length) return null;
+  const same = averaged?.items.length === items.length && averaged.items.every((x, i) => x.value === items[i].value);
+  if (!same) averaged = { items, day: averageDay(items) };
   // Snakes or Frogs: that kind of animal, day and night.
   const kind = { snakes: 'snake', frogs: 'frog' }[f.group];
-  const test = (id) => speciesById.get(id)?.taxon === kind;
-  const chase = f.speciesId || !kind ? null : {
-    test,
-    value: (s) => { const p = partsOf(time).map((part) => partChance(s, part, test)).reduce((a, b) => Math.max(a, b)); return { value: p, label: `${wholePct(p)}%` }; }
+  const chase = f.speciesId || !kind ? null : (id) => speciesById.get(id)?.taxon === kind;
+  const unsafe = (part) => {
+    const out = items.filter((x) => partsOf(x.part).includes(part) && matchesTime(x.spot, part));
+    return out.filter((x) => !vetoesFor(scoreShown(x.spot, x.score), f.speciesId ? { speciesId: f.speciesId } : { part }).length).length < out.length * SAFE_SHARE;
   };
-  const unsafe = (part) => vetoesFor(shown, f.speciesId ? { speciesId: f.speciesId } : { part }).length > 0;
   const now = Math.round((Date.now() - Date.parse(localIso(scorer.date, '00:00'))) / 60000);
+  const n = items.length;
   return bestTimesCard({
-    evening, place: spot.name, time, metric: f.speciesId || (chase ? f.group : time), chase, choose: !f.speciesId && !chase, siteFor: (s, t = time) => scorer.siteFor({ spot, score: s }, km, t, partsOf(t)),
+    day: averaged.day, over: savedSpots ? `${n === 1 ? 'your saved spot' : `your ${n} saved spots`}` : `${n === 1 ? 'the 1 spot' : `${n} spots`} within ${f.radiusKm} km`,
+    time, metric: f.speciesId || (chase ? f.group : time), chase, choose: !f.speciesId && !chase,
     name: (id) => speciesById.get(id)?.commonName ?? id, profiles: scorer.profiles, targets: starred, mark: (id) => targetMark(id, starred),
     nowMin: now, unsafe: { day: unsafe('day'), night: unsafe('night') }, state: timesState
   });
@@ -523,7 +586,7 @@ function drawTonight() {
     groups: fitPart === 'day' ? [DAY_GROUP] : ['snakes', 'frogs'].includes(f.group) ? [f.group] : NIGHT_GROUPS
   }) : null;
   let times = null;
-  try { times = scoredRows.length ? timesCard(scoredRows[0]) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
+  try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
   const t = tonightSearchBox(data, root);
   root.replaceChildren(
     el('h2', {}, 'Today'),

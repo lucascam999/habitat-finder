@@ -43,7 +43,7 @@ function sections({ spotCount, speciesCount }) {
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
       ['Colour', 'Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
-      ['Best times chart', 'How the score moves from sunrise until late, from the weather and when animals are usually out. Day reptiles until dusk, night animals after.'],
+      ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],
