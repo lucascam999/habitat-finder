@@ -702,3 +702,8 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
    Leaflet adds its own CSS after this file, so the blend mode needs !important:
    with Leaflet's plus-lighter the overlap shows as a bright line. */
 .leaflet-container img.leaflet-tile { mix-blend-mode: normal !important; width: 256.5px !important; height: 256.5px !important; }
+
+/* A species name that opens its profile (src/species-link.js): looks like the text around it, with a quiet underline. */
+.sp-link { appearance: none; font: inherit; color: inherit; background: none; border: 0; margin: -7px 0; padding: 7px 0; text-align: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* In the heading of a closed fold a tap opens the fold, name included; once open, the name is a link. */
+details:not([open]) > summary .sp-link { pointer-events: none; text-decoration: none; }

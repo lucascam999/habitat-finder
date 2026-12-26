@@ -693,8 +693,9 @@ export function renderIntel(root, data, ctx = {}) {
   function detailView(id) {
     const sp = byId.get(id);
     const p = profiles.get(id) || {};
-    const from = state.pushed && history.state?.species === id ? byId.get(history.state.from) : null;
-    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': `Back to ${from ? from.commonName : 'all species'}` }, `‹ ${from ? from.commonName : 'All species'}`);
+    const came = state.pushed && history.state?.species === id ? history.state : null;
+    const from = came?.back || byId.get(came?.from)?.commonName;
+    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': `Back to ${from || 'all species'}` }, `‹ ${from || 'All species'}`);
     back.addEventListener('click', () => {
       if (state.pushed) { history.back(); return; }
       history.replaceState(null, '', location.pathname + location.search);
@@ -884,12 +885,14 @@ export function renderIntel(root, data, ctx = {}) {
     }
   }
 
-  function open(id) {
+  /** @param {string|null} [back]  the page it was opened from, when that is not Intel */
+  function open(id, back = null) {
     const sheet = root.closest('.sheet');
     const from = state.open; // set when a lookalike is opened from another species
-    if (!from) { state.listScroll = sheet?.scrollTop || 0; state.pane = 'find'; } // a lookalike opens on the tab he was on
+    if (!from || back) state.pane = 'find'; // a lookalike opens on the tab he was on
+    if (!from && !back) state.listScroll = sheet?.scrollTop || 0;
     state.open = id;
-    history.pushState({ species: id, from }, '', `#species=${id}`);
+    history.pushState({ species: id, from: back ? null : from, back }, '', `#species=${id}`);
     state.pushed = true;
     draw({ focus: true });
   }

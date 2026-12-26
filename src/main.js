@@ -57,6 +57,7 @@ import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
+import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
@@ -115,6 +116,33 @@ function showTab(name) {
   }
   // After the switch: its map and place on the page need the tab on screen.
   if (name === 'explore') exploreApi?.refresh();
+}
+
+// A species opened from anywhere outside Intel, and where to go back to: the
+// page, how far down it was, and which folds were open.
+const TAB_WORD = { map: 'Map', tonight: 'Today', plan: 'Plan', explore: 'Explore', me: 'Me' };
+let speciesFrom = null;
+function openSpecies(id) {
+  if (!intelApi) return;
+  const tab = document.body.dataset.view;
+  if (tab !== 'intel') {
+    speciesFrom = { tab, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+  }
+  intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
+  showTab('intel');
+}
+function backFromSpecies() {
+  const { tab, top, folds, spotFrom, route } = speciesFrom;
+  speciesFrom = null;
+  const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
+  if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; } else if (REGION_HASH.test(location.hash)) openRegionLink();
+  else showTab(tab === 'spot' ? spotFrom : tab);
+  // After Intel has put its own list back.
+  setTimeout(() => {
+    const now = [...document.querySelectorAll(`#tab-${tab} details`)];
+    if (now.length === folds.length) now.forEach((d, i) => { d.open = folds[i]; });
+    document.getElementById('sheet').scrollTop = top;
+  });
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
@@ -367,11 +395,11 @@ function siteWorking(site, km, species, view, night) {
   const pc = (x) => `${Math.round(x * 100)}%`;
   const mins = Math.round(site.drive * 30);
   const nameOf = (id) => species.get(id)?.commonName || id;
-  const top = site.top.filter((t) => t.adds >= 0.01).map((t) => `${nameOf(t.speciesId)} (${Math.round(t.today * 100)}%)`);
+  const top = site.top.filter((t) => t.adds >= 0.01).map((t) => ({ id: t.speciesId, name: nameOf(t.speciesId), after: ` (${Math.round(t.today * 100)}%)` }));
   const go = siteGo(site);
   const lines = [
     `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
-    `${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}${top.length ? `, most from ${top.join(', ')}` : ''}.`,
+    [`${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}`, ...(top.length ? [', most from ', ...speciesLinks(top)] : []), '.'],
     `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,
     `Colour: ${go.word.toLowerCase()}. ${go.why}. The lower of the two sets the colour, so the same score is always the same colour, and green needs a good day or night and a good spot.`,
@@ -379,7 +407,7 @@ function siteWorking(site, km, species, view, night) {
     `Chance of any ${view.part} find ${view.pct}%, best ${view.part} here ${view.bestPct}%.`,
     ...(view.holding.length ? [`Holding it back: ${view.holding.map((h) => h.text).join('; ')}.`] : [])
   ];
-  return el('details', { class: 'q-site', 'data-working': '' }, el('summary', {}, 'How this score is worked out'), el('ul', {}, ...lines.map((x) => el('li', {}, x))));
+  return el('details', { class: 'q-site', 'data-working': '' }, el('summary', {}, 'How this score is worked out'), el('ul', {}, ...lines.map((x) => el('li', {}, ...[x].flat()))));
 }
 
 function whyFor(spot, score, site, km, species) {
@@ -919,7 +947,7 @@ async function drawPlanner() {
       el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
       el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.headline}: ${v.finds}.`),
-      el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, `${x.name} ${x.pct}%`)))));
+      el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
   }
   const metricName = chasing ? nameOf(planMetric) : [planTime === 'all' ? null : TIMES_ON.find(([id]) => id === planTime)[1], kind?.label].filter(Boolean).join(', ') || 'All';
   const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
@@ -1005,7 +1033,7 @@ function openSpot(id, optionId, fit = true) {
     // Worked out from the score on screen each time, for whatever the filter shows.
     why: row ? whyFor(spot, row.score, site, kmTo(spot), species) : null,
     photosOf: (sid) => (appData['species-photos'] || []).find((p) => p.id === sid)?.photos || [],
-    onOpenSpecies: (sid) => { intelApi?.open(sid); showTab('intel'); },
+    onOpenSpecies: openSpecies,
     selected,
     noRouteReason: route?.notMapped,
     linesFailed: linesFailed === id,
@@ -1860,7 +1888,7 @@ const RENDERERS = {
       month: () => Number(localDate().slice(5, 7)) - 1,
       closures: () => closures,
       openSpot: (id) => openSpot(id),
-      openSpecies: (id) => { intelApi?.open(id); showTab('intel'); },
+      openSpecies,
       scroller: document.getElementById('sheet'),
       place: keptExplore
     });
@@ -1924,7 +1952,7 @@ const RENDERERS = {
       getLife: () => intelApi?.getLife() || new Map(),
       lifeNodes: () => intelApi?.lifeNodes() || [],
       openSpot: (id) => openSpot(id),
-      openSpecies: (id, from) => { if (from === 'life') intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
+      openSpecies: (id, from) => { if (from !== 'life') { openSpecies(id); return; } intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
       // A new iNaturalist username swaps whose walks show (Lucas's repo walks are his phone only).
       onUserChange: () => {
         refreshWalked(data);
@@ -1959,7 +1987,10 @@ async function start() {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
+  onSpeciesLink(openSpecies);
   window.addEventListener('popstate', () => {
+    if (speciesFrom && !location.hash.startsWith('#species=') && document.body.dataset.view === 'intel') { backFromSpecies(); return; }
+    if (!location.hash.startsWith('#species=')) speciesFrom = null;
     const m = location.hash.match(/^#spot=([a-z0-9-]+)$/);
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
