@@ -34,16 +34,29 @@ ALSO = {
     'sudells-frog': ['Neobatrachus sudellae'],
     'ruddy-tree-frog': ['Litoria rubella'],
     'leaf-green-tree-frog': ['Litoria phyllochroa'],
+    'scarlet-sided-banjo-frog': ['Limnodynastes terraereginae'],
 }
+# Names that mean another animal in the north: up there these belong to the species in ONLY_NORTH.
+SOUTH_NAMES = {'Morelia spilota', 'Litoria dentata', 'Mixophyes balbus'}
+# Northern species: the few names filed near Sydney are strays, pets or mix-ups (scripts/species-coverage/names.json).
+ONLY_NORTH = set(json.loads((ROOT / 'scripts' / 'species-coverage' / 'names.json').read_text())['north']['species'])
 
 
 def cells(sp):
     names = [sp['scientificName']] + ALSO.get(sp['id'], [])
     if sp.get('family') == 'Pelodryadidae':  # split from Litoria in 2025; the Atlas has not moved
         names.append('Litoria ' + sp['scientificName'].split()[1])
-    query = 'species:(' + ' OR '.join(f'"{n}"' for n in names) + ')'
-    where = ' OR '.join(f'(decimalLatitude:[{s} TO {n}] AND decimalLongitude:[{w} TO {e}])' for s, n, w, e in BOXES)
-    params = [('q', query), ('fq', where), ('fq', 'year:[1980 TO *]'),
+    if sp['id'] == 'coastal-carpet-python':
+        names.append('Morelia spilota')
+    parts = []
+    for south, north, west, east in BOXES:
+        in_north = south > -30
+        use = [n for n in names if sp['id'] in ONLY_NORTH or not (in_north and n in SOUTH_NAMES)]
+        if sp['id'] in ONLY_NORTH and not in_north:
+            continue
+        listed = ' OR '.join(f'"{n}"' for n in use)
+        parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
+    params = [('q', ' OR '.join(parts)), ('fq', 'year:[1980 TO *]'),
               ('pageSize', 0), ('facets', 'point-0.1'), ('flimit', 10000)]
     url = 'https://api.ala.org.au/occurrences/occurrences/search?' + urllib.parse.urlencode(params)
     for attempt in range(5):

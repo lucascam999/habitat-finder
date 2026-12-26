@@ -92,7 +92,7 @@ async function main() {
   const today = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
   const read = (f) => JSON.parse(readFileSync(new URL(f, ROOT), 'utf8'));
   const spots = read('data/spots.json').spots;
-  const byTaxon = taxonMap(read('data/species.json').species);
+  const species = read('data/species.json').species;
   const since = daysBack(today, 90);
   const out = [];
   for (const spot of spots) {
@@ -101,7 +101,7 @@ async function main() {
       taxon_id: HERPS, quality_grade: 'research,needs_id', captive: 'false', verifiable: 'true',
       d1: since, order_by: 'observed_on', order: 'desc', per_page: String(KEEP)
     });
-    const feed = feedFor(spot, await get(`${API}?${params}`), byTaxon, today);
+    const feed = feedFor(spot, await get(`${API}?${params}`), taxonMap(species, spot.location.lat), today);
     out.push(feed);
     console.log(`${spot.id}: ${feed.last90Days} in 90 days, ${feed.last7Days} this week`);
     await new Promise((r) => setTimeout(r, 1100)); // stay well under iNaturalist's rate limit

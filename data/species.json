@@ -385,6 +385,9 @@
       "threatened": false,
       "inatTaxonId": 32175,
       "inatRollupId": 50238,
+      "inatRollupLat": {
+        "below": -30
+      },
       "notes": "Kept as a night target, usually at occasional likelihood. Why: the sources disagree. Slip and Shine 1988 radio-tracked Diamond Pythons near Sydney and found them generally diurnal (moving and basking by day, sedentary in summer and autumn). The Australian Museum calls them nocturnal and slow-moving, and notes daytime basking. Fearn et al. 2001 found carpet pythons active and feeding year-round, but its abstract does not say at what time of day. So a night find is possible but less likely than for a truly nocturnal snake.",
       "sources": [
         {
@@ -4727,6 +4730,854 @@
         {
           "url": "https://reptile-database.reptarium.cz/Delma/tincta",
           "title": "Reptile Database: Delma tincta",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "fleays-barred-frog",
+      "commonName": "Fleay's Barred Frog",
+      "scientificName": "Mixophyes fleayi",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 22064,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22064",
+          "title": "iNaturalist taxon: Mixophyes fleayi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/mixophyes-fleayi",
+          "title": "FrogID: Fleay's Barred Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10537",
+          "title": "NSW BioNet profile: Fleay's Barred Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "pouched-frog",
+      "commonName": "Pouched Frog",
+      "scientificName": "Assa darlingtoni",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 25240,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25240",
+          "title": "iNaturalist taxon: Assa darlingtoni",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/assa-darlingtoni",
+          "title": "FrogID: Pouched Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10070",
+          "title": "NSW BioNet profile: Pouched Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "cascade-tree-frog",
+      "commonName": "Cascade Tree Frog",
+      "scientificName": "Dryopsophus pearsoniana",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632587,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632587",
+          "title": "iNaturalist taxon: Dryopsophus pearsoniana",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-pearsoniana",
+          "title": "FrogID: Cascade Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.16016899",
+          "title": "McDonald & Davies 1990, Morphology and biology of Litoria pearsoniana (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://epubs.scu.edu.au/esm_pubs/1098",
+          "title": "Goldingay, Newell & Graham 1999, The status of rainforest stream frogs in northeastern New South Wales (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "masked-mountain-frog",
+      "commonName": "Masked Mountain Frog",
+      "scientificName": "Philoria loveridgei",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 22058,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). Mountain frogs also call by day.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22058",
+          "title": "iNaturalist taxon: Philoria loveridgei",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-loveridgei",
+          "title": "FrogID: Masked Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10619",
+          "title": "NSW BioNet profile: Loveridge's Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "richmond-range-mountain-frog",
+      "commonName": "Richmond Range Mountain Frog",
+      "scientificName": "Philoria richmondensis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 22056,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). Mountain frogs also call by day. No openly licensed photo: iNaturalist (whole site, 27 Dec 2026) had none.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22056",
+          "title": "iNaturalist taxon: Philoria richmondensis",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-richmondensis",
+          "title": "FrogID: Richmond Range Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10972",
+          "title": "NSW BioNet profile: Richmond Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "mount-ballow-mountain-frog",
+      "commonName": "Mount Ballow Mountain Frog",
+      "scientificName": "Philoria knowlesi",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 1363722,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). Mountain frogs also call by day. Only two openly licensed photos on iNaturalist (whole site, 27 Dec 2026).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1363722",
+          "title": "iNaturalist taxon: Philoria knowlesi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-knowlesi",
+          "title": "FrogID: Mount Ballow Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3390/d15080931",
+          "title": "Bolitho et al. 2023, Bioacoustic monitoring of Philoria kundagungan, Diversity 15: 931",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "red-and-yellow-mountain-frog",
+      "commonName": "Red and Yellow Mountain Frog",
+      "scientificName": "Philoria kundagungan",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 22055,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). Mountain frogs also call by day.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22055",
+          "title": "iNaturalist taxon: Philoria kundagungan",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-kundagungan",
+          "title": "FrogID: Red and Yellow Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10618",
+          "title": "NSW BioNet profile: Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "commonName": "Robust Bleating Tree Frog",
+      "scientificName": "Colleeneremia dentata",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632549,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632549",
+          "title": "iNaturalist taxon: Colleeneremia dentata",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-dentata",
+          "title": "FrogID: Robust Bleating Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.11646/zootaxa.5071.1.1",
+          "title": "Rowley et al. 2021, Two new frog species from the Litoria rubella species group, Zootaxa 5071 (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "slender-bleating-tree-frog",
+      "commonName": "Slender Bleating Tree Frog",
+      "scientificName": "Colleeneremia balatus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632550,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632550",
+          "title": "iNaturalist taxon: Colleeneremia balatus",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-balatus",
+          "title": "FrogID: Slender Bleating Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.11646/zootaxa.5071.1.1",
+          "title": "Rowley et al. 2021, Two new frog species from the Litoria rubella species group, Zootaxa 5071 (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "scarlet-sided-banjo-frog",
+      "commonName": "Scarlet-sided Banjo Frog",
+      "scientificName": "Limnodynastes grayi",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1545223,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1545223",
+          "title": "iNaturalist taxon: Limnodynastes grayi",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-grayi",
+          "title": "FrogID: Scarlet-sided Banjo Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wallum-sedge-frog",
+      "commonName": "Wallum Sedge Frog",
+      "scientificName": "Drymomantis olongburensis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 1632580,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632580",
+          "title": "iNaturalist taxon: Drymomantis olongburensis",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-olongburensis",
+          "title": "FrogID: Wallum Sedge Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1071/zo12030",
+          "title": "Shuker & Hero 2013, Perch substrate use by the wallum sedge frog, Australian Journal of Zoology (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "copper-backed-toadlet",
+      "commonName": "Copper-backed Toadlet",
+      "scientificName": "Pseudophryne raveni",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25250,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25250",
+          "title": "iNaturalist taxon: Pseudophryne raveni",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-raveni",
+          "title": "FrogID: Copper-backed Toadlet",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "great-brown-broodfrog",
+      "commonName": "Great Brown Broodfrog",
+      "scientificName": "Pseudophryne major",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25261,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25261",
+          "title": "iNaturalist taxon: Pseudophryne major",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-major",
+          "title": "FrogID: Great Brown Broodfrog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "striped-burrowing-frog",
+      "commonName": "Striped Burrowing Frog",
+      "scientificName": "Cyclorana alboguttata",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632563,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632563",
+          "title": "iNaturalist taxon: Cyclorana alboguttata",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cyclorana-alboguttata",
+          "title": "FrogID: Striped Burrowing Frog",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "coastal-carpet-python",
+      "commonName": "Coastal Carpet Python",
+      "scientificName": "Morelia spilota mcdowelli",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Pythonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 32174,
+      "inatRollupId": 50238,
+      "inatRollupLat": {
+        "above": -30
+      },
+      "notes": "Activity class: nocturnal. Toohey Forest centre: usually most active at night but can be met by day. 20% of 197 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am, as people are out by day.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/32174",
+          "title": "iNaturalist taxon: Morelia spilota mcdowelli",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/coastal-carpet-python",
+          "title": "Toohey Forest Environmental Education Centre: Coastal Carpet Python",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Morelia/spilota",
+          "title": "Australian Reptile Online Database: Carpet Python",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR00106",
+          "title": "Fearn et al. 2001, Pythons in the pergola, Wildlife Research 28 (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "white-crowned-snake",
+      "commonName": "White-crowned Snake",
+      "scientificName": "Cacophis harriettae",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "inatTaxonId": 35049,
+      "notes": "Activity class: nocturnal (NSW BioNet: mainly nocturnal).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35049",
+          "title": "iNaturalist taxon: Cacophis harriettae",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10117",
+          "title": "NSW BioNet profile: White-crowned Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Cacophis/harriettae",
+          "title": "Australian Reptile Online Database: White-crowned Snake",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "keelback",
+      "commonName": "Keelback",
+      "scientificName": "Tropidonophis mairii",
+      "group": "dusk",
+      "taxon": "snake",
+      "family": "Colubridae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 114571,
+      "notes": "Activity class: diurnal. 20% of 197 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/114571",
+          "title": "iNaturalist taxon: Tropidonophis mairii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Tropidonophis/mairii",
+          "title": "Australian Reptile Online Database: Keelback",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "border-ranges-leaf-tailed-gecko",
+      "commonName": "Border Ranges Leaf-tailed Gecko",
+      "scientificName": "Saltuarius swaini",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Carphodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 33838,
+      "notes": "Activity class: nocturnal. 71% of 193 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/33838",
+          "title": "iNaturalist taxon: Saltuarius swaini",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.60.2008.1492",
+          "title": "Couper et al. 2008, A reassessment of Saltuarius swaini, Records of the Australian Museum 60",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.17082/j.2204-1478.60.2017.2017-10",
+          "title": "Revell et al. 2017, Range extension for the Border Ranges Leaf-tailed Gecko, Memoirs of the Queensland Museum: Nature 60 (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "major-skink",
+      "commonName": "Major Skink",
+      "scientificName": "Bellatorias frerei",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38618,
+      "notes": "Activity class: diurnal. 5% of 194 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38618",
+          "title": "iNaturalist taxon: Bellatorias frerei",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/major-skink",
+          "title": "Toohey Forest Environmental Education Centre: Major Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Bellatorias/frerei",
+          "title": "Australian Reptile Online Database: Major Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "martins-skink",
+      "commonName": "Martin's Skink",
+      "scientificName": "Concinnia martini",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 539500,
+      "notes": "Activity class: diurnal. 4% of 198 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539500",
+          "title": "iNaturalist taxon: Concinnia martini",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.44.1992.26",
+          "title": "Greer 1992, Species previously associated with Eulamprus tenuis, Records of the Australian Museum 44",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Eulamprus/martini",
+          "title": "Australian Reptile Online Database: Martin's Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "truncate-snake-skink",
+      "commonName": "Short-limbed Snake-skink",
+      "scientificName": "Ophioscincus truncatus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37842,
+      "notes": "Activity class: diurnal. 18% of 55 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37842",
+          "title": "iNaturalist taxon: Ophioscincus truncatus",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.37.1985.334",
+          "title": "Greer & Cogger 1985, Reduce-limbed and limbless skinks assigned to Anomalopus, Records of the Australian Museum 37",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ophioscincus/truncatus",
+          "title": "Australian Reptile Online Database: Short-limbed Snake-skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "scute-snouted-calyptotis",
+      "commonName": "Scute-snouted Calyptotis",
+      "scientificName": "Calyptotis scutirostrum",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37277,
+      "notes": "Activity class: diurnal. 9% of 179 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37277",
+          "title": "iNaturalist taxon: Calyptotis scutirostrum",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.35.1983.301",
+          "title": "Greer 1983, The Australian scincid lizard genus Calyptotis, Records of the Australian Museum 35",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Calyptotis/scutirostrum",
+          "title": "Australian Reptile Online Database: Scute-snouted Calyptotis",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "rainforest-cool-skink",
+      "commonName": "Rainforest Cool-skink",
+      "scientificName": "Harrisoniascincus zia",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "inatTaxonId": 318684,
+      "notes": "Activity class: diurnal. 5% of 20 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/318684",
+          "title": "iNaturalist taxon: Harrisoniascincus zia",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/rainforest-cool-skink-harrisoniascincus-zia-final-determination.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Rainforest Cool-skink final determination (2024)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20466",
+          "title": "NSW BioNet profile: Rainforest Cool-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/aec.70275",
+          "title": "Oliver et al. 2026, Elevational distribution patterns in an Australian subtropical rainforest lizard fauna, Austral Ecology (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "tryons-skink",
+      "commonName": "Tryon's Skink",
+      "scientificName": "Silvascincus tryoni",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 540198,
+      "notes": "Activity class: diurnal. 0% of 38 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/540198",
+          "title": "iNaturalist taxon: Silvascincus tryoni",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://blog.qm.qld.gov.au/2021/09/22/a-rare-skink-and-a-case-of-mistaken-identity/",
+          "title": "Queensland Museum: Tryon's Skink (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/2024-09/data-deficient-conservation-assessment-karma-tryoni.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Tryon's Skink assessment (2019)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/aec.70275",
+          "title": "Oliver et al. 2026, Elevational distribution patterns in an Australian subtropical rainforest lizard fauna, Austral Ecology (abstract)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "challenger-skink",
+      "commonName": "Challenger Skink",
+      "scientificName": "Saproscincus challengeri",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37723,
+      "notes": "Activity class: diurnal. 12% of 40 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37723",
+          "title": "iNaturalist taxon: Saproscincus challengeri",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260252/biostor-260252.pdf",
+          "title": "Sadlier, Colgan & Shea 1993, Saproscincus challengeri and related species, Memoirs of the Queensland Museum 34",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/challengeri",
+          "title": "Australian Reptile Online Database: Challenger Skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "three-clawed-worm-skink",
+      "commonName": "Three-clawed Worm-skink",
+      "scientificName": "Anomalopus verreauxii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "crepuscular",
+      "threatened": false,
+      "inatTaxonId": 539344,
+      "notes": "Activity class: crepuscular. 20% of 198 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539344",
+          "title": "iNaturalist taxon: Anomalopus verreauxii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.37.1985.334",
+          "title": "Greer & Cogger 1985, Reduce-limbed and limbless skinks assigned to Anomalopus, Records of the Australian Museum 37",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Anomalopus/verreauxii",
+          "title": "Australian Reptile Online Database: Three-clawed Worm-skink",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "tommy-roundhead",
+      "commonName": "Tommy Roundhead",
+      "scientificName": "Diporiphora australis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 31108,
+      "notes": "Activity class: diurnal. 0% of 80 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/31108",
+          "title": "iNaturalist taxon: Diporiphora australis",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/tommy-roundhead",
+          "title": "Toohey Forest Environmental Education Centre: Tommy Roundhead",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Diporiphora/australis",
+          "title": "Australian Reptile Online Database: Tommy Roundhead",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "robust-rainbow-skink",
+      "commonName": "Robust Rainbow-skink",
+      "scientificName": "Carlia schmeltzii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37255,
+      "notes": "Activity class: diurnal. 2% of 46 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37255",
+          "title": "iNaturalist taxon: Carlia schmeltzii",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/schmeltzii",
+          "title": "Australian Reptile Online Database: Robust Rainbow-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://mapress.com/zootaxa/2012/f/zt03546p028.pdf",
+          "title": "Hoskin & Couper 2012, Two new Carlia species from north-east Australia, Zootaxa 3546",
           "checked": "2026-12-26"
         }
       ]

@@ -9,7 +9,7 @@ const species = readJson('data/species.json').species;
 const spots = readJson('data/spots.json').spots;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
 const squares = readJson('scripts/species-coverage/recorded.json').squares;
-const { alias, leftOut } = readJson('scripts/species-coverage/names.json');
+const { alias, leftOut, north } = readJson('scripts/species-coverage/names.json');
 const HELP = 'see scripts/species-coverage/README.md';
 
 const byName = new Map(species.map((s) => [s.scientificName, s.id]));
@@ -41,6 +41,7 @@ test('every species recorded around a spot is in Intel, or left out for a stated
 test('names.json points at real species and gives reasons', () => {
   const ids = new Set(species.map((s) => s.id));
   for (const [n, id] of Object.entries(alias)) assert.ok(ids.has(id), `${n}: ${id}`);
+  for (const id of [...Object.values(north.alias), ...north.species]) assert.ok(ids.has(id), id);
   for (const [n, why] of Object.entries(leftOut)) assert.ok(why.length > 15 && !byName.has(n), n);
 });
 
@@ -56,4 +57,14 @@ test('every species in Intel has a full profile', () => {
     for (const [k, v] of Object.entries(need)) if (!v) thin.push(`${s.id}: ${k}`);
   }
   assert.deepEqual(thin, [], 'say "Not given in the sources read" where research found nothing');
+});
+
+test('a northern species is not claimed near Sydney, nor a southern lookalike in the north', () => {
+  const rows = new Map(readJson('data/species-ranges.json').ranges.map((r) => [r.id, r.squares]));
+  const southern = { 'coastal-carpet-python': 'diamond-python', 'robust-bleating-tree-frog': 'screaming-tree-frog' };
+  for (const id of north.species) assert.ok((rows.get(id) || []).every(([lat]) => lat > -30), id);
+  for (const [here, there] of Object.entries(southern)) {
+    assert.ok(rows.get(here).length, here);
+    assert.ok(rows.get(there).every(([lat]) => lat < -30), there);
+  }
 });
