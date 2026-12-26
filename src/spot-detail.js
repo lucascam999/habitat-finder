@@ -235,11 +235,12 @@ export function sightingsCard(feed, speciesById, today, checked) {
       el('a', { href: x.url, target: '_blank', rel: 'noopener' }, 'iNaturalist')))));
   const total = g.last90Days;
   const head = total
-    ? `${total} record${total === 1 ? '' : 's'} within ${feed.radiusKm} km in 90 days, ${g.last7Days} this week.${checked ? ` Refreshed ${checked}.` : ''}`
-    : `No herp records within ${feed.radiusKm} km in the last 90 days.${checked ? ` Refreshed ${checked}.` : ''}`;
+    ? `${total} record${total === 1 ? '' : 's'} within ${feed.radiusKm} km in 90 days, ${g.last7Days} this week.${checked ? ` ${checked.text}` : ''}`
+    : `No herp records within ${feed.radiusKm} km in the last 90 days.${checked ? ` ${checked.text}` : ''}`;
   return el('div', { class: 'card sd-section sd-sightings', 'data-sightings': '' },
     el('div', { class: 'label' }, 'Seen nearby lately'),
     el('div', { class: 'meta' }, head),
+    checked?.stale ? el('div', { class: 'meta', 'data-sightings-stale': '' }, 'New sightings have not come in since then, so newer finds may be missing.') : null,
     g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
     g.day.length ? el('div', { class: 'label sf-day-label' }, 'By day') : null,
     g.day.length ? el('div', { class: 'sf-list' }, ...g.day.map(row)) : null,

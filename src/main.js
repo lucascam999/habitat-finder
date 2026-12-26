@@ -1,6 +1,7 @@
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
+import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
 import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
 import { kmBetween } from './data.js';
@@ -91,8 +92,12 @@ function setSheet(state) {
 // Coming back to the map, Today or Plan on a new day loads that day. Never
 // from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
-function newDay(view) {
-  if (!scorer || scorer.date === localDate() || !['map', 'tonight', 'plan'].includes(view)) return false;
+// Coming back after 3 hours starts afresh too: newer forecast, sightings and closures.
+const OPENED = Date.now();
+const STALE_MS = 3 * 3600 * 1000;
+function newDay(view, back = false) {
+  const old = back && Date.now() - OPENED > STALE_MS && navigator.onLine && !walkMap?.isOpen() && !recce?.isOpen();
+  if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
   try { sessionStorage.setItem(REOPEN_KEY, view); } catch { /* private mode */ }
   location.reload();
   return true;
@@ -1019,7 +1024,7 @@ function openSpot(id, optionId, fit = true) {
     onShowAfterGate: () => mapCtl?.showAfterGate(),
     alertsChecked,
     sightings: (appData.sightings || []).find((f) => f.id === id) || null,
-    sightingsChecked,
+    sightingsChecked: checkedWords(newSightings, sightingsChecked),
     today: localDate(),
     speciesById: species,
     rockTypes: appData['rock-types'] || [],
@@ -1155,6 +1160,10 @@ let scorer = null;
 let closures = new Map();
 let alertsChecked = null;
 let sightingsChecked = null;
+// Posts newer than the daily file (null until read, or with no signal). They
+// join the daily feed before anything is scored, so a load has one answer.
+let newSightings = null;
+const askNew = () => (location.hostname.endsWith('github.io') && dataDir() === 'data' ? fetchJson(NEW_URL).then(readNew, () => null) : Promise.resolve(null));
 let offlineApi = null;
 // What offline mode saves: today's picks and the spots nearest the start
 // point, wherever that is, as many as fit. Worked out again only when either changes.
@@ -2050,15 +2059,19 @@ async function start() {
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view, true); });
 
   let routesSchema = null;
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
+    const asked = askNew(); // side by side with the data
     const result = await loadAll();
     data = result.data;
     alertsChecked = result.alertsChecked;
     sightingsChecked = result.sightingsChecked;
+    // Weak signal must not hold the app up: after 3 seconds it goes on with the daily file.
+    newSightings = await Promise.race([asked, new Promise((r) => setTimeout(r, 3000, null))]);
+    if (newSightings) data.sightings = (data.sightings || []).map((f) => withNew(f, newSightings, sightingsChecked, localDate()));
     const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
     closures = closuresFor(data.spots, data.access, data['park-alerts'] || [], routeNames);
     scorer?.recolour();
