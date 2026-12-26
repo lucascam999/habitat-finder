@@ -10,9 +10,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
   recordFailedRequests(page, errors);
-  page.busy_ = new Set();
-  page.on('request', (r) => page.busy_.add(r));
-  for (const e of ['requestfinished', 'requestfailed']) page.on(e, (r) => page.busy_.delete(r));
+  page.errors_ = errors;
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
   // Live scoring sources: empty answers, so tests never need the network.
@@ -28,12 +26,17 @@ test.afterEach(async ({}, testInfo) => {
 
 // Pulling down to refresh reloads the page: you come back to where you were (Lucas, 26 Dec).
 const ready = (page) => expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+// By id, not label: labels change.
+const tab = (page, id) => page.locator(`[role="tab"][data-tab="${id}"]`);
 const view = (page, v) => expect(page.locator('body')).toHaveAttribute('data-view', v);
 const scrollTo = (page, y) => page.evaluate((top) => { document.getElementById('sheet').scrollTop = top; }, y);
-// A refresh cancels whatever is still loading, which the browser reports as failed requests: let it settle first.
+// A refresh cancels whatever is still loading, which the browser reports as aborted requests.
+// Only those, and only while refreshing, are dropped: anything else still fails the test.
 async function refresh(page) {
-  await expect.poll(() => page.busy_.size).toBe(0);
+  const before = page.errors_.length;
   await page.reload();
+  const during = page.errors_.splice(before);
+  page.errors_.push(...during.filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
   await ready(page);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(document.getElementById('sheet').scrollTop));
@@ -42,26 +45,26 @@ test('refresh: every tab stays put with its scroll, filters and search @site', a
   await page.goto('/index.html');
   await ready(page);
   await view(page, 'map');
-  await page.getByRole('tab', { name: 'Today' }).click();
+  await tab(page, 'tonight').click();
   await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible({ timeout: 15000 });
   await scrollTo(page, 400);
   await refresh(page);
   await view(page, 'tonight');
   await expect.poll(() => scrolled(page)).toBe(400);
 
-  await page.getByRole('tab', { name: 'Plan' }).click();
+  await tab(page, 'plan').click();
   await page.locator('#tab-plan [data-metric="frogs"]').click();
   await refresh(page);
   await view(page, 'plan');
   await expect(page.locator('#tab-plan [data-metric="frogs"]')).toHaveAttribute('aria-pressed', 'true');
 
-  await page.getByRole('tab', { name: 'Me' }).click();
+  await tab(page, 'me').click();
   await page.locator('[data-me-pane="life"]').click();
   await refresh(page);
   await view(page, 'me');
   await expect(page.locator('[data-me-pane="life"]')).toHaveAttribute('aria-pressed', 'true');
 
-  await page.getByRole('tab', { name: 'Intel' }).click();
+  await tab(page, 'intel').click();
   await page.locator('#tab-intel .in-search').first().fill('gecko');
   await refresh(page);
   await view(page, 'intel');
@@ -84,7 +87,7 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
   await view(page, 'map');
   expect(await page.evaluate(() => { const m = window.__hfMap.map; return [m.getZoom(), m.getCenter().lat.toFixed(2), m.getCenter().lng.toFixed(2)]; })).toEqual([14, '-33.60', '151.20']);
 
-  await page.getByRole('tab', { name: 'Today' }).click();
+  await tab(page, 'tonight').click();
   const row = page.locator('#tab-tonight details.q-item').first();
   await row.locator(':scope > summary').click();
   await row.locator('.q-open').click();
@@ -99,10 +102,26 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
   await view(page, 'tonight');
 });
 
+test('refresh: Today keeps Day, Night or All @site', async ({ page }) => {
+  await page.goto('/index.html');
+  await ready(page);
+  await tab(page, 'tonight').click();
+  for (const time of ['day', 'all', 'night']) {
+    const pick = page.locator(`#tab-tonight [data-time-switch] [data-value="${time}"]`);
+    await page.locator('#tab-tonight .tool-fold > summary').click();
+    await pick.click();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await refresh(page);
+    await view(page, 'tonight');
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator(`[data-toggle="time"] [data-value="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
 test('opening the app fresh starts on the map', async ({ page }) => {
   await page.goto('/index.html');
   await ready(page);
-  await page.getByRole('tab', { name: 'Plan' }).click();
+  await tab(page, 'plan').click();
   await page.goto('about:blank');
   await page.goto('/index.html');
   await ready(page);
