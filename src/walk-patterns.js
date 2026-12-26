@@ -174,5 +174,5 @@ export function handover(rows, { name = (id) => id, threatened = new Set(), lear
     finds: micro.map((m) => ({ speciesId: m.speciesId, name: name(m.speciesId), group: m.group, how: m.how, count: m.count, habitat: m.place?.zone ?? undefined,
       ...(threatened.has(m.speciesId) || !m.place ? {} : { creekM: m.place.creekM, roadM: m.place.roadM }), ...microExport(m, { threatened: threatened.has(m.speciesId) }) }))
   }));
-  return `Habitat Finder walk data for pattern analysis (${rows.length} walks, no coordinates).\n${JSON.stringify(safe)}${learnt ? `\nFinds against what the scores expected, per species: ${JSON.stringify(learnt.evidence)}\nHabitat lifts: ${JSON.stringify(learnt.habitat)}` : ''}`;
+  return `Herp Finder walk data for pattern analysis (${rows.length} walks, no coordinates).\n${JSON.stringify(safe)}${learnt ? `\nFinds against what the scores expected, per species: ${JSON.stringify(learnt.evidence)}\nHabitat lifts: ${JSON.stringify(learnt.habitat)}` : ''}`;
 }
