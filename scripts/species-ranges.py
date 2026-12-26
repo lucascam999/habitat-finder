@@ -19,7 +19,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'species-ranges.json'
-BOX = {'south': -34.8, 'north': -32.2001, 'west': 149.0, 'east': 152.5999}
+BOX = {'south': -35.8, 'north': -31.2001, 'west': 147.8, 'east': 152.9999}  # 200 km of Sydney and Mount Wilson (26 Dec)
 CELL = 0.2
 MIN_RECORDS = 2
 # Names the Atlas still files some of our species under.
@@ -40,7 +40,7 @@ def cells(sp):
     query = 'species:(' + ' OR '.join(f'"{n}"' for n in names) + ')'
     params = [('q', query), ('fq', f'decimalLatitude:[{BOX["south"]} TO {BOX["north"]}]'),
               ('fq', f'decimalLongitude:[{BOX["west"]} TO {BOX["east"]}]'), ('fq', 'year:[1980 TO *]'),
-              ('pageSize', 0), ('facets', 'point-0.1'), ('flimit', 1000)]
+              ('pageSize', 0), ('facets', 'point-0.1'), ('flimit', 10000)]
     url = 'https://api.ala.org.au/occurrences/occurrences/search?' + urllib.parse.urlencode(params)
     for attempt in range(5):
         try:
