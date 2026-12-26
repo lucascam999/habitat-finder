@@ -1,0 +1,132 @@
+{
+  "id": "quartpot-road-night-cruise",
+  "name": "Quartpot Road night cruise, Wyangala",
+  "subareaId": "mount-mcdonald-wyangala",
+  "location": {
+    "lat": -33.898,
+    "lng": 149.003,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Quartpot Road, wide verge at Gerty Road",
+    "lat": -33.88995,
+    "lng": 148.9968,
+    "note": "Wide bare verge beside the junction. Keep the side track clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "mount-mcdonald-crown-land",
+  "route": {
+    "kind": "public-road",
+    "name": "Quartpot Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW Crown Lands",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+      "title": "NSW cadastre: lot 7302 DP1166683 beside Quartpot Road is Crown land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.898&lng=149.003&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 5,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry forest both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.4,
+    "ascentM": 114,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Watch the pale gravel for snakes and geckos on warm nights.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Kangaroos and wombats on the road",
+    "Unsealed: slippery after rain",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW cadastre: lot 7302 DP1166683 beside Quartpot Road is Crown land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.898&lng=149.003&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "It is a through road to the lake. OpenStreetMap maps no gate on this stretch.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-26"
+    }
+  }
+}

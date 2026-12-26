@@ -30,13 +30,16 @@ const ready = (page) => expect(page.locator('body')).toHaveAttribute('data-ready
 const tab = (page, id) => page.locator(`[role="tab"][data-tab="${id}"]`);
 const view = (page, v) => expect(page.locator('body')).toHaveAttribute('data-view', v);
 const scrollTo = (page, y) => page.evaluate((top) => { document.getElementById('sheet').scrollTop = top; }, y);
-// A refresh cancels whatever is still loading, which the browser reports as aborted requests.
-// Only those, and only while refreshing, are dropped: anything else still fails the test.
-async function refresh(page) {
+// Leaving or refreshing cancels whatever is still loading, which the browser reports as aborted requests.
+// Only those, and only while leaving, are dropped: anything else still fails the test.
+async function leaving(page, go) {
   const before = page.errors_.length;
-  await page.reload();
+  await go();
   const during = page.errors_.splice(before);
   page.errors_.push(...during.filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
+}
+async function refresh(page) {
+  await leaving(page, () => page.reload());
   await ready(page);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(document.getElementById('sheet').scrollTop));
@@ -130,7 +133,7 @@ test('opening the app fresh starts on the map', async ({ page }) => {
   await page.goto('/index.html');
   await ready(page);
   await tab(page, 'plan').click();
-  await page.goto('about:blank');
+  await leaving(page, () => page.goto('about:blank'));
   await page.goto('/index.html');
   await ready(page);
   await view(page, 'map');
