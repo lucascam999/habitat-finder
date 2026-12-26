@@ -1,0 +1,195 @@
+{
+  "id": "deepwater-park-lagoons-milperra",
+  "name": "Deepwater Park lagoons, Milperra",
+  "subareaId": "deepwater-park-milperra",
+  "location": {
+    "lat": -33.949,
+    "lng": 150.975,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Webster Street, Milperra",
+    "lat": -33.95122,
+    "lng": 150.97628,
+    "note": "Park on Webster Street near the river picnic area. If a gate is shut across the street, park outside it on the open part of the street instead."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "canterbury-bankstown-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Deepwater Park paths",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.9490/150.9760",
+      "title": "OpenStreetMap: path from Webster Street north through Deepwater Park and its link to Maxwell Avenue",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "City of Canterbury-Bankstown",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: every point of the route is RE1 public recreation; the Webster Street parking is road reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.9487&lng=150.9745&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 74,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Lagoons and swamp forest",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.6,
+    "ascentM": 0,
+    "surface": "Flat dirt path"
+  },
+  "howTo": [
+    "Park on Webster Street near the river picnic area and take the path north into the bush.",
+    "Follow the path north through the bush, listening for frogs from the lagoons to the east.",
+    "Turn around where the path meets Maxwell Avenue at the northern edge of the park and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Low ground floods when the Georges River is high",
+    "Snakes on the paths on warm evenings: watch your feet"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.cbcity.nsw.gov.au/deepwater-park",
+        "title": "City of Canterbury-Bankstown: Deepwater Park, off Henry Lawson Drive, Milperra, on the Georges River, with bushwalking and nature trails; no hours listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning zones: every point of the route is RE1 public recreation; the Webster Street parking is road reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.9490/150.9760",
+        "title": "OpenStreetMap: path from Webster Street north through Deepwater Park and its link to Maxwell Avenue",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.9487&lng=150.9745&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
