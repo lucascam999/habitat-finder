@@ -1,0 +1,178 @@
+{
+  "id": "bicentennial-park-homebush-dusk",
+  "name": "Bicentennial Park, Homebush Bay (dusk)",
+  "subareaId": "homebush-bay-wetlands",
+  "location": {
+    "lat": -33.8375,
+    "lng": 151.072,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Kevin Coombs Avenue, Sydney Olympic Park",
+    "lat": -33.8422,
+    "lng": 151.06226,
+    "note": "Street parking near the Haslams Creek path. Check the signs: some bays need registration and none allow overnight parking."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "sydney-olympic-park-parklands",
+  "route": {
+    "kind": "walking-track",
+    "name": "Haslams Creek and Powells Creek shared paths",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.8375/151.0720",
+      "title": "OpenStreetMap: shared paths along Haslams Creek through Bicentennial Park to the Powells Creek shared path",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Sydney Olympic Park Authority",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.sopa.nsw.gov.au/parks-and-playgrounds/bicentennial-park",
+      "title": "Sydney Olympic Park Authority: Bicentennial Park, open daily sunrise to sunset; mangrove boardwalk, waterbird refuge; no parking overnight",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.8418&lng=151.0745&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 437,
+    "last90Days": 47,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Freshwater ponds and creek reeds",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "green-and-golden-bell-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Mangroves and saltmarsh",
+      "habitat": "wetland-creek",
+      "tidal": true,
+      "targets": [
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 5.0,
+    "ascentM": 20,
+    "surface": "Sealed shared paths"
+  },
+  "howTo": [
+    "Park near Kevin Coombs Avenue and walk the shared path north-east along Haslams Creek through Bicentennial Park.",
+    "Listen for frogs at the ponds and reed beds, and scan path edges for skinks at dusk.",
+    "Turn around where this map line ends on the Powells Creek path and come back the same way.",
+    "Look only: no handling of frogs."
+  ],
+  "hazards": [
+    "The park closes at sunset: this is a dusk walk, so be out by closing time",
+    "Cyclists use the shared paths: wear a light",
+    "Mosquitoes near the wetlands"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.sopa.nsw.gov.au/parks-and-playgrounds/bicentennial-park",
+        "title": "Sydney Olympic Park Authority: Bicentennial Park, open daily sunrise to sunset; mangrove boardwalk, waterbird refuge; no parking overnight",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.sopa.nsw.gov.au/parklands/sustainability/sustaining-healthy-habitats",
+        "title": "Sydney Olympic Park Authority: constructed freshwater wetlands including Lake Belvedere in Bicentennial Park and Narawang; Green and Golden Bell Frog managed in the park since 1993",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8375/151.0720",
+        "title": "OpenStreetMap: shared paths along Haslams Creek through Bicentennial Park to the Powells Creek shared path",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bicentennial_Park,_Homebush_Bay",
+        "title": "Wikipedia: Bicentennial Park, Homebush Bay, parkland with saltmarsh, mangroves and freshwater wetlands",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.8418&lng=151.0745&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

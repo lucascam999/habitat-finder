@@ -1,7 +1,7 @@
 name: Great-night alert
 
-# Daily, about 3pm Sydney all year: score every verified spot for tonight and,
-# if any reaches 8/10, open an issue that mentions the repo owner, which GitHub
+# Daily, about 3pm Sydney all year: rate tonight near the start point and, at
+# 9/10 or more ("Definitely go"), open an issue that mentions the repo owner, which GitHub
 # emails to them. Quiet otherwise. Runs with no AI and no secrets.
 #
 # Set for 2:17pm because GitHub has been starting this repo's scheduled jobs 30
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       test_threshold:
-        description: 'Send a test alert for spots at or above this score (leave empty for a normal check)'
+        description: 'Send a test alert if tonight rates at or above this (leave empty for a normal check)'
         required: false
         default: ''
 
@@ -43,7 +43,7 @@ jobs:
           args=(--issue "$RUNNER_TEMP/issue.json" --owner "$OWNER")
           if [ -n "$TEST_THRESHOLD" ]; then args+=(--test --threshold "$TEST_THRESHOLD"); fi
           node scripts/great-night.mjs "${args[@]}" > "$RUNNER_TEMP/result.json" || status=$?
-          jq -r '"Tonight \(.date): \(.great | length) spot(s) at \(.threshold)/10 or better. Best: \(.all[0].name) \(.all[0].score // "not scored")/10. Not scored: \([.all[] | select(.error)] | length) of \(.all | length)."' "$RUNNER_TEMP/result.json"
+          jq -r '"Tonight \(.date): \(.rating // "not rated")/10 against a bar of \(.threshold). Best spot nearby: \(.best[0].name // "none") \(.best[0].score // 0)/10. Not scored: \([.all[] | select(.error)] | length) of \(.all | length)."' "$RUNNER_TEMP/result.json"
           exit "${status:-0}"
       - name: Post the alert (GitHub emails it)
         if: ${{ !cancelled() }}

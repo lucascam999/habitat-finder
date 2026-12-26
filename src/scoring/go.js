@@ -194,11 +194,6 @@ export function siteGo(site) {
   return combine(g, spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place));
 }
 
-/** Today's verdict for the day alone. */
-export const dayGo = () => goFor(null, { part: 'day' });
-/** Tonight's verdict for the night alone (top of Today). */
-export const nightGo = (group) => goFor(null, group ? { group } : {});
-
 /**
  * A copy of a scoreSpot() result without some species (Unseen only and
  * Targets only). Group and night totals are recomputed as scoreSpot() does.
