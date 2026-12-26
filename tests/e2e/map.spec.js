@@ -552,7 +552,15 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   const id = await fit.locator('[data-wm-species]').first().getAttribute('data-wm-species');
   await fit.locator('[data-wm-species]').first().click();
   const at = await fit.locator('.wm-cross path').first().getAttribute('d');
-  await page.locator('#tab-plan .plan-day').nth(5).click();
+  // Another day whose chart has the same species: a day can show day or night snakes, whichever suits it.
+  const idsOn = () => fit.locator('[data-wm-species]').evaluateAll((bs) => bs.map((b) => b.dataset.wmSpecies));
+  let other = -1;
+  for (const k of [5, 4, 6, 2, 1, 0]) {
+    await page.locator('#tab-plan .plan-day').nth(k).click();
+    await expect(page.locator('#tab-plan .plan-day').nth(k)).toHaveClass(/on/);
+    if ((await idsOn()).includes(id)) { other = k; break; }
+  }
+  expect(other, `another day that charts ${id}`).toBeGreaterThanOrEqual(0);
   await expect(fit.locator(`[data-wm-species="${id}"]`)).toHaveAttribute('aria-pressed', 'true');
   expect(await fit.locator('.wm-cross path').first().getAttribute('d')).not.toBe(at);
 });

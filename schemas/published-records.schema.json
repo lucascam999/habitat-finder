@@ -1,0 +1,26 @@
+{
+  "$id": "published-records",
+  "title": "Published records by park or reserve",
+  "description": "Where a species has been recorded, taken from published sources other than iNaturalist: papers, theses, NPWS plans of management and surveys, threatened species profiles, council fauna studies and the like. One record per species, place and source. Places are named at park or reserve level only, never finer, even where a source prints more (the repo is public). A species list for a whole park means it lives somewhere in that park, not on every track. Older records count for less, so keep the year.",
+  "file": { "key": "records" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "speciesId", "place", "placeKind", "year", "method", "read", "summary", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "speciesId": { "$ref": "#/$defs/id" },
+        "place": { "type": "string", "minLength": 2, "description": "Park, reserve or council bushland name, as the source gives it." },
+        "placeKind": { "enum": ["national-park", "nature-reserve", "regional-park", "state-conservation-area", "state-forest", "council-reserve", "catchment-or-area", "other"] },
+        "accessId": { "$ref": "#/$defs/id", "description": "The matching record in data/access.json, where there is one." },
+        "year": { "type": ["integer", "null"], "minimum": 1850, "maximum": 2100, "description": "Year of the latest record the source gives for this place, or of the source itself when it gives none (see yearIs). Null when unknown." },
+        "yearIs": { "enum": ["record", "publication"], "description": "Whether year is when the animal was found or when the source was published. Default record." },
+        "method": { "enum": ["survey", "specimen", "paper", "plan-of-management", "species-list", "threatened-profile", "council-study", "report", "signage", "other"] },
+        "read": { "enum": ["full", "abstract", "snippet"], "description": "How much of the source was actually read: the whole relevant part, only an abstract or summary, or only a search snippet." },
+        "summary": { "type": "string", "minLength": 10, "description": "What the source says, in a sentence, at park level." },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    }
+  }
+}

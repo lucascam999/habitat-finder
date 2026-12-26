@@ -348,6 +348,100 @@
               "description": "What no study read here covers."
             }
           }
+        },
+        "claimChecks": {
+          "type": "array",
+          "description": "Each key claim in the profile checked against its source (26 Dec 2026 re-check). status: full = the source was read in full and supports it; abstract = only an abstract or summary was readable; relative = the figure is from a related species; judgement = our call from the evidence, with the reasoning in note.",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "claim",
+              "status",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 2,
+                "description": "Profile field the claim sits in, e.g. where.text, triggers.text, when.peakMonths, needs.water, movement."
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 5
+              },
+              "status": {
+                "enum": [
+                  "full",
+                  "abstract",
+                  "relative",
+                  "judgement"
+                ]
+              },
+              "changed": {
+                "type": "boolean",
+                "description": "True when the re-check changed the profile."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 5,
+                "description": "What the source says, any conflict between sources and why one was chosen."
+              },
+              "source": {
+                "$ref": "#/$defs/source"
+              }
+            }
+          }
+        },
+        "land": {
+          "type": "object",
+          "description": "Which shapes of land beside a trail the sources tie this species to, measured from the 5 m ground model (scoring thread). ridge, valley, rockFace (slope 40 degrees or more: cliffs and rock walls), sunny (north-facing slope), flat. Left out where nothing ties the species to the shape of the land.",
+          "required": [
+            "likes",
+            "avoids",
+            "basis",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "likes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ridge",
+                  "valley",
+                  "rockFace",
+                  "sunny",
+                  "flat"
+                ]
+              }
+            },
+            "avoids": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ridge",
+                  "valley",
+                  "rockFace",
+                  "sunny",
+                  "flat"
+                ]
+              }
+            },
+            "basis": {
+              "enum": [
+                "species",
+                "related-species",
+                "group-default"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "minLength": 20,
+              "description": "The source's words, with the source named. The source must be in this profile's sources."
+            }
+          }
         }
       }
     },
