@@ -16,6 +16,7 @@ on:
         default: '-33.718 151.116 100 -33.505 150.381 100'
       release: { description: 'Release tag to publish to', default: 'habitat-data' }
       rebuild: { description: 'Rebuild every tile, ignoring the tile store', type: boolean, default: false }
+      rebuild_tiles: { description: 'Rebuild just these tiles ("x_y x_y ..."), e.g. after a change to the method there', default: '' }
 
 permissions:
   contents: write
@@ -46,7 +47,9 @@ jobs:
           if [ "${{ inputs.rebuild }}" != "true" ] && gh release download "${{ inputs.release }}" -p habitat-tiles.tar.gz -D /tmp/store; then
             tar -xzf /tmp/store/habitat-tiles.tar.gz -C store
           fi
-          ls store/checks 2>/dev/null | sed 's/\.json$//' | sort > built.txt || true
+          ls store/checks 2>/dev/null | sed 's/\.json$//' | sort > all-built.txt || true
+          echo "${{ inputs.rebuild_tiles }}" | tr ' ' '\n' | sed '/^$/d' | sort > redo.txt
+          comm -23 all-built.txt redo.txt > built.txt
           echo "$(wc -l < built.txt) tiles already built"
       - id: plan
         run: |
