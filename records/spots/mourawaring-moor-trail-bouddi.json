@@ -1,0 +1,166 @@
+{
+  "id": "mourawaring-moor-trail-bouddi",
+  "name": "Mourawaring Moor Trail, Bouddi",
+  "subareaId": "bouddi-peninsula",
+  "location": {
+    "lat": -33.5065,
+    "lng": 151.4215,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Beachview Esplanade, MacMasters Beach",
+    "lat": -33.50436,
+    "lng": 151.42307,
+    "note": "Park legally on Beachview Esplanade near its end, where the fire trail starts. Houses nearby: keep noise and torches down."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "bouddi-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Mourawaring Moor Trail",
+    "source": {
+      "url": "https://bushwalkingnsw.com/walk.php?nid=1016",
+      "title": "Bushwalking NSW: Bouddi Coastal Walk follows Beachview Esplanade to its end, then the Mourawaring Moor Trail fire trail past the Second Point and 72 Trails to a steep foot track down to Little Beach",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Bouddi National Park from the end of Beachview Esplanade",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.5065&lng=151.4215&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 18,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Coastal heath and sandstone",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dwarf-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.4,
+    "ascentM": 43,
+    "surface": "Fire trail"
+  },
+  "howTo": [
+    "Park near the end of Beachview Esplanade and walk onto the Mourawaring Moor Trail.",
+    "Follow the fire trail south-west through the heath, scanning the trail and sandstone edges with a headlamp.",
+    "Stay on the fire trail: the Second Point and 72 Trails on the left lead to cliff edges.",
+    "Turn around where the fire trail ends at the top of the steep foot track to Little Beach and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Side trails lead to unfenced cliff edges: stay on the main fire trail",
+    "Steep foot track to Little Beach beyond the turnaround: not part of this walk"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://bushwalkingnsw.com/walk.php?nid=1016",
+        "title": "Bushwalking NSW: Bouddi Coastal Walk follows Beachview Esplanade to its end, then the Mourawaring Moor Trail fire trail past the Second Point and 72 Trails to a steep foot track down to Little Beach",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Bouddi National Park from the end of Beachview Esplanade",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.5065/151.4215",
+        "title": "OpenStreetMap: Mourawaring Moor Trail from Beachview Esplanade, MacMasters Beach",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.5065&lng=151.4215&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
