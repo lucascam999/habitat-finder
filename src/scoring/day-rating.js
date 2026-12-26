@@ -15,13 +15,14 @@
 import { goLevel } from './go.js';
 import { DAY_GROUP } from './day.js';
 
-/** Near the start, the same 30 km the map opens with; the nearest few where spots are sparse. */
+/** For the great-night alert, which has no search distance: 30 km, or the nearest few where spots are sparse. */
 export const NEAR = Object.freeze({ km: 30, minSpots: 10 });
 /** Share of near spots that must be safe before the rating starts to drop. */
 export const SAFE_SHARE = 0.5;
 
-/** The spots nearest the start that a rating covers: rows of { km }. */
-export function nearRows(rows) {
+/** The spots a rating covers: all within the distance searched, or near the start when none is given. rows of { km }. */
+export function nearRows(rows, searched = null) {
+  if (searched !== null) return rows.filter((r) => r.km <= searched);
   const sorted = [...rows].sort((a, b) => a.km - b.km);
   const within = sorted.filter((r) => r.km <= NEAR.km);
   return within.length >= NEAR.minSpots ? within : sorted.slice(0, NEAR.minSpots);
@@ -38,12 +39,12 @@ function placeOf(score, { part, group, speciesId }) {
 
 /**
  * @param {{ km: number, score: object }[]} rows  one date, every spot with something to chase then
- * @param {{ part?: 'day'|'night', group?: string, speciesId?: string }} what
+ * @param {{ part?: 'day'|'night', group?: string, speciesId?: string, within?: number }} what  within: km searched
  * @returns {{ part, ten: number, go: object, safe: number, total: number, vetoes: object[] } | null}
  *   null when no spot has a forecast
  */
-export function dayRating(rows, { part = 'night', group, speciesId } = {}) {
-  const near = nearRows(rows.map((r) => ({ km: r.km, score: r.score, at: placeOf(r.score, { part, group, speciesId }) })).filter((r) => r.at && Number.isFinite(r.at.pct)));
+export function dayRating(rows, { part = 'night', group, speciesId, within = null } = {}) {
+  const near = nearRows(rows.map((r) => ({ km: r.km, score: r.score, at: placeOf(r.score, { part, group, speciesId }) })).filter((r) => r.at && Number.isFinite(r.at.pct)), within);
   if (!near.length) return null;
   const safe = near.filter((r) => !r.at.vetoed);
   const mean = safe.length ? safe.reduce((a, r) => a + r.at.pct, 0) / safe.length : 0;

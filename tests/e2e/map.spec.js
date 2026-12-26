@@ -565,6 +565,31 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   expect(await fit.locator('.wm-cross path').first().getAttribute('d')).not.toBe(at);
 });
 
+test('Today and Plan show nothing past the search distance @site', async ({ page }) => {
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  const far = (tab) => page.locator(`#tab-${tab} .place-km, #tab-${tab} .spot-list .meta, #tab-${tab} .spot-list .name`).evaluateAll((ns) => ns.flatMap((n) => [...n.textContent.matchAll(/([\d.]+) km(?! walk)/g)].map((m) => Number(m[1]))));
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  for (const km of [15, 40]) {
+    await page.evaluate((r) => window.__hfMap.setFilter({ radiusKm: r }), km);
+    await expect(page.locator('#tab-plan > .meta').first()).toContainText(`within ${km} km of`, { timeout: 20000 });
+    await expect(page.locator('#tab-plan .plan-day')).toHaveCount(7, { timeout: 20000 });
+    for (const k of [0, 3, 6]) {
+      await page.locator('#tab-plan .plan-day').nth(k).click();
+      const kms = await far('plan');
+      expect(kms.length).toBeGreaterThan(0);
+      expect(Math.max(...kms), 'Plan').toBeLessThanOrEqual(km);
+    }
+    await expect(page.locator('#tab-tonight .show-all summary')).toContainText(`within ${km} km`);
+    const kms = await far('tonight');
+    expect(kms.length).toBeGreaterThan(0);
+    expect(Math.max(...kms), 'Today').toBeLessThanOrEqual(km);
+  }
+  // Nowhere near: Plan says so rather than reaching further.
+  await page.evaluate(() => window.__hfMap.setFilter({ radiusKm: 5, origin: { lat: -36.5, lng: 154, name: 'Nowhere' } }));
+  await expect(page.locator('#tab-plan .plan-daycard')).toContainText('No spots within 5 km of Nowhere', { timeout: 20000 });
+});
+
 test('same conditions, same answer: reloads give identical spots, order, scores and colours @site', async ({ page }) => {
   // Five full loads of the app take 24 to 29 s on GitHub with 433 spots. This checks answers, not speed.
   test.setTimeout(60000);

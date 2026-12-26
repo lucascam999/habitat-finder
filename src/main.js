@@ -243,8 +243,10 @@ function kmFrom(origin, spot) {
   if (!farFrom.km.has(spot)) farFrom.km.set(spot, kmBetween(origin, spot.location));
   return farFrom.km.get(spot);
 }
+/** Today and Plan show only what is inside the search distance (Lucas, 27 Dec 2026). */
+const inRadius = (spot) => kmFrom(currentFilter.origin || START, spot) <= (currentFilter.radiusKm || 30);
 /**
- * How good a day or night is near the start point (scoring/day-rating.js).
+ * How good a day or night is within the search distance (scoring/day-rating.js).
  * Today and Plan both use this, so they always agree. scoreOf gives a spot's
  * score on the date; chase is { kind } (animals.js) or { speciesId }, or empty for all.
  */
@@ -253,7 +255,7 @@ function ratingFor(spots, scoreOf, part, chase = {}) {
   const { kind, speciesId } = chase;
   // By day a kind counts only where it is out by day, so frogs have no day rating.
   const fits = (s) => (speciesId ? hasTarget(s, speciesId) : matchesTime(s, part, kind && part === 'day' ? kind.id : 'all')) && !(part === 'night' && s.openHoursOnly);
-  return dayRating(spots.filter((s) => !isClosed(s.id) && fits(s)).map((s) => ({ km: kmFrom(origin, s), score: scoreOf(s) })).filter((r) => r.score), { part, speciesId, group: kind ? kindWho(kind, part).group : undefined });
+  return dayRating(spots.filter((s) => !isClosed(s.id) && inRadius(s) && fits(s)).map((s) => ({ km: kmFrom(origin, s), score: scoreOf(s) })).filter((r) => r.score), { part, speciesId, group: kind ? kindWho(kind, part).group : undefined, within: currentFilter.radiusKm || 30 });
 }
 /**
  * The Today icon wears today's rating (Lucas, 26 Dec), so it can be read from
@@ -596,8 +598,8 @@ function drawTonight() {
   const sortBar = el('label', { class: 'q-sortbar' }, el('span', {}, 'Sort by'), sort);
 // Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
-  const rest = savedIds ? [] : data.spots.filter((s) => !shown.has(s.id) && !isClosed(s.id));
-  const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${data.spots.length} spots`));
+  const rest = savedIds ? [] : data.spots.filter((s) => !shown.has(s.id) && !isClosed(s.id) && inRadius(s));
+  const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${spots.length + rest.length} spots within ${currentFilter.radiusKm} km`));
   const restList = el('ul', { class: 'spot-list' });
   const vetoed = [];
   const restRows = rest.map((spot) => {
@@ -605,7 +607,7 @@ function drawTonight() {
     const km = kmTo(spot);
     const site = row ? siteAt(spot.id, km) : null;
     const veto = site?.vetoed ? partVetoes(row.score, site.part)[0] : null;
-    if (veto && km <= (currentFilter.radiusKm || 30)) vetoed.push(veto);
+    if (veto) vetoed.push(veto);
     return { spot, km, site, veto };
   }).sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
   for (const { spot, km, site, veto } of restRows) {
@@ -622,7 +624,7 @@ function drawTonight() {
   // The loop is a night drive, so it stays off the page when only day is on.
   try { cruise = currentFilter.time === 'day' ? null : cruiseLoopCard(data); } catch (err) { console.warn('[habitat-finder] cruise loop', err.message); }
   // Spots NPWS has closed: out of the ranking, listed with the reason.
-  const shut = data.spots.filter((s) => isClosed(s.id));
+  const shut = data.spots.filter((s) => isClosed(s.id) && inRadius(s));
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS today`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
@@ -783,7 +785,7 @@ async function drawPlanner() {
   const root = plannerRoot;
   const data = plannerData;
   if (!root || !data) return;
-  // Every verified spot that is open (Lucas, 20 Dec), not only the map's top few.
+  // Every open spot inside the search distance (Lucas, 27 Dec 2026), not only the map's top few.
   const origin = currentFilter.origin || START;
   const kind = kindOf(planMetric);
   // A kind of animal is ranked on its better outing, day or night, as on Today.
@@ -798,21 +800,27 @@ async function drawPlanner() {
   const fits = (s) => (chasing ? hasTarget(s, planMetric)
     : matchesTime(s, s.openHoursOnly && when === 'all' ? 'day' : when, kind?.id) && !(s.openHoursOnly && when === 'night') && (planTime !== 'late' || staysOpen(s)));
   const byDay = when === 'day';
-  const wxOn = (d) => (byDay ? scorer.dayWeatherByDate : scorer.weatherByDate).get(d);
-  const spots = data.spots.filter((s) => !isClosed(s.id) && fits(s));
+  // Colours compare the whole region, so all of it is scored, but only these are shown.
+  const compared = data.spots.filter((s) => !isClosed(s.id) && fits(s));
+  const spots = compared.filter(inRadius);
+  const within = `within ${currentFilter.radiusKm} km of ${{ 'My location': 'you', Home: 'home' }[origin.name] || shortName(origin.name || 'your start point')}`;
   const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
-  const shutN = data.spots.filter((s) => isClosed(s.id)).length;
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 days, all ${spots.length} spots.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
+  // Each day's weather is read at the closest spot, the evening's unless only day is on.
+  const closest = [...spots].sort((a, b) => kmFrom(origin, a) - kmFrom(origin, b))[0];
+  const wxAt = (spot, d, day) => (spot ? scorer.weatherAt(spot, d)?.[day ? 'dusk' : 'night'] ?? null : null);
+  const wxOn = (d) => wxAt(closest, d, byDay);
+  const shutN = data.spots.filter((s) => isClosed(s.id) && inRadius(s)).length;
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 days, ${spots.length} spot${spots.length === 1 ? '' : 's'} ${within}.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
   }
   const token = ++planToken;
   const dates = scorer.nextDates(7);
-  const have = spots.every((s) => dates.every((d) => scorer.weekRows.has(`${s.id}|${d}`)));
+  const have = compared.every((s) => dates.every((d) => scorer.weekRows.has(`${s.id}|${d}`)));
   if (!have) {
     root.replaceChildren(...head, el('div', { class: 'meta', 'data-planner-loading': '' }, 'Scoring the week ahead...'));
-    await scorer.scoreWeek(spots, dates);
+    await scorer.scoreWeek(compared, dates);
     if (token !== planToken) return;
   }
   const rows = spots.flatMap((s) => dates.map((d) => scorer.weekRows.get(`${s.id}|${d}`)).filter(Boolean));
@@ -880,7 +888,7 @@ async function drawPlanner() {
       `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, r.go.word), ratingWhy(r) ? `, ${ratingWhy(r)}` : '')))] : []),
     ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : both ? 'this day or night' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
     el('div', { class: 'label' }, both ? 'Best spots, day or night' : `Best spots, ${hoursOf(shown[0])}`),
-    shown.length ? list : el('div', { class: 'meta' }, wxOn(planDay) ? 'No chance at these spots then.' : 'No forecast right now, so these spots can\u2019t be scored. Try again soon.'));
+    shown.length ? list : el('div', { class: 'meta' }, !spots.length ? `No spots ${within} for this. Tap the place at the top to search further.` : wxOn(planDay) ? 'No chance at these spots then.' : 'No forecast right now, so these spots can\u2019t be scored. Try again soon.'));
   if (!day.best) list.classList.add('if-calm');
 
   // The spot at the top of the list below, as on Today.
@@ -901,7 +909,7 @@ async function drawPlanner() {
     outs.append(el('div', { class: 'plan-out', 'data-spot-id': r.spot.id },
       el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
-      el('div', { class: 'meta' }, `${weatherLine((d.best.part === 'day' || byDay ? scorer.dayWeatherByDate : scorer.weatherByDate).get(d.date))}. ${v.headline}: ${v.finds}.`),
+      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.headline}: ${v.finds}.`),
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, `${x.name} ${x.pct}%`)))));
   }
   const metricName = chasing ? nameOf(planMetric) : [planTime === 'all' ? null : TIMES_ON.find(([id]) => id === planTime)[1], kind?.label].filter(Boolean).join(', ') || 'All';
@@ -909,7 +917,7 @@ async function drawPlanner() {
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
   root.replaceChildren(...head, goLegend(), chips, fold, strip, ...(fit ? [fit] : []), dayCard,
     el('div', { class: 'label' }, `Best this week: ${metricName}`),
-    outs.childElementCount ? outs : el('div', { class: 'meta' }, days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
+    outs.childElementCount ? outs : el('div', { class: 'meta' }, !spots.length ? `No spots ${within} for this.` : days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
 }
 
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
@@ -1021,9 +1029,6 @@ async function shareSpot(spot) {
   const species = new Map(appData.species.map((s) => [s.id, s]));
   const row = scorer?.rows.get(spot.id);
   const date = scorer?.date || new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
-  if (scorer && row && !scorer.weatherByDate.has(date)) {
-    try { await scorer.scoreWeek([spot], [date]); } catch { /* card says no forecast */ }
-  }
   const site = row ? siteAt(spot.id, kmTo(spot)) : null;
   const day = site?.part === 'day';
   const card = nightCard({
@@ -1032,7 +1037,7 @@ async function shareSpot(spot) {
     site,
     hours: day ? windowText('day', row.score) : '8 to 11pm',
     species: row ? viewOf(spot, row.score, site, species).allSpecies.filter((x) => (x.group === DAY_GROUP) === day) : [],
-    weather: (day ? scorer.dayWeatherByDate : scorer?.weatherByDate)?.get(date)
+    weather: scorer?.weatherAt(spot, date)?.[day ? 'dusk' : 'night'] ?? null
   });
   const result = await shareNight(card);
   if (result?.fallback) showSharePreview(result);
