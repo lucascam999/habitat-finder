@@ -42,7 +42,7 @@ test('refresh: every tab stays put with its scroll, filters and search @site', a
   await page.goto('/index.html');
   await ready(page);
   await view(page, 'map');
-  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await page.getByRole('tab', { name: 'Today' }).click();
   await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible({ timeout: 15000 });
   await scrollTo(page, 400);
   await refresh(page);
@@ -84,7 +84,7 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
   await view(page, 'map');
   expect(await page.evaluate(() => { const m = window.__hfMap.map; return [m.getZoom(), m.getCenter().lat.toFixed(2), m.getCenter().lng.toFixed(2)]; })).toEqual([14, '-33.60', '151.20']);
 
-  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await page.getByRole('tab', { name: 'Today' }).click();
   const row = page.locator('#tab-tonight details.q-item').first();
   await row.locator(':scope > summary').click();
   await row.locator('.q-open').click();
