@@ -1463,6 +1463,7 @@ function closePanelsOutside(e) {
   if (!inside('target-panel') && !inside('target-chip')) closeTargets();
   if (!inside('filter-panel') && !inside('filter-btn')) closeFilters();
   if (!inside('layers-panel') && !inside('layers-btn')) closeLayers();
+  if (!inside('basemap-panel') && !inside('basemap-btn')) closeBasemaps();
 }
 document.addEventListener('pointerdown', closePanelsOutside);
 document.addEventListener('keydown', (e) => {
@@ -1471,6 +1472,7 @@ document.addEventListener('keydown', (e) => {
   closeTargets();
   closeFilters();
   closeLayers();
+  closeBasemaps();
 });
 
 // Species already seen (life list, seen not just heard).
@@ -1539,6 +1541,12 @@ function closeLayers() {
   const panel = document.getElementById('layers-panel');
   if (panel) panel.hidden = true;
   document.getElementById('layers-btn')?.setAttribute('aria-expanded', 'false');
+}
+
+function closeBasemaps() {
+  const panel = document.getElementById('basemap-panel');
+  if (panel) panel.hidden = true;
+  document.getElementById('basemap-btn')?.setAttribute('aria-expanded', 'false');
 }
 
 function openFilters() {
@@ -1806,35 +1814,45 @@ const RENDERERS = {
     for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
       rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));
     }
-    const bases = el('div', { class: 'seg', role: 'group', 'aria-label': 'Basemap' });
+    const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat zones'), legend,
+      el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'));
+    const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style', hidden: '' });
     for (const [key, b] of Object.entries(BASEMAPS)) {
       const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
       btn.addEventListener('click', () => {
         pressOne(bases, btn);
         mapCtl?.setBasemap(key);
+        // The rock map hides the habitat zones, so the legend swaps its key too.
         rockKey.hidden = !b.rock;
+        zoneKey.hidden = Boolean(b.rock);
+        closeBasemaps();
       });
       bases.append(btn);
     }
     // Layout A (Lucas, 19 Dec 2026): spot cards float over the map; the sheet stays
-    // out of the way on the Map view. Zone key and basemap sit behind one button.
+    // out of the way on the Map view. The zone key sits behind Legend, and the map
+    // styles behind their own round layers button beside it (Lucas, 27 Dec 2026).
     root.replaceChildren(el('h2', { class: 'sr-only' }, 'Map'));
     document.getElementById('map-cards')?.remove();
     document.getElementById('layers-btn')?.remove();
     document.getElementById('layers-panel')?.remove();
+    document.getElementById('basemap-panel')?.remove();
     document.body.append(el('section', { id: 'map-cards', class: 'map-cards', 'aria-label': 'Today on the map' },
       el('div', { id: 'map-info' })));
-    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend and basemap' },
+    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend' },
       el('span', { class: 'key', 'aria-hidden': 'true' }), 'Legend', el('span', { class: 'caret', 'aria-hidden': 'true' }));
-    const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' },
-      el('div', { class: 'label' }, 'Habitat zones'), legend,
-      el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'),
-      el('div', { class: 'label' }, 'Basemap'), bases, rockKey);
+    const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' }, zoneKey, rockKey);
     layersBtn.addEventListener('click', () => {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
     });
-    document.body.append(layers);
+    const baseBtn = el('button', { type: 'button', id: 'basemap-btn', class: 'chip basemap-btn', 'aria-expanded': 'false', 'aria-controls': 'basemap-panel', 'aria-label': 'Map style', title: 'Map style' });
+    baseBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/></svg>';
+    baseBtn.addEventListener('click', () => {
+      bases.hidden = !bases.hidden;
+      baseBtn.setAttribute('aria-expanded', String(!bases.hidden));
+    });
+    document.body.append(layers, bases);
     showZone(null, data);
 
     // Filters fold into one summary pill that opens a filter sheet (Lucas, 19 Dec:
@@ -1898,7 +1916,7 @@ const RENDERERS = {
       el('div', { class: 'target-top' }, el('h3', {}, 'Filters'), reset), body, done));
     const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
     target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
-    chips.append(summary, target, layersBtn);
+    chips.append(summary, target, layersBtn, baseBtn);
     document.body.append(chips);
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
