@@ -1,0 +1,188 @@
+{
+  "id": "gloucester-river-walk-barrington",
+  "name": "Gloucester River walking track",
+  "subareaId": "barrington-gloucester-river",
+  "location": {
+    "lat": -32.06,
+    "lng": 151.684,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Gloucester River campground",
+    "lat": -32.0628,
+    "lng": 151.6823,
+    "note": "NPWS names parking at the campground. Keep the gate and camp sites clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "barrington-tops-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Gloucester River Walking Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gloucester-river-walking-track/visitor-info",
+      "title": "NPWS: Gloucester River walking track visitor info: parking at Gloucester River campground",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.06&lng=151.684&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 110,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Gloucester River forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-stuttering-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-stream-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "angle-headed-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-speckled-forest-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "roses-shadeskink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.5,
+    "ascentM": 58,
+    "surface": "Rough bush track"
+  },
+  "howTo": [
+    "Look over the start of the track in daylight: it has few signs.",
+    "Stop and listen beside the river and side creeks.",
+    "Check trunks, ferns and mossy logs by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "River crossings on the road and track: never cross rising water",
+    "Rough and slippery in places",
+    "Leeches and ticks",
+    "Cold nights, even in summer",
+    "Roadworks may slow the drive in",
+    "No phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gloucester-river-walking-track/visitor-info",
+        "title": "NPWS: Gloucester River walking track visitor info: parking at Gloucester River campground",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/barrington-tops-national-park/visitor-info",
+        "title": "NPWS: Barrington Tops National Park visitor info (always open, may close for weather or fire danger)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.miragenews.com/roadworks-update-151226-1794371/",
+        "title": "MidCoast Council roads update, 15 December 2026: Gloucester Tops Road works finishing, no closure listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.06&lng=151.684&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

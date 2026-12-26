@@ -1,0 +1,174 @@
+{
+  "id": "polblue-swamp-track-barrington-tops",
+  "name": "Polblue Swamp track, Barrington Tops",
+  "subareaId": "barrington-polblue",
+  "location": {
+    "lat": -31.957,
+    "lng": 151.428,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Polblue campground and picnic area",
+    "lat": -31.95695,
+    "lng": 151.42655,
+    "note": "Gravel car park at the campground and picnic area, named by NPWS.",
+    "nightGate": {
+      "status": "none",
+      "why": "It is an overnight campground, and NPWS says the park is always open."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "barrington-tops-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Polblue Swamp Walk",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/polblue-swamp-track/visitor-info",
+      "title": "NPWS: Polblue Swamp track visitor info: 3 km loop from the gravel car park at Polblue campground",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.957&lng=151.428&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 37,
+    "last90Days": 3,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Polblue Swamp edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "fletchers-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "davies-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Snow gum forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "montane-sunskink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.7,
+    "ascentM": 22,
+    "surface": "Formed track with boardwalk and small bridges"
+  },
+  "howTo": [
+    "Drive in from the Gloucester side in daylight. It is about 70 km, much of it gravel.",
+    "Pick a mild, wet night. It is about 1,450 m up and gets cold fast.",
+    "Listen from the bridges and boardwalk. Stay on the track: the moss swamp is easily damaged.",
+    "Check logs and snow gum trunks beside the track by headlamp. Look only: never lift or flip anything.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Fog, cold and even snow at any time of year",
+    "The road may close after snow and is one lane at a slip: obey the signs",
+    "A 2.5 tonne vehicle limit applies at a slip on the Moonan Flat side",
+    "Wallabies and wombats on the road",
+    "No phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/polblue-swamp-track/visitor-info",
+        "title": "NPWS: Polblue Swamp track visitor info: 3 km loop from the gravel car park at Polblue campground",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/barrington-tops-national-park/visitor-info",
+        "title": "NPWS: Barrington Tops National Park visitor info (always open, may close for weather or fire danger)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.livetraffic.com/traffic/hazards/regional/lga-incidents-open.json",
+        "title": "Live Traffic NSW council roads, 26 December 2026: Barrington Tops Forest Road open from the Gloucester side, one lane at the damage",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.957&lng=151.428&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "allyn-river-road-cruise-chichester",
+  "name": "Allyn River Road night cruise, Chichester",
+  "subareaId": "barrington-allyn-river",
+  "location": {
+    "lat": -32.143,
+    "lng": 151.481,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Allyn River day area",
+    "lat": -32.129537,
+    "lng": 151.473415,
+    "note": "Mapped parking off the road near the river camps. Campers are close by: arrive and leave quietly.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "chichester-state-forest",
+  "route": {
+    "kind": "public-road",
+    "name": "Allyn River Road",
+    "source": {
+      "url": "https://www.forestrycorporation.com.au/visit/closures/chichester-state-forest-partial-closure-due-to-severe-weather",
+      "title": "Forestry Corporation: Allyn River camping and day areas are open, reached only by Allyn River Road",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: mapped road and track",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.143&lng=151.481&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 41,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Allyn River rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "southern-stuttering-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-stream-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "angle-headed-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-speckled-forest-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 7.2,
+    "ascentM": 80,
+    "surface": "Unsealed forest road"
+  },
+  "howTo": [
+    "Cruise this stretch at a crawl after dark, best on a warm night after rain. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Pull right off the road to search on foot with a headlamp.",
+    "Stop near the river and listen for frogs.",
+    "Turn back where this map line ends. Do not go past any closed sign or barrier.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Large parts of the forest beyond this road are closed: check the Forestry notice the same day",
+    "Campers and their children use the road",
+    "Trees can fall after storms",
+    "Slippery after rain",
+    "No phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.forestrycorporation.com.au/visit/closures/chichester-state-forest-partial-closure-due-to-severe-weather",
+        "title": "Forestry Corporation: Allyn River camping and day areas are open, reached only by Allyn River Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.dungog.nsw.gov.au/Projects-Works/Upcoming-works/Week-Commencing-21-December-2026",
+        "title": "Dungog Shire Council: works for the week of 21 December 2026: Allyn River Road causeway work practically finished",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: mapped road and track",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.143&lng=151.481&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Forestry Corporation sends campers in by this road and keeps these areas open while other parts of the forest are shut. The mapped gate is past the end of this line.",
+    "source": {
+      "url": "https://www.forestrycorporation.com.au/visit/closures/chichester-state-forest-partial-closure-due-to-severe-weather",
+      "title": "Forestry Corporation: Chichester State Forest partial closure notice",
+      "checked": "2026-12-26"
+    }
+  }
+}
