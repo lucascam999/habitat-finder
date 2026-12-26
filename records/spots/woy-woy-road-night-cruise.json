@@ -1,0 +1,164 @@
+{
+  "id": "woy-woy-road-night-cruise",
+  "name": "Woy Woy Road night cruise, Kariong to Woy Woy (Brisbane Water NP)",
+  "subareaId": "brisbane-water-patonga",
+  "location": {
+    "lat": -33.465,
+    "lng": 151.295,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Staples Lookout car park, off Woy Woy Rd",
+    "lat": -33.4718,
+    "lng": 151.2885,
+    "note": "NPWS gravel car park 300 m off the road, about 5 km south of Kariong. No gate listed. Use it to stop and turn."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "brisbane-water-np",
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS says areas of Brisbane Water NP other than the Girrakool and Somersby Falls picnic areas are open at all times and names no gate on this road, a public road to a town.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/staples-lookout/visitor-info",
+      "title": "NPWS: Staples Lookout (gravel car park off Woy Woy Rd, about 5 km south of Kariong; sealed 2WD road; no gate listed)",
+      "checked": "2026-12-22"
+    }
+  },
+  "route": {
+    "kind": "public-road",
+    "name": "Woy Woy Rd, Brisbane Water NP",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/staples-lookout/visitor-info",
+      "title": "NPWS: Staples Lookout (gravel car park off Woy Woy Rd, about 5 km south of Kariong; sealed 2WD road; no gate listed)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Brisbane Water National Park (road runs through the park)",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.465&lng=151.295&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 48,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and heath both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek lines and soaks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.7,
+    "ascentM": null,
+    "surface": "Sealed public road through the park (length from NSW road data, estimate)"
+  },
+  "howTo": [
+    "Drive Woy Woy Rd from Staples Lookout toward the Woy Woy edge and back (about 2.3 km each way), slowly without holding up traffic. Extend north toward Kariong if traffic is light. Use fitted driving lamps only; no hand-held spotlight while moving. Pull fully off the road before stopping, then search on foot with a headlamp.",
+    "Stop at Staples Lookout car park to turn or search its edges on foot.",
+    "Skip the Tunnel Fire Trail rock platform side: there is a stone arrangement there that may be an Aboriginal site."
+  ],
+  "hazards": [
+    "Through road with steady evening traffic: never stop on the carriageway",
+    "Wildlife on the road at dusk",
+    "Limited mobile reception"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/staples-lookout/visitor-info",
+        "title": "NPWS: Staples Lookout (gravel car park off Woy Woy Rd, about 5 km south of Kariong; sealed 2WD road; no gate listed)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brisbane-water-national-park/visitor-info",
+        "title": "NPWS: Brisbane Water NP open at all times except the Girrakool and Somersby Falls picnic areas",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: road and track network",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Brisbane Water National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.465&lng=151.295&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

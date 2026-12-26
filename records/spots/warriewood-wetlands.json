@@ -1,0 +1,156 @@
+{
+  "id": "warriewood-wetlands",
+  "name": "Warriewood Wetlands boardwalk",
+  "subareaId": "pittwater-wetlands",
+  "location": {
+    "lat": -33.6937,
+    "lng": 151.2931,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Katoa Close, Warriewood (street, at Katoa Reserve)",
+    "lat": -33.69642,
+    "lng": 151.2915,
+    "note": "Short street off Garden St at Katoa Reserve, the council start point for the self-guided walk. Park legally and check signs."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "northern-beaches-council-bushland",
+  "route": {
+    "kind": "boardwalk",
+    "name": "Warriewood Wetlands walkway",
+    "source": {
+      "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/warriewood-wetlands",
+      "title": "Northern Beaches Council: Warriewood Wetlands (Jacksons Rd; 2.4 km walkway; dogs and bikes prohibited on the boardwalk; no hours listed)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Northern Beaches Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/warriewood-wetlands",
+      "title": "Northern Beaches Council: Warriewood Wetlands (Jacksons Rd; 2.4 km walkway; dogs and bikes prohibited on the boardwalk; no hours listed)",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6937&lng=151.2931&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 700 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.7,
+    "allTime": 275,
+    "last90Days": 29,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ponds, sedgeland and melaleuca swamp",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Swamp mahogany and casuarina forest edges",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.1,
+    "ascentM": 0,
+    "surface": "Flat boardwalk and path (council: 2.4 km of walkway in all; this is the Swamp Forest Walk part)"
+  },
+  "howTo": [
+    "Park on Katoa Close and take the Swamp Forest Walk boardwalk from Katoa Reserve, then come back the same way. Stay on the boardwalk: dogs and bikes are not allowed on it.",
+    "This is a frog and dusk spot: arrive before dark to scan the pond edges for Red-bellied Black Snakes (50 records within 700 m), then listen for frogs after dark.",
+    "Shine the headlamp along the pond and sedge edges rather than into the water, and never step off the boardwalk into the swamp."
+  ],
+  "hazards": [
+    "Boardwalk slippery when wet",
+    "Flood-prone low ground after heavy rain",
+    "Red-bellied Black Snakes common at dusk: give them room"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/warriewood-wetlands",
+        "title": "Northern Beaches Council: Warriewood Wetlands (Jacksons Rd; 2.4 km walkway; dogs and bikes prohibited on the boardwalk; no hours listed)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/walking-trails/warriewood-wetlands/warriewood-wetlands-self-guided",
+        "title": "Northern Beaches Council: Warriewood Wetlands self-guided walk (starts at Katoa Reserve, -33.6937, 151.2932; boardwalk, ponds, swamp mahogany and melaleuca forest)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Warriewood Wetlands is not national park",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6937&lng=151.2931&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 700 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "stroms-trail-bouddi-ridge",
+  "name": "Stroms Trail along the Bouddi ridge",
+  "subareaId": "bouddi-peninsula",
+  "location": {
+    "lat": -33.516,
+    "lng": 151.39,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Maitland Bay Information Centre car park, The Scenic Rd",
+    "lat": -33.5199,
+    "lng": 151.3828,
+    "note": "NPWS car park at the trail end, $8 vehicle entry. No gate listed."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "bouddi-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Stroms Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/bouddi-ridge-explorer",
+      "title": "NPWS: Bouddi Ridge explorer (fire trails along the Bouddi ridge, shared with walkers)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Bouddi National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.39&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 29,
+    "last90Days": 2,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and heath along the fire trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dwarf-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Soaks and gully heads off the ridge",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.3,
+    "ascentM": null,
+    "surface": "Fire trail along the ridge between The Scenic Rd and Mount Bouddi Rd (NSW track data, about 2.5 km each way, estimate)"
+  },
+  "howTo": [
+    "From the Maitland Bay Information Centre walk Stroms Trail east along the ridge toward Mount Bouddi Rd and back. A wide fire trail, easy to walk slowly at night.",
+    "Torch the trail edges and rock for snakes crossing, and listen at damp gully heads for toadlets. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+  ],
+  "hazards": [
+    "Mountain bikes share the trail by day",
+    "Limited mobile reception (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/bouddi-ridge-explorer",
+        "title": "NPWS: Bouddi Ridge explorer (fire trails along the Bouddi ridge, shared with walkers)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+        "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Bouddi National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.516&lng=151.39&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

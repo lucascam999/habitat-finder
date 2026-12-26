@@ -1,0 +1,181 @@
+{
+  "id": "mount-wilson-road-night-cruise",
+  "name": "Mount Wilson Road night cruise",
+  "subareaId": "mount-wilson-village",
+  "location": {
+    "lat": -33.532,
+    "lng": 150.349,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Pull-off on Bells Line of Road, just past the turn",
+    "lat": -33.54536,
+    "lng": 150.33569,
+    "note": "Big gravel pull-off beside the highway. Start and finish here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "blue-mountains-council-bushland",
+  "route": {
+    "kind": "public-road",
+    "name": "Mount Wilson Road",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: mapped road and track",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "Blue Mountains City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: mapped road and track",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.532&lng=150.349&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 6,
+    "last90Days": 0,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge forest both sides",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Tall wet forest near the village",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 11.8,
+    "ascentM": 210,
+    "surface": "Sealed local road"
+  },
+  "howTo": [
+    "Drive from Bells Line of Road to Mount Wilson village and back, slowly, on a warm still night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Wait for the green at the landslip and do not stop between the lights.",
+    "Pull fully off before you get out. For a walk on the way, Red Hill Fire Trail starts beside this road.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "The route sits at about 900 to 1000 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "Mount Wilson Road is the only way in and out: one lane under traffic lights past a landslip, and council may close it after heavy rain. Check before you drive in and leave early if heavy rain is coming",
+    "Tight bends and drop-offs with little verge",
+    "Wombats and wallabies on the road"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: mapped road and track",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+        "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://deeparrival.com/news/mount-wilson-road-reopens-visitors-december-21-2026-landslip/",
+        "title": "Deep Arrival: signals at the hairpin bend, council may close the road again after significant rain",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.532&lng=150.349&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Council names the landslip lights but no gate, and it is the only road to Mount Wilson and Mount Irvine.",
+    "source": {
+      "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+      "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+      "checked": "2026-12-25"
+    }
+  }
+}

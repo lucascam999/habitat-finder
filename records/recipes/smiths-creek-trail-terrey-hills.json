@@ -1,0 +1,56 @@
+{
+ "spotId": "smiths-creek-trail-terrey-hills",
+ "options": [
+  {
+   "id": "creek",
+   "label": "Down to Smiths Creek",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Perimeter Trail then Smiths Creek West Trail from Booligal Rd down to the creek, back the same way.",
+   "waypoints": [
+    [
+     151.20836,
+     -33.67396
+    ],
+    [
+     151.20854,
+     -33.67318
+    ],
+    [
+     151.21197,
+     -33.65742
+    ]
+   ],
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Turn back at the creek",
+     "habitat": "wet-forest-gully",
+     "text": "The creek below is tidal and muddy: turn back here."
+    }
+   ]
+  },
+  {
+   "id": "ridge",
+   "label": "Ridge section",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The upper Smiths Creek Trail along the ridge, back the same way.",
+   "waypoints": [
+    [
+     151.20836,
+     -33.67396
+    ],
+    [
+     151.20854,
+     -33.67318
+    ],
+    [
+     151.21197,
+     -33.65742
+    ]
+   ],
+   "cutAtM": 1500
+  }
+ ]
+}

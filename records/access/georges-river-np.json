@@ -1,0 +1,30 @@
+{
+  "id": "georges-river-np",
+  "name": "Georges River National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Georges River National Park",
+  "closure": "whole-park",
+  "hours": {
+    "daylightSaving": {
+      "open": "06:00",
+      "close": "19:30"
+    },
+    "standard": {
+      "open": "06:00",
+      "close": "18:30"
+    }
+  },
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "No evening parking inside the park."
+  },
+  "notes": "NPWS: open 6am to 7:30pm in daylight saving, 6am to 6:30pm otherwise. Public through-roads only for night cruising.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
+      "title": "NPWS: Georges River NP visitor info (6am to 7:30pm daylight saving, 6:30pm otherwise)",
+      "checked": "2026-12-22"
+    }
+  ]
+}

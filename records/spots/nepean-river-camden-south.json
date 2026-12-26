@@ -1,0 +1,211 @@
+{
+  "id": "nepean-river-camden-south",
+  "name": "Nepean River Path, Camden South",
+  "subareaId": "nepean-river-camden",
+  "location": {
+    "lat": -34.072,
+    "lng": 150.7,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Ulmarra Avenue, Camden South",
+    "lat": -34.07779,
+    "lng": 150.70055,
+    "note": "Small car park at the end of the street, or park on the street. Keep quiet near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "camden-council-riverside",
+  "route": {
+    "kind": "walking-track",
+    "name": "Nepean River Cycleway",
+    "source": {
+      "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+      "title": "Camden Council: Nepean River Cycleway, 4 km, past the wetlands reserve and Kings Bush reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Camden Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+      "title": "Camden Council: Nepean River Cycleway, 4 km, past the wetlands reserve and Kings Bush reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.072&lng=150.7&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 67,
+    "last90Days": 7,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "River bank and wetland",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-short-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "River flat forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.0,
+    "ascentM": 20,
+    "surface": "Flat shared path"
+  },
+  "howTo": [
+    "Follow the shared path north from the end of Ulmarra Avenue.",
+    "Stop at the wetland and wherever the path nears the river, turn your light off and listen for frogs.",
+    "Scan the path edges and tree trunks between stops.",
+    "Turn around where the map line ends and come back the same way."
+  ],
+  "hazards": [
+    "Urban edge: expect other people and bikes",
+    "The river flats flood: stay away when the river is up"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+        "title": "Camden Council: Nepean River Cycleway, 4 km, past the wetlands reserve and Kings Bush reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.072&lng=150.7&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

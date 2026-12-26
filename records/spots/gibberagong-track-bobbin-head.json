@@ -1,0 +1,215 @@
+{
+  "id": "gibberagong-track-bobbin-head",
+  "name": "Gibberagong Track, Cockle Creek from Bobbin Head",
+  "subareaId": "bobbin-head-cowan-creek",
+  "location": {
+    "lat": -33.6592,
+    "lng": 151.1596,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bobbin Head, car park beside Cockle Creek at the Gibberagong track end",
+    "lat": -33.6627,
+    "lng": 151.158,
+    "note": "Use the car parks south of the bridge, on the track side, so you do not cross Ku-ring-gai Chase Rd. NPWS gives no gate time for Bobbin Head, unlike the Sphinx (7pm) and West Head gates. Check signs on arrival and never leave the car anywhere gated. $12 vehicle entry via Park'nPay."
+  },
+  "walkInKm": 0.3,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Gibberagong walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gibberagong-walking-track",
+      "title": "NPWS: Gibberagong walking track (8.3 km return, Grade 3, mangrove boardwalk, creek crossings)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6592&lng=151.1596&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1.2 km of Bobbin Head",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1.2,
+    "allTime": 540,
+    "last90Days": 40,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Mangrove boardwalk and tidal Cockle Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ],
+      "tidal": true
+    },
+    {
+      "name": "Cockle Creek above the tide and its side soaks",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone slopes and forest above the creek",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4,
+    "ascentM": null,
+    "surface": "Boardwalk, then bush track with several creek crossings (full track 8.3 km return; about 2 km each way suits a night walk)"
+  },
+  "howTo": [
+    "Park at Bobbin Head and follow the signs onto the Gibberagong track and the mangrove boardwalk.",
+    "On the boardwalk, stop and listen: Eastern Dwarf Tree Frogs are the most recorded frog here.",
+    "Past the boardwalk, scan sandstone outcrops beside the track for Broad-tailed Geckos and watch the track for snakes on warm nights.",
+    "Turn back at the first creek crossing that looks high or after about 2 km."
+  ],
+  "hazards": [
+    "Several creek crossings rise after rain",
+    "Tidal mangrove boardwalk can be slippery",
+    "Vehicle entry fee applies; Sphinx car park gate locks at 7pm, so do not use it for this walk"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gibberagong-walking-track",
+        "title": "NPWS: Gibberagong walking track (8.3 km return, Grade 3, mangrove boardwalk, creek crossings)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gibberagong-walking-track/visitor-info",
+        "title": "NPWS: Gibberagong visitor info (parking at Bobbin Head, $12 vehicle fee, no Bobbin Head gate time listed)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_POI/MapServer/0/query?where=poiname%3D%27BOBBIN+HEAD+PICNIC+AREA%27&outFields=*&outSR=4326&f=json",
+        "title": "NSW Spatial Services POI: Bobbin Head Picnic Area position",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NSW NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

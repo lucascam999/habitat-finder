@@ -1,0 +1,182 @@
+{
+  "id": "gibson-track-austinmer",
+  "name": "Gibson Track, Austinmer",
+  "subareaId": "austinmer-escarpment",
+  "location": {
+    "lat": -34.3035,
+    "lng": 150.921,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Foothills Road, Austinmer",
+    "lat": -34.30262,
+    "lng": 150.9267,
+    "note": "Street parking beside the trackhead shared with the Sublime Point track. A small car park is 100 m along the road. Fills on weekends."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "illawarra-escarpment-sca",
+  "route": {
+    "kind": "walking-track",
+    "name": "Gibson Track",
+    "source": {
+      "url": "https://theillawarraflame.com.au/explore-austinmers-gibson-track",
+      "title": "The Illawarra Flame: Gibson Track, 2.5 to 4 km from Foothills Road",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://theillawarraflame.com.au/explore-austinmers-gibson-track",
+      "title": "The Illawarra Flame: Gibson Track, 2.5 to 4 km from Foothills Road",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.3035&lng=150.921&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 147,
+    "last90Days": 8,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Escarpment rainforest and creeks",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 2.4,
+    "ascentM": 83,
+    "surface": "Bush track with sandstone steps, mostly flat after the start"
+  },
+  "howTo": [
+    "Take the Gibson Track at the first junction, not the Sublime Point track, which climbs the cliffs.",
+    "Go slowly and scan leaf litter, logs, mossy rock and tree trunks.",
+    "Stop at each creek, turn your light off and listen.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Steep steps at the start, slippery when wet",
+    "Leeches and ticks",
+    "NPWS suggests daylight for the longer cliff walk nearby: stay on the Gibson Track",
+    "Mountain bikes cross near the far end"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://theillawarraflame.com.au/explore-austinmers-gibson-track",
+        "title": "The Illawarra Flame: Gibson Track, 2.5 to 4 km from Foothills Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/forest-walk-to-sublime-point-track/visitor-info",
+        "title": "NPWS: Forest walk to Sublime Point visitor info, park always open, Foothills Road parking",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.3035&lng=150.921&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

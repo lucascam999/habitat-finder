@@ -1,0 +1,131 @@
+{
+  "id": "batsh-camp-night-cruise",
+  "name": "Colong Stock Route night cruise, Batsh Camp",
+  "subareaId": "mount-werong-colong",
+  "location": {
+    "lat": -34.147,
+    "lng": 150.082,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Batsh campground",
+    "lat": -34.1441,
+    "lng": 150.0922,
+    "note": "Bush campground on Batsh Camp Access Road, off the Colong Stock Route."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Colong Stock Route",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.147&lng=150.082&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall wet forest and gully heads",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 17.6,
+    "ascentM": 279,
+    "surface": "Unsealed road, AWD or 4WD recommended"
+  },
+  "howTo": [
+    "Drive slowly out to the stock route, turn left and follow it south, then come back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Go on a warm night after rain, when frogs cross between the gully heads.",
+    "Stop only where you can pull fully off, turn the engine off and listen.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Very remote, no phone signal in most places: tell someone your plan and carry a spare tyre",
+    "Dirt road, slippery when wet: NPWS recommends AWD or 4WD",
+    "High country: nights are much colder than Sydney, so pick a warm one",
+    "Wombats, kangaroos and fallen trees on the road"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+        "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+        "title": "NPWS: Southern Blue Mountains area visitor info, names Batsh campground off the stock route, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.147&lng=150.082&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS publishes it as a touring route, lists the area as always open and names no gate on it. No gate is mapped on it.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+      "title": "NPWS: 4WD Oberon Colong historic stock route visitor info",
+      "checked": "2026-12-26"
+    }
+  }
+}

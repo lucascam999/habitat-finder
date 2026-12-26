@@ -1,0 +1,207 @@
+{
+  "id": "blackbutt-forest-shellharbour",
+  "name": "Blackbutt Forest Reserve, Shellharbour",
+  "subareaId": "shellharbour-blackbutt",
+  "location": {
+    "lat": -34.569,
+    "lng": 150.85,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mimosa Way, Shellharbour",
+    "lat": -34.5664,
+    "lng": 150.84675,
+    "note": "Street parking on Mimosa Way or Clematis Crescent. The reserve car park off Wattle Road is behind a gate, so do not leave the car there at night. Keep quiet near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "shellharbour-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Blackbutt West Firetrail",
+    "source": {
+      "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+      "title": "Visit Shellharbour: Blackbutt Forest Reserve, 250 acres, last large coastal plain forest in the Illawarra",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Shellharbour City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+      "title": "Visit Shellharbour: Blackbutt Forest Reserve, 250 acres, last large coastal plain forest in the Illawarra",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.569&lng=150.85&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 43,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall coastal forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Damp gully forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek and dam edges",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-short-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 46,
+    "surface": "Foot track and fire trail"
+  },
+  "howTo": [
+    "Take the footpath from Mimosa Way, turn left on the shared path, then right on the foot track into the forest. Turn left when you reach the fire trail.",
+    "Scan trunks and low branches: tree frogs and pythons use them.",
+    "Stop at the damp dips, turn your light off and listen.",
+    "Turn around where the map line ends and come back the same way."
+  ],
+  "hazards": [
+    "Many side trails: keep to the map line",
+    "Suburbs all around: expect other people and dogs"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+        "title": "Visit Shellharbour: Blackbutt Forest Reserve, 250 acres, last large coastal plain forest in the Illawarra",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.theillawarraflame.com.au/science--nature/urban-jungle-blackbutt-forest-reserve-shellharbour",
+        "title": "The Illawarra Flame: a walk in Blackbutt Forest Reserve, many trails, Marsh Snake seen",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.569&lng=150.85&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

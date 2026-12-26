@@ -1,0 +1,176 @@
+{
+  "id": "gundah-ridge-track-mt-kuring-gai",
+  "name": "Gundah Ridge track (Berowra Valley NP, Mt Kuring-gai)",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.627,
+    "lng": 151.125,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Beaumont Rd, Mt Kuring-gai (street)",
+    "lat": -33.634,
+    "lng": 151.1268,
+    "note": "Street parking at the road end in the industrial estate. Never block gates or business driveways."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "berowra-valley-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Gundah Ridge track",
+    "source": {
+      "url": "https://hikingtheworld.blog/2021/04/03/gundah-ridge-track/",
+      "title": "Hiking the World: Gundah Ridge track (start at the fire trail at the end of Beaumont Rd; 2.4 km out and back, 45 m ascent; fire trail along the ridge then a bush track down through boulders to a rock platform)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Berowra Valley National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=151.125&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 54,
+    "last90Days": 7,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge woodland and boulders",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Gully below the ridge",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.8,
+    "ascentM": 45,
+    "surface": "Fire trail along the ridge, then a bush track down through large boulders (Hiking the World: 2.4 km return, 45 m ascent)"
+  },
+  "howTo": [
+    "Park at the end of Beaumont Rd and walk the fire trail out along Gundah Ridge, then the bush track to the rock platform at the end, back the same way.",
+    "Torch boulders and rock edges slowly from the track for Broad-tailed Geckos and snakes. Look, never touch or lift. Stay back from the platform edge.",
+    "Trail bikes from the nearby club can be noisy at times (Hiking the World)."
+  ],
+  "hazards": [
+    "Rock platform at the end of the ridge: keep back from the edge",
+    "Track squeezes between large boulders",
+    "Industrial estate at the start: park legally"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://hikingtheworld.blog/2021/04/03/gundah-ridge-track/",
+        "title": "Hiking the World: Gundah Ridge track (start at the fire trail at the end of Beaumont Rd; 2.4 km out and back, 45 m ascent; fire trail along the ridge then a bush track down through boulders to a rock platform)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.hornsby.nsw.gov.au/Community/Events/Bushwalk-events-folder/Gundah-Ridge-Bushwalk-Mount-Kuring-gai",
+        "title": "Hornsby Council: Gundah Ridge bushwalk, Mount Kuring-gai (council-led walk on this track)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/visitor-info",
+        "title": "NPWS: Berowra Valley National Park is always open",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Berowra Valley National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.627&lng=151.125&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

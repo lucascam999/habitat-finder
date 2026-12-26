@@ -1,0 +1,142 @@
+{
+  "id": "marramarra-smugglers-ridge",
+  "name": "Marramarra Ridge to Smugglers Ridge (Fiddletown)",
+  "subareaId": "marramarra-fiddletown",
+  "location": {
+    "lat": -33.56,
+    "lng": 151.07,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Smugglers Ridge turn-off on Marramarra Ridge Trail (NPWS trackhead parking)",
+    "lat": -33.5604,
+    "lng": 151.069,
+    "note": "NPWS names parking here: drive in from the end of Bloodwood Rd, Fiddletown, about 1 km along Marramarra Ridge Trail. That first kilometre crosses a large lot outside the park (NSW cadastre), so stay on the trail and never walk off it there. Unsealed: check conditions after rain."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "marramarra-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Marramarra Ridge Trail and Smugglers Ridge",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/Marramarra-Ridge-to-Smugglers-Ridge-walking-track/visitor-info",
+      "title": "NPWS: Marramarra Ridge to Smugglers Ridge walking track (from Fiddletown via Bloodwood Rd to the Marramarra Ridge trail; 13 km loop, grade 4, formed track; remote, limited signage and mobile reception; park always open)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Marramarra Ridge Trail and Smugglers Ridge are in Marramarra National Park; the end of Bloodwood Rd is just outside it",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.56&lng=151.072&radius=2.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2500 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2.5,
+    "allTime": 14,
+    "last90Days": 1,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge heath and woodland",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Ridge-top soaks and drainage lines",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4,
+    "ascentM": null,
+    "surface": "Fire trail and formed track along sandstone ridges (NPWS: grade 4, remote)"
+  },
+  "howTo": [
+    "Drive in from the end of Bloodwood Rd, Fiddletown, along Marramarra Ridge Trail to the Smugglers Ridge turn-off and park at the NPWS trackhead parking.",
+    "Follow Smugglers Ridge for a kilometre or so and turn back. Herpers name the Smugglers and Marra Marra fire trails as good ground, best in long-unburnt patches.",
+    "Walk slowly by headlamp and stop to listen at any soak. Threatened frogs are listen only, at area level. Look, never touch or lift.",
+    "Very few records here because very few people search: treat it as exploring good habitat, not a sure thing."
+  ],
+  "hazards": [
+    "Remote, limited mobile reception: tell someone your plans (NPWS)",
+    "Limited signage: carry a map or GPS track",
+    "Park may close in poor weather or high fire danger (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/Marramarra-Ridge-to-Smugglers-Ridge-walking-track/visitor-info",
+        "title": "NPWS: Marramarra Ridge to Smugglers Ridge walking track (from Fiddletown via Bloodwood Rd to the Marramarra Ridge trail; 13 km loop, grade 4, formed track; remote, limited signage and mobile reception; park always open)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: Bloodwood Rd (public road) ends at Marramarra Ridge Trail, about 1 km south of the Smugglers Ridge turn-off",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Marramarra Ridge Trail and Smugglers Ridge are in Marramarra National Park; the end of Bloodwood Rd is just outside it",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://aussiepythons.com/threads/herping-in-sydney.220701",
+        "title": "Aussie Pythons forum: Herping in Sydney (Marra Marra Creek via the Duckponds, Smugglers and Marra Marra fire trails; long-unburnt areas best)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.56&lng=151.072&radius=2.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2500 m",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+        "title": "NSW cadastre: the first 1 km of Marramarra Ridge Trail from Bloodwood Rd crosses Lot 4 DP1261301, outside the NPWS estate",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

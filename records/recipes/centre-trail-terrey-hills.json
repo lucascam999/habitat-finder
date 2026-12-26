@@ -1,0 +1,49 @@
+{
+ "spotId": "centre-trail-terrey-hills",
+ "options": [
+  {
+   "id": "ridge",
+   "label": "Ridge, first 2 km",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Centre Trail from Liberator General San Martin Drive along the sandstone ridge, back the same way.",
+   "waypoints": [
+    [
+     151.2306,
+     -33.66561
+    ],
+    [
+     151.25585,
+     -33.65249
+    ]
+   ],
+   "cutAtM": 2000,
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Turn back",
+     "habitat": "heath-rock",
+     "text": "Turn back here and walk the ridge again slowly on the way out."
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "label": "Whole trail",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Most of the Centre Trail and back, turning around about 100 m before it meets Liberator General San Martin Dr.",
+   "waypoints": [
+    [
+     151.2306,
+     -33.66561
+    ],
+    [
+     151.25585,
+     -33.65249
+    ]
+   ],
+   "cutAtM": 3150
+  }
+ ]
+}

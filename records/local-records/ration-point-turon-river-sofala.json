@@ -1,0 +1,54 @@
+{
+  "id": "ration-point-turon-river-sofala",
+  "asOf": "2026-12-26",
+  "radiusKm": 3,
+  "herpTotal": 15,
+  "species": [
+    {
+      "id": "booroolong-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-stony-creek-frog",
+      "allTime": 6,
+      "last90": 3
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "pond-slider",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "saw-shelled-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "spotted-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.0928&lng=149.717&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

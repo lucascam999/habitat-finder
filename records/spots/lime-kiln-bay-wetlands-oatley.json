@@ -1,0 +1,243 @@
+{
+  "id": "lime-kiln-bay-wetlands-oatley",
+  "name": "Lime Kiln Bay wetlands, Oatley",
+  "subareaId": "lime-kiln-bay",
+  "location": {
+    "lat": -33.9757,
+    "lng": 151.063,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Pamela Avenue at Jinna Road, Peakhurst Heights",
+    "lat": -33.97645,
+    "lng": 151.0578,
+    "note": "Street parking near the end of Pamela Avenue. Keep quiet near the houses."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "georges-river-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Lime Kiln Bay Circuit Walk",
+    "source": {
+      "url": "https://www.oatleyflorafauna.org.au/index.php/lime-kiln-bay/",
+      "title": "Oatley Flora and Fauna Conservation Society: Lime Kiln Bay walk, wetlands, mangroves and wooded slopes",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Georges River Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.oatleyflorafauna.org.au/index.php/lime-kiln-bay/",
+      "title": "Oatley Flora and Fauna Conservation Society: Lime Kiln Bay walk, wetlands, mangroves and wooded slopes",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.9757&lng=151.063&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 286,
+    "last90Days": 20,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Wetlands and mangrove edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-short-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone slopes",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.3,
+    "ascentM": 28,
+    "surface": "Formed track and boardwalk with some rocky steps"
+  },
+  "howTo": [
+    "Go down through the small reserve at the end of Pamela Avenue and take the track along the north side.",
+    "Stop beside each pond with your light off and listen, then scan reeds and edges.",
+    "Check sandstone faces and tree trunks for geckos.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Rocky steps are slippery after rain",
+    "Mosquitoes near the wetland",
+    "Houses and a golf course back onto the track: keep quiet and stay on it"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.oatleyflorafauna.org.au/index.php/lime-kiln-bay/",
+        "title": "Oatley Flora and Fauna Conservation Society: Lime Kiln Bay walk, wetlands, mangroves and wooded slopes",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.weekendnotes.com/lime-kiln-wetlands-circuit-walk/",
+        "title": "WeekendNotes: Lime Kiln Bay circuit walk, start at Jinna Road and Pamela Avenue",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.9757&lng=151.063&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

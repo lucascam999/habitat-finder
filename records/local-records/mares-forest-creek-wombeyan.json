@@ -1,0 +1,44 @@
+{
+  "id": "mares-forest-creek-wombeyan",
+  "asOf": "2026-12-26",
+  "radiusKm": 2,
+  "herpTotal": 21,
+  "species": [
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 6,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.309&lng=149.967&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

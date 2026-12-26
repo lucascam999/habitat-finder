@@ -1,0 +1,203 @@
+{
+  "id": "cottage-point-rd-night-cruise",
+  "name": "Cottage Point Road night cruise (Ku-ring-gai Chase)",
+  "subareaId": "cottage-point-cowan",
+  "location": {
+    "lat": -33.628,
+    "lng": 151.212,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cottage Point village (street parking at the road end)",
+    "lat": -33.6168,
+    "lng": 151.2058,
+    "note": "Public street parking in the village at the end of the road. Turn around here."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kcnp",
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS names only the West Head and Sphinx gates as locking. Cottage Point Rd is the only road to Cottage Point village, so it stays open.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+      "title": "NPWS: Ku-ring-gai Chase NP visitor info (gates)",
+      "checked": "2026-12-22"
+    }
+  },
+  "route": {
+    "kind": "public-road",
+    "name": "Cottage Point Rd, Ku-ring-gai Chase NP",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: Cottage Point Road, a local public road through the park",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park (road runs through the park)",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.628&lng=151.212&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1.5,
+    "allTime": 49,
+    "last90Days": 2,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and heath both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully heads beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 8,
+    "ascentM": null,
+    "surface": "Narrow sealed local road with bends, about 4 km each way (NSW road data, estimate)"
+  },
+  "howTo": [
+    "Drive Cottage Point Rd from Ku-ring-gai Chase Rd down to Cottage Point and back, slowly, without holding up residents' traffic. Use fitted driving lamps only; no hand-held spotlight while moving.",
+    "Do not stop on the way: the aerial photos show no safe pull-off. Turn around in the village, where the car parks are private, so use street parking only if signs allow. This one is for watching from the car. For anywhere you can get out, use the Bobbin Head roads or McCarrs Creek Rd cruise. Low record counts here reflect few observers: the ridge habitat matches the West Head Rd stretch."
+  ],
+  "hazards": [
+    "No car park or pull-off is mapped anywhere along this road: do not stop between the top and the village",
+    "Narrow road with tight bends and little verge: stop only where you can pull fully off",
+    "Wildlife and cyclists on the road at dusk"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: Cottage Point Road, a local public road through the park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; only the West Head and Sphinx gates close",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park (road runs through the park)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.628&lng=151.212&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

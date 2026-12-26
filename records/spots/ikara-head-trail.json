@@ -1,0 +1,140 @@
+{
+  "id": "ikara-head-trail",
+  "name": "Ikara Head Trail, Mount Victoria",
+  "subareaId": "mount-victoria-victoria-falls",
+  "location": {
+    "lat": -33.559,
+    "lng": 150.285,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Trail start about 3.6 km along Victoria Falls Road",
+    "lat": -33.56787,
+    "lng": 150.28142,
+    "note": "Room for only a car or two. If it is full, park further along the road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Ikara Head Trail",
+    "source": {
+      "url": "https://sydneyuncovered.com/ikara-head-trail/",
+      "title": "Sydney Uncovered: Ikara Head trail, 5.6 km return from Victoria Falls Road, unfenced at the end",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Blue Mountains National Park",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.559&lng=150.285&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 98,
+    "last90Days": 9,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge forest and heath",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.2,
+    "ascentM": 48,
+    "surface": "Easy old fire trail, overgrown in parts"
+  },
+  "howTo": [
+    "Follow the old fire trail along the ridge.",
+    "Check the trail surface for snakes and scan rock outcrops as the forest opens up.",
+    "Turn around at the end of the map line. The last part to Ikara Head is a cliff edge, so leave it for daylight.",
+    "The route sits at about 950 to 1000 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "Overgrown in places: wear long pants and gaiters, and watch where you step",
+    "Ikara Head beyond is unfenced: this route stops before it",
+    "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://sydneyuncovered.com/ikara-head-trail/",
+        "title": "Sydney Uncovered: Ikara Head trail, 5.6 km return from Victoria Falls Road, unfenced at the end",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+        "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Blue Mountains National Park",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.559&lng=150.285&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  }
+}

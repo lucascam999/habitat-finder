@@ -2,7 +2,7 @@
 
 Finds possible walks and road cruises around any point in NSW from public maps,
 with no AI. Every result is **unchecked**: the maps say it can be done, nobody
-has looked. Results are written to a file, never into `data/spots.json`.
+has looked. Results are written to a file, never into `records/`.
 
 ```
 python3 -I scripts/habitat/region.py tiles -31.28 149.0 17 > tiles.txt

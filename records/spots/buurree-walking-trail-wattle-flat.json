@@ -1,0 +1,163 @@
+{
+  "id": "buurree-walking-trail-wattle-flat",
+  "name": "Buurree Walking Trail, Wattle Flat",
+  "subareaId": "wattle-flat-sofala",
+  "location": {
+    "lat": -33.132,
+    "lng": 149.684,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Wattle Flat Heritage Lands car park, Thompson Street",
+    "lat": -33.1389,
+    "lng": 149.68547,
+    "note": "Small car park at the information board. A house sits across the road: arrive quietly and keep lights low."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "wattle-flat-heritage-lands",
+  "route": {
+    "kind": "walking-track",
+    "name": "Buurree Walking Trail",
+    "source": {
+      "url": "https://www.bathurstregion.com.au/wattle-flat-heritage-lands-bushwalk/",
+      "title": "Bathurst Region: Buurree Walking Trail, 3.7 km marked loop, grade 2, Wattle Flat Heritage Lands North",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Crown reserve, Wattle Flat Heritage Lands",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Transport Theme: mapped road and track",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.132&lng=149.684&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 5,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Box gum woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.1,
+    "ascentM": 30,
+    "surface": "Marked bush track"
+  },
+  "howTo": [
+    "Start at the information board and follow the yellow triangles north, away from the houses.",
+    "Search trunks, stumps and leaf litter by headlamp. Look only: never lift or flip logs.",
+    "Listen at the small dam after rain.",
+    "Turn back where this map line ends rather than finishing the loop, which runs beside farms.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Old gold diggings: stay on the track",
+    "Eastern Brown Snakes live here: wear boots and long pants",
+    "Kangaroos on the roads in",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.bathurstregion.com.au/wattle-flat-heritage-lands-bushwalk/",
+        "title": "Bathurst Region: Buurree Walking Trail, 3.7 km marked loop, grade 2, Wattle Flat Heritage Lands North",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Transport Theme: mapped road and track",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.132&lng=149.684&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
