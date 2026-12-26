@@ -48,6 +48,11 @@ const FAMILY_NAME = {
   Pygopodidae: 'Legless lizards', Bufonidae: 'Toads', Typhlopidae: 'Blind snakes', Dermochelyidae: 'Leatherback turtle',
   Emydidae: 'Pond turtles'
 };
+/** The main measure only, for the small tile: the whole sentence is under Identification. */
+export const shortSize = (text) => {
+  const first = text?.split(/ \(|; |\. |, (?=[a-z])/)[0].replace(/^(Usually )?[Aa]bout /, '$1').replace(/\.$/, '');
+  return first && /\d/.test(first) && first.length <= 60 ? first.replace(' snout to vent', '').replace(' snout-vent', '') : null;
+};
 const SORTS = [['az', 'A to Z'], ['season', 'Peaking this month'], ['rare', 'Rarest first'], ['common', 'Most recorded'], ['family', 'Family and genus']];
 const genus = (sp) => sp.scientificName.split(' ')[0];
 
@@ -673,7 +678,7 @@ export function renderIntel(root, data, ctx = {}) {
     const noPhotos = sp.noOpenPhotos ? el('p', { class: 'meta' }, 'No photo yet: nobody has shared one with a licence that lets us show it.') : null;
     const facts = el('div', { class: 'in-facts' });
     const fact = (value, label) => value && facts.append(el('div', {}, el('b', {}, value), el('span', {}, label)));
-    fact(p.identification?.size?.replace(/^About /, ''), 'size');
+    fact(shortSize(p.identification?.size), /^[^(;.]*snout/.test(p.identification?.size || '') ? 'body length' : 'size');
     fact({ nocturnal: 'Night', crepuscular: 'Dusk', diurnal: 'Day' }[sp.activity], sp.activity === 'diurnal' ? 'by day only' : 'active');
     fact(p.triggers?.rain ? 'Rain' : null, p.triggers?.rain);
     fact(TAXON[sp.taxon], sp.group === 'dusk' ? 'day group' : `${sp.group} group`);
@@ -722,7 +727,7 @@ export function renderIntel(root, data, ctx = {}) {
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
       ...fromWalks(sp, p),
       section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
-      section('Identification', para(p.identification?.features)),
+      section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`)),
       pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
       section('Call', para(p.call)),
       section('Diet', para(p.diet)),

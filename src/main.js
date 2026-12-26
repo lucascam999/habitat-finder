@@ -657,7 +657,7 @@ function drawTonight() {
   t.body.replaceChildren(
     el('h3', { class: 'q-section' }, savedIds ? 'Saved spots' : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
     ...(rough ? [rough] : []),
-    spots.length ? list : emptyCard(savedIds ? 'No saved spots yet. Tap the \u2606 on any spot page to save it.' : 'No verified spots match the map filters.'),
+    spots.length ? list : emptyCard(savedIds ? 'No saved spots yet. Tap the \u2606 on any spot page to save it.' : 'No spots match the map filters.'),
     ...(vetoLine ? [vetoLine] : []),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
@@ -880,7 +880,7 @@ async function drawPlanner() {
       `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, r.go.word), ratingWhy(r) ? `, ${ratingWhy(r)}` : '')))] : []),
     ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : both ? 'this day or night' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
     el('div', { class: 'label' }, both ? 'Best spots, day or night' : `Best spots, ${hoursOf(shown[0])}`),
-    shown.length ? list : el('div', { class: 'meta' }, 'No chance at these spots then.'));
+    shown.length ? list : el('div', { class: 'meta' }, wxOn(planDay) ? 'No chance at these spots then.' : 'No forecast right now, so these spots can\u2019t be scored. Try again soon.'));
   if (!day.best) list.classList.add('if-calm');
 
   // The spot at the top of the list below, as on Today.
@@ -898,7 +898,7 @@ async function drawPlanner() {
     const v = spotView(r.spot.openHoursOnly ? onlyParts(r.score, 'day') : r.score, species, { part: d.best.part ?? (byDay ? 'day' : 'night') });
     const lab = dayLabel(d.date, scorer.date);
     const top = v.allSpecies.filter((x) => x.chance >= 0.05).slice(0, 3);
-    outs.append(el('div', { class: `plan-out${planMetric === 'snakes' || (r.score.groups.snakes?.today ?? 0) >= 0.15 ? ' s' : ''}`, 'data-spot-id': r.spot.id },
+    outs.append(el('div', { class: 'plan-out', 'data-spot-id': r.spot.id },
       el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
       el('div', { class: 'meta' }, `${weatherLine((d.best.part === 'day' || byDay ? scorer.dayWeatherByDate : scorer.weatherByDate).get(d.date))}. ${v.headline}: ${v.finds}.`),
@@ -909,7 +909,7 @@ async function drawPlanner() {
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
   root.replaceChildren(...head, goLegend(), chips, fold, strip, ...(fit ? [fit] : []), dayCard,
     el('div', { class: 'label' }, `Best this week: ${metricName}`),
-    outs.childElementCount ? outs : el('div', { class: 'meta' }, 'Nothing good in the forecast for this.'));
+    outs.childElementCount ? outs : el('div', { class: 'meta' }, days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
 }
 
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
@@ -1152,7 +1152,7 @@ function cruiseLoopCard(data) {
     const any = cruiseRoads(inRange, (s) => spotRoutes.get(s.id), (s) => accessById.get(s.accessId), () => 1, (t) => targetFits(t, 'night'));
     if (!any.length) return null;
     return el('section', { class: 'tonight-cruise' }, el('h3', { class: 'q-section' }, 'Road cruising'),
-      el('div', { class: 'meta' }, missing.length ? "Working out tonight's chances on the cruise roads..." : `No cruise road has a real chance tonight (${any.length} in range). Check Plan for a better night.`));
+      el('div', { class: 'meta' }, missing.length ? "Working out tonight's chances on the cruise roads..." : any.every((r) => scorer?.unscored.has(r.spot?.id ?? r.id)) ? 'No forecast right now, so the roads can\u2019t be scored. Try again soon.' : `No cruise road has a real chance tonight (${any.length} in range). Check Plan for a better night.`));
   }
   // A couple of the best roads on their own, each with its score (Lucas, 20 Dec).
   // Roads already in the list above are not said twice.
@@ -1175,8 +1175,8 @@ function pressOne(group, btn) {
 }
 
 const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
-/** How you get around a spot: the length of the walk in, or a drive. */
-const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.walkInKm} km walk in` : 'road cruise');
+/** How you get around a spot: the length of the whole walk, or a drive. */
+const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.difficulty.distanceKm} km walk` : 'road cruise');
 const TIME_TEXT = { day: 'day', night: 'night', late: 'late night', all: 'day and night' };
 const GROUP_TEXT = { all: '', ...Object.fromEntries(FILTER_KINDS.map((k) => [k.id, `${k.label.toLowerCase()}, `])) };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
@@ -1259,7 +1259,7 @@ function startPanel(data) {
     timer = setTimeout(async () => {
       try {
         const typed = input.value;
-        const found = await searchPlaces(typed);
+        const found = await placesNamed(typed);
         if (typed === input.value) results.replaceChildren(...mine, ...found.map(row));
       } catch (err) {
         results.replaceChildren(...mine, el('li', { class: 'muted' }, 'Place search is not reachable right now.'));
@@ -1268,6 +1268,9 @@ function startPanel(data) {
     }, 350);
   });
 }
+
+/** Place search, closest to our spots first. */
+const placesNamed = (name) => searchPlaces(name, { spots: appData?.spots });
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
@@ -1619,7 +1622,7 @@ function spotCard(p) {
     el('span', { class: 'rk' }, String(p.rank)),
     el('span', { class: 'body' },
       el('b', {}, ...[savedMark(s.id)].filter(Boolean), s.name),
-      el('small', {}, `${p.km} km away \u00b7 ${matchesMode(s, 'walk') ? `walk in ${s.walkInKm} km` : 'road cruise'} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
+      el('small', {}, `${p.km} km away \u00b7 ${wayIn(s)} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(unsafe ? [el('small', { class: 'unsafe', 'data-unsafe': '' }, unsafe.text)] : []),
       ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? wholePct(focus.chance) : site.ten * 10}%` }))] : [])),
     el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number));
@@ -1637,16 +1640,16 @@ function showZone(info, data) {
   if (!info) {
     const f = currentFilter;
     const head = el('div', { class: 'cards-head' }, targetHead(f),
-      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} verified spots, ${rankingText}.`));
+      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} spots, ${rankingText}.`));
     if (!picked.length && rankingText.startsWith('working')) {
-      head.querySelector('.meta').textContent = `${data.spots.length} verified spots.`;
+      head.querySelector('.meta').textContent = `${data.spots.length} spots.`;
       box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-map-loading': '' }, `Working out ${whenWord(f)}'s chances for every spot...`));
       return;
     }
     if (!picked.length) {
       box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.newOnly
         ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots, or try a bigger radius.`
-        : `No verified spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : ''}. Try a bigger radius or another filter.`));
+        : `No spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : ''}. Try a bigger radius or another filter.`));
       return;
     }
     const rough = isRanked() ? roughBox(picked.map((p) => ({ spot: p.spot, score: scorer?.rows.get(p.spot.id)?.score }))) : null;
@@ -1860,7 +1863,7 @@ const RENDERERS = {
     window.addEventListener('hashchange', () => { if (location.hash === '#setup') { accountBox?.draw(); showTab('me'); } });
     meApi = renderMe(root, data, {
       homeCard: () => (homeBox ||= homeCard({
-        search: searchPlaces,
+        search: placesNamed,
         locate: () => (mapCtl ? mapCtl.locate() : Promise.reject(new Error('no map'))),
         here: () => currentFilter.origin,
         // A home just set is where you start now. Removing one leaves a picked place alone.
@@ -2075,7 +2078,7 @@ async function start() {
   mountHelp({ spotCount: data.spots.length, speciesCount: data.species.filter((s) => !s.escapee).length });
   if (askWelcome && dataDir() === 'data' && mapCtl) {
     showWelcome({
-      search: searchPlaces,
+      search: placesNamed,
       locate: () => mapCtl.locate(),
       here: () => currentFilter.origin,
       onPick: (place) => { mapCtl.setFilter({ origin: saveHome(place) }); homeBox?.draw(); mapNote('Home saved. Tap ? at the top for a quick guide.', 6000); }

@@ -100,7 +100,7 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await page.locator('[data-toggle="effort"] [data-value="hard"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '0');
-  await expect(page.locator('#map-info')).toContainText('No verified spots match');
+  await expect(page.locator('#map-info')).toContainText('No spots match');
   await page.locator('[data-toggle="effort"] [data-value="any"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('#map-info')).toContainText('road cruise, day and night, any difficulty');
