@@ -1,0 +1,164 @@
+{
+  "id": "pinnacle-road-night-cruise-coolah-tops",
+  "name": "The Pinnacle Road night cruise, Coolah Tops",
+  "subareaId": "coolah-tops",
+  "location": {
+    "lat": -31.724,
+    "lng": 150.013,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "The Pinnacle Road, south of The Barracks",
+    "lat": -31.73438,
+    "lng": 150.0157,
+    "note": "Small mapped parking bay by the trail gate. Keep the gate clear.",
+    "nightGate": {
+      "status": "none",
+      "why": "A gate is mapped on the way in, marked open to the public, and National Parks lists the park as always open."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "normalCar": "fine",
+      "dirtKm": 18,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grass-tree-walking-track/visitor-info",
+        "title": "NPWS: Grass Tree walking track visitor info",
+        "checked": "2026-12-26"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "coolah-tops-np",
+  "route": {
+    "kind": "public-road",
+    "name": "The Pinnacle Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pinnacle-lookout",
+      "title": "NPWS: Pinnacle lookout, reached by Pinnacle Road, Coolah Tops always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.724&lng=150.013&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 8,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall cool forest both sides of the road",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.3,
+    "ascentM": 101,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Watch the pale gravel for snakes and geckos on warm nights.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cold and windy, even in summer: only warm nights are worth it",
+    "Kangaroos and wombats on the road",
+    "Unsealed: slippery after rain"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pinnacle-lookout",
+        "title": "NPWS: Pinnacle lookout, reached by Pinnacle Road, Coolah Tops always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grass-tree-walking-track/visitor-info",
+        "title": "NPWS: Grass Tree walking track, car park at The Barracks, unsealed roads open in all weather",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.724&lng=150.013&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS lists the park as always open. OpenStreetMap maps no gate on this stretch.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pinnacle-lookout",
+      "title": "NPWS: Pinnacle lookout, reached by Pinnacle Road, Coolah Tops always open",
+      "checked": "2026-12-26"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "putta-bucca-wetlands-mudgee",
+  "name": "Putta Bucca Wetlands, Mudgee",
+  "subareaId": "mudgee-wetlands",
+  "location": {
+    "lat": -32.574,
+    "lng": 149.575,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Putta Bucca Wetlands car park",
+    "lat": -32.57628,
+    "lng": 149.57345,
+    "note": "Signed car park at the wetlands, off Putta Bucca Road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No published hours or gate details were found for this council car park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "putta-bucca-wetlands",
+  "route": {
+    "kind": "walking-track",
+    "name": "Wetland loop path",
+    "source": {
+      "url": "https://www.visitmudgeeregion.com.au/things-to-do/great-outdoors/putta-bucca-wetlands",
+      "title": "Mudgee Region Tourism: Putta Bucca Wetlands, parking area and 2 km walk",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Mid-Western Regional Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nsw.gov.au/departments-and-agencies/dpird/news-updates/new-era-for-putta-bucca-wetlands-takes-flight",
+      "title": "NSW Government: Mid-Western Regional Council funded to develop the Putta Bucca Wetlands, tracks and car park upgraded",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.574&lng=149.575&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 58,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Wetland edge and reeds",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-short-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.4,
+    "ascentM": 8,
+    "surface": "Gravel path"
+  },
+  "howTo": [
+    "Turn the torch off and listen by the reeds before you look.",
+    "Check the wet edge and the reeds for frogs, without leaving the path.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Deep water and soft mud at the edge",
+    "Mosquitoes on warm nights"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.visitmudgeeregion.com.au/things-to-do/great-outdoors/putta-bucca-wetlands",
+        "title": "Mudgee Region Tourism: Putta Bucca Wetlands, parking area and 2 km walk",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nsw.gov.au/departments-and-agencies/dpird/news-updates/new-era-for-putta-bucca-wetlands-takes-flight",
+        "title": "NSW Government: Mid-Western Regional Council funded to develop the Putta Bucca Wetlands, tracks and car park upgraded",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.574&lng=149.575&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

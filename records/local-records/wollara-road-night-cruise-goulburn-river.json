@@ -1,0 +1,29 @@
+{
+  "id": "wollara-road-night-cruise-goulburn-river",
+  "asOf": "2026-12-26",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 2
+    },
+    {
+      "id": "red-naped-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.243&lng=150.112&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
