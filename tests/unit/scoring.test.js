@@ -629,3 +629,56 @@ test('regions: filling the gap between Sydney and the mountains never merges the
   assert.equal(after.get('village'), 'blue-mountains');
   assert.equal(after.get('home'), 'sydney');
 });
+
+test('thin country: habitat elsewhere fills a spot only with species whose range reaches it (26 Dec)', async () => {
+  const { regionalPriors } = await import('../../src/scoring/habitat-prior.js');
+  // Made-up regions, spots, records and ranges.
+  const regions = [
+    { id: 'coast', reference: true, centre: { lat: -33.7, lng: 151.3 }, radiusKm: 40 },
+    { id: 'west', centre: { lat: -34.2, lng: 149.8 }, radiusKm: 35 }
+  ];
+  const gully = [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }];
+  const coast = [0, 1, 2, 3].map((i) => ({ id: `coast-${i}`, location: { lat: -33.7, lng: 151.2 + i * 0.05 }, zones: gully }));
+  const far = { id: 'far', location: { lat: -34.2, lng: 149.8 }, zones: gully };
+  const records = new Map(coast.map((s) => [s.id, { herpTotal: 150, local: { 'gully-frog': { allTime: 3 }, 'coast-frog': { allTime: 3 } } }]));
+  const species = [{ id: 'gully-frog', group: 'frogs' }, { id: 'coast-frog', group: 'frogs' }];
+  const ranges = [{ id: 'gully-frog', squares: [[-34.2, 149.8]] }, { id: 'coast-frog', squares: [[-33.8, 151.2]] }];
+  const without = regionalPriors([...coast, far], records, species, { regions });
+  assert.deepEqual(without(far).pool('wet-forest-gully'), [], 'no well-surveyed spots out west: nothing inferred');
+  const priorFor = regionalPriors([...coast, far], records, species, { regions, ranges });
+  assert.deepEqual(priorFor(far).pool('wet-forest-gully').map((x) => x.speciesId), ['gully-frog']);
+  assert.ok(priorFor(far).rate('wet-forest-gully', 'gully-frog') > 0.3);
+  assert.equal(priorFor(far).rate('wet-forest-gully', 'coast-frog'), null, 'out of its range');
+  assert.deepEqual(priorFor(coast[0]).pool('wet-forest-gully'), without(coast[0]).pool('wet-forest-gully'), 'well-surveyed regions unchanged');
+});
+
+test('ground and needs: a sandstone frog is never estimated on clay, and clay woodland is read from clay woodland (26 Dec)', async () => {
+  const { regionalPriors, needsMet, groundClass } = await import('../../src/scoring/habitat-prior.js');
+  // Made-up spots, records, geology and needs.
+  const regions = [{ id: 'basin', reference: true, centre: { lat: -33.7, lng: 151.0 }, radiusKm: 60 }];
+  const woods = [{ name: 'Woods', habitat: 'woodland-ridge', targets: [] }];
+  const at = (id, i) => ({ id, location: { lat: -33.7, lng: 150.8 + i * 0.03 }, zones: woods });
+  const rock = [0, 1, 2, 3].map((i) => at(`rock-${i}`, i));
+  const clay = [4, 5, 6].map((i) => at(`clay-${i}`, i));
+  const plain = at('plain', 7);
+  const ground = (sandstonePct, clayPct) => ({ sandstonePct, rockPct: 0, sandPct: 0, clayPct, units: [] });
+  const option = { freshM: 0, headwaters: { near: 0, nearClean: 0, wide: 0, wideClean: 0 } };
+  const checks = [...rock.map((s) => ({ id: s.id, options: [option], ground: ground(100, 0) })), ...[...clay, plain].map((s) => ({ id: s.id, options: [option], ground: ground(0, 100) }))];
+  const records = new Map([
+    ...rock.map((s) => [s.id, { herpTotal: 150, local: { 'rock-toadlet': { allTime: 2 }, 'any-frog': { allTime: 2 } } }]),
+    ...clay.map((s) => [s.id, { herpTotal: 150, local: { 'clay-frog': { allTime: 2 }, 'any-frog': { allTime: 2 } } }])
+  ]);
+  const species = ['rock-toadlet', 'clay-frog', 'any-frog'].map((id) => ({ id, group: 'frogs' }));
+  const needs = new Map([['rock-toadlet', { ground: 'sandstone', why: 'made up' }]]);
+  const priorFor = regionalPriors([...rock, ...clay, plain], records, species, { regions, checks, needs });
+  const pool = priorFor(plain).pool('woodland-ridge').map((x) => x.speciesId).sort();
+  assert.deepEqual(pool, ['any-frog', 'clay-frog'], 'clay woodland pool, and no sandstone frog');
+  assert.equal(priorFor(plain).rate('woodland-ridge', 'rock-toadlet'), null);
+  assert.ok(priorFor(plain).lacks('rock-toadlet'));
+  assert.ok(priorFor(rock[0]).rate('woodland-ridge', 'rock-toadlet') > 0.5);
+  assert.equal(groundClass(checks[0]), 'sandstone');
+  assert.equal(groundClass({ id: 'x' }), null);
+  assert.ok(needsMet({ ground: 'sandstone' }, { options: [option] }), 'no geology measured: unknown, never nothing here');
+  assert.ok(!needsMet({ stream: true }, { options: [option] }));
+  assert.ok(needsMet({ stream: true }, { options: [{ ...option, freshM: 40 }] }));
+});

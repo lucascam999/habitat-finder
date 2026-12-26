@@ -51,6 +51,19 @@
             }
           }
         },
+        "ground": {
+          "type": "object",
+          "description": "What the ground is within 100 m of every route option, from NSW Seamless Geology (scripts/spot-habitat/ground.py). Cover such as alluvium, clay and coastal sand wins over the bedrock under it. Shares of the mapped ground.",
+          "required": ["sandstonePct", "rockPct", "sandPct", "clayPct", "units"],
+          "additionalProperties": false,
+          "properties": {
+            "sandstonePct": { "$ref": "#/$defs/pct", "description": "Sydney Basin sandstone and conglomerate." },
+            "rockPct": { "$ref": "#/$defs/pct", "description": "Other hard rock: granite, volcanics, metasediments, limestone." },
+            "sandPct": { "$ref": "#/$defs/pct", "description": "Coastal and windblown sand." },
+            "clayPct": { "$ref": "#/$defs/pct", "description": "Shale, claystone, alluvium, clay and gravel." },
+            "units": { "type": "array", "items": { "type": "string" }, "description": "Mapped units with 5% or more of the ground, largest first." }
+          }
+        },
         "reviewed": {
           "type": "array",
           "items": {
