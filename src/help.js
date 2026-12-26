@@ -47,6 +47,7 @@ function sections({ spotCount, speciesCount }) {
       ['Usually found here', 'On each spot page: the animals people have recorded around that spot over the years, most often first. It does not change with the weather or the time of day.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
       ['Words and colours', 'Good, Fair and so on rate a day or a night. Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
+      ['Species names', 'Tap a species name on Today, Plan or a spot to open its page in Intel. Back takes you to where you were.'],
       ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after. It follows the bubbles above it.'],
       ['Lizards and Snakes', 'Every kind, day and night: Lizards is geckos after dark and skinks, dragons and monitors by day. Pick Day or Night to count only those. Turtles are under All.'],
       ['How close to ideal weather', 'The dashed lines cross at the forecast. The nearer a bubble, the better it suits that animal. The side of the chart changes with the animals: rain for frogs, sun for day reptiles, rain falling while you are out for night snakes, wind for geckos. On Plan, tap a day and the lines move to that day.'],

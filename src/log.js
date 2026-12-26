@@ -6,6 +6,7 @@
 // for calibration. Past walks can be added after the fact. Walks logged here
 // live on this phone (localStorage) next to the walks in data/walk-logs.json.
 
+import { speciesLink } from './species-link.js';
 import { taxonMap } from './scoring/local.js';
 import {
   ACTIVE_KEY, LOGS_KEY, hoursBetween, logId, logsToCsv, nextHow, readStore,
@@ -896,7 +897,7 @@ export function renderLog(root, data, ctx = {}) {
 
   function walkCard(log) {
     const chips = el('div', { class: 'lg-chips' });
-    for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesName(f.speciesId), el('small', {}, ` ${f.how}${f.count > 1 ? ` x${f.count}` : ''}`)));
+    for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${f.how}${f.count > 1 ? ` x${f.count}` : ''}`)));
     const weather = log.weatherNote || weatherLine(log.weather);
     // Compact card (Lucas, 21 Dec): a count on the card, species behind a tap.
     const seen = log.found.filter((f) => f.how === 'seen').length;

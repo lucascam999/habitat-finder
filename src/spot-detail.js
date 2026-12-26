@@ -6,6 +6,7 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { speciesLink, speciesLinks } from './species-link.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { roadInNote } from './road-in.js';
 import { hasLines } from './route-lines.js';
@@ -144,7 +145,7 @@ export function stopTargets(spot, stop, speciesById, max = 4) {
     }
   }
   return [...seen.entries()].sort((a, b) => a[1] - b[1]).slice(0, max)
-    .map(([id]) => speciesById.get(id)?.commonName ?? id);
+    .map(([id]) => ({ id, name: speciesById.get(id)?.commonName ?? id }));
 }
 
 /** Highlight one stop in the list (from a list tap or a map pin tap). */
@@ -225,7 +226,7 @@ export function sightingsCard(feed, speciesById, today, checked) {
     el('summary', {},
       el('i', { class: 'sf-dot' }),
       el('span', { class: 'sf-text' },
-        el('span', { class: 'name' }, r.name, r.isNew ? el('em', { class: 'sf-new' }, 'new') : null),
+        el('span', { class: 'name' }, speciesLink(speciesById.has(r.key) ? r.key : null, r.name), r.isNew ? el('em', { class: 'sf-new' }, 'new') : null),
         el('small', {}, speciesLine(r), r.threatened ? ', threatened, area level only' : ''))),
     el('ul', { class: 'sf-recs' }, ...r.records.map((x) => el('li', {},
       `${x.observed}${x.time ? `, ${clock(x.time)}` : ''}${x.grade === 'needs_id' ? ', awaiting ID' : ''}${x.obscured ? ', location obscured' : ''}. `,
@@ -300,7 +301,7 @@ export function speciesChanceList(items, first = 6, night = undefined) {
   const some = items.some((s) => s.chance > 0);
   const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${s.chance > 0 || !some ? go.level : 'na'}` },
     el('div', { class: 'sc-top' },
-      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), s.name),
+      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), speciesLink(s.id, s.name)),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
     el('div', { class: 'sc-bar' }, el('i', { style: `width: ${s.pct}%` })),
     el('small', {}, [s.kind, s.estimate ? `${s.likelihood}, estimate from its habitat` : s.likelihood, s.walks, s.drive, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
@@ -546,7 +547,7 @@ export function renderSpotDetail(root, ctx) {
           el('div', {},
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
-            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null,
+            look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
             st.walkId ? walkStopExtra(st, ctx) : null));
         if (!said.has(st.text)) said.set(st.text, st.n);
         const pick = () => { markStop(root, st.n); ctx.onStopTap?.(st.n); };
@@ -582,7 +583,7 @@ export function renderSpotDetail(root, ctx) {
     const list = el('ul', { class: 'sd-species' });
     for (const s of z.species) {
       list.append(el('li', { class: s.dusk ? 'dusk' : '' },
-        el('span', {}, s.name, s.threatened ? el('em', {}, ' threatened, area level only') : null),
+        el('span', {}, speciesLink(s.id, s.name), s.threatened ? el('em', {}, ' threatened, area level only') : null),
         el('span', { class: `lk ${s.likelihood}` }, s.dusk ? `day, ${s.likelihood}` : s.likelihood)));
     }
     zones.append(el('details', { class: 'sd-zone' },

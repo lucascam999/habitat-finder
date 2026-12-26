@@ -3,6 +3,7 @@
 // chart, so the three always agree.
 import { CLOUD, DAY_MAX, HUMIDITY, RAIN_NOW, TEMP, TEMP_DAY, WIND, rainAxis, shade, speciesConditions, strip, stripAxes } from './scoring/conditions.js';
 import { matrixNodes } from './walk-matrix.js';
+import { speciesLink, speciesLinks } from './species-link.js';
 
 const GOOD = 0.9; // within a tenth of the best counts as ideal: judgement call
 const SAMPLES = 61;
@@ -87,7 +88,7 @@ export function fitNodes({ rows, out }, { name, chart, common, kind, mark }) {
     const box = el('details', { class: 'wf-row', 'data-fit': r.id },
       el('summary', {}, el('span', { class: 'wf-name' }, el('b', {}, name(r.id)), el('small', {}, [r.how ? r.how : r.target ? 'target' : null, r.curves].filter(Boolean).join(', '))),
         ...r.parts.map(cell), el('span', { class: 'wf-fit' }, `${Math.round(r.fit * 100)}%`)), more);
-    box.addEventListener('toggle', () => { if (box.open && !more.childNodes.length) more.append(...chart(r.id, r.wx)); });
+    box.addEventListener('toggle', () => { if (box.open && !more.childNodes.length) more.append(el('p', { class: 'meta' }, 'Profile: ', speciesLink(r.id, name(r.id))), ...chart(r.id, r.wx)); });
     return box;
   };
   const night = rows.find((r) => r.group !== 'dusk');
@@ -105,6 +106,6 @@ export function fitNodes({ rows, out }, { name, chart, common, kind, mark }) {
     rest.length ? el('details', { class: 'rv-fold' }, el('summary', {}, `${rest.length} more species, closest first`), el('div', { class: 'wf' }, ...rest.map(line))) : null,
     el('p', { class: 'meta' }, 'Green under a number means the night was near ideal for it, red means far off. Rain is over 3 days unless it says 24 h. Tap a species for its chart.'),
     el('p', { class: 'meta' }, `Match is weather only: season, habitat and the moon are left out, so a high match can still be a slim chance. "Shared" and "group" curves are used where there is not enough evidence for that species alone. The curves are estimates.${rows.some((r) => r.parts[3].v === 0) ? ' Gusts went over the safety limit, so matches read 0%.' : ''}`),
-    out.length ? el('p', { class: 'meta' }, `You were not out in the right hours for ${out.map(name).join(', ')}.`) : null
+    out.length ? el('p', { class: 'meta' }, 'You were not out in the right hours for ', ...speciesLinks(out.map((id) => ({ id, name: name(id) }))), '.') : null
   ].filter(Boolean);
 }

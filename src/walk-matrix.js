@@ -3,6 +3,7 @@
 // Temperature runs across; up the side is what matters most to the animals on
 // it, so it changes with the filter or the species tapped (Lucas, 27 Dec 2026).
 import { CLOUD, DAY_MAX, HUMIDITY, RAIN72, RAIN_NOW, TEMP, TEMP_DAY, WIND, effect, shade, sharedAxis, speciesAxis, strip } from './scoring/conditions.js';
+import { speciesLink } from './species-link.js';
 
 const COLS = 21;
 const ROWS = 17;
@@ -227,7 +228,7 @@ export function matrixNodes(rows, name, { words = PAST, start = 'close', part = 
         el('div', { class: 'cc-y wm-y' }, ...(up.flip ? side.ends : [...side.ends].reverse()).map((t, i) => [el('span', {}, t), i ? null : el('span', { class: 'cc-ylab' }, side.label)]).flat()),
         el('div', { class: 'cc-plot' }, plot, el('div', { class: 'cc-x' }, el('span', {}, `${across.min}\u00b0`), el('span', {}, typeof words.x === 'string' ? words.x : words.x[night ? 'night' : 'day']), el('span', {}, `${across.max}\u00b0`)))),
       el('p', { class: 'wm-say', role: 'status' }, ...(f
-        ? [el('b', {}, name(f.id)), `: best from ${Math.round(best.temp)}\u00b0, ${sideText}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 ${up === DAY_MAX ? '' : 'and '}${side.now(side.exact ? f.wx[up.input] : Math.round(f.wx[up.input]))}: ${shortfall(f)}.`]
+        ? [el('b', {}, speciesLink(f.id, name(f.id))), `: best from ${Math.round(best.temp)}\u00b0, ${sideText}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 ${up === DAY_MAX ? '' : 'and '}${side.now(side.exact ? f.wx[up.input] : Math.round(f.wx[up.input]))}: ${shortfall(f)}.`]
         : [mixed ? 'Rain is what frogs go by. Tap a lizard or snake and the chart changes to what it goes by.' : 'Tap a species to see its best weather. Green is best.'])),
       el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => on.has(r.id)).map(chip), items.length > first.size ? more : null),
       el('details', { class: 'wm-read' }, el('summary', { class: 'meta' }, 'How to read this chart'), el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines before dark.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best. ${WHY[up.input]}${free.length ? ` ${free.length} here ${free.length > 1 ? 'have' : 'has'} no clear preference for that, so only left to right counts for ${free.length > 1 ? 'them' : 'it'}.` : ''} Bubbles that would overlap sit side by side.${state.view === 'common' ? ' Common means most sighting records near the spots.' : ''}`)));

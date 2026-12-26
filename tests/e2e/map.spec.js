@@ -423,7 +423,9 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   await expect(fit.locator('[data-bubble]')).toHaveCount(8);
   await fit.locator('[data-wm-species]').first().click();
   await expect(fit.locator('.wm-say')).toContainText('Forecast');
-  await fit.locator(':scope > summary').click();
+  // Open, the name in the heading is a link to its profile, so close it from beside the name.
+  await fit.locator(':scope > summary').click({ position: { x: 8, y: 8 } });
+  await expect(fit.locator('[data-wm]')).toBeHidden();
   await first.locator(':scope > summary').click();
   await expect(first.locator('.q-body')).toBeVisible();
   await expect(first.locator('.score-line')).toContainText('hours');

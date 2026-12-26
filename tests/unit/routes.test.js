@@ -151,8 +151,8 @@ test('stop targets: creek stops take frogs from any zone, rock stops their own z
     { name: 'Gully', habitat: 'wet-forest-gully', targets: [{ speciesId: 'frog1', group: 'frogs', likelihood: 'possible' }, { speciesId: 'rbbs', group: 'dusk', likelihood: 'likely' }] },
     { name: 'Rock', habitat: 'heath-rock', targets: [{ speciesId: 'gecko1', group: 'geckos', likelihood: 'likely' }] }] };
   const names = new Map([['frog1', { commonName: 'Frog One' }], ['gecko1', { commonName: 'Gecko One' }]]);
-  assert.deepEqual(stopTargets(spot, { kind: 'crossing', habitat: 'wetland-creek' }, names), ['Frog One']);
-  assert.deepEqual(stopTargets(spot, { kind: 'rock', habitat: 'heath-rock' }, names), ['Gecko One']);
+  assert.deepEqual(stopTargets(spot, { kind: 'crossing', habitat: 'wetland-creek' }, names).map((t) => t.name), ['Frog One']);
+  assert.deepEqual(stopTargets(spot, { kind: 'rock', habitat: 'heath-rock' }, names).map((t) => t.name), ['Gecko One']);
   assert.deepEqual(stopTargets(spot, { kind: 'note', habitat: 'heath-rock' }, names), []);
 });
 

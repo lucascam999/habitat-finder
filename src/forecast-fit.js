@@ -3,6 +3,7 @@
 // at the forecast.
 import { nightFit } from './walk-fit.js';
 import { matrixNodes, viewRows } from './walk-matrix.js';
+import { speciesLink } from './species-link.js';
 
 /** Sighting records per species summed over the spots' own counts. */
 export function recordCounts(localRecords = []) {
@@ -39,7 +40,7 @@ export function forecastCard({ ids, wx, place, when, part, start, seen, hours, s
   title.textContent = 'How close to ideal weather';
   const line = document.createElement('span');
   line.className = 'meta';
-  line.textContent = top.fit > 0 ? `Closest ${when}: ${name(top.id)}, ${Math.round(top.fit * 100)}% of its ideal` : `Gusts are over the safety limit ${when}`;
+  line.append(...(top.fit > 0 ? [`Closest ${when}: `, speciesLink(top.id, name(top.id)), `, ${Math.round(top.fit * 100)}% of its ideal`] : [`Gusts are over the safety limit ${when}`]));
   head.append(title, line);
   const note = document.createElement('p');
   note.className = 'meta';
