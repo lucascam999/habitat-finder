@@ -601,7 +601,7 @@ def main():
             end, sc, dd = best_habitat_end(gb, s0, budget, edge_value)
             print(f"{r['spotId']}: best-habitat end {dd:.0f} m, score {sc:.0f}, start snap {_:.0f} m")
             if dd > 300:
-                auto.append({'id': 'best-habitat', 'label': 'Best habitat', 'mode': 'walk', 'pick': 'habitat', 'auto': True,
+                auto.append({'id': 'best-habitat', 'label': 'Best habitat', 'mode': 'walk', 'pick': 'habitat', 'auto': True, 'level': main_opt.get('level'),
                              'waypoints': [main_opt['waypoints'][0], list(ll(gb.xy[end]))],
                              'summary': f'Built for herping: the stretch of mapped track within {budget / 1000:g} km of the start that passes the most habitat suited to this spot\'s night targets, there and back.'})
         def build_option(o):
@@ -715,7 +715,9 @@ def main():
                     label = CLASS.get(fh, 'road') if o['mode'] == 'walk' else SURFACE.get(e['props'].get('surface'), 'unknown') + ' road'
                     surfaces[label] = surfaces.get(label, 0) + e['len']
                 surf = {k: round(v * 100 / one_way) for k, v in sorted(surfaces.items(), key=lambda kv: -kv[1])}
-                level = difficulty(total_km, total_up, steep, surf) if o['mode'] == 'walk' else 'easy'
+                # A recipe's own level wins: the land manager's word, or a
+                # surface the climb and length can't show.
+                level = o.get('level') or (difficulty(total_km, total_up, steep, surf) if o['mode'] == 'walk' else 'easy')
                 names = []
                 for e in parts:
                     nm = e['props'].get('roadnamebase')
