@@ -23,6 +23,7 @@ import { targetIcon, targetMark } from './marks.js';
 import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
+import { regionalContext } from './scoring/regions.js';
 import { addFinds, fillFindWeather, findSummary, placedFinds } from './inat-finds.js';
 import { LOGGED_WINDOW } from './scoring/day.js';
 import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
@@ -350,8 +351,13 @@ export function renderIntel(root, data, ctx = {}) {
     return [section('From your walks', el('p', {}, w.summary), w.rows.length ? el('dl', { class: 'rv-dl' }, ...w.rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])) : null,
       w.differs ? el('p', {}, w.differs) : null, el('p', { class: 'meta' }, w.effect))];
   }
-  const seasons = new Map((data['activity-profiles'] || []).map((x) => [x.id, x]));
-  const stageOf = (id) => seasonStage(seasons.get(id), nowMonth);
+  // Seasons and condition curves for the start point's region, as its scores
+  // use (scoring/regions.js): a mountain frog's year and nights, not Sydney's.
+  const regional = regionalContext(data['regional-profiles'] || [], new Map((data['activity-profiles'] || []).map((x) => [x.id, x])), groupModels);
+  const regionNow = () => regional.regionOf(ctx.getStart?.() ?? null);
+  const seasonsNow = () => regional.profilesFor(regionNow());
+  const modelNow = (group) => regional.modelsFor(regionNow(), localDate()).get(group);
+  const stageOf = (id) => seasonStage(seasonsNow().get(id), nowMonth);
   const peakingNow = (sp) => { const s = stageOf(sp.id); return s?.stage === 'peak' && !s.borrowed; };
   const baseP2 = new Map((data['activity-profiles'] || []).map((x) => [x.id, x.p2]));
   const byTaxon = taxonMap(data.species);
@@ -458,7 +464,7 @@ export function renderIntel(root, data, ctx = {}) {
   // What is at its best this month, his targets first (Lucas, 24 Dec). Shut
   // until tapped so the list stays uncluttered; the summary has the answer.
   function peakCard() {
-    const list = peakingList(near ? all.filter((sp) => near.has(sp.id) || targets.has(sp.id)) : all, seasons, {
+    const list = peakingList(near ? all.filter((sp) => near.has(sp.id) || targets.has(sp.id)) : all, seasonsNow(), {
       month: nowMonth, targets, atSpots: spotsFor,
       skip: (sp) => (profiles.get(sp.id)?.how?.methods || []).includes('not-a-field-target')
     });
@@ -695,7 +701,7 @@ export function renderIntel(root, data, ctx = {}) {
       months,
       section('How to find it', methods, para(p.how?.text)),
       section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
-      groupModels.get(sp.group) ? section('Best conditions to find it', ...conditionsChart(groupModels.get(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
+      modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
       ...fromWalks(sp, p),
       section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
