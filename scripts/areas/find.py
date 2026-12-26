@@ -54,6 +54,7 @@ LAYERS = {
     'licence': (f'{ENV}/ePlanning/Planning_Portal_Crown_Land/MapServer/314', '1=1', 'OBJECTID'),
     'lease': (f'{ENV}/ePlanning/Planning_Portal_Crown_Land/MapServer/313', '1=1', 'purpose'),
     'zoning': (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE IN ('RE1','C1','C2')", 'SYM_CODE'),
+    'housing': (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE IN ('R1','R2','R3','R4','RU5')", 'SYM_CODE'),
     'corridor': (f'{SPATIAL}/NSW_Land_Parcel_Property_Theme/MapServer/5', '1=1', 'roadnamelabel'),
     'cultural': (f'{ENV}/ePlanning/Planning_Portal_Principal_Planning/MapServer/16', "LAY_CLASS LIKE '%Aboriginal%'", 'H_NAME'),
     # WaterNSW Special and Controlled Areas, Schedule 1: entry is an offence (Water NSW Regulation 2020).
@@ -134,15 +135,19 @@ def overture(box, cache):
     hit = (pc.field('bbox', 'xmin') < e) & (pc.field('bbox', 'xmax') > w) & (pc.field('bbox', 'ymin') < n) & (pc.field('bbox', 'ymax') > s)
     def rows(path, cols, extra):
         d = ds.dataset(f'overturemaps-us-west-2/release/{feas.RELEASE}/{path}/', filesystem=fs, format='parquet')
-        return d.to_table(filter=hit & extra, columns=cols).to_pylist()
+        return d.to_table(filter=hit & extra, columns=cols)
     jobs = {
         'seg': ('theme=transportation/type=segment', ['names', 'class', 'subclass', 'access_restrictions', 'speed_limits', 'geometry'], pc.field('subtype') == 'road'),
         'inf': ('theme=base/type=infrastructure', ['class', 'source_tags', 'geometry'], pc.field('class').isin(['gate', 'lift_gate', 'swing_gate', 'parking'])),
         'cliff': ('theme=base/type=land', ['geometry'], pc.field('class') == 'cliff'),
+        'building': ('theme=buildings/type=building', ['class', 'geometry'], pc.scalar(True)),
         'military': ('theme=base/type=land_use', ['geometry'], pc.field('subtype') == 'military'),
     }
     with ThreadPoolExecutor(4) as pool:
         out = dict(zip(jobs, pool.map(lambda j: rows(*j), jobs.values())))
+    b = out.pop('building')  # up to a million here, so never as Python rows
+    out = {k: v.to_pylist() for k, v in out.items()}
+    out['building'] = np.asarray(b['geometry'].to_pylist(), object)[~np.isin(np.asarray(b['class'].to_pylist(), str), CFG['houses']['notHomes'])]
     if f:
         import pickle
         f.write_bytes(pickle.dumps(out))
@@ -209,6 +214,9 @@ class Area:
         self.cliff_tree = STRtree(self.cliffs)
         self.gov = STRtree(geo(got['track']))
         self.creeks = STRtree(geo(got['creek']))
+        homes = shapely.transform(shapely.from_wkb(osm['building']), lambda a: a * self.K)
+        self.homes = STRtree(homes[shapely.area(homes) >= CFG['houses']['minHomeM2']])
+        self.housing = shapely.union_all([g.buffer(CFG['houses']['zoneM']) for g in geo(got['housing'])])
         self.map = feas.Map(osm['seg'], osm['inf'])
         for w, r in zip(self.map.ways, osm['seg']):
             w['noFoot'] = no_foot(r['access_restrictions'])
@@ -296,10 +304,11 @@ class Area:
         length = np.hypot(*(self.xy[a] - self.xy[b]).T)
         idx = np.flatnonzero(walk)
         zone = dict(zip(idx, self.zones_at(pts[idx])))
+        houses = dict(zip(idx, self.beside_houses(pts[idx])))
         self.edges, self.adj = {}, defaultdict(list)
         for k in idx:
             w = ways[owner[k]]
-            self.edges[k] = {'len': float(length[k]), 'zone': zone[k], 'cliff': bool(near_cliff[k]), 'gov': bool(gov[k]), 'creek': bool(creek[k]),
+            self.edges[k] = {'len': float(length[k]), 'zone': zone[k], 'houses': bool(houses[k]), 'cliff': bool(near_cliff[k]), 'gov': bool(gov[k]), 'creek': bool(creek[k]),
                              'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k])}
             self.adj[a[k]].append((b[k], k)); self.adj[b[k]].append((a[k], k))
         # Roads a car can reach from the main network without passing a gate.
@@ -367,14 +376,35 @@ class Area:
                     pin = np.array([c.x, c.y])
             self.heads[n] = {'lot': bool(lot), 'road': road, 'pin': pin}
 
+    def beside_houses(self, pts):
+        """Quick form of feasibility/houses.py, for every track at once: two or more homes within 50 m, or homes on
+        both sides 150 m or less apart, or at the edge of land zoned for housing (building maps miss homes under trees)."""
+        H = CFG['houses']
+        shapely.prepare(self.housing)
+        out = shapely.contains_xy(self.housing, shapely.get_coordinates(pts))
+        for i in range(0, len(pts), 5000):
+            part = pts[i:i + 5000]
+            p, h = self.homes.query(part, predicate='dwithin', distance=H['stripM'])
+            if not len(p): continue
+            d = shapely.distance(part[p], self.homes.geometries[h])
+            way = shapely.get_coordinates(shapely.centroid(self.homes.geometries[h])) - shapely.get_coordinates(part[p])
+            near = np.full((len(part), 12), np.inf)  # nearest home in each 30 degree slice
+            np.minimum.at(near, (p, (np.degrees(np.arctan2(way[:, 1], way[:, 0])) // 30).astype(int) % 12), d)
+            strip = np.min([near + np.roll(near, k, axis=1) for k in (5, 6, 7)], axis=0).min(axis=1) <= H['stripM']
+            out[i:i + 5000] |= (np.bincount(p, d <= H['besideM'], len(part)) >= 2) | (strip & (np.bincount(p, minlength=len(part)) >= 4))
+        return out
+
     # ---- walks
 
     def value(self, k, used):
         e = self.edges[k]
-        return e['len'] * CFG['zoneWeight'][e['zone']] * (0.15 if e['way'] in used else 1)
+        return e['len'] * CFG['zoneWeight'][e['zone']] * (0.15 if e['way'] in used else 1) * (CFG['houses']['worth'] if e['houses'] else 1)
 
     def best_from(self, head, used):
-        """Best there-and-back from one start: most good habitat per outing, on shortest paths up to maxOneWayM."""
+        """Best there-and-back from one start: most good habitat per outing, on shortest paths up to maxOneWayM.
+        A walk that keeps clear of houses always beats one from the same start that does not, and starts close to the
+        bush are taken first. One that runs beside houses is still kept, last, for a person to look at."""
+        H = CFG['houses']
         dist, prev, pq, seen = {head: 0.0}, {}, [(0.0, head)], set()
         order = []
         while pq:
@@ -388,21 +418,28 @@ class Area:
                     dist[v], prev[v] = nd, (u, k)
                     heapq.heappush(pq, (nd, v))
         cum = {head: (0.0, 0.0, frozenset(), 0.0)}
+        beside = {head: (0.0, 0.0, None)}  # metres beside houses, where the clear stretch began, where the bush starts
         best = None
         for u in order[1:]:
             p, k = prev[u]
             val, cliff, zones, gap = cum[p]
             e = self.edges[k]
             cum[u] = (val + self.value(k, used), cliff + e['len'] * e['cliff'], zones | {e['zone']} - {'none'}, gap + e['len'] * (not e['open']))
+            by, clear, bush = beside[p]
+            if e['houses']: by, clear = by + e['len'], dist[u]
+            elif bush is None and dist[u] - clear >= H['clearM']: bush = clear
+            beside[u] = (by, clear, bush)
             # Land boundaries are a few metres out, so a short gap is a map error; a longer one is someone's land.
             if dist[u] < self.lim['minOneWayM'] or cum[u][1] > L['cliffTotalM'] or cum[u][3] > L['gapM']:
                 continue
             # Extra habitats are worth a bonus: each one brings a different set of animals.
             s = cum[u][0] * (1 + 0.15 * (len(cum[u][2]) - 1)) if cum[u][2] else 0
-            if best is None or s > best[0]:
+            good = by <= H['maxShare'] * dist[u] and bush is not None and bush <= H['bushStartM']
+            s *= 1 - 0.25 * bush / H['bushStartM'] if good else 0.4
+            if best is None or (good, s) > (best[2], best[3]):
                 if self.near_cliff(self.xy[u], L['turnaroundCliffM']):
                     continue
-                best = (s, u)
+                best = (s, u, good, s)
         if not best:
             return None
         path, u = [], best[1]
@@ -490,7 +527,7 @@ class Area:
             'habitatMix': mix, 'habitatScore': round(score, 1), 'habitats': len([z for z in zones if z != 'none' and zones[z] / total > 0.05]),
             'creekPct': round(100 * share(lambda e: e['creek'])), 'land': place, 'site': next((p['site'] for g, p in self.reserves if p['name'] == place[0] and p['site']), None),
             'twoMapsPct': round(100 * gov), 'namedPct': round(100 * named[0] / total), 'nearCliffM': round(sum(e['len'] for e in es if e['cliff'])),
-            'unprovenLandM': round(sum(e['len'] for e in es if not e['proven'])), 'fastRoad': any(self.map.is_busy(self.map.ways[i]) for _, i in self.map.near(Point(info['pin']), 15)),
+            'housesPct': round(100 * share(lambda e: e['houses'])), 'unprovenLandM': round(sum(e['len'] for e in es if not e['proven'])), 'fastRoad': any(self.map.is_busy(self.map.ways[i]) for _, i in self.map.near(Point(info['pin']), 15)),
             'feasibility': {k: o[k] for k in ('trackM', 'streetM', 'busyM', 'unmappedM', 'parkingToStartM', 'endToBusyRoadM')},
             'path': path}, None
 
