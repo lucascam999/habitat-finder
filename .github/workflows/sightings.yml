@@ -21,7 +21,8 @@ concurrency:
 jobs:
   sightings:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # About 6 requests a spot, one a second: 441 spots take about 50 minutes.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
