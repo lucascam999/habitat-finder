@@ -430,11 +430,11 @@ function eveningLine() {
 // so the picked species and order survive a redraw.
 const fitState = { tonight: { open: false }, plan: { open: false } };
 let commonCounts = null;
-function fitCard(data, tab, { spot, score = null, scores, groups, day, when, only = null }) {
+function fitCard(data, tab, { spot, score = null, which, scores, groups, day, when, only = null }) {
   if (!scorer || !spot) return null;
   const dusk = groups.length === 1 && groups[0] === 'dusk';
   return forecastCard({
-    ids: only ? [only] : chartSpecies(scores, groups), wx: scorer.weatherAt(spot, day), place: spot.name, when, hours: windowText(dusk ? 'day' : 'night', score ?? scores[0]),
+    ids: only ? [only] : chartSpecies(scores, groups), wx: scorer.weatherAt(spot, day), place: `${which}, ${spot.name}`, when, hours: windowText(dusk ? 'day' : 'night', score ?? scores[0]),
     speciesById, groupModels: scorer.groupModels, targets: starred, common: (commonCounts ??= recordCounts(data['local-records'])), state: only ? Object.assign(fitState[tab], { focus: only }) : fitState[tab], mark: (id) => targetMark(id, starred)
   });
 }
@@ -619,12 +619,11 @@ function drawTonight() {
   const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores today: the forecast could not be loaded. Spots below are ranked on habitat only.' : '';
   const rough = roughBox(scoredRows);
   const f = currentFilter;
-  // The best-scoring spot for the filters on, whatever the list is sorted by
-  // (Lucas, 26 Dec 2026). When all score 0, the first in the map's order.
-  const best = scoredRows.reduce((a, r) => { const d = a ? sortValue('site', r) - sortValue('site', a) : 1; return d > 0 || (d === 0 && order.get(r.spot.id) < order.get(a.spot.id)) ? r : a; }, null);
-  const fitPart = best ? (f.speciesId ? targetTime(speciesById.get(f.speciesId)) : best.site.part) : 'night';
-  const fit = best ? fitCard(data, 'tonight', {
-    spot: best.spot, score: best.score, scores: scoredRows.map((r) => r.score), day: scorer.date, when: fitPart === 'day' ? 'today' : 'tonight', only: f.speciesId || null,
+  // The spot at the top of the list, as sorted (Lucas, 26 Dec 2026).
+  const [first] = scoredRows;
+  const fitPart = first ? (f.speciesId ? targetTime(speciesById.get(f.speciesId)) : first.site.part) : 'night';
+  const fit = first ? fitCard(data, 'tonight', {
+    spot: first.spot, score: first.score, which: 'the top spot in your list', scores: scoredRows.map((r) => r.score), day: scorer.date, when: fitPart === 'day' ? 'today' : 'tonight', only: f.speciesId || null,
     groups: fitPart === 'day' ? [DAY_GROUP] : ['snakes', 'frogs'].includes(f.group) ? [f.group] : NIGHT_GROUPS
   }) : null;
   let times = null;
@@ -848,7 +847,7 @@ async function drawPlanner() {
   const chip = PLAN_CHIPS.some(([id]) => id === planMetric);
   const fitDay = chip ? (shown[0]?.part ?? (byDay ? 'day' : 'night')) === 'day' : byDay;
   const fit = fitCard(data, 'plan', {
-    spot: shown[0]?.row.spot ?? spots[0], score: shown[0]?.row.score, scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
+    spot: shown[0]?.row.spot ?? spots[0], score: shown[0]?.row.score, which: 'the best spot that day', scores: rows.filter((r) => r.date === planDay).map((r) => r.score), day: planDay,
     when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chip ? null : planMetric, groups: fitDay ? [DAY_GROUP] : chip && !PLAN_TIMES.includes(planMetric) ? [planMetric] : NIGHT_GROUPS
   });
 
