@@ -1,6 +1,7 @@
 // The limits a walk or cruise must meet to go live. Pure functions, used by
 // tests/unit/feasibility.test.js on data/feasibility.json. The limits are
 // judgement calls: tight enough that a street or highway walk cannot pass.
+// The scores use searchedShare() from the same file.
 
 export const LIMITS = {
   busyRoadM: 60, // room to cross a main road, never to walk along one
@@ -51,4 +52,17 @@ export function problems(spot, route, check, limits = LIMITS) {
 /** Problems with no written review. A review without an option covers every option. */
 export function unsettled(found, reviewed = []) {
   return found.filter((p) => !reviewed.some((r) => r.issue === p.issue && (!r.option || r.option === p.option)));
+}
+
+/**
+ * How much of a spot's main walk is worth searching for each species: all of it
+ * for those a source finds in gardens too, only the part away from houses for
+ * the rest. A cruise, or a walk never measured, counts in full.
+ * @returns {(spotId: string) => (speciesId: string) => number} 0 to 1
+ */
+export function searchedShare(checks = [], routes = [], profiles = []) {
+  const gardens = new Set(profiles.filter((p) => p.gardens).map((p) => p.id));
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const bush = new Map(checks.map((c) => [c.id, 1 - (c.options.find((o) => o.id === main.get(c.id))?.housesPct ?? 0) / 100]));
+  return (spotId) => (speciesId) => (gardens.has(speciesId) ? 1 : bush.get(spotId) ?? 1);
 }

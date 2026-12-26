@@ -10,6 +10,7 @@
 //     [--issue issue.json --owner login [--test]]
 
 import { runoffSpots } from '../src/spot-habitat.js';
+import { searchedShare } from '../src/feasibility.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { scoreSpotLive, localDate } from '../src/scoring/live.js';
 import { regionalContext } from '../src/scoring/regions.js';
@@ -44,6 +45,7 @@ const regional = regionalContext(read('regional-profiles').regions, profiles, gr
 const calibration = learnFromWalks(read('walk-logs').logs, { baseP2: (id) => profiles.get(id)?.p2 ?? null });
 const habitatFor = regionalPriors(data.spots, fileRecords, data.species, { exclude: notFieldTargets(read('species-profiles').profiles), zones: profileZones(read('species-profiles').profiles), routes: read('routes').routes, regions: read('regional-profiles').regions, hidden: new Set(data.species.filter((s) => s.threatened).map((s) => s.id)) });
 const runoff = runoffSpots(read('spot-habitat').checks);
+const searchedAt = searchedShare(read('feasibility').checks, read('routes').routes, read('species-profiles').profiles);
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
 const speciesById = new Map(data.species.map((s) => [s.id, s]));
@@ -64,7 +66,7 @@ for (const spot of pool.values()) {
   try {
     const { run: fetcher, state } = strictFetcher();
     const region = regional.regionOf(spot.location);
-    const score = await scoreSpotLive({ spot, data, groupModels: regional.modelsFor(region, date), profiles: regional.profilesFor(region), date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat: habitatFor(spot), mix: spotMix(spot, routesById.get(spot.id)), runoff: runoff.has(spot.id) });
+    const score = await scoreSpotLive({ spot, data, groupModels: regional.modelsFor(region, date), profiles: regional.profilesFor(region), date, calibration, fetcher, records: fileRecords.get(spot.id) ?? null, habitat: habitatFor(spot), mix: spotMix(spot, routesById.get(spot.id)), runoff: runoff.has(spot.id), searched: searchedAt(spot.id) });
     if (state.failed) throw new Error(state.failed);
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
     const site = siteScore(score, { spot, speciesById, profiles: regional.profilesFor(region), km, gateWalkKm: gateWalkInKm(spot, data.spots, routesById.get(spot.id)) });

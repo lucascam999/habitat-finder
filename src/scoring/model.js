@@ -192,9 +192,10 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {Set<string>} [args.threatened] Species ids whose iNaturalist records are obscured.
  * @param {object} [args.habitat]       buildHabitatPrior() result: what similar habitat nearby supports.
  * @param {boolean} [args.runoff]       Every small creek nearby takes street runoff (spot-habitat.js runoffSpots()).
+ * @param {(speciesId: string) => number} [args.searched] Share of the walk worth searching for a species (feasibility.js searchedShare()).
  * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null }) {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
@@ -278,7 +279,9 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     // Base rates are for searching on foot; a drive finds some species less
     // readily and some more.
     const drive = cruiseRate(gm, t.speciesId, spot);
-    const base = 1 - Math.pow(1 - prof.p2, drive);
+    // Time spent beside houses finds bush animals no faster than not searching.
+    const share = searched ? searched(t.speciesId) : 1;
+    const base = 1 - Math.pow(1 - prof.p2, drive * share);
     const p2 = 1 - Math.pow(1 - base, k);
     const vetoed = cond?.vetoes.length > 0;
     const weather = cond ? cond.activity * cond.detection : 1;
