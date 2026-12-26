@@ -20,6 +20,7 @@
 // Because activity and detection never exceed 1, tonight can never beat the
 // spot's best-day chance (Lucas's rule: a good night cannot lift a spot above
 // its habitat).
+import { afterVisits } from './fidelity.js';
 import { walkRate } from './learn.js';
 import { CLEAN_WATER_FROGS } from '../spot-habitat.js';
 
@@ -218,7 +219,7 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
  * @param {object[]} [args.listed]       spotSpecies() for this spot, when it is already worked out.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null, listed = spotSpecies({ spot, profiles, local, herpTotal, threatened, habitat, speciesGroup, runoff }) }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null, lift = null, listed = spotSpecies({ spot, profiles, local, herpTotal, threatened, habitat, speciesGroup, runoff, lift }) }) {
   const groups = {};
   for (const { t, pres } of listed) {
     const gm = groupModels.get(t.group);
@@ -300,7 +301,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
  * not once per day. Arguments as scoreSpot().
  * @returns {{ t: object, pres: ReturnType<typeof presence> }[]}
  */
-export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threatened = new Set(), habitat = null, speciesGroup = null, runoff = false }) {
+export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threatened = new Set(), habitat = null, speciesGroup = null, runoff = false, lift = null }) {
   // Best likelihood per species and group across the spot's zones.
   const targets = new Map();
   for (const zone of spot.zones) {
@@ -361,6 +362,11 @@ export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threate
     const r = rateFor(t);
     const secret = threatened.has(t.speciesId);
     const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, secret, r, !secret && Boolean(habitat?.near?.(spot, t.speciesId)));
+    // Found again and again beside the walk, by different people or on
+    // different days: animals that stay put are very likely still there
+    // (fidelity.js). Never for hidden threatened records or tidal listings.
+    const v = local[t.speciesId]?.visits ?? 0;
+    if (v && !secret && !t.tidal && lift) pres.psi = afterVisits(pres.psi, v, lift(t.speciesId));
     // Listed only on salt water: never above its (capped) label.
     if (t.tidal) pres.psi = Math.min(pres.psi, HABITAT_USE[t.likelihood]);
     // The label shown follows the habitat, not the count of records behind it.

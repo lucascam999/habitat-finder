@@ -22,7 +22,8 @@
             "properties": {
               "id": { "$ref": "#/$defs/id" },
               "allTime": { "type": "integer", "minimum": 0 },
-              "last90": { "type": "integer", "minimum": 0 }
+              "last90": { "type": "integer", "minimum": 0 },
+              "visits": { "type": "integer", "minimum": 1, "description": "Separate visits in the last 5 years: different days or observers, public positions good to 300 m, within 300 m of the spot's walks (src/scoring/local.js countVisits). Left out when none." }
             }
           }
         },
