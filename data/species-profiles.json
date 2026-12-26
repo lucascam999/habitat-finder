@@ -586,6 +586,11 @@
     },
     {
       "id": "blue-mountains-tree-frog",
+      "needs": {
+        "ground": "sandstone",
+        "stream": true,
+        "why": "Near streams in forest with sandstone ridges (FrogID)."
+      },
       "summary": "Striking brown and green tree frog with red armpits and groin, living along sandstone creeks.",
       "when": {
         "text": "Breeds late winter to early summer (FrogID). Local records (iNaturalist, 325 research-grade within 100 km) are most numerous in Sep, Oct, Nov, not corrected for how many people were out; 77% of 198 timed records were made between 7pm and 5am.",
@@ -703,6 +708,10 @@
     },
     {
       "id": "booroolong-frog",
+      "needs": {
+        "stream": true,
+        "why": "Permanent streams with cobble banks or bedrock and fringing ferns, sedges or grasses (NSW BioNet)."
+      },
       "summary": "Warty grey-brown frog of rocky, west-flowing streams on the far side of the Great Divide. Endangered.",
       "when": {
         "text": "Breeds in spring and early summer (BioNet). NSW surveys run October to December, in the first two to three hours after sunset (NSW threatened frog survey guide). In summer it sometimes basks by day on rocks beside flowing water (BioNet). Only 17 research-grade iNaturalist records within 100 km of Mount Wilson, too few for a local seasonal pattern.",
@@ -912,6 +921,10 @@
     },
     {
       "id": "broad-headed-snake",
+      "needs": {
+        "ground": "sandstone",
+        "why": "Rock crevices and under flat sandstone on exposed cliff edges; tree hollows within 500 m of escarpments in summer (NSW BioNet)."
+      },
       "summary": "Endangered sandstone specialist: under rock slabs on cliff edges in cooler months, up in tree hollows near escarpments in summer. Hunts velvet geckos at night.",
       "when": {
         "text": "Nocturnal (BioNet). Spotlight surveys December to February (nsw-reptile-survey-guide-2022). Gives birth January to March (BioNet). Local records (iNaturalist, 38 research-grade within 50 km) are most numerous in Feb, Dec, not corrected for how many people were out; 58% of 38 timed records were made between 7pm and 5am.",
@@ -1063,6 +1076,10 @@
     },
     {
       "id": "broad-tailed-gecko",
+      "needs": {
+        "ground": "sandstone",
+        "why": "Coastal sandstone heath in the Sydney Basin (Australian Museum); open sandstone rock walls and overhangs (Mo 2014)."
+      },
       "summary": "Sydney's leaf-tailed gecko, flattened against sandstone walls and overhangs at night.",
       "when": {
         "text": "Feeds at night and shelters by day in crevices or under rocks (Australian Museum). Keeps feeding in every season (doughty-shine-1995-leaftail). Local records (iNaturalist, 1430 research-grade within 50 km) are most numerous in Jan, Feb, Mar, Apr, Oct, Nov, Dec, not corrected for how many people were out; 49% of 393 timed records were made between 7pm and 5am.",
@@ -2724,6 +2741,10 @@
     },
     {
       "id": "eastern-stony-creek-frog",
+      "needs": {
+        "stream": true,
+        "why": "Streams and creeks in rainforest and wet sclerophyll forest (FrogID)."
+      },
       "summary": "Stream frog of wet forest creeks; breeding males turn bright yellow. Sydney is its southern edge, where it meets Lesueur's.",
       "when": {
         "text": "Breeds spring to summer (FrogID). Local records (iNaturalist, 38 research-grade within 50 km) are most numerous in Oct, Dec, not corrected for how many people were out; 84% of 38 timed records were made between 7pm and 5am.",
@@ -3055,6 +3076,10 @@
     },
     {
       "id": "giant-barred-frog",
+      "needs": {
+        "stream": true,
+        "why": "Permanent or semi-permanent streams; breeds under undercut banks of streams wider than 4 m (NSW BioNet, NSW survey guide)."
+      },
       "summary": "Very large barred frog of lowland streams. Vulnerable in NSW and nationally.",
       "when": {
         "text": "Breeds late spring to summer (BioNet). NSW surveys run October to March, by eyeshine rather than call (NSW threatened frog survey guide s3.20). Local records (iNaturalist, 104 research-grade within 100 km) are most numerous in Jan, Dec, not corrected for how many people were out; 84% of 99 timed records were made between 7pm and 5am.",
@@ -3119,6 +3144,11 @@
     },
     {
       "id": "giant-burrowing-frog",
+      "needs": {
+        "ground": "not-clay",
+        "stream": true,
+        "why": "Sandy soil, any soil except clay; breeds in soaks and pools in first and second order streams and lives up to 300 m from them (NSW BioNet). In Sydney restricted to Hawkesbury Sandstone (FrogID)."
+      },
       "summary": "Big, dark burrowing frog of Sydney sandstone with an owl-like call. Spends most of its life underground and comes to breeding seeps around heavy rain.",
       "when": {
         "text": "Breeds spring to autumn (FrogID). NSW surveys run September to May (frog survey guide). Local records (iNaturalist, 188 research-grade within 50 km) are most numerous in Feb, Mar, Oct, Nov, Dec, not corrected for how many people were out; 85% of 185 timed records were made between 7pm and 5am.",
@@ -3238,6 +3268,10 @@
     },
     {
       "id": "great-barred-frog",
+      "needs": {
+        "stream": true,
+        "why": "Near streams and in leaf litter in rainforest and wet sclerophyll forest (FrogID)."
+      },
       "summary": "Big forest frog of rainforest and wet gullies, breeding in streams after rain. Rare near Sydney: only 2 local records.",
       "when": {
         "text": "Spring to autumn, after rain (FrogID). Local records (iNaturalist, 2 research-grade within 50 km) are most numerous in Oct, Nov, not corrected for how many people were out; 50% of 2 timed records were made between 7pm and 5am.",
@@ -4257,6 +4291,10 @@
         "region": "Temperate NSW (whole state east of the ranges), not Sydney only",
         "evidence": "lemckert-mahony-2008"
       },
+      "needs": {
+        "stream": true,
+        "why": "Near streams and creeks in heathland and sclerophyll forest (FrogID)."
+      },
       "sources": [
         {
           "url": "https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf",
@@ -4389,6 +4427,10 @@
     },
     {
       "id": "lesueurs-stony-creek-frog",
+      "needs": {
+        "stream": true,
+        "why": "Near rocky creeks and rivers in heathland or coastal forest (FrogID)."
+      },
       "summary": "Brown frog of rocky creeks and rivers. Breeding males turn yellow at night.",
       "when": {
         "text": "Spring and summer (FrogID). Local records (iNaturalist, 46 research-grade within 50 km) are most numerous in Dec, not corrected for how many people were out; 71% of 45 timed records were made between 7pm and 5am.",
@@ -4446,6 +4488,10 @@
     },
     {
       "id": "lesueurs-velvet-gecko",
+      "needs": {
+        "ground": "rock",
+        "why": "Hides by day under close-fitting rocks, chosen on large outcrops near cliff edges (Croak 2012)."
+      },
       "summary": "Small, soft-skinned gecko that hides under close-fitting rock on sandstone outcrops and hunts insects at night.",
       "when": {
         "text": "Nocturnal; comes out at night to hunt (Griffiths 1987, via Wikipedia). Local records (iNaturalist, 155 research-grade within 50 km) are most numerous in Jan, Feb, Apr, Sep, Oct, Nov, Dec, not corrected for how many people were out; 48% of 153 timed records were made between 7pm and 5am.",
@@ -4494,6 +4540,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=107383&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: lesueurs-velvet-gecko",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0037982",
+          "title": "Croak et al. 2012, PLoS ONE 7(6) e37982: habitat selection in a rocky landscape",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -4990,6 +5041,10 @@
     },
     {
       "id": "narrow-fringed-frog",
+      "needs": {
+        "stream": true,
+        "why": "Streams and creeks in sclerophyll forest, heath and rainforest (FrogID)."
+      },
       "summary": "Small green stream frog like the Leaf Green Tree Frog, found in creeks of forest and heath.",
       "when": {
         "text": "Breeds spring to summer (FrogID). Local records (iNaturalist, 55 research-grade within 100 km) are most numerous in Apr, May, Sep, Oct, Nov, not corrected for how many people were out; 55% of 55 timed records were made between 7pm and 5am.",
@@ -5998,6 +6053,10 @@
         ],
         "region": "Temperate NSW (whole state east of the ranges), not Sydney only",
         "evidence": "lemckert-mahony-2008"
+      },
+      "needs": {
+        "ground": "sandstone",
+        "why": "Open forest on Hawkesbury and Narrabeen sandstones (NSW BioNet); sandstone ridges with temporary water along drainage lines (FrogID)."
       },
       "sources": [
         {
@@ -7233,6 +7292,10 @@
     },
     {
       "id": "southern-stuttering-frog",
+      "needs": {
+        "stream": true,
+        "why": "Rocky streams in rainforest and wet sclerophyll forest (FrogID)."
+      },
       "summary": "Large barred frog of rocky rainforest streams, now gone from south of Sydney after chytrid declines. Threatened.",
       "when": {
         "text": "Breeds spring to autumn after rain (FrogID). NSW surveys for the Stuttering Frog run September to March (NSW threatened frog survey guide s3.18). Only 5 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
@@ -9741,6 +9804,10 @@
     },
     {
       "id": "mountain-stream-frog",
+      "needs": {
+        "stream": true,
+        "why": "Rainforest and wet forest near streams (FrogID)."
+      },
       "summary": "Bright green stream frog of the Barrington Tops and north, a near twin of the Leaf-green Tree Frog.",
       "when": {
         "text": "Breeds in spring and summer (FrogID).",
