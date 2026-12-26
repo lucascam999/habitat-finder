@@ -1,0 +1,44 @@
+{
+  "id": "mount-cameron-trail-wollemi",
+  "asOf": "2026-12-26",
+  "radiusKm": 3,
+  "herpTotal": 9,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "blue-mountains-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "broad-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-velvet-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.32&lng=150.311&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
