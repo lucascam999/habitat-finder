@@ -50,7 +50,7 @@ import { shareCard, takeJoinLink } from './sharing-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
-import { savedMark, targetIcon, targetMark } from './marks.js';
+import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
@@ -315,7 +315,7 @@ function roughBox(list) {
 }
 
 function quickRow(spot, view, km, site, focus, score) {
-  const name = el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, ...(km != null ? [el('small', { class: 'q-km' }, `${km} km`)] : []));
+  const name = el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot, km));
   const groups = groupsShown(view).map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.group, table: g.id, spotBest: g.best }, score.night)}` }, el('small', {}, SHORT[g.id] || g.label), el('b', {}, `${g.pct}%`)));
   const pct = focus
     ? el('b', { class: `q-pct go-${focusGo(focus, score).level}`, title: `Chance of ${focus.name} in 2 hours ${whenWord()}` }, `${wholePct(focus.chance)}%`, el('small', {}, ` ${focus.name}`))
@@ -570,7 +570,7 @@ function drawTonight() {
       if (open === spot.id) item.open = true;
       list.append(el('li', { class: 'row' }, item));
     } else {
-      list.append(el('li', { class: 'row', 'data-spot-id': spot.id, 'data-unscored': '' }, el('div', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name), el('div', { class: 'meta' }, `Not scored ${whenWord()}: ${r.why || 'no forecast'}. ${wayIn(spot)}, ${spot.difficulty.level}`)));
+      list.append(el('li', { class: 'row', 'data-spot-id': spot.id, 'data-unscored': '' }, el('div', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), el('div', { class: 'meta' }, `Not scored ${whenWord()}: ${r.why || 'no forecast'}. ${wayIn(spot)}, ${spot.difficulty.level}`)));
     }
   }
   // With every spot vetoed the list is empty but the night is still scored.
@@ -599,7 +599,7 @@ function drawTonight() {
   }).sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
   for (const { spot, km, site, veto } of restRows) {
     restList.append(el('li', { class: 'row', 'data-spot-id': spot.id },
-      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, el('small', { class: 'q-km' }, `${km} km`)),
+      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot, km)),
         site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
       el('div', { class: 'meta' }, `${veto ? `Not ${whenWord()}: ${veto.label.toLowerCase()}. ` : ''}${wayIn(spot)}, ${spot.difficulty.level}`)));
   }
@@ -710,7 +710,7 @@ function tonightSearchBox(data, root) {
       const site = row ? siteAt(spot.id, km) : null;
       const sub = (data.subareas || []).find((x) => x.id === spot.subareaId)?.name;
       list.append(el('li', { class: 'row q-hit', 'data-spot-id': spot.id },
-        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
+        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
         el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed by NPWS today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
     }
     results.replaceChildren(
@@ -832,7 +832,7 @@ async function drawPlanner() {
     const g = x.row.score.groups;
     const pc = (id) => el('span', { class: goClass(g[id]?.today ?? 0, { group: id, spotBest: g[id]?.bestDay ?? 0 }, x.row.score.night) }, `${wholePct(g[id]?.today ?? 0)}%`);
     list.append(el('li', { class: 'row', 'data-spot-id': x.row.spot.id },
-      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(x.row.spot.id)].filter(Boolean), x.row.spot.name, kmById.has(x.row.spot.id) ? el('small', { class: 'q-km' }, `${kmById.get(x.row.spot.id)} km`) : null), day.best ? el('b', { class: `q-pct${x.go ? ` go-${x.go.level}` : ''}` }, x.label, ...(planMetric === 'all' ? [el('small', {}, tag(x))] : [])) : el('b', { class: 'q-pct go-0' }, zero, el('small', {}, ` ${x.label} if it eases`))),
+      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(x.row.spot.id)].filter(Boolean), x.row.spot.name, placeKm(x.row.spot, kmById.get(x.row.spot.id))), day.best ? el('b', { class: `q-pct${x.go ? ` go-${x.go.level}` : ''}` }, x.label, ...(planMetric === 'all' ? [el('small', {}, tag(x))] : [])) : el('b', { class: 'q-pct go-0' }, zero, el('small', {}, ` ${x.label} if it eases`))),
       el('div', { class: 'meta go-text' }, ...kinds(g).flatMap(([id, word], i) => [i ? `, ${word} ` : day.best ? `${word[0].toUpperCase()}${word.slice(1)} ` : `If it eases: ${word} `, pc(id)]))));
   }
   const dayCard = el('div', { class: 'card plan-daycard' },
@@ -1091,7 +1091,7 @@ function cruiseLoopCard(data) {
     const night = scorer ? scorer.site(r.spot.id, km) : null;
     const site = night && { ...night, outings: partsNow() };
     return el('li', { class: 'row', 'data-spot-id': r.spot.id },
-      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name, el('small', { class: 'q-km' }, `${km} km`)),
+      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name, placeKm(r.spot, km)),
         site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {}, '')));
   });
   return el('section', { class: 'tonight-cruise' }, el('h3', { class: 'q-section' }, 'Road cruising'), card, el('ul', { class: 'spot-list' }, ...rows));
