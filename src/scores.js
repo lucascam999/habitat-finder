@@ -221,8 +221,13 @@ export function createScorer(data, opts = {}) {
   const gateWalks = new Map();
   const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
 
-  /** Has the sun set on the day being scored? Then All means tonight only. */
-  const dayOver = (day = date) => day === date && allSpots.length > 0 && now() > sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng);
+  /**
+   * Is there too little daylight left for a day outing (its best hours in a
+   * row) on the day being scored? Then All means tonight only. Day, picked on
+   * its own, still shows the day.
+   */
+  const dayOver = (day = date) => day === date && allSpots.length > 0
+    && now() > sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng) - (groupModels.get(DAY_GROUP)?.window.best ?? 0) * 3600000;
   /** The outings a Day / Night / All choice still covers. */
   const partsNow = (time, day = date) => (time === 'all' && dayOver(day) ? ['night'] : partsOf(time));
 
