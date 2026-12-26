@@ -75,6 +75,11 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#filter-btn')).toHaveText('Filter');
   await page.locator('#filter-btn').click();
   await expect(page.locator('#filter-panel')).toBeVisible();
+  // The three only-show switches come first, in one level row.
+  await expect(page.locator('#filter-panel .label').first()).toHaveText('Only show');
+  const tops = await page.locator('.only-chips .chip').evaluateAll((ns) => ns.map((n) => { const b = n.getBoundingClientRect(); return [b.top, b.height, b.width].map(Math.round).join(' '); }));
+  expect(tops).toHaveLength(3);
+  expect(new Set(tops).size).toBe(1);
   // All is the first choice in every row that has one, and it is on.
   for (const key of ['mode', 'time', 'group', 'effort']) {
     const first = page.locator(`[data-toggle="${key}"] button`).first();
@@ -364,7 +369,9 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   const times = page.locator('#tab-tonight [data-best-times]');
   await expect(times.locator('[data-bt-title]')).toContainText(/Best|Much the same/);
   expect(await times.evaluate((n) => Boolean(n.compareDocumentPosition(document.querySelector('#tab-tonight [data-forecast-fit]')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  await expect(times.locator('[data-bt-read]')).toContainText('/10');
+  await expect(times.locator('[data-bt-read]')).toContainText(/best|quiet/i);
+  await expect(times.locator('.bt-head')).toContainText(/Average of \d+ spots within 30 km/);
+  await expect(times).not.toContainText('/10');
   const slide = times.locator('.bt-slide');
   await expect(page.locator('#tab-tonight .as-of')).not.toContainText('null');
   await slide.press('Home');

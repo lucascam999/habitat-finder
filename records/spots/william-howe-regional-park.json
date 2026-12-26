@@ -1,0 +1,149 @@
+{
+  "id": "william-howe-regional-park",
+  "name": "William Howe Regional Park, Mount Annan",
+  "subareaId": "narellan-william-howe",
+  "location": {
+    "lat": -34.064,
+    "lng": 150.745,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mary Howe Place, Mount Annan",
+    "lat": -34.0617,
+    "lng": 150.745,
+    "note": "Street parking near the park entrance. Use the street, not the car park."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "william-howe-rp",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Loop trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/loop-trail",
+      "title": "NPWS: Loop trail, William Howe Regional Park, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/loop-trail",
+      "title": "NPWS: Loop trail, William Howe Regional Park, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.064&lng=150.745&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 63,
+    "last90Days": 7,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Cumberland Plain woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.0,
+    "ascentM": 50,
+    "surface": "Dirt fire trail"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Take the trail from the car park and climb gently south.",
+    "Scan logs, tree trunks and the grass edges of the trail.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Snakes in long grass beside the trail",
+    "Houses near the start: be quiet"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/loop-trail",
+        "title": "NPWS: Loop trail, William Howe Regional Park, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.064&lng=150.745&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

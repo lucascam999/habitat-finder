@@ -56,7 +56,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .go-legend-ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
-.q-keep { display: inline-flex; gap: 6px; }
+.q-keep { display: flex; flex: 1 0 100%; gap: 6px; } /* a row of its own, first (Lucas, 26 Dec) */
 .sd-score[class*="go-"] b, .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
 .me-bar[class*="go-"] i { background: var(--go-bar); }
 .evening { margin: 0 4px 8px; }
