@@ -20,6 +20,18 @@ test('a route record with no options says why', () => {
   for (const r of data.routes) assert.ok(r.options.length || r.notMapped, `${r.id}: no options and no notMapped reason`);
 });
 
+test('the list and the spot page show the same difficulty', () => {
+  // Lists show the spot's level, its page shows the main walk's. If the
+  // measured one is wrong, set "level" on that option in records/recipes too.
+  const spots = new Map(data.spots.map((s) => [s.id, s]));
+  const bad = data.routes.flatMap((r) => {
+    const main = defaultOption(r);
+    const level = spots.get(r.id).difficulty.level;
+    return main && main.mode !== 'cruise' && main.level !== level ? [`${r.id}: list says ${level}, page says ${main.level}`] : [];
+  });
+  assert.deepEqual(bad, []);
+});
+
 test('walking routes start near their parking and stay near their spot', () => {
   const spots = new Map(data.spots.map((s) => [s.id, s]));
   for (const r of data.routes) {
