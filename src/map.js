@@ -536,11 +536,12 @@ export function mountMap(el, options = {}) {
     onPicked(picked, filter, ranking);
   }
 
-  // Zoomed in to a few suburbs across (12+), every other spot that fits the
-  // toggles and sits in view also gets a small plain dot, however low it ranks
-  // and even past the radius ring (Lucas, 26 Dec 2026: the numbered top 10 stays
-  // the same, but he still wants to see the rest when he zooms in). Zoomed out
-  // they go again, so the map never fills with dots.
+  // Zoomed in to a few suburbs across (12+), every other live spot in view
+  // also gets a small plain dot, however low it ranks, even past the radius
+  // ring and whatever the filters say (Lucas, 26 Dec 2026: the numbered top 10
+  // stays the same, but he still wants to see the rest when he zooms in). Spots
+  // that don't fit the filters get a fainter dot. Zoomed out they go again, so
+  // the map never fills with dots.
   const extras = L.layerGroup().addTo(map);
   function drawExtras() {
     extras.clearLayers();
@@ -548,14 +549,17 @@ export function mountMap(el, options = {}) {
     const shown = new Set(picked.map((p) => p.spot.id));
     const view = map.getBounds().pad(0.2);
     let n = 0;
-    for (const s of candidates(spots, { ...filter, radiusKm: Infinity })) {
+    const fits = new Set(candidates(spots, { ...filter, radiusKm: Infinity }).map((s) => s.id));
+    for (const s of spots) {
       if (shown.has(s.id) || !view.contains([s.location.lat, s.location.lng])) continue;
-      const icon = L.divIcon({ className: 'hf-spot hf-spot-extra', html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
+      const faint = fits.has(s.id) ? '' : ' hf-spot-faint';
+      const icon = L.divIcon({ className: `hf-spot hf-spot-extra${faint}`, html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
       const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });
       m.on('add', () => {
         const node = m.getElement();
         node.dataset.mapSpot = s.id;
         node.dataset.extra = 'true';
+        node.dataset.fits = String(fits.has(s.id));
         node.querySelector('.hf-name').textContent = s.name;
       });
       m.on('click', (e) => { L.DomEvent.stopPropagation(e); onSpotTap(s); });
