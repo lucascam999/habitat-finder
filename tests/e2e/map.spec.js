@@ -564,6 +564,32 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   expect(await list()).toEqual(before);
 });
 
+test('the Today icon wears the colour of today\'s rating on every tab', async ({ page }) => {
+  const icon = page.locator('.dock [data-tab="tonight"]');
+  await openMap(page);
+  // Coloured on the map, before Today has been opened.
+  await expect(icon).toHaveClass(/go-[0-4]/, { timeout: 15000 });
+  for (const time of ['day', 'night', 'all']) {
+    await page.evaluate((t) => window.__hfMap.setFilter({ time: t }), time);
+    await expect(page.locator(`#tab-tonight [data-time-switch] [data-value="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
+    const verdict = page.locator('#tab-tonight [data-night-verdict]');
+    await expect(verdict).toHaveCount(1);
+    await expect(icon).toHaveClass(`go-${await verdict.getAttribute('data-night-verdict')}`);
+  }
+  // Plan's own rating for today, over everything, has the same colour.
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await expect(page.locator('.plan-day .sc').first()).toHaveClass(new RegExp(await icon.getAttribute('class')), { timeout: 15000 });
+});
+
+test('the Today icon stays plain with no forecast', async ({ page }) => {
+  const icon = page.locator('.dock [data-tab="tonight"]');
+  await page.route(/api\.open-meteo\.com\/v1\/forecast|raw\.githubusercontent\.com/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
+  await openMap(page);
+  await page.locator('#tab-tonight').getByText('No scores today').waitFor({ state: 'attached', timeout: 15000 });
+  await expect(icon).not.toHaveClass(/go-/);
+  await expect(icon).toHaveAttribute('aria-label', 'Today');
+});
+
 test('audit: a spot opened straight from a link gets its score @site', async ({ page }) => {
   await page.goto('/index.html#spot=darri-track');
   await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10', { timeout: 15000 });
