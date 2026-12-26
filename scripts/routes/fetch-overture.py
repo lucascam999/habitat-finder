@@ -23,12 +23,17 @@ WALKABLE = {'footway', 'path', 'steps', 'track', 'cycleway', 'pedestrian', 'brid
             'unclassified', 'living_street', 'tertiary', 'secondary', 'primary'}
 
 def denied_on_foot(restrictions):
+    # A general "no" is lifted when the same way says people on foot are allowed.
+    denied = allowed = False
     for r in restrictions or []:
-        if r.get('access_type') != 'denied': continue
         when = r.get('when') or {}
         modes = when.get('mode') or []
-        if not when or 'foot' in modes: return True
-    return False
+        if r.get('access_type') == 'denied':
+            if 'foot' in modes: return True
+            if not when: denied = True
+        elif 'foot' in modes:
+            allowed = True
+    return denied and not allowed
 
 def main(ids):
     spots = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data', 'spots.json')))['spots']}
