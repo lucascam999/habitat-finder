@@ -27,7 +27,7 @@ Ranking from Thompson et al. 2022, mapped to points as a **judgement call**: Sea
 
 ## Other changes the evidence suggests
 
-- **Day-basking factor (B) for night snakes has no support found.** The tiger snake cloud and max-temperature effect is for daytime activity ([Butler et al. 2005](https://doi.org/10.1071/WR04027)), so it fits the dusk group, not nocturnal snakes. The python claim (28 to 30 C after a sunny day) was not found in either Slip and Shine 1988 abstract: unverified.
+- **Day-basking factor (B) for night snakes has no support found.** The tiger snake cloud and max-temperature effect (likelier out on relatively cool, sunny days) is for daytime activity ([Butler et al. 2005](https://doi.org/10.1071/WR04027)), so it fits the dusk group, not nocturnal snakes. The python claim (28 to 30 C after a sunny day) was not found in either Slip and Shine 1988 abstract: unverified.
 - **Humidity**: no gate (Lucas's rule), but NSW guidance backs a small positive weight for geckos and nocturnal snakes (60 to 70% thresholds).
 - **Pressure**: stays out. [Brown & Shine 2002](https://researchers.mq.edu.au/en/publications/influence-of-weather-conditions-on-activity-of-tropical-snakes/) tested it and reported no effect.
 - **Walk window**: frog surveys belong in the first 2 to 3 hours after sunset ([NSW frog guide 2020](https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf)), which fits the 8 to 11pm window.
