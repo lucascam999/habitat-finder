@@ -2,6 +2,7 @@
 // unless given), then score. Works in the browser and in Node 18+. The app's
 // own spot scores use src/scores.js (one shared forecast, stored records).
 
+import { visitLift } from './fidelity.js';
 import { forecastUrl } from './weather.js';
 import { groupInputs } from './day.js';
 import { localUrls, parseLocal, since90 } from './local.js';
@@ -67,5 +68,5 @@ export async function scoreSpotLive({ spot, data, groupModels, profiles, date, r
   }
   const threatened = new Set(data.species.filter((s) => s.threatened).map((s) => s.id));
   const speciesGroup = new Map(data.species.map((s) => [s.id, s.group]));
-  return scoreSpot({ spot, groupModels, profiles, inputs, date, local: rec.local, herpTotal: rec.herpTotal, hours, calibration, threatened, habitat, speciesGroup, mix, runoff, searched });
+  return scoreSpot({ spot, groupModels, profiles, inputs, date, local: rec.local, herpTotal: rec.herpTotal, hours, calibration, threatened, habitat, speciesGroup, mix, runoff, searched, lift: visitLift(data.species, data['species-profiles'] || []) });
 }

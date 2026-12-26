@@ -54,3 +54,51 @@ export function parseLocal({ allTime, recent, total }, species) {
   }
   return { local, herpTotal: total?.total_results ?? 0 };
 }
+
+/** Years of records that count as recent repeat visits, and how near the walk they must be (judgement calls). */
+export const VISIT_YEARS = 5;
+export const VISIT_M = 300;
+
+/** URL for one page of public herp records near a spot since a date (for visits). */
+export const visitsUrl = (spot, since, page = 1, radiusKm = spot.sightings?.radiusKm ?? 2) =>
+  `${API}/observations?lat=${spot.location.lat}&lng=${spot.location.lng}&radius=${radiusKm}&taxon_id=${HERPS}&quality_grade=research&verifiable=true&d1=${since}&per_page=200&page=${page}&order_by=id&order=asc`;
+
+function segmentM(p, a, b) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0;
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+}
+
+/** Whether a [lat, lng] point is within `m` metres of any of the spot's walks (or its point, with no route). */
+export function nearWalk(lat, lng, spot, route, m = VISIT_M) {
+  const k = 111320 * Math.cos((lat * Math.PI) / 180);
+  const xy = (a, b) => [b * k, a * 110574];
+  const p = xy(lat, lng);
+  const paths = (route?.options ?? []).map((o) => o.path).filter((x) => x?.length);
+  if (!paths.length) return segmentM(p, xy(spot.location.lat, spot.location.lng), xy(spot.location.lat, spot.location.lng)) <= m;
+  return paths.some((path) => path.length === 1 ? segmentM(p, xy(...path[0]), xy(...path[0])) <= m : path.slice(1).some((q, i) => segmentM(p, xy(...path[i]), xy(...q)) <= m));
+}
+
+/**
+ * Separate visits per species: records on different days or by different
+ * people, at public positions good to 300 m, within VISIT_M of a walk. One
+ * person's ten photos from one night are one visit. Obscured records
+ * (threatened species, private positions) never count here: their places are
+ * hidden on purpose.
+ * @returns {Record<string, number>}
+ */
+export function countVisits(observations, species, spot, route) {
+  const byTaxon = taxonMap(species);
+  const seen = {};
+  for (const o of observations) {
+    if (o.obscured || !o.location || !o.observed_on || (o.positional_accuracy ?? 0) > VISIT_M) continue;
+    const ids = [o.taxon?.id, ...(o.taxon?.ancestor_ids ?? [])].map((t) => byTaxon.get(t)).filter(Boolean);
+    if (!ids.length) continue;
+    const [lat, lng] = o.location.split(',').map(Number);
+    if (!nearWalk(lat, lng, spot, route)) continue;
+    (seen[ids[0]] ??= new Set()).add(`${o.user?.id}|${o.observed_on}`);
+  }
+  return Object.fromEntries(Object.entries(seen).map(([id, s]) => [id, s.size]));
+}
