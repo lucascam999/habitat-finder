@@ -1,0 +1,534 @@
+{
+ "built": "2026-12-26",
+ "method": "Usage: python3 -I scripts/fit-bush-cover/fit.py <records cache.json> [--save]",
+ "summary": {
+  "walks": 203,
+  "species": 65,
+  "kept": 31,
+  "positiveSlope": 43,
+  "positiveSlopeHeldOutGain": 69.5,
+  "positiveSlopeImproved": 31
+ },
+ "species": [
+  {
+   "id": "fletchers-frog",
+   "walks": 6,
+   "slope": 48.25,
+   "heldOutGain": -31.65,
+   "ref": 0.99,
+   "kept": false
+  },
+  {
+   "id": "screaming-tree-frog",
+   "walks": 5,
+   "slope": 16.11,
+   "heldOutGain": 3.33,
+   "ref": 0.98,
+   "kept": true
+  },
+  {
+   "id": "bandy-bandy",
+   "walks": 17,
+   "slope": 8.07,
+   "heldOutGain": 4.83,
+   "ref": 0.97,
+   "kept": true
+  },
+  {
+   "id": "whites-skink",
+   "walks": 25,
+   "slope": 7.35,
+   "heldOutGain": 14.83,
+   "ref": 0.94,
+   "kept": true
+  },
+  {
+   "id": "southern-death-adder",
+   "walks": 23,
+   "slope": 7.11,
+   "heldOutGain": 14.12,
+   "ref": 0.93,
+   "kept": true
+  },
+  {
+   "id": "giant-burrowing-frog",
+   "walks": 17,
+   "slope": 6.81,
+   "heldOutGain": 3.97,
+   "ref": 0.95,
+   "kept": true
+  },
+  {
+   "id": "small-eyed-snake",
+   "walks": 16,
+   "slope": 6.49,
+   "heldOutGain": -0.47,
+   "ref": 0.97,
+   "kept": false
+  },
+  {
+   "id": "mountain-dragon",
+   "walks": 38,
+   "slope": 5.05,
+   "heldOutGain": 20.91,
+   "ref": 0.93,
+   "kept": true
+  },
+  {
+   "id": "blotched-blue-tongue",
+   "walks": 11,
+   "slope": 5.03,
+   "heldOutGain": 0.9,
+   "ref": 0.93,
+   "kept": true
+  },
+  {
+   "id": "eastern-stony-creek-frog",
+   "walks": 10,
+   "slope": 4.72,
+   "heldOutGain": 2.51,
+   "ref": 0.97,
+   "kept": true
+  },
+  {
+   "id": "yellow-bellied-water-skink",
+   "walks": 14,
+   "slope": 4.66,
+   "heldOutGain": 3.61,
+   "ref": 0.95,
+   "kept": true
+  },
+  {
+   "id": "burtons-legless-lizard",
+   "walks": 16,
+   "slope": 4.38,
+   "heldOutGain": 9.29,
+   "ref": 0.93,
+   "kept": true
+  },
+  {
+   "id": "blue-mountains-tree-frog",
+   "walks": 11,
+   "slope": 4.18,
+   "heldOutGain": 1.87,
+   "ref": 0.95,
+   "kept": true
+  },
+  {
+   "id": "verreauxs-tree-frog",
+   "walks": 11,
+   "slope": 4.05,
+   "heldOutGain": 3.67,
+   "ref": 0.96,
+   "kept": true
+  },
+  {
+   "id": "eastern-banjo-frog",
+   "walks": 7,
+   "slope": 4.03,
+   "heldOutGain": 1.41,
+   "ref": 0.9,
+   "kept": true
+  },
+  {
+   "id": "tiger-snake",
+   "walks": 18,
+   "slope": 3.92,
+   "heldOutGain": 0.09,
+   "ref": 0.92,
+   "kept": true
+  },
+  {
+   "id": "thick-tailed-gecko",
+   "walks": 14,
+   "slope": 3.89,
+   "heldOutGain": 3.25,
+   "ref": 0.9,
+   "kept": true
+  },
+  {
+   "id": "red-crowned-toadlet",
+   "walks": 31,
+   "slope": 3.72,
+   "heldOutGain": 7.26,
+   "ref": 0.89,
+   "kept": true
+  },
+  {
+   "id": "black-rock-skink",
+   "walks": 11,
+   "slope": 3.71,
+   "heldOutGain": 9.3,
+   "ref": 0.87,
+   "kept": true
+  },
+  {
+   "id": "mustard-bellied-snake",
+   "walks": 9,
+   "slope": 3.59,
+   "heldOutGain": 0.1,
+   "ref": 0.93,
+   "kept": true
+  },
+  {
+   "id": "lesueurs-stony-creek-frog",
+   "walks": 13,
+   "slope": 3.25,
+   "heldOutGain": 3.01,
+   "ref": 0.9,
+   "kept": true
+  },
+  {
+   "id": "common-scaly-foot",
+   "walks": 46,
+   "slope": 3.23,
+   "heldOutGain": 8.52,
+   "ref": 0.93,
+   "kept": true
+  },
+  {
+   "id": "wallum-rocket-frog",
+   "walks": 16,
+   "slope": 3.15,
+   "heldOutGain": 1.17,
+   "ref": 0.9,
+   "kept": true
+  },
+  {
+   "id": "diamond-python",
+   "walks": 88,
+   "slope": 2.46,
+   "heldOutGain": 4.95,
+   "ref": 0.84,
+   "kept": true
+  },
+  {
+   "id": "narrow-fringed-frog",
+   "walks": 6,
+   "slope": 2.41,
+   "heldOutGain": 0.11,
+   "ref": 0.9,
+   "kept": true
+  },
+  {
+   "id": "lesueurs-velvet-gecko",
+   "walks": 9,
+   "slope": 2.27,
+   "heldOutGain": -1.65,
+   "ref": 0.87,
+   "kept": false
+  },
+  {
+   "id": "highlands-copperhead",
+   "walks": 10,
+   "slope": 2.25,
+   "heldOutGain": 1.58,
+   "ref": 0.91,
+   "kept": true
+  },
+  {
+   "id": "copper-tailed-skink",
+   "walks": 50,
+   "slope": 2.23,
+   "heldOutGain": 4.37,
+   "ref": 0.87,
+   "kept": true
+  },
+  {
+   "id": "pink-tongued-skink",
+   "walks": 6,
+   "slope": 1.91,
+   "heldOutGain": -0.47,
+   "ref": 0.92,
+   "kept": false
+  },
+  {
+   "id": "dwarf-crowned-snake",
+   "walks": 5,
+   "slope": 1.56,
+   "heldOutGain": -23.75,
+   "ref": 0.99,
+   "kept": false
+  },
+  {
+   "id": "lace-monitor",
+   "walks": 103,
+   "slope": 1.5,
+   "heldOutGain": 1.94,
+   "ref": 0.82,
+   "kept": true
+  },
+  {
+   "id": "brown-tree-snake",
+   "walks": 13,
+   "slope": 1.5,
+   "heldOutGain": 0.0,
+   "ref": 0.86,
+   "kept": false
+  },
+  {
+   "id": "cunninghams-skink",
+   "walks": 32,
+   "slope": 1.21,
+   "heldOutGain": 0.65,
+   "ref": 0.81,
+   "kept": true
+  },
+  {
+   "id": "eastern-bearded-dragon",
+   "walks": 24,
+   "slope": 1.18,
+   "heldOutGain": 3.65,
+   "ref": 0.91,
+   "kept": true
+  },
+  {
+   "id": "marsh-snake",
+   "walks": 14,
+   "slope": 1.18,
+   "heldOutGain": -1.84,
+   "ref": 0.77,
+   "kept": false
+  },
+  {
+   "id": "leaf-green-tree-frog",
+   "walks": 46,
+   "slope": 1.07,
+   "heldOutGain": 1.16,
+   "ref": 0.83,
+   "kept": true
+  },
+  {
+   "id": "red-throated-skink",
+   "walks": 13,
+   "slope": 1.01,
+   "heldOutGain": 0.06,
+   "ref": 0.84,
+   "kept": true
+  },
+  {
+   "id": "common-eastern-froglet",
+   "walks": 87,
+   "slope": 0.86,
+   "heldOutGain": -4.14,
+   "ref": 0.84,
+   "kept": false
+  },
+  {
+   "id": "eastern-stone-gecko",
+   "walks": 11,
+   "slope": 0.5,
+   "heldOutGain": -2.0,
+   "ref": 0.89,
+   "kept": false
+  },
+  {
+   "id": "pale-flecked-garden-skink",
+   "walks": 15,
+   "slope": 0.26,
+   "heldOutGain": -0.37,
+   "ref": 0.71,
+   "kept": false
+  },
+  {
+   "id": "land-mullet",
+   "walks": 12,
+   "slope": 0.23,
+   "heldOutGain": -0.48,
+   "ref": 0.8,
+   "kept": false
+  },
+  {
+   "id": "broad-tailed-gecko",
+   "walks": 71,
+   "slope": 0.13,
+   "heldOutGain": -0.57,
+   "ref": 0.73,
+   "kept": false
+  },
+  {
+   "id": "jacky-dragon",
+   "walks": 57,
+   "slope": 0.07,
+   "heldOutGain": 0.42,
+   "ref": 0.82,
+   "kept": true
+  },
+  {
+   "id": "blackish-blind-snake",
+   "walks": 20,
+   "slope": -0.16,
+   "heldOutGain": -17.77,
+   "ref": 0.73,
+   "kept": false
+  },
+  {
+   "id": "weasel-skink",
+   "walks": 41,
+   "slope": -0.39,
+   "heldOutGain": -0.04,
+   "ref": 0.72,
+   "kept": false
+  },
+  {
+   "id": "eastern-dwarf-tree-frog",
+   "walks": 22,
+   "slope": -0.42,
+   "heldOutGain": -3.25,
+   "ref": 0.73,
+   "kept": false
+  },
+  {
+   "id": "golden-crowned-snake",
+   "walks": 33,
+   "slope": -0.43,
+   "heldOutGain": 0.01,
+   "ref": 0.69,
+   "kept": false
+  },
+  {
+   "id": "eastern-water-skink",
+   "walks": 109,
+   "slope": -0.46,
+   "heldOutGain": 0.09,
+   "ref": 0.76,
+   "kept": false
+  },
+  {
+   "id": "yellow-faced-whipsnake",
+   "walks": 25,
+   "slope": -0.71,
+   "heldOutGain": -0.22,
+   "ref": 0.66,
+   "kept": false
+  },
+  {
+   "id": "tylers-tree-frog",
+   "walks": 6,
+   "slope": -0.72,
+   "heldOutGain": -0.67,
+   "ref": 0.62,
+   "kept": false
+  },
+  {
+   "id": "dark-flecked-garden-skink",
+   "walks": 63,
+   "slope": -0.93,
+   "heldOutGain": -18.18,
+   "ref": 0.72,
+   "kept": false
+  },
+  {
+   "id": "eastern-brown-snake",
+   "walks": 17,
+   "slope": -0.95,
+   "heldOutGain": 0.01,
+   "ref": 0.64,
+   "kept": false
+  },
+  {
+   "id": "water-dragon",
+   "walks": 105,
+   "slope": -1.1,
+   "heldOutGain": 5.21,
+   "ref": 0.71,
+   "kept": false
+  },
+  {
+   "id": "red-bellied-black-snake",
+   "walks": 83,
+   "slope": -1.16,
+   "heldOutGain": 1.49,
+   "ref": 0.71,
+   "kept": false
+  },
+  {
+   "id": "three-toed-skink",
+   "walks": 29,
+   "slope": -1.29,
+   "heldOutGain": -56.62,
+   "ref": 0.59,
+   "kept": false
+  },
+  {
+   "id": "perons-tree-frog",
+   "walks": 50,
+   "slope": -1.46,
+   "heldOutGain": -0.86,
+   "ref": 0.68,
+   "kept": false
+  },
+  {
+   "id": "green-tree-frog",
+   "walks": 6,
+   "slope": -1.47,
+   "heldOutGain": 0.0,
+   "ref": 0.65,
+   "kept": false
+  },
+  {
+   "id": "common-tree-snake",
+   "walks": 40,
+   "slope": -1.73,
+   "heldOutGain": -2.47,
+   "ref": 0.6,
+   "kept": false
+  },
+  {
+   "id": "bar-sided-skink",
+   "walks": 21,
+   "slope": -1.98,
+   "heldOutGain": 0.93,
+   "ref": 0.58,
+   "kept": false
+  },
+  {
+   "id": "striped-marsh-frog",
+   "walks": 60,
+   "slope": -2.11,
+   "heldOutGain": -3.54,
+   "ref": 0.6,
+   "kept": false
+  },
+  {
+   "id": "eastern-short-necked-turtle",
+   "walks": 25,
+   "slope": -2.41,
+   "heldOutGain": 3.22,
+   "ref": 0.55,
+   "kept": false
+  },
+  {
+   "id": "eastern-snake-necked-turtle",
+   "walks": 38,
+   "slope": -2.64,
+   "heldOutGain": -14.89,
+   "ref": 0.59,
+   "kept": false
+  },
+  {
+   "id": "snake-eyed-skink",
+   "walks": 29,
+   "slope": -2.65,
+   "heldOutGain": -3.03,
+   "ref": 0.56,
+   "kept": false
+  },
+  {
+   "id": "eastern-blue-tongue",
+   "walks": 56,
+   "slope": -3.33,
+   "heldOutGain": 4.7,
+   "ref": 0.57,
+   "kept": false
+  },
+  {
+   "id": "gully-shadeskink",
+   "walks": 6,
+   "slope": -4.51,
+   "heldOutGain": 0.0,
+   "ref": 0.32,
+   "kept": false
+  }
+ ]
+}

@@ -45,6 +45,13 @@
             }
           }
         },
+        "bush": {
+          "type": "object",
+          "description": "How the species' records follow the share of bush within 1 km of a walk, fitted on Sydney walks with effort held constant and kept only where it held up on later years (scripts/fit-bush-cover/fit.py). slope is per unit share, already halved; ref is the median share where it was recorded. src/spot-habitat.js coverShare() only marks walks down, never up.",
+          "additionalProperties": false,
+          "required": ["slope", "ref", "walks", "source"],
+          "properties": { "slope": { "type": "number", "minimum": 0, "maximum": 6 }, "ref": { "type": "number", "minimum": 0, "maximum": 1 }, "walks": { "type": "integer", "minimum": 5 }, "source": { "type": "string" } }
+        },
         "gardens": {
           "description": "True when a source in this profile (its where or summary) says the species also lives in gardens, suburbs or on houses, so the part of a walk beside houses counts in full for it. Left out for every other species.",
           "const": true
