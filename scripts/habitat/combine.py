@@ -78,6 +78,17 @@ def load_public(tile):
     return polys(shapely.transform(shape(json.load(open(p))), to_m)) if p else None
 
 
+def seamless(public, x, y, k):
+    """Each tile's public land was shrunk by 20 m on its own, so the shrink also
+    ran along every tile edge and left a 40 m strip of nothing on each one: thin
+    dark lines dead straight across the overview (Lucas, 26 Dec 2026). Close
+    gaps under 60 m, but only within 30 m of a tile edge."""
+    edges = [cell_box(tx, ty, TILE_ZOOM).boundary for tx in range(x * k, x * k + k) for ty in range(y * k, y * k + k)]
+    strips = shapely.union_all(edges).buffer(30, cap_style='flat')
+    closed = public.buffer(30, quad_segs=2).buffer(-30, quad_segs=2)
+    return polys(shapely.union(public, closed.intersection(strips)))
+
+
 def overview_cell(cell):
     """Zone shapes of one zoom 10 cell, gaps under 60 m closed and simplified,
     clipped to the cell and to public land shrunk by 20 m."""
@@ -88,7 +99,10 @@ def overview_cell(cell):
     pub = [g for g in (load_public(t) for t in inner) if g is not None]
     if not pub:
         return cell, {}, None
-    public = polys(shapely.union_all(pub))
+    # Neighbouring tiles' public land too, so the seams on the cell's own edge close.
+    around = [g for g in (load_public(f'{tx}_{ty}') for tx in range(x * k - 1, x * k + k + 1) for ty in range(y * k - 1, y * k + k + 1)
+                          if not (x * k <= tx < x * k + k and y * k <= ty < y * k + k)) if g is not None]
+    public = seamless(polys(shapely.union_all(pub + around)), x, y, k).intersection(cell_box(x, y, OVERVIEW_ZOOM).buffer(1))
     # One ring of neighbouring tiles, so closing works across the cell edge.
     ring = [f'{tx}_{ty}' for tx in range(x * k - 1, x * k + k + 1) for ty in range(y * k - 1, y * k + k + 1)]
     by_zone = {}
