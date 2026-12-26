@@ -109,6 +109,16 @@ Lucas asked why the Bobbin Head cruise showed about 89% for frogs. The find rate
 
 The direction for frogs comes from the national frog survey guidelines (road drives suit big mobile frogs and miss tree frogs and small ones) and for snakes from Hartmann et al. 2009. **Every size is a judgement call**: no Australian study found compares driving with walking per hour. Lucas's logged cruises carry the rate, so a blank drive counts less against a species a car rarely finds.
 
+### Are cruises scored too low against walks? (checked 26 Dec 2026)
+
+Walks and cruises now share one top list, and no cruise made the top 10 near Sydney that day. The scores were checked and left alone.
+
+- **For snakes, cruises already lead.** All spots 20 km away, made-up nights: with 24 C, humid and 8 mm of rain in 3 days, the best cruise has a 17% chance of a snake in 2 hours and the best walk 13%. Cruises fill 8 of the top 10 for snakes on that night, 5 on a warm dry night and 10 on a mild damp one.
+- **For everything, walks lead because of frogs.** Most frogs are found by call at water, which a car drives past. On the same humid night the best cruise is 15th (4.0 against 5.6), on a hot dry night 7th (4.3 against 5.0), and after 30 mm of rain 42nd.
+- **The one number that decides it is the snake rate, 1.5.** At 3, cruises would take 5 to 7 of the top 10 on every one of those nights. The only study found that gives both rates for one place works out at about 3 (Hartmann 2009, Brazil, road-killed snakes possibly counted, people in the car not given). In arid Australia a drive found roughly 1.3 to 1.9 snakes an hour, 91% of them alive (our sum from McDonald 2012: 375 snakes in 11,858 km at 40 to 60 km/h), but nobody walked there to compare. The Australian reptile guidelines cite Milton 1980 as finding road transects the most efficient method, with the most variable results (those reptile and arid figures were read through a page reader: [guidelines](https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-reptiles.pdf), [McDonald 2012](https://www.researchgate.net/publication/256941629_Snakes_on_roads_An_arid_Australian_perspective)).
+- **Why it stays.** The direction is right and well supported. The size is not measured for Sydney, and 1.5 already sits near half of the one estimate on a log scale (1.7), the same caution used for the species curves. Raising it would put cruises on top on the strength of one Brazilian forest.
+- **What would change it.** Logged drives, blank ones included, or a study of driving against walking for east coast snakes.
+
 ## How it keeps learning
 
 1. **Every load** pulls tonight's forecast (Open-Meteo) and the last 90 days of local records (iNaturalist), and rescores every spot. So the picture changes day to day.
