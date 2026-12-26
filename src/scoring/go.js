@@ -12,6 +12,7 @@
 
 import { anyOf, seasonOn } from './model.js';
 import { worthOf } from './site.js';
+import { DAY_GROUP } from './day.js';
 
 export const BANDS = [
   { fromPercentile: 0, word: "Don't bother" },
@@ -34,18 +35,18 @@ export function percentileIn(q, x, ps = q.map((_, i) => (i * 100) / (q.length - 
 }
 
 /** Band for a percentile (null: no forecast). */
-export function goLevel(pct, vetoed = false) {
+export function goLevel(pct, vetoed = false, unit = 'night') {
   if (pct === null || pct === undefined) return { level: 'na', word: 'No forecast', fill: 0, pct: null, why: 'No forecast yet' };
   const p = vetoed ? 0 : pct;
   const level = BANDS.filter((b) => p >= b.fromPercentile).length - 1;
   const tens = Math.min(10, Math.max(0, Math.round(p / 10)));
-  const why = vetoed ? 'Safety veto tonight (gusts, storm or flood rain)' : tens >= 10 ? 'Among the best nights of the year' : `Better than ${tens} in 10 nights`;
+  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)` : tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`;
   return { level, word: BANDS[level].word, fill: p / 100, pct: p, why };
 }
 
 // Registry: bands, profiles and species, set once by the scorer.
 let ctx = { bands: new Map(), profiles: new Map(), speciesById: new Map(), groupSpecies: {} };
-let currentNight = { groups: {}, species: {}, overall: null };
+let currentNight = { groups: {}, species: {}, overall: null, day: { pct: null, vetoed: false } };
 
 export function configureGo({ bands = [], profiles = new Map(), species = [], profilesFor = null }) {
   const groupSpecies = {};
@@ -75,12 +76,14 @@ function groupSeason(gid, date, profiles = ctx.profiles) {
  * so the colour follows Unseen only, Targets only and the spot's own mix).
  */
 export function nightOf(score) {
-  const out = { groups: {}, species: {}, overall: null, overallVetoed: false };
+  const out = { groups: {}, species: {}, overall: null, overallVetoed: false, day: { pct: null, vetoed: false } };
   if (!score?.groups) return out;
   const profs = profilesOf(score);
   let wSum = 0;
   let pSum = 0;
   let vetoedAll = true;
+  let dayW = 0;
+  let dayP = 0;
   for (const [gid, g] of Object.entries(score.groups)) {
     const cond = g.conditions;
     if (!cond) continue;
@@ -92,8 +95,12 @@ export function nightOf(score) {
       const sb = ctx.bands.get(s.speciesId) ?? band;
       const pct = sb ? percentileIn(sb.q, vetoed ? 0 : s.season * s.weather) : null;
       out.species[s.speciesId] = { pct, vetoed, basis: ctx.bands.get(s.speciesId)?.basis ?? 'group' };
-      if (NIGHT.includes(gid) && pct !== null) {
-        const w = Math.max(1e-6, s.bestDay * worthOf(ctx.speciesById.get(s.speciesId), profs.get(s.speciesId), gid));
+      if (pct === null) continue;
+      const w = Math.max(1e-6, s.bestDay * worthOf(ctx.speciesById.get(s.speciesId), profs.get(s.speciesId)));
+      if (gid === DAY_GROUP) {
+        dayW += w;
+        dayP += w * (vetoed ? 0 : pct);
+      } else if (NIGHT.includes(gid)) {
         wSum += w;
         pSum += w * (vetoed ? 0 : pct);
         if (!vetoed) vetoedAll = false;
@@ -101,8 +108,7 @@ export function nightOf(score) {
     }
   }
   if (wSum > 0) { out.overall = pSum / wSum; out.overallVetoed = vetoedAll; }
-  // A dusk-only spot: its overall night is the dusk group's (audit, 22 Dec).
-  else if (out.groups.dusk) { out.overall = out.groups.dusk.pct; out.overallVetoed = out.groups.dusk.vetoed; }
+  if (dayW > 0) out.day = { pct: dayP / dayW, vetoed: out.groups[DAY_GROUP].vetoed };
   return out;
 }
 
@@ -121,18 +127,20 @@ export function setCurrentNight(nights) {
     groups: Object.fromEntries(Object.entries(groups).map(([k, vs]) => [k, pick(vs)])),
     species: Object.fromEntries(Object.entries(species).map(([k, vs]) => [k, pick(vs)])),
     overall: median(nights.map((n) => n.overall)),
-    overallVetoed: nights.filter((n) => n.overallVetoed).length * 2 > nights.length
+    overallVetoed: nights.filter((n) => n.overallVetoed).length * 2 > nights.length,
+    day: pick(nights.map((n) => n.day))
   };
 }
 export const getCurrentNight = () => currentNight;
 
 // Spot tables: best-night potential of every scored spot in range, per site
 // score, group and species, so a colour also says how good the spot is.
-let spotTables = { site: [], groups: {}, species: {} };
+let spotTables = { site: [], siteDay: [], groups: {}, species: {} };
 export function setSpotTables(t) {
   const sort = (xs) => [...xs].sort((a, b) => a - b);
   spotTables = {
     site: sort(t.site ?? []),
+    siteDay: sort(t.siteDay ?? []),
     groups: Object.fromEntries(Object.entries(t.groups ?? {}).map(([k, v]) => [k, sort(v)])),
     species: Object.fromEntries(Object.entries(t.species ?? {}).map(([k, v]) => [k, sort(v)]))
   };
@@ -157,7 +165,7 @@ export function combine(night, spotPct) {
   const tens = Math.min(10, Math.max(0, Math.round(spotPct / 10)));
   const spotWhy = spotPct >= 90 ? 'one of the best spots in range' : `better than ${tens} in 10 spots in range`;
   const level = Math.min(night.level, spot.level);
-  return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, why: `Night: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };
+  return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, why: `${night.unit === 'day' ? 'Day' : 'Night'}: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };
 }
 
 /**
@@ -166,25 +174,29 @@ export function combine(night, spotPct) {
  * those animals and, with spotBest (the spot's best-night chance), how good
  * the spot is. night defaults to tonight.
  */
-export function goFor(_chance, { group, speciesId, spotBest = null } = {}, night = currentNight) {
-  const v = speciesId ? night.species[speciesId] : group ? night.groups[group] : { pct: night.overall, vetoed: night.overallVetoed };
-  const g = goLevel(v?.pct ?? null, v?.vetoed);
+export function goFor(_chance, { group, speciesId, part = 'night', table = group, spotBest = null } = {}, night = currentNight) {
+  const byDay = speciesId ? ctx.speciesById.get(speciesId)?.group === DAY_GROUP : group ? group === DAY_GROUP : part === 'day';
+  const v = speciesId ? night.species[speciesId] : group ? night.groups[group] : byDay ? night.day : { pct: night.overall, vetoed: night.overallVetoed };
+  const g = { ...goLevel(v?.pct ?? null, v?.vetoed, byDay ? 'day' : 'night'), unit: byDay ? 'day' : 'night' };
   // No chance at all is never worth going, whatever the night (audit, 22 Dec).
-  if (_chance === 0 && g.level !== 'na') return { ...goLevel(0), why: 'No chance here tonight' };
+  if (_chance === 0 && g.level !== 'na') return { ...goLevel(0), why: byDay ? 'No chance here today' : 'No chance here tonight' };
   if (v?.basis === 'group-season') g.why += ' (season borrowed from its group: few records)';
   if (spotBest === null) return g;
-  const arr = speciesId ? spotTables.species[speciesId] : group ? spotTables.groups[group] : spotTables.site;
+  const arr = speciesId ? spotTables.species[speciesId] : group ? spotTables.groups[table] : byDay ? spotTables.siteDay : spotTables.site;
   return combine(g, spotPercentile(arr, spotBest));
 }
 
 /** Band for a site score: the night for its species, and the spot itself. */
 export function siteGo(site) {
-  if (site?.vetoed) return goLevel(0, true);
-  const g = goFor(null, {}, site?.night ?? currentNight);
-  return combine(g, spotPercentile(spotTables.site, site?.parts?.place));
+  const part = site?.part ?? 'night';
+  if (site?.vetoed) return goLevel(0, true, part);
+  const g = goFor(null, { part }, site?.night ?? currentNight);
+  return combine(g, spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place));
 }
 
-/** Tonight's verdict for the night alone (top of Tonight). */
+/** Today's verdict for the day alone. */
+export const dayGo = () => goFor(null, { part: 'day' });
+/** Tonight's verdict for the night alone (top of Today). */
 export const nightGo = (group) => goFor(null, group ? { group } : {});
 
 /**

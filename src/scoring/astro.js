@@ -64,6 +64,12 @@ export function sunsetUtc(date, lat, lng) {
   return Math.round(lo);
 }
 
+/** Minutes of daylight on a local date, sunrise to sunset (the day is even about solar noon). */
+export function dayLengthMin(date, lat, lng) {
+  const noon = Date.parse(`${date}T12:00:00Z`) - (lng / 15) * 3600000;
+  return Math.max(0, (2 * (sunsetUtc(date, lat, lng) - noon)) / 60000);
+}
+
 /** Moon altitude in degrees at a time and place. */
 export function moonAltitude(date, lat, lng) {
   const d = toDays(date);

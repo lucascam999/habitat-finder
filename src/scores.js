@@ -9,6 +9,8 @@
 // Display stays elsewhere: this only returns rows.
 import { localDate } from './scoring/live.js';
 import { nightInputs, windowHours, roughLines } from './scoring/weather.js';
+import { DAY_GROUP, groupInputs, onlyParts, partChance, partsOf } from './scoring/day.js';
+import { sunsetUtc } from './scoring/astro.js';
 import { getSnapshot, gridKey } from './scoring/forecast.js';
 import { forecastStore } from './forecast-store.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
@@ -24,6 +26,7 @@ import { kmBetween } from './data.js';
 import { runoffSpots } from './spot-habitat.js';
 
 const CONCURRENCY = 4;
+const DAY_TAXA = ['snake', 'lizard', 'turtle'];
 
 /** The same score with every species at its best-night chance. */
 const bestNight = (score) => ({
@@ -107,7 +110,7 @@ export function createScorer(data, opts = {}) {
     const om = s.byKey[gridKey(spot.location.lat, spot.location.lng)];
     const inputs = {};
     try {
-      for (const gm of groupModels.values()) inputs[gm.id] = nightInputs(om, day, gm.window, spot.location);
+      for (const gm of groupModels.values()) inputs[gm.id] = groupInputs(om, day, gm, spot.location);
     } catch {
       return { reason: `No forecast for ${day}` };
     }
@@ -130,33 +133,33 @@ export function createScorer(data, opts = {}) {
       if (d < bd && snap.byKey[gridKey(s.location.lat, s.location.lng)]) { bd = d; best = s; }
     }
     if (!best) return null;
-    try { return nightInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm.window, best.location); } catch { return null; }
+    try { return groupInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm, best.location); } catch { return null; }
   }
 
-  /** The forecast at one spot on a date, for night and dusk animals; null when there is none. */
+  /** The forecast at one spot on a date, for night and day (`dusk`) animals; null when there is none. */
   function weatherAt(spot, day = date) {
     const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
-    const at = (id) => { try { return nightInputs(om, day, groupModels.get(id).window, spot.location); } catch { return null; } };
+    const at = (id) => { try { return groupInputs(om, day, groupModels.get(id), spot.location); } catch { return null; } };
     return om ? { night: at('snakes'), dusk: at('dusk') } : null;
   }
 
-  /** Tonight at a scored spot, half hour by half hour (scoring/times.js); null without a score. */
-  function eveningAt(spot, dusk = false) {
+  /** Today at a scored spot, half hour by half hour (scoring/times.js), for a Day / Night / All choice; null without a score. */
+  function eveningAt(spot, time = 'night') {
     const row = rows.get(spot.id);
     const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
-    return row && om ? evening(row.score, { om, date, place: spot.location, groupModels: modelsAt(spot, date), profiles: profilesAt(spot), dusk }) : null;
+    return row && om ? evening(row.score, { om, date, place: spot.location, groupModels: modelsAt(spot, date), profiles: profilesAt(spot), parts: partsOf(time) }) : null;
   }
 
   /**
-   * Hours from 3pm to midnight tonight when any spot's forecast has a
+   * Hours from 6am to midnight today (3pm on for a night out) when any spot's forecast has a
    * thunderstorm (weather code 95 or more), even outside the search window,
    * so a storm before or after it is never hidden. Our forecast, not a warning.
    */
-  function stormHours(day = date) {
+  function stormHours(day = date, from = 15) {
     if (!snap) return [];
     const hours = new Set();
     for (const om of new Set(allSpots.filter(inArea).map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean))) {
-      for (let h = 15; h < 24; h++) {
+      for (let h = from; h < 24; h++) {
         const i = om.hourly.time.indexOf(`${day}T${String(h).padStart(2, '0')}:00`);
         if (i >= 0 && om.hourly.weather_code[i] >= 95) hours.add(h);
       }
@@ -168,7 +171,10 @@ export function createScorer(data, opts = {}) {
   function roughWeather(spots, group = 'snakes') {
     const gm = groupModels.get(group);
     if (!snap || !gm) return [];
-    const hours = spots.map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean).map((om) => windowHours(om, date, gm.window)).filter((h) => h.length);
+    const hours = spots.map((s) => {
+      const om = snap.byKey[gridKey(s.location.lat, s.location.lng)];
+      try { return om ? windowHours(om, date, gm.window.best ? groupInputs(om, date, gm, s.location).window : gm.window) : []; } catch { return []; }
+    }).filter((h) => h.length);
     return roughLines(hours, gm.vetoes.find((v) => v.input === 'gustMax')?.above ?? null);
   }
 
@@ -177,14 +183,31 @@ export function createScorer(data, opts = {}) {
   const gateWalks = new Map();
   const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
 
+  /** Has the sun set on the day being scored? Then All means tonight only. */
+  const dayOver = (day = date) => day === date && allSpots.length > 0 && now() > sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng);
+  /** The outings a Day / Night / All choice still covers. */
+  const partsNow = (time, day = date) => (time === 'all' && dayOver(day) ? ['night'] : partsOf(time));
+
+  /**
+   * Site score of a score at a spot, for a Day / Night / All choice. All is the
+   * better of the two outings, never the sum: one trip is one or the other.
+   */
+  function siteOf(spot, full, km, time, parts = partsNow(time, full.date)) {
+    // A road that is only open by day has no night out.
+    const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
+    const one = (part) => {
+      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part });
+      const s = of(score);
+      // Over a safety limit the score is 0; ifCalm is what it would be without it.
+      return { ...s, night: score.night, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
+    };
+    return parts.map(one).reduce((a, b) => (b.value > a.value || (b.value === a.value && (b.ifCalm ?? b).value >= (a.ifCalm ?? a).value) ? b : a));
+  }
+
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
-  function site(spotId, km = null) {
+  function site(spotId, km = null, time = 'night') {
     const row = rows.get(spotId);
-    if (!row) return null;
-    const of = (score) => siteScore(score, { spot: row.spot, speciesById, profiles: profilesAt(row.spot), km, gateWalkKm: gateWalk(row.spot) });
-    const now = of(row.score);
-    // Over a safety limit the score is 0; ifCalm is what it would be without it.
-    return { ...now, night: row.score.night, ifCalm: now.vetoed ? of(withoutVeto(row.score)) : null };
+    return row ? siteOf(row.spot, row.score, km, time) : null;
   }
   const regions = data['regional-profiles'] || [];
   const region = regionsOf(allSpots, regions);
@@ -205,11 +228,12 @@ export function createScorer(data, opts = {}) {
     if (!resolved()) return;
     setCurrentNight([...rows.values()].filter((r) => inArea(r.spot)).map((r) => r.score.night));
     // Spot tables: each spot's best-night potential, for the spot half of a colour.
-    const t = { site: [], groups: {}, species: {} };
+    const t = { site: [], siteDay: [], groups: {}, species: {} };
     for (const [id, r] of rows) {
       if (!inArea(r.spot)) continue;
-      const place = site(id)?.parts?.place;
-      if (place !== undefined) t.site.push(place);
+      t.site.push(site(id).parts.place);
+      t.siteDay.push(site(id, null, 'day').parts.place);
+      for (const x of DAY_TAXA) (t.groups[`day-${x}`] ??= []).push(partChance(r.score, 'day', (sid) => taxonOf.get(sid) === x, 'bestDay'));
       for (const [gid, g] of Object.entries(r.score.groups)) {
         (t.groups[gid] ??= []).push(g.bestDay);
         for (const s of g.species) (t.species[s.speciesId] ??= []).push(s.bestDay);
@@ -286,22 +310,14 @@ export function createScorer(data, opts = {}) {
     spots = spots.filter((s) => rows.has(s.id));
     const taxon = { snakes: 'snake', frogs: 'frog' }[filter.group];
     if (taxon && !filter.speciesId) {
-      // Snakes or Frogs only: chance of any of that taxon's species in tonight's (or dusk's) groups.
-      const groups = filter.time === 'dusk' ? ['dusk'] : ['frogs', 'snakes', 'geckos'];
-      return new Map(spots.map((s) => {
-        const sp = groups.flatMap((g) => scoreOf(s).groups[g]?.species || []).filter((x) => taxonOf.get(x.speciesId) === taxon);
-        return [s.id, 1 - sp.reduce((miss, x) => miss * (1 - x.today), 1)];
-      }));
+      // Snakes or Frogs only: chance of any of that taxon's species, by day or by night.
+      return new Map(spots.map((s) => [s.id, Math.max(...partsNow(filter.time).map((part) => partChance(scoreOf(s), part, (id) => taxonOf.get(id) === taxon)))]));
     }
-    if (!filter.speciesId && filter.time !== 'dusk') {
+    if (!filter.speciesId) {
       // Overall: the site score, so travel, track and Lucas's targets count.
-      return new Map(spots.map((s) => [s.id, siteValue(site(s.id, filter.origin ? kmBetween(filter.origin, s.location) : null))]));
+      return new Map(spots.map((s) => [s.id, siteValue(site(s.id, filter.origin ? kmBetween(filter.origin, s.location) : null, filter.time))]));
     }
-    const ranked = rankSpots(spots.map((s) => ({ ...rows.get(s.id), score: scoreOf(s) })), {
-      speciesId: filter.speciesId || undefined,
-      kind: filter.time === 'dusk' ? 'dusk' : 'night',
-      limit: Infinity
-    });
+    const ranked = rankSpots(spots.map((s) => ({ ...rows.get(s.id), score: scoreOf(s) })), { speciesId: filter.speciesId, limit: Infinity });
     return new Map(ranked.map((r) => [r.spot.id, r.value]));
   }
 
@@ -325,6 +341,7 @@ export function createScorer(data, opts = {}) {
   const weekRaw = new Map();
   const weekPending = new Map();
   const weatherByDate = new Map(); // date -> frogs/snakes inputs at the first spot
+  const dayWeatherByDate = new Map(); // the same for the best hours by day
 
   /** The next `n` local dates starting today. */
   function nextDates(n = 7) {
@@ -364,15 +381,16 @@ export function createScorer(data, opts = {}) {
         let w = null;
         try { w = om ? nightInputs(om, d, groupModels.get('frogs').window, spots[0].location) : null; } catch { w = null; }
         weatherByDate.set(d, w);
+        let dw = null;
+        try { dw = om && groupModels.has(DAY_GROUP) ? groupInputs(om, d, groupModels.get(DAY_GROUP), spots[0].location) : null; } catch { dw = null; }
+        dayWeatherByDate.set(d, dw);
       }
     }
     return out;
   }
 
-  /** Site score for a week row. */
-  function siteFor(row, km = null) {
-    return { ...siteScore(row.score, { spot: row.spot, speciesById, profiles: profilesAt(row.spot), km, gateWalkKm: gateWalk(row.spot) }), night: row.score.night };
-  }
+  /** Site score for a week row, or any score at a spot. */
+  const siteFor = (row, km = null, time = 'night', parts = undefined) => siteOf(row.spot, row.score, km, time, parts);
 
   /**
    * Score a night that has been, from the weather as it turned out (night
@@ -390,7 +408,7 @@ export function createScorer(data, opts = {}) {
     if (walkId && calibration) try { others = learn(walkId); } catch { others = null; }
     const run = (inputs, hours) => ({ ...scoreSpot({ spot, groupModels: new Map([...modelsAt(spot, day)].filter(([id]) => inputs[id])), profiles: profilesAt(spot), inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id) }), region: regionAt(spot)?.id ?? null });
     const usual = {};
-    for (const gm of groupModels.values()) usual[gm.id] = nightInputs(om, day, gm.window, spot.location);
+    for (const gm of groupModels.values()) usual[gm.id] = groupInputs(om, day, gm, spot.location);
     const standard = run(usual);
     let own = null;
     if (windows) {
@@ -399,11 +417,11 @@ export function createScorer(data, opts = {}) {
       const dusk = windows.dusk && groupModels.has('dusk') && run({ dusk: at(windows.dusk) }, windows.dusk.hours);
       if (night || dusk) own = { ...(night || dusk), groups: { ...(night?.groups), ...(dusk?.groups) } };
     }
-    return { standard, own, ten: siteFor({ spot, score: standard }, km).ten, weather: usual.frogs ?? null };
+    return { standard, own, ten: siteFor({ spot, score: standard }, km, windows?.dusk && !windows.night ? 'day' : 'night').ten, weather: usual.frogs ?? null };
   }
 
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

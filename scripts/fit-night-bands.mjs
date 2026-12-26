@@ -19,7 +19,8 @@
 //    check is not fully independent; docs/research/night-bands.md says so.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { nightInputs, OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from '../src/scoring/weather.js';
+import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from '../src/scoring/weather.js';
+import { groupInputs } from '../src/scoring/day.js';
 import { groupConditions, guildModel, guildOf, seasonOn } from '../src/scoring/model.js';
 import { BANDS, percentileIn } from '../src/scoring/go.js';
 
@@ -114,7 +115,7 @@ for (const date of W.daily.time) {
   const row = { date, groups: {}, species: {}, vetoed: {} };
   for (const gm of groups) {
     let inputs;
-    try { inputs = nightInputs(om, date, gm.window, POINT); } catch { continue; }
+    try { inputs = groupInputs(om, date, gm, POINT); } catch { continue; }
     const cond = groupConditions(gm, inputs);
     const vetoed = cond.vetoes.length > 0;
     const weather = vetoed ? 0 : cond.activity * cond.detection;

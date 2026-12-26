@@ -23,7 +23,7 @@ const ZONE_LABEL = {
   'wetland-creek': 'Wetland, creek',
   none: 'Unmapped or cleared'
 };
-const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Night snakes', geckos: 'Geckos', dusk: 'Dusk only' };
+const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Night snakes', geckos: 'Geckos', dusk: 'Day reptiles' };
 const LIKELY_ORDER = { likely: 0, possible: 1, occasional: 2 };
 // Judgement call, not from a source: a slow herping search covers roughly
 // 1 to 1.5 km an hour. Shown as an estimate only.
@@ -94,7 +94,7 @@ export function directionsUrl(parking) {
   return `https://www.google.com/maps/dir/?api=1&destination=${parking.lat},${parking.lng}&travelmode=driving`;
 }
 
-/** Species grouped by zone: night targets first by likelihood, dusk last. */
+/** Species grouped by zone: night targets first by likelihood, day reptiles last. */
 export function speciesByZone(spot, speciesById) {
   return spot.zones.map((z) => {
     const targets = [...z.targets].sort((a, b) =>
@@ -210,7 +210,7 @@ function el(tag, attrs = {}, ...children) {
 /**
  * Live sightings feed for a spot (layout B "by species", built as the recommended
  * option on 20 Dec 2026 while Lucas was away; mockups/sightings-feed). Night species first,
- * then dusk and day. Tap a species for its records. Returns null with no feed.
+ * then day. Tap a species for its records. Returns null with no feed.
  */
 export function sightingsCard(feed, speciesById, today, checked) {
   if (!feed) return null;
@@ -232,7 +232,7 @@ export function sightingsCard(feed, speciesById, today, checked) {
     el('div', { class: 'label' }, 'Seen nearby lately'),
     el('div', { class: 'meta' }, head),
     g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
-    g.day.length ? el('div', { class: 'label sf-day-label' }, 'Dusk and day') : null,
+    g.day.length ? el('div', { class: 'label sf-day-label' }, 'By day') : null,
     g.day.length ? el('div', { class: 'sf-list' }, ...g.day.map(row)) : null,
     el('div', { class: 'meta' }, 'From iNaturalist. People log most finds near houses, roads and trails, and animals move on, so this shows what lives in the area, not where to look. It does not change the score.'),
     el('a', { href: feed.source.url, target: '_blank', rel: 'noopener' }, 'Open on iNaturalist'));
@@ -283,7 +283,7 @@ function logButton(onLog) {
 }
 
 /**
- * Potential species with tonight's chance and a bar relative to the most
+ * Potential species with today's chance and a bar relative to the most
  * likely one (Lucas, 20 Dec: "a list of the potential species ... and their
  * relative likelihood"). Shows `first` rows, the rest behind a tap.
  * @param {object[]} items  spotView().allSpecies
@@ -425,7 +425,7 @@ export function closureNote(c, checked, withOthers = false) {
   return el('div', { class: `closure-note ${c.status}`, 'data-closure': c.status },
     el('div', { class: 'label' }, c.status === 'closed' ? 'Closed by NPWS' : 'NPWS park alert'),
     el('ul', {}, ...c.alerts.map(item)),
-    el('div', { class: 'meta' }, `${c.status === 'closed' ? 'Left out of Tonight, Plan and the map until NPWS lifts it.' : 'This spot stays in: the alert names it but does not close its track.'}${when}`),
+    el('div', { class: 'meta' }, `${c.status === 'closed' ? 'Left out of Today, Plan and the map until NPWS lifts it.' : 'This spot stays in: the alert names it but does not close its track.'}${when}`),
     fold);
 }
 
@@ -439,8 +439,8 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'sd-title' },
       el('h2', {}, spot.name),
       el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)),
-    ctx.site ? el('div', { class: `sd-score go-${siteGo(ctx.site).level}` }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, `out of 10 tonight, ${siteGo(ctx.site).word.toLowerCase()}`), scoreView ? el('span', {}, `${scoreView.pct}% any find`) : null)
-      : scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'tonight')) : null);
+    ctx.site ? el('div', { class: `sd-score go-${siteGo(ctx.site).level}` }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, `out of 10 ${ctx.site.part === 'day' ? 'by day' : 'tonight'}, ${siteGo(ctx.site).word.toLowerCase()}`), scoreView ? el('span', {}, `${scoreView.pct}% any find`) : null)
+      : scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'any find')) : null);
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
   if (ctx.onToggleSave) {
     const on = !!ctx.isSaved;
@@ -450,7 +450,7 @@ export function renderSpotDetail(root, ctx) {
   }
 
   const parts = [head];
-  if (scoreView?.vetoed) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `Tonight's forecast trips a safety limit, so this spot scores 0. On its best night: ${scoreView.bestPct}% chance of any find.`)));
+  if (scoreView?.vetoed) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `The forecast trips a safety limit, so this spot scores 0. On its best ${scoreView.part}: ${scoreView.bestPct}% chance of any find.`)));
   const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
@@ -530,10 +530,10 @@ export function renderSpotDetail(root, ctx) {
   for (const step of spot.howTo) how.append(el('li', {}, step));
   parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'How to herp it'), how));
 
-  // Most likely tonight: every potential species with its chance.
+  // Most likely today: every potential species with its chance.
   if (scoreView?.allSpecies?.length) {
     parts.push(el('div', { class: 'card sd-section sd-likely' },
-      el('div', { class: 'label' }, 'Most likely tonight'),
+      el('div', { class: 'label' }, ctx.site?.part === 'day' ? 'Most likely today' : 'Most likely tonight'),
       el('div', { class: 'meta' }, 'Chance of finding each in 2 hours. Potential, never a guarantee.'),
       speciesChanceList(scoreView.allSpecies, 6, ctx.night)));
   }
@@ -548,13 +548,13 @@ export function renderSpotDetail(root, ctx) {
     for (const s of z.species) {
       list.append(el('li', { class: s.dusk ? 'dusk' : '' },
         el('span', {}, s.name, s.threatened ? el('em', {}, ' threatened, area level only') : null),
-        el('span', { class: `lk ${s.likelihood}` }, s.dusk ? `dusk, ${s.likelihood}` : s.likelihood)));
+        el('span', { class: `lk ${s.likelihood}` }, s.dusk ? `day, ${s.likelihood}` : s.likelihood)));
     }
     zones.append(el('details', { class: 'sd-zone' },
       el('summary', {},
         el('i', { class: 'sw', style: `background: var(--zone-${z.habitat})` }),
         el('span', { class: 'name' }, z.name, z.tidal ? el('em', {}, ' tidal water: frogs keep to fresh soaks') : null),
-        el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} dusk` : ''}`)),
+        el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} day` : ''}`)),
       list));
   }
   // Water beside the chosen route: fresh or tidal, what drains into it, and

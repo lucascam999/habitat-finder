@@ -24,8 +24,8 @@ async function ready(page, query = '') {
   await page.goto(`/index.html${query}`);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
-  // The app opens on the map (Lucas, 21 Dec); these tests start from Tonight.
-  if (!query.includes('#')) await page.getByRole('tab', { name: 'Tonight' }).click();
+  // The app opens on the map (Lucas, 21 Dec); these tests start from Today.
+  if (!query.includes('#')) await page.getByRole('tab', { name: 'Today' }).click();
 }
 
 test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
@@ -175,7 +175,7 @@ test('gate warning: an open-hours-only cruise links its backup walk', async ({ p
   await expect(detail.locator('.gate-warn')).toHaveCount(0);
 });
 
-test('cruise loop: Tonight card draws the loop on the map with stops', async ({ page }) => {
+test('cruise loop: Today card draws the loop on the map with stops', async ({ page }) => {
   await page.route(/fixtures\/good\/routes\.json/, async (route) => {
     const res = await route.fetch();
     const file = await res.json();
@@ -213,7 +213,7 @@ test('share a night: opens the share sheet only on tap, with picture and text', 
   const shared = await page.evaluate(() => window.__shared[0]);
   expect(shared.text).toContain('Test Gully Walk');
   expect(shared.text).toContain('8 to 11pm');
-  expect(shared.files[0][0]).toBe('herping-tonight.png');
+  expect(shared.files[0][0]).toBe('herping-today.png');
   expect(shared.files[0][2]).toBeGreaterThan(1000);
 });
 
@@ -244,7 +244,7 @@ test('spot detail: live sightings feed, night species first, tap for records', a
   await expect(card.locator('.sf-row').first().locator('.sf-recs li').nth(1)).toContainText('awaiting ID');
 });
 
-test('Tonight search finds any verified spot and opens it', async ({ page }) => {
+test('Today search finds any verified spot and opens it', async ({ page }) => {
   await ready(page, '?data=tests/fixtures/good');
   const box = page.getByRole('searchbox', { name: 'Search all spots' });
   await box.fill('zzzz nothing');
@@ -257,7 +257,7 @@ test('Tonight search finds any verified spot and opens it', async ({ page }) => 
 });
 
 
-test('Tonight Saved filter lists saved spots with a green star; targets carry the target mark', async ({ page }) => {
+test('Today Saved filter lists saved spots with a green star; targets carry the target mark', async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('hf.savedSpots.v1', JSON.stringify(['test-gully-walk'])); localStorage.setItem('hf-targets', JSON.stringify(['test-night-frog'])); });
   await ready(page, '?data=tests/fixtures/good');
   const tonight = page.locator('#tab-tonight');
