@@ -442,6 +442,162 @@
               "description": "The source's words, with the source named. The source must be in this profile's sources."
             }
           }
+        },
+        "ecology": {
+          "description": "Everything studied about the species beyond the other fields, kept apart from what we infer from it (Lucas, 26 Dec: learn everything about them). facts are what a source says; insights are our estimates drawn from those facts, each with its strength. Shown in Intel as Life history.",
+          "type": "object",
+          "required": [
+            "facts"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "topic",
+                  "text",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "topic": {
+                    "enum": [
+                      "breeding",
+                      "diet-and-prey",
+                      "shelter",
+                      "size-and-growth",
+                      "lifespan",
+                      "density",
+                      "genetics",
+                      "range-and-climate",
+                      "detection",
+                      "roadkill-and-trapping",
+                      "fire-and-clearing",
+                      "predators",
+                      "seasonal-activity",
+                      "other"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "studied": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Scientific name of the species actually studied, when it is not this one."
+                  },
+                  "region": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Study region; area or reserve level only for threatened species."
+                  },
+                  "read": {
+                    "enum": [
+                      "full",
+                      "abstract"
+                    ],
+                    "description": "Whether the source was read in full or only its abstract."
+                  },
+                  "source": {
+                    "$ref": "#/$defs/source"
+                  }
+                }
+              }
+            },
+            "insights": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "strength",
+                  "basedOn"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 10,
+                    "description": "An estimate, in plain words. Always an inference, never a measured fact."
+                  },
+                  "strength": {
+                    "enum": [
+                      "strong",
+                      "moderate",
+                      "weak"
+                    ],
+                    "description": "strong = several facts point the same way; moderate = one good fact or a close relative; weak = indirect."
+                  },
+                  "basedOn": {
+                    "type": "string",
+                    "minLength": 10,
+                    "description": "Which facts it rests on and the reasoning step."
+                  },
+                  "scoring": {
+                    "type": "boolean",
+                    "description": "True when it could change scoring; sent to the scoring thread to test first."
+                  }
+                }
+              }
+            },
+            "unknown": {
+              "type": "string",
+              "minLength": 5,
+              "description": "What was searched for and not found."
+            }
+          }
+        },
+        "fire": {
+          "description": "How the species responds to time since fire, from studies (scoring thread request, Lucas 26 Dec). Left out where no source gives evidence. The scoring thread tests it on held-out records before it scores anything.",
+          "type": "object",
+          "required": [
+            "prefers",
+            "basis",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "prefers": {
+              "enum": [
+                "recent",
+                "mid",
+                "long-unburnt",
+                "none"
+              ],
+              "description": "none = studies found no preference."
+            },
+            "yearsBest": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[min, max] years since fire when it is most likely; only when a source gives figures."
+            },
+            "avoidsSevere": {
+              "type": "boolean",
+              "description": "Only when a source mentions fire severity."
+            },
+            "basis": {
+              "enum": [
+                "species",
+                "related-species"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "minLength": 20,
+              "description": "Source wording, with the source named."
+            },
+            "sources": {
+              "$ref": "#/$defs/sources"
+            }
+          }
         }
       }
     },
