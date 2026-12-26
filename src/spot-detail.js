@@ -413,6 +413,25 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
   };
 }
 
+// How many days old NPWS alert data may be before the app says it can't
+// vouch for it. The job reads the parks website every few hours.
+export const ALERTS_STALE_DAYS = 3;
+
+/** Days from the date of the newest NPWS alert data to today (both YYYY-MM-DD). */
+export function alertsAgeDays(asOf, today) {
+  if (!asOf || !today) return null;
+  return Math.round((Date.parse(today) - Date.parse(asOf)) / 86400000);
+}
+
+/** Warning when the alert data is too old to trust, for any spot in an NPWS park. */
+export function staleAlertsNote(asOf, today) {
+  const age = alertsAgeDays(asOf, today);
+  if (age === null || age <= ALERTS_STALE_DAYS) return null;
+  return el('div', { class: 'closure-note alert', 'data-closure': 'stale' },
+    el('div', { class: 'label' }, 'Park alerts out of date'),
+    el('div', { class: 'meta' }, `The newest National Parks alert data the app has is from ${asOf}, ${age} days ago. A closure since then would not show here: check the park's alerts page before you go.`));
+}
+
 export function closureNote(c, checked, withOthers = false) {
   const others = withOthers ? c?.others || [] : [];
   if (!c?.status && !others.length) return null;
@@ -420,7 +439,7 @@ export function closureNote(c, checked, withOthers = false) {
     el('b', {}, `${a.category}: ${a.title}. `),
     a.text ? `${a.text.length > 220 ? `${a.text.slice(0, 220).replace(/\s\S*$/, '')}...` : a.text} ` : '',
     el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, 'NPWS alert'));
-  const when = checked ? ` Alerts checked ${checked}.` : '';
+  const when = checked ? ` NPWS alert data from ${checked}.` : '';
   const fold = others.length ? el('details', { class: 'closure-others' },
     el('summary', {}, `${others.length} other NPWS alert${others.length === 1 ? '' : 's'} in this park`),
     el('ul', {}, ...others.map(item))) : null;
@@ -465,6 +484,8 @@ export function renderSpotDetail(root, ctx) {
       el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate')) : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
+  const stale = access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
+  if (stale) parts.push(stale);
   if (closed) parts.push(closed);
   if (why) parts.push(why);
   // What people using the app added: unconfirmed, so kept apart from the checked access data.

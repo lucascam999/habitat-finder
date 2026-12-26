@@ -35,9 +35,10 @@ export async function loadAll(dir = dataDir()) {
   // A file that failed to load is already reported above, so skip the
   // duplicate "not a JSON object" issue for it.
   const rest = result.issues.filter((i) => !(files[i.dataset] === null && i.path === '$'));
-  // When the park alerts feed was last read (top-level "checked"), so the app
-  // can say how fresh the closures are, even when there are none.
-  const alertsChecked = files['park-alerts']?.checked;
+  // How fresh the park closures are: the date of the newest data the source
+  // vouches for (top-level "dataAsOf"), not just when the job last ran, so a
+  // feed that stops updating shows its real age.
+  const alertsChecked = files['park-alerts']?.dataAsOf ?? files['park-alerts']?.checked;
   // Same for the daily sightings feed.
   const sightingsChecked = files.sightings?.checked;
   return {
