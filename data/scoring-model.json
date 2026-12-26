@@ -1222,7 +1222,38 @@
             "why": "Lives on rock ledges and in tree hollows, which a drive does not search."
           }
         ]
-      }
+      },
+      "chartFactors": [
+        {
+          "key": "day-heat",
+          "label": "Hottest the day got",
+          "input": "dayMax",
+          "points": [
+            [
+              24,
+              0.42
+            ],
+            [
+              27,
+              0.54
+            ],
+            [
+              30,
+              0.7
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "evidence": [
+            "inat-sydney-day-heat-fit"
+          ],
+          "judgementCall": true,
+          "why": "On equally warm evenings, more night snakes are seen after a hotter day: 2.4 times more for each 10 C the day got past 24 C, tested on years the fit never saw. Shown on the ideal weather chart only; the scores do not count it yet. Flat below 24 C and past 34 C is a judgement call.",
+          "affects": "activity"
+        }
+      ]
     },
     {
       "id": "geckos",

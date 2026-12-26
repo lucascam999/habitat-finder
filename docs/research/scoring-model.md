@@ -346,6 +346,25 @@ Lucas asked for the Tonight page to become Today, with a Day / Night / All choic
 - **Same number, same colour** (Lucas, 26 Dec 2026: one 4.2 was green and the next yellow). The colour is the lower of two things: the day's own rating (the Today icon), and where the number on screen sits among the region's spots for that date. Both are shared by every spot, so on one date equal scores always get equal colours, and no spot is greener than the day. Chances work the same way per animal: the middle of the region's nights for that animal, and where the chance shown sits among the spots that have it. So a rare snake can still be green at a low chance. Before, each spot was judged on its own best-night potential, which put different colours on equal scores. The bands (20, 40, 70 and 90) are unchanged. Bars show the number itself. Ranking spots within the region is a judgement call.
 - **Limits.** Records show when people find animals. One weather point stands for Sydney.
 
+## Ideal weather chart (Lucas, 27 Dec 2026)
+
+The heat map on Today, Plan and the walk review: temperature across, and up the side whatever else matters most to the animals on it. Lucas asked for this after the rain axis left snakes and lizards with a blank chart. Code: `GROUP_AXIS`, `speciesAxis` and `sharedAxis` in `src/scoring/conditions.js`, drawn by `src/walk-matrix.js`.
+
+| Animals | Up the side | Why |
+|---|---|---|
+| Frogs | Rain over 3 days | Their own scoring curve. Unchanged. |
+| Day lizards, day snakes, turtles | Sun or cloud | Their scoring curve: full cloud 0.75 of clear sky, goannas 0.43. |
+| Dusk and dawn lizards | Wind | Cloud made no difference to them in the day fit. |
+| Night snakes | How hot the day got | New fit, below. |
+| Geckos | Wind | Their scoring curve ([Chukwuka et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9868685/), Lardner et al. 2016). Sydney records lean the same way (0.76 times at 25 km/h, 95% interval 0.56 to 1.05) but do not settle it. |
+| A species with curves of its own | Its own humidity, 3-day rain or wind curve, in that order | Golden-crowned Snake humidity, Death Adder 3-day rain, and so on. |
+| Frogs with reptiles | Rain over 3 days | Rain moves frogs most. A reptile sits level with the forecast, as any rain suits it, until it is tapped. |
+
+- **The day's heat and night snakes.** `scripts/fit-day-heat.py`, results in [`day-heat-fit.json`](day-heat-fit.json): 2,786 Sydney evenings, 592 snake records. At the same evening temperature, records rose 2.4 times (1.6 to 3.6) for each 10 C the day passed 24 C, and left-out years were predicted better in 7 or 8 of 11. Rain falling also counts (0.35 times at 3 mm an hour), but most nights are dry, so it says little on a chart. Cloud, wind and past rain added nothing.
+- **Chart only.** The day's heat is a `chartFactors` entry, which the scores do not read. Adding it to them means refitting the night colours.
+- **Match %** on the chart counts every weather curve, for reptiles also sun or cloud, the day's heat and rain falling.
+- **Judgement calls.** The order of a species' own curves, and flat below 24 C and past 34 C.
+
 ## Best times (Lucas, 24 Dec 2026)
 
 The chart on Today shows the average of every spot in the chosen radius that passes the filters, not one spot (Lucas, 26 Dec 2026: "best average time for all spots across the day, given the weather forecast"). It scores each spot again for every half hour: day animals from sunrise to 30 minutes after sunset, night animals from an hour before sunset to 1am. With All on, the line is the better of the two. Each point answers "what if the whole 2-hour search were like this moment", so each spot's own points sit on the same scale as its score in the list. Code: `src/scoring/times.js`, `src/scoring/average-times.js`, `src/scoring/night-clock.js`, `src/best-times.js`.
