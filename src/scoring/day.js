@@ -3,7 +3,7 @@
 // from when they were only scored around sunset; it now covers the whole day.
 // Day animals never count towards a night score, nor night animals towards a
 // day score. Pure functions, no DOM. docs/research/scoring-model.md, "Day".
-import { groupConditions, NIGHT_GROUPS } from './model.js';
+import { NIGHT_GROUPS, weatherFit } from './model.js';
 import { daylight, nightInputs, resolveWindow } from './weather.js';
 
 export const DAY_GROUP = 'dusk';
@@ -33,8 +33,7 @@ export function groupInputs(om, date, gm, place) {
   for (let h = from; h + best <= Math.max(to, from + best); h++) {
     let inputs;
     try { inputs = nightInputs(om, date, { start: hhmm(h * 60), end: hhmm((h + best) * 60) }, place); } catch { continue; }
-    const c = groupConditions(gm, inputs);
-    const value = c.activity * c.detection - (c.vetoes.length ? 1 : 0);
+    const value = weatherFit(gm, inputs);
     if (!top || value > top.value + 1e-9) top = { value, inputs };
   }
   if (!top) throw new Error(`no hourly data by day on ${date}`);
