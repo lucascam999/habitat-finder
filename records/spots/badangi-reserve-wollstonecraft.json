@@ -1,0 +1,153 @@
+{
+  "id": "badangi-reserve-wollstonecraft",
+  "name": "Badangi Reserve (Wollstonecraft)",
+  "subareaId": "lower-north-shore-harbour",
+  "location": {
+    "lat": -33.8365,
+    "lng": 151.1922,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bridge End, Wollstonecraft (street, at the track entry)",
+    "lat": -33.83395,
+    "lng": 151.19468,
+    "note": "Short dead-end street among apartments: parking is limited, so check signs, or park on Belmont Ave and walk over the railway bridge. The first metres pass between buildings: keep noise and lights down."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "north-sydney-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bridge End Track",
+    "source": {
+      "url": "https://northsydney.nsw.gov.au/directory-record/1536/badangi-reserve",
+      "title": "North Sydney Council: Badangi Reserve walk (Shirley Road end or Bridge End; sandstone walls, a creek with a small open section at Bridge End, rare forest red gums; no hours listed)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "North Sydney Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.northsydney.nsw.gov.au/news/article/160/heritage-listing-for-badangi-reserves",
+      "title": "North Sydney Council: State Heritage Register listing keeps the Badangi reserves as public open space; the area holds Aboriginal heritage",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.8365&lng=151.1922&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 700 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 0.7,
+    "allTime": 99,
+    "last90Days": 5,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone gully above Oyster Cove",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Open forest and sandstone out to the headland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.3,
+    "ascentM": 51,
+    "surface": "Bush track with many short flights of steps"
+  },
+  "howTo": [
+    "From the end of Bridge End, take the Bridge End Track down the steps into the gully. The bush closes in after about 150 m.",
+    "Scan the sandstone walls by headlamp for Broad-tailed Geckos. Look, never touch or lift.",
+    "On warm, humid nights watch the track edge and leaf litter for Golden-crowned Snakes.",
+    "Carry on to the headland, turn around there and come back the same way."
+  ],
+  "hazards": [
+    "Many steps on the way down",
+    "Water on three sides at the headland: stay on the track",
+    "The area holds Aboriginal heritage sites: stay on the formed track"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://northsydney.nsw.gov.au/directory-record/1536/badangi-reserve",
+        "title": "North Sydney Council: Badangi Reserve walk (Shirley Road end or Bridge End; sandstone walls, a creek with a small open section at Bridge End, rare forest red gums; no hours listed)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.northsydney.nsw.gov.au/news/article/160/heritage-listing-for-badangi-reserves",
+        "title": "North Sydney Council: State Heritage Register listing keeps the Badangi reserves as public open space; the area holds Aboriginal heritage",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=17/-33.8365/151.1922",
+        "title": "OpenStreetMap: Bridge End Track from the end of Bridge End down the gully to the Badangi headland",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning zones: the reserve is zoned for conservation (C2)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.8365&lng=151.1922&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 700 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
