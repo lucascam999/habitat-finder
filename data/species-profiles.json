@@ -1050,7 +1050,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "broad-shelled-turtle",
@@ -1272,9 +1278,47 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25260&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: brown-toadlet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+          "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Extremely loyal to one breeding patch: males return to within a few metres of last year's nest for up to 12 or more years.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "About 76% of recaptured males used only one breeding patch over their lifetime; about 29% ever left a patch",
+            "studied": "Pseudophryne bibronii",
+            "what": "Mark-recapture of 193 males over 8 survey years (2004 to 2015)",
+            "region": "Jervis Bay region, NSW",
+            "source": {
+              "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+              "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Next-year nests on average 1.9 to 5.4 m from the last (range 0 to 23 m)",
+            "metres": 23,
+            "studied": "Pseudophryne bibronii",
+            "what": "Nest-to-nest distances for 31 and 28 males in two pairs of years",
+            "region": "Jervis Bay region, NSW",
+            "source": {
+              "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+              "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Movement away from breeding patches outside the breeding season is not covered."
+      }
     },
     {
       "id": "brown-tree-snake",
@@ -1571,7 +1615,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "common-eastern-froglet",
@@ -1623,6 +1673,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25231&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: common-eastern-froglet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
+          "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+          "checked": "2026-12-26"
         }
       ],
       "summary": "Tiny, highly variable ground frog and the most commonly recorded frog on FrogID. Calls almost all year from any wet spot.",
@@ -1661,7 +1716,28 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Stays close to its breeding water: captures fell away with distance from ponds, though after rain some were caught up to about 80 m out.",
+        "figures": [
+          {
+            "measure": "distance-from-water",
+            "value": "Captures fell with distance from water; after rain the chance of catching one was above 20% up to about 80 m from water",
+            "metres": 80,
+            "studied": "Crinia signifera",
+            "what": "Pitfall trapping on transects up to 205 m from ponds",
+            "region": "Booderee National Park, Jervis Bay Territory",
+            "source": {
+              "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
+              "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Home range size and how long individuals stay at one pond are not known."
+      }
     },
     {
       "id": "common-scaly-foot",
@@ -1944,7 +2020,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "dark-flecked-garden-skink",
@@ -2342,7 +2424,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "eastern-bearded-dragon",
@@ -2584,7 +2672,13 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "eastern-short-necked-turtle",
@@ -2819,9 +2913,34 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1633178&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-stony-creek-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR07014",
+          "title": "Rowley & Alford 2007, Wildlife Research 34: 371-378",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Estimate from a northern Queensland study of the stony-creek frog group: it moved more often and farther than other stream frogs, and was often found away from streams.",
+        "figures": [
+          {
+            "measure": "max-move",
+            "value": "Moved most often and farthest of three stream frogs, often away from streams and into disturbed land; no distances given in the abstract",
+            "studied": "Litoria lesueuri (northern Queensland populations, now Litoria jungguy)",
+            "what": "Tracking at five sites (estimate for this species)",
+            "region": "Northern Queensland",
+            "source": {
+              "url": "https://doi.org/10.1071/WR07014",
+              "title": "Rowley & Alford 2007, Wildlife Research 34: 371-378",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Distances moved by Sydney stony-creek frogs are not known."
+      }
     },
     {
       "id": "eastern-three-lined-skink",
@@ -3169,9 +3288,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=22065&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: giant-barred-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO14106",
+          "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from the related Fleay's Barred Frog: calling males stayed on the same 200 m of creek all season, so the same stretch of stream is worth revisiting.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Apparent monthly survival of adult males on a 200 m creek transect was about 1.0 through the season; about 40 to 46 males on that stretch",
+            "metres": 200,
+            "studied": "Mixophyes fleayi",
+            "what": "Mark-recapture of adult males, September 2013 to February 2014 (estimate for this species)",
+            "region": "Border Ranges National Park, NSW",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO14106",
+              "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No tracking of this species' movements away from the stream was found."
+      }
     },
     {
       "id": "giant-burrowing-frog",
@@ -3245,9 +3390,60 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=22042&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: giant-burrowing-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO08077",
+          "title": "Penman, Lemckert & Mahony 2008, Australian Journal of Zoology 56: 179-186",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Lives in a small home area in the bush, 20 to 250 m from its breeding creek, and keeps reusing the same few burrows. It spends only about 5 days a year at the breeding site.",
+        "figures": [
+          {
+            "measure": "activity-area",
+            "value": "About 500 m² on average (males 553 m², females 307 m²)",
+            "metres": 500,
+            "studied": "Heleioporus australiacus",
+            "what": "Radio-tracking of 33 frogs for 5 to 599 days",
+            "region": "South-eastern NSW forests",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO08077",
+              "title": "Penman, Lemckert & Mahony 2008, Australian Journal of Zoology 56: 179-186",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "distance-from-water",
+            "value": "Non-breeding areas 20 to 250 m from breeding sites (females average 143 m, males 99 m)",
+            "metres": 250,
+            "studied": "Heleioporus australiacus",
+            "what": "Same radio-tracking study",
+            "region": "South-eastern NSW forests",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO08077",
+              "title": "Penman, Lemckert & Mahony 2008, Australian Journal of Zoology 56: 179-186",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "site-fidelity",
+            "value": "Each frog reused 1 to 14 'home burrows'; males were within 15 m of breeding sites about 4.7 days a year, females 6.3",
+            "studied": "Heleioporus australiacus",
+            "what": "Same radio-tracking study",
+            "region": "South-eastern NSW forests",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO08077",
+              "title": "Penman, Lemckert & Mahony 2008, Australian Journal of Zoology 56: 179-186",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Dispersal of young frogs and population extent are not covered."
+      }
     },
     {
       "id": "golden-crowned-snake",
@@ -3356,9 +3552,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=22066&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: great-barred-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO14106",
+          "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from the related Fleay's Barred Frog: calling males stayed on the same 200 m of creek all season, so the same stretch of stream is worth revisiting.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Apparent monthly survival of adult males on a 200 m creek transect was about 1.0 through the season; about 40 to 46 males on that stretch",
+            "metres": 200,
+            "studied": "Mixophyes fleayi",
+            "what": "Mark-recapture of adult males, September 2013 to February 2014 (estimate for this species)",
+            "region": "Border Ranges National Park, NSW",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO14106",
+              "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No tracking of this species' movements away from the stream was found."
+      }
     },
     {
       "id": "green-and-golden-bell-frog",
@@ -3419,9 +3641,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=517069&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: green-and-golden-bell-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.7882/AZ.2008.017",
+          "title": "Hamer & Organ 2008, Australian Zoologist 34: 393-407",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Estimate from the related Growling Grass Frog: most frogs stay at one pond, but some hop between ponds up to about 130 m apart. A movement study on this species exists but only its title could be read here.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Over 80% recaptured at the same waterbody; most moves 15 to 20 m between adjacent ponds, one male 130 m",
+            "metres": 130,
+            "studied": "Litoria raniformis",
+            "what": "Mark-recapture of 47 frogs over one breeding season at 28 waterbodies (estimate for this species)",
+            "region": "Pakenham, Victoria",
+            "source": {
+              "url": "https://doi.org/10.7882/AZ.2008.017",
+              "title": "Hamer & Organ 2008, Australian Zoologist 34: 393-407",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Hamer, Lane & Mahony 2008 tracked this species' movements on Kooragang Island, but the abstract could not be read here; its figures should replace this estimate."
+      }
     },
     {
       "id": "green-sea-turtle",
@@ -3554,9 +3802,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1633210&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: green-thighed-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.7882/AZ.2002.005",
+          "title": "Lemckert & Slatyer 2002, Australian Zoologist 32: 56-61",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Moves very little after breeding: a median of 5 m a night, staying in forest close to its breeding ponds. Only short-term tracking exists.",
+        "figures": [
+          {
+            "measure": "nightly-move",
+            "value": "Median 5 m a night, at most 50 m in one night",
+            "metres": 5,
+            "studied": "Litoria brevipalmata",
+            "what": "Radio-tracking of 13 frogs for 1 to 5 nights after breeding",
+            "region": "Mid-coastal NSW",
+            "source": {
+              "url": "https://doi.org/10.7882/AZ.2002.005",
+              "title": "Lemckert & Slatyer 2002, Australian Zoologist 32: 56-61",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Movement over seasons or years, and how far frogs travel to breeding pools, are not known."
+      }
     },
     {
       "id": "green-tree-frog",
@@ -3619,7 +3893,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "gully-shadeskink",
@@ -3722,6 +4002,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25302&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: haswells-froglet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
+          "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+          "checked": "2026-12-26"
         }
       ],
       "notes": "Only 69 records, so the monthly pattern is weak.",
@@ -3755,7 +4040,27 @@
         "lookAlikes": []
       },
       "conservation": "Not listed.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Stays close to its breeding water: captures fell away with distance from ponds, though after rain some were caught up to about 80 m out.",
+        "figures": [
+          {
+            "measure": "distance-from-water",
+            "value": "Captures fell with distance from water along 200 m pitfall transects",
+            "studied": "Paracrinia haswelli",
+            "what": "Pitfall trapping on transects up to 205 m from ponds",
+            "region": "Booderee National Park, Jervis Bay Territory",
+            "source": {
+              "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
+              "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Home range size and how long individuals stay at one pond are not known."
+      }
     },
     {
       "id": "hawksbill-sea-turtle",
@@ -4392,7 +4697,13 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "leatherback-sea-turtle",
@@ -4511,9 +4822,34 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1633177&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: lesueurs-stony-creek-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR07014",
+          "title": "Rowley & Alford 2007, Wildlife Research 34: 371-378",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Estimate from a northern Queensland study of the stony-creek frog group: it moved more often and farther than other stream frogs, and was often found away from streams.",
+        "figures": [
+          {
+            "measure": "max-move",
+            "value": "Moved most often and farthest of three stream frogs, often away from streams and into disturbed land; no distances given in the abstract",
+            "studied": "Litoria lesueuri (northern Queensland populations, now Litoria jungguy)",
+            "what": "Tracking at five sites (estimate for this species)",
+            "region": "Northern Queensland",
+            "source": {
+              "url": "https://doi.org/10.1071/WR07014",
+              "title": "Rowley & Alford 2007, Wildlife Research 34: 371-378",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Distances moved by Sydney stony-creek frogs are not known."
+      }
     },
     {
       "id": "lesueurs-velvet-gecko",
@@ -5451,7 +5787,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "pale-flecked-garden-skink",
@@ -5656,7 +5998,13 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "pink-tailed-worm-lizard",
@@ -6125,6 +6473,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25258&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: red-crowned-toadlet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+          "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+          "checked": "2026-12-26"
         }
       ],
       "notes": "Row sums to 350 while the printed total is 348; counts kept as printed.",
@@ -6165,7 +6518,40 @@
         "lookAlikes": []
       },
       "conservation": "Vulnerable in NSW; IUCN Near Threatened (FrogID). Area-level locations only. Do not disturb leaf litter or rocks.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Lives in small colonies scattered along ridges, largely restricted to the immediate vicinity of its breeding drainage lines, so a small local disturbance can wipe out a colony.",
+        "figures": [
+          {
+            "measure": "population",
+            "value": "Small colonies scattered along ridges, largely restricted to the immediate vicinity of breeding habitat",
+            "studied": "Pseudophryne australis",
+            "what": "NSW threatened species profile summary",
+            "region": "Sydney Basin",
+            "source": {
+              "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10692",
+              "title": "NSW BioNet profile: Red-crowned Toadlet",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "site-fidelity",
+            "value": "The closely related Brown Toadlet nests within about 2 to 5 m of the previous year's nest for many years",
+            "metres": 5,
+            "studied": "Pseudophryne bibronii",
+            "what": "Mark-recapture over 8 survey years (estimate for this species)",
+            "region": "Jervis Bay region, NSW",
+            "source": {
+              "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+              "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No tracking or mark-recapture distances measured on this species were found."
+      }
     },
     {
       "id": "red-eyed-tree-frog",
@@ -6227,7 +6613,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "red-naped-snake",
@@ -6694,7 +7086,13 @@
         ]
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "sheoak-skink",
@@ -6935,7 +7333,13 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "snake-eyed-skink",
@@ -7415,9 +7819,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1473439&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: southern-stuttering-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO14106",
+          "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from the related Fleay's Barred Frog: calling males stayed on the same 200 m of creek all season, so the same stretch of stream is worth revisiting.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Apparent monthly survival of adult males on a 200 m creek transect was about 1.0 through the season; about 40 to 46 males on that stretch",
+            "metres": 200,
+            "studied": "Mixophyes fleayi",
+            "what": "Mark-recapture of adult males, September 2013 to February 2014 (estimate for this species)",
+            "region": "Border Ranges National Park, NSW",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO14106",
+              "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No tracking of this species' movements away from the stream was found."
+      }
     },
     {
       "id": "southern-water-skink",
@@ -7534,7 +7964,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "spotted-python",
@@ -7714,7 +8150,13 @@
         "lookAlikes": []
       },
       "conservation": "Least Concern.",
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "striped-rocket-frog",
@@ -8602,9 +9044,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25265&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: tylers-toadlet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
+          "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Stays close to its breeding water: captures fell away with distance from ponds, though after rain some were caught up to about 80 m out. Only this species showed weak evidence of moving straight toward water.",
+        "figures": [
+          {
+            "measure": "distance-from-water",
+            "value": "Captures fell with distance from water; after rain the chance of catching one was above 20% up to about 80 m from water",
+            "metres": 80,
+            "studied": "Uperoleia tyleri",
+            "what": "Pitfall trapping on transects up to 205 m from ponds",
+            "region": "Booderee National Park, Jervis Bay Territory",
+            "source": {
+              "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
+              "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Home range size and how long individuals stay at one pond are not known."
+      }
     },
     {
       "id": "tylers-tree-frog",
@@ -8657,7 +9125,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "verreauxs-tree-frog",
@@ -8724,7 +9198,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "wallum-froglet",
@@ -8844,7 +9324,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "water-dragon",

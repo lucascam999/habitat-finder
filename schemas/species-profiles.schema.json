@@ -52,13 +52,33 @@
         "needs": {
           "description": "What the species cannot live without, where a source in this profile says so: Sydney Basin sandstone, hard rock that makes outcrops, any ground but clay, or running water. `water` says how close to fresh water it lives, and decides how much of a walk counts for it. It is never estimated at a spot whose geology and creek maps show none, and a listed label is capped at occasional there (src/scoring/habitat-prior.js needsMet). Left out when no source ties it to one.",
           "type": "object",
-          "required": ["why"],
+          "required": [
+            "why"
+          ],
           "additionalProperties": false,
           "properties": {
-            "ground": { "enum": ["sandstone", "rock", "not-clay"] },
-            "stream": { "const": true },
-            "water": { "enum": ["near", "wide"], "description": "How close to fresh water (creek, pond, dam, swamp, freshwater wetland) the source says it lives: near = beside it (scored on the share of the walk within 100 m), wide = within a few hundred metres (share within 300 m). Frogs without it count as near unless they breed in brackish water (src/spot-habitat.js waterNeed)." },
-            "why": { "type": "string", "minLength": 20, "description": "The source's words, with the source named. The source must be in this profile's sources." }
+            "ground": {
+              "enum": [
+                "sandstone",
+                "rock",
+                "not-clay"
+              ]
+            },
+            "stream": {
+              "const": true
+            },
+            "water": {
+              "enum": [
+                "near",
+                "wide"
+              ],
+              "description": "How close to fresh water (creek, pond, dam, swamp, freshwater wetland) the source says it lives: near = beside it (scored on the share of the walk within 100 m), wide = within a few hundred metres (share within 300 m). Frogs without it count as near unless they breed in brackish water (src/spot-habitat.js waterNeed)."
+            },
+            "why": {
+              "type": "string",
+              "minLength": 20,
+              "description": "The source's words, with the source named. The source must be in this profile's sources."
+            }
           }
         },
         "notes": {
@@ -234,6 +254,96 @@
         "conservation": {
           "type": "string",
           "minLength": 1
+        },
+        "movement": {
+          "description": "How far and how often this species moves, from studies. fidelity feeds scoring: high = stays within tens of metres of the same place for years; medium = home range up to a few hectares; low = wide-ranging. basis says whether the call rests on this species, a named close relative (an estimate), or no study (group default).",
+          "type": "object",
+          "required": [
+            "fidelity",
+            "basis",
+            "summary"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fidelity": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "species",
+                "related-species",
+                "group-default"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "figures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "measure",
+                  "value",
+                  "studied",
+                  "what",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "measure": {
+                    "enum": [
+                      "activity-area",
+                      "home-range",
+                      "nightly-move",
+                      "max-move",
+                      "distance-from-water",
+                      "dispersal",
+                      "site-fidelity",
+                      "population"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "metres": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "The figure in metres (or square metres for an area), when it has one, for scoring."
+                  },
+                  "studied": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The species actually studied, by scientific name."
+                  },
+                  "what": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What was measured, how and on how many animals."
+                  },
+                  "region": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Study region; area or reserve level only for threatened species."
+                  },
+                  "source": {
+                    "$ref": "#/$defs/source"
+                  }
+                }
+              }
+            },
+            "unknown": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What no study read here covers."
+            }
+          }
         }
       }
     },
