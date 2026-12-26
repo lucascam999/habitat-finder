@@ -17,7 +17,8 @@ the walk turns around on a busy road, how much of the main walk follows the
 track the spot is named after, and which gates sit on a cruise road.
 houses.py measures how much of each walk runs beside houses, and how far from
 the car the real bush starts. protected.py tests every line and parking pin
-against no-entry water catchments and declared Aboriginal Places.
+against no-entry water catchments and declared Aboriginal Places. gates.py finds
+the gates between the car and the main road (gatesOnDrive).
 
 Results go to data/feasibility.json. tests/unit/feasibility.test.js applies
 the limits and fails when a route or parking pin changed after its last check,
@@ -175,9 +176,11 @@ def main(ids):
     m = Map(*fetch((min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)))
     homes = sibling('houses').measure_all([routes[i] for i in todo if i in routes])
     shut = sibling('protected').measure_all([spots[i] for i in todo], routes)
+    gates = sibling('gates').measure_all([spots[i] for i in todo])
     for i in todo:
         rec = check(m, spots[i], routes.get(i, {}))
         for o in rec['options']: o.update({**homes.get(i, {}).get(o['id'], {}), **shut.get(i, {}).get(o['id'], {})})
+        rec['gatesOnDrive'] = gates[i]
         was = old.get(i, {})
         if was.get('reviewed'):
             if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]: rec['reviewed'] = was['reviewed']

@@ -8,7 +8,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { START, RADIUS_MIN, RADIUS_MAX, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates } from './spot-filter.js';
+import { START, RADIUS_MIN, RADIUS_MAX, DEFAULT_FILTER, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -413,7 +413,7 @@ function sortValue(key, r) {
 /** Map filters that also shape the Today list, named so it is never a surprise. */
 function filterWords() {
   const f = currentFilter;
-  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, f.time !== 'all' ? f.time : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
+  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, f.time !== 'all' ? TIME_TEXT[whenOf(f)] : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
   return bits.length ? `: ${bits.join(', ')}` : '';
 }
 
@@ -648,22 +648,22 @@ function drawTonight() {
   );
 }
 
-/** Day, Night or All: the map's When switch, on Today too (Lucas, 26 Dec). */
+/** Day, Night, Late night or All: the map's When switch, on Today too (Lucas, 26 Dec). */
 function timeSwitch() {
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Day or night', 'data-time-switch': '' });
   for (const [value, label] of TIMES_ON) {
-    const b = el('button', { type: 'button', 'data-value': value, 'aria-pressed': String(currentFilter.time === value) }, label);
+    const b = el('button', { type: 'button', 'data-value': value, 'aria-pressed': String(whenOf(currentFilter) === value) }, label);
     b.addEventListener('click', () => {
       // A picked species is only out by day or by night, so choosing again lets it go.
       if (currentFilter.speciesId) { setTarget(null); }
       pressTime(value);
-      mapCtl?.setFilter({ time: value });
+      mapCtl?.setFilter(whenPatch(value));
     });
     seg.append(b);
   }
   return seg;
 }
-const TIMES_ON = [['all', 'All'], ['day', 'Day'], ['night', 'Night']];
+const TIMES_ON = [['all', 'All'], ['day', 'Day'], ['night', 'Night'], ['late', 'Late night']];
 function pressTime(value) {
   const tog = document.querySelector('[data-toggle="time"]');
   const btn = tog?.querySelector(`[data-value="${value}"]`);
@@ -1100,7 +1100,7 @@ function pressOne(group, btn) {
 const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
 /** How you get around a spot: the length of the walk in, or a drive. */
 const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.walkInKm} km walk in` : 'road cruise');
-const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
+const TIME_TEXT = { day: 'day', night: 'night', late: 'late night', all: 'day and night' };
 const GROUP_TEXT = { all: '', snakes: 'snakes, ', frogs: 'frogs, ' };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
@@ -1194,7 +1194,7 @@ function startPanel(data) {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[whenOf(f)]}, ${EFFORT_TEXT[f.effort]}`);
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', { class: 'target-head' },
@@ -1211,7 +1211,7 @@ function setTarget(species) {
     ? { speciesId: species.id, time: targetTime(species) }
     : { speciesId: null, ...(timeBeforeTarget ? { time: timeBeforeTarget } : {}) };
   if (!species) timeBeforeTarget = null;
-  if (patch.time) pressTime(patch.time);
+  if (patch.time) pressTime(whenOf({ ...currentFilter, ...patch }));
   mapCtl?.setFilter(patch);
   drawTargetChip(species?.id || null);
 }
@@ -1370,11 +1370,11 @@ function keepChip(key, label, title) {
 const keepChips = () => [keepChip('unseen', 'Unseen only', 'Score only species you have not seen yet'), keepChip('targetsOnly', 'Targets only', 'Score only your starred target species')];
 
 // Filter sheet: the summary pill names the current picks.
-const SUMMARY = { mode: { all: 'Walks and cruises', walk: 'Walk', cruise: 'Cruise' }, time: { day: 'Day', night: 'Night', all: 'Day and night' }, group: { all: 'All animals', snakes: 'Snakes', frogs: 'Frogs' }, effort: { any: 'Any difficulty', easy: 'Easy', hard: 'Hard' } };
+const SUMMARY = { mode: { all: 'Walks and cruises', walk: 'Walk', cruise: 'Cruise' }, time: { day: 'Day', night: 'Night', late: 'Late night', all: 'Day and night' }, group: { all: 'All animals', snakes: 'Snakes', frogs: 'Frogs' }, effort: { any: 'Any difficulty', easy: 'Easy', hard: 'Hard' } };
 function drawSummary(f) {
   const btn = document.getElementById('filter-btn');
   if (!btn) return;
-  const bits = ['mode', 'time', 'group', 'effort'].map((k) => SUMMARY[k][f[k]]);
+  const bits = ['mode', 'time', 'group', 'effort'].map((k) => SUMMARY[k][k === 'time' ? whenOf(f) : f[k]]);
   if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
   if (f.unseen) bits.push('Unseen');
@@ -1696,10 +1696,10 @@ const RENDERERS = {
     for (const [key, title, opts] of TOGGLES) {
       const tog = el('div', { class: 'tog', role: 'group', 'aria-label': title, 'data-toggle': key });
       for (const [value, label] of opts) {
-        const btn = el('button', { type: 'button', 'data-value': String(value), 'aria-pressed': String(currentFilter[key] === value) }, label);
+        const btn = el('button', { type: 'button', 'data-value': String(value), 'aria-pressed': String((key === 'time' ? whenOf(currentFilter) : currentFilter[key]) === value) }, label);
         btn.addEventListener('click', () => {
           pressOne(tog, btn);
-          mapCtl?.setFilter({ [key]: value });
+          mapCtl?.setFilter(key === 'time' ? whenPatch(value) : { [key]: value });
         });
         tog.append(btn);
       }
@@ -1731,7 +1731,7 @@ const RENDERERS = {
       fresh.setAttribute('aria-pressed', 'false');
       if (currentFilter.unseen) setKeep('unseen', false);
       if (currentFilter.targetsOnly) setKeep('targetsOnly', false);
-      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, time: DEFAULT_FILTER.time, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
+      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, ...whenPatch(DEFAULT_FILTER.time), group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
     });
     const done = el('button', { type: 'button', class: 'done', 'data-filter-done': '' }, 'Show spots');
     done.addEventListener('click', closeFilters);

@@ -448,6 +448,20 @@ test('today: Day, Night and All each score their own animals, and the map follow
   await expect(tab.locator('.nv-top')).toHaveText([/^Tonight as a night/]);
   await expect(tab.locator('.q-g', { hasText: 'Day' })).toHaveCount(0);
   await expect(tab.locator('.evening')).toContainText('8 to 11pm');
+  // Late night: the night, but only where no gate can lock the car in or out.
+  await expect(page.locator('#map')).not.toHaveAttribute('data-spot-count', '0');
+  await pick('late');
+  await expect(tab.locator('[data-time-switch] [data-value="late"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-toggle="time"] [data-value="late"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab.locator('.nv-top')).toHaveText([/^Tonight as a night/]);
+  await expect(tab.locator('.q-section').first()).toContainText('late night');
+  const { spots } = await (await page.request.get('/data/spots.json')).json();
+  const open = new Set(spots.filter((s) => s.parking.nightGate.status === 'none').map((s) => s.id));
+  const shown = await tab.locator('details.q-item').evaluateAll((els) => els.map((x) => x.dataset.scoreId));
+  expect(shown.length).toBeGreaterThan(0);
+  expect(shown.filter((id) => !open.has(id))).toEqual([]);
+  await page.reload();
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /, Late night, All animals/);
   // The choice survives a reload, and the old Dusk choice comes back as Day.
   await page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; f.filter.mode = 'walk'; delete f.modes; localStorage.setItem(k, JSON.stringify(f)); });
   await page.reload();
