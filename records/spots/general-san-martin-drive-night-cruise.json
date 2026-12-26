@@ -1,0 +1,215 @@
+{
+  "id": "general-san-martin-drive-night-cruise",
+  "name": "General San Martin Drive night cruise (Akuna Bay)",
+  "subareaId": "mccarrs-creek-west-head",
+  "location": {
+    "lat": -33.648,
+    "lng": 151.243,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Akuna Bay car park opposite the marina",
+    "lat": -33.6534,
+    "lng": 151.2575,
+    "note": "NPWS car park opposite the marina at the end of the drive, plus parking along the drive. Park fully off the road; a park entry fee applies by day."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kcnp",
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS names only the West Head and Sphinx car park gates as closing. Akuna Bay is reached on this road and the park is always open.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/akuna-bay/visitor-info",
+      "title": "NPWS: Akuna Bay visitor info (park always open; reach it via McCarrs Creek Rd and Liberator General San Martin Drive, sealed 2WD road; parking along the drive and in a car park opposite the marina; only the West Head and Sphinx gates close)",
+      "checked": "2026-12-26"
+    }
+  },
+  "route": {
+    "kind": "public-road",
+    "name": "Liberator General San Martin Drive, Ku-ring-gai Chase NP",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/akuna-bay/visitor-info",
+      "title": "NPWS: Akuna Bay visitor info (park always open; reach it via McCarrs Creek Rd and Liberator General San Martin Drive, sealed 2WD road; parking along the drive and in a car park opposite the marina; only the West Head and Sphinx gates close)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the road runs through Ku-ring-gai Chase National Park",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.648&lng=151.24&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 203,
+    "last90Days": 12,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and heath both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coal and Candle Creek gullies",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 23.5,
+    "ascentM": 364,
+    "surface": "Sealed park road with bends, about 11.7 km each way"
+  },
+  "howTo": [
+    "Drive slowly from the McCarrs Creek Rd turn north past the Cottage Point Rd turn and on down to Akuna Bay, then back the same way.",
+    "Use fitted driving lamps only; no hand-held spotlight while moving.",
+    "Stop only in the Akuna Bay car park or fully off the road where the drive has parking, then look on foot with a headlamp.",
+    "Look only: no handling."
+  ],
+  "hazards": [
+    "Bends and steep sections down to Akuna Bay: keep speed low",
+    "Wildlife and cyclists on the road at dusk",
+    "Never stop on the roadway: pull fully off or use the car park"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/akuna-bay/visitor-info",
+        "title": "NPWS: Akuna Bay visitor info (park always open; reach it via McCarrs Creek Rd and Liberator General San Martin Drive, sealed 2WD road; parking along the drive and in a car park opposite the marina; only the West Head and Sphinx gates close)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=14/-33.6500/151.2350",
+        "title": "OpenStreetMap: General San Martin Drive from McCarrs Creek Rd past the Cottage Point Rd turn to Akuna Bay",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the road runs through Ku-ring-gai Chase National Park",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.648&lng=151.24&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
