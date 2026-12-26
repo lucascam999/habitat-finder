@@ -19,7 +19,7 @@ function sections({ spotCount, speciesCount }) {
   return [
     ['start', 'Quick start', () => [steps(
       'Set your home on Me. To start somewhere else, tap the place name at the top.',
-      'Open Today. The best spots are listed first. Day, Night or All is under Filter and sort.',
+      'Open Today. The best spots are listed first. Day, Night, Late night or All is under Filter and sort.',
       'Tap a spot, then Open spot for the route, parking and closing times.',
       'Not a good day or night? Open Plan to find a better one this week.')]],
     ['tabs', 'What each tab does', () => [list([
@@ -31,6 +31,7 @@ function sections({ spotCount, speciesCount }) {
     ['find', 'How do I...', () => [list([
       ['Chase one animal?', 'Map, then Target. Everything re-ranks for it.'],
       ['Show only frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
+      ['Stay out as late as I like?', 'Pick Late night. It shows only spots where no gate should lock your car in or out. If that could not be checked, the spot is left out. A park can still have a closing time, so read the spot page.'],
       ['Save a spot?', 'Open it and tap the star.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
