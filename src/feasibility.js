@@ -1,6 +1,7 @@
 // The limits a walk or cruise must meet to go live. Pure functions, used by
 // tests/unit/feasibility.test.js on data/feasibility.json. The limits are
 // judgement calls: tight enough that a street or highway walk cannot pass.
+// The scores use searchedShare() from the same file.
 
 export const LIMITS = {
   busyRoadM: 60, // room to cross a main road, never to walk along one
@@ -11,6 +12,8 @@ export const LIMITS = {
   parkingToStartM: 75, // no gap between the car and the drawn walk
   endToBusyRoadM: 30, // never turn around on the edge of a main road
   onNamedTrackPct: 25, // the main walk must follow the track it is named after
+  housesPct: 33, // share of the walk with houses close by, or squeezed between them
+  bushStartM: 300, // from the start to the first unbroken stretch of real bush
   lengthRatio: 1.3 // stated distance against the mapped line
 };
 
@@ -32,6 +35,8 @@ export function problems(spot, route, check, limits = LIMITS) {
     if (o.streetM > limits.streetM || (o.streetM + o.footpathM) / o.oneWayM > limits.streetShare) add('streets', o.id, `${o.streetM} m on streets and ${o.footpathM} m on street footpaths, of ${o.oneWayM} m`);
     if (o.unmappedM > limits.unmappedM) add('unmapped', o.id, `${o.unmappedM} m has no track on OpenStreetMap`);
     if (o.endToBusyRoadM < limits.endToBusyRoadM) add('ends-on-road', o.id, `turns around ${o.endToBusyRoadM} m from a main road`);
+    if (!(o.housesPct <= limits.housesPct)) add('houses', o.id, o.housesPct === undefined ? 'never measured against houses' : `${o.housesPct}% of the walk is beside houses`);
+    if (o.bushStartM > limits.bushStartM) add('late-bush', o.id, `the real bush starts ${o.bushStartM} m from the start of the walk`);
     const pick = route.options.find((x) => x.id === o.id)?.pick;
     if (pick === 'main' && o.onNamedTrackPct < limits.onNamedTrackPct) add('wrong-track', o.id, `only ${o.onNamedTrackPct}% follows "${spot.route.name}"`);
   }
@@ -47,4 +52,17 @@ export function problems(spot, route, check, limits = LIMITS) {
 /** Problems with no written review. A review without an option covers every option. */
 export function unsettled(found, reviewed = []) {
   return found.filter((p) => !reviewed.some((r) => r.issue === p.issue && (!r.option || r.option === p.option)));
+}
+
+/**
+ * How much of a spot's main walk is worth searching for each species: all of it
+ * for those a source finds in gardens too, only the part away from houses for
+ * the rest. A cruise, or a walk never measured, counts in full.
+ * @returns {(spotId: string) => (speciesId: string) => number} 0 to 1
+ */
+export function searchedShare(checks = [], routes = [], profiles = []) {
+  const gardens = new Set(profiles.filter((p) => p.gardens).map((p) => p.id));
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const bush = new Map(checks.map((c) => [c.id, 1 - (c.options.find((o) => o.id === main.get(c.id))?.housesPct ?? 0) / 100]));
+  return (spotId) => (speciesId) => (gardens.has(speciesId) ? 1 : bush.get(spotId) ?? 1);
 }
