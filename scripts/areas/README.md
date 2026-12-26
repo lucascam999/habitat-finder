@@ -29,10 +29,16 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    here, so a full check still has to look.
 4. **Best walk per start**: up to 2.5 km each way, picked for the most good
    habitat. Sightings are not used: they follow people, not animals.
-5. **Limits**: the same ones as `src/feasibility.js` (a unit test keeps them
+5. **Houses**: a walk must not run beside houses and should start near wide
+   bush. Track beside houses is worth less, a clear walk always beats one that is
+   not from the same start, and starts close to the bush are taken first. The
+   search uses a quick form of `scripts/feasibility/houses.py` with tighter
+   limits, because it reads about 7 points low. `mark_houses.py` then runs the exact
+   measure on the finished list and marks what fails. Nothing is dropped for it.
+6. **Limits**: the same ones as `src/feasibility.js` (a unit test keeps them
    equal), plus height data for climb and steep ground 40 m to each side, and
    mapped cliff lines.
-6. **Cruises**: 2 to 15 km stretches of named public road with habitat on both
+7. **Cruises**: 2 to 15 km stretches of named public road with habitat on both
    sides for at least half the way. Short gaps are fine. A stretch ends at a
    mapped gate or a no-entry area: only road a car can reach from the main road
    network counts. Main roads (trunk, primary) and anything signed 90 km/h or
