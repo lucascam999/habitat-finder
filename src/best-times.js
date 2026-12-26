@@ -42,50 +42,45 @@ export const scaleTop = (v) => [0.02, 0.04, 0.1, 0.2, 0.4, 0.6, 0.8, 1].find((x)
 /** Season tonight in words, from the species' own curve (judgement call on the cuts). */
 export const seasonWord = (s) => (s >= 0.8 ? 'peak season' : s >= 0.5 ? 'in season' : s >= 0.25 ? 'quiet season' : 'off season');
 
+/** The best time still to come, or the best of the day once nothing is left. */
+const nextBest = (rows, floor, best, nowMin) => (best && nowMin !== null && best.to <= nowMin ? bestStretch(rows.filter((r) => r.min + STEP > nowMin), floor) : null) ?? best;
+
 /**
- * Headline and the line under it. On a night over a safety limit it leads with
- * that, never with a time to go.
+ * What the chart cannot show by itself: hours over a safety limit, or nothing
+ * likely at all. On an ordinary day the title is null and the line empty; the
+ * chart shows the best time (Lucas, 26 Dec 2026: no "Best from now 9 to 11pm").
+ * bests are the stretches to shade, lead the one the marker starts on.
  */
 export function headline(rows, { nightUnsafe = false, floor = 0, when = 'tonight', nowMin = null } = {}) {
   const unsafe = runs(rows, (r) => r.vetoes.length > 0);
   const best = bestStretch(rows, floor);
+  const lead = nextBest(rows, floor, best, nowMin);
   const worst = [...new Map(rows.flatMap((r) => r.vetoes).sort((a, b) => a.value - b.value).map((v) => [v.id, v])).values()].map(vetoText).join(', ');
   const spans = unsafe.map(spanText).join(' and ');
   if (!best) {
-    if (!unsafe.length) return { title: `Nothing likely ${when}`, line: `No time ${when === 'tonight' ? 'this evening' : 'today'} gives a real chance.`, best };
-    return { title: `No safe time ${when}`, line: `Over a safety limit ${spans}: ${worst}. The dashed line is how it looks if it eases.`, best };
+    if (!unsafe.length) return { title: `Nothing likely ${when}`, line: `No time ${when === 'tonight' ? 'this evening' : 'today'} gives a real chance.`, lead, bests: [] };
+    return { title: `No safe time ${when}`, line: `Over a safety limit ${spans}: ${worst}. The dashed line is how it looks if it eases.`, lead, bests: [] };
   }
-  if (unsafe.length && nightUnsafe) return { title: `Not safe ${spans}`, line: `${worst[0].toUpperCase()}${worst.slice(1)}. The dashed line is how it looks if it eases. Forecasts shift, so check warnings before trusting the calmer hours.`, best };
-  // The best has been and gone: lead with the best still to come.
-  const later = nowMin !== null && best.to <= nowMin ? bestStretch(rows.filter((r) => r.min + STEP > nowMin), floor) : null;
-  if (later) return { title: `Best from now ${spanText(later)}`, line: `The day's best was ${spanText(best)}.${unsafe.length ? ` Not safe ${spans}: ${worst}.` : ''}`, best: later, bests: [best, later] };
-  const peak = best.flat ? `Much the same all ${when === 'tonight' ? 'evening' : 'day'}` : `Best ${spanText(best)}`;
-  const after = rows.filter((r) => r.min >= best.to);
-  const low = after.reduce((a, r) => (!a || r.calm < a.calm ? r : a), null);
-  const line = unsafe.length ? `Not safe ${spans}: ${worst}.` : !best.peak.label ? '' : best.flat || !low ? `Peaks at ${best.peak.label}.` : `Peaks at ${best.peak.label}, down to ${low.label} by ${clockText(low.min)}.`;
-  return { title: peak, line, best };
+  if (unsafe.length && nightUnsafe) return { title: `Not safe ${spans}`, line: `${worst[0].toUpperCase()}${worst.slice(1)}. The dashed line is how it looks if it eases. Forecasts shift, so check warnings before trusting the calmer hours.`, lead, bests: [] };
+  return { title: null, line: unsafe.length ? `Not safe ${spans}: ${worst}.` : '', lead, bests: [best] };
 }
 
 /**
- * Headline when day and night are both on the chart: the best time still
- * to come leads, and the line under it gives the best hours of each.
+ * The same when day and night are both on the chart.
  * @param {{part: 'day'|'night', rows: object[], floor: number, unsafe: boolean}[]} outings
  */
 export function bothHeadline(rows, outings, nowMin = null) {
   const list = outings.map((o) => ({ ...o, best: o.unsafe ? null : bestStretch(o.rows, o.floor) }));
   const good = list.filter((o) => o.best);
-  const bests = good.map((o) => o.best);
-  if (!good.length) return { ...headline(rows, { nightUnsafe: true, when: 'today' }), bests };
-  // The title is the best time still to come; the line under it covers the whole day.
-  const left = good.map((o) => (nowMin === null ? o.best : bestStretch(o.rows.filter((r) => r.min + STEP > nowMin), o.floor))).filter(Boolean);
-  const pick = (xs) => xs.reduce((a, b) => (b.peak.value > a.peak.value ? b : a));
-  const top = pick(bests);
-  const lead = left.length ? pick(left) : top;
+  if (!good.length) return headline(rows, { nightUnsafe: true, when: 'today' });
+  const ahead = good.map((o) => nextBest(o.rows, o.floor, o.best, nowMin));
+  // Something that is over never leads while the other outing is still to come.
+  const left = ahead.filter((b) => nowMin === null || b.to > nowMin);
+  const lead = (left.length ? left : ahead).reduce((a, b) => (b.peak.value > a.peak.value ? b : a));
   const word = { day: 'By day', night: 'After dark' };
-  const line = list.map((o) => (o.best ? `${word[o.part]}: ${spanText(o.best)}.` : `${word[o.part]}: ${o.unsafe ? 'not safe' : 'nothing likely'}.`)).join(' ');
-  if (!bests.some((b) => lead.from < b.to && b.from < lead.to)) bests.push(lead); // shaded too
   const over = runs(rows, (r) => r.vetoes.length > 0);
-  return { title: `${lead.peak.value < top.peak.value ? 'Best from now' : 'Best'} ${spanText(lead)}`, line: over.length ? `${line} Over a safety limit ${over.map(spanText).join(' and ')}.` : line, best: lead, bests };
+  const line = [...list.filter((o) => o.unsafe).map((o) => `${word[o.part]}: not safe.`), ...(over.length ? [`Over a safety limit ${over.map(spanText).join(' and ')}.`] : [])].join(' ');
+  return { title: null, line, lead, bests: good.map((o) => o.best) };
 }
 
 function weatherText(w) {
@@ -144,7 +139,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
     const head = both
       ? bothHeadline(rows, ['day', 'night'].map((part) => ({ part, rows: averageRows(day, part).map(words), floor: restingValue(day, part), unsafe: Boolean(over[part]) })), nowMin)
       : headline(rows, { nightUnsafe, floor: plain ? restingValue(day, dayMetric ? 'day' : 'night') : 0, when, nowMin });
-    const marks = nightUnsafe ? [] : (head.bests ?? [head.best]).filter((b) => b && !b.flat);
+    const marks = nightUnsafe ? [] : head.bests.filter((b) => !b.flat);
     const top = scaleTop(Math.max(...rows.map((r) => r.calm)));
     const y = (v) => PAD.top + (1 - v / top) * (H - PAD.top - PAD.bottom);
     const base = y(0);
@@ -195,7 +190,10 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
     const read = el('div', { class: 'bt-read', 'data-bt-read': '', 'aria-live': 'polite' });
     // A real slider over the plot: drag, tap or arrow keys, no scripted touch handling.
     const slider = el('input', { type: 'range', class: 'bt-slide', min: 0, max: rows.length - 1, step: 1, 'aria-label': 'Time of day' });
-    const peak = head.best?.peak ?? rows.reduce((a, r) => (r.calm > a.calm ? r : a));
+    const most = (xs) => xs.reduce((a, r) => (r.calm > a.calm ? r : a));
+    const peak = head.lead?.peak ?? most(rows);
+    const safe = rows.filter((r) => !r.vetoes.length);
+    const high = most(safe.length ? safe : rows).calm;
     const floor = Math.min(...rows.map((r) => r.calm));
     const start = rows.findIndex((r) => r.min === (state.at ?? peak.min));
     slider.value = String(start < 0 ? rows.indexOf(peak) : start);
@@ -208,7 +206,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
       dot.setAttribute('cy', cy);
       const bad = r.vetoes.length > 0;
       const who = likeliest(r.min, metric);
-      const score = plain ? hourWord(r.calm, floor, peak.calm) : r.label;
+      const score = plain ? hourWord(r.calm, floor, high) : r.label;
       const some = !bad && r.safe < r.total ? `${r.total - r.safe} of ${r.total} spots over a safety limit then, left out.` : null;
       slider.setAttribute('aria-valuetext', `${clockText(r.min)}, ${bad ? 'not safe at most spots' : score}`);
       read.replaceChildren(
@@ -230,7 +228,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
     table.open = state.open ?? false;
     table.addEventListener('toggle', () => { state.open = table.open; });
     card.replaceChildren(
-      el('div', { class: 'bt-head' }, el('span', { class: 'meta' }, `Average of ${averaged}`), el('b', { 'data-bt-title': '', class: /safe/i.test(head.title) ? 'bt-warn' : null }, head.title), head.line ? el('span', { class: 'meta' }, head.line) : null),
+      el('div', { class: 'bt-head' }, el('span', { class: 'meta' }, `Average of ${averaged}`), head.title ? el('b', { 'data-bt-title': '', class: /safe/i.test(head.title) ? 'bt-warn' : null }, head.title) : null, head.line ? el('span', { class: 'meta' }, head.line) : null),
       ...(chips ? [chips] : []),
       el('div', { class: 'bt-plot' }, chart, slider),
       read, table);

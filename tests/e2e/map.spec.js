@@ -367,7 +367,9 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   await expect(first.locator('.q-body')).toBeHidden();
   // Best times chart: sits above the ideal weather card, and a tap reads out that time.
   const times = page.locator('#tab-tonight [data-best-times]');
-  await expect(times.locator('[data-bt-title]')).toContainText(/Best|Much the same/);
+  // No headline on an ordinary day: the chart shows the best time (Lucas, 26 Dec).
+  await expect(times.locator('[data-bt-title]')).toHaveCount(0);
+  await expect(times).not.toContainText(/Best from now|Best \d/);
   expect(await times.evaluate((n) => Boolean(n.compareDocumentPosition(document.querySelector('#tab-tonight [data-forecast-fit]')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await expect(times.locator('[data-bt-read]')).toContainText(/best|quiet/i);
   await expect(times.locator('.bt-head')).toContainText(/Average of \d+ spots within 30 km/);
@@ -430,7 +432,8 @@ test('today: Day, Night and All each score their own animals, and the map follow
   await expect(tab.locator('.nv-top')).toHaveText([/^By day/, /^After dark/]);
   await expect(tab.locator('.go-legend')).toBeVisible();
   await expect(tab.locator('.q-pct').first()).toContainText(/\/10 (day|night)/);
-  await expect(tab.locator('[data-best-times] .bt-head')).toContainText(/By day: .*After dark: /);
+  // The chart runs through the day and on after dark.
+  await expect(tab.locator('[data-best-times] .bt-dark')).toHaveCount(1);
   await tab.locator('.tool-fold > summary').click();
   const pick = (v) => tab.locator(`[data-time-switch] [data-value="${v}"]`).click();
   await expect(tab.locator('[data-time-switch] [data-value="all"]')).toHaveAttribute('aria-pressed', 'true');
