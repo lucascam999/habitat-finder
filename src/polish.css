@@ -62,7 +62,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .evening { margin: 0 4px 8px; }
 .spot-card .pct small { font-size: 0.7rem; }
 .go-na { --go: var(--muted); --go-bar: var(--muted); }
-/* Night verdict on Tonight: the night alone, before any spot. */
+/* Verdict on Today: the day and the night alone, before any spot. */
 .night-verdict { margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--panel); box-shadow: inset 4px 0 0 var(--go-bar, var(--muted)); }
 .night-verdict .nv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .night-verdict .nv-top b { color: var(--go, inherit); font-size: 1.1em; }
@@ -78,7 +78,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .q-gate { display: block; margin-top: 6px; font-size: 0.76rem; color: var(--warn); }
 .gate-warn a[data-outside-parking] { display: inline-block; padding: 10px 0 4px; color: var(--accent); font-weight: 600; }
 
-/* Best times chart on Tonight (Lucas's sketch, 24 Dec 2026). */
+/* Best times chart on Today (Lucas's sketch, 24 Dec 2026). */
 .bt { margin: 8px 0 4px; padding: 12px; }
 .bt-head > * { display: block; }
 .bt-head > b { font-size: 1.15em; margin: 2px 0; }
@@ -91,6 +91,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .bt-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bt-calm { stroke: var(--muted); stroke-dasharray: 3 5; }
 .bt-area { fill: var(--accent); opacity: 0.14; }
+.bt-dark { fill: var(--text); opacity: 0.05; }
 .bt-best { fill: var(--accent); opacity: 0.1; }
 .bt-unsafe { fill: var(--alert-tint); }
 .bt-sun, .bt-now line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
@@ -193,3 +194,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .lg-export > summary { width: 100%; font-size: 0.82rem; color: var(--muted); }
 .me-edit .linkish { font-size: 0.85rem; }
 .me-older:not(:empty) { margin-top: 14px; }
+
+/* Recent places line up with Home and GPS. */
+#start-panel [data-start-recent] { display: contents; }

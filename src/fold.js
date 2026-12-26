@@ -17,7 +17,8 @@ export function toolFold(key, label, on, ...nodes) {
   box.className = 'tool-fold-body';
   box.append(...nodes.filter(Boolean));
   d.append(s, box);
-  d.addEventListener('toggle', () => { if (d.open) open.add(key); else open.delete(key); });
+  // On the tap itself, not the later toggle event: a redraw between the two shut it again.
+  s.addEventListener('click', () => { if (d.open) open.delete(key); else open.add(key); });
   d.say = say;
   return d;
 }

@@ -1,31 +1,40 @@
 """Join the per-tile output of region.py into one habitat data set.
 
-Usage: python3 -I scripts/habitat/combine.py <shards-dir> <out-dir> <lat> <lng> <radius_km>
-<shards-dir> holds one folder per shard, each with zones/, communities/, public/, checks/.
-Writes <out-dir>/zones, communities, bushland.json, index.json and report.json, in the
-same format the map reads (see docs/map.md):
+Usage: python3 -I scripts/habitat/combine.py <tiles-dir> <out-dir> <lat> <lng> <km> [<lat> <lng> <km> ...]
+<tiles-dir> holds one or more folders, each with zones/, communities/, public/, checks/
+(the tile store: every tile built so far, a tile appearing once). The circles are
+the areas asked for, recorded in index.json.
+Writes <out-dir>/zones, communities, overview, bushland.json, index.json and report.json,
+in the format the map reads (see docs/map.md):
 - community names become indexes (c) into index.json's communities list;
 - zone shapes that run across a tile edge share a group id (g), so a tap lights
   up the whole joined shape;
 - overview/ (web zoom 10 tiles, for map zoom 11 and 12) and bushland.json (one
   coarse file, zoom 10 and out) are the zoomed-out views, per zone, clipped to
   public land shrunk by 20 m.
-Fails if any tile reported an overlap with private land, or failed to build.
+Work is done one zoom 10 cell at a time, in parallel, so the area can keep growing
+(two 100 km circles took 40 minutes as one big union; per cell it scales with area).
+Fails if any tile reported an overlap with private land.
 """
 import glob, json, math, os, shutil, sys
 from datetime import date
+from multiprocessing import Pool
 import numpy as np
 import shapely
 from shapely.geometry import shape, mapping
 from shapely.strtree import STRtree
 
-SHARDS, OUT, LAT, LNG, KM = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5])
+SHARDS, OUT = sys.argv[1], sys.argv[2]
+NUMS = [float(v) for v in sys.argv[3:]]
+AREAS = [{'lat': NUMS[i], 'lng': NUMS[i + 1], 'radiusKm': NUMS[i + 2]} for i in range(0, len(NUMS) - 2, 3)]
 OVERVIEW_SIMPLIFY_M = 50
 OVERVIEW_MIN_M2 = 30000
 OVERVIEW_ZOOM = 10
-COARSE_SIMPLIFY_M = 200
+COARSE_SIMPLIFY_M = 250
 COARSE_MIN_M2 = 500000
-S = np.array([111320 * math.cos(math.radians(LAT)), 110574])
+TILE_ZOOM = 12
+# One metre grid for the whole area (the scale changes by about 1% a degree of latitude).
+S = np.array([111320 * math.cos(math.radians(sum(a['lat'] for a in AREAS) / len(AREAS))), 110574])
 to_m = lambda c: c * S
 to_deg = lambda c: c / S
 
@@ -35,65 +44,77 @@ def polys(g):
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
-for d in ('zones', 'communities'):
-    shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
-    os.makedirs(os.path.join(OUT, d))
+def cell_box(x, y, z):
+    n = 2 ** z
+    lon = lambda tx: tx / n * 360 - 180
+    lat = lambda ty: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * ty / n))))
+    return shapely.transform(shapely.box(lon(x), lat(y + 1), lon(x + 1), lat(y)), to_m)
 
-checks = [json.load(open(p)) for p in glob.glob(os.path.join(SHARDS, '*', 'checks', '*.json'))]
-bad = [c['tile'] for c in checks if c['overlaps']]
-unmapped = {}
-for c in checks:
-    for form, m2 in c['unmapped'].items():
-        unmapped[form] = unmapped.get(form, 0) + m2
 
-# Communities: names -> indexes.
-communities, index_of, formation_of = [], {}, {}
-tiles = []
-for p in sorted(glob.glob(os.path.join(SHARDS, '*', 'communities', '*.json'))):
-    fc = json.load(open(p))
-    for f in fc['features']:
-        n = f['properties'].pop('n')
-        if n not in index_of:
-            index_of[n] = len(communities)
-            communities.append(n)
-            formation_of[n] = f['properties'].get('f')
-        f['properties'] = {'z': f['properties']['z'], 'c': index_of[n]}
-    with open(os.path.join(OUT, 'communities', os.path.basename(p)), 'w') as out:
-        json.dump(fc, out, separators=(',', ':'))
+def find(name):
+    """Path of a tile file in the tile store, or None."""
+    for d in DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
 
-# Zones: group ids across tile edges.
-zone_files = {}
-for p in sorted(glob.glob(os.path.join(SHARDS, '*', 'zones', '*.json'))):
-    zone_files[os.path.basename(p)] = json.load(open(p))
-    tiles.append(os.path.basename(p)[:-5])
-pieces = [(f, polys(shapely.transform(shape(f['geometry']), to_m)))
-          for fc in zone_files.values() for f in fc['features'] if 'z' in f['properties']]
-group_id = 0
-overview = {}
-for z in sorted({f['properties']['z'] for f, _ in pieces}):
-    mine = [(f, g) for f, g in pieces if f['properties']['z'] == z]
-    comps = list(shapely.get_parts(shapely.union_all([g.buffer(1, quad_segs=1) for _, g in mine])))
-    tree = STRtree(comps)
-    for f, g in mine:
-        f['properties']['g'] = group_id + int(tree.query(g.representative_point(), predicate='intersects')[0])
-    group_id += len(comps)
-    # Overview for zoom 12 and out (a pixel is 30 m or more): close gaps under
-    # 60 m, then simplify, so it stays light enough to load at start.
-    overview[z] = polys(shapely.union_all(comps).buffer(30, quad_segs=1).buffer(-30, quad_segs=1).simplify(OVERVIEW_SIMPLIFY_M))
-for name, fc in zone_files.items():
-    with open(os.path.join(OUT, 'zones', name), 'w') as out:
-        json.dump(fc, out, separators=(',', ':'))
 
-# Overview: per zone, clipped to public land shrunk by 20 m (each tile's public/
-# is already shrunk), so no edge can reach private land.
-public = polys(shapely.union_all([shapely.transform(shape(json.load(open(p))), to_m)
-                                  for p in glob.glob(os.path.join(SHARDS, '*', 'public', '*.json'))]))
-shapely.prepare(public)
+def load_zone_shapes(tile):
+    p = find(os.path.join('zones', f'{tile}.json'))
+    if not p:
+        return []
+    return [(f['properties']['z'], polys(shapely.transform(shape(f['geometry']), to_m)))
+            for f in json.load(open(p))['features'] if 'z' in f['properties']]
 
-def write_overview(path, shapes, precision):
+
+def load_public(tile):
+    p = find(os.path.join('public', f'{tile}.json'))
+    return polys(shapely.transform(shape(json.load(open(p))), to_m)) if p else None
+
+
+def overview_cell(cell):
+    """Zone shapes of one zoom 10 cell, gaps under 60 m closed and simplified,
+    clipped to the cell and to public land shrunk by 20 m."""
+    x, y = cell
+    box = cell_box(x, y, OVERVIEW_ZOOM)
+    k = 2 ** (TILE_ZOOM - OVERVIEW_ZOOM)
+    inner = [f'{tx}_{ty}' for tx in range(x * k, x * k + k) for ty in range(y * k, y * k + k)]
+    pub = [g for g in (load_public(t) for t in inner) if g is not None]
+    if not pub:
+        return cell, {}, None
+    public = polys(shapely.union_all(pub))
+    # One ring of neighbouring tiles, so closing works across the cell edge.
+    ring = [f'{tx}_{ty}' for tx in range(x * k - 1, x * k + k + 1) for ty in range(y * k - 1, y * k + k + 1)]
+    by_zone = {}
+    for t in ring:
+        for z, g in load_zone_shapes(t):
+            by_zone.setdefault(z, []).append(g)
+    out = {}
+    for z, gs in by_zone.items():
+        g = shapely.union_all(gs).buffer(30, quad_segs=1).buffer(-30, quad_segs=1).simplify(OVERVIEW_SIMPLIFY_M)
+        g = polys(g.intersection(box).intersection(public))
+        if not g.is_empty:
+            out[z] = shapely.to_wkb(g)
+    return cell, out, shapely.to_wkb(public)
+
+
+def coarse_cell(args):
+    cell, public_wkb = args
+    box = cell_box(*cell, OVERVIEW_ZOOM)
+    public = shapely.from_wkb(public_wkb)
+    out = {}
+    for z, g in CLOSED.items():
+        part = polys(g.intersection(box).intersection(public))
+        if not part.is_empty:
+            out[z] = shapely.to_wkb(part)
+    return out
+
+
+def write_fc(path, shapes, precision, min_m2):
     feats = []
-    for z, g in shapes.items():
-        keep = [p for p in shapely.get_parts(g) if p.area >= OVERVIEW_MIN_M2]
+    for z, g in sorted(shapes.items()):
+        keep = [p for p in shapely.get_parts(g) if p.area >= min_m2]
         if keep:
             feats.append({'type': 'Feature', 'properties': {'z': z},
                           'geometry': mapping(shapely.set_precision(shapely.transform(shapely.MultiPolygon(keep), to_deg), precision))})
@@ -103,52 +124,132 @@ def write_overview(path, shapes, precision):
     return bool(feats)
 
 
-# Two levels: overview/ tiles at web zoom 10 for zoom 11 and 12, and one coarse
-# bushland.json for zoom 10 and out, so the whole circle stays light.
-clipped = {z: polys(g.intersection(public)) for z, g in overview.items()}
-shutil.rmtree(os.path.join(OUT, 'overview'), ignore_errors=True)
-os.makedirs(os.path.join(OUT, 'overview'))
-over_tiles = []
-n10 = 2 ** OVERVIEW_ZOOM
-for x, y in sorted({(int(t.split('_')[0]) >> 2, int(t.split('_')[1]) >> 2) for t in tiles}):
-    lon = lambda tx: tx / n10 * 360 - 180
-    lat = lambda ty: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * ty / n10))))
-    cell = shapely.transform(shapely.box(lon(x), lat(y + 1), lon(x + 1), lat(y)), to_m)
-    if write_overview(os.path.join(OUT, 'overview', f'{x}_{y}.json'),
-                      {z: polys(g.intersection(cell)) for z, g in clipped.items()}, 1e-4):
-        over_tiles.append(f'{x}_{y}')
-coarse = {z: polys(g.buffer(60, quad_segs=1).buffer(-60, quad_segs=1).intersection(public).simplify(COARSE_SIMPLIFY_M))
-          for z, g in overview.items()}
-OVERVIEW_MIN_M2 = COARSE_MIN_M2
-write_overview(os.path.join(OUT, 'bushland.json'), coarse, 1e-3)
+DIRS = sorted(d for d in glob.glob(os.path.join(SHARDS, '*')) if os.path.isdir(d))
+CLOSED = {}
 
-today = date.today().isoformat()
-index = {
-    'schemaVersion': 1,
-    'built': today,
-    'area': {'lat': LAT, 'lng': LNG, 'radiusKm': KM},
-    'tileZoom': 12,
-    'overviewZoom': OVERVIEW_ZOOM,
-    'overviewTiles': over_tiles,
-    'tiles': sorted(tiles),
-    'communities': communities,
-    'formations': [formation_of[n] for n in communities],
-    'method': 'Native vegetation clipped to NPWS estate and land zoned RE1, C1 or C2, minus residential and private zones and street-addressed lots under 4000 m2, each grown by 15 m. Built tile by tile by scripts/habitat/region.py.',
-    'sources': [
-        {'title': 'NSW Sydney Metro vegetation v3.1 (OEH 2016), CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2', 'checked': today},
-        {'title': 'NSW State Vegetation Type Map, extant PCTs, CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3', 'checked': today},
-        {'title': 'NPWS managed land', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0', 'checked': today},
-        {'title': 'NSW LEP land zoning', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2', 'checked': today},
-        {'title': 'NSW property boundaries (Spatial Services)', 'url': 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12', 'checked': today},
-        {'title': 'Zone mapping (data/habitat-zones.json)', 'url': 'https://github.com/lucascam999/habitat-finder/blob/main/data/habitat-zones.json', 'checked': today}
-    ]
-}
-with open(os.path.join(OUT, 'index.json'), 'w') as out:
-    json.dump(index, out, indent=1)
-report = {'tiles': len(tiles), 'tilesChecked': len(checks), 'shapes': sum(c['shapes'] for c in checks),
-          'overlapTiles': bad, 'unmappedHa': {k: round(v / 1e4) for k, v in sorted(unmapped.items())},
-          'communities': len(communities), 'groups': group_id}
-with open(os.path.join(OUT, 'report.json'), 'w') as out:
-    json.dump(report, out, indent=1)
-print(json.dumps(report))
-sys.exit(1 if bad else 0)
+if __name__ == '__main__':
+    for d in ('zones', 'communities', 'overview'):
+        shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
+        os.makedirs(os.path.join(OUT, d))
+
+    checks = {}
+    for p in sorted(glob.glob(os.path.join(SHARDS, '*', 'checks', '*.json'))):
+        c = json.load(open(p))
+        checks[c['tile']] = c
+    bad = sorted(t for t, c in checks.items() if c['overlaps'])
+    unmapped = {}
+    for c in checks.values():
+        for form, m2 in c['unmapped'].items():
+            unmapped[form] = unmapped.get(form, 0) + m2
+
+    tiles = sorted({os.path.basename(p)[:-5] for p in glob.glob(os.path.join(SHARDS, '*', 'zones', '*.json'))})
+    print(len(tiles), 'tiles with habitat,', len(checks), 'checked', flush=True)
+
+    # Overview, one zoom 10 cell at a time.
+    cells = sorted({(int(t.split('_')[0]) >> 2, int(t.split('_')[1]) >> 2) for t in tiles})
+    with Pool() as pool:
+        done = pool.map(overview_cell, cells, chunksize=1)
+    over_tiles, cell_shapes, cell_public = [], {}, {}
+    for cell, shapes, pub in done:
+        if pub is None:
+            continue
+        cell_public[cell] = pub
+        geoms = {z: shapely.from_wkb(w) for z, w in shapes.items()}
+        cell_shapes[cell] = geoms
+        if write_fc(os.path.join(OUT, 'overview', f'{cell[0]}_{cell[1]}.json'), geoms, 1e-4, OVERVIEW_MIN_M2):
+            over_tiles.append(f'{cell[0]}_{cell[1]}')
+    print(len(over_tiles), 'overview cells', flush=True)
+
+    # Coarse bushland.json for zoom 10 and out: the overview joined, gaps under
+    # 120 m closed, clipped back to public land cell by cell, then simplified.
+    for z in sorted({z for g in cell_shapes.values() for z in g}):
+        joined = shapely.union_all([g[z] for g in cell_shapes.values() if z in g])
+        CLOSED[z] = joined.buffer(60, quad_segs=1).buffer(-60, quad_segs=1)
+    with Pool() as pool:
+        parts = pool.map(coarse_cell, list(cell_public.items()), chunksize=1)
+    coarse = {}
+    for z in CLOSED:
+        pieces = [shapely.from_wkb(p[z]) for p in parts if z in p]
+        if pieces:
+            coarse[z] = polys(shapely.union_all(pieces).simplify(COARSE_SIMPLIFY_M))
+    write_fc(os.path.join(OUT, 'bushland.json'), coarse, 1e-3, COARSE_MIN_M2)
+    print('bushland.json', os.path.getsize(os.path.join(OUT, 'bushland.json')) // 1024, 'KB', flush=True)
+
+    # Communities: names -> indexes.
+    communities, index_of, formation_of = [], {}, {}
+    for t in tiles:
+        p = find(os.path.join('communities', f'{t}.json'))
+        if not p:
+            continue
+        fc = json.load(open(p))
+        for f in fc['features']:
+            n = f['properties'].pop('n')
+            if n not in index_of:
+                index_of[n] = len(communities)
+                communities.append(n)
+                formation_of[n] = f['properties'].get('f')
+            f['properties'] = {'z': f['properties']['z'], 'c': index_of[n]}
+        with open(os.path.join(OUT, 'communities', f'{t}.json'), 'w') as out:
+            json.dump(fc, out, separators=(',', ':'))
+
+    # Zones: one group id for shapes that touch across tile edges (union-find on
+    # shapes of the same zone within 2 m of each other).
+    zone_files = {t: json.load(open(find(os.path.join('zones', f'{t}.json')))) for t in tiles}
+    feats = [f for fc in zone_files.values() for f in fc['features'] if 'z' in f['properties']]
+    geoms = [polys(shapely.transform(shape(f['geometry']), to_m)) for f in feats]
+    zone_of = np.array([f['properties']['z'] for f in feats])
+    parent = list(range(len(feats)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for z in sorted(set(zone_of)):
+        idx = np.flatnonzero(zone_of == z)
+        mine = [geoms[i] for i in idx]
+        tree = STRtree(mine)
+        a, b = tree.query(mine, predicate='dwithin', distance=2)
+        for i, j in zip(idx[a], idx[b]):
+            ri, rj = root(int(i)), root(int(j))
+            if ri != rj:
+                parent[ri] = rj
+    ids = {}
+    for i, f in enumerate(feats):
+        f['properties']['g'] = ids.setdefault(root(i), len(ids))
+    for t, fc in zone_files.items():
+        with open(os.path.join(OUT, 'zones', f'{t}.json'), 'w') as out:
+            json.dump(fc, out, separators=(',', ':'))
+
+    today = date.today().isoformat()
+    index = {
+        'schemaVersion': 1,
+        'built': today,
+        'area': AREAS[0],
+        'areas': AREAS,
+        'tileZoom': TILE_ZOOM,
+        'overviewZoom': OVERVIEW_ZOOM,
+        'overviewTiles': over_tiles,
+        'tiles': tiles,
+        'communities': communities,
+        'formations': [formation_of[n] for n in communities],
+        'method': 'Native vegetation clipped to NPWS estate and land zoned RE1, C1 or C2, minus residential and private zones and street-addressed lots under 4000 m2, each grown by 15 m. Built tile by tile by scripts/habitat/region.py.',
+        'sources': [
+            {'title': 'NSW Sydney Metro vegetation v3.1 (OEH 2016), CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2', 'checked': today},
+            {'title': 'NSW State Vegetation Type Map, extant PCTs, CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3', 'checked': today},
+            {'title': 'NPWS managed land', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0', 'checked': today},
+            {'title': 'NSW LEP land zoning', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2', 'checked': today},
+            {'title': 'NSW property boundaries (Spatial Services)', 'url': 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12', 'checked': today},
+            {'title': 'Zone mapping (data/habitat-zones.json)', 'url': 'https://github.com/lucascam999/habitat-finder/blob/main/data/habitat-zones.json', 'checked': today}
+        ]
+    }
+    with open(os.path.join(OUT, 'index.json'), 'w') as out:
+        json.dump(index, out, indent=1)
+    report = {'tiles': len(tiles), 'tilesChecked': len(checks), 'shapes': sum(c['shapes'] for c in checks.values()),
+              'overlapTiles': bad, 'unmappedHa': {k: round(v / 1e4) for k, v in sorted(unmapped.items())},
+              'communities': len(communities), 'groups': len(ids), 'areas': AREAS}
+    with open(os.path.join(OUT, 'report.json'), 'w') as out:
+        json.dump(report, out, indent=1)
+    print(json.dumps(report))
+    sys.exit(1 if bad else 0)

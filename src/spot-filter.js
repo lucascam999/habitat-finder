@@ -1,13 +1,15 @@
 // Picks the best few spots for the map: Lucas never wants hundreds of pins,
 // only the top 10 or 20 for his situation. Pure functions, tested in Node.
 import { kmBetween } from './data.js';
+import { DAY_GROUP } from './scoring/day.js';
 
-export const HOME = { lat: -33.7177, lng: 151.1153, name: 'Home, Wahroonga' };
+/** Used only until someone sets a home or picks a place. */
+export const START = { lat: -33.8688, lng: 151.2093, name: 'Sydney' };
 export const RADIUS_STEPS = [10, 30, 50, 100];
 
 export const DEFAULT_FILTER = Object.freeze({
   mode: 'walk', // walk | cruise
-  time: 'night', // night | dusk
+  time: 'all', // day | night | all
   effort: 'any', // easy | any | hard
   top: 10, // 10 | 20
   group: 'all', // all | snakes | frogs
@@ -16,10 +18,9 @@ export const DEFAULT_FILTER = Object.freeze({
   unseen: false, // score only species not yet seen (life list)
   targetsOnly: false, // score only starred target species
   radiusKm: 30,
-  origin: HOME
+  origin: START
 });
 
-const NIGHT_GROUPS = new Set(['frogs', 'snakes', 'geckos']);
 const GROUP_TAXON = { snakes: 'snake', frogs: 'frog' };
 // speciesId -> taxon (frog, snake, lizard, turtle), from species.json.
 let taxa = new Map();
@@ -33,14 +34,14 @@ export function isWalked(spot) {
   return walked.has(spot.id);
 }
 
-/** Give the filter the species list, so Snakes or Frogs works at dusk too. */
+/** Give the filter the species list, so Snakes or Frogs works by day too. */
 export function useSpecies(species = []) {
   taxa = new Map(species.map((s) => [s.id, s.taxon]));
 }
 
 /** Does this target fit the time toggle and the Snakes / Frogs / All toggle? */
 export function targetFits(t, time, group = 'all') {
-  const timeOk = time === 'dusk' ? t.group === 'dusk' : NIGHT_GROUPS.has(t.group);
+  const timeOk = time === 'all' || (time === 'day') === (t.group === DAY_GROUP);
   return timeOk && (!GROUP_TAXON[group] || taxa.get(t.speciesId) === GROUP_TAXON[group]);
 }
 // Judgement call until the scoring engine (roadmap step 2) supplies Today scores:
@@ -82,7 +83,7 @@ export function habitatScore(spot, time, speciesId = null, group = 'all') {
 /** Spots that pass the toggles and lie inside the radius, unranked. */
 export function candidates(spots, filter = DEFAULT_FILTER) {
   const f = { ...DEFAULT_FILTER, ...filter };
-  // A gated road locked at dusk is never a night cruise.
+  // A gated road locked around dark is a day cruise only.
   return spots.filter((s) => matchesMode(s, f.mode) && !(s.openHoursOnly && f.time === 'night') && (f.speciesId || matchesTime(s, f.time, f.group)) &&
     matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && !(f.newOnly && walked.has(s.id)) && kmBetween(f.origin, s.location) <= f.radiusKm);
 }

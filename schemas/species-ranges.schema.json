@@ -1,0 +1,20 @@
+{
+  "$id": "species-ranges",
+  "title": "Species ranges",
+  "description": "The 0.2 degree squares (about 20 km) each species has at least 2 Atlas of Living Australia records in since 1980, as [south edge, west edge]. Used only to list the species that live near a start point, never to score or place one. Built by scripts/species-ranges.py.",
+  "file": { "key": "ranges" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "squares"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "squares": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+        }
+      }
+    }
+  }
+}

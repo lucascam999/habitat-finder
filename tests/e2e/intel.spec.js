@@ -42,9 +42,9 @@ test('lists every species with search and group filters', async ({ page }) => {
   const snakes = await rows.count();
   expect(snakes).toBeGreaterThan(5);
   expect(snakes).toBeLessThan(total);
-  // All snakes together, each tagged night or dusk.
+  // All snakes together, each tagged night or day.
   await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"] .in-when.night')).toHaveText('Night');
-  await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Dusk');
+  await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Day');
 });
 
 test('lookalikes: side by side, open the other one, and back again', async ({ page }) => {
@@ -228,7 +228,7 @@ test('conditions chart: past walks show only while the button is on', async ({ p
   });
   // Tonight's ring needs the forecast in first.
   await page.goto('/index.html');
-  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await page.getByRole('tab', { name: 'Today' }).click();
   await expect(page.locator('#tab-tonight')).toContainText('Forecast from Open-Meteo as of');
   await page.getByRole('tab', { name: 'Intel' }).click();
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
@@ -347,8 +347,8 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   await expect(rows.nth(0)).toContainText('At its best now');
   await expect(rows.nth(1)).toHaveAttribute('data-peak-id', 'golden-crowned-snake');
   await expect(rows.nth(1)).toContainText('of its February best, building');
-  // Day animals sit only in the dusk part, and no species is listed twice.
-  await expect(card.locator('h3:has-text("at dusk") + ul [data-peak-id="lace-monitor"]')).toBeVisible();
+  // Day animals sit only in the day part, and no species is listed twice.
+  await expect(card.locator('h3:has-text("by day") + ul [data-peak-id="lace-monitor"]')).toBeVisible();
   await expect(card.locator('h3:has-text("by night") + ul [data-peak-id="lace-monitor"]')).toHaveCount(0);
   const ids = await rows.evaluateAll((n) => n.map((x) => x.dataset.peakId));
   expect(new Set(ids).size).toBe(ids.length);

@@ -42,7 +42,7 @@ def query(layer, box, where, fields, cache, name):
         q = urllib.parse.urlencode({'where': where, 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326, 'outFields': fields, 'returnGeometry': 'true', 'resultOffset': len(out), 'f': 'geojson'})
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(f'{layer}/query?{q}', timeout=60) as r:
+                with urllib.request.urlopen(urllib.request.Request(f'{layer}/query?{q}', headers={'User-Agent': 'habitat-finder-data/0.1'}), timeout=60) as r:
                     d = json.load(r)
                 break
             except OSError:
@@ -58,19 +58,9 @@ def query(layer, box, where, fields, cache, name):
     return out
 
 
-def main(cache, dest):
-    cache = Path(cache)
-    cache.mkdir(parents=True, exist_ok=True)
-    w, s, e, n = BOX
-    cells = [(round(w + i * STEP, 2), round(s + j * STEP, 2)) for i in range(round((e - w) / STEP)) for j in range(round((n - s) / STEP))]
-    get = lambda c: query(HYDRO, (c[0], c[1], round(c[0] + STEP, 2), round(c[1] + STEP, 2)), 'classsubtype in (1,2)', 'topoid,hydroname', cache, f'hydro_{c[0]}_{c[1]}')
-    with ThreadPoolExecutor(4) as pool:
-        tiles = list(pool.map(get, cells))
-    lines = {}
-    for t in tiles:
-        for f in t:
-            if f['geometry']:
-                lines[f['properties']['topoid']] = f
+def orders(lines, box):
+    """Start and end of every line, and its Strahler order (None when part of its catchment is outside the box)."""
+    w, s, e, n = box
     key = lambda p: (round(p[0], 6), round(p[1], 6))
     ends = {}
     for i, f in lines.items():
@@ -110,8 +100,12 @@ def main(cache, dest):
                 order[i] = top + 1 if got.count(top) > 1 else top
             state[i] = 'done'
             stack.pop()
+    return ends, order
 
-    est = [shape(f['geometry']).buffer(0) for f in query(ESTUARY, BOX, "TYPE='ESTUARY'", 'TYPE', cache, 'estuary') if f['geometry']]
+
+def tidal_lines(lines, box, cache, name):
+    """Ids of lines with more than half their length in mapped tidal water."""
+    est = [shape(f['geometry']).buffer(0) for f in query(ESTUARY, box, "TYPE='ESTUARY'", 'TYPE', cache, name) if f['geometry']]
     tree = STRtree(est)
     tidal = []
     for i, f in lines.items():
@@ -119,6 +113,24 @@ def main(cache, dest):
         near = [est[k] for k in tree.query(g)]
         if near and sum(g.intersection(p).length for p in near) > 0.5 * g.length:
             tidal.append(i)
+    return tidal
+
+
+def main(cache, dest):
+    cache = Path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    w, s, e, n = BOX
+    cells = [(round(w + i * STEP, 2), round(s + j * STEP, 2)) for i in range(round((e - w) / STEP)) for j in range(round((n - s) / STEP))]
+    get = lambda c: query(HYDRO, (c[0], c[1], round(c[0] + STEP, 2), round(c[1] + STEP, 2)), 'classsubtype in (1,2)', 'topoid,hydroname', cache, f'hydro_{c[0]}_{c[1]}')
+    with ThreadPoolExecutor(4) as pool:
+        tiles = list(pool.map(get, cells))
+    lines = {}
+    for t in tiles:
+        for f in t:
+            if f['geometry']:
+                lines[f['properties']['topoid']] = f
+    ends, order = orders(lines, BOX)
+    tidal = tidal_lines(lines, BOX, cache, 'estuary')
 
     # Lines run downstream, so most ends should meet the start of another.
     starts = Counter(a for a, _ in ends.values())

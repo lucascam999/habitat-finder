@@ -18,14 +18,14 @@ const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }
 function sections({ spotCount, speciesCount }) {
   return [
     ['start', 'Quick start', () => [steps(
-      'Set your start point: tap the place name at the top.',
-      'Open Tonight. The best spots are listed first.',
+      'Set your home on Me. To start somewhere else, tap the place name at the top.',
+      'Open Today. The best spots are listed first. Day, Night or All is under Filter and sort.',
       'Tap a spot, then Open spot for the route, parking and closing times.',
-      'Not a good night? Open Plan to find a better one this week.')]],
+      'Not a good day or night? Open Plan to find a better one this week.')]],
     ['tabs', 'What each tab does', () => [list([
       ['Map', 'The best spots near you, numbered. Tap green bush to see the habitat.'],
-      ['Tonight', 'Every spot ranked for tonight, and the best hours to be out.'],
-      ['Plan', 'The next 7 nights, for everything or one animal.'],
+      ['Today', 'Every spot ranked for today, by day or after dark, and the best hours to be out.'],
+      ['Plan', 'The next 7 days and nights, for everything or one animal.'],
       ['Me', 'Your saved spots, walk log, targets and life list.'],
       ['Intel', `A guide to ${speciesCount} local species, with photos and lookalikes.`]])]],
     ['find', 'How do I...', () => [list([
@@ -40,16 +40,16 @@ function sections({ spotCount, speciesCount }) {
       ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved.'],
       ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
-      ['Score out of 10', 'How worthwhile the whole trip is tonight. 10 would be perfect.'],
+      ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
       ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
-      ['Colour', 'Red means don\u2019t bother, green means go. It compares tonight with 10 years of Sydney nights, and the spot with others nearby. A rare snake can be green at 5%.'],
-      ['Best times chart', 'How the score moves through the evening, from the weather and when each animal is usually recorded.'],
+      ['Colour', 'Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
+      ['Best times chart', 'How the score moves from sunrise until late, from the weather and when animals are usually out. Day reptiles until dusk, night animals after.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],
     ['how', 'How it works them out', () => [list([
       ['1. Habitat', 'Which species should live in this kind of bush. This decides most.'],
-      ['2. Season and weather', 'Temperature, rain, humidity, wind and moon from 8 to 11pm, set for each kind of animal from published studies and past records.'],
+      ['2. Season and weather', 'Temperature, rain, humidity, wind and moon from 8 to 11pm, or the warmth, sun and rain of the best 3 hours by day, set for each kind of animal from published studies and past records.'],
       ['3. Sightings', 'They back up the habitat. Few sightings means unknown, not empty.'],
       ['4. The trip', 'Driving time and how hard the walk is.'],
       ['Safety', 'Storms, gusts over 40 km/h or very heavy rain set the score to 0.']])]],
@@ -62,15 +62,19 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
       p(`${spotCount} spots so far, around Sydney and the upper Blue Mountains. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
     ['safe', 'Before you head out', () => [el('ul', { class: 'help-list' },
-      el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Some here are deadly.'),
+      el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Several here are deadly, and most of those are out by day.'),
       el('li', {}, 'Wear closed shoes and carry a torch, a spare light, water and a charged phone.'),
       el('li', {}, 'Tell someone where you are going, or go with a mate.'),
       el('li', {}, 'Check ', link('https://www.bom.gov.au/nsw/warnings/', 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.'))]],
+    ['disclaimer', 'Estimates and your safety', () => [
+      p('Scores and species chances are estimates, not guarantees. Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person.'),
+      p('Tracks, gates, parking, closures and weather can change, so check conditions and signs before you go. You go at your own risk.'),
+      p('Don\u2019t touch or handle wildlife, and call 000 in an emergency.')]],
     ['privacy', 'Your information', () => [
-      p('You can look around without an account. Your start point stays on this phone.'),
-      p('Recording walks needs an account. Your walks, photos, targets and saved spots go with it. Logging out clears them from the phone. Other users cannot see them, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
+      p('You can look around without an account. Your home stays on this phone until you log in, then it goes with your account.'),
+      p('Recording walks needs an account. Your walks, photos, targets, saved spots and home go with it. Logging out clears them from the phone. Other users cannot see them, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
   ];
 }
 

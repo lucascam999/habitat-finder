@@ -1,6 +1,7 @@
 // Start points, the same for any place: the areas our own spots are in, which
 // can be picked with no signal, and the last few places picked on this phone.
 import { kmBetween } from './data.js';
+import { START } from './spot-filter.js';
 
 export const RECENT_KEY = 'hf.startPlaces.v1';
 const KEEP = 3;
@@ -38,10 +39,13 @@ export function rememberPlace(place, store = globalThis.localStorage) {
   try { store.setItem(RECENT_KEY, JSON.stringify(list.slice(0, KEEP))); } catch { /* private mode */ }
 }
 
+/** Not a place someone picked: home, or the start point the app used before one was set. */
+export const isHomeStart = (p) => !good(p) || p.name === START.name || p.name === 'Wahroonga' || p.name === 'Home' || p.name.startsWith('Home, ');
+
 /**
  * The start point for a new day. A place you picked stays until you change it.
  * Your location does not: you may have moved.
  */
 export function nextDayStart(kept, home) {
-  return good(kept) && kept.name !== GPS && kept.name !== 'Home' && !kept.name.startsWith('Home, ') && kmBetween(kept, home) > 0.1 ? kept : home;
+  return !isHomeStart(kept) && kept.name !== GPS && kmBetween(kept, home) > 0.1 ? kept : home;
 }

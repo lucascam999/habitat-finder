@@ -52,7 +52,14 @@ test('stops sit on the route and use a habitat zone', () => {
   for (const r of data.routes) {
     for (const o of r.options) {
       for (const st of o.stops || []) {
-        const near = Math.min(...o.path.map(([lat, lng]) => kmBetween({ lat, lng }, { lat: st.at[0], lng: st.at[1] })));
+        // To the line itself, not its corners: a dead straight trail has corners far apart.
+        const near = Math.min(...o.path.map((a, i) => {
+          const b = o.path[i + 1] ?? a;
+          const k = Math.cos((a[0] * Math.PI) / 180);
+          const [dx, dy, px, py] = [(b[1] - a[1]) * k, b[0] - a[0], (st.at[1] - a[1]) * k, st.at[0] - a[0]];
+          const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
+          return kmBetween({ lat: a[0] + t * (b[0] - a[0]), lng: a[1] + t * (b[1] - a[1]) }, { lat: st.at[0], lng: st.at[1] });
+        }));
         assert.ok(near < 0.2, `${r.id}/${o.id} stop ${st.n} is ${near.toFixed(2)} km off the route`);
       }
     }

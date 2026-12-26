@@ -565,6 +565,743 @@
           "checked": "2026-12-25"
         }
       ]
+    },
+    {
+      "id": "illawarra-escarpment-sca",
+      "name": "Illawarra Escarpment State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Illawarra Escarpment State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park at the track's own car park, clear of any gate. Byarong Park at Mount Keira is only open sunrise to sunset."
+      },
+      "notes": "NPWS lists the area as always open but recommends walking in daylight because of steep ground. It may close for poor weather or fire danger. Old mine entrances are closed: keep out. The land west of the ridge is a no-entry water catchment.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/illawarra-escarpment-state-conservation-area/visitor-info",
+          "title": "NPWS: Illawarra Escarpment State Conservation Area visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "thirlmere-lakes-np",
+      "name": "Thirlmere Lakes National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Thirlmere Lakes National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "05:30",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "05:30",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park outside the park gates in the evening. The Slades Road and Pumphouse Road entries lead to car parks inside the park."
+      },
+      "notes": "NPWS gives the hours as 5:30am to 8pm in daylight saving and 5:30am to 6pm for the rest of the year. Pumphouse Road has been closed to cars since 3 April 2026.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+          "title": "NPWS: Thirlmere Lakes National Park visitor info (5:30am to 8pm daylight saving, 6pm otherwise)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/local-alerts",
+          "title": "NPWS alert: Pumphouse Road closed to vehicles from 3 April 2026",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "garawarra-sca",
+      "name": "Garawarra State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Garawarra State Conservation Area",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "17:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking in Helensburgh, outside the reserve."
+      },
+      "notes": "NPWS gives the hours as sunrise to sunset, so the clock times here are approximate (Sydney sunset is about 8pm in summer and 5pm in winter).",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garawarra-state-conservation-area/visitor-info",
+          "title": "NPWS: Garawarra State Conservation Area visitor info (open sunrise to sunset)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "heathcote-np",
+      "name": "Heathcote National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Heathcote National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "17:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking in Waterfall or Heathcote, outside the park."
+      },
+      "notes": "NPWS gives the hours as sunrise to sunset, so the clock times here are approximate (Sydney sunset is about 8pm in summer and 5pm in winter). The Woronora water catchment to the west is no-entry.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+          "title": "NPWS: Heathcote National Park visitor info (open sunrise to sunset)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "dharawal-np",
+      "name": "Dharawal National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Dharawal National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the marked bays at the end of Victoria Road, Wedderburn, outside the management gate."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. Minerva Pool is a sacred women's place: do not go there.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info",
+          "title": "NPWS: Dharawal National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "campbelltown-council-bushland",
+      "name": "Campbelltown City Council bushland reserves",
+      "landManager": "Campbelltown City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the reserve car park clear of the gate, or on the street, and check signs on the night."
+      },
+      "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.campbelltown.nsw.gov.au/Parks-Sport-Recreation/Look-For-a-Park-Sportsground/Freres-Crossing",
+          "title": "Campbelltown City Council: Freres Crossing reserve and walking trail",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wyrrabalong-np",
+      "name": "Wyrrabalong National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Wyrrabalong National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "05:30",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "05:30",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park in the trackhead car park or legally on the street, and check the signs for a locking time."
+      },
+      "notes": "NPWS: open 5:30am to 8pm in daylight saving, 5:30am to 6pm the rest of the year. The walking tracks start beside a public road.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wyrrabalong-national-park/visitor-info",
+          "title": "NPWS: Wyrrabalong National Park visitor info (opening hours)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "munmorah-sca",
+      "name": "Munmorah State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Munmorah State Conservation Area",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "05:30",
+          "close": "21:00"
+        },
+        "standard": {
+          "open": "05:30",
+          "close": "19:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park on a public street outside the park for a walk that may run late."
+      },
+      "notes": "NPWS: open 5:30am to 9pm from the September school holidays until 1 May, and 5:30am to 7pm from 1 May until then. The app uses daylight saving for the longer hours. Park entry fees apply to cars inside the park.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/munmorah-state-conservation-area/visitor-info",
+          "title": "NPWS: Munmorah State Conservation Area visitor info (opening hours)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "yengo-np",
+      "name": "Yengo National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Yengo National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Yengo National Park is always open, but may close for poor weather or fire danger. Check the park alerts the same day. The Big Yango precinct is behind locked gates and needs a permit.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/yengo-national-park/visitor-info",
+          "title": "NPWS: Yengo National Park visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wollemi-np",
+      "name": "Wollemi National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Wollemi National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Wollemi National Park is always open, but may close for poor weather or fire danger. Check the park alerts the same day.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park/visitor-info",
+          "title": "NPWS: Wollemi National Park visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "gardens-of-stone-np",
+      "name": "Gardens of Stone National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Gardens of Stone National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Gardens of Stone National Park is always open, but may close for poor weather or fire danger. Check the park alerts the same day.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/gardens-of-stone-national-park/visitor-info",
+          "title": "NPWS: Gardens of Stone National Park visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "nattai-np",
+      "name": "Nattai National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Nattai National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the car park at the end of Wattle Ridge Road, clear of the management gate."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/nattai-national-park/visitor-info",
+          "title": "NPWS: Nattai National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bargo-river-sca",
+      "name": "Bargo River State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Bargo River State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the car park off Wilson Drive."
+      },
+      "notes": "NPWS gives no opening hours for this reserve. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-river-state-conservation-area",
+          "title": "NPWS: Bargo River State Conservation Area (no opening hours given)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "camden-council-riverside",
+      "name": "Camden Council riverside reserves",
+      "landManager": "Camden Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park on Ulmarra Avenue or in the small car park at its end."
+      },
+      "notes": "No opening hours were found for the riverside path. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.camden.nsw.gov.au/whats-on/visit-camden/place/nepean-river-cycleway",
+          "title": "Camden Council: Nepean River Cycleway",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "scheyville-np",
+      "name": "Scheyville National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Scheyville National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "08:00",
+          "close": "20:00"
+        },
+        "standard": {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park outside the park on the public road verge, never inside a gated area."
+      },
+      "notes": "NPWS: open 8am to 8pm September to April and 8am to 6pm May to August; may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/longneck-lagoon-walking-track",
+          "title": "NPWS: Longneck Lagoon walking track, Scheyville NP, 4 km along the banks of a permanent freshwater wetland through forest; park open 8am to 8pm Sep to Apr, 8am to 6pm May to Aug",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "hawkesbury-council-bushland",
+      "name": "Hawkesbury City Council reserves",
+      "landManager": "Hawkesbury City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park in the reserve's own car park or legally off the road, and check signs on the night."
+      },
+      "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.hawkesbury.org/name/bellbird-hill-reserve.html",
+          "title": "Hawkesbury.org: Bellbird Hill Reserve, 14.5 ha council reserve on Bells Line of Road, Kurrajong Heights, about 1 km circuit track through thick forest below the lookout",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "macquarie-pass-np",
+      "name": "Macquarie Pass National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Macquarie Pass National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the car park at the start of Clover Hill Road, clear of the management gate."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. The rivulet can only be reached from Clover Hill Road.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+          "title": "NPWS: Clover Hill trail visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "kamay-botany-bay-np-kurnell",
+      "name": "Kamay Botany Bay National Park, Kurnell",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Kamay Botany Bay National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "07:00",
+          "close": "19:30"
+        },
+        "standard": {
+          "open": "07:00",
+          "close": "19:30"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Street parking on Polo Street, Kurnell, outside the park gates."
+      },
+      "notes": "NPWS gives one set of hours for Kurnell, 7am to 7:30pm all year.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kamay-botany-bay-national-park/visitor-info",
+          "title": "NPWS: Kamay Botany Bay National Park visitor info (Kurnell 7am to 7:30pm)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "shellharbour-council-bushland",
+      "name": "Shellharbour City Council bushland reserves",
+      "landManager": "Shellharbour City Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park on the street. The Blackbutt car park off Wattle Road has a gate across its entrance."
+      },
+      "notes": "No opening hours were found for this reserve. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.visitshellharbour.com.au/operator/blackbutt-forest-reserve",
+          "title": "Visit Shellharbour: Blackbutt Forest Reserve (no hours given)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "kanangra-boyd-np",
+      "name": "Kanangra-Boyd National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Kanangra-Boyd National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park at Boyd River campground or the marked car park at Kanangra Walls."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/visitor-info",
+          "title": "NPWS: Kanangra-Boyd National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wombeyan-kcr",
+      "name": "Wombeyan Karst Conservation Reserve",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Wombeyan Karst Conservation Reserve",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park near the campground, not in the day car park that NPWS locks at 4:30pm."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. The day car park gate is locked from 4:30pm to 9am.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mares-forest-creek-walking-track/visitor-info",
+          "title": "NPWS: Mares Forest Creek walking track visitor info (always open; day car park gate locked 4:30pm)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "popran-np",
+      "name": "Popran National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Popran National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Popran National Park is always open, but may close for poor weather or fire danger. Check the park alerts the same day.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/popran-national-park/visitor-info",
+          "title": "NPWS: Popran National Park visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bathurst-council-bushland",
+      "name": "Bathurst Regional Council bushland reserves",
+      "landManager": "Bathurst Regional Council",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the open car park inside the entrance or on Boundary Road, and check signs on the night."
+      },
+      "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://www.bathurstregion.com.au/boundary-road-reserve/",
+          "title": "Bathurst Region: Boundary Road Reserve, 80 hectares of remnant bush, John Cousins Walking Track 3.5 km loop",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "winburndale-nr",
+      "name": "Winburndale Nature Reserve",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Winburndale Nature Reserve",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the clearing at the reserve boundary, clear of the gate and forest road."
+      },
+      "notes": "NPWS publishes no opening hours for the reserve. The forest roads to it are unsealed and may be closed for logging or after rain: check the Forestry Corporation closures before driving.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/winburndale-nature-reserve",
+          "title": "NPWS: Winburndale Nature Reserve, recreation allowed, no hours published",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "abercrombie-river-np",
+      "name": "Abercrombie River National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Abercrombie River National Park",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the marked areas at The Sink campground."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger. The southern campgrounds need a 4WD in all weather.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/abercrombie-river-national-park/visitor-info",
+          "title": "NPWS: Abercrombie River National Park visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "bargo-sca",
+      "name": "Bargo State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Bargo State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park on the road verge where Bolans Road enters the bush, clear of the track."
+      },
+      "notes": "NPWS lists the park as always open; it may close for poor weather or fire danger.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
+          "title": "NPWS: Bargo State Conservation Area visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "olney-state-forest",
+      "name": "Olney State Forest",
+      "landManager": "Forestry Corporation of NSW",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park in the campground or picnic area car park, clear of gates and logging roads."
+      },
+      "notes": "No opening hours were found for the forest, and it has public campgrounds. That is absence of a stated closure, not a written permission, so check signs on the night. Sections can close for logging or fire: check the Forestry Corporation closures map the same day.",
+      "sources": [
+        {
+          "url": "https://www.forestrycorporation.com.au/visit/forests/olney-state-forest",
+          "title": "Forestry Corporation: Olney State Forest, camping and picnic areas, walking tracks from The Basin and The Pines",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "parr-sca",
+      "name": "Parr State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Parr State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Parr State Conservation Area is always open, but may close for poor weather or fire danger. Check the park alerts the same day.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/parr-state-conservation-area/visitor-info",
+          "title": "NPWS: Parr State Conservation Area visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "jilliby-sca",
+      "name": "Jilliby State Conservation Area",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Jilliby State Conservation Area",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": true,
+      "parking": {
+        "rule": "Park clear of any management gate and never block a fire trail."
+      },
+      "notes": "NPWS: Jilliby State Conservation Area is always open, but may close for poor weather or fire danger. Check the park alerts the same day. NPWS: its roads are unsealed, four-wheel drive only, and can shut when wet.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+          "title": "NPWS: Jilliby State Conservation Area visitor info (always open, may close for weather or fire danger)",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

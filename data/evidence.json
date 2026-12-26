@@ -2138,6 +2138,162 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "inat-sydney-day-fit",
+      "citation": "Habitat Finder analysis (scripts/fit-day-weather.mjs): 36,036 daylight hours in Sydney, 2016-01-01 to 2026-12-20, with 28,776 iNaturalist records of day reptiles, matched to Open-Meteo historical weather at 33.75 S 151.1 E. Poisson model of records per other record in the same hour, with season and a year trend. Results in docs/research/day-weather-fit.json.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Against the best band (25 to 28 C), day reptile records per unit of effort were 0.42 at 13 to 16 C, 0.68 at 19 to 22 C, 0.89 at 22 to 25 C and 0.82 at 34 C or more. They peaked just after the middle of the day. Full cloud gave 0.75 of clear sky, wind over 15 km/h 0.83 to 0.88.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "sky",
+            "wind",
+            "basking"
+          ]
+        },
+        {
+          "text": "Fitted on 2016 to 2022 and checked on 2023 to 2026, the best fifth of hours had 4.5 times the record rate of the worst fifth (goannas 19 times, dragons 5, small skinks 4, snakes 2.4). Dusk and dawn lizards did not sort.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Records reflect people as well as animals. Birdwatchers swell the early morning count and people pick fine days. One weather point stands for all of Sydney. Read as direction and rough size.",
+      "sources": [
+        {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.1&start_date=2016-01-01&end_date=2026-12-20&hourly=temperature_2m,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&timezone=GMT&wind_speed_unit=kmh",
+          "title": "Open-Meteo historical weather API (query used)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://api.inaturalist.org/v1/observations/histogram?nelat=-33.4&nelng=151.4&swlat=-34.2&swlng=150.6&verifiable=true&date_field=observed&interval=hour&d1=2016-01-01",
+          "title": "iNaturalist API: Sydney records by hour",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "au-threatened-reptile-survey-guidelines",
+      "citation": "Australian Government. Survey guidelines for Australia's threatened reptiles: guidelines for detecting reptiles listed as threatened under the EPBC Act 1999.",
+      "kind": "guideline",
+      "status": "full-text",
+      "region": "Australia",
+      "findings": [
+        {
+          "text": "Surveys for day-active reptiles are usually best from 10am to 4pm, in late spring and early summer, and not from May to September in temperate areas. Cool or very high temperatures, strong wind, rain or overcast skies reduce the numbers found. On hot days searches are best before 9am.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "season",
+            "wind",
+            "rain",
+            "sky"
+          ]
+        }
+      ],
+      "caveats": "Written for threatened species across Australia. Gives directions, not sizes.",
+      "sources": [
+        {
+          "url": "https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-reptiles.pdf",
+          "title": "Survey guidelines for Australia's threatened reptiles (PDF), pages 7, 8 and 12",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "sazima-2025-weasel-skink",
+      "citation": "Sazima, I. (2025). Activity of the weasel skink Saproscincus mustelinus under variable weather conditions. The Herpetological Bulletin 171, 27-29.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Newington, Sydney",
+      "findings": [
+        {
+          "text": "The Weasel Skink was active in the morning, afternoon, after sunset and at dawn, was out in light rain and avoided heavy rain.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "A short note from one place.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.33256/hb171.2729",
+          "title": "Sazima 2025, The Herpetological Bulletin",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "seebacher-grigg-2001",
+      "citation": "Seebacher, F. & Grigg, G.C. (2001). Changes in heart rate are important for thermoregulation in the varanid lizard Varanus varius. Journal of Comparative Physiology B 171, 395-400.",
+      "kind": "paper",
+      "status": "abstract",
+      "region": "Australia",
+      "findings": [
+        {
+          "text": "Lace Monitors basked in the morning, held body temperatures of about 34 to 36 C while active through the day, and sheltered in the evening.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "basking",
+            "temp"
+          ]
+        }
+      ],
+      "caveats": "A physiology study of a few animals.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s003600100188",
+          "title": "Seebacher & Grigg 2001",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "sunday-2014-thermal-margins",
+      "citation": "Sunday, J. M., Bates, A. E., Kearney, M. R., Colwell, R. K., Dulvy, N. K., Longino, J. T. and Huey, R. B. (2014). Thermal-safety margins and the necessity of thermoregulatory behavior across latitude and elevation. Proceedings of the National Academy of Sciences 111(15): 5610-5615.",
+      "kind": "paper",
+      "status": "full-text",
+      "findings": [
+        {
+          "text": "Across terrestrial ectotherms, cold tolerance (CTmin) falls with latitude and elevation (pooled slopes about 0.41 C per degree of latitude and 4.22 C per km of elevation), while heat tolerance (CTmax) changes little. Air cools about 6.5 C per km of elevation, so animals track about two thirds (0.65) of a colder climate at the cool end and almost none of it at the hot end. Used to move the cool side of each temperature curve by 0.65 of the gap between a region's normal evening temperature and Sydney's (judgement: cold tolerance stands in for the cool limit of activity).",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "warmth"
+          ]
+        }
+      ],
+      "caveats": "A global synthesis of tolerance limits, not of activity in the field; the lapse rate (6.5 C per km) is a standard average, not measured here.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1073/pnas.1316145111",
+          "title": "Sunday et al. 2014, PNAS",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

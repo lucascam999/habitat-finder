@@ -3,6 +3,10 @@
 Usage: python3 -I scripts/spot-habitat/check.py <cacheDir> [<spotId> ...]
 (no ids = every spot). Needs numpy, scipy, rasterio and shapely. The first run
 with an empty cacheDir takes about 3 minutes (creek lines for greater Sydney).
+Spots inside BOX are measured together. A spot outside it gets its own box,
+PAD degrees past its route on every side, so this works anywhere in Australia
+that has NSW creek lines. Rivers that rise outside that box are measured on the
+part inside it.
 
 For every route option it measures:
 - water: mapped creeks within 100 m, whether they are fresh or tidal, and how
@@ -20,12 +24,13 @@ Results go to data/spot-habitat.json. tests/unit/spot-habitat.test.js applies
 the limits and fails when a route changed after its last check. "reviewed"
 reasons are kept until the route changes.
 
-Sources: NSW Water Theme HydroLine, DCCEEW Estuaries, NPWS Fire History (NSW
+Sources: NSW Water Theme HydroLine, NSW Seamless Geology, DCCEEW Estuaries, NPWS Fire History (NSW
 Government, CC BY); ESA WorldCover 2021 v200 (CC BY 4.0, 10 m satellite land
 cover); the app's own habitat and rock tiles.
 """
 import hashlib, importlib.util, json, math, sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -33,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import rasterio
 from rasterio.features import rasterize
-from rasterio.windows import from_bounds
+from rasterio.merge import merge
 from scipy.ndimage import distance_transform_edt
 from shapely import STRtree, transform
 from shapely.geometry import LineString, shape
@@ -41,9 +46,12 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'data' / 'spot-habitat.json'
-BOX = (150.12, -33.95, 151.55, -33.28)  # land cover is read for this box: widen it for spots further out
-COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S36E150_Map.tif'
+BOX = (150.12, -33.95, 151.55, -33.28)  # spots in here share one land cover read; others get their own box
+PAD = 0.15
+COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_%s_Map.tif'
 FIRES = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Fire/NPWS_Fire_History/MapServer/0'
+GEOLOGY = 'https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_%s/MapServer/%d'
+ROCK_BOX = (150.78, -33.99, 151.45, -33.44)  # what data/geology/rock.json covers
 K = np.array([111320 * math.cos(math.radians(33.65)), 110574])
 NEAR, WIDE = 100, 300
 CLEAN_PCT = 5  # effective imperviousness of a lightly built catchment, Tippler et al. 2012
@@ -64,26 +72,27 @@ def signature(option):
     return hashlib.sha1(';'.join(f'{a:.5f},{b:.5f}' for a, b in option['path']).encode()).hexdigest()[:12]
 
 
-def creek_lines(cache):
-    w, s, e, n = streams.BOX
-    out = {}
-    for i in range(round((e - w) / streams.STEP)):
-        for j in range(round((n - s) / streams.STEP)):
-            c = (round(w + i * streams.STEP, 2), round(s + j * streams.STEP, 2))
-            for f in streams.query(streams.HYDRO, (*c, round(c[0] + streams.STEP, 2), round(c[1] + streams.STEP, 2)), 'classsubtype in (1,2)', 'topoid,hydroname', cache, f'hydro_{c[0]}_{c[1]}'):
-                if f['geometry']:
-                    out[f['properties']['topoid']] = f
-    return out
+def creek_lines(cache, box):
+    w, s, e, n = box
+    cells = [(round(w + i * streams.STEP, 2), round(s + j * streams.STEP, 2)) for i in range(round((e - w) / streams.STEP)) for j in range(round((n - s) / streams.STEP))]
+    get = lambda c: streams.query(streams.HYDRO, (*c, round(c[0] + streams.STEP, 2), round(c[1] + streams.STEP, 2)), 'classsubtype in (1,2)', 'topoid,hydroname', cache, f'hydro_{c[0]}_{c[1]}')
+    with ThreadPoolExecutor(4) as pool:
+        return {f['properties']['topoid']: f for tile in pool.map(get, cells) for f in tile if f['geometry']}
 
 
-def land_cover(cache):
-    f = cache / 'cover.tif'
+def cover_tiles(box):
+    """Names of the 3 degree land cover tiles a box touches, by south-west corner."""
+    w, s, e, n = box
+    return [f'S{-y:02d}E{x:03d}' for y in range(math.floor(s / 3) * 3, math.ceil(n / 3) * 3, 3) for x in range(math.floor(w / 3) * 3, math.ceil(e / 3) * 3, 3)]
+
+
+def land_cover(cache, box):
+    f = cache / ('cover_%s.tif' % '_'.join(map(str, box)))  # named by box: an old file for a smaller box reads as nothing built up
     if not f.exists():
-        with rasterio.open(COVER) as d:
-            win = from_bounds(*BOX, d.transform)
-            a, t = d.read(1, window=win), d.window_transform(win)
-            with rasterio.open(f, 'w', driver='GTiff', height=a.shape[0], width=a.shape[1], count=1, dtype='uint8', crs=d.crs, transform=t, compress='deflate') as o:
-                o.write(a, 1)
+        srcs = [rasterio.open(COVER % name) for name in cover_tiles(box)]
+        a, t = merge(srcs, bounds=box)
+        with rasterio.open(f, 'w', driver='GTiff', height=a.shape[1], width=a.shape[2], count=1, dtype='uint8', crs=srcs[0].crs, transform=t, compress='deflate') as o:
+            o.write(a[0], 1)
     with rasterio.open(f) as d:
         a, t = d.read(1), d.transform
     h, w = a.shape[0] // 2 * 2, a.shape[1] // 2 * 2
@@ -91,20 +100,20 @@ def land_cover(cache):
     return part(a == 50), part((a == 30) | (a == 40)), part(a == 80), t * t.scale(2, 2)
 
 
-def creeks(cache):
+def creeks(cache, box):
     """Every mapped creek line with the share of its catchment built up and cleared.
 
     Each 20 m cell of land drains to its nearest creek line (an estimate: no
     height model), then flows are added up downstream along the lines."""
-    lines = creek_lines(cache)
-    built, farm, water, t = land_cover(cache)
+    lines = creek_lines(cache, streams.BOX if box == BOX else box)
+    built, farm, water, t = land_cover(cache, box)
     key = lambda p: (round(p[0], 6), round(p[1], 6))
     ids, geo, ends = [], [], []
     for i, f in lines.items():
         g = f['geometry']
         parts = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
         x0, y0, x1, y1 = shape(g).bounds
-        if x1 < BOX[0] or x0 > BOX[2] or y1 < BOX[1] or y0 > BOX[3]:
+        if x1 < box[0] or x0 > box[2] or y1 < box[1] or y0 > box[3]:
             continue
         ids.append(i); geo.append(g); ends.append((key(parts[0][0]), key(parts[-1][-1])))
     dy, dx = abs(t.e) * K[1], t.a * K[0]
@@ -123,21 +132,35 @@ def creeks(cache):
         for m in d:
             waiting[m] += 1
     todo = [n for n in range(len(ids)) if waiting[n] == 0]
-    done = 0
-    while todo:
+    done, looped = np.zeros(len(ids), bool), set()
+    while not done.all():
+        if not todo:
+            # A few lines on the government map are drawn upstream and close a
+            # loop. Open it at the line with least land of its own, and call
+            # that line's size unknown so it never counts as a small stream.
+            if box == BOX:
+                raise SystemExit(f'{(~done).sum()} creek lines form a loop')
+            n = min(np.flatnonzero(~done), key=lambda k: sums[0][k])
+            looped.add(ids[n])
+            todo.append(n)
         n = todo.pop()
-        done += 1
+        done[n] = True
         for m in down[n]:
+            if done[m]:
+                continue
             for s in sums:
                 s[m] += s[n] / len(down[n])
             waiting[m] -= 1
             if waiting[m] == 0:
                 todo.append(m)
-    if done < len(ids):
-        raise SystemExit(f'{len(ids) - done} creek lines form a loop')
-    st = load('streams.json')
-    order = {i: int(k) for k, v in st['order'].items() for i in v}
-    unknown, tidal = set(st['unknown']), set(st['tidal'])
+    if box == BOX:
+        st = load('streams.json')
+        order = {i: int(k) for k, v in st['order'].items() for i in v}
+        unknown, tidal = set(st['unknown']), set(st['tidal'])
+    else:
+        order = streams.orders(lines, box)[1]
+        unknown = {i for i, o in order.items() if o is None} | looped
+        tidal = set(streams.tidal_lines(lines, box, cache, 'estuary_%s' % '_'.join(map(str, box))))
     out = []
     for n, i in enumerate(ids):
         a = max(sums[0][n], 1e-6)
@@ -173,6 +196,24 @@ def habitat_near(line):
     return {h: round(100 * unary_union(zone[h]).area / buf.area) for h in HABITATS if zone.get(h)}
 
 
+@lru_cache(None)
+def mapped_rock():  # called from several threads: worst case it is read twice
+    return unary_union([metres(shape(f['geometry']).buffer(0)) for f in load('geology/rock.json')['features'] if f['properties']['rock'] == 'sandstone'])
+
+
+def sandstone(route, cache):
+    """Hawkesbury Sandstone at the surface. From the app's rock layer, or outside
+    it from the same government map, less the loose cover drawn over it."""
+    ys, xs = zip(*(p for o in route['options'] for p in o['path']))
+    box = (min(xs) - 0.002, min(ys) - 0.002, max(xs) + 0.002, max(ys) + 0.002)
+    if box[0] > ROCK_BOX[0] and box[1] > ROCK_BOX[1] and box[2] < ROCK_BOX[2] and box[3] < ROCK_BOX[3]:
+        return mapped_rock()
+    tag = hashlib.sha1(repr(box).encode()).hexdigest()[:8]
+    get = lambda kind, layer: [f for f in streams.query(GEOLOGY % (kind, layer), box, '1=1', 'Unit_Name', cache, f'rock_{kind}_{tag}') if f['geometry']]
+    join = lambda fs: unary_union([metres(shape(f['geometry']).buffer(0)) for f in fs])
+    return join([f for f in get('PTB', 5) if (f['properties']['Unit_Name'] or '').startswith('Hawkesbury Sandstone')]).difference(join(get('CSP', 2) + get('MIP', 2)))
+
+
 def measure(option, net, tree, rock, fires):
     line = LineString([(b * K[0], a * K[1]) for a, b in option['path']])
     within = lambda d: [net[i] for i in tree.query(line.buffer(d)) if net[i]['g'].distance(line) <= d]
@@ -196,6 +237,15 @@ def measure(option, net, tree, rock, fires):
             'burntPct': round(100 * line.intersection(burnt).length / line.length)}
 
 
+def box_for(route):
+    """BOX when the whole route sits well inside it, else a box of its own on the creek grid."""
+    ys, xs = zip(*(p for o in route['options'] for p in o['path']))
+    if BOX[0] + 0.03 < min(xs) and max(xs) < BOX[2] - 0.03 and BOX[1] + 0.03 < min(ys) and max(ys) < BOX[3] - 0.03:
+        return BOX
+    down, up = lambda v: round(math.floor((v - PAD) * 10) / 10, 1), lambda v: round(math.ceil((v + PAD) * 10) / 10, 1)
+    return down(min(xs)), down(min(ys)), up(max(xs)), up(max(ys))
+
+
 def main(cache, ids):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
@@ -203,28 +253,29 @@ def main(cache, ids):
     routes = {r['id']: r for r in load('routes.json')['routes']}
     old = {r['id']: r for r in json.loads(OUT.read_text())['checks']} if OUT.exists() else {}
     todo = ids or list(spots)
+    groups = defaultdict(list)
     for i in todo:
-        for a, b in (p for o in routes[i]['options'] for p in o['path']):
-            if not (BOX[0] + 0.03 < b < BOX[2] - 0.03 and BOX[1] + 0.03 < a < BOX[3] - 0.03):
-                raise SystemExit(f'{i} is at the edge of the mapped box: widen BOX first')
-    net = creeks(cache)
-    tree = STRtree([c['g'] for c in net])
-    rock = unary_union([metres(shape(f['geometry']).buffer(0)) for f in load('geology/rock.json')['features'] if f['properties']['rock'] == 'sandstone'])
+        groups[box_for(routes[i])].append(i)
     pts = [p for i in todo for o in routes[i]['options'] for p in o['path']]
     box = (min(p[1] for p in pts), min(p[0] for p in pts), max(p[1] for p in pts), max(p[0] for p in pts))
     since = date.today().year - FIRE_YEARS
     # FireYear is written 201920 for the 2019-20 season.
     name = 'fires_%s_from%d' % (hashlib.sha1(repr(box).encode()).hexdigest()[:8], since)
     fires = [(f['properties']['FireYear'], metres(shape(f['geometry']).buffer(0))) for f in streams.query(FIRES, box, f'FireYear >= {since}00', 'FireYear', cache, name) if f['geometry']]
-    for i in todo:
-        rec = {'id': i, 'checked': date.today().isoformat(), 'options': [measure(o, net, tree, rock, fires) for o in routes[i]['options']]}
-        was = old.get(i, {})
-        if was.get('reviewed'):
-            if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]:
-                rec['reviewed'] = was['reviewed']
-            else:
-                print(f"{i}: the route changed, so its reviews were dropped. Look again and write new ones: {json.dumps(was['reviewed'])}")
-        old[i] = rec
+    with ThreadPoolExecutor(4) as pool:  # the rock map is slow to download: get every spot's piece at once
+        rocks = dict(zip(todo, pool.map(lambda i: sandstone(routes[i], cache), todo)))
+    for area, members in groups.items():
+        net = creeks(cache, area)
+        tree = STRtree([c['g'] for c in net])
+        for i in members:
+            rec = {'id': i, 'checked': date.today().isoformat(), 'options': [measure(o, net, tree, rocks[i], fires) for o in routes[i]['options']]}
+            was = old.get(i, {})
+            if was.get('reviewed'):
+                if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]:
+                    rec['reviewed'] = was['reviewed']
+                else:
+                    print(f"{i}: the route changed, so its reviews were dropped. Look again and write new ones: {json.dumps(was['reviewed'])}")
+            old[i] = rec
     head = ('{"schemaVersion":1,"source":"NSW Water Theme, DCCEEW Estuaries, NPWS Fire History, ESA WorldCover 2021","checks":[\n')
     OUT.write_text(head + ',\n'.join(json.dumps(old[i], separators=(',', ':')) for i in spots if i in old) + '\n]}\n')
     print(f'{len(todo)} spots checked. Now run: node --test tests/unit/spot-habitat.test.js')

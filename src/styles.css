@@ -215,7 +215,7 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .target-panel[hidden] { display: none; }
 /* Plain basemap: OpenStreetMap tiles toned to the light or dark theme. */
 .hf-plain-tiles { filter: var(--tile-filter); }
-/* Spot score panel (Tonight): Lucas's blend of 19 Dec. */
+/* Spot score panel (Today): Lucas's blend of 19 Dec. */
 .score-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .score-pct { text-align: right; display: flex; flex-direction: column; }
 .score-pct b { font-size: 30px; font-weight: 750; color: var(--accent); line-height: 1; }
@@ -232,11 +232,11 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .score-species b { color: var(--accent); }
 .chip.lo { color: var(--coral); border-color: var(--coral-line); }
 .q-item .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-/* Tonight quick rows (19 Dec): name, chance, group chances; tap to open. */
+/* Today quick rows (19 Dec): name, chance, group chances; tap to open. */
 .spot-list .row:has(> .q-item) { padding: 0; }
 .q-item > summary { list-style: none; cursor: pointer; padding: 10px 4px; }
 .q-item > summary::-webkit-details-marker { display: none; }
-.q-pct { font-size: 1.35rem; font-weight: 750; color: var(--accent); line-height: 1; }
+.q-pct { font-size: 1.35rem; font-weight: 750; color: var(--accent); line-height: 1; white-space: nowrap; }
 .q-groups { display: flex; gap: 6px; }
 .q-g { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.72rem; color: var(--muted); }
 .q-g b { font-size: 0.8rem; color: var(--text); font-weight: 650; }
@@ -578,7 +578,7 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .loading-line i { display: block; height: 100%; width: 8%; background: var(--accent); border-radius: 3px; transition: width 0.3s ease; box-shadow: 0 0 6px var(--accent); }
 @media (prefers-reduced-motion: reduce) { .loading-line i { transition: none; } }
 
-/* Tonight search (21 Dec). */
+/* Today search (21 Dec). */
 .q-searchbar { margin: 10px 0 6px; }
 .q-search { width: 100%; margin: 0; }
 .q-hits { margin: 6px 4px 8px; }
@@ -676,3 +676,6 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .rough { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; padding: 8px 10px; border-left: 4px solid var(--go-bar-0); border-radius: 8px; background: var(--panel-2); font-size: 0.78rem; line-height: 1.35; }
 .rough b { color: var(--go-0); font-size: 0.88rem; }
 .rough a { color: var(--accent); }
+/* Map tiles at half zoom steps left a 1 px gap, seen as a thin line across the
+   map (Lucas, 26 Dec 2026). Each tile is drawn half a pixel bigger, solid. */
+.leaflet-container img.leaflet-tile { mix-blend-mode: normal; width: 256.5px !important; height: 256.5px !important; }

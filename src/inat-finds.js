@@ -136,7 +136,7 @@ export function placedFinds({ speciesByTaxon, spots = [], walks = [], store = gl
 }
 
 /** One species' finds on the conditions chart: walks gain the finds made on them, the rest stand alone. */
-export function addFinds(rows, finds, { speciesId, rainInput, valueAt, fitOf }) {
+export function addFinds(rows, finds, { speciesId, rainInput, valueAt, fitOf, dayAnimal = false }) {
   const mine = finds.filter((f) => f.speciesId === speciesId);
   const usable = (f) => f.wx && Number.isFinite(f.wx.tempWindow) && Number.isFinite(f.wx[rainInput]);
   const value = (f) => { const v = valueAt(f.wx.tempWindow, f.wx[rainInput]); return { wx: f.wx, v, fit: fitOf(v) }; };
@@ -152,7 +152,8 @@ export function addFinds(rows, finds, { speciesId, rainInput, valueAt, fitOf }) 
   const alone = mine.filter((f) => !used.has(f.id));
   return {
     rows: out,
-    finds: alone.filter(usable).map((f) => ({ ...f, ...value(f) })),
+    // A find by day is out of a night animal's hours, but a day animal's own.
+    finds: alone.filter(usable).map((f) => ({ ...f, ...value(f), ...(dayAnimal ? { day: false } : {}) })),
     noTime: alone.filter((f) => !f.at).length,
     noWeather: alone.filter((f) => f.at && !usable(f)).length
   };

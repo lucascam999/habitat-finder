@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
-import { routeFakeForecast } from './fake-forecast.js';
+import { atHour, routeFakeForecast } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -67,16 +67,16 @@ test('map: zone-coloured overview zoomed out, full zones from zoom 13, tap a zon
 test('map: mode toggles pick the best spots and the radius ring moves', async ({ page }) => {
   await openMap(page, '?data=tests/fixtures/good');
   const box = page.locator('#map');
-  // Walk + night: only the made-up gully walk.
+  // Walk, day and night: only the made-up gully walk.
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeVisible();
   // Filters live in one sheet behind the summary pill.
-  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', 'Filters: Walk, Night, All, Any');
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', 'Filters: Walk, Day and night, All, Any');
   await expect(page.locator('#filter-btn')).toHaveText('Filter');
   await page.locator('#filter-btn').click();
   await expect(page.locator('#filter-panel')).toBeVisible();
   await page.locator('[data-toggle="mode"] [data-value="cruise"]').click();
-  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Cruise, Night/);
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Cruise, Day and night/);
   await expect(page.locator('[data-map-spot="test-park-cruise"]')).toBeVisible();
   await expect(box).toHaveAttribute('data-spot-count', '1');
   await page.locator('[data-toggle="effort"] [data-value="hard"]').click();
@@ -84,24 +84,26 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#map-info')).toContainText('No verified spots match');
   await page.locator('[data-toggle="effort"] [data-value="any"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(page.locator('#map-info')).toContainText('road cruise, day and night, any difficulty');
+  await page.locator('[data-toggle="time"] [data-value="night"]').click();
   await expect(page.locator('#map-info')).toContainText('road cruise, night, any difficulty');
-  // Snakes only: the made-up cruise has a frog at night and a snake at dusk only.
+  // Snakes only: the made-up cruise has a frog at night and a snake by day only.
   await page.locator('[data-toggle="group"] [data-value="snakes"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '0');
-  await page.locator('[data-toggle="time"] [data-value="dusk"]').click();
+  await page.locator('[data-toggle="time"] [data-value="day"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
-  await expect(page.locator('#map-info')).toContainText('snakes, road cruise, dusk');
+  await expect(page.locator('#map-info')).toContainText('snakes, road cruise, day');
   await page.locator('[data-toggle="group"] [data-value="all"]').click();
   await page.locator('[data-toggle="time"] [data-value="night"]').click();
 
   // Radius from the start panel, then the ring handle shows it.
   await page.locator('#place-btn').click();
   await page.locator('[data-radius="50"]').click();
-  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 50 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 50 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('50 km');
   await page.locator('#place-btn').click();
   await page.locator('[data-radius="10"]').click();
-  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 10 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 10 km');
 
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
@@ -115,7 +117,7 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(box).toHaveAttribute('data-basemap', 'satellite');
 });
 
-test('map: target chip ranks spots for one species, diurnal ones at dusk only', async ({ page }) => {
+test('map: target chip ranks spots for one species, diurnal ones by day only', async ({ page }) => {
   await openMap(page, '?data=tests/fixtures/good');
   const chip = page.locator('#target-chip');
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
@@ -128,9 +130,9 @@ test('map: target chip ranks spots for one species, diurnal ones at dusk only', 
   await expect(panel).toBeHidden();
   await expect(chip).toHaveAttribute('aria-pressed', 'true');
   await expect(chip).toHaveAttribute('aria-label', 'Target: Test Day Snake');
-  // A diurnal species is a dusk target only: the time toggle follows it.
-  await expect(page.locator('[data-toggle="time"] [data-value="dusk"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Test Day Snake at dusk');
+  // A diurnal species is a day target only: the time toggle follows it.
+  await expect(page.locator('[data-toggle="time"] [data-value="day"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#map-info')).toContainText('Test Day Snake today');
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '1');
 
   // Star a target, then clear the chip.
@@ -149,8 +151,8 @@ test('map: target chip ranks spots for one species, diurnal ones at dusk only', 
   await panel.locator('[data-species="test-day-snake"]').first().click();
   await page.locator('[data-target-clear]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('[data-toggle="time"] [data-value="night"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Top 10: walk, night');
+  await expect(page.locator('[data-toggle="time"] [data-value="all"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#map-info')).toContainText('Top 10: walk, day and night');
 });
 
 test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {
@@ -178,15 +180,15 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await page.locator('#place-btn').click();
   await page.locator('[data-start="gps"]').click();
   await expect(page.locator('#map-note')).toContainText('Location is blocked');
-  await expect(page.locator('#place-btn')).toHaveText('Wahroonga, 30 km');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
 });
 
 test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
-  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: {} })); // finds nothing
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: r.request().url().includes('Fartown') ? { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } : {} }));
   await openMap(page, '?data=tests/fixtures/good');
   const place = page.locator('#place-btn');
   await place.click();
-  await expect(page.locator('[data-start]:visible')).toHaveText(['Home, Wahroonga', 'My GPS']);
+  await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS']);
   await page.locator('#start-panel input').fill('test sub');
   await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
@@ -199,27 +201,37 @@ test('map: any area with spots can be a start point with no signal, stays overni
   await page.reload();
   await expect(place).toHaveText('Test Subarea, 30 km');
   await place.click();
-  await page.locator('[data-start="home"]').click();
-  await expect(place).toHaveText('Wahroonga, 30 km');
+  await page.locator('#start-panel input').fill('Fartown');
+  await page.locator('.place-results button', { hasText: 'Fartown' }).click();
+  await expect(place).toHaveText('Fartown, 30 km');
   await place.click();
+  await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS', 'Fartown', 'Test Subarea']);
   await page.locator('[data-start="recent"]', { hasText: 'Test Subarea' }).click();
   await expect(place).toHaveText('Test Subarea, 30 km');
 });
 
-test('intel: Near start point lists only species at spots in range', async ({ page }) => {
+test('intel: lists what lives near the start point, and search still finds the rest', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } }));
   await openMap(page, '?data=tests/fixtures/good');
-  const near = page.locator('#tab-intel [data-filter="spots"]');
+  const intel = page.locator('#tab-intel');
   await page.locator('[data-tab="intel"]').first().click();
-  await page.locator('#tab-intel .tool-fold > summary').click();
-  await near.click();
-  await expect(page.locator('#tab-intel .in-list > li[data-species-id], #tab-intel .in-list .in-row').first()).toBeVisible();
+  await expect(intel).toContainText('2 of 2 species, near Sydney');
   await page.locator('[data-tab="map"]').first().click();
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
   await page.locator('[data-tab="intel"]').first().click();
-  await expect(page.locator('#tab-intel .in-list')).toContainText('No species match these filters');
+  await expect(intel).toContainText('1 of 2 species, near Fartown');
+  const other = intel.locator('.in-list .in-row[data-species-id="test-day-snake"]');
+  await expect(other).toHaveCount(0);
+  await intel.getByRole('searchbox').fill('Test Day Snake');
+  await expect(other).toHaveCount(1);
+  await intel.getByRole('searchbox').fill('');
+  await intel.locator('.tool-fold > summary').click();
+  const near = intel.locator('[data-filter="spots"]');
+  await expect(near).toHaveAttribute('aria-pressed', 'true');
+  await near.click();
+  await expect(intel).toContainText('2 of 2 species');
 });
 
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
@@ -266,16 +278,17 @@ test('map: real data switches from habitat ranking to tonight\'s scores @site', 
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  await expect(page.locator('#map-info')).toContainText("ranked on tonight's chances");
+  await expect(page.locator('#map-info')).toContainText(/ranked on to(day|night)'s chances/);
   const n = Number(await box.getAttribute('data-spot-count'));
   expect(n).toBeGreaterThan(0);
   expect(n).toBeLessThanOrEqual(10);
 });
 
-test('tonight: quick rows open a drop-down overview and tap again to close @site', async ({ page }) => {
+test('today: quick rows open a drop-down overview and tap again to close @site', async ({ page }) => {
+  await atHour(page, 7);
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await page.getByRole('tab', { name: 'Today' }).click();
   const rows = page.locator('#tab-tonight details.q-item');
   await expect(rows.first()).toBeVisible();
   const first = rows.first();
@@ -294,7 +307,7 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   const early = await times.locator('[data-bt-read] b').first().textContent();
   await slide.press('End');
   await expect(times.locator('[data-bt-read] b').first()).toHaveText('12:30am');
-  expect(early).toMatch(/pm$/);
+  expect(early, 'the line starts at sunrise').toMatch(/am$/);
   await times.locator('[data-bt-metric="snakes"]').click();
   await expect(times.locator('.bt-val')).toContainText('%');
   await expect(times.locator('[data-bt-row]').first()).toBeHidden();
@@ -336,13 +349,56 @@ test('tonight: quick rows open a drop-down overview and tap again to close @site
   await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10');
 });
 
-test('plan: a week of nights, pick a day and a group @site', async ({ page }) => {
+test('today: Day, Night and All each score their own animals, and the map follows @site', async ({ page }) => {
+  await atHour(page, 7);
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Today' }).click();
+  const tab = page.locator('#tab-tonight');
+  // All first: both outings in the verdict, each row says which one its score is for.
+  await expect(tab.locator('.nv-top')).toHaveText([/^By day/, /^After dark/]);
+  await expect(tab.locator('.go-legend')).toBeVisible();
+  await expect(tab.locator('.q-pct').first()).toContainText(/\/10 (day|night)/);
+  await expect(tab.locator('[data-best-times] .bt-head')).toContainText(/By day: .*After dark: /);
+  await tab.locator('.tool-fold > summary').click();
+  const pick = (v) => tab.locator(`[data-time-switch] [data-value="${v}"]`).click();
+  await expect(tab.locator('[data-time-switch] [data-value="all"]')).toHaveAttribute('aria-pressed', 'true');
+  // Day: day reptiles by kind, no night animals, no night drive.
+  await pick('day');
+  await expect(tab.locator('.nv-top')).toHaveText([/^Today as a day/]);
+  await expect(tab.locator('details.q-item').first().locator('.q-g').first()).toContainText(/Snakes|Lizards|Turtles/);
+  await expect(tab.locator('.q-g', { hasText: 'Frogs' })).toHaveCount(0);
+  await expect(tab.locator('.evening')).toContainText('sunrise to sunset');
+  await expect(tab.locator('.tonight-cruise')).toHaveCount(0);
+  await expect(page.locator('[data-toggle="time"] [data-value="day"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab.locator('.go-legend')).toBeVisible();
+  // Night: as before, with no day reptiles.
+  await pick('night');
+  await expect(tab.locator('.nv-top')).toHaveText([/^Tonight as a night/]);
+  await expect(tab.locator('.q-g', { hasText: 'Day' })).toHaveCount(0);
+  await expect(tab.locator('.evening')).toContainText('8 to 11pm');
+  // The choice survives a reload, and the old Dusk choice comes back as Day.
+  await page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; localStorage.setItem(k, JSON.stringify(f)); });
+  await page.reload();
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Walk, Day, All/);
+});
+
+test('today: once the sun is down, All is the night @site', async ({ page }) => {
+  await atHour(page, 22);
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight .nv-top')).toHaveText([/^Tonight as a night/]);
+  await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
+});
+
+test('plan: a week of days and nights, pick a day and a group @site', async ({ page }) => {
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
   await page.getByRole('tab', { name: 'Plan' }).click();
   await expect(page.locator('#tab-plan .plan-day')).toHaveCount(7, { timeout: 20000 });
   for (const tab of ['tonight', 'plan']) await expect(page.locator(`#tab-${tab} .go-legend`)).toHaveText(/Don.t bother.*Definitely go/);
-  await expect(page.locator('#tab-plan .plan-day').first()).toContainText('Tonight');
+  await expect(page.locator('#tab-plan .plan-day').first()).toContainText('Today');
   await page.locator('#tab-plan .plan-day').nth(3).click();
   await expect(page.locator('#tab-plan .plan-day').nth(3)).toHaveClass(/on/);
   await page.locator('#tab-plan [data-metric="snakes"]').click();
@@ -370,7 +426,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   });
   const snapshot = async () => {
     await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-    await page.getByRole('tab', { name: 'Tonight' }).click();
+    await page.getByRole('tab', { name: 'Today' }).click();
     await expect(page.locator('#tab-tonight details.q-item').first()).toBeVisible();
     return page.locator('#tab-tonight details.q-item summary').evaluateAll((els) => els.map((e) => `${e.innerText.replace(/\s+/g, ' ')} | ${[...e.querySelectorAll('[class*="go-"]')].map((x) => x.className).join(',')}`));
   };
@@ -379,7 +435,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
   expect(first.length).toBeGreaterThan(3);
   for (let i = 0; i < 3; i++) {
     // Clear the kept forecast so each reload fetches again, in a new order.
-    await page.evaluate(() => localStorage.removeItem('hf.forecast.v2'));
+    await page.evaluate(async () => (await import('/src/forecast-store.js')).forecastStore.removeItem('hf.forecast.v2'));
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
     expect(await snapshot()).toEqual(first);
@@ -403,12 +459,12 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   await openMap(page);
   const map = page.locator('#map');
   await expect(map).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  // The map card, Tonight and the spot page show the same number.
+  // The map card, Today and the spot page show the same number.
   const card = page.locator('.spot-card').first();
   const id = await card.getAttribute('data-card');
-  const ten = (await card.locator('.pct').innerText()).replace('/10', '');
+  const ten = (await card.locator('.pct').innerText()).replace(/\/10.*/s, '');
   expect(ten).toMatch(/^\d+\.\d$/);
-  await page.getByRole('tab', { name: 'Tonight' }).click();
+  await page.getByRole('tab', { name: 'Today' }).click();
   await expect(page.locator(`#tab-tonight [data-score-id="${id}"] .q-pct`)).toContainText(ten);
   await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
   // Radius and animal filter are still on after a refresh, with the same spots.
@@ -428,7 +484,8 @@ test('audit: a spot opened straight from a link gets its score @site', async ({ 
   await page.waitForLoadState('networkidle');
 });
 
-test('audit: a gusty night never looks like a go, and says why @site', async ({ page }) => {
+test('audit: a gusty day and night never look like a go, and say why @site', async ({ page }) => {
+  await atHour(page, 7);
   // Gusts over the limit everywhere: the best spots still show at 0 in red, with
   // the reason and what they would score if it eased (Lucas, 24 Dec).
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
@@ -442,11 +499,11 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '10');
   await expect(page.locator('#map .hf-zero')).toHaveCount(10);
   await expect(page.locator('#map-cards .spot-card')).toHaveCount(10);
-  await expect(page.locator('#map-cards [data-rough]')).toContainText('Rough weather tonight');
+  await expect(page.locator('#map-cards [data-rough]')).toContainText('Rough weather today');
   await expect(page.locator('#map-cards [data-rough]')).toContainText('gusts of 60 km/h');
   await expect(page.locator('#map-cards [data-rough] a')).toHaveAttribute('href', /bom\.gov\.au/);
   const card = page.locator('#map-cards .spot-card').first();
-  await expect(card.locator('.pct.go-0')).toHaveText('0.0/10');
+  await expect(card.locator('.pct.go-0')).toHaveText(/^0\.0\/10 (day|night)$/);
   await expect(card.locator('[data-unsafe]')).toHaveText(/^Unsafe: gusts to 60 km\/h\. \d\.\d\/10 if it eases\.$/);
   const order = await page.locator('#map-cards .spot-card').evaluateAll((c) => c.map((x) => Number(/([\d.]+)\/10 if/.exec(x.textContent)[1])));
   expect(order).toEqual([...order].sort((a, b) => b - a));
@@ -475,9 +532,9 @@ test('audit: a gusty night never looks like a go, and says why @site', async ({ 
   await expect(page.locator('#tab-plan .plan-spots .q-pct.go-0').first()).toContainText('if it eases', { timeout: 15000 });
   await expect(page.locator('#tab-plan .plan-day .sc').first()).toHaveText('0.0');
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/plan.png` });
-  await page.getByRole('tab', { name: 'Tonight' }).click();
-  await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('over a safety limit tonight');
-  await expect(page.locator('#tab-tonight [data-rough]')).toContainText('Rough weather tonight');
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('over a safety limit today');
+  await expect(page.locator('#tab-tonight [data-rough]')).toContainText('Rough weather today');
   await expect(page.locator('#tab-tonight [data-bt-title]')).toContainText(/^(No safe time|Not safe)/);
   await expect(page.locator('#tab-tonight .bt-calm')).not.toHaveCount(0);
   await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(10);
@@ -511,4 +568,19 @@ test('cruise: a walk that parks on the road is a numbered stop that opens the wa
   await expect(page.locator('#map .hf-pin.k-walk')).not.toHaveCount(0);
   await stop.locator('[data-walk-stop]').click();
   await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', 'gibberagong-track-bobbin-head');
+});
+
+test('the kept forecast stays out of the space walks are saved in, however many spots there are @site', async ({ page }) => {
+  // Kept for every spot at once, it once filled localStorage, and then a walk could not be saved.
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hf.forecast.v2', '{"old":true}'); } });
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  const kept = await page.evaluate(async () => ({
+    local: localStorage.getItem('hf.forecast.v2'),
+    used: Object.keys(localStorage).reduce((n, k) => n + localStorage.getItem(k).length, 0),
+    store: ((await (await import('/src/forecast-store.js')).forecastStore.getItem('hf.forecast.v2')) || '').length
+  }));
+  expect(kept.local).toBeNull();
+  expect(kept.used).toBeLessThan(500000);
+  expect(kept.store).toBeGreaterThan(1000);
 });

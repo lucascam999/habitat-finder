@@ -129,7 +129,9 @@ export function mountMap(el, options = {}) {
   const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.5 });
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
-  map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
+  const v = options.view; // where the map was before a refresh
+  if (Number.isFinite(v?.lat) && Number.isFinite(v?.lng) && Number.isFinite(v?.zoom)) map.setView([v.lat, v.lng], v.zoom);
+  else map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
   map.attributionControl.setPrefix(false);
 
   let base = null;
@@ -186,7 +188,16 @@ export function mountMap(el, options = {}) {
   // same woodland), plus outline-only swamp and soak shapes ({ s: 1 }).
   const zoneStyle = (f) => (f.properties.s
     ? { stroke: true, color: ink.swamp, weight: 1.6, opacity: 0.95, dashArray: '4 3', fill: false }
-    : { stroke: false, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: zoneFade ?? ink.zoneOpacity });
+    : { stroke: true, color: zoneColour[f.properties.z], weight: SEAM_PX, opacity: 1, fill: true, fillColor: zoneColour[f.properties.z], fillOpacity: 1 });
+  // Shapes are cut where map tiles meet. Painted see-through one by one, each cut
+  // edge showed as a thin pale line (Lucas, 26 Dec 2026). So every shape is painted
+  // solid with a hairline in its own colour, which closes the cut, and the whole
+  // habitat canvas is made see-through at once (setCanvasOpacity).
+  const SEAM_PX = 0.8;
+  function setCanvasOpacity() {
+    const c = habitatRenderer?._container;
+    if (c) c.style.opacity = String(zoneFade ?? ink.zoneOpacity);
+  }
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   // Habitat draws only inside the search radius, so the map shows a clean circle
@@ -206,6 +217,7 @@ export function mountMap(el, options = {}) {
     }
   });
   const habitatRenderer = new ClippedCanvas({ padding: 0.5 });
+  habitatRenderer.on('add', setCanvasOpacity);
   let dragKm = null;
   function clipCircle() {
     if (!filter?.origin || !filter.radiusKm) return null;
@@ -246,7 +258,10 @@ export function mountMap(el, options = {}) {
   // A tapped zone lights up as one shape across tiles: a brighter fill, no outline,
   // so tile edges never show as lines.
   let selectedGroup = null;
-  const selectedStyle = (f) => ({ stroke: false, fill: true, fillColor: emphasise(zoneColour[f.properties.z], ink.target), fillOpacity: 1 });
+  const selectedStyle = (f) => {
+    const c = emphasise(zoneColour[f.properties.z], ink.target);
+    return { stroke: true, color: c, weight: SEAM_PX, opacity: 1, fill: true, fillColor: c, fillOpacity: 1 };
+  };
   function restyle(l) {
     if (!l.feature) return;
     l.setStyle(l.feature.properties.g !== undefined && l.feature.properties.g === selectedGroup ? selectedStyle(l.feature) : zoneStyle(l.feature));
@@ -640,6 +655,7 @@ export function mountMap(el, options = {}) {
     restyleZones();
   }
   function restyleZones() {
+    setCanvasOpacity();
     zones.eachLayer((tile) => tile.eachLayer(restyle));
     bushland.setStyle(zoneStyle);
     overview.eachLayer((tile) => tile.setStyle(zoneStyle));

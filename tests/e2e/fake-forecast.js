@@ -38,6 +38,12 @@ export function fakeForecastBody(url) {
   return JSON.stringify(list.length === 1 ? list[0] : list);
 }
 
+/** Hold the page's clock at an hour of today in Sydney, so day or night does not hang on when the tests run. */
+export async function atHour(page, hour) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+  await page.clock.setFixedTime(new Date(`${today}T${String(hour).padStart(2, '0')}:00:00+10:00`));
+}
+
 /** Route Open-Meteo forecasts (not geocoding) to the fake. */
 export async function routeFakeForecast(page) {
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, (route) => route.fulfill({ contentType: 'application/json', body: fakeForecastBody(route.request().url()) }));

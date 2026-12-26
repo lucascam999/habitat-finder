@@ -1,8 +1,8 @@
 """Build habitat tiles for any area of NSW, one web map tile at a time.
 
 Usage:
-  python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km>
-      Print the zoom 12 tiles that touch the circle, one "x_y" per line.
+  python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km> [<lat> <lng> <radius_km> ...]
+      Print the zoom 12 tiles that touch any of the circles, one "x_y" per line.
   python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> [--forests] <x_y> [<x_y> ...]
       Download, clip and write each tile. Nothing is kept on disk but the output,
       so this runs on a GitHub Actions runner for areas far bigger than its disk.
@@ -122,6 +122,15 @@ def polys(g):
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
+def empty_tile(key, out):
+    """No public land in the tile: still leave a check file, so the tile store
+    counts it as built and the next run skips it."""
+    os.makedirs(os.path.join(out, 'checks'), exist_ok=True)
+    with open(os.path.join(out, 'checks', f'{key}.json'), 'w') as f:
+        json.dump({'tile': key, 'shapes': 0, 'overlaps': 0, 'unmapped': {}}, f)
+    return None
+
+
 def build_tile(key, by_form, by_unit, out, with_forests=False):
     x, y = map(int, key.split('_'))
     w, s, e, n = tile_bounds(x, y)
@@ -136,7 +145,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
     public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
     forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')] if with_forests else []
     if not public and not forests:
-        return None
+        return empty_tile(key, out)
     private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     if any(code(f) == 'C2' for f in zoning):
         private += [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
@@ -153,7 +162,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
         pub = shapely.union(pub, polys(forest))
     pub = polys(pub)
     if pub.is_empty:
-        return None
+        return empty_tile(key, out)
     shapely.prepare(pub)
 
     # Vegetation: Sydney Metro first, statewide map for what it leaves out.
@@ -246,7 +255,12 @@ def build_tile(key, by_form, by_unit, out, with_forests=False):
 
 def main():
     if sys.argv[1] == 'tiles':
-        print('\n'.join(tiles_in_circle(float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]))))
+        # One or more circles: lat lng km [lat lng km ...]; prints the tiles of all of them.
+        nums = [float(v) for v in sys.argv[2:]]
+        keys = set()
+        for i in range(0, len(nums) - 2, 3):
+            keys.update(tiles_in_circle(*nums[i:i + 3]))
+        print('\n'.join(sorted(keys)))
         return
     mapping_doc = json.load(open(sys.argv[2]))
     out = sys.argv[3]

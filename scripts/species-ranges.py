@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Rebuild data/species-ranges.json: the 0.2 degree squares (about 20 km) each
+species has been recorded in, so Intel can list what lives near a start point.
+
+  python3 -I scripts/species-ranges.py
+
+Counts come from the Atlas of Living Australia (museum, survey and citizen
+science records) since 1980. A square needs MIN_RECORDS, which drops most
+stray pins. Squares are the size iNaturalist blurs threatened species to, so
+nothing here is finer than what is already public.
+"""
+import concurrent.futures
+import json
+import math
+import pathlib
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'data' / 'species-ranges.json'
+BOX = {'south': -34.8, 'north': -32.2001, 'west': 149.0, 'east': 152.5999}
+CELL = 0.2
+MIN_RECORDS = 2
+# Names the Atlas still files some of our species under.
+ALSO = {
+    'diamond-python': ['Morelia spilota'], 'whites-skink': ['Liopholis whitii'],
+    'southern-stuttering-frog': ['Mixophyes balbus'], 'three-toed-earless-skink': ['Hemiergis decresiensis'],
+    'screaming-tree-frog': ['Litoria dentata'], 'snake-eyed-skink': ['Cryptoblepharus virgatus'],
+    'sudells-frog': ['Neobatrachus sudellae'],
+    'ruddy-tree-frog': ['Litoria rubella'],
+    'leaf-green-tree-frog': ['Litoria phyllochroa'],
+}
+
+
+def cells(sp):
+    names = [sp['scientificName']] + ALSO.get(sp['id'], [])
+    if sp.get('family') == 'Pelodryadidae':  # split from Litoria in 2025; the Atlas has not moved
+        names.append('Litoria ' + sp['scientificName'].split()[1])
+    query = 'species:(' + ' OR '.join(f'"{n}"' for n in names) + ')'
+    params = [('q', query), ('fq', f'decimalLatitude:[{BOX["south"]} TO {BOX["north"]}]'),
+              ('fq', f'decimalLongitude:[{BOX["west"]} TO {BOX["east"]}]'), ('fq', 'year:[1980 TO *]'),
+              ('pageSize', 0), ('facets', 'point-0.1'), ('flimit', 1000)]
+    url = 'https://api.ala.org.au/occurrences/occurrences/search?' + urllib.parse.urlencode(params)
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'species-ranges'})
+            with urllib.request.urlopen(req, timeout=60) as res:
+                found = json.load(res)
+            break
+        except OSError as err:
+            if attempt == 4:
+                raise SystemExit(f'{sp["id"]}: {err}')
+            time.sleep(5 * (attempt + 1))
+    counts = {}
+    for facet in found.get('facetResults') or []:
+        for f in facet['fieldResult']:
+            try:
+                lat, lng = (float(x) for x in f['label'].split(','))
+            except ValueError:
+                continue
+            # Tenth-degree points can sit on a square's edge, so nudge before flooring.
+            key = (math.floor((lat + 1e-6) / CELL), math.floor((lng + 1e-6) / CELL))
+            counts[key] = counts.get(key, 0) + f['count']
+    return {'id': sp['id'], 'squares': sorted([round(a * CELL, 1), round(b * CELL, 1)] for (a, b), n in counts.items() if n >= MIN_RECORDS)}
+
+
+def main():
+    species = [s for s in json.loads((ROOT / 'data' / 'species.json').read_text())['species'] if not s.get('escapee')]
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        rows = list(pool.map(cells, species))
+    lines = ',\n'.join('    ' + json.dumps(r) for r in rows)
+    OUT.write_text('{\n  "schemaVersion": 1,\n  "ranges": [\n' + lines + '\n  ]\n}\n')
+    print(f'{len(rows)} species, {sum(len(r["squares"]) for r in rows)} squares; none for {[r["id"] for r in rows if not r["squares"]]}')
+
+
+if __name__ == '__main__':
+    main()
