@@ -420,3 +420,13 @@ Lucas: frogs do not move like snakes; the same populations stay in the same plac
 - Held-out check (all 433 spots, public records within 300 m of the walks, 2010 to 2020 against 2023 to 2026, spots with 5 or more later visits): a species with 1 earlier visit was recorded again 56% of the time for stay-put species and 47% for medium, 2 visits 74%, 3 or more 90 to 100%. Frogs 52%, 78%, 100%; geckos 62% at 1; night snakes 47% at 1. Repeat records predict later records in every group; the data cannot separate staying put from being easy to see, so the per-group strengths lean on the movement studies (estimates).
 - Red-crowned Toadlet and Giant Burrowing Frog are threatened, so their records are hidden on iNaturalist and are never lifted this way.
 - Result near home (same forecast): frog and overall top 10 barely reorder, because common frogs were already near the top; single species move most, such as Eastern Dwarf Tree Frog at Bicentennial Park 28% to 39% (23 visits) and Striped Marsh Frog at Duck River 33% to 41%.
+
+## Site score by findability (26 Dec 2026)
+
+Lucas saw a road cruise top the list (2.4, "a find is a long shot") above walks with 56 to 58% frog chances, with Unseen only on. Two causes: snakes were worth up to 5 times a frog however poor the snake night, and 30% of the score was the spot's best-night potential. He asked for scores relative to the real chance of finding each animal, so that common species don't swamp them, and no group counting for more in itself. This replaces the record-rarity worth and snake bonus of 20 Dec.
+
+- Worth of a species = 1 / its chance in the same search hours where it surely lives on a perfect night (from its own p2 in activity-profiles). So each species adds its chance tonight as a share of the most it ever gives: 5% for a frog whose best is 6% adds more than 60% for one whose best is 90%. A snake near its best on a hot night scores well because that is rare for a snake, by the same rule.
+- Score = Tonight x (0.75 + 0.25 Trip). Best-night potential is still worked out and shown, but no longer lifts the score.
+- SCALE 12 by night, 11 by day: the best verified spots on a perfect night or day come to about 0.8 (judgement call).
+- Same forecast, Unseen only with the everyday frogs, Diamond Python and Small-eyed Snake off: road cruises went from 5th and 9th to 49th and lower within 30 km; The Duckhole first. Without filters the top 10 barely changed.
+- The spot card says "Quiet here tonight" instead of "A quiet night", since it is about that spot, not the night.
