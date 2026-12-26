@@ -12,7 +12,10 @@ Usage:
 
 Same method as build.py (docs/map.md), per tile:
 1. Public land = NPWS estate + land zoned RE1, C1 or C2, minus residential and
-   private zones and street-addressed lots under 4000 m2, each grown by 15 m.
+   private zones and street-addressed lots under 4000 m2, each grown by 15 m;
+   plus NPWS estate and council-managed Crown reserves for recreation or nature,
+   whatever their zoning, minus homes, business land and street-addressed lots
+   (grown 15 m).
 2. Vegetation: the Sydney Metro map where it exists; the statewide SVTM map fills
    tiles it leaves out, and public land it leaves blank (no Sydney Metro polygon
    within about 50 m, pieces of 2 ha or more).
@@ -55,6 +58,16 @@ ZONING = BASE + '/Planning/EPI_Primary_Planning_Layers/MapServer/2'
 NPWS = BASE + '/Tenure/NPWS_AllManagedLand/MapServer/0'
 FORESTS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/MapServer/3'
 PROPS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12'
+# Crown reserves that councils manage (NSW Crown Lands, refreshed daily). Public land
+# whatever the zoning: many bush reserves are zoned C3 or RU (e.g. Hassans Walls
+# Reserve, Lithgow), which the zoning rule alone leaves out.
+CROWN = 'https://spatial.industry.nsw.gov.au/arcgis/rest/services/Crown_Lands_Reserve/Crown_Council_Reserve_Portal_Prod_v3/MapServer/0'
+CROWN_KEEP = re.compile(r'RECREATION|FLORA|FAUNA|ENVIRONMENT|PARK|TREES|BIRDS|CAMPING|COASTAL', re.I)
+# Not bush to walk in, or no entry (water supply catchments).
+CROWN_SKIP = re.compile(r'WATER SUPPLY|CEMETER|RUBBISH|SANITARY|SEWER|RIFLE|DEPOT|GRAVEL|QUARRY|BURIAL|WASTE|DRAINAGE', re.I)
+# Inside a Crown reserve, only homes and business land are cut out (each grown 15 m):
+# rural and C3 zoning there says nothing about who owns it.
+CROWN_PRIVATE = ('R1', 'R2', 'R3', 'R4', 'R5', 'E', 'B', 'MU', 'IN', 'SP1', 'SP3')
 
 
 def tile_bounds(x, y, z=TILE_ZOOM):
@@ -90,7 +103,9 @@ def tiles_in_circle(lat, lng, km):
 def get(url, tries=5):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=300) as r:
+            # spatial.industry.nsw.gov.au refuses Python's default user agent.
+            req = urllib.request.Request(url, headers={'User-Agent': 'habitat-finder-build (github.com/lucascam999/habitat-finder)'})
+            with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except Exception:  # network hiccup or a busy server: back off and retry
             if i == tries - 1:
@@ -147,15 +162,34 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
     forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')] if with_forests else []
     extra = [polys(shapely.transform(g, to_m)) for g in reserves if g.intersects(box(*fetch_box))]
-    if not public and not forests and not extra:
+    crown = [m(f) for f in query(CROWN, fetch_box, "status='CURRENT'", 'OBJECTID,purpose,additional_purpose')
+             if CROWN_KEEP.search(f['properties'].get('purpose') or '')
+             and not CROWN_SKIP.search(f"{f['properties'].get('purpose') or ''} {f['properties'].get('additional_purpose') or ''}")]
+    # NPWS estate is public whatever the council zoning: parks reserved after the
+    # plan was made are still zoned rural (all of Gardens of Stone SCA is RU3).
+    crown += npws
+    if not public and not forests and not extra and not crown:
         return empty_tile(key, out)
-    private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
-    if any(code(f) == 'C2' for f in zoning):
-        private += [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
-                                         'housenumber', order='RID', page=2000)]
-    pub = shapely.union_all(public).intersection(tile)
+    private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
+    private = [g for _, g in private_zones]
+    houses = []
+    if crown or any(code(f) == 'C2' for f in zoning):
+        houses = [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
+                                      'housenumber', order='RID', page=2000)]
+    private += houses
+    pub = shapely.union_all(public).intersection(tile) if public else shapely.Polygon()
     if private:
         pub = pub.difference(shapely.union_all(private).buffer(BUFFER_M, quad_segs=4))
+    if crown:
+        # Cut homes and business land everywhere, and any other private zone
+        # outside the reserves (it sits next door), each grown 15 m.
+        reserves_all = shapely.union_all(crown)
+        cut = houses + [g if c.startswith(CROWN_PRIVATE) else g.difference(reserves_all) for c, g in private_zones]
+        cut = [g for g in cut if not g.is_empty]
+        reserve = reserves_all.intersection(tile)
+        if cut:
+            reserve = reserve.difference(shapely.union_all(cut).buffer(BUFFER_M, quad_segs=4))
+        pub = shapely.union(pub, polys(reserve))
     if forests:
         # State Forests are often zoned rural, so rural zoning alone does not make them private.
         private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES and not code(f).startswith('RU')]
@@ -235,6 +269,10 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
 
     # Check: no drawn shape may overlap private land by more than 1 m2.
     overlaps = 0
+    if crown:
+        # Rural or C3 zoning inside a Crown reserve is public land: check against
+        # it only outside the reserves. Homes and business land count everywhere.
+        private = cut
     if private and shapes:
         tree = STRtree(private)
         for g in shapes:
