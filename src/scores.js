@@ -25,7 +25,7 @@ import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds 
 import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
-import { runoffSpots, waterShare, waterNeed } from './spot-habitat.js';
+import { runoffSpots, waterShare, waterNeed, habitatShare } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 
 const CONCURRENCY = 4;
@@ -89,13 +89,16 @@ export function createScorer(data, opts = {}) {
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const runoff = runoffSpots(data['spot-habitat'] || []);
   const besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
-  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterNeed(data['species-profiles'] || [], (id) => speciesGroup.get(id)));
+  const waterOf = waterNeed(data['species-profiles'] || [], (id) => speciesGroup.get(id));
+  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf);
+  const ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
   // Share of the walk worth searching for a species: away from houses, and for
   // species tied to fresh water, within reach of it (26 Dec).
   const searchedAt = (spotId) => {
     const bush = besideHouses(spotId);
     const water = waterAt(spotId);
-    return (id) => bush(id) * water(id);
+    const own = ownAt(spotId);
+    return (id) => bush(id) * water(id) * own(id);
   };
   const unscored = new Map(); // spot id -> reason it could not be scored
   // Fair in any climate: each spot's own region gives its rarity, best months

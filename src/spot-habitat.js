@@ -58,6 +58,53 @@ export function waterShare(checks = [], routes = [], need = () => null) {
   };
 }
 
+/** Mapped share of a walk below which its habitat mix is not judged (judgement call): the rest is houses, cleared land or unmapped. */
+export const MAPPED_MIN = 20;
+/** Least share of a walk counted for a species off its own habitat or ground: patches too small for the maps (judgement call). */
+export const HABITAT_FLOOR = 0.25;
+
+/**
+ * Share of a spot's walk worth searching for a species by its own habitat
+ * and ground (26 Dec, Lucas: every species by what its profile says it
+ * needs). Habitat: the share of the main walk's mapped habitat (route
+ * habitatMix, houses and cleared land left out, as besideHouses already
+ * counts them) in the zones its profile names, grassy woodland counting as
+ * woodland. Ground: the share of ground within 100 m that is what its
+ * profile's needs.ground says (sandstone; sandstone or other hard rock; not
+ * clay). Species tied to water are scored on water instead (waterShare), so
+ * their habitat share is left at 1. Never below HABITAT_FLOOR; 1 where the
+ * walk or ground was never mapped or the profile names no zones.
+ * @returns {(spotId: string) => (speciesId: string) => number}
+ */
+export function habitatShare(checks = [], routes = [], profiles = [], water = () => null) {
+  const zones = new Map(profiles.map((p) => [p.id, new Set(p.where?.zones ?? [])]));
+  const ground = new Map(profiles.filter((p) => p.needs?.ground).map((p) => [p.id, p.needs.ground]));
+  const mix = new Map();
+  for (const r of routes) {
+    const o = (r.options || []).find((x) => x.pick === 'main') ?? r.options?.[0];
+    const m = o?.habitatMix;
+    if (!m) continue;
+    const mapped = Object.entries(m).filter(([k]) => k !== 'none').reduce((a, [, v]) => a + v, 0);
+    if (mapped >= MAPPED_MIN) mix.set(r.id, { m, mapped });
+  }
+  const soil = new Map(checks.filter((c) => c.ground).map((c) => [c.id, c.ground]));
+  return (spotId) => {
+    const h = mix.get(spotId);
+    const g = soil.get(spotId);
+    return (id) => {
+      let share = 1;
+      const z = zones.get(id);
+      if (h && z?.size && !water(id)) {
+        const own = Object.entries(h.m).filter(([k]) => z.has(k) || (k === 'grassy-woodland' && z.has('woodland-ridge'))).reduce((a, [, v]) => a + v, 0);
+        share *= own / h.mapped;
+      }
+      const need = ground.get(id);
+      if (g && need) share *= need === 'sandstone' ? g.sandstonePct / 100 : need === 'rock' ? (g.sandstonePct + g.rockPct) / 100 : 1 - g.clayPct / 100;
+      return share === 1 ? 1 : Math.max(Math.min(share, 1), HABITAT_FLOOR);
+    };
+  };
+}
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...

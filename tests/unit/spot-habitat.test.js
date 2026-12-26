@@ -118,3 +118,30 @@ test('a zone researched as woodland stands where the map now says grassy woodlan
   assert.ok(!issues({ 'grassy-woodland': 40 }).includes('zone-not-there'));
   assert.ok(issues({ 'wet-forest-gully': 40 }).includes('zone-not-there'));
 });
+
+test('habitat share: each species is searched only on the part of the walk in its own habitat and ground (26 Dec)', async () => {
+  const { habitatShare, HABITAT_FLOOR } = await import('../../src/spot-habitat.js');
+  // Made-up spots, walks and species.
+  const routes = [
+    { id: 'mixed', options: [{ id: 'main', pick: 'main', habitatMix: { 'heath-rock': 30, 'woodland-ridge': 20, 'grassy-woodland': 10, 'wet-forest-gully': 20, none: 20 } }] },
+    { id: 'gully', options: [{ id: 'main', pick: 'main', habitatMix: { 'wet-forest-gully': 100 } }] },
+    { id: 'town', options: [{ id: 'main', pick: 'main', habitatMix: { 'heath-rock': 10, none: 90 } }] },
+  ];
+  const checks = [{ id: 'mixed', ground: { sandstonePct: 50, rockPct: 10, sandPct: 0, clayPct: 40 }, options: [] }];
+  const profiles = [
+    { id: 'heath-gecko', where: { zones: ['heath-rock'] } },
+    { id: 'woodland-snake', where: { zones: ['woodland-ridge'] } },
+    { id: 'rock-gecko', where: { zones: ['heath-rock'] }, needs: { ground: 'sandstone', why: 'made up' } },
+    { id: 'anywhere-skink', where: { zones: ['heath-rock', 'woodland-ridge', 'grassy-woodland', 'wet-forest-gully'] } },
+    { id: 'pond-frog', where: { zones: ['heath-rock'] } },
+  ];
+  const at = habitatShare(checks, routes, profiles, (id) => (id === 'pond-frog' ? 'near' : null));
+  assert.equal(at('mixed')('heath-gecko'), 30 / 80, 'share of the mapped walk, houses left to besideHouses');
+  assert.equal(at('mixed')('woodland-snake'), 30 / 80, 'grassy woodland counts as woodland');
+  assert.equal(at('mixed')('rock-gecko'), HABITAT_FLOOR, 'its own habitat times its own ground (0.19), floored');
+  assert.equal(at('mixed')('anywhere-skink'), 1);
+  assert.equal(at('mixed')('pond-frog'), 1, 'scored on water instead');
+  assert.equal(at('gully')('heath-gecko'), HABITAT_FLOOR, 'none of its habitat mapped: small patches, never none');
+  assert.equal(at('town')('heath-gecko'), 1, 'too little mapped to judge');
+  assert.equal(at('nowhere')('heath-gecko'), 1);
+});
