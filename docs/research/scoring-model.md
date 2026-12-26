@@ -323,6 +323,7 @@ Lucas asked for the Tonight page to become Today, with a Day / Night / All choic
 - **Find rates.** `p2` for day reptiles is now the share of herp outings by day (7am to 7pm, 2 or more herp records) that logged the species, in place of late afternoons only. Day snakes have the night snakes' floor of 0.03, not 0.1.
 - **Scale.** `DAY_SCALE` 1.2 makes the best spot worth as much on a perfect day as the best one on a perfect night, so All leans neither way by itself.
 - **Colours.** The day's colour compares it with Sydney days in 2016 to 2022, scored by the same model (`night-bands.json`, group `dusk`).
+- **Same number, same colour** (Lucas, 26 Dec 2026: one 4.2 was green and the next yellow). The colour is the lower of two things: the day's own rating (the Today icon), and where the number on screen sits among the region's spots for that date. Both are shared by every spot, so on one date equal scores always get equal colours, and no spot is greener than the day. Chances work the same way per animal: the middle of the region's nights for that animal, and where the chance shown sits among the spots that have it. So a rare snake can still be green at a low chance. Before, each spot was judged on its own best-night potential, which put different colours on equal scores. The bands (20, 40, 70 and 90) are unchanged. Bars show the number itself. Ranking spots within the region is a judgement call.
 - **Limits.** Records show when people find animals. One weather point stands for Sydney.
 
 ## Best times (Lucas, 24 Dec 2026)

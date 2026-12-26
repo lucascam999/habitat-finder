@@ -13,6 +13,7 @@
 import { anyOf, seasonOn } from './model.js';
 import { worthOf } from './site.js';
 import { DAY_GROUP } from './day.js';
+import { pct as shownPct } from './view.js';
 
 export const BANDS = [
   { fromPercentile: 0, word: "Don't bother" },
@@ -87,7 +88,7 @@ function groupSeasonOf(gid, date, profiles) {
  * so the colour follows Unseen only, Targets only and the spot's own mix).
  */
 export function nightOf(score) {
-  const out = { groups: {}, species: {}, overall: null, overallVetoed: false, day: { pct: null, vetoed: false } };
+  const out = { groups: {}, species: {}, overall: null, overallVetoed: false, date: score?.date ?? null, day: { pct: null, vetoed: false } };
   if (!score?.groups) return out;
   const profs = profilesOf(score);
   let wSum = 0;
@@ -126,15 +127,18 @@ export function nightOf(score) {
 const median = (xs) => { const s = xs.filter((x) => x !== null && x !== undefined).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
 /** Tonight across the scored spots (weather barely differs across Sydney). */
-export function setCurrentNight(nights) {
+export function setCurrentNight(nights) { currentNight = summarise(nights); }
+/** The middle of many spots' nights. */
+export function summarise(nights, { safeOnly = false } = {}) {
   const groups = {};
   const species = {};
   for (const n of nights) {
     for (const [k, v] of Object.entries(n.groups)) (groups[k] ??= []).push(v);
     for (const [k, v] of Object.entries(n.species)) (species[k] ??= []).push(v);
   }
-  const pick = (vs) => ({ pct: median(vs.map((v) => v.pct)), vetoed: vs.filter((v) => v.vetoed).length * 2 > vs.length, basis: vs[0]?.basis });
-  currentNight = {
+  // Spots over a safety limit say nothing about the rest (their own chance is 0).
+  const pick = (vs) => ({ pct: median((safeOnly && vs.some((v) => !v.vetoed) ? vs.filter((v) => !v.vetoed) : vs).map((v) => v.pct)), vetoed: safeOnly ? vs.every((v) => v.vetoed) : vs.filter((v) => v.vetoed).length * 2 > vs.length, basis: vs[0]?.basis });
+  return {
     groups: Object.fromEntries(Object.entries(groups).map(([k, vs]) => [k, pick(vs)])),
     species: Object.fromEntries(Object.entries(species).map(([k, vs]) => [k, pick(vs)])),
     overall: median(nights.map((n) => n.overall)),
@@ -157,6 +161,24 @@ export function setSpotTables(t) {
   };
 }
 
+// Same number, same colour (Lucas, 26 Dec 2026: one 4.2 was green and the next
+// yellow). For a date being ranked, the spot half of a colour is where the
+// number on screen sits among the region's spots that day, and the day half is
+// shared by all of them. The scorer supplies this; without it (a past walk) a
+// colour falls back to the spot's own night and best-night tables.
+let scaleOn = null;
+/** @param {((date: string) => object|null)|null} fn  see goScale in scores.js */
+export function setScale(fn) { scaleOn = fn; }
+const scaleFor = (date) => (date && scaleOn ? scaleOn(date) : null);
+
+/** Percent of `arr` (sorted) that v beats, counting half of any ties. The best on its own is 100. */
+export function rankIn(arr, v) {
+  if (!arr?.length) return null;
+  const below = arr.filter((x) => x < v - 1e-9).length;
+  const ties = arr.filter((x) => Math.abs(x - v) <= 1e-9).length;
+  return ((below + (ties > 1 ? ties / 2 : 1)) / arr.length) * 100;
+}
+
 /** Percent of spots in range whose potential is at or below v (null: unknown). */
 export function spotPercentile(arr, v) {
   if (!arr?.length || v === null || v === undefined) return null;
@@ -170,11 +192,11 @@ export function spotPercentile(arr, v) {
  * or 2 must not show green). The band is the lower of the night's band and
  * the spot's band among spots in range for the same animals.
  */
-export function combine(night, spotPct) {
+export function combine(night, spotPct, where = 'spots in range') {
   if (spotPct === null || spotPct === undefined || night.level === 'na') return night;
   const spot = goLevel(spotPct);
   const tens = Math.floor(spotPct / 10 + 1e-9);
-  const spotWhy = spotPct >= 90 ? 'one of the best spots in range' : `better than ${tens} in 10 spots in range`;
+  const spotWhy = spotPct >= 90 ? `one of the best ${where}` : `better than ${tens} in 10 ${where}`;
   const level = Math.min(night.level, spot.level);
   return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, why: `${night.unit === 'day' ? 'Day' : 'Night'}: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };
 }
@@ -187,22 +209,32 @@ export function combine(night, spotPct) {
  */
 export function goFor(_chance, { group, speciesId, part = 'night', table = group, spotBest = null } = {}, night = currentNight) {
   const byDay = speciesId ? ctx.speciesById.get(speciesId)?.group === DAY_GROUP : group ? group === DAY_GROUP : part === 'day';
-  const v = speciesId ? night.species[speciesId] : group ? night.groups[group] : byDay ? night.day : { pct: night.overall, vetoed: night.overallVetoed };
+  const scale = speciesId || group ? scaleFor(night.date) : null;
+  const own = speciesId ? night.species[speciesId] : group ? night.groups[group] : byDay ? night.day : { pct: night.overall, vetoed: night.overallVetoed };
+  const v = own && scale ? scale.night({ group, speciesId }) ?? own : own;
   const g = { ...goLevel(v?.pct ?? null, v?.vetoed, byDay ? 'day' : 'night'), unit: byDay ? 'day' : 'night' };
   // No chance at all is never worth going, whatever the night (audit, 22 Dec).
+  if (_chance === 0 && own?.vetoed) return { ...goLevel(0, true, byDay ? 'day' : 'night') };
   if (_chance === 0 && g.level !== 'na') return { ...goLevel(0), why: byDay ? 'No chance here today' : 'No chance here tonight' };
   if (v?.basis === 'group-season') g.why += ' (season borrowed from its group: few records)';
   if (spotBest === null) return g;
   const arr = speciesId ? spotTables.species[speciesId] : group ? spotTables.groups[table] : byDay ? spotTables.siteDay : spotTables.site;
-  return combine(g, spotPercentile(arr, spotBest));
+  const placePct = spotPercentile(arr, spotBest);
+  if (!scale || _chance === null) return { ...combine(g, placePct), placePct };
+  return { ...combine(g, rankIn(scale.chances({ speciesId, table }), shownPct(_chance)), `spots in the region ${byDay ? 'today' : 'tonight'}`), placePct };
 }
 
 /** Band for a site score: the night for its species, and the spot itself. */
 export function siteGo(site) {
   const part = site?.part ?? 'night';
   if (site?.vetoed) return goLevel(0, true, part);
-  const g = goFor(null, { part }, site?.night ?? currentNight);
-  return combine(g, spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place));
+  const placePct = spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place);
+  const { cap, tens } = scaleFor(site?.date)?.site(site.outings) ?? {};
+  if (cap) {
+    const g = combine(cap, site.ten > 0 ? rankIn(tens, site.ten) : 0, 'spots in the region today');
+    return { ...g, placePct, why: `The ${cap.unit} rates ${cap.word.toLowerCase()}: ${cap.why.charAt(0).toLowerCase()}${cap.why.slice(1)}. This score is ${g.why.split('. Spot: ')[1]}` };
+  }
+  return { ...combine(goFor(null, { part }, site?.night ?? currentNight), placePct), placePct };
 }
 
 /**
