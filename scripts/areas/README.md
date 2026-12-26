@@ -114,3 +114,12 @@ So a mapped start is not proof of a place to park, even when rated `strong`.
 Outside greater Sydney nothing has been checked by eye: the government aerials
 have no close-up detail there. State Forests also bring mountain bike trails (Mogo) and
 logging tracks, and may be shut for logging. Check that before any goes live.
+
+## Sharing a big list out
+
+`python3 -I scripts/areas/areas.py <shortlist-ranked.json> scripts/areas/ring-areas.json <outDir>` splits a list
+into areas of similar size (nearest centre in `ring-areas.json`). Each gets a check order: the best walk and best
+cruise of every 20 km square first, official walks ahead of others, walks that fail the house rule last. `needs.json`
+says what each area needs before a spot there can go live: scoring regions, habitat tiles (as circles for the
+Habitat data workflow) and recorded species with no Intel profile. Closed areas no map layer covers are listed by
+hand under `closed` as rough boxes; places inside one carry a warning, not a verdict.
