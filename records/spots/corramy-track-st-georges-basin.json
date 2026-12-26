@@ -1,0 +1,170 @@
+{
+  "id": "corramy-track-st-georges-basin",
+  "name": "Corramy track, St Georges Basin",
+  "subareaId": "corramy-st-georges-basin",
+  "location": {
+    "lat": -35.094,
+    "lng": 150.549,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Harper Road, Basin View side of Corramy",
+    "lat": -35.09733,
+    "lng": 150.55482,
+    "note": "Kerbside at the end of the street. Keep the track entrance and driveways clear, and be quiet near the houses.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "corramy-rp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Corramy tracks",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/corramy-regional-park/visitor-info",
+      "title": "NPWS: Corramy Regional Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/corramy-regional-park/visitor-info",
+      "title": "NPWS: Corramy Regional Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.094&lng=150.549&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 7,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Swamp forest and damp forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Tall coastal forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.8,
+    "ascentM": 8,
+    "surface": "Dirt walking track"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Follow the track west from the street, then turn right at the wide trail.",
+    "Listen for frogs in the low swampy parts and scan logs and trunks between them.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Muddy after rain",
+    "Ticks and mosquitoes",
+    "Several tracks cross here: keep to the map line"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/corramy-regional-park/visitor-info",
+        "title": "NPWS: Corramy Regional Park visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.094&lng=150.549&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
