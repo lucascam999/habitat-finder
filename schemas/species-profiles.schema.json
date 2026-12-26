@@ -389,6 +389,55 @@
               }
             }
           }
+        },
+        "land": {
+          "type": "object",
+          "description": "Which shapes of land beside a trail the sources tie this species to, measured from the 5 m ground model (scoring thread). ridge, valley, rockFace (slope 40 degrees or more: cliffs and rock walls), sunny (north-facing slope), flat. Left out where nothing ties the species to the shape of the land.",
+          "required": [
+            "likes",
+            "avoids",
+            "basis",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "likes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ridge",
+                  "valley",
+                  "rockFace",
+                  "sunny",
+                  "flat"
+                ]
+              }
+            },
+            "avoids": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ridge",
+                  "valley",
+                  "rockFace",
+                  "sunny",
+                  "flat"
+                ]
+              }
+            },
+            "basis": {
+              "enum": [
+                "species",
+                "related-species",
+                "group-default"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "minLength": 20,
+              "description": "The source's words, with the source named. The source must be in this profile's sources."
+            }
+          }
         }
       }
     },

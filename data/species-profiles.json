@@ -419,7 +419,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): in Kanangra-Boyd NP it is found in lower elevation gully systems rather than on the higher plateaus."
+      }
     },
     {
       "id": "barking-marsh-frog",
@@ -494,6 +502,14 @@
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW Government (Frogs of south-west NSW) and FrogID: woodland, grassland and floodplain west of the ranges, in dams, swamps, claypans and slow rivers."
       }
     },
     {
@@ -562,6 +578,14 @@
         "basis": "group-default",
         "summary": "Not studied. Dragons default to low fidelity.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: restricted to the grasslands and open country on the alluvial plains around Bathurst; a grassland specialist of treeless plains, open grasslands and fringes of open woodlands."
       }
     },
     {
@@ -1209,6 +1233,14 @@
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: near streams in forest with sandstone ridges."
       }
     },
     {
@@ -1385,6 +1417,14 @@
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: permanent streams with cobble banks or bedrock; Smith and Smith 2021 frog checklist: found along rocky watercourses."
       }
     },
     {
@@ -1456,6 +1496,15 @@
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "ridge",
+          "sunny"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): under rocks, logs and leaf litter in dry sclerophyll forest and heath on drier northern and western facing ridges, slopes and escarpments."
       }
     },
     {
@@ -1612,6 +1661,11 @@
         {
           "url": "https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf",
           "title": "NSW DPE 2022, Threatened reptiles: Biodiversity Assessment Method survey guide (full text)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.info/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Smith & Smith 2021, Native fauna of the Greater Blue Mountains World Heritage Area, Update 1: Reptiles (full text)",
           "checked": "2026-12-26"
         }
       ],
@@ -1810,7 +1864,17 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "rockFace",
+          "sunny",
+          "ridge"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Webb and Shine 1997: in winter and spring found under rocks on the exposed western cliff edge of a sandstone plateau, or in crevices along the sandstone cliffs. Croak et al. 2012: chose rocks close to the cliff edge that received higher than average solar radiation. Smith and Smith 2021: mainly on rocky sandstone ridgetops and escarpments. In summer snakes move into woodland and, in the north, shallow valleys (Croak et al. 2013)."
+      }
     },
     {
       "id": "broad-palmed-rocket-frog",
@@ -2170,7 +2234,15 @@
           "changed": false,
           "note": "No movement study found for Phyllurus platurus."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "rockFace"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021: a rock-climbing gecko that shelters by day in rock crevices in cliffs, outcrops and overhangs, often near waterfalls. Mo 2014: open sandstone rock walls and overhang undersides."
+      }
     },
     {
       "id": "brown-snouted-blind-snake",
@@ -3510,7 +3582,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): found on rock outcrops and rocky ridges. Croak et al. 2012: on cliff-top sandstone outcrops it preferred rocks close to the cliff."
+      }
     },
     {
       "id": "cunninghams-skink",
@@ -3685,7 +3765,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "rockFace"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): lives in colonies on cliffs and rocky outcrops, sheltering in rock crevices. Australian Museum: groups shelter in rock ledges."
+      }
     },
     {
       "id": "dainty-tree-frog",
@@ -4028,6 +4116,11 @@
           "url": "https://doi.org/10.1016/0006-3207(95)00108-5",
           "title": "Shine & Fitzgerald 1996, Large snakes in a mosaic rural landscape: carpet pythons in coastal eastern Australia, Biological Conservation 76: 113-122 (full text)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.info/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Smith & Smith 2021, Native fauna of the Greater Blue Mountains World Heritage Area, Update 1: Reptiles (full text)",
+          "checked": "2026-12-26"
         }
       ],
       "movement": {
@@ -4174,7 +4267,16 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley",
+          "rockFace"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021: favours wet sclerophyll forest and rainforest in gullies, but may also be found in dry forest on ridges. Slip and Shine 1988 (northern Sydney): in winter preferred rocky areas dominated by sandstone cliffs and outcrops, using rocky areas facing between east and south-west and avoiding slopes with southerly aspects, which gave good access to basking sites."
+      }
     },
     {
       "id": "dubious-dtella",
@@ -5174,6 +5276,11 @@
           "url": "https://www.fats.org.au/images/Publications/frogs-of-sydney.pdf",
           "title": "FATS (Anstis): Frogs of Sydney poster",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
+          "checked": "2026-12-26"
         }
       ],
       "summary": "Tiny green reed frog with a white side stripe. Breeds at any time of year in reedy ponds and dams.",
@@ -5278,7 +5385,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: near swamps, ponds and lagoons with emergent reeds. Smith and Smith 2021 frog checklist: associated with permanent or semi-permanent ponds and swamps at lower elevation sites."
+      }
     },
     {
       "id": "eastern-short-necked-turtle",
@@ -5443,7 +5558,15 @@
           "changed": false,
           "note": "No movement study for coastal NSW Emydura found; inland acoustic telemetry studies exist but were not read in full."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW Environment: coastal NSW rivers from the Queensland border to the Sydney region; almost entirely aquatic (Hutchinson 2018, via Wikipedia)."
+      }
     },
     {
       "id": "eastern-snake-necked-turtle",
@@ -5669,7 +5792,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Museums Victoria: freshwater swamps, billabongs, lagoons and slow-flowing rivers and creeks. Kennett et al. 2009: most abundant in shallow temporary waterholes away from permanent rivers."
+      }
     },
     {
       "id": "eastern-stone-gecko",
@@ -5961,7 +6092,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: streams and creeks in rainforest and wet sclerophyll forest. Smith and Smith 2021 frog checklist: breeds along rocky watercourses."
+      }
     },
     {
       "id": "eastern-three-lined-skink",
@@ -6184,7 +6323,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): common along most permanent and semi-permanent streams at low to mid elevations. Australian Museum: near streams and ponds."
+      }
     },
     {
       "id": "elegant-sea-snake",
@@ -6472,6 +6619,14 @@
           }
         ],
         "unknown": "No tracking of this species' movements away from the stream was found."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: permanent or semi-permanent streams, usually at lower elevations, with moist riparian rainforest or wet forest; NSW survey guide: breeds under undercut banks of streams wider than 4 m."
       }
     },
     {
@@ -6876,7 +7031,18 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge",
+          "valley"
+        ],
+        "avoids": [
+          "rockFace"
+        ],
+        "basis": "species",
+        "why": "Stauber 2006: habitat predominantly on the upper slope, also mid slope and flat ridges, and the species also uses gullies; breeding sites were not usually associated with cliffs, and the slope of core habitat did not exceed 8 degrees."
+      }
     },
     {
       "id": "golden-crowned-snake",
@@ -7094,6 +7260,11 @@
           "url": "https://doi.org/10.1071/ZO14106",
           "title": "Quick, Goldingay, Parkyn & Newell 2015, Australian Journal of Zoology 63: 214-219",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
+          "checked": "2026-12-26"
         }
       ],
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -7179,7 +7350,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: near streams and in leaf litter in rainforest and wet sclerophyll forest. Smith and Smith 2021 frog checklist: riparian rainforest and wet forest, breeding in stream pools."
+      }
     },
     {
       "id": "green-and-golden-bell-frog",
@@ -7419,7 +7598,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: marshes, dams and stream sides with bullrushes or spikerushes, with unshaded water and a grassy area nearby."
+      }
     },
     {
       "id": "green-sea-turtle",
@@ -7912,7 +8099,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Sadlier, Colgan and Shea 1993: mainly closed forest in gullies; around Sydney in low closed forest in the sandstone hills around Port Jackson."
+      }
     },
     {
       "id": "haswells-froglet",
@@ -7958,6 +8153,11 @@
         {
           "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/63279/1/Limited_influence_of_stream_networks_on.pdf",
           "title": "Westgate, Driscoll & Lindenmayer 2012, Biological Conservation 153",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
           "checked": "2026-12-26"
         }
       ],
@@ -8064,7 +8264,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: swamps and ponds near heathland, shrubland and woodland. Smith and Smith 2021 frog checklist: inhabits swamps, heath and shrubby dry forest, breeding in marshy areas and ponds."
+      }
     },
     {
       "id": "hawksbill-sea-turtle",
@@ -8394,7 +8602,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "DEC NSW 2007: around Sydney most habitat is on exposed sandstone ridgetops. Smith and Smith 2021: typically in shrubby dry sclerophyll forest on sandstone ridges and plateaus."
+      }
     },
     {
       "id": "highlands-copperhead",
@@ -8455,6 +8671,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=94945&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: highlands-copperhead",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://bmnature.info/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Smith & Smith 2021, Native fauna of the Greater Blue Mountains World Heritage Area, Update 1: Reptiles (full text)",
+          "checked": "2026-12-26"
         }
       ],
       "needs": {
@@ -8466,6 +8687,14 @@
         "basis": "group-default",
         "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): often forms large colonies around swamps and in rank vegetation fringing open wetlands. Australian Museum: usually near still water such as wetlands and small creeks."
       }
     },
     {
@@ -8768,7 +8997,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: permanent coastal lagoons, swamps, creeks and ponds on sandy soils."
+      }
     },
     {
       "id": "lace-monitor",
@@ -8932,7 +9169,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021: common and widespread, but more frequent at lower elevations and more frequent in gullies than on ridges."
+      }
     },
     {
       "id": "land-mullet",
@@ -9196,6 +9441,11 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=1632589&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: leaf-green-tree-frog",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
+          "checked": "2026-12-26"
         }
       ],
       "notes": "The source pools Litoria phyllochroa and L. nudidigita in one row.",
@@ -9302,7 +9552,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: near streams and creeks in heathland and sclerophyll forest. Smith and Smith 2021 frog checklist: found along flowing streams, mostly in shady, forested areas."
+      }
     },
     {
       "id": "leatherback-sea-turtle",
@@ -9434,6 +9692,11 @@
           "url": "https://doi.org/10.1071/WR07014",
           "title": "Rowley & Alford 2007, Wildlife Research 34: 371-378",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.waratahsoftware.com.au/docs/flora-fauna/gbmwha-frog-checklist-update-1May21.pdf",
+          "title": "Frogs of the Greater Blue Mountains World Heritage Area, checklist update 1 May 2021",
+          "checked": "2026-12-26"
         }
       ],
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -9530,7 +9793,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: near rocky creeks and rivers in heathland or coastal forest. Smith and Smith 2021 frog checklist: typically along rocky, shady watercourses."
+      }
     },
     {
       "id": "lesueurs-velvet-gecko",
@@ -9771,7 +10042,17 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "rockFace",
+          "ridge",
+          "sunny"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021: shelters by day in sandstone crevices on rocky ridges, cliffs, pagodas and other outcrops. Croak et al. 2012: chose rocks on large outcrops close to the cliff edge, and was found most often beneath rocks exposed to higher than average radiation."
+      }
     },
     {
       "id": "lively-rainbow-skink",
@@ -9981,6 +10262,14 @@
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: ephemeral and semi-permanent swamps on leached white sand, often acid paperbark swamps; FrogID: heath and Melaleuca swamps on sandy soil."
       }
     },
     {
@@ -10163,6 +10452,11 @@
           "url": "https://doi.org/10.2307/1444037",
           "title": "Shine 1981, Venomous snakes in cold climates: ecology of the Australian genus Drysdalia, Copeia 1981: 14-25 (full text, scanned copy on kingsnake.com)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://bmnature.info/docs/flora-fauna/gbmwha-reptile-checklist-update-1May21.pdf",
+          "title": "Smith & Smith 2021, Native fauna of the Greater Blue Mountains World Heritage Area, Update 1: Reptiles (full text)",
+          "checked": "2026-12-26"
         }
       ],
       "needs": {
@@ -10248,7 +10542,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): typically found in swamps and in low-lying marshy areas next to watercourses and open wetlands, but also sometimes on dry, rocky ridges. Snake Catchers: creek margins, dams and wetlands."
+      }
     },
     {
       "id": "mary-river-turtle",
@@ -10335,6 +10637,14 @@
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Museums Victoria: wet sclerophyll forest and temperate rainforest, mostly in moist gullies under rocks, logs or litter."
       }
     },
     {
@@ -10657,7 +10967,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: streams and creeks in sclerophyll forest, heath and rainforest. Smith and Smith 2021 frog checklist: along flowing streams."
+      }
     },
     {
       "id": "nobbi-dragon",
@@ -11280,6 +11598,14 @@
           }
         ],
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: mainly dry eucalypt forest and woodland, and it favours riparian zones in drier areas."
       }
     },
     {
@@ -12104,7 +12430,16 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley",
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Australian Museum: usually associated with moist habitat, primarily streams, swamps and lagoons, although it may be found well away from them. Shine 1987 tracked snakes in the Jamison Valley and at Coomonderry Swamp."
+      }
     },
     {
       "id": "red-cornsnake",
@@ -12464,7 +12799,18 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge",
+          "valley"
+        ],
+        "avoids": [
+          "flat"
+        ],
+        "basis": "species",
+        "why": "Stauber 2006: breeding sites on the upper or mid slope, never in gullies or flats, absent from steep sites; Thumm 2004: in temporary feeder creeks within 100 m of ridge tops, mostly below the first cliff line. BioNet: periodically wet drainage lines below sandstone ridges. Valley here means these small drainage lines, not deep gullies."
+      }
     },
     {
       "id": "red-eyed-tree-frog",
@@ -12804,7 +13150,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): a ground-dwelling skink of dry sclerophyll forest and heath on sandstone ridges."
+      }
     },
     {
       "id": "robust-ctenotus",
@@ -14183,7 +14537,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): this arboreal skink is usually found on ridges and upper slopes, sheltering behind bark or in tree crevices, sometimes on rock outcrops."
+      }
     },
     {
       "id": "southern-brown-tree-frog",
@@ -14871,6 +15233,14 @@
           }
         ],
         "unknown": "No tracking of this species' movements away from the stream was found."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: rocky streams in rainforest and wet sclerophyll forest; NSW survey guide: stream pools on the eastern escarpment."
       }
     },
     {
@@ -15011,7 +15381,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Museums Victoria: creeks and swamps in mountainous areas. Smith and Smith 2021 (Greater Blue Mountains checklist): typically along small creeks in montane grassy woodland and dry forest."
+      }
     },
     {
       "id": "spotted-marsh-frog",
@@ -15586,7 +15964,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: open forest, grassland, swamps, floodplains and dams."
+      }
     },
     {
       "id": "sudells-frog",
@@ -15846,7 +16232,15 @@
           "changed": false,
           "note": "No movement study found for Underwoodisaurus milii (OpenAlex and web searches, 26 Dec 2026). Kept as group default."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "sunny"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Shah et al. 2003: its retreat sites are rock crevices with high exposure to solar radiation; Shah et al. 2004: preferred warm rather than cool shelter sites. Studied outside the Sydney region."
+      }
     },
     {
       "id": "three-toed-earless-skink",
@@ -16327,7 +16721,16 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat",
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Australian Museum: marsh, riparian, open forest and heath, often near creeks, dams and wetlands."
+      }
     },
     {
       "id": "tree-base-litter-skink",
@@ -17078,6 +17481,14 @@
         "basis": "group-default",
         "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): recent sightings in Wollemi NP were in shrub and grass dry sclerophyll forest and grassy woodland on creek flats and lower slopes in the Baerami, Hungerford, Widden, Myrtle and Bylong Valleys."
       }
     },
     {
@@ -17728,7 +18139,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: mainly sedgeland and wet heath on coastal sand, also drainage lines and swamp forest; FrogID: acidic wallum swamps, often near dunes; NSW survey guide: acid swamps, wallum heath and sand plain."
+      }
     },
     {
       "id": "wallum-rocket-frog",
@@ -17885,7 +18304,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "flat"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: wallum and heathland swamps, streams, ponds and ditches."
+      }
     },
     {
       "id": "water-dragon",
@@ -18057,7 +18484,15 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Australian Museum: flowing water with tree cover and basking sites. Smith and Smith 2021: near permanent or semi-permanent rivers, creeks and wetlands."
+      }
     },
     {
       "id": "weasel-skink",
@@ -18523,7 +18958,15 @@
           "changed": false,
           "note": "Shared group default. Its only evidence is a tiger snake radio-tracking study (Butler, Malone & Clemann 2005); 'the last hour of light' is not from that study. No skink-specific weather study was found for this species."
         }
-      ]
+      ],
+      "land": {
+        "likes": [
+          "ridge"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "Smith and Smith 2021 (Greater Blue Mountains checklist): typically found in dry sclerophyll forest and heath on rocky ridges and plateaus."
+      }
     },
     {
       "id": "wrinkled-toadlet",
@@ -19663,6 +20106,14 @@
         "basis": "group-default",
         "summary": "Not studied. Geckos default to high fidelity: the studied Australian geckos mostly stay within about 30 m for years.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW Scientific Committee final determination: rainforest, wet forest, gorges and damp gullies between the Hunter and Clarence rivers."
       }
     },
     {
@@ -19796,6 +20247,14 @@
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: rainforest and wet forest near streams, from the Barrington Tops north."
       }
     },
     {
@@ -19985,6 +20444,14 @@
         "basis": "group-default",
         "summary": "Not studied. Turtles default to low fidelity.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "NSW BioNet: fairly shallow, clear, fast-flowing rivers with rocky and sandy beds in the middle and upper Manning River catchment."
       }
     },
     {
@@ -20348,6 +20815,14 @@
         "basis": "group-default",
         "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
         "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      },
+      "land": {
+        "likes": [
+          "valley"
+        ],
+        "avoids": [],
+        "basis": "species",
+        "why": "FrogID: near streams in rainforest and wet sclerophyll forest."
       }
     },
     {
