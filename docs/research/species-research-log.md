@@ -71,3 +71,11 @@ Compared Intel with every name the Atlas of Living Australia holds per 20 km squ
 
 ## 26 Dec 2026 (for the northern spots)
 Nine species that the new spots north to about 32.4 S need: Hunter Valley Delma (endangered), Friendly Sunskink, Eastern Ranges Rock Skink, Eastern Shovel-nosed Snake, Red-tailed Calyptotis, Eastern Crevice Skink, Moritz's Leaf-tailed Gecko (endangered), Blue-speckled Forest Skink, Mountain Stream Frog. All are native there by published range; three were left out this morning only because no spot was near them. Weather curves are borrowed from their groups. No source read gives a season for most of the skinks, and the profiles say so.
+
+## 26 Dec 2026 (100 to 200 km out)
+The finder's list named 39 species recorded in the ring that Intel lacked. Atlas squares now cover lat -35.8 to -31.2, lng 148 to 153 (`recorded.json`, `species-ranges.json`).
+- **Written up (24)**: Canberra Grassland Earless Dragon, Striped Legless Lizard, Manning River Helmeted Turtle, Alpine Water Skink, Little Whip Snake, Davies' Tree Frog, Northern Corroboree Frog and Yellow-spotted Bell Frog (all threatened, area level only), Olive Delma, Excitable Delma, Eastern Hooded Scaly-foot, Dendy's Toadlet, Montane Sunskink, Inland and Ragged Snake-eyed Skinks, Rose's Shadeskink, Southern Spiny-tailed Gecko, Eastern Tree Dtella, Elegant Velvet Gecko, Oriental and Brown-blazed Ctenotus, Timid Slider, Eastern Robust Slider, Prong-snouted Blind Snake.
+- **Old or wrong names for a species we have (7)**: Lerista muelleri, Oedura monilis, Tympanocryptis pinguicolla, Cyclodomorphus branchialis, Suta spectabilis, Ctenotus spaldingi, Saproscincus challengeri. See `names.json`.
+- **Left out (8)**: Crinia insignifera, Gekko gecko, Hydrophis ocellatus, Morethia taeniopleura, Anilios endoterus, Strophurus ciliaris, Cyclorana alboguttata, Diplodactylus tessellatus. Mostly one survey each, outside the published range; reasons in `names.json`. The last two are the closest calls: put them back if new records turn up.
+- Alpine Water Skink was listed as vulnerable in NSW in April 2025.
+- Weather curves are borrowed from their groups until there are enough records.

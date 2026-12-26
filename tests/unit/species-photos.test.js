@@ -12,6 +12,7 @@ test('every species in Intel has at least 3 ID photos showing at least 2 kinds o
   for (const sp of species.filter((s) => !s.escapee)) {
     const list = photos.get(sp.id)?.photos || [];
     if (sp.noOpenPhotos) { assert.equal(list.length, 0, `${sp.id} has photos now: drop noOpenPhotos`); continue; }
+    if (sp.fewOpenPhotos) { assert.ok(list.length === 1 || list.length === 2, `${sp.id} has ${list.length} photos: drop fewOpenPhotos at 3`); continue; }
     assert.ok(list.length >= 3, `${sp.id} has ${list.length} photos (see scripts/species-photos.py)`);
     assert.ok(new Set(list.map((p) => p.view)).size >= 2, `${sp.id}: photos all show the same view`);
   }
