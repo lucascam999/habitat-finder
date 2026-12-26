@@ -16,7 +16,8 @@ It also measures how far the parking pin is from a road a car can use, whether
 the walk turns around on a busy road, how much of the main walk follows the
 track the spot is named after, and which gates sit on a cruise road.
 houses.py measures how much of each walk runs beside houses, and how far from
-the car the real bush starts.
+the car the real bush starts. protected.py tests every line and parking pin
+against no-entry water catchments and declared Aboriginal Places.
 
 Results go to data/feasibility.json. tests/unit/feasibility.test.js applies
 the limits and fails when a route or parking pin changed after its last check,
@@ -158,11 +159,11 @@ def check(m, spot, route):
     if route.get('afterGate'): rec['afterGateBusyM'] = busy_metres(m, route['afterGate']['path'])
     return rec
 
-def beside_houses(routes):
-    spec = importlib.util.spec_from_file_location('houses', os.path.join(HERE, 'houses.py'))  # python3 -I has no script folder on its path
-    houses = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(houses)
-    return houses.measure_all(routes)
+def sibling(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, f'{name}.py'))  # python3 -I has no script folder on its path
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 def main(ids):
     spots = {s['id']: s for s in load('spots.json')['spots']}
@@ -172,10 +173,11 @@ def main(ids):
     pts = [p for i in todo for o in routes.get(i, {}).get('options', []) for p in o['path']] + [(spots[i]['parking']['lat'], spots[i]['parking']['lng']) for i in todo]
     pad = 0.012
     m = Map(*fetch((min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)))
-    homes = beside_houses([routes[i] for i in todo if i in routes])
+    homes = sibling('houses').measure_all([routes[i] for i in todo if i in routes])
+    shut = sibling('protected').measure_all([spots[i] for i in todo], routes)
     for i in todo:
         rec = check(m, spots[i], routes.get(i, {}))
-        for o in rec['options']: o.update(homes.get(i, {}).get(o['id'], {}))
+        for o in rec['options']: o.update({**homes.get(i, {}).get(o['id'], {}), **shut.get(i, {}).get(o['id'], {})})
         was = old.get(i, {})
         if was.get('reviewed'):
             if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]: rec['reviewed'] = was['reviewed']
