@@ -11,7 +11,8 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { START, RADIUS_MIN, RADIUS_MAX, DEFAULT_FILTER, staysOpen, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
+import { mountSplit } from './split.js';
+import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, staysOpen, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -1237,16 +1238,37 @@ function startPanel(data) {
   // Any distance up to 100 km (Lucas, 26 Dec). The ring follows the thumb; spots
   // are ranked again once it is let go.
   const radius = el('input', { type: 'range', id: 'radius-slide', class: 'km-slide', min: RADIUS_MIN, max: RADIUS_MAX, step: 1 });
-  const radiusText = el('output', { for: 'radius-slide' });
+  // Or tap the number and type it (Lucas, 27 Dec).
+  const radiusText = el('input', { type: 'text', id: 'radius-type', inputmode: 'numeric', maxlength: 3, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': 'Distance in km' });
+  let typing = false;
   showRadius = (km) => {
     radius.value = String(km);
     radius.style.setProperty('--fill', `${((km - RADIUS_MIN) / (RADIUS_MAX - RADIUS_MIN)) * 100}%`);
     radius.setAttribute('aria-valuetext', `${km} km`);
-    radiusText.value = `${km} km`;
+    if (!typing) radiusText.value = String(km);
   };
   showRadius(currentFilter.radiusKm);
   radius.addEventListener('input', () => { const km = Number(radius.value); showRadius(km); mapCtl?.previewRadius(km); });
   radius.addEventListener('change', () => mapCtl?.setFilter({ radiusKm: Number(radius.value) }, { fit: true }));
+  const typedKm = () => (/^\d+$/.test(radiusText.value) ? snapRadius(Number(radiusText.value)) : null);
+  radiusText.addEventListener('focus', () => { typing = true; radiusText.select(); });
+  radiusText.addEventListener('input', () => {
+    radiusText.value = radiusText.value.replace(/\D/g, '');
+    const km = typedKm();
+    if (km) { showRadius(km); mapCtl?.previewRadius(km); }
+  });
+  // Done, a tap elsewhere or closing the panel uses what was typed. Left empty, nothing changes.
+  radiusText.addEventListener('blur', () => {
+    typing = false;
+    const km = typedKm() ?? currentFilter.radiusKm;
+    showRadius(km);
+    if (km !== currentFilter.radiusKm) mapCtl?.setFilter({ radiusKm: km }, { fit: true });
+    else mapCtl?.previewRadius(km);
+  });
+  radiusText.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') radiusText.value = '';
+    if (e.key === 'Enter' || e.key === 'Escape') radiusText.blur();
+  });
   // Only what this person has set or searched for (Lucas, 26 Dec): never a place of ours.
   const homeBtn = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
@@ -1275,9 +1297,9 @@ function startPanel(data) {
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, homeBtn, gps, recent),
-    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), radiusText), radius);
+    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), el('label', { class: 'km-type' }, radiusText, ' km')), radius);
   document.body.append(panel);
-  function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
+  const close = closeStart;
   place.setAttribute('aria-expanded', 'false');
   place.setAttribute('aria-controls', 'start-panel');
   place.addEventListener('click', () => {
@@ -1415,6 +1437,7 @@ function openTargets() {
 
 function closeStart() {
   const panel = document.getElementById('start-panel');
+  if (panel?.contains(document.activeElement)) document.activeElement.blur(); // keeps a distance just typed
   if (panel) panel.hidden = true;
   document.getElementById('place-btn')?.setAttribute('aria-expanded', 'false');
 }
@@ -2115,6 +2138,7 @@ async function start() {
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
     window.__hfMap = mapCtl;
+    mountSplit(document.getElementById('sheet'), document.querySelector('.dock'), (share) => mapCtl.setSplit(share));
     // Offline mode B (Lucas, 20 Dec): keep today's spots saved on the phone.
     offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES, PARK_SPECIES] : [] });
     window.__hfOffline = offlineApi;

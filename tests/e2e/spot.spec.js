@@ -363,3 +363,55 @@ test('spot detail: usually found here keeps records, park lists and estimates ap
   await box.locator('[data-found-species]').first().click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
 });
+
+test('spot detail: drag the bar for more map or more info', async ({ page }) => {
+  await ready(page, '?data=tests/fixtures/good');
+  const sheet = page.locator('#sheet');
+  const bar = page.locator('.split-bar');
+  await expect(bar).toBeHidden();
+  const open = () => page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
+  await open();
+  const height = page.viewportSize().height;
+  const top = () => sheet.evaluate((n) => Math.round(n.getBoundingClientRect().top));
+  await expect.poll(top).toBe(Math.round(height / 2));
+  const drag = async (to) => {
+    const b = await bar.boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, to, { steps: 5 });
+    await page.mouse.up();
+  };
+  // The whole walk stays in the strip of map that is left.
+  const routeFits = () => page.locator('#map .hf-route.on').evaluate((n) => {
+    const r = n.getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= document.getElementById('sheet').getBoundingClientRect().top;
+  });
+  // Up as far as it goes: less map, and the info still scrolls under the bar.
+  await drag(0);
+  await expect.poll(top).toBe(Math.round(height * 0.22));
+  await expect.poll(routeFits).toBe(true);
+  await page.locator('[data-open-all]').click();
+  await sheet.evaluate((n) => { n.scrollTop = 300; });
+  expect(await sheet.evaluate((n) => n.scrollTop)).toBe(300);
+  expect(Math.abs((await bar.boundingBox()).y - await top())).toBeLessThan(3);
+  // Down past the end: the spot's name still shows above the tabs.
+  await sheet.evaluate((n) => { n.scrollTop = 0; });
+  await drag(height);
+  const low = await top();
+  expect(low).toBeGreaterThan(height * 0.6);
+  const name = await page.locator('#tab-spot h2').boundingBox();
+  const dock = await page.locator('.dock').boundingBox();
+  expect(name.y + name.height).toBeLessThan(dock.y);
+  await expect.poll(routeFits).toBe(true);
+  // Kept for the next spot and after a refresh. Other tabs are untouched.
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(bar).toBeHidden();
+  await expect.poll(top).toBe(0);
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await open();
+  await expect.poll(top).toBe(low);
+  // Arrow keys move it too.
+  await bar.press('ArrowUp');
+  await expect.poll(top).toBeLessThan(low);
+});

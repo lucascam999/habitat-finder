@@ -123,7 +123,7 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   // Any distance, not just round ones. The ring follows before it is let go.
   await slide.evaluate((n) => { n.value = '47'; n.dispatchEvent(new Event('input', { bubbles: true })); });
   await expect(page.locator('.hf-ring-handle')).toHaveText('47 km');
-  await expect(page.locator('#start-panel output')).toHaveText('47 km');
+  await expect(page.locator('#radius-type')).toHaveValue('47');
   await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
   await slide.evaluate((n) => n.dispatchEvent(new Event('change', { bubbles: true })));
   await expect(page.locator('#place-btn')).toHaveText('Sydney, 47 km');
@@ -137,6 +137,35 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
   await slide.press('Home');
   await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
+
+  // Or type it (Lucas, 27 Dec): the ring and slider follow, Done sets it.
+  const typed = page.locator('#radius-type');
+  await typed.click();
+  await page.keyboard.type('35');
+  await expect(page.locator('.hf-ring-handle')).toHaveText('35 km');
+  await expect(slide).toHaveValue('35');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 35 km');
+  // Too far stops at 100. Empty or Escape changes nothing.
+  await typed.fill('250');
+  await typed.press('Enter');
+  await expect(typed).toHaveValue('100');
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
+  await typed.fill('');
+  await typed.press('Enter');
+  await expect(typed).toHaveValue('100');
+  await typed.fill('12');
+  await typed.press('Escape');
+  await expect(page.locator('.hf-ring-handle')).toHaveText('100 km');
+  await expect(page.locator('#start-panel')).toBeHidden();
+  // A tap on the map while typing keeps the number.
+  await page.locator('#place-btn').click();
+  await typed.fill('60');
+  await page.locator('#map').click({ position: { x: 200, y: 560 } });
+  await expect(page.locator('#start-panel')).toBeHidden();
+  await expect(page.locator('#place-btn')).toHaveText('Sydney, 60 km');
+  await page.locator('#place-btn').click();
   await page.locator('#place-btn').click();
   await expect(page.locator('#start-panel')).toBeHidden();
 
