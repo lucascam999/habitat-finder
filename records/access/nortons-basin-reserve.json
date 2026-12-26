@@ -1,0 +1,28 @@
+{
+  "id": "nortons-basin-reserve",
+  "name": "Nortons Basin Reserve",
+  "landManager": "NSW Crown Lands",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Park in the clearing at the end of Nortons Basin Road, clear of the gate."
+  },
+  "notes": "Crown land zoned for public recreation. No opening hours were found. That is absence of a stated closure, not a written permission, so check signs on the night.",
+  "sources": [
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: Nortons Basin reserve is zoned RE1 Public Recreation",
+      "checked": "2026-12-26"
+    },
+    {
+      "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer/9",
+      "title": "NSW cadastre: lot 7002 DP1055297 is Crown land",
+      "checked": "2026-12-26"
+    }
+  ]
+}
