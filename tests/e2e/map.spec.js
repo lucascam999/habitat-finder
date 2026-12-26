@@ -414,7 +414,7 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   // Its own bubbles change only the chart, and the side of it changes with the animals.
   const view = (id) => fit.locator(`[data-wm-view="${id}"]`);
   await expect(view('close')).toHaveAttribute('aria-pressed', 'true');
-  for (const [id, axis] of [['frogs', 'rain72'], ['snakes', /cloudWindow|dayMax/], ['lizards', /cloudWindow|windMax/], ['common', /./]]) {
+  for (const [id, axis] of [['frogs', 'rain72'], ['snakes', /cloudWindow|rainDuring/], ['lizards', /cloudWindow|windMax/], ['common', /./]]) {
     await view(id).click();
     await expect(view(id)).toHaveAttribute('aria-pressed', 'true');
     await expect(fit.locator('[data-wm]')).toHaveAttribute('data-axis', axis);

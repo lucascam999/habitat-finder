@@ -27,8 +27,7 @@ export function speciesConditions(groupModel, speciesId) {
   return {
     model,
     guild,
-    // A chart factor is not in the scores yet. It was fitted on the group, so a species with its own curves goes without.
-    factor: (input) => model.factors.find((f) => f.input === input) ?? (guild ? null : (model.chartFactors ?? []).find((f) => f.input === input)) ?? null,
+    factor: (input) => model.factors.find((f) => f.input === input) ?? null,
     own: (input) => ownInputs.has(input),
     gustVeto: model.vetoes.find((v) => v.input === 'gustMax')?.above ?? null
   };
@@ -82,14 +81,15 @@ export const effect = (cond, axis) => 1 - Math.min(...strip(cond, axis, 41).map(
 // "Ideal weather chart".
 const CALM = { ...WIND, max: 30, flip: true };
 const SUN = { ...CLOUD, flip: true };
+const DRY = { ...RAIN_NOW, max: 2, flip: true }; // most of the drop is over by 2 mm an hour
 const MATTERS = 0.1;
 /** What a kind of animal goes by besides temperature. */
-export const GROUP_AXIS = Object.freeze({ frogs: RAIN72, snakes: DAY_MAX, geckos: CALM, dusk: SUN });
+export const GROUP_AXIS = Object.freeze({ frogs: RAIN72, snakes: DRY, geckos: CALM, dusk: SUN });
 /** One species: its own evidence first, then its kind's. */
 export function speciesAxis(cond, group) {
   if (group === 'frogs') return RAIN72;
   if (group === 'dusk') return effect(cond, SUN) >= MATTERS ? SUN : CALM;
-  return [HUMIDITY, RAIN72, CALM].find((a) => cond.own(a.input) && effect(cond, a) >= MATTERS) ?? GROUP_AXIS[group] ?? RAIN72;
+  return [HUMIDITY, DAY_MAX, RAIN72, CALM].find((a) => cond.own(a.input) && effect(cond, a) >= MATTERS) ?? GROUP_AXIS[group] ?? RAIN72;
 }
 /** Several species: frogs decide if there are any, as rain moves them most, else the commonest kind. */
 export function sharedAxis(rows) {
