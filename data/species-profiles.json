@@ -707,7 +707,11 @@
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: blue-mountains-water-skink",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Sedge and shrub swamps with boggy, permanently wet soils (BioNet)."
+      }
     },
     {
       "id": "booroolong-frog",
@@ -2649,7 +2653,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-short-necked-turtle",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Coastal NSW rivers; almost entirely aquatic (NSW Environment; Hutchinson 2018)."
+      }
     },
     {
       "id": "eastern-snake-necked-turtle",
@@ -2702,7 +2710,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-snake-necked-turtle",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Freshwater swamps, billabongs, lagoons and slow-flowing rivers and creeks (Museums Victoria)."
+      }
     },
     {
       "id": "eastern-stone-gecko",
@@ -2911,7 +2923,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-water-skink",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Forests, woodland, parks and gardens near streams and ponds (Australian Museum)."
+      }
     },
     {
       "id": "elegant-sea-snake",
@@ -3162,6 +3178,7 @@
       "needs": {
         "ground": "not-clay",
         "stream": true,
+        "water": "wide",
         "why": "Sandy soil, any soil except clay; breeds in soaks and pools in first and second order streams and lives up to 300 m from them (NSW BioNet). In Sydney restricted to Hawkesbury Sandstone (FrogID)."
       },
       "summary": "Big, dark burrowing frog of Sydney sandstone with an owl-like call. Spends most of its life underground and comes to breeding seeps around heavy rain.",
@@ -3923,7 +3940,11 @@
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: highlands-copperhead",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "wide",
+        "why": "Woodland and open forest, usually near still water such as wetlands and small creeks (Australian Museum)."
+      }
     },
     {
       "id": "indo-pacific-house-gecko",
@@ -4742,7 +4763,11 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "needs": {
+        "water": "wide",
+        "why": "Up to 400 m from its swamps (FrogID)."
+      }
     },
     {
       "id": "marbled-gecko",
@@ -4854,7 +4879,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: marsh-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "wide",
+        "why": "Moist, well-vegetated areas: wet forest, creek margins, dams, wetlands (Snake Catchers); close to damp habitats (UOW)."
+      }
     },
     {
       "id": "mary-river-turtle",
@@ -6068,7 +6097,8 @@
       },
       "needs": {
         "ground": "sandstone",
-        "why": "Open forest on Hawkesbury and Narrabeen sandstones (NSW BioNet); sandstone ridges with temporary water along drainage lines (FrogID)."
+        "water": "wide",
+        "why": "Open forest on Hawkesbury and Narrabeen sandstones (NSW BioNet); sandstone ridges with temporary water along drainage lines (FrogID). Periodically wet drainage lines below sandstone ridges (BioNet), so within a few hundred metres of water."
       },
       "sources": [
         {
@@ -6474,7 +6504,11 @@
         ]
       },
       "diet": "Mainly frogs, plus lizards, birds and small mammals (Australian Museum).",
-      "conservation": "Not listed."
+      "conservation": "Not listed.",
+      "needs": {
+        "water": "wide",
+        "why": "Rainforest, wet and open forest, heath and grassland near swamps or creeks (Australian Museum)."
+      }
     },
     {
       "id": "sand-monitor",
@@ -7437,7 +7471,11 @@
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: southern-water-skink",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Creeks and swamps in mountainous areas (Museums Victoria)."
+      }
     },
     {
       "id": "spotted-marsh-frog",
@@ -8069,7 +8107,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: tiger-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "wide",
+        "why": "Marsh, riparian, open forest and heath, often near creeks, dams and wetlands (Australian Museum)."
+      }
     },
     {
       "id": "tree-base-litter-skink",
@@ -8854,7 +8896,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: water-dragon",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Flowing water with tree cover and basking sites (Australian Museum)."
+      }
     },
     {
       "id": "weasel-skink",
@@ -9239,7 +9285,11 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: yellow-bellied-water-skink",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "needs": {
+        "water": "wide",
+        "why": "Creek, river and swamp margins; prefers rocky open areas near water (Museums Victoria)."
+      }
     },
     {
       "id": "yellow-faced-whipsnake",
@@ -10069,6 +10119,7 @@
       ],
       "needs": {
         "stream": true,
+        "water": "near",
         "why": "Lives only in clear, fast-flowing rivers of the Manning catchment (NSW BioNet)."
       }
     },
@@ -10125,7 +10176,11 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "needs": {
+        "water": "near",
+        "why": "Along streams, bogs and wet heath above about 1,000 m (NSW Scientific Committee)."
+      }
     },
     {
       "id": "olive-delma",

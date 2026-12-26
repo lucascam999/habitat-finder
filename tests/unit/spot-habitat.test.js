@@ -86,20 +86,26 @@ test('water card: one clean side creek is enough for the clean-water frogs, and 
   assert.equal(waterView({ id: 's', options: [option({ freshM: 0, builtPct: null })] }, 'a').kind, 'none');
 });
 
-test('fresh share: frogs are searched only along fresh creek, never tidal (26 Dec)', async () => {
-  const { freshShare, freshWaterFrog } = await import('../../src/spot-habitat.js');
-  // Made-up spots and creeks.
-  const opt = (id, freshM, tidalM) => ({ id, freshM, tidalM, habitatNear: {} });
-  const checks = [{ id: 'mangrove', options: [opt('short', 600, 1400), opt('long', 3000, 1000)] }, { id: 'gully', options: [opt('a', 900, 0)] }, { id: 'dry', options: [opt('a', 20, 30)] },
-    { id: 'lagoon', options: [opt('a', 0, 600)] }, { id: 'swamp', options: [{ ...opt('a', 0, 600), habitatNear: { 'wetland-creek': 20 } }] }];
-  const routes = [{ id: 'mangrove', options: [{ id: 'short', pick: 'main' }, { id: 'long', pick: 'long' }] }];
-  const share = freshShare(checks, routes);
-  assert.equal(share('mangrove'), 0.3, 'the main walk, not the longest');
-  assert.equal(share('gully'), null, 'no tidal water: nothing to discount');
-  assert.equal(share('dry'), null, 'too little water to judge');
-  assert.equal(share('lagoon'), 0.25, 'all tidal, no wetland mapped: soaks unknown, never no frogs');
-  assert.equal(share('swamp'), 0.5, 'freshwater wetland mapped beside the walk');
-  assert.ok(freshWaterFrog('perons-tree-frog', 'frogs'));
-  assert.ok(!freshWaterFrog('common-eastern-froglet', 'frogs'), 'breeds in brackish water');
-  assert.ok(!freshWaterFrog('diamond-python', 'snakes'));
+test('water share: frogs and water species are searched only within reach of fresh water (26 Dec)', async () => {
+  const { waterShare, waterNeed, WATER_FLOOR } = await import('../../src/spot-habitat.js');
+  // Made-up spots, walks and species.
+  const opt = (id, freshNearPct, freshWidePct) => ({ id, freshNearPct, freshWidePct });
+  const checks = [{ id: 'creek', options: [opt('short', 80, 100), opt('long', 20, 60)] }, { id: 'heath', options: [opt('a', 0, 10)] },
+    { id: 'ridge', options: [opt('a', 30, 90)] }, { id: 'old', options: [{ id: 'a' }] }];
+  const routes = [{ id: 'creek', options: [{ id: 'short', pick: 'main' }, { id: 'long', pick: 'long' }] }];
+  const profiles = [{ id: 'sandy-frog', needs: { water: 'wide', why: 'made up' } }, { id: 'swamp-snake', needs: { water: 'near', why: 'made up' } }];
+  const group = { 'pond-frog': 'frogs', 'sandy-frog': 'frogs', 'common-eastern-froglet': 'frogs', 'swamp-snake': 'snakes', 'ridge-snake': 'snakes' };
+  const need = waterNeed(profiles, (id) => group[id]);
+  assert.equal(need('pond-frog'), 'near', 'a frog with no water need of its own');
+  assert.equal(need('sandy-frog'), 'wide', 'its source says it lives a few hundred metres from water');
+  assert.equal(need('common-eastern-froglet'), null, 'breeds in brackish water too');
+  assert.equal(need('ridge-snake'), null, 'no source ties it to water');
+  const at = waterShare(checks, routes, need);
+  assert.equal(at('creek')('pond-frog'), 0.8, 'the main walk, not the longest');
+  assert.equal(at('heath')('pond-frog'), WATER_FLOOR, 'no mapped water: unmapped soaks, never no frogs');
+  assert.equal(at('ridge')('sandy-frog'), 0.9);
+  assert.equal(at('ridge')('swamp-snake'), 0.3);
+  assert.equal(at('ridge')('ridge-snake'), 1);
+  assert.equal(at('old')('pond-frog'), 1, 'never measured: unknown, unchanged');
+  assert.equal(at('nowhere')('pond-frog'), 1);
 });
