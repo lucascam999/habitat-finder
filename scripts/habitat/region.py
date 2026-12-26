@@ -3,17 +3,17 @@
 Usage:
   python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km> [<lat> <lng> <radius_km> ...]
       Print the zoom 12 tiles that touch any of the circles, one "x_y" per line.
-  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> [--forests] [--reserves <file>] <x_y> [<x_y> ...]
+  python3 -I scripts/habitat/region.py build <zone-mapping.json> <out-dir> [--reserves <file>] <x_y> [<x_y> ...]
       Download, clip and write each tile. Nothing is kept on disk but the output,
       so this runs on a GitHub Actions runner for areas far bigger than its disk.
-      --forests also maps State Forests (public land; the live map leaves them out).
+      State Forests are always mapped now (--forests is still accepted and does nothing).
       --reserves <file> also maps the named reserves in that file (scripts/areas/reserves.py).
       For the private shortlist only: their outlines are not clipped against private lots.
 
 Same method as build.py (docs/map.md), per tile:
 1. Public land = NPWS estate + land zoned RE1, C1 or C2, minus residential and
    private zones and street-addressed lots under 4000 m2, each grown by 15 m;
-   plus NPWS estate and council-managed Crown reserves for recreation or nature,
+   plus NPWS estate, State Forests and council-managed Crown reserves for recreation or nature,
    whatever their zoning, minus homes, business land and street-addressed lots
    (grown 15 m).
 2. Vegetation: the Sydney Metro map where it exists; the statewide SVTM map fills
@@ -178,14 +178,17 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     npws = [m(f) for f in query(NPWS, fetch_box, '1=1', 'OBJECTID')]
     code = lambda f: str(f['properties'].get('SYM_CODE') or '')
     public = [m(f) for f in zoning if code(f) in PUBLIC_ZONES] + npws
-    forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')] if with_forests else []
+    # State Forests are public land too (Lucas, 26 Dec 2026: his top spot sat in
+    # Olney State Forest on a blank map). Pine plantations stay blank on their
+    # own: only native vegetation (SVTM extant PCTs) gets a colour.
+    forests = [m(f) for f in query(FORESTS, fetch_box, '1=1', 'rid', order='rid')]
     extra = [polys(shapely.transform(g, to_m)) for g in reserves if g.intersects(box(*fetch_box))]
     crown = [m(f) for f in query(CROWN, fetch_box, "status='CURRENT'", 'OBJECTID,purpose,additional_purpose')
              if CROWN_KEEP.search(f['properties'].get('purpose') or '')
              and not CROWN_SKIP.search(f"{f['properties'].get('purpose') or ''} {f['properties'].get('additional_purpose') or ''}")]
     # NPWS estate is public whatever the council zoning: parks reserved after the
     # plan was made are still zoned rural (all of Gardens of Stone SCA is RU3).
-    crown += npws
+    crown += npws + forests
     if not public and not forests and not extra and not crown:
         return empty_tile(key, out)
     private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
@@ -208,13 +211,6 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         if cut:
             reserve = reserve.difference(union(cut).buffer(BUFFER_M, quad_segs=4))
         pub = shapely.union(pub, polys(reserve))
-    if forests:
-        # State Forests are often zoned rural, so rural zoning alone does not make them private.
-        private = [m(f) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES and not code(f).startswith('RU')]
-        forest = union(forests).intersection(tile)
-        if private:
-            forest = forest.difference(union(private).buffer(BUFFER_M, quad_segs=4))
-        pub = shapely.union(pub, polys(forest))
     if extra:
         pub = shapely.union(pub, polys(union(extra).intersection(tile)))
     pub = polys(pub)
