@@ -129,7 +129,9 @@ export function mountMap(el, options = {}) {
   const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.5 });
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
-  map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
+  const v = options.view; // where the map was before a refresh
+  if (Number.isFinite(v?.lat) && Number.isFinite(v?.lng) && Number.isFinite(v?.zoom)) map.setView([v.lat, v.lng], v.zoom);
+  else map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
   map.attributionControl.setPrefix(false);
 
   let base = null;
