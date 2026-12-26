@@ -9,6 +9,14 @@
   },
   "parking": {
     "name": "Touga Road, south end",
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -35.07878,
     "lng": 150.14954,
     "note": "Start of the road through the park. Pull right off the road.",
@@ -67,7 +75,7 @@
     "level": "easy",
     "distanceKm": 28.1,
     "ascentM": 430,
-    "surface": "Dirt road, 4WD when wet"
+    "surface": "Dirt road"
   },
   "howTo": [
     "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",

@@ -9,6 +9,15 @@
   },
   "parking": {
     "name": "Grassy Gully Road, north end",
+    "roadIn": {
+      "level": "unsealed",
+      "dirtKm": 9,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -34.85249,
     "lng": 150.40523,
     "note": "Start of the forest section. Pull right off the road.",
@@ -133,7 +142,7 @@
     "level": "easy",
     "distanceKm": 8.4,
     "ascentM": 76,
-    "surface": "Dirt road, 4WD when wet"
+    "surface": "Dirt road"
   },
   "howTo": [
     "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",

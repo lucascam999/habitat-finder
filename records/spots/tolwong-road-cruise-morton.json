@@ -9,6 +9,15 @@
   },
   "parking": {
     "name": "Tolwong Road, south end",
+    "roadIn": {
+      "level": "unsealed",
+      "dirtKm": 25,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -34.9034,
     "lng": 150.15935,
     "note": "Start of this section. Pull right off the road.",
@@ -88,7 +97,7 @@
     "level": "easy",
     "distanceKm": 12.5,
     "ascentM": 88,
-    "surface": "Dirt road, 4WD when wet"
+    "surface": "Dirt road"
   },
   "howTo": [
     "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",

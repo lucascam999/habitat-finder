@@ -9,6 +9,15 @@
   },
   "parking": {
     "name": "Elephant Road, north end",
+    "roadIn": {
+      "level": "unsealed",
+      "dirtKm": 3,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -35.33121,
     "lng": 150.36166,
     "note": "Start of the forest section. Pull right off the road.",

@@ -624,6 +624,9 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 /* Walks with closing hours: smaller yellow note, never the red warning. */
 .gate-warn.note { background: var(--warn-tint); border-color: var(--warn); padding: 6px 10px; font-size: 0.78rem; }
 .gate-warn.note .gate-title { color: var(--warn); font-size: 0.84rem; }
+.gate-warn.note a { color: inherit; }
+.gate-warn.note.plain { background: none; border-color: var(--line); }
+.gate-warn.note.plain .gate-title { color: var(--text); }
 
 /* Behind the phone's clock and battery icons, which stay white on an installed
    iPhone app. Zero height in a normal browser tab. */

@@ -9,6 +9,16 @@
   },
   "parking": {
     "name": "Powerline clearing on Watagan Forest Road",
+    "roadIn": {
+      "level": "4wd-only",
+      "wet": "can-close",
+      "dirtKm": 10,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilliby-state-conservation-area/visitor-info",
+        "title": "NPWS: Jilliby State Conservation Area visitor info",
+        "checked": "2026-12-26"
+      }
+    },
     "lat": -33.2035,
     "lng": 151.32235,
     "note": "Bare ground where the powerlines cross the road. Pull right off and leave the service track clear.",
@@ -201,17 +211,16 @@
     "level": "easy",
     "distanceKm": 13.0,
     "ascentM": 422,
-    "surface": "Unsealed forest road, 4WD only (NPWS)"
+    "surface": "Unsealed forest road"
   },
   "howTo": [
-    "Four-wheel drive only. Drive the road in daylight first, then cruise it at a crawl after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Drive the road in daylight first, then cruise it at a crawl after dark. Fitted driving lamps only, no hand-held spotlight while moving.",
     "Pull right off the road to search on foot with a headlamp.",
     "Listen for frogs where gullies cross under the road.",
     "If the gate part way along is shut, turn back there. Otherwise turn at the Goldsmiths Point Road junction.",
     "Few people search here at night, so low record counts mean few observers, not few animals."
   ],
   "hazards": [
-    "NPWS: four-wheel drive only, and roads may shut when wet",
     "Logging trucks and trail bikes use the forest by day",
     "Trees can drop limbs in strong wind",
     "Ticks and leeches",
