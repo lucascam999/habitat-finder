@@ -1,6 +1,6 @@
-// The "Why this spot" card at the top of a spot page (Lucas, 26 Dec 2026):
-// what helps and what holds it back today, then a few notable species.
-// The wording and numbers come from src/scoring/why.js.
+// The plain reasons behind a score and the species photos on a spot page and
+// an opened spot on Today (Lucas, 26 Dec 2026). The wording and numbers come
+// from src/scoring/why.js; src/spot-scores.js puts them on the spot page.
 import { targetMark } from './marks.js';
 import { photoUrl } from './species-photos.js';
 
@@ -28,27 +28,18 @@ export function whyList(why) {
 }
 
 /**
- * @param {object|null} why  whySpot() result.
- * @param {{photosOf?: (id: string) => object[], onOpenSpecies?: (id: string) => void}} o
- *   A tap on a species opens its Intel page, which also credits the photo.
+ * A row of species with photos. A tap on one opens its Intel page, which also
+ * credits the photo.
+ * @param {{id: string, name: string, pct: number, threatened: boolean, go?: object|null}[]} species
  */
-export function whyCard(why, { photosOf = () => [], onOpenSpecies } = {}) {
-  if (!why?.reasons.length) return null;
-  const reasons = whyList(why);
-  const species = why.notable.map((s) => {
+export function speciesPics(species, { photosOf = () => [], onOpenSpecies } = {}) {
+  return el('div', { class: 'why-row' }, ...species.map((s) => {
     const b = el('button', { type: 'button', class: 'why-sp', 'data-notable': s.id },
       picture(s.name, photosOf(s.id)[0]),
       el('span', { class: 'why-name' }, targetMark(s.id), s.name),
-      el('b', {}, `${s.pct}%`),
+      el('b', s.go ? { class: `go-${s.go.level}`, title: `${s.go.word}: ${s.go.why}` } : {}, `${s.pct}%`),
       s.threatened ? el('small', {}, 'threatened, area level only') : null);
     b.addEventListener('click', () => onOpenSpecies?.(s.id));
     return b;
-  });
-  return el('section', { class: 'card why', 'data-why': why.part, 'aria-label': why.title },
-    el('h3', {}, why.title),
-    reasons,
-    species.length ? el('div', { class: 'why-notable' },
-      el('div', { class: 'why-sub' }, why.notableTitle, el('small', {}, 'Estimated chance in 2 hours')),
-      el('div', { class: 'why-row' }, ...species)) : null,
-    why.notableNote ? el('p', { class: 'meta' }, why.notableNote) : null);
+  }));
 }

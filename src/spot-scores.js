@@ -1,0 +1,140 @@
+// The scores on a spot page (Lucas, 27 Dec 2026, picked the grid): frogs,
+// lizards and snakes down the side, day beside night, and under it whatever is
+// behind the box he taps: why, the most likely species, and the weather beside
+// the ideal for them. It took in the old Why this spot card and Most likely list.
+import { FILTER_KINDS, kindChance, kindOf } from './animals.js';
+import { DAY_GROUP, PART_GROUPS } from './scoring/day.js';
+import { goFor, siteGo } from './scoring/go.js';
+import { idealFor } from './scoring/ideal.js';
+import { bestTen } from './scoring/site.js';
+import { pct } from './scoring/view.js';
+import { spanText } from './scoring/clock-text.js';
+import { whyList, speciesPics } from './why-card.js';
+
+const PARTS = ['day', 'night'];
+const WORD = { day: 'by day', night: 'after dark' };
+const WEATHER = new Set(['tempWindow', 'dayMax', 'rain72', 'rain24', 'rainDuring', 'rhWindow', 'windMax', 'cloudWindow', 'cloudDay', 'meanMin10', 'moonlight']);
+const FIRST = 3;
+
+/**
+ * Every box of the grid. A box is null when the spot has no such animals then.
+ * @param {object} score  The row's score, already limited to day on a road that shuts at dark.
+ * @param {{day: object|null, night: object|null}} sites  Site score of each outing.
+ * @param {(id: string) => string} taxonOf
+ * @returns {{ part: string, kind: string, text: string, best: string, go: object }[][]}  rows of [day, night]
+ */
+export function scoreBoxes(score, sites, taxonOf) {
+  const all = PARTS.map((part) => {
+    const has = sites[part] && PART_GROUPS[part].some((g) => score.groups[g]?.species.length);
+    return has ? { part, kind: 'all', text: sites[part].ten.toFixed(1), best: `${bestTen(sites[part]).toFixed(1)}/10`, go: siteGo(sites[part]) } : null;
+  });
+  const kinds = FILTER_KINDS.map((kind) => PARTS.map((part) => {
+    const on = sites[part] ? kindChance(score, kind, [part], taxonOf) : null;
+    return on && { part, kind: kind.id, text: `${pct(on.chance)}%`, best: `${pct(on.best)}%`, go: goFor(on.chance, { ...on.who, spotBest: on.best }, score.night) };
+  }));
+  return [all, ...kinds];
+}
+
+/** The box to open on: what the filter is after, else the outing the spot is best for. */
+export function firstBox(rows, { part, kind = 'all' }) {
+  const boxes = rows.flat().filter(Boolean);
+  const find = (p, k) => boxes.find((b) => b.part === p && b.kind === k);
+  return find(part, kind) ?? boxes.find((b) => b.kind === kind) ?? find(part, 'all') ?? boxes[0] ?? null;
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+
+const nameOf = (box) => (box.kind === 'all' ? 'All animals' : kindOf(box.kind).label);
+const hoursOf = (score, part) => {
+  const w = PART_GROUPS[part].map((g) => score.groups[g]?.window).find(Boolean);
+  return w ? spanText({ from: w.startMin, to: w.endMin }) : null;
+};
+
+function weatherTable(ideal, part) {
+  return el('table', { class: 'ss-ideal' },
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Weather'), el('th', { scope: 'col' }, part === 'day' ? 'Today' : 'Tonight'), el('th', { scope: 'col' }, 'Ideal'))),
+    el('tbody', {}, ...ideal.rows.map((r) => el('tr', { 'data-ideal': r.input },
+      el('th', { scope: 'row' }, r.label),
+      el('td', {}, el('b', { class: r.ok ? 'ok' : 'off' }, r.now)),
+      el('td', {}, r.ideal)))));
+}
+
+/** All animals after dark: each kind has its own ideal, so one line each. */
+function weatherByKind(rows) {
+  return el('table', { class: 'ss-ideal' },
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Weather'), el('th', { scope: 'col' }, 'How close to ideal'))),
+    el('tbody', {}, ...rows.map(({ kind, fit }) => el('tr', { 'data-ideal': kind.id }, el('th', { scope: 'row' }, kind.label), el('td', {}, el('b', {}, `${pct(fit)}%`))))));
+}
+
+/**
+ * @param {object} o
+ * @param {object} o.score
+ * @param {{day: object|null, night: object|null}} o.sites
+ * @param {(id: string) => string} o.taxonOf
+ * @param {{part: string, kind: string}} o.start   Box to open on.
+ * @param {(box: {part: string, kind: string}) => void} [o.onPick]
+ * @param {(box: object) => object|null} o.whyOf   whySpot() for a box.
+ * @param {(part: string) => object[]} o.speciesOf  spotView().allSpecies for an outing.
+ * @param {(items: object[], first: number) => Node} o.chanceList  speciesChanceList for this spot's night.
+ */
+export function spotScores({ score, sites, taxonOf, start, onPick, whyOf, speciesOf, chanceList, photosOf, onOpenSpecies }) {
+  const rows = scoreBoxes(score, sites, taxonOf);
+  const box = firstBox(rows, start);
+  if (!box) return null;
+  const under = el('div', { class: 'ss-under', 'aria-live': 'polite' });
+  const buttons = new Map();
+
+  function show(b) {
+    for (const [x, node] of buttons) node.setAttribute('aria-pressed', String(x === b));
+    const kind = kindOf(b.kind);
+    const test = (id) => !kind || taxonOf(id) === kind.taxon;
+    const why = whyOf(b);
+    const vetoed = Boolean(why?.reasons.some((r) => r.id === 'veto'));
+    const mine = speciesOf(b.part).filter((s) => (s.group === DAY_GROUP) === (b.part === 'day') && test(s.id));
+    // Over a safety limit every chance is 0, so show a safe outing's instead.
+    const items = vetoed ? mine.map((s) => ({ ...s, chance: s.best, pct: pct(s.best) })).sort((x, y) => y.chance - x.chance) : mine;
+    const chance = items.filter((s) => s.chance > 0);
+    const ideal = idealFor(score, b.part, test);
+    const byKind = !kind && b.part === 'night' ? FILTER_KINDS.map((k) => ({ kind: k, fit: idealFor(score, 'night', (id) => taxonOf(id) === k.taxon)?.fit })).filter((x) => x.fit !== undefined) : null;
+    const table = byKind ? weatherByKind(byKind) : ideal?.rows.length ? weatherTable(ideal, b.part) : null;
+    // The table says the weather, so the reasons need not.
+    const reasons = (why?.reasons ?? []).filter((r) => byKind || !table || !WEATHER.has(r.id));
+    const safe = vetoed ? ` on a safe ${b.part}` : '';
+    const byId = new Map(mine.map((s) => [s.id, s]));
+    // Coloured as in every list, unless they show a safe outing instead of this one.
+    const pics = (kind ? chance.slice(0, FIRST) : why?.notable ?? []).map(({ id, name, pct: p, threatened }) => ({ id, name, pct: p, threatened, go: vetoed || !byId.has(id) ? null : goFor(byId.get(id).chance, { speciesId: id, spotBest: byId.get(id).best }, score.night) }));
+    const list = kind ? (chance.length > FIRST ? chanceList(chance, 0) : null) : chance.length ? chanceList(chance, FIRST) : null;
+    const estimate = el('small', {}, 'Estimated chance in 2 hours, never a guarantee');
+    under.dataset.under = `${b.part}-${b.kind}`;
+    under.replaceChildren(...[
+      el('h3', {}, `${nameOf(b)} ${WORD[b.part]}`),
+      el('p', { class: 'meta ss-best', title: 'In perfect weather, at the best time of year' }, `Best ${b.part} ${b.best}`), // Lucas, 27 Dec
+      reasons.length ? whyList({ reasons }) : null,
+      pics.length ? el('div', { class: 'why-notable' }, el('div', { class: 'why-sub' }, kind ? `Most likely${safe}` : why.notableTitle, kind ? estimate : null), speciesPics(pics, { photosOf, onOpenSpecies })) : null,
+      !kind && why?.notableNote ? el('p', { class: 'meta' }, why.notableNote) : null,
+      list && !kind ? el('div', { class: 'why-notable' }, el('div', { class: 'why-sub' }, `Most likely${safe}`, estimate), list) : list,
+      table ? el('div', { class: 'why-notable' }, table) : null
+    ].filter(Boolean));
+  }
+
+  const cell = (b, row, i) => {
+    if (!b) return el('span', { class: 'ss-none', role: 'img', 'aria-label': `No ${row.toLowerCase()} ${WORD[PARTS[i]]}` }, '\u2013');
+    const node = el('button', { type: 'button', class: `ss-box go-${b.go.level}`, 'data-box': `${b.part}-${b.kind}`, title: `${b.go.word}: ${b.go.why}`, 'aria-label': `${row} ${WORD[b.part]}: ${b.text}${b.kind === 'all' ? ' out of 10' : ''}, ${b.go.word}` },
+      el('b', {}, b.text, b.kind === 'all' ? el('small', {}, '/10') : null));
+    node.addEventListener('click', () => { onPick?.({ part: b.part, kind: b.kind }); show(b); });
+    buttons.set(b, node);
+    return node;
+  };
+  const labels = ['All animals', ...FILTER_KINDS.map((k) => k.label)];
+  const grid = el('div', { class: 'ss-grid', role: 'group', 'aria-label': 'Scores by day and by night' },
+    el('span'),
+    ...PARTS.map((p) => el('span', { class: 'ss-head' }, p === 'day' ? 'Day' : 'Night', rows[0][PARTS.indexOf(p)] ? el('small', {}, hoursOf(score, p)) : null)),
+    ...rows.flatMap((r, i) => [el('span', { class: 'ss-row' }, labels[i]), ...r.map((b, j) => cell(b, labels[i], j))]));
+  show(box);
+  return el('section', { class: 'card ss', 'data-spot-scores': '', 'aria-label': 'Scores' }, grid, under);
+}

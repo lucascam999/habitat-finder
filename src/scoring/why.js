@@ -207,7 +207,7 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   const kinds = picks.filter((p) => p.group === lead && p.s.likelihood !== 'occasional').length;
   const holds = kind === 'species'
     ? { likely: `likely home for ${whom}`, possible: `possible home for ${whom}`, occasional: `an occasional home for ${whom}` }[picks[0].s.likelihood]
-    : kinds > 1 ? `good for ${kinds} kinds of ${{ frogs: 'frog', snakes: 'snake', geckos: 'gecko', [DAY_GROUP]: kind === 'group' ? 'snake' : 'day reptile' }[lead]}` : null;
+    : kinds > 1 ? `good for ${kinds} kinds of ${{ frogs: 'frog', snakes: 'snake', geckos: 'gecko', [DAY_GROUP]: kind === 'group' ? kindOf(filter.group).taxon : 'day reptile' }[lead]}` : null;
   const spotPct = go.placePct ?? null;
   const tens = spotPct === null ? null : Math.floor(spotPct / 10 + 1e-9);
   if (spotPct !== null) {

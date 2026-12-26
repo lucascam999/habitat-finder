@@ -81,7 +81,7 @@ test('a species name on Today, Plan or a spot opens its profile, and back return
   const id = await spot.getAttribute('data-spot');
   const title = await spot.locator('h2').first().textContent();
   await spot.getByRole('button', { name: 'Open all sections' }).click();
-  await thereAndBack(page, spot.locator('.sd-likely .sp-link').first(), 'spot', title);
+  await thereAndBack(page, spot.locator('.ss-under .sp-link:visible').first(), 'spot', title);
   await expect(spot).toHaveAttribute('data-spot', id);
   await spot.locator('[data-found="zones"] > summary').click();
   const zone = spot.locator('[data-found="zones"] .sd-zone').first();
