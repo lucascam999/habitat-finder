@@ -86,7 +86,7 @@ night snakes, geckos and rock lizards, and day reptiles, lists in `suits` the
 ones it fits well, and goes up the rank by up to 2.5 for its best fit and a little
 for its second. So creek and gully walks rise, and so do rock and ridge walks: no
 one kind of walk takes over. Where the ground model was read coarse (10 or 20 m)
-the place says so in `check`. The weights are judgement calls, in `terrain.py`.
+the place says so in `check`. It also measures real bush within 30 and 100 m either side (`scripts/spot-habitat/cover.py`), and a place that fails the bush rule (`scripts/feasibility/bush-rule.json`, the same one every live walk must pass) drops 4 rank points and says why in `check`. The weights are judgement calls, in `terrain.py`.
 `terrain.py compare` does the same for the legs one spot could take, to pick the
 route that follows the creek, gully, rock or ridge best. Needs pysheds and
 HABITAT_DIR (see `scripts/spot-habitat/water.py`).
