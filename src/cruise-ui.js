@@ -13,7 +13,7 @@ function el(tag, attrs = {}, ...children) {
 
 export const RULES = 'Drive slowly with fitted driving lamps. A hand-held spotlight only once parked legally; never stop on the road. Search on foot with a headlamp from the car parks.';
 
-const roadNames = (loop) => loop.run.map((r) => r.spot.name.replace(/\s*\(.*\)$/, '').replace(/ night cruise$/i, '')).join(', then ');
+const roadNames = (loop) => loop.run.map((r) => r.spot.name.replace(/\s*\(.*\)$/, '').replace(/ (night )?cruise$/i, '')).join(', then ');
 
 /** Tonight card. Returns null when no cruise road is open and worth it tonight. */
 export function cruiseCard(origin, roads, onShow) {

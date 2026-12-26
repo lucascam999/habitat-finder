@@ -2,6 +2,7 @@
 // only the top 10 or 20 for his situation. Pure functions, tested in Node.
 import { kmBetween } from './data.js';
 import { DAY_GROUP } from './scoring/day.js';
+import { kindOf } from './animals.js';
 
 /** Used only until someone sets a home or picks a place. */
 export const START = { lat: -33.8688, lng: 151.2093, name: 'Sydney' };
@@ -16,7 +17,7 @@ export const DEFAULT_FILTER = Object.freeze({
   late: false, // with night: only spots where no gate can shut the car in or out
   effort: 'any', // any (labelled All) | easy | hard
   top: 10, // 10 | 20
-  group: 'all', // all | snakes | frogs
+  group: 'all', // all | frogs | lizards | snakes (animals.js)
   speciesId: null, // rank by one target species
   newOnly: false, // hide spots he has already walked
   unseen: false, // score only species not yet seen (life list)
@@ -25,7 +26,6 @@ export const DEFAULT_FILTER = Object.freeze({
   origin: START
 });
 
-const GROUP_TAXON = { snakes: 'snake', frogs: 'frog' };
 // speciesId -> taxon (frog, snake, lizard, turtle), from species.json.
 let taxa = new Map();
 
@@ -38,15 +38,15 @@ export function isWalked(spot) {
   return walked.has(spot.id);
 }
 
-/** Give the filter the species list, so Snakes or Frogs works by day too. */
+/** Give the filter the species list, so Lizards or Snakes works by day too. */
 export function useSpecies(species = []) {
   taxa = new Map(species.map((s) => [s.id, s.taxon]));
 }
 
-/** Does this target fit the time toggle and the Snakes / Frogs / All toggle? */
+/** Does this target fit the time toggle and the Animals toggle? */
 export function targetFits(t, time, group = 'all') {
   const timeOk = time === 'all' || (time === 'day') === (t.group === DAY_GROUP);
-  return timeOk && (!GROUP_TAXON[group] || taxa.get(t.speciesId) === GROUP_TAXON[group]);
+  return timeOk && (group === 'all' || taxa.get(t.speciesId) === kindOf(group)?.taxon);
 }
 // Judgement call until the scoring engine (roadmap step 2) supplies Today scores:
 // rank on habitat potential only, counting each target by its likelihood.

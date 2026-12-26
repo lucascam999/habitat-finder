@@ -69,6 +69,7 @@
       "required": [
         "id",
         "name",
+        "suburb",
         "subareaId",
         "location",
         "parking",
@@ -95,6 +96,16 @@
         },
         "subareaId": {
           "$ref": "#/$defs/id"
+        },
+        "suburb": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Suburb or locality of the parking spot, from the NSW suburb boundaries. Shown small beside the distance in lists."
+        },
+        "formerNames": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Older, longer names, kept so search still finds them."
         },
         "location": {
           "type": "object",

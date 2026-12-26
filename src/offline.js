@@ -9,6 +9,7 @@
 // (OSMF tile usage policy), so they never are.
 
 import { kmBetween } from './data.js';
+import { optionBounds } from './route-lines.js';
 
 export const SAVED = 'hf-offline-v1';
 // Each save fills its own cache, named SAVED plus a time. DONE is put in last,
@@ -40,7 +41,7 @@ export function tileXY(lat, lng, z) {
 export function spotBox(spot, route) {
   const pts = [[spot.location.lat, spot.location.lng]];
   if (spot.parking?.lat != null) pts.push([spot.parking.lat, spot.parking.lng]);
-  for (const o of route?.options || []) for (const p of o.path || []) pts.push(p);
+  for (const o of route?.options || []) pts.push(...(optionBounds(o) || []));
   const lats = pts.map((p) => p[0]);
   const lngs = pts.map((p) => p[1]);
   const dLat = PAD_KM / 111;
@@ -117,6 +118,14 @@ async function finishedCopy() {
   return names.includes(SAVED) ? SAVED : null;
 }
 
+/** A file from the finished copy as JSON, or null. */
+export async function savedJson(path) {
+  if (typeof caches === 'undefined') return null;
+  const name = await finishedCopy();
+  const hit = name && await (await caches.open(name)).match(new URL(path, location.href).href);
+  return hit ? hit.json() : null;
+}
+
 /** Delete every copy, finished or not, except the ones named. */
 async function clearCopies(keep = []) {
   for (const k of await copies()) if (!keep.includes(k)) await caches.delete(k);
@@ -161,7 +170,8 @@ export function register() {
  * Save the app and tonight's spots. Fresh copy each time: the old saved set is
  * dropped only after the new one is complete, so a failed or cancelled save
  * leaves the earlier copy working. Rejects with an AbortError if o.signal aborts.
- * @param {{ spots: object[], routesById: Map, zoneKeys: string[], habitatDir: string, signal?: AbortSignal, onProgress?: (done, total) => void }} o
+ * `files` are app files the page may not have loaded, but the copy is no good without.
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], habitatDir: string, files?: string[], signal?: AbortSignal, onProgress?: (done, total) => void }} o
  */
 export async function saveOffline(o) {
   const plan = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
@@ -171,8 +181,11 @@ export async function saveOffline(o) {
   const app = new Set([here.href, new URL('index.html', here).href]);
   for (const e of performance.getEntriesByType('resource')) {
     const u = new URL(e.name);
-    if (u.origin === location.origin && !/\/sw\.js$/.test(u.pathname)) app.add(u.href);
+    // Single route files are left out: `files` brings every route in one.
+    if (u.origin === location.origin && !/\/sw\.js$|\/records\/routes\//.test(u.pathname)) app.add(u.href);
   }
+  const needed = (o.files || []).map((f) => new URL(f, here).href);
+  for (const u of needed) app.add(u);
   for (const k of plan.zones) app.add(new URL(`${o.habitatDir}/zones/${k}.json`, here).href);
   const urls = [...app, ...plan.topo];
   const { signal } = o;
@@ -184,6 +197,8 @@ export async function saveOffline(o) {
   const cache = await caches.open(name);
   let done = 0;
   let failed = 0;
+  let short = false; // a needed file is missing
+  const missed = (url) => { failed++; if (needed.includes(url)) short = true; };
   let next = 0;
   const worker = async () => {
     while (next < urls.length && !signal?.aborted) {
@@ -195,9 +210,9 @@ export async function saveOffline(o) {
         if (kept) { await cache.put(url, kept); done++; o.onProgress?.(done, urls.length); continue; }
         const res = await fetch(url, cross ? { mode: 'cors', signal } : { cache: 'no-cache', signal });
         if (res.ok) await cache.put(url, res);
-        else failed++;
+        else missed(url);
       } catch {
-        failed++;
+        missed(url);
       }
       done++;
       if (!signal?.aborted) o.onProgress?.(done, urls.length);
@@ -209,7 +224,7 @@ export async function saveOffline(o) {
     signal.throwIfAborted();
   }
   // Too much missing (lost signal half way): keep the previous save.
-  if (failed > urls.length * 0.2) {
+  if (short || failed > urls.length * 0.2) {
     await caches.delete(name);
     throw new Error(`${failed} of ${urls.length} files failed`);
   }

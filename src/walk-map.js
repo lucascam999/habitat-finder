@@ -10,6 +10,7 @@ import { covered, coveredKm, findPoints, gapCount, pathMetres, stopsReached, tra
 import { metresBetween, readStore, writeStore } from './log-core.js';
 import { BASEMAPS } from './map.js';
 import { backupOn } from './backup.js';
+import { optionBounds } from './route-lines.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -93,9 +94,9 @@ export function miniMap(box, log, { route = null, speciesById, centre }) {
 }
 
 /**
- * @param {object} o { getMap() -> mapCtl or null, routeFor(spotId), speciesById, onEnter(), onLeave() }
+ * @param {object} o { getMap() -> mapCtl or null, routeFor(spotId), loadLines(spotId) -> Promise<boolean>, speciesById, onEnter(), onLeave() }
  */
-export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {}, onLeave = () => {} }) {
+export function createWalkMap({ getMap, routeFor, loadLines = async () => true, speciesById, onEnter = () => {}, onLeave = () => {} }) {
   let close = null;
   let live = null;
   const trailsNear = createTrails();
@@ -108,7 +109,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     onEnter();
     document.body.dataset.walk = kind;
     const { map } = ctl;
-    const route = spot ? routeFor(spot.id) : null;
+    let route = spot ? routeFor(spot.id) : null;
     let option = defaultOption(route);
     const show = (fit) => { if (spot) ctl.showSite(spot, route, option?.id, ROUTE_COLOURS, (id) => pick(id), fit); };
     let onPick = () => {};
@@ -155,7 +156,17 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
       if (spot) ctl.clearSite();
       onLeave();
     };
-    return { map, layer, renderer, head, panel, title, route, get option() { return option; }, set onPick(f) { onPick = f; }, centreOn, fit, isOpen: () => !shut, onClose: (f) => undo.push(f) };
+    // Reopened from a link or a refresh, the spot's line can come a moment later.
+    if (spot) loadLines(spot.id).then((ok) => {
+      const whole = routeFor(spot.id);
+      if (!ok || shut || whole === route) return;
+      route = whole;
+      option = route.options.find((x) => x.id === option?.id) || defaultOption(route);
+      show(false);
+      onPick();
+      live?.update();
+    });
+    return { map, layer, renderer, head, panel, title, get route() { return route; }, get option() { return option; }, set onPick(f) { onPick = f; }, centreOn, fit, isOpen: () => !shut, onClose: (f) => undo.push(f) };
   }
 
   // ---- Live walk ----
@@ -174,7 +185,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     const onDrag = () => { follow = false; paint(); };
     map.on('dragstart', onDrag);
     f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); });
-    const stops = () => (f.option?.stops || []).filter((s) => s.kind !== 'note');
+    const stops = () => (f.option?.path ? f.option.stops || [] : []).filter((s) => s.kind !== 'note');
 
     function paint() {
       const walk = w.walk();
@@ -213,7 +224,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
       panel.replaceChildren(
         el('div', { class: 'wk-side' },
           fix && !follow ? button('Follow me', { class: 'chip' }, () => { follow = true; paint(); }) : null,
-          button('Whole route', { class: 'chip' }, () => { const b = f.option ? L.latLngBounds(f.option.path) : L.latLngBounds([]); for (const p of walk.track || []) b.extend([p[0], p[1]]); if (b.isValid()) { follow = false; f.fit(b); paint(); } })),
+          button('Whole route', { class: 'chip' }, () => { const b = L.latLngBounds(optionBounds(f.option) || []); for (const p of walk.track || []) b.extend([p[0], p[1]]); if (b.isValid()) { follow = false; f.fit(b); paint(); } })),
         el('div', { class: 'wk-stats' }, stat(String(km.walk), 'km walked'), km.drive ? stat(String(km.drive), 'km driven') : null, stat(String(n), 'species'),
           stops().length ? stat(near ? far : todo.length ? '?' : 'All', near ? `to stop ${near.s.n}` : todo.length ? 'to next stop' : 'stops done') : null),
         button('Log a find', { class: 'btn pri', 'data-wk-find': '' }, () => go('finds')),
@@ -259,7 +270,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     let snap = !drawn.length || drawn.some((r) => r.rough);
     let snapNote = null;
     let trails = null; // the walking trails around here, shown while drawing
-    const isMapped = (run) => (f.route?.options || []).some((o) => o.path.length === run.path.length && o.path.every((p, i) => p[0] === run.path[i][0] && p[1] === run.path[i][1]));
+    const isMapped = (run) => (f.route?.options || []).some((o) => o.path?.length === run.path.length && o.path.every((p, i) => p[0] === run.path[i][0] && p[1] === run.path[i][1]));
     async function snapRuns(runs, reachM = 60) {
       const todo = runs.filter((r) => !r.rough && !isMapped(r));
       if (!todo.length) return;
@@ -400,7 +411,7 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
         }));
         rows.push(d.log.found.length ? chips : el('p', { class: 'meta' }, 'No animals on this walk yet. Add them with Edit, then come back to place them.'));
         requestAnimationFrame(() => { chips.scrollLeft = scroll; });
-      } else if (o) {
+      } else if (o?.path) {
         rows.push(button(`Fill in the mapped route: ${PICK_LABEL[o.pick]}, ${o.label}`, { class: 'btn', 'data-wk-fill': '' }, () => {
           const run = { mode, path: o.path.map((p) => [p[0], p[1]]) };
           drawn.push(run);
@@ -424,9 +435,9 @@ export function createWalkMap({ getMap, routeFor, speciesById, onEnter = () => {
     paint();
     const seen = drawWalk(L.layerGroup(), { ...d.log }, { renderer, speciesById });
     if (seen) f.fit(seen);
-    else if (f.option) f.fit(L.latLngBounds(f.option.path));
+    else if (f.option) f.fit(L.latLngBounds(optionBounds(f.option)));
     // Trails within about a kilometre of the walk or the spot, to draw along.
-    const b = seen || (f.option ? L.latLngBounds(f.option.path) : map.getBounds());
+    const b = seen || (f.option ? L.latLngBounds(optionBounds(f.option)) : map.getBounds());
     trailsNear([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], 0.01).then((lines) => {
       if (!lines || !f.isOpen()) return;
       map.attributionControl.addAttribution(TRAIL_CREDIT);

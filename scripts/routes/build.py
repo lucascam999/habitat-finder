@@ -307,8 +307,9 @@ STOP_TEXT = {
                   'The track runs beside the creek here. Walk slowly, stop at pools and soaks to listen, and scan the leaf litter on the bank. Listen only at soaks; never dig or search them.'),
     'road-crossing': ('Road over a creek{name}', 'wetland-creek',
                       'Slow right down here. Frogs and snakes cross roads near water, most on warm nights after rain. Stop only in a signed car park, never on the road.'),
-    'rock': ('Rock walls and ledges', 'heath-rock',
-             'Steep sandstone beside the track (from the 2 m contours). Scan rock faces, crevices and overhang edges by headlamp for geckos and small snakes. Look only: never lift or flip rocks.'),
+    # Contours show steep ground, not what it is made of: never name the rock here.
+    'rock': ('Steep bank beside the track', 'heath-rock',
+             'Steep ground beside the track (from the contours). Where rock shows, scan the faces, crevices and overhang edges by headlamp for geckos and small snakes. Look only: never lift or flip rocks.'),
 }
 # Tidal water (mangrove or saltmarsh beside the stop): frogs call from fresh
 # soaks, not salt water, so these stops point to snakes on the banks instead.

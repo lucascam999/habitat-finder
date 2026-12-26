@@ -14,12 +14,19 @@ export function norm(s) {
   return t.replace(/\s+/g, ' ');
 }
 
+// Every spot is checked against every notice of its park, so each notice's text is tidied once.
+const tidied = new Map();
+function tidy(s) {
+  if (!tidied.has(s)) tidied.set(s, norm(s));
+  return tidied.get(s);
+}
+
 // Names that are too generic to match on their own.
 const GENERIC = new Set(['track', 'road', 'loop', 'walk', 'creek', 'fire trail', 'trail', 'the']);
 
 /** Names a closure notice might use for this spot: its route and its own name. */
 export function spotNames(spot, routeNames = []) {
-  const names = [spot.route?.name, spot.name?.split(/[,(]/)[0], ...routeNames]
+  const names = [spot.route?.name, spot.name?.split(/[,(]/)[0], ...(spot.formerNames || []).map((n) => n.split(/[,(]/)[0]), ...routeNames]
     .filter(Boolean)
     .map((n) => norm(n).trim())
     .filter((n) => n.length >= 6 && !GENERIC.has(n));
@@ -43,7 +50,7 @@ export function spotClosure(spot, access, alerts, routeNames = []) {
   // alert and the spot stays in. Alerts that name nothing of the spot are
   // left off it, to keep the spot page clean.
   const names = spotNames(spot, routeNames);
-  const named = (s) => names.some((n) => norm(s).includes(` ${n} `));
+  const named = (s) => names.some((n) => tidy(s).includes(` ${n} `));
   const areas = mine.filter((a) => a.kind === 'area-closed');
   const hit = areas.find((a) => named(a.title) && !/partial/i.test(a.title));
   const rest = (used) => mine.filter((a) => !used.includes(a));

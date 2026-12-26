@@ -98,7 +98,8 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     if (!nearby.has(spot.id)) {
       nearby.set(spot.id, new Set(at
         // A degree of latitude is over 110 km, so most spots are ruled out without the full distance.
-        .filter(({ spot: o }) => o.id !== spot.id && Math.abs(o.location.lat - spot.location.lat) * 110 <= NEAR_KM && kmBetween(o.location, spot.location) <= NEAR_KM)
+        .filter(({ spot: o }) => o.id !== spot.id && Math.abs(o.location.lat - spot.location.lat) * 110 <= NEAR_KM
+          && kmBetween(o.location, spot.location) <= NEAR_KM)
         .flatMap((x) => x.ids)));
     }
     return nearby.get(spot.id).has(id);
@@ -197,8 +198,14 @@ export function regionalPriors(spots, records, species, opts = {}) {
     const check = checks.get(spot.id);
     const lacks = (id) => !needsMet(needs.get(id), check);
     const thin = (h) => Boolean(everywhere && spot.location) && (own.n[h] ?? 0) < MIN_SURVEYED;
-    // The latitude gap alone rules most squares out (a degree is over 111 km), so the full sum runs on few.
-    const inRange = (id) => (ranges.get(id) ?? []).some(([lat, lng]) => Math.abs(lat + SQUARE / 2 - spot.location.lat) * 111 <= RANGE_KM && kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM);
+    const reach = new Map(); // species id -> in range here, asked for every habitat and species
+    const inRange = (id) => {
+      if (!reach.has(id)) {
+        reach.set(id, (ranges.get(id) ?? []).some(([lat, lng]) => Math.abs(lat + SQUARE / 2 - spot.location.lat) * 110 <= RANGE_KM
+          && kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM));
+      }
+      return reach.get(id);
+    };
     // The habitat on this ground when enough spots show it, else the habitat.
     const key = (p, h) => (g && p.n[`${h}|${g}`] ? `${h}|${g}` : h);
     // A species the wider pool never saw in this habitat (one found only out here) keeps its own label.

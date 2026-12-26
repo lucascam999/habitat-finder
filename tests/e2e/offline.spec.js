@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { fakeForecastBody } from './fake-forecast.js';
 
 // Offline mode: the service worker is on here (it is blocked in other specs).
 test.use({ serviceWorkers: 'allow' });
@@ -131,4 +132,46 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(btn).toHaveAttribute('data-state', 'offline');
   await context.setOffline(false);
+});
+
+test('offline: every route line is in the saved copy, for any spot and for a walk being recorded', async ({ page, context }) => {
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  const cors = { 'access-control-allow-origin': '*' };
+  // No account database here, so a walk can start without logging in.
+  await context.route(/src\/backup-config\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: "export const BACKUP = { projectId: '', apiKey: '' };" }));
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: cors }));
+  await context.route(/api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}', headers: cors }));
+  await context.route(/api\.open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()), headers: cors }));
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(async () => { await window.__hfOffline.saveNow(); return JSON.parse(localStorage.getItem('hf-offline'))?.spotIds.length ?? 0; }), { timeout: 60000 }).toBeGreaterThan(0);
+
+  const { far, count } = await page.evaluate(async () => {
+    const { spotIds } = JSON.parse(localStorage.getItem('hf-offline'));
+    const { routes } = await (await fetch('data/routes.json')).json();
+    const r = routes.find((x) => !spotIds.includes(x.id) && x.options[0]?.mode === 'walk');
+    return { far: r.id, count: r.options.length };
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  // A spot nobody opened or saved, further away than the maps on the phone.
+  await page.evaluate((id) => { location.hash = `#spot=${id}`; }, far);
+  await expect(page.locator('#map .hf-route')).toHaveCount(count);
+  await expect(page.locator('#tab-spot .profile polyline')).toHaveCount(1);
+  await expect(page.locator('#tab-spot [data-lines-failed]')).toHaveCount(0);
+
+  // Start a walk there, and lose the app in the middle of it.
+  await page.locator('#tab-spot [data-log-here]').click();
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await expect(page.locator('.wk-panel')).toBeVisible();
+  await expect(page.locator('#map .hf-route')).toHaveCount(count);
+  await page.reload();
+  await expect(page.locator('.wk-panel')).toBeVisible();
+  await expect(page.locator('#map .hf-route')).toHaveCount(count);
+  await context.setOffline(false);
+  expect(errors).toEqual([]);
 });

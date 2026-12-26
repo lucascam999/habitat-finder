@@ -200,7 +200,7 @@ export function renderMe(root, data, ctx = {}) {
       const bar = site ? el('div', { class: `me-bar go-${siteGo(site).level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
       const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 ${site.part === 'day' ? 'by day' : 'tonight'}` : ''}. Open spot.` },
         el('b', {}, spot.name),
-        el('span', { class: 'meta' }, `${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km away`));
+        el('span', { class: 'meta' }, `${spot.suburb ? `${spot.suburb} \u00b7 ` : ''}${method} \u00b7 ${spot.difficulty.level}, ${spot.difficulty.distanceKm} km \u00b7 ${km} km away`));
       open.addEventListener('click', () => ctx.openSpot?.(spot.id));
       return el('li', { class: 'card me-saved' }, el('div', { class: 'me-saved-top' }, open, unstar), scoreLine, bar);
     });

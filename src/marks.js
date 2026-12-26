@@ -37,3 +37,12 @@ export function targetMark(speciesId, targets = loadTargets()) {
   s.append(targetIcon());
   return s;
 }
+
+// The suburb, small and grey under a spot's name, with the distance when known
+// (Lucas, 26 Dec: keep the suburb in view, out of the bold name).
+export function placeKm(spot, km) {
+  const s = document.createElement('small');
+  s.className = 'q-km q-place';
+  s.textContent = [spot.suburb, km != null ? `${km} km` : null].filter(Boolean).join(', ');
+  return s;
+}

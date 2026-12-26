@@ -5,10 +5,10 @@
 import { goFor, siteGo } from './scoring/go.js';
 import { findChance } from './scoring/model.js';
 import { pct } from './scoring/view.js';
-import { DAY_GROUP, partVetoes } from './scoring/day.js';
+import { DAY_GROUP, partsOf, partVetoes } from './scoring/day.js';
 import { spanText } from './scoring/clock-text.js';
+import { kindOf } from './animals.js';
 
-const GROUPS = ['snakes', 'frogs', 'geckos', 'dusk'];
 /** Things to chase that are scored out of 10, not as a chance. */
 export const TIMES = ['all', 'day', 'night'];
 
@@ -17,18 +17,19 @@ const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
 /**
  * Value of one spot-night for what is being chased.
  * @param {object} row  { spot, date, score }
- * @param {string} metric  'all' | 'day' | 'night' | a group id | a species id
+ * @param {string} metric  'all' | 'day' | 'night' | a kind of animal (animals.js) | a species id
  * @param {(row, time) => object} siteFor  site score for the row and Day / Night / All
+ * @param {(row, metric) => object|null} kindFor  kindChance() for the row, on the outings it covers
  * @returns {{ value: number, label: string }}  value 0 to 1, label for display
  */
-export function metricValue(row, metric, siteFor) {
+export function metricValue(row, metric, siteFor, kindFor) {
   if (TIMES.includes(metric)) {
     const s = siteFor(row, metric);
     return { value: s.value, label: s.ten.toFixed(1), go: siteGo(s), part: s.part };
   }
-  if (GROUPS.includes(metric)) {
-    const p = row.score.groups[metric]?.today ?? 0;
-    return { value: p, label: `${pct(p)}%`, go: goFor(p, { group: metric, spotBest: row.score.groups[metric]?.bestDay ?? 0 }, row.score.night) };
+  if (kindOf(metric)) {
+    const k = kindFor(row, metric);
+    return k ? { value: k.chance, label: `${pct(k.chance)}%`, go: goFor(k.chance, { ...k.who, spotBest: k.best }, row.score.night), part: k.part } : { value: 0, label: '0%' };
   }
   const ps = Object.values(row.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === metric).map((s) => s.today);
   const p = anyOf(ps);
@@ -69,22 +70,23 @@ export function vetoText(v) {
 }
 
 /**
- * One entry per date: every spot ranked for that night, best first.
+ * One entry per date: every spot ranked for that night, best first. `time` is
+ * the Day / Night / All the metric is ranked on, for the safety limits named.
  * @returns {{ date: string, ranked: {row, value, label}[], best: object|null }[]}
  */
-export function planDays(rows, dates, metric, siteFor) {
+export function planDays(rows, dates, metric, siteFor, kindFor, time = 'all') {
   return dates.map((date) => {
     const night = rows.filter((r) => r.date === date);
     const ranked = night
-      .map((row) => ({ row, ...metricValue(row, metric, siteFor) }))
+      .map((row) => ({ row, ...metricValue(row, metric, siteFor, kindFor) }))
       .filter((x) => x.value > 0)
       .sort((a, b) => b.value - a.value);
     // A vetoed night scores 0. Keep what it would be if the forecast eases,
     // greyed, so a windy forecast days out does not hide a good night.
-    const vetoes = [...new Map(night.flatMap((r) => (metric === 'day' || metric === DAY_GROUP ? partVetoes(r.score, 'day') : r.score.vetoes || [])).map((v) => [v.id, v])).values()];
+    const vetoes = [...new Map(night.flatMap((r) => (metric === 'all' ? ['night'] : partsOf(time)).flatMap((part) => partVetoes(r.score, part))).map((v) => [v.id, v])).values()];
     const ifCalm = ranked.length || !vetoes.length ? [] : night
       .map((r) => ({ row: { ...r, score: withoutVeto(r.score) } }))
-      .map((x) => ({ ...x, ...metricValue(x.row, metric, siteFor) }))
+      .map((x) => ({ ...x, ...metricValue(x.row, metric, siteFor, kindFor) }))
       .filter((x) => x.value > 0)
       .sort((a, b) => b.value - a.value);
     return { date, ranked, best: ranked[0] || null, vetoes, ifCalm };

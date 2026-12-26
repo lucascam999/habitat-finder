@@ -30,9 +30,9 @@ import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
-import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
+import { cachedFindObs, getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { assign, assignCard, toAssign } from './inat-assign.js';
-import { placedFinds } from './inat-finds.js';
+import { placedFinds, spotsNearFinds } from './inat-finds.js';
 import { cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
 import { backupOn, logsChanged } from './backup.js';
 import { home as startPoint } from './home.js';
@@ -96,7 +96,7 @@ const latest = new WeakMap(); // the Log now showing in each place
  * @param {HTMLElement} root
  * @param {object} data   Loaded datasets.
  * @param {object} ctx  { getScorer(), storage, walkMap() -> createWalkMap() result, kmTo(spot),
- *   getTargets(), routeFor(spotId), sharing (sharing.js) or null }
+ *   getTargets(), lines (route-lines.js), sharing (sharing.js) or null }
  */
 export function renderLog(root, data, ctx = {}) {
   const storage = ctx.storage || window.localStorage;
@@ -607,8 +607,26 @@ export function renderLog(root, data, ctx = {}) {
 
   // His own iNaturalist sightings, asked for once per visit to the Log.
   const byTaxon = taxonMap(data.species);
-  const placeOf = (log) => ({ log, loc: spots.get(log.spotId)?.location || log.place || null, trails: (ctx.routeFor?.(log.spotId)?.options || []).map((o) => o.path) });
-  const sightingsFor = (log) => walkSightings(log, cachedWalkObs(storage), { walks: allLogs().map(placeOf), walkOf: readWalkOf(storage), list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon });
+  const trailsOf = (id) => (ctx.lines?.whole(id)?.options || []).map((o) => o.path);
+  const placeOf = (log) => ({ log, loc: spots.get(log.spotId)?.location || log.place || null, trails: trailsOf(log.spotId) });
+  // Which walk or spot a sighting is from goes by the mapped lines, so nothing is said until they are here.
+  let linesIn = true;
+  let fetching = false;
+  function needLines(log) {
+    const lines = ctx.lines;
+    if (!lines) return;
+    const cached = cachedWalkObs(storage)?.obs?.length || cachedFindObs(storage).length;
+    const want = [...(log ? [log.spotId] : []), ...(cached ? [...allLogs().map((l) => l.spotId), ...spotsNearFinds(data.spots, lines.bounds, storage)] : [])].filter((id) => !lines.has(id));
+    linesIn = !want.length;
+    if (linesIn || fetching) return;
+    fetching = true;
+    lines.loadAll(want).then(() => {
+      fetching = false;
+      if (want.some(lines.has) && root.isConnected && latest.get(root) === mounted && !active() && (view === 'home' || view === 'review')) draw();
+    });
+  }
+  const NO_SIGHTINGS = { others: [], herps: [], more: [], pending: [] };
+  const sightingsFor = (log) => (linesIn ? walkSightings(log, cachedWalkObs(storage), { walks: allLogs().map(placeOf), walkOf: readWalkOf(storage), list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon }) : NO_SIGHTINGS);
   let asked = false;
   function loadSightings(force = false) {
     if (asked && !force) return;
@@ -618,8 +636,9 @@ export function renderLog(root, data, ctx = {}) {
   // Sightings that could be from more than one walk or spot, in one list.
   let lastAssigned = null;
   function assignBox() {
+    if (!linesIn) return null;
     const walks = allLogs().map(placeOf);
-    const finds = placedFinds({ speciesByTaxon: byTaxon, walks, spots: data.spots.map((s) => ({ id: s.id, paths: (ctx.routeFor?.(s.id)?.options || []).map((o) => o.path) })), store: storage });
+    const finds = placedFinds({ speciesByTaxon: byTaxon, walks, spots: data.spots.map((s) => ({ id: s.id, paths: trailsOf(s.id) })), store: storage });
     const rows = toAssign(finds, walks.flatMap((w) => sightingsFor(w.log).pending), { name: speciesName, spotOfWalk: (id) => getLog(id)?.spotId ?? null });
     return assignCard(rows, {
       when: (at) => `${longDate(nightDate(at))}, ${clockText(at)}`, spotName, last: lastAssigned,
@@ -660,7 +679,7 @@ export function renderLog(root, data, ctx = {}) {
   let reviewMap = null;
   function reviewView(log) {
     const spot = spots.get(log.spotId) || null;
-    const route = spot ? ctx.routeFor?.(spot.id) ?? null : null;
+    const route = spot ? ctx.lines?.whole(spot.id) ?? null : null;
     return [
       flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
       ...reviewNodes({
@@ -1015,6 +1034,7 @@ export function renderLog(root, data, ctx = {}) {
       tracker.stop();
       const log = view === 'review' ? getLog(reviewId) : null;
       if (view === 'review' && !log) view = 'home';
+      if (view === 'home' || view === 'review') needLines(log);
       parts = view === 'past' ? pastForm(editing) : log ? reviewView(log) : view === 'patterns' ? patternsView() : home();
     }
     reviewMap?.remove();
