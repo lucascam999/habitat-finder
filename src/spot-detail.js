@@ -15,6 +15,7 @@ import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { waterView } from './spot-habitat.js';
 import { whyCard } from './why-card.js';
+import { foundCard } from './found-here.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
 export const ROUTE_COLOURS = { main: 'var(--route-main)', short: 'var(--route-short)', long: 'var(--route-long)', flat: 'var(--route-flat)', habitat: 'var(--route-habitat)' };
@@ -575,10 +576,7 @@ export function renderSpotDetail(root, ctx) {
       speciesChanceList(scoreView.allSpecies, 6, ctx.night)));
   }
 
-  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);
-  if (seen) parts.push(seen);
-
-  // Species by zone.
+  // Species by zone: what the habitat suits, folded inside the section below.
   const zones = el('div', { class: 'sd-zones' });
   for (const z of speciesByZone(spot, speciesById)) {
     const list = el('ul', { class: 'sd-species' });
@@ -594,6 +592,12 @@ export function renderSpotDetail(root, ctx) {
         el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} day` : ''}`)),
       list));
   }
+  // What is on record here all year, apart from today's chances (Lucas, 27 Dec).
+  parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }));
+
+  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);
+  if (seen) parts.push(seen);
+
   // Water beside the chosen route: fresh or tidal, what drains into it, and
   // any published test.
   const water = waterView((ctx.habitatChecks || []).find((c) => c.id === spot.id), o?.id, ctx.waterTests);
@@ -644,11 +648,6 @@ export function renderSpotDetail(root, ctx) {
       el('div', { class: 'meta' }, points.length > 1 ? 'Share of the route on each rock type.' : 'Rock at the spot.'),
       el('div', { class: 'sd-zones' }, ...rows));
   });
-
-  parts.push(el('div', { class: 'card sd-section' },
-    el('div', { class: 'label' }, 'Species by zone'),
-    el('div', { class: 'meta' }, 'Potential, never a guarantee.'),
-    zones));
 
   // Access, parking and hazards.
   const hours = access?.hours?.daylightSaving

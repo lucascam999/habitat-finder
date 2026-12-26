@@ -338,3 +338,28 @@ test('spot detail: signal lost with the app open, saved spots still have their l
   // Map pictures nobody saved fail to load with no signal; anything else is a bug.
   testInfo.errors_ = testInfo.errors_.filter((e) => !(/ERR_INTERNET_DISCONNECTED/.test(e) && !/records\/routes/.test(e)));
 });
+
+test('spot detail: usually found here keeps records, park lists and estimates apart @site', async ({ page }) => {
+  await ready(page, '#spot=108-management-trail-waterfall-dusk');
+  const box = page.locator('#tab-spot details[data-fold="Usually found here"]');
+  await expect(box).toHaveCount(1);
+  await expect(page.locator('#tab-spot details[data-fold="Species by zone"]')).toHaveCount(0);
+  await box.locator('> summary').click();
+  await expect(box.locator('[data-found="effort"]')).toContainText(/within 2 km, all years/);
+  await expect(box.locator('[data-found="night"] [data-found-species]').first()).toBeVisible();
+  // Most records first.
+  const counts = (await box.locator('[data-found="day"] .fh-n b').allTextContents()).map(Number);
+  expect(counts.length).toBeGreaterThan(3);
+  expect(counts).toEqual([...counts].sort((a, b) => b - a));
+  // The park list arrives after the page, each block with its source.
+  await box.locator('[data-found="park"] > summary').click();
+  await expect(box.locator('[data-found="park"] .fh-block a').first()).toHaveAttribute('href', /^https?:/);
+  // Threatened: no counts, never tied to the walk.
+  await expect(box.locator('[data-found="threatened"]')).toContainText('does not mean they are on this walk');
+  await expect(box.locator('[data-found="threatened"] .fh-n')).toHaveCount(0);
+  await box.locator('[data-found="zones"] > summary').click();
+  await expect(box.locator('[data-found="zones"] .sd-zone').first()).toBeVisible();
+  // A tap opens that species in Intel.
+  await box.locator('[data-found-species]').first().click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
+});
