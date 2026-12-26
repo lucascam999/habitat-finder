@@ -118,8 +118,14 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/download-artifact@v7
         with: { pattern: cells-*, path: results }
+      - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
+      - uses: actions/download-artifact@v7
+        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v7
+        with: { name: reserves, path: named }
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
-      - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-ranked.json
+      - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-first.json
+      - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-ranked.json
       # An artifact, not a release: a working list should not sit on a public page.
       - uses: actions/upload-artifact@v7
         with: { name: shortlist, path: shortlist-ranked.json, retention-days: 7 }

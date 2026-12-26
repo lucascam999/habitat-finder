@@ -63,6 +63,20 @@ reserve with 150 m or more of mapped track, marked live, listed, put back or lef
 out. Only the reasons in `REAL` (`shortlist.py`) leave a place out. Any other
 reason is a fault in the search, so the place goes on the list as kind `place`.
 
+`second_names.py` checks that list against a second source: about 10,000 parks
+named on the NSW government map. Ones OpenStreetMap does not name go through the
+same test, and named reserves with no mapped track are listed as left out.
+
+Three more scripts, run by hand on the finished list. None of them changes which
+places are found or how they rank.
+
+- `export.py` writes the CSV files a checker reads, with the coverage check.
+- `records.py` lists reserves that rank low or were left out although many
+  reptile and frog species are recorded inside them, so a person looks again.
+  Few records means unknown, never a mark down.
+- `species_fit.py` shows which places suit any species in the app, from the
+  habitat its profile says it needs. Threatened species stay at reserve level.
+
 `published.py` reads the walk pages National Parks publishes into
 `published.json` (facts and links only). `shortlist.py publish` marks those
 walks, moves them up, and lists the published walks the finder missed.

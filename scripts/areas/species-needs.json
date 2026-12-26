@@ -1,0 +1,148 @@
+{
+ "about": "Habitat needs read from the sources by hand for species_fit.py. Any species can be added. The rest use the habitat text in their profile. Weights are judgement calls.",
+ "minHabitatScore": 4,
+ "regionKm": 25,
+ "perSquare": 2,
+ "minFit": 6.5,
+ "species": {
+  "southern-death-adder": [
+   {
+    "need": "bush",
+    "weight": 4,
+    "text": "Forest, woodland, shrubland and heath",
+    "source": "https://qld.gov.au/environment/assets/documents/plants-animals/biodiversity/common-deathadder.pdf",
+    "must": true
+   },
+   {
+    "need": "shrubs",
+    "weight": 2,
+    "text": "Survey where leaf litter is thick or low dense shrubs cover the ground",
+    "source": "https://qld.gov.au/environment/assets/documents/plants-animals/biodiversity/common-deathadder.pdf"
+   },
+   {
+    "need": "unburnt",
+    "weight": 3,
+    "text": "Spends most of its time under leaf litter. Judgement call: leaf litter and fallen timber build up with years since fire. No litter map exists.",
+    "source": "https://qld.gov.au/environment/assets/documents/plants-animals/biodiversity/common-deathadder.pdf"
+   }
+  ],
+  "bandy-bandy": [
+   {
+    "need": "bush",
+    "weight": 4,
+    "text": "Wet coastal forest to woodland",
+    "source": "https://en.wikipedia.org/wiki/Bandy-bandy",
+    "must": true
+   },
+   {
+    "need": "unburnt",
+    "weight": 3,
+    "text": "Shelters under the soil, stumps, rocks and logs. Judgement call: leaf litter and fallen timber build up with years since fire. No litter map exists.",
+    "source": "https://en.wikipedia.org/wiki/Bandy-bandy"
+   },
+   {
+    "need": "edge",
+    "weight": 1.5,
+    "text": "Uses both wet forest and woodland (judgement call: both together is best)",
+    "source": "https://en.wikipedia.org/wiki/Bandy-bandy"
+   }
+  ],
+  "golden-crowned-snake": [
+   {
+    "need": "wet",
+    "weight": 4,
+    "text": "Deep moist forest",
+    "source": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
+    "must": true
+   },
+   {
+    "need": "rainforest",
+    "weight": 2,
+    "text": "Rainforest on mountain slopes",
+    "source": "https://en.wikipedia.org/wiki/Golden-crowned_snake"
+   },
+   {
+    "need": "sandstone",
+    "weight": 1,
+    "text": "Deep forest and sandstone areas",
+    "source": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/"
+   },
+   {
+    "need": "creek",
+    "weight": 1.5,
+    "text": "Near waterways and moist ground cover",
+    "source": "https://en.wikipedia.org/wiki/Golden-crowned_snake"
+   },
+   {
+    "need": "unburnt",
+    "weight": 1.5,
+    "text": "Shelters under stones, logs and leaf litter. Judgement call: leaf litter and fallen timber build up with years since fire. No litter map exists.",
+    "source": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/"
+   }
+  ],
+  "thick-tailed-gecko": [
+   {
+    "need": "dry",
+    "weight": 4,
+    "text": "Dry sclerophyll forest, rocky areas and shrublands",
+    "source": "https://collections.museumsvictoria.com.au/species/8382",
+    "must": true
+   },
+   {
+    "need": "outcrop",
+    "weight": 4,
+    "text": "Rocky outcrops",
+    "source": "https://en.wikipedia.org/wiki/Underwoodisaurus_milii"
+   }
+  ],
+  "lesueurs-velvet-gecko": [
+   {
+    "need": "outcrop",
+    "weight": 4,
+    "text": "Large outcrops near cliff edges",
+    "source": "https://researchonline.jcu.edu.au/23042/1/Croak_et_al._2012_PLoS_One.pdf",
+    "must": true
+   },
+   {
+    "need": "sandstone",
+    "weight": 3,
+    "text": "Sandstone outcrops in the Sydney region studies",
+    "source": "https://researchonline.jcu.edu.au/23042/1/Croak_et_al._2012_PLoS_One.pdf"
+   },
+   {
+    "need": "dry",
+    "weight": 2,
+    "text": "Open rock in heath and woodland",
+    "source": "https://researchonline.jcu.edu.au/23042/1/Croak_et_al._2012_PLoS_One.pdf"
+   }
+  ],
+  "giant-burrowing-frog": [
+   {
+    "need": "dry",
+    "weight": 3,
+    "text": "Heath, woodland and open dry sclerophyll forest",
+    "source": "https://threatenedspecies.bionet.nsw.gov.au/profile.aspx?id=10398",
+    "must": true
+   },
+   {
+    "need": "notClay",
+    "weight": 3,
+    "text": "Any soil that is not clay; mostly Sydney Basin sandstone in the north",
+    "source": "https://threatenedspecies.bionet.nsw.gov.au/profile.aspx?id=10398",
+    "must": true
+   },
+   {
+    "need": "headwater",
+    "weight": 3,
+    "text": "Breeds in first and second order streams, lives within 300 m of them. Judgement call: an unnamed mapped creek stands in for a small stream",
+    "source": "https://threatenedspecies.bionet.nsw.gov.au/profile.aspx?id=10398"
+   },
+   {
+    "need": "swamp",
+    "weight": 1.5,
+    "text": "Hanging swamp seepage lines",
+    "source": "https://threatenedspecies.bionet.nsw.gov.au/profile.aspx?id=10398"
+   }
+  ]
+ }
+}

@@ -155,6 +155,13 @@ def official(r, walks):
     return best and best[1]
 
 
+def place_entry(p):
+    """A list entry for a named place with track in bush but no walk found: someone has to choose the walk."""
+    return {'id': 'area-place-' + re.sub(r'\W+', '-', p['key'].split(':', 1)[1])[:40], 'kind': 'place', 'name': p['name'], 'road': '', 'path': [p['at']], 'location': dict(zip(('lat', 'lng'), p['at'])),
+            'distanceKm': None, 'land': [p['name']], 'habitatScore': p['habitatScore'], 'rank': round(p['habitatScore'] - (p['bushTrackM'] < 500), 1), 'kmFrom': p['kmFrom'],
+            'check': [f"choose the walk: the script found none ({p['why']}), but {p['bushTrackM']} m of track runs through bush"]}
+
+
 def publish(src, out):
     d = json.loads(Path(src).read_text())
     refuse = re.compile('|'.join(json.loads((ROOT / 'scripts' / 'areas' / 'config.json').read_text())['rejectNames']), re.I)
@@ -171,9 +178,7 @@ def publish(src, out):
         if r.get('published'): r['rank'] = round(r['rank'] + 2, 1)
     for p in d.get('places', []):
         if p['status'] == 'put back':
-            d['spots'].append({'id': 'area-place-' + re.sub(r'\W+', '-', p['key'].split(':', 1)[1])[:40], 'kind': 'place', 'name': p['name'], 'road': '', 'path': [p['at']], 'location': dict(zip(('lat', 'lng'), p['at'])),
-                               'distanceKm': None, 'land': [p['name']], 'habitatScore': p['habitatScore'], 'rank': p['habitatScore'], 'kmFrom': p['kmFrom'],
-                               'check': [f"choose the walk: the script found none ({p['why']}), but {p['bushTrackM']} m of track runs through bush"]})
+            d['spots'].append(place_entry(p))
     d['spots'].sort(key=lambda r: (-r['rank'], r['id']))
     text = ''.join((ROOT / 'data' / f).read_text() for f in ('spots.json', 'routes.json'))
     d['publishedNotFound'] = sorted(({**w, 'kmFrom': [round(km((w['lat'], w['lng']), c), 1) for c in d['centres']]} for w in walks
