@@ -239,6 +239,19 @@ export function fireShare(checks = [], routes = [], profiles = [], year = new Da
   };
 }
 
+/** Separate visits that show a water species is found at a walk whatever the map says about water there. */
+export const WATER_VISITS = 2;
+
+/**
+ * The water share after the visits that found the species within 300 m of
+ * the walk: never below 1 - (1 - lift)^visits once there are WATER_VISITS or
+ * more (27 Dec). Maps miss roadside drains, soaks and seeps. Held out on
+ * Sydney walks: frogs with 2 or more visits before 2021 were recorded again
+ * from 2023 at 82% of walks with almost no mapped water and 87% of walks with
+ * plenty; after 1 visit, 37% against 68%, so one find does not count.
+ */
+export const waterAfterVisits = (share, visits = 0, lift = 0) => (visits >= WATER_VISITS ? Math.max(share, 1 - Math.pow(1 - lift, visits)) : share);
+
 /** Lowest bush factor (judgement call): a walk with almost no bush around it still gets some search time. */
 export const BUSH_FLOOR = 0.1;
 
