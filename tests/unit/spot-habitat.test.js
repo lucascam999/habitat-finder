@@ -100,3 +100,12 @@ test('fresh share: frogs are searched only along fresh creek, never tidal (26 De
   assert.ok(!freshWaterFrog('common-eastern-froglet', 'frogs'), 'breeds in brackish water');
   assert.ok(!freshWaterFrog('diamond-python', 'snakes'));
 });
+
+test('a zone researched as woodland stands where the map now says grassy woodland', () => {
+  // Made-up spot and check: only the mapped habitat matters here.
+  const spot = { id: 'test-grassy', location: { lat: -33.9, lng: 150.8 }, zones: [{ name: 'Woodland', habitat: 'woodland-ridge', targets: [] }] };
+  const option = { id: 'track', freshM: 0, tidalM: 0, headwaters: { near: 0, nearClean: 0, wide: 0, wideClean: 0 }, sandstonePct: 0, creeks: [] };
+  const issues = (habitatNear) => problems(spot, { id: spot.id, options: [{ ...option, habitatNear }] }, { ...ctx, records: new Map() }).map((p) => p.issue);
+  assert.ok(!issues({ 'grassy-woodland': 40 }).includes('zone-not-there'));
+  assert.ok(issues({ 'wet-forest-gully': 40 }).includes('zone-not-there'));
+});

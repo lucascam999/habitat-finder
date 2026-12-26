@@ -113,7 +113,11 @@ export function problems(spot, check, { species, records, spots, profileZones, k
   const seen = new Set();
   // Creeks and rock walls are often too small for the vegetation map, so a
   // mapped creek within 300 m or sandstone under the route also counts.
+  // Grassy woodland split off woodland-ridge on 26 Dec 2026 (SVTM Grassy
+  // Woodlands): a zone researched as woodland where the map now says grassy
+  // woodland is still woodland.
   const present = (h) => mapped(h) >= limits.habitatPct
+    || (h === 'woodland-ridge' && mapped('woodland-ridge') + mapped('grassy-woodland') >= limits.habitatPct)
     || (h === 'wetland-creek' && best((o) => o.freshM + o.tidalM + o.headwaters.wide) > 0)
     || (h === 'heath-rock' && best((o) => o.sandstonePct) >= limits.sandstonePct);
   for (const z of spot.zones) {
