@@ -286,7 +286,26 @@ Frogs need fresh water to breed: most tadpoles die at a fraction of seawater sal
 - **Main:** Open-Meteo, one batch request for every spot, reused for 30 minutes (was 10; Open-Meteo updates about hourly). Tonight says which source and when.
 - **Backup:** MET Norway Locationforecast 2.0 (api.met.no), an independent forecast (ECMWF model), free, no key, browser requests allowed (CORS checked 24 Dec), CC BY 4.0. It has no past weather, so it refreshes the hours ahead inside the last good Open-Meteo forecast (up to 48 hours old), whose past rain and temperatures stay. One request per 5 km cell at its spots' average position, 3 decimals (terms allow 4). Without an earlier Open-Meteo forecast on the phone nothing is scored. MET Norway gives no gusts here, so gusts are sustained wind times 1.6 (judgement call, overland gust factors about 1.4 to 1.8) and Tonight says so.
 - **Great-night alert:** stays on Open-Meteo with 3 tries; it runs on GitHub with no earlier forecast to lean on, so a failed fetch is reported as not scored.
-- **Storms:** thunderstorm hours (weather code 95 or more) from 3pm to midnight at any spot are named on Tonight even outside the search window, with a link to the official BOM warnings. BOM's warnings feed is not pulled into the app: its terms allow personal use only, no supplying content to others and no automated extraction (bom.gov.au/copyright, checked 24 Dec), and this site is public.
+- **Storms:** hours when storms are likely or possible (see Storm check below) from 3pm to midnight at any spot are named on Tonight even outside the search window, with a link to the official BOM warnings. BOM's warnings feed is not pulled into the app: its terms allow personal use only, no supplying content to others and no automated extraction (bom.gov.au/copyright, checked 24 Dec), and this site is public.
+
+### Storm check: three forecasts compared (26 Dec 2026)
+
+Lucas: a storm was not really forecast, only a low chance, so compare sources. The app read one model (Open-Meteo's best match here is ECMWF IFS), and one hour of thunder at a spot set its night to 0.
+
+- **Rule:** ECMWF, DWD ICON and the UK Met Office are each asked for thunder. Two or more within an hour of each other: storms likely, the safety limit applies. One alone: possible, said on Today, scores stay. If the comparison cannot be fetched, the main forecast's own thunder counts as likely.
+- **Test:** 92 days (25 Sep to 25 Dec 2026) of these models from Open-Meteo against thunder reported (METAR, from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml)) at 10 eastern Australian airports, among them Sydney, Richmond and Williamtown. Script: `docs/research/storm-check/check.py`.
+
+| | Night, 8 to 11pm (908, 5% had thunder) | Day, 12 to 8pm (907, 14%) |
+|---|---|---|
+| Old rule, ECMWF alone | right 8 of 16 (50%), caught 17% of storms | 46 of 72 (64%), caught 36% |
+| 2 or more agree (likely) | 19 of 36 (53%), caught 40% | 61 of 92 (66%), caught 47% |
+| 1 only (possible) | 15 of 77 (19%), a further 31% | 32 of 89 (36%), a further 25% |
+| None | 14 of 795 (2%) | 36 of 726 (5%) |
+
+- So agreement is right about as often as the old rule and catches more storms. About 3 in 10 storms still come with no model showing one, so the official warnings link stays.
+- **Limits:** one spring and early summer, 48 night storms, hours stitched from short-range runs, so days further ahead will do worse. Times are UTC plus 11 throughout, an hour out for Queensland and before 4 October. Two as the bar is a judgement call resting on this table.
+- **Left out:** GFS, GEM and Meteo-France showed thunder on 0 to 3 days at six NSW places in the same 92 days, against 5 to 22 for the three used. MET Norway gives thunder only for the Nordics ([data model](https://api.met.no/doc/locationforecast/datamodel)), so its silence is never read as no storm, and the backup forecast no longer wipes a storm already forecast.
+- **BOM:** its public forecast cannot be read by the app (terms above).
 
 ## Standing rule: Lucas's walks are a light input (Lucas, 23 Dec 2026)
 

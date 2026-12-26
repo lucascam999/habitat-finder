@@ -14,7 +14,8 @@
 // fits, less often as spots grow. Skips when the previous file is newer than that.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { batchUrl, gridKey, SOURCE } from '../src/scoring/forecast.js';
+import { batchUrl, gridKey, splitStorms, SOURCE } from '../src/scoring/forecast.js';
+import { addStorms, stormCells, stormUrl } from '../src/scoring/storms.js';
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from '../src/scoring/weather.js';
 
 export const CHUNK = 100; // locations per request: about 120 calls each, a short URL
@@ -26,9 +27,9 @@ const DAYS = PAST_DAYS + 7;
 /** Open-Meteo's weight for one location (pricing page: over 14 days or 10 variables counts more). */
 export const callsPerPlace = () => Math.max(1, DAYS / 14) * Math.max(1, (OPEN_METEO_HOURLY.length + OPEN_METEO_DAILY.length) / 10);
 
-/** Hours between refreshes for this many places. */
-export function everyHours(places) {
-  const perRun = places * callsPerPlace();
+/** Hours between refreshes for this many places, and storm cells (one call each, never more than places). */
+export function everyHours(places, cells = places) {
+  const perRun = places * callsPerPlace() + cells;
   return Math.max(MIN_EVERY_H, Math.ceil((24 * perRun) / DAILY_BUDGET));
 }
 
@@ -39,7 +40,7 @@ export function packFeed(byKey, asOf, everyH = MIN_EVERY_H) {
   const places = {};
   for (const k of keys) {
     const om = byKey[k];
-    places[k] = { e: om.elevation, o: om.utc_offset_seconds, h: Object.fromEntries(OPEN_METEO_HOURLY.map((v) => [v, om.hourly[v]])), d: Object.fromEntries(OPEN_METEO_DAILY.map((v) => [v, om.daily[v]])) };
+    places[k] = { e: om.elevation, o: om.utc_offset_seconds, h: Object.fromEntries([...OPEN_METEO_HOURLY, ...(om.hourly.storm_votes ? ['storm_votes'] : [])].map((v) => [v, om.hourly[v]])), d: Object.fromEntries(OPEN_METEO_DAILY.map((v) => [v, om.daily[v]])) };
   }
   return { schemaVersion: 1, asOf, everyH, source: SOURCE.name, timezone: first.timezone, hourlyTime: first.hourly.time, dailyTime: first.daily.time, places };
 }
@@ -53,7 +54,8 @@ async function main() {
   const previous = opt('--previous');
   const spots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url))).spots;
   const keys = [...new Set(spots.filter((s) => s.location).map((s) => gridKey(s.location.lat, s.location.lng)))].sort();
-  const every = everyHours(keys.length);
+  const cells = stormCells(keys);
+  const every = everyHours(keys.length, cells.length);
   if (!args.includes('--force') && previous && existsSync(previous)) {
     try {
       const prev = JSON.parse(readFileSync(previous));
@@ -62,10 +64,7 @@ async function main() {
       if (same && ageH < every - 0.25) { console.log(`fresh enough: ${ageH.toFixed(1)} h old, refresh every ${every} h`); return; }
     } catch { /* fetch anew */ }
   }
-  const byKey = {};
-  for (let i = 0; i < keys.length; i += CHUNK) {
-    const part = keys.slice(i, i + CHUNK);
-    const { url, keys: order } = batchUrl(part);
+  const ask = async (url) => {
     let body = null;
     for (let attempt = 0; attempt < 4 && !body; attempt++) {
       const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-forecast-feed' } }).catch(() => null);
@@ -73,15 +72,30 @@ async function main() {
       else { console.error(`HTTP ${res?.status ?? 'error'}, retry`); await sleep(65000); }
     }
     if (!body) throw new Error('Open-Meteo did not answer: keep the last feed');
+    return body;
+  };
+  const byKey = {};
+  for (let i = 0; i < keys.length; i += CHUNK) {
+    const { url, keys: order } = batchUrl(keys.slice(i, i + CHUNK));
+    const body = await ask(url);
     const list = Array.isArray(body) ? body : [body];
     if (list.length !== order.length) throw new Error('Open-Meteo answer does not match the request');
     order.forEach((k, j) => { byKey[k] = list[j]; });
     // About 120 calls a request, one every 30 s: well under 600 a minute.
-    if (i + CHUNK < keys.length) await sleep(30000);
+    await sleep(30000);
   }
-  const feed = packFeed(byKey, new Date().toISOString(), every);
+  // The storm check (src/scoring/storms.js). Without it the main forecast stands alone, so a failure is not fatal.
+  const answers = {};
+  try {
+    for (let i = 0; i < cells.length; i += CHUNK) {
+      const part = cells.slice(i, i + CHUNK);
+      Object.assign(answers, splitStorms(await ask(stormUrl(part)), part));
+    }
+  } catch (err) { console.error(`Storm check incomplete: ${err.message}`); }
+  console.log(`storm check: ${Object.keys(answers).length} of ${cells.length} cells`);
+  const feed = packFeed(addStorms(byKey, answers), new Date().toISOString(), every);
   writeFileSync(out, JSON.stringify(feed));
-  console.log(`${keys.length} places, about ${Math.round(keys.length * callsPerPlace())} calls, refresh every ${every} h`);
+  console.log(`${keys.length} places, about ${Math.round(keys.length * callsPerPlace() + cells.length)} calls, refresh every ${every} h`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((err) => { console.error(err.message); process.exit(1); });

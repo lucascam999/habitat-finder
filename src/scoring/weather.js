@@ -7,6 +7,7 @@
 // cloud_cover, weather_code. Daily: temperature_2m_min, sunset.
 
 import { dayLengthMin, moonlight } from './astro.js';
+import { stormLevel } from './storms.js';
 
 export const OPEN_METEO_HOURLY = [
   'temperature_2m', 'relative_humidity_2m', 'precipitation', 'wind_speed_10m',
@@ -90,7 +91,7 @@ function daylightOf(om, date, place) {
 /**
  * Gusts, rain and thunder hour by hour through a window. Gusts and rain carry
  * the label of the hour after (see nightInputs), so they are read one later.
- * @returns {{hour: number, gust: number|null, rain: number|null, thunder: boolean}[]}
+ * @returns {{hour: number, gust: number|null, rain: number|null, storm: number}[]}  storm: 2 likely, 1 possible (storms.js)
  */
 export function windowHours(om, date, window) {
   const sunset = om.daily.sunset[timeIndex(om.daily.time, date)];
@@ -99,7 +100,7 @@ export function windowHours(om, date, window) {
   for (let hour = Math.floor(win.start / 60); hour * 60 < win.end; hour++) {
     const i = timeIndex(om.hourly.time, `${date}T${String(hour).padStart(2, '0')}:00`);
     if (i < 0) continue;
-    out.push({ hour, gust: om.hourly.wind_gusts_10m[i + 1] ?? null, rain: om.hourly.precipitation[i + 1] ?? null, thunder: om.hourly.weather_code[i] >= 95 });
+    out.push({ hour, gust: om.hourly.wind_gusts_10m[i + 1] ?? null, rain: om.hourly.precipitation[i + 1] ?? null, storm: stormLevel(om, i) });
   }
   return out;
 }
@@ -126,8 +127,10 @@ export function roughLines(spots, gustLimit = null) {
     const hourly = [...byHour].sort((a, b) => a[0] - b[0]).map(([h, g]) => `${g} from ${clock(h)}`).join(', ');
     lines.push(`Wind: gusts of ${lo === hi ? hi : `${lo} to ${hi}`} km/h${gustLimit !== null && hi > gustLimit ? ` (safety limit ${gustLimit})` : ''}. Strongest by hour: ${hourly}.`);
   }
-  const storm = all.filter((h) => h.thunder);
-  if (storm.length) lines.push(`Storms: thunderstorms forecast ${span(storm)}.`);
+  const storm = all.filter((h) => h.storm === 2);
+  const maybe = all.filter((h) => h.storm === 1);
+  if (storm.length) lines.push(`Storms: likely ${span(storm)}.`);
+  else if (maybe.length) lines.push(`Storms: possible ${span(maybe)} (1 of 3 forecasts).`);
   const wet = all.filter((h) => h.rain >= 0.5);
   if (wet.length) lines.push(`Rain: up to ${Math.round(Math.max(...wet.map((h) => h.rain)) * 10) / 10} mm an hour, ${span(wet)}.`);
   else if (all.some((h) => h.rain !== null)) lines.push('Rain: little or none.');
@@ -194,7 +197,7 @@ export function nightInputs(om, date, window, place) {
     windMax: round1(max(pick('wind_speed_10m'))),
     gustMax: round1(max(pickAfter('wind_gusts_10m'))),
     rainDuring: round1(max(pickAfter('precipitation'))),
-    thunder: pick('weather_code').some((c) => c >= 95) ? 1 : 0,
+    thunder: hours.some((i) => stormLevel(om, i) === 2) ? 1 : 0,
     rain24: round1(rainBack(24)),
     rain72: round1(rainBack(72)),
     meanMin10: mins.length >= 5 ? round1(mean(mins)) : null,

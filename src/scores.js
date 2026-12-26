@@ -8,6 +8,7 @@
 //   perfect night or as zero records), and says why.
 // Display stays elsewhere: this only returns rows.
 import { localDate } from './scoring/live.js';
+import { stormLevel } from './scoring/storms.js';
 import { nightInputs, timeIndex, windowHours, roughLines } from './scoring/weather.js';
 import { DAY_GROUP, groupInputs, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
@@ -177,20 +178,23 @@ export function createScorer(data, opts = {}) {
   }
 
   /**
-   * Hours from 6am to midnight today (3pm on for a night out) when any spot's forecast has a
-   * thunderstorm (weather code 95 or more), even outside the search window,
-   * so a storm before or after it is never hidden. Our forecast, not a warning.
+   * Hours from 6am to midnight today (3pm on for a night out) when storms are
+   * likely or only possible at any spot (scoring/storms.js), even outside the
+   * search window, so one before or after it is never hidden. Our forecast,
+   * not a warning.
+   * @returns {{ likely: number[], possible: number[] }}
    */
   function stormHours(day = date, from = 15) {
-    if (!snap) return [];
-    const hours = new Set();
+    const level = new Map();
+    if (!snap) return { likely: [], possible: [] };
     for (const om of new Set(allSpots.filter(inArea).map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean))) {
       for (let h = from; h < 24; h++) {
         const i = timeIndex(om.hourly.time, `${day}T${String(h).padStart(2, '0')}:00`);
-        if (i >= 0 && om.hourly.weather_code[i] >= 95) hours.add(h);
+        if (i >= 0) level.set(h, Math.max(level.get(h) ?? 0, stormLevel(om, i)));
       }
     }
-    return [...hours].sort((a, b) => a - b);
+    const at = (n) => [...level].filter(([, l]) => l === n).map(([h]) => h).sort((a, b) => a - b);
+    return { likely: at(2), possible: at(1) };
   }
 
   /** What is forecast tonight across these spots, in plain lines (rough weather box). */
