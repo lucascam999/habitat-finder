@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="src/styles.css">
   <link rel="stylesheet" href="src/log.css">
   <link rel="stylesheet" href="src/intel.css">
+  <link rel="stylesheet" href="src/explore.css">
   <link rel="stylesheet" href="src/polish.css">
   <script type="module" src="src/main.js"></script>
 </head>
@@ -45,6 +46,7 @@
     <section id="tab-map" hidden></section>
     <section id="tab-tonight"></section>
     <section id="tab-plan" hidden></section>
+    <section id="tab-explore" hidden></section>
     <section id="tab-me" hidden></section>
     <section id="tab-intel" hidden></section>
     <section id="tab-spot" class="spot-detail" hidden aria-label="Spot detail"></section>
@@ -54,6 +56,7 @@
     <button role="tab" data-tab="map" aria-label="Map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button>
     <button role="tab" data-tab="tonight" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM13.5 3.1v17.8a9 9 0 0 0 0-17.8z" fill-rule="evenodd"/></svg><span>Today</span></button>
     <button role="tab" data-tab="plan" aria-label="Plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Plan</span></button>
+    <button role="tab" data-tab="explore" aria-label="Explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
     <button role="tab" data-tab="me" aria-label="Me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Me</span></button>
     <button role="tab" data-tab="intel" aria-label="Intel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3"/></svg><span>Intel</span></button>
   </nav>

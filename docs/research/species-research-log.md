@@ -79,3 +79,10 @@ The finder's list named 39 species recorded in the ring that Intel lacked. Atlas
 - **Left out (8)**: Crinia insignifera, Gekko gecko, Hydrophis ocellatus, Morethia taeniopleura, Anilios endoterus, Strophurus ciliaris, Cyclorana alboguttata, Diplodactylus tessellatus. Mostly one survey each, outside the published range; reasons in `names.json`. The last two are the closest calls: put them back if new records turn up.
 - Alpine Water Skink was listed as vulnerable in NSW in April 2025.
 - Weather curves are borrowed from their groups until there are enough records.
+
+## 27 Dec 2026 (overnight run)
+Fitted the next species by Sydney night record count (scripts/fit-species-ratios.py on the 2016 to 2022 caches), looking for a weather response beyond their group curve.
+- **Green and Golden Bell Frog (34 records), Broad-palmed Rocket Frog (32) and Eastern Stony Creek Frog (25):** too few records for a pattern. The bins jump around with no steady direction for temperature, humidity or rain. Group frog curve kept.
+- **Broad-headed Snake (23):** no records below 18 C, against 127 group records on such nights, which the night snake temperature curve already covers. Nothing else stands out. Group curve kept.
+- Same night, separate work: rain in the days before was tested for every snake and lizard group (scripts/fit-prior-rain.py, PR 360). Only small skinks gained, and they now have their own `rain72` curve.
+- Next runs: recheck these species once the weekly refit adds 2023 to 2026 records. Wallum Rocket Frog stays on the group curve, because its records are likely mixed with other rocket frogs.
