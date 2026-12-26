@@ -132,25 +132,34 @@ def creeks(cache, box):
         for m in d:
             waiting[m] += 1
     todo = [n for n in range(len(ids)) if waiting[n] == 0]
-    done = 0
-    while todo:
+    done, looped = np.zeros(len(ids), bool), set()
+    while not done.all():
+        if not todo:
+            # A few lines on the government map are drawn upstream and close a
+            # loop. Open it at the line with least land of its own, and call
+            # that line's size unknown so it never counts as a small stream.
+            if box == BOX:
+                raise SystemExit(f'{(~done).sum()} creek lines form a loop')
+            n = min(np.flatnonzero(~done), key=lambda k: sums[0][k])
+            looped.add(ids[n])
+            todo.append(n)
         n = todo.pop()
-        done += 1
+        done[n] = True
         for m in down[n]:
+            if done[m]:
+                continue
             for s in sums:
                 s[m] += s[n] / len(down[n])
             waiting[m] -= 1
             if waiting[m] == 0:
                 todo.append(m)
-    if done < len(ids):
-        raise SystemExit(f'{len(ids) - done} creek lines form a loop')
     if box == BOX:
         st = load('streams.json')
         order = {i: int(k) for k, v in st['order'].items() for i in v}
         unknown, tidal = set(st['unknown']), set(st['tidal'])
     else:
         order = streams.orders(lines, box)[1]
-        unknown = {i for i, o in order.items() if o is None}
+        unknown = {i for i, o in order.items() if o is None} | looped
         tidal = set(streams.tidal_lines(lines, box, cache, 'estuary_%s' % '_'.join(map(str, box))))
     out = []
     for n, i in enumerate(ids):

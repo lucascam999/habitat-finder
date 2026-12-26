@@ -2707,18 +2707,23 @@
       "id": "rough-scaled-snake",
       "commonName": "Rough-scaled Snake",
       "scientificName": "Tropidechis carinatus",
-      "group": "dusk",
+      "group": "snakes",
       "taxon": "snake",
       "family": "Elapidae",
-      "activity": "diurnal",
+      "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 35083,
-      "notes": "Out-of-range record, probably a stray. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Activity class: the Australian Museum says mostly crepuscular and nocturnal, basking by day. Native: the museum puts its southern limit on the NSW Central Coast, where the Atlas of Living Australia has records. The earlier note calling it a stray was wrong.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/35083",
           "title": "iNaturalist taxon: Tropidechis carinatus",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/rough-scaled-snake/",
+          "title": "Australian Museum: Rough-scaled Snake",
+          "checked": "2026-12-26"
         }
       ]
     },
@@ -2770,14 +2775,15 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 37190,
-      "notes": "Out-of-range record, probably a stray. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Stray or stowaway: it lives further north, and the few records here come from one square in western Sydney. Hidden from Intel as it does not live here (judgement call).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37190",
           "title": "iNaturalist taxon: Coeranoscincus reticulatus",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "escapee": true
     },
     {
       "id": "dubious-dtella",
@@ -2789,14 +2795,15 @@
       "activity": "diurnal",
       "threatened": false,
       "inatTaxonId": 101296,
-      "notes": "Out-of-range record, probably a stray. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Stray or stowaway: it lives further north, and the records here come from one square in built-up Sydney. Hidden from Intel as it does not live here (judgement call).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/101296",
           "title": "iNaturalist taxon: Gehyra dubia",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "escapee": true
     },
     {
       "id": "striped-rocket-frog",
@@ -2808,7 +2815,7 @@
       "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 23647,
-      "notes": "Out-of-range record, probably a stray. Not a field target.",
+      "notes": "FrogID gives its range as northern NSW and beyond. The Atlas of Living Australia has over 100 records between the Central Coast, Newcastle and the Hunter, so it is treated as living here at its southern edge (judgement call).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/23647",
@@ -2830,7 +2837,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "inatTaxonId": 39659,
       "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
@@ -2849,7 +2856,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "inatTaxonId": 39672,
       "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
@@ -2868,7 +2875,7 @@
       "taxon": "turtle",
       "family": "Dermochelyidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "inatTaxonId": 39677,
       "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
@@ -2887,7 +2894,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "inatTaxonId": 39665,
       "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
@@ -2906,7 +2913,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "inatTaxonId": 39670,
       "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
@@ -2925,7 +2932,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "inatTaxonId": 73876,
       "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
@@ -3783,6 +3790,30 @@
         {
           "url": "https://www.environment.nsw.gov.au/resources/nature/vertebrateFaunaNorthWesternWollemi05.pdf",
           "title": "NSW National Parks: Vertebrate fauna of north-western Wollemi",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "ruddy-tree-frog",
+      "commonName": "Ruddy Tree Frog",
+      "scientificName": "Colleeneremia pyrina",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1658277,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020). Split from the Red or Desert Tree Frog (Litoria rubella) in 2025; older records here are filed under that name.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1658277",
+          "title": "iNaturalist taxon: Colleeneremia pyrina",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/colleeneremia-rubella/",
+          "title": "FrogID: Red Tree Frog",
           "checked": "2026-12-26"
         }
       ]
