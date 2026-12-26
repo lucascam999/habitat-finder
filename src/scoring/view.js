@@ -1,13 +1,12 @@
 // Turn a scoreSpot() result into what the spot score panel shows.
 // Pure, no DOM, so the tests check the wording and numbers directly.
 
-import { DAY_GROUP, onlyParts, partChance, partVetoes } from './day.js';
+import { DAY_GROUP, onlyParts, partChance, partsOf, partVetoes } from './day.js';
+import { KINDS, kindChance } from '../animals.js';
 
 const GROUP_LABEL = { frogs: 'Frogs', snakes: 'Snakes', geckos: 'Geckos', dusk: 'Day' };
 const GROUP_NOUN = { frogs: 'frog', snakes: 'snake', geckos: 'gecko', dusk: 'day' };
 const SPECIES_GROUP = { frogs: 'Frog', snakes: 'Night snake', geckos: 'Gecko', dusk: 'Day reptile' };
-/** By day the pills split the one day group by kind of animal. */
-const DAY_KINDS = [['snake', 'Snakes'], ['lizard', 'Lizards'], ['turtle', 'Turtles']];
 const NIGHT = ['frogs', 'geckos', 'snakes'];
 const UNIT = { tempWindow: ' C', meanMin10: ' C', rain72: ' mm', rain24: ' mm', rainDuring: ' mm/h', windMax: ' km/h', gustMax: ' km/h', rhWindow: '%', cloudDay: '% cloud', cloudWindow: '% cloud', moonlight: '' };
 
@@ -52,13 +51,9 @@ export function driveNote(s) {
 export function spotView(full, speciesById, { top = 5, time = 'all', part = time === 'day' ? 'day' : 'night' } = {}) {
   const score = onlyParts(full, time);
   const day = part === 'day';
-  const isKind = (kind) => (id) => speciesById.get(id)?.taxon === kind;
-  const kinds = DAY_KINDS.filter(([kind]) => score.groups[DAY_GROUP]?.species.some((s) => isKind(kind)(s.speciesId)))
-    .map(([kind, label]) => ({ id: `day-${kind}`, group: DAY_GROUP, label, chance: partChance(score, 'day', isKind(kind)), best: partChance(score, 'day', isKind(kind), 'bestDay') }))
-    .map((g) => ({ ...g, pct: pct(g.chance), bestPct: pct(g.best) }));
-  const groups = time === 'day' ? kinds : ['frogs', 'geckos', 'snakes', 'dusk']
-    .filter((g) => score.groups[g])
-    .map((g) => ({ id: g, group: g, label: GROUP_LABEL[g], chance: score.groups[g].today, best: score.groups[g].bestDay, pct: pct(score.groups[g].today), bestPct: pct(score.groups[g].bestDay) }));
+  // One pill per kind of animal, each on its better outing, as the filter ranks it.
+  const groups = KINDS.map((kind) => ({ kind, on: kindChance(score, kind, partsOf(time), (id) => speciesById.get(id)?.taxon) })).filter((x) => x.on)
+    .map(({ kind, on }) => ({ id: kind.id, label: kind.label, part: on.part, ...on.who, chance: on.chance, best: on.best, pct: pct(on.chance), bestPct: pct(on.best) }));
 
   const night = (day ? [DAY_GROUP] : NIGHT).filter((g) => score.groups[g]).map((g) => score.groups[g]);
   // Every potential species at the spot, the headline outing's first, best chance first.

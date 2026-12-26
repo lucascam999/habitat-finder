@@ -63,11 +63,11 @@ test('refresh: Today, Plan and Me stay put with their scroll and filters @site',
   await scrolledNear(page, 400);
 
   await tab(page, 'plan').click();
-  await page.locator('#tab-plan [data-metric="frogs"]').click();
+  await page.locator('#tab-plan [data-pick="frogs"]').click();
   await refresh(page);
   await view(page, 'plan');
   // Plan scores every spot for the week before it draws, so allow the same wait as Today above.
-  await expect(page.locator('#tab-plan [data-metric="frogs"]')).toHaveAttribute('aria-pressed', 'true', { timeout: 15000 });
+  await expect(page.locator('#tab-plan [data-pick="frogs"]')).toHaveAttribute('aria-pressed', 'true', { timeout: 15000 });
 
   await tab(page, 'me').click();
   await page.locator('[data-me-pane="life"]').click();
@@ -122,7 +122,7 @@ test('refresh: Today keeps Day, Night or All @site', async ({ page }) => {
   await ready(page);
   await tab(page, 'tonight').click();
   for (const time of ['day', 'all', 'night']) {
-    const pick = page.locator(`#tab-tonight [data-time-switch] [data-value="${time}"]`);
+    const pick = page.locator(`#tab-tonight [data-pick="${time}"]`);
     await page.locator('#tab-tonight .tool-fold > summary').click();
     await pick.click();
     await expect(pick).toHaveAttribute('aria-pressed', 'true');
