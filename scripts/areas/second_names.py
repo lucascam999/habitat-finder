@@ -59,7 +59,7 @@ def main(src, reserves, habitat, cache, out):
     path = lambda p: metres(LineString([(b, a) for a, b in p]) if len(p) > 1 else Point(p[0][::-1]))
     c, r = d['centres'], d['radiusKm'] / 90
     box = (min(x[1] for x in c) - r, min(x[0] for x in c) - r, max(x[1] for x in c) + r, max(x[0] for x in c) + r)
-    segs = [s for s in find.overture(box, Path(cache))['seg'] if s['class'] in FOOT and s['subclass'] not in ('sidewalk', 'crosswalk')]
+    segs = [s for s in find.overture(box, Path(cache), ('seg',))['seg'] if s['class'] in FOOT and s['subclass'] not in ('sidewalk', 'crosswalk')]
     lines = [metres(shapely.from_wkb(s['geometry'])) for s in segs]
     line_tree = STRtree(lines)
     zones, kinds = [], []
@@ -83,7 +83,7 @@ def main(src, reserves, habitat, cache, out):
         p = at.representative_point()
         lat, lng = round(p.y / K[1], 5), round(p.x / K[0], 5)
         from_km = [round(short.km((lat, lng), x), 1) for x in c]
-        if min(from_km) > d['radiusKm']: continue
+        if not d['fromKm'] <= min(from_km) <= d['radiusKm']: continue
         bits = [(kinds[i], zones[i].intersection(ground)) for i in zone_tree.query(ground, predicate='intersects')]
         area = sum(g.area for _, g in bits)
         if area < (1e4 if key.startswith('osm') else MIN_BUSH_HA * 1e4): continue

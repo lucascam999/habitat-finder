@@ -1,0 +1,17 @@
+{
+  "note": "How the 100 to 200 km ring is shared out for checking. A place belongs to the nearest centre. Centres were set so each area has about the same number of places to check in the first three rounds.",
+  "areas": [
+    {"id": "newcastle", "label": "Newcastle and Port Stephens", "centre": [-32.85, 151.8]},
+    {"id": "myall", "label": "Myall and Great Lakes", "centre": [-32.4, 152.3]},
+    {"id": "barrington", "label": "Barrington and Dungog", "centre": [-32.2, 151.6]},
+    {"id": "upper-hunter", "label": "Upper Hunter and Mudgee", "centre": [-32.55, 149.9]},
+    {"id": "central-west", "label": "Orange and Cowra", "centre": [-33.35, 148.9]},
+    {"id": "goulburn", "label": "Goulburn, Crookwell and Abercrombie", "centre": [-34.2, 149.3]},
+    {"id": "highlands", "label": "Southern Highlands and Nowra", "centre": [-34.65, 150.55]},
+    {"id": "jervis-bay", "label": "Jervis Bay and Ulladulla", "centre": [-35.2, 150.45]}
+  ],
+  "closed": [
+    {"why": "Hunter Water closes the Chichester Dam and its catchment. Approximate box: prove the road or track lies outside it, or leave it out.", "url": "https://www.hunterwater.com.au/water-and-environment/your-water-supply/water-sources/public-access-to-dams-and-catchments", "box": [-32.25, 151.55, -32.0, 151.74]},
+    {"why": "Hunter Water closes Grahamstown Dam, its catchment and the Tomago Sandbeds. Approximate box: prove the road or track lies outside them, or leave it out.", "url": "https://www.hunterwater.com.au/water-and-environment/your-water-supply/water-sources/public-access-to-dams-and-catchments", "box": [-32.87, 151.73, -32.67, 151.99]}
+  ]
+}

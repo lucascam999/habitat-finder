@@ -8,8 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       centres: { description: 'lat,lng pairs, space between', default: '-33.7186,151.117 -33.51,150.37' }
-      radius_km: { description: 'Radius in km', default: '100' }
+      radius_km: { description: 'Radius in km, or a ring such as 100-200', default: '100' }
       tiles_run: { description: 'Run id to reuse habitat tiles from (same centres, under 7 days old); empty builds them', default: '' }
+      tile_shards: { description: 'With tiles_run: numbers of the habitat jobs that failed there, to build again, e.g. "1 32"', default: '' }
 
 permissions:
   contents: read
@@ -38,19 +39,22 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: { name: reserves, path: reserves.json, retention-days: 7 }
       - id: plan
+        env: { SHARDS: '${{ inputs.tile_shards }}' }
         run: |
           python -I scripts/areas/shortlist.py plan "$RADIUS" $CENTRES > plan.json
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
-          import json
+          import json, os
+          again = {int(n) for n in os.environ['SHARDS'].split()}
           p = json.load(open('plan.json'))
           deal = lambda xs, n: json.dumps([{'n': i, 'list': ' '.join(xs[i::n])} for i in range(n) if xs[i::n]])
-          print('tiles=' + deal(p['tiles'], 16))
-          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], 12))
+          tiles = json.loads(deal(p['tiles'], min(48, max(16, len(p['tiles']) // 30))))
+          print('tiles=' + json.dumps([t for t in tiles if not again or t['n'] in again]))
+          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], min(30, max(12, len(p['cells']) // 6))))
           PY
 
   habitat:
     needs: plan
-    if: inputs.tiles_run == ''
+    if: inputs.tiles_run == '' || inputs.tile_shards != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -75,11 +79,12 @@ jobs:
 
   find:
     needs: [plan, habitat]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.habitat.result == 'success' || inputs.tiles_run != '') }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.habitat.result == 'success' || needs.habitat.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 12
       matrix:
         shard: ${{ fromJson(needs.plan.outputs.cells) }}
     steps:
@@ -89,6 +94,9 @@ jobs:
       - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
       - uses: actions/download-artifact@v7
         with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v7
+        if: inputs.tile_shards != ''
+        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true }
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
       - name: Search each square
@@ -121,6 +129,9 @@ jobs:
       - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
       - uses: actions/download-artifact@v7
         with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v7
+        if: inputs.tile_shards != ''
+        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true }
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
