@@ -546,6 +546,8 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
 });
 
 test('same conditions, same answer: reloads give identical spots, order, scores and colours @site', async ({ page }) => {
+  // Five full loads of the app take 24 to 29 s on GitHub with 433 spots. This checks answers, not speed.
+  test.setTimeout(60000);
   // Slow and out of order: every forecast answer is held back a random time.
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
     await new Promise((r) => setTimeout(r, Math.floor(Math.random() * 400)));
