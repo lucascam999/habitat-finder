@@ -113,20 +113,21 @@ test('unsafe hours score 0, keep the calm value, and lead the headline on an uns
   const h = headline(all, { nightUnsafe: true });
   assert.equal(h.title, 'No safe time tonight');
   assert.match(h.line, /gusts to 64 km\/h/);
-  assert.equal(h.best, null);
+  assert.deepEqual([h.lead, h.bests], [null, []]);
 });
 
-test('day and night together: the better outing still ahead leads, and both are named', () => {
+test('day and night together: no words on an ordinary day, and the marker starts on what is still ahead', () => {
   const pt = (min, value) => ({ min, value, calm: value, label: (value * 10).toFixed(1), vetoes: [] });
   const day = [pt(540, 0.3), pt(570, 0.8), pt(600, 0.3)];
   const dark = [pt(1200, 0.2), pt(1230, 0.5), pt(1260, 0.2)];
   const outs = [{ part: 'day', rows: day, floor: 0, unsafe: false }, { part: 'night', rows: dark, floor: 0, unsafe: false }];
   const am = bothHeadline([...day, ...dark], outs, 400);
-  assert.equal(am.title, 'Best 9:30 to 10am');
-  assert.equal(am.line, 'By day: 9:30 to 10am. After dark: 8:30 to 9pm.', 'no score out of 10: the chart is an average, not a spot');
-  assert.equal(bothHeadline([...day, ...dark], outs, 900).title, 'Best from now 8:30 to 9pm', 'a time that has gone never leads');
+  assert.deepEqual([am.title, am.line], [null, ''], 'the chart shows the best time by itself');
+  assert.deepEqual(am.bests.map((b) => b.from), [570, 1230], 'both are shaded');
+  assert.equal(am.lead.from, 570);
+  assert.equal(bothHeadline([...day, ...dark], outs, 900).lead.from, 1230, 'a time that has gone never leads');
   const unsafe = bothHeadline([...day, ...dark], [outs[0], { ...outs[1], unsafe: true }], 400);
-  assert.match(unsafe.line, /After dark: not safe/);
+  assert.deepEqual([unsafe.title, unsafe.line], [null, 'After dark: not safe.'], 'safety is always said');
 });
 
 test('the chart is the average of every spot, not the best one', () => {
@@ -164,12 +165,13 @@ test('species follow the average: chance over all the spots, activity where they
   });
 });
 
-test('a best time that has passed never leads the title', () => {
+test('the marker never starts on a best time that has passed', () => {
   const rows = [3, 9, 5, 4].map((value, i) => ({ min: 720 + i * 30, value, calm: value, vetoes: [], label: `${value}%` }));
-  assert.equal(headline(rows, { nowMin: 725 }).title, 'Best 12:30 to 1pm');
+  assert.equal(headline(rows, { nowMin: 725 }).lead.from, 750);
   const h = headline(rows, { nowMin: 785 });
-  assert.match(h.title, /^Best from now 1/);
-  assert.equal(h.line, "The day's best was 12:30 to 1pm.");
+  assert.equal(h.lead.from, 780);
+  assert.deepEqual(h.bests.map((b) => b.from), [750], 'the shading stays on the best of the day');
+  assert.deepEqual([h.title, h.line], [null, '']);
 });
 
 test('best stretch, runs and clock words', () => {
