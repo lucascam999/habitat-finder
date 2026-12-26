@@ -1,0 +1,183 @@
+{
+  "id": "echo-point-road-cruise-bundanoon",
+  "name": "Echo Point Road cruise, Bundanoon",
+  "subareaId": "bundanoon-morton",
+  "location": {
+    "lat": -34.677,
+    "lng": 150.293,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Morton National Park entrance, Bundanoon",
+    "lat": -34.66923,
+    "lng": 150.2971,
+    "note": "Parking near the park entrance. Entry is $8 a car.",
+    "nightGate": {
+      "status": "none",
+      "why": "A gate is mapped at the park entrance as open to the public, and NPWS lists the park as always open."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "morton-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Echo Point Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park/visitor-info",
+      "title": "NPWS: Morton National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park/visitor-info",
+      "title": "NPWS: Morton National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.677&lng=150.293&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 49,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.0,
+    "ascentM": 8,
+    "surface": "Sealed and gravel park road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cliff lookouts at the end of the road: stay with the car",
+    "Walkers and cyclists on the road",
+    "Fog is common"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park/visitor-info",
+        "title": "NPWS: Morton National Park visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.677&lng=150.293&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS lists the park as always open.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park/visitor-info",
+      "title": "NPWS: Morton National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  }
+}

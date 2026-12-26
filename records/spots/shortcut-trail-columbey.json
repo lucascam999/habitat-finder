@@ -1,0 +1,175 @@
+{
+  "id": "shortcut-trail-columbey",
+  "name": "Shortcut Trail, Columbey",
+  "subareaId": "columbey-eagleton",
+  "location": {
+    "lat": -32.592,
+    "lng": 151.737,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Eagleton Road car park",
+    "lat": -32.5961,
+    "lng": 151.7292,
+    "note": "NPWS car park on the left, about 500 m in from Clarence Town Road.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "columbey-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Shortcut Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/columbey-horse-riding-trails/visitor-info",
+      "title": "NPWS: Columbey horse riding trails visitor info: car park off Eagleton Road",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.592&lng=151.737&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 8,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry spotted gum and ironbark forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-backed-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.8,
+    "ascentM": 69,
+    "surface": "Management trail"
+  },
+  "howTo": [
+    "Cross Eagleton Road from the car park and take the trail east.",
+    "Check trunks, fallen timber and trail edges by headlamp. Look only: never lift or flip anything.",
+    "Listen at the small creeks after rain.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Horses may use the trail near dusk",
+    "Ticks",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/columbey-horse-riding-trails/visitor-info",
+        "title": "NPWS: Columbey horse riding trails visitor info: car park off Eagleton Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/columbey-national-park/visitor-info",
+        "title": "NPWS: Columbey National Park visitor info (no closing hours listed)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/columbey-national-park-plan-of-management-110821.pdf",
+        "title": "NPWS: Columbey National Park plan of management: walking allowed on public roads and management trails",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.592&lng=151.737&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

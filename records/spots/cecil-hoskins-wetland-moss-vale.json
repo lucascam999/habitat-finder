@@ -1,0 +1,145 @@
+{
+  "id": "cecil-hoskins-wetland-moss-vale",
+  "name": "Cecil Hoskins wetland walk, Moss Vale",
+  "subareaId": "cecil-hoskins-moss-vale",
+  "location": {
+    "lat": -34.533,
+    "lng": 150.396,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cecil Hoskins Nature Reserve car park",
+    "lat": -34.53232,
+    "lng": 150.39678,
+    "note": "Small car park at the end of the access road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "NPWS says the reserve is always open but does not say whether the access road gate is ever shut."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "cecil-hoskins-nr",
+  "route": {
+    "kind": "walking-track",
+    "name": "Cecil Hoskins walking tracks",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/cecil-hoskins-nature-reserve/visitor-info",
+      "title": "NPWS: Cecil Hoskins Nature Reserve visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/cecil-hoskins-nature-reserve/visitor-info",
+      "title": "NPWS: Cecil Hoskins Nature Reserve visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.533&lng=150.396&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 20,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Wetland and river edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.5,
+    "ascentM": 0,
+    "surface": "Easy gravel and grass path"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Follow the loop path from the car park towards the river.",
+    "Listen first, then scan the reeds and banks from the path.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Slippery banks: stay on the path",
+    "Houses nearby: keep voices and lights down",
+    "Snakes hunt frogs beside the water"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/cecil-hoskins-nature-reserve/visitor-info",
+        "title": "NPWS: Cecil Hoskins Nature Reserve visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.533&lng=150.396&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
