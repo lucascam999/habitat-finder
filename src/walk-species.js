@@ -4,7 +4,7 @@
 import { TAPS, microOf } from './microhabitat.js';
 import { LAND } from './terrain.js';
 
-const ZONES = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek' };
+const ZONES = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', 'grassy-woodland': 'grassy woodland and grassland' };
 const s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const nums = (xs) => xs.filter((x) => typeof x === 'number' && Number.isFinite(x));
 const count = (xs) => Object.entries(xs.reduce((a, x) => { a[x] = (a[x] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);

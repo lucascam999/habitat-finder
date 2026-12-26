@@ -39,7 +39,7 @@
         },
         "startTime": { "description": "Local start time, HH:MM. Before 05:00 is after midnight on the night of date.", "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
         "endTime": { "description": "Local finish time, HH:MM.", "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
-        "habitatMix": { "description": "Percent of the ground covered in each habitat zone (none is unmapped or cleared). From GPS, or drawn by hand and so an estimate.", "type": "object", "additionalProperties": false, "properties": { "wet-forest-gully": { "type": "number", "minimum": 0, "maximum": 100 }, "woodland-ridge": { "type": "number", "minimum": 0, "maximum": 100 }, "heath-rock": { "type": "number", "minimum": 0, "maximum": 100 }, "wetland-creek": { "type": "number", "minimum": 0, "maximum": 100 }, "none": { "type": "number", "minimum": 0, "maximum": 100 } } },
+        "habitatMix": { "description": "Percent of the ground covered in each habitat zone (none is unmapped or cleared). From GPS, or drawn by hand and so an estimate.", "type": "object", "additionalProperties": false, "properties": { "wet-forest-gully": { "type": "number", "minimum": 0, "maximum": 100 }, "woodland-ridge": { "type": "number", "minimum": 0, "maximum": 100 }, "heath-rock": { "type": "number", "minimum": 0, "maximum": 100 }, "wetland-creek": { "type": "number", "minimum": 0, "maximum": 100 }, "grassy-woodland": { "type": "number", "minimum": 0, "maximum": 100 }, "none": { "type": "number", "minimum": 0, "maximum": 100 } } },
         "hours": { "type": "number", "minimum": 0.1, "maximum": 12 },
         "method": { "enum": ["walk", "cruise"] },
         "found": {
@@ -52,7 +52,7 @@
               "speciesId": { "$ref": "#/$defs/id" },
               "how": { "enum": ["seen", "heard"] },
               "count": { "type": "integer", "minimum": 1 },
-              "habitat": { "description": "Mapped habitat zone where it was found. Never coordinates.", "enum": ["wet-forest-gully", "woodland-ridge", "heath-rock", "wetland-creek"] },
+              "habitat": { "description": "Mapped habitat zone where it was found. Never coordinates.", "enum": ["wet-forest-gully", "woodland-ridge", "heath-rock", "wetland-creek", "grassy-woodland"] },
               "creekM": { "description": "Rough metres to the nearest mapped creek (400 means 400 or more). Left out for threatened species.", "type": "integer", "minimum": 0, "maximum": 400 },
               "roadM": { "description": "Rough metres to the nearest road, as creekM.", "type": "integer", "minimum": 0, "maximum": 400 },
               "micro": { "description": "Microhabitat of each sighting, one per pin. Taps are what Lucas saw; the rest is read from maps and weather at that minute. Never coordinates. Threatened species leave out height, slope, aspect, landform, cliffs, water, plant community and fire.", "type": "array", "items": { "$ref": "#/$defs/micro" } }

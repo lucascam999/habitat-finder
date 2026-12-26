@@ -5,6 +5,7 @@
 const ZONE_WORDS = {
   'wet-forest-gully': 'wet forest gully rainforest moist',
   'woodland-ridge': 'woodland ridge dry forest',
+  'grassy-woodland': 'grassy woodland grassland box gum grass',
   'heath-rock': 'heath rock sandstone outcrop',
   'wetland-creek': 'wetland creek swamp stream water'
 };

@@ -264,7 +264,7 @@ export function forecastMisses(before, after) {
 
 export const GROUP_NAME = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Night snakes', dusk: 'Day reptiles' };
 const GROUP_ORDER = ['frogs', 'geckos', 'snakes', 'dusk'];
-const ZONE_WORD = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek' };
+const ZONE_WORD = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', 'grassy-woodland': 'grassy woodland and grassland' };
 const FACTOR_WORD = { tempWindow: (v) => `${Math.round(v)}\u00b0`, meanMin10: (v) => `Nights averaging ${Math.round(v)}\u00b0 lately`, rhWindow: (v) => `${Math.round(v)}% humidity`, rain72: (v) => `${v} mm of rain in 3 days`, rain24: (v) => `${v} mm of rain in 24 hours`, rainDuring: (v) => `${v} mm/h of rain while out`, windMax: (v) => `${Math.round(v)} km/h wind`, gustMax: (v) => `${Math.round(v)} km/h gusts`, moonlight: () => 'Moonlight', cloudDay: (v) => `${Math.round(v)}% cloud through the day` };
 const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
 

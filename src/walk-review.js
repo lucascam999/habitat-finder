@@ -15,7 +15,7 @@ function el(tag, attrs = {}, ...children) {
 const button = (text, attrs, fn) => { const b = el('button', { type: 'button', ...attrs }, text); b.addEventListener('click', fn); return b; };
 const card = (name, title, ...kids) => el('section', { class: 'card tile rv-card', 'data-rv': name, 'aria-label': title }, el('div', { class: 'label' }, title), ...kids);
 const pct = (p) => (p <= 0 ? '0%' : p < 0.01 ? 'under 1%' : p > 0.99 ? '99%' : `${Math.round(p * 100)}%`);
-const ZONE = { 'wet-forest-gully': 'Wet forest, gully', 'woodland-ridge': 'Woodland, ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland, creek', none: 'Unmapped or cleared' };
+const ZONE = { 'wet-forest-gully': 'Wet forest, gully', 'woodland-ridge': 'Woodland, ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland, creek', 'grassy-woodland': 'Grassy woodland, grassland', none: 'Unmapped or cleared' };
 
 const fold = (summary, ...kids) => el('details', { class: 'rv-fold' }, el('summary', {}, summary), ...kids);
 const dl = (rows) => el('dl', { class: 'rv-dl' }, ...rows.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));

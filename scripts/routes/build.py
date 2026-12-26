@@ -743,7 +743,7 @@ def main():
                     # habitat the map shows there.
                     zd = min(samples, key=lambda x: abs(x[0] - one_way / 2))
                     z = zd[1] if zd[1] != 'none' else 'woodland-ridge'
-                    znames = {'wet-forest-gully': 'Wet forest', 'woodland-ridge': 'Woodland on the ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland'}
+                    znames = {'wet-forest-gully': 'Wet forest', 'woodland-ridge': 'Woodland on the ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland', 'grassy-woodland': 'Grassy woodland'}
                     stops.append({'kind': 'habitat', 'd': zd[0], 'title': znames[z], 'habitat': z,
                                   'text': 'No creek or rock wall is mapped on this stretch. Walk the track edges slowly for snakes crossing, and scan any rock outcrops and fallen timber by headlamp without moving them.'})
                 stops.sort(key=lambda s: s['d'])

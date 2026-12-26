@@ -29,8 +29,10 @@ test('each formation and map unit sits in one zone only', () => {
   }
 });
 
-test('there are exactly the 4 map zones', () => {
-  assert.equal(data['habitat-zones'].length, 4);
+test('the map zones are the 4 Sydney zones plus grassy woodland and grassland', () => {
+  // Lucas approved a fifth zone on 26 Dec 2026 for the tablelands and slopes.
+  assert.deepEqual(data['habitat-zones'].map((z) => z.id).sort(),
+    ['grassy-woodland', 'heath-rock', 'wet-forest-gully', 'wetland-creek', 'woodland-ridge']);
 });
 
 test('species profiles cite evidence that exists', () => {

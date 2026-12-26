@@ -60,8 +60,7 @@
       "id": "woodland-ridge",
       "name": "Woodland and ridge",
       "formations": [
-        "Dry Sclerophyll Forests",
-        "Grassy Woodlands"
+        "Dry Sclerophyll Forests"
       ],
       "mapUnits": [],
       "potential": {
@@ -113,8 +112,7 @@
       "id": "heath-rock",
       "name": "Heath and rock",
       "formations": [
-        "Heathlands",
-        "Grasslands"
+        "Heathlands"
       ],
       "mapUnits": [
         "Rock"
@@ -210,6 +208,64 @@
           "url": "https://data.nsw.gov.au/data/dataset/the-native-vegetation-of-the-sydney-metropolitan-area-oeh-2016-vis-id-4489",
           "title": "Sydney Metro vegetation v3.1 dataset",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "grassy-woodland",
+      "name": "Grassy woodland and grassland",
+      "formations": [
+        "Grassy Woodlands",
+        "Grasslands"
+      ],
+      "mapUnits": [],
+      "potential": {
+        "frogs": {
+          "likelihood": "possible",
+          "why": "Grassland and open-woodland frogs such as Spotted Marsh, Verreaux's, Peron's and the toadlets breed in grassy dams, ditches and flooded grass, but the zone itself is dry ground and frogs need water nearby. The NSW grassland page lists no frogs.",
+          "judgementCall": true,
+          "evidence": [
+            "frogid-grassland-frogs",
+            "nsw-sos-grassland-dragons"
+          ]
+        },
+        "snakes": {
+          "likelihood": "possible",
+          "why": "The Little Whip Snake is primarily nocturnal in grassland and grassy woodland, sheltering under rocks and logs; Red-naped Snakes and Death Adders also use grassland. Night snakes depend on rocks and fallen timber, which clearing and grazing remove.",
+          "judgementCall": true,
+          "evidence": [
+            "bionet-little-whip-snake",
+            "nsw-sos-grassland-dragons",
+            "nesp-reptiles-rural-landscapes"
+          ]
+        },
+        "geckos": {
+          "likelihood": "possible",
+          "why": "Tree dtellas and stone geckos use old woodland trees, logs and rock, and large rock outcrops hold the most reptile species in woodland, but open grassland has little gecko refuge.",
+          "judgementCall": true,
+          "evidence": [
+            "nesp-reptiles-rural-landscapes"
+          ]
+        },
+        "dusk": {
+          "likelihood": "likely",
+          "why": "An open canopy puts sun on the ground. Box Gum Grassy Woodland held 69 reptile species in one monitoring program, and grassland specialists (earless dragons, Striped and Pink-tailed Legless Lizards) live here alongside blue-tongues, bearded dragons and Eastern Brown Snakes.",
+          "judgementCall": true,
+          "evidence": [
+            "kay-2013-box-gum-herps",
+            "nesp-reptiles-rural-landscapes",
+            "bionet-striped-legless-lizard",
+            "bionet-pink-tailed-legless-lizard",
+            "nsw-sos-grassland-dragons"
+          ]
+        }
+      },
+      "notes": "Takes the SVTM formations Grassy Woodlands (from woodland-ridge) and Grasslands (from heath-rock). Most of its value is west of the Divide (Goulburn, Orange, Cowra, Upper Hunter). Large rock outcrops, fallen timber and ungrazed tussocks raise reptile potential inside the zone (nesp-reptiles-rural-landscapes); the zone layer cannot see them.",
+      "sources": [
+        {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3",
+          "title": "NSW State Vegetation Type Map, extant PCTs (vegetation formation per polygon)",
+          "checked": "2026-12-26"
         }
       ]
     }

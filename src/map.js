@@ -21,7 +21,8 @@ export const ZONES = {
   'wet-forest-gully': 'Wet forest / gully',
   'woodland-ridge': 'Woodland / ridge',
   'heath-rock': 'Heath and rock',
-  'wetland-creek': 'Wetland / creek'
+  'wetland-creek': 'Wetland / creek',
+  'grassy-woodland': 'Grassy woodland / grassland'
 };
 
 export const BASEMAPS = {
