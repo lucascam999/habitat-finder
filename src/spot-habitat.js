@@ -35,6 +35,8 @@ export function waterNeed(profiles = [], groupOf = () => null) {
 
 /** Size weights for water species that are not frogs: they keep their own needs (rivers count in full for Water Dragon and turtles). */
 const ANY = { near: 'nearAny', wide: 'wideAny' };
+/** Species that use tidal creeks and estuaries too (profile needs.brackish) read water of every kind. */
+const ALL = { near: 'nearAll', wide: 'wideAll' };
 /** What a gully or dip beside the trail is worth, as a share of a trail beside mapped water (judgement calls; research thread, 26 Dec). */
 export const GULLY = { frogs: 0.15, ephemeralDry: 0.3, ephemeralWet: 0.6, ephemeralSoaked: 1 };
 /** Rain in the last 72 hours (mm) that wets gullies, and that floods them (NSW survey guide for threatened frogs: Giant Burrowing Frog within a week of 100 mm in 3 days). */
@@ -54,13 +56,14 @@ export function gullyWorth(id, group, ephemeral, rain72) {
  * (small streams, soaks, ponds and swamps full, named creeks 0.7, rivers
  * 0.3), other water species any water in full. Unmapped gullies and dips add
  * by gullyWorth(): most for species that breed in temporary water
- * (needs.ephemeral), more after rain. Tidal water never counts. Falls back to
+ * (needs.ephemeral), more after rain. Tidal water counts only for species
+ * shown to use it (needs.brackish: Water Dragon, Eastern Water Skink). Falls back to
  * the 100 m share (freshNearPct) where the trail was not measured. Never
  * below WATER_FLOOR; 1 where nothing was measured or the species does not
  * follow water.
  * @returns {(spotId: string, rain72?: number) => (speciesId: string) => number}
  */
-export function waterShare(checks = [], routes = [], need = () => null, groupOf = () => null, ephemeral = new Set()) {
+export function waterShare(checks = [], routes = [], need = () => null, groupOf = () => null, ephemeral = new Set(), brackish = new Set()) {
   const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
   const at = new Map();
   for (const c of checks) {
@@ -75,7 +78,8 @@ export function waterShare(checks = [], routes = [], need = () => null, groupOf 
       if (!n) return 1;
       if (p.old) return Math.max(p.old[n] / 100, WATER_FLOOR);
       const frog = groupOf(id) === 'frogs';
-      const w = p.trail[frog ? n : ANY[n]] / 100;
+      const all = brackish.has(id) ? p.trail[ALL[n]] : null;
+      const w = (all ?? p.trail[frog ? n : ANY[n]]) / 100;
       const g = ((p.trail.gully ?? 0) / 100) * gullyWorth(id, groupOf(id), ephemeral, rain72);
       return Math.max(Math.min(1, w + g), WATER_FLOOR);
     };

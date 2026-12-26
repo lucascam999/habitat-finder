@@ -11,7 +11,8 @@ For every route option, sampled every 10 m along the line:
 - near: how much of the walk runs beside fresh water, worth 1 within NEAR_FULL
   of it (the map's 10 m accuracy plus the trail edge) falling to 0 at
   NEAR_ZERO, times the water's size weight (small streams, soaks, ponds and
-  swamps 1, named creeks 0.7, rivers 0.3); nearAny the same with every water
+  swamps 1, named creeks 0.7, rivers 0.3); nearAll and wideAll also count
+  tidal creeks and estuary water; nearAny the same with every water
   worth 1 (for species that use rivers too);
 - wide, wideAny: the same within WIDE_FULL to WIDE_ZERO (species that live a
   few hundred metres from water);
@@ -130,10 +131,15 @@ def trail_water(route, cache):
     est = [shape(f['geometry']).buffer(0) for f in streams.query(streams.ESTUARY, box, "TYPE='ESTUARY'", 'TYPE', cache, f'we_{tag}') if f['geometry']]
     salt = unary_union(est) if est else None
     feats = [(proj(shape(f['geometry'])), SIZE[size_of(f, order)]) for i, f in lines.items() if i not in tidal]
+    # Tidal creeks and estuary water, kept apart: only species shown to use
+    # brackish water (profile needs.brackish) count them (27 Dec).
+    salty = [proj(shape(f['geometry'])) for i, f in lines.items() if i in tidal] + [proj(g) for g in est]
     for f in areas:
         g = shape(f['geometry']).buffer(0)
         if salt is None or g.intersection(salt).area < 0.5 * g.area:
             feats.append((proj(g), 1.0))
+        else:
+            salty.append(proj(g))
     ident = lambda g: g
     feats += [(proj(transform(g, lambda xy: xy / np.array([111320 * math.cos(math.radians((box[1] + box[3]) / 2)), 110574]))), 1.0) for g in water.wetland(box, lambda g: transform(g, lambda xy: xy * np.array([111320 * math.cos(math.radians((box[1] + box[3]) / 2)), 110574])))]
     path = dem(box, cache)
@@ -166,6 +172,7 @@ def trail_water(route, cache):
     for g, size in feats:
         by.setdefault(size, []).append(g)
     dists = {size: dist(gs) for size, gs in by.items()}
+    salt_d = dist(salty) if salty else None
     wet_d = distance_transform_edt(~wet) * res if wet is not None and wet.any() else None
     ramp = lambda d, full, zero: np.clip((zero - d) / (zero - full), 0, 1)
     inv = ~t
@@ -187,6 +194,12 @@ def trail_water(route, cache):
             near, nearAny = np.maximum(near, a * size), np.maximum(nearAny, a)
             wide, wideAny = np.maximum(wide, b * size), np.maximum(wideAny, b)
         res_o = {'near': near, 'nearAny': nearAny, 'wide': wide, 'wideAny': wideAny}
+        if salt_d is not None:
+            d = salt_d[rows, cols]
+            res_o['nearAll'] = np.maximum(nearAny, ramp(d, NEAR_FULL, NEAR_ZERO))
+            res_o['wideAll'] = np.maximum(wideAny, ramp(d, WIDE_FULL, WIDE_ZERO))
+        else:
+            res_o['nearAll'], res_o['wideAll'] = nearAny, wideAny
         res_o = {k: round(100 * float(v.mean())) for k, v in res_o.items()}
         if wet_d is not None and CHECK:
             mapped = nearAny >= 1
