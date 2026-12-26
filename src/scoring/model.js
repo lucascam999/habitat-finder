@@ -1,4 +1,4 @@
-// Habitat Finder scoring model: the chance of finding each species tonight.
+// Herp Finder scoring model: the chance of finding each species tonight.
 // Pure functions, no DOM and no network. See docs/research/scoring-model.md.
 //
 // For species s at a spot on a night:

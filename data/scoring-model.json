@@ -186,7 +186,7 @@
             "inat-sydney-weather-fit"
           ],
           "judgementCall": false,
-          "why": "Sydney records: nights under 70% humidity about 0.6 to 0.7 of humid nights. Never a gate (Lucas's rule): the worst case is 0.6.",
+          "why": "Sydney records: nights under 70% humidity about 0.6 to 0.7 of humid nights. Never a gate (our rule): the worst case is 0.6.",
           "affects": "activity"
         },
         {
@@ -218,7 +218,7 @@
           "input": "gustMax",
           "above": 40,
           "label": "Gusts over 40 km/h in the walk window",
-          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "why": "Our safety rule: falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
           "evidence": [
             "nsw-frog-survey-guide-2020"
           ],
@@ -877,7 +877,7 @@
           "input": "gustMax",
           "above": 40,
           "label": "Gusts over 40 km/h in the walk window",
-          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "why": "Our safety rule: falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
           "evidence": [
             "nsw-frog-survey-guide-2020"
           ],
@@ -1363,7 +1363,7 @@
           "input": "gustMax",
           "above": 40,
           "label": "Gusts over 40 km/h in the walk window",
-          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "why": "Our safety rule: falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
           "evidence": [
             "nsw-frog-survey-guide-2020"
           ],
@@ -1697,7 +1697,7 @@
         "end": "sunset+0",
         "best": 3
       },
-      "why": "Day reptiles are searched for by day only, never at night (Lucas's rule). The day is judged on its best 3 hours between sunrise and sunset, so a hot day counts its morning and a cool one its middle.",
+      "why": "Day reptiles are searched for by day only, never at night (our rule). The day is judged on its best 3 hours between sunrise and sunset, so a hot day counts its morning and a cool one its middle.",
       "windowEvidence": [
         "au-threatened-reptile-survey-guidelines",
         "inat-sydney-day-fit"
@@ -1926,7 +1926,7 @@
           "input": "gustMax",
           "above": 40,
           "label": "Gusts over 40 km/h in the walk window",
-          "why": "Lucas's rule (27 Nov 2026): falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
+          "why": "Our safety rule: falling limbs make gusty nights unsafe, and wind scatters calls. Scored on gusts, not just sustained wind.",
           "evidence": [
             "nsw-frog-survey-guide-2020"
           ],

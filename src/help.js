@@ -64,7 +64,7 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ' and councils'),
       el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
       el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
-      p(`${spotCount} spots so far, around Sydney and the upper Blue Mountains. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
+      p(`${spotCount} spots so far, in and around Sydney, the Blue Mountains and further out. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
     ['safe', 'Before you head out', () => [el('ul', { class: 'help-list' },
       el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Several here are deadly, and most of those are out by day.'),
       el('li', {}, 'Wear closed shoes and carry a torch, a spare light, water and a charged phone.'),
@@ -89,7 +89,7 @@ export function openHelp(info) {
   const box = el('div', { id: 'help', class: 'help', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How the app works' },
     el('div', { class: 'help-top' }, el('h2', {}, 'How it works'), close),
     el('div', { class: 'help-body' },
-      p('This app tells you when to go looking for wild frogs, snakes and lizards after dark, and where to look.'),
+      p('This app tells you when to go looking for wild frogs, snakes and lizards, by day or after dark, and where to look.'),
       ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: i === 0 }, el('summary', {}, title), ...body()))));
   const shut = () => { box.remove(); document.removeEventListener('keydown', onKey); from?.focus?.(); };
   const onKey = (e) => {

@@ -1,4 +1,4 @@
-# Habitat Finder: repo rules
+# Herp Finder: repo rules
 
 Read the project brief (habitat-finder-brief.md in project files) before build work.
 
