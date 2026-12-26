@@ -1,4 +1,5 @@
 // Scoring engine rules. Spots and weather here are made up.
+import { searchedShare } from '../../src/feasibility.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { curve, seasonOn, groupConditions, presence, findChance, anyOf, scoreSpot, toTen, rankSpots } from '../../src/scoring/model.js';
@@ -550,6 +551,18 @@ test('street runoff holds back the clean-water frogs only', () => {
   const get = (list, id) => list.find((s) => s.speciesId === id).presence;
   assert.ok(get(run(true), 'red-crowned-toadlet') < get(run(false), 'red-crowned-toadlet'));
   assert.equal(get(run(true), 'tree-frog-a'), get(run(false), 'tree-frog-a'));
+});
+
+test('the part of a walk beside houses gives no search time for bush species, and full time for garden ones', () => {
+  const spot = { id: 'made-up-fence-line', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
+    zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: ['frog-a', 'frog-b'].map((speciesId) => ({ speciesId, group: 'frogs', likelihood: 'likely' })) }] };
+  const profs = new Map(['frog-a', 'frog-b'].map((id) => [id, flatProfile(id, 0.3)]));
+  const at = searchedShare([{ id: spot.id, options: [{ id: 'short', housesPct: 90 }, { id: 'all', housesPct: 25 }] }], [{ id: spot.id, options: [{ id: 'short', pick: 'short' }, { id: 'all', pick: 'main' }] }], [{ id: 'frog-b', gardens: true }]);
+  const run = (searched, hours) => Object.fromEntries(scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups(perfect), date: '2026-12-15', hours, searched }).groups.frogs.species.map((s) => [s.speciesId, s.today]));
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-3, `${a} is not ${b}`);
+  near(run(at(spot.id), 2)['frog-a'], run(null, 1.5)['frog-a']);
+  near(run(at(spot.id), 2)['frog-b'], run(null, 2)['frog-b']);
+  near(run(at('never-measured'), 2)['frog-a'], run(null, 2)['frog-a']);
 });
 
 test("Lucas's walks are a light input: a few walks move a rate well under two-fold, and blanks never touch presence", () => {

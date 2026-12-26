@@ -45,6 +45,10 @@
             }
           }
         },
+        "gardens": {
+          "description": "True when a source in this profile (its where or summary) says the species also lives in gardens, suburbs or on houses, so the part of a walk beside houses counts in full for it. Left out for every other species.",
+          "const": true
+        },
         "notes": {
           "type": "string"
         },
