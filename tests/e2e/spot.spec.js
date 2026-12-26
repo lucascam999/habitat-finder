@@ -126,25 +126,40 @@ test('spot detail: Log a walk opens Me > Walks with that spot picked', async ({ 
   await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
 });
 
-test('park closures: an NPWS closed park drops its spot and shows why', async ({ page }) => {
-  await page.route(/park-alerts\.json/, (route) => route.fulfill({
-    contentType: 'application/json',
-    body: JSON.stringify({
-      schemaVersion: 1,
-      checked: '2026-12-20',
-      alerts: [{ id: 'test-closed', park: 'Test Closed Park', category: 'Closed parks', kind: 'park-closed', title: 'Test Closed Park', text: 'Closed for a made-up test fire.', source: { url: 'https://example.org/alert', title: 'Test alert', checked: '2026-12-20' } }]
-    })
-  }));
+const sydneyDay = (offset = 0) => new Date(Date.now() + offset * 86400000).toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+const closedPark = (dataAsOf) => ({
+  schemaVersion: 1,
+  checked: sydneyDay(),
+  dataAsOf,
+  alerts: [{ id: 'test-closed', park: 'Test Closed Park', category: 'Closed parks', kind: 'park-closed', title: 'Test Closed Park', text: 'Closed for a made-up test fire.', source: { url: 'https://example.org/alert', title: 'Test alert', checked: dataAsOf } }]
+});
+
+async function openClosedSpot(page) {
   await ready(page, '?data=tests/fixtures/good');
   const card = page.locator('#tab-tonight .closed-list');
   await expect(card).toHaveAttribute('data-closed-count', '1');
   await expect(page.locator('#tab-tonight .spot-list [data-spot-id="test-park-cruise"]')).toHaveCount(0);
   await card.locator('summary').click();
   await card.locator('[data-spot-id="test-park-cruise"]').click();
-  const note = page.locator('#tab-spot .closure-note');
-  await expect(note).toHaveAttribute('data-closure', 'closed');
+}
+
+test('park closures: an NPWS closed park drops its spot and shows why', async ({ page }) => {
+  const today = sydneyDay();
+  await page.route(/park-alerts\.json/, (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(closedPark(today)) }));
+  await openClosedSpot(page);
+  const note = page.locator('#tab-spot .closure-note[data-closure="closed"]');
   await expect(note).toContainText('made-up test fire');
-  await expect(note).toContainText('checked 2026-12-20');
+  await expect(note).toContainText(`NPWS alert data from ${today}`);
+  await expect(page.locator('#tab-spot [data-closure="stale"]')).toHaveCount(0);
+});
+
+test('park closures: alert data more than 3 days old says so, with its own date', async ({ page }) => {
+  const old = sydneyDay(-10);
+  await page.route(/park-alerts\.json/, (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(closedPark(old)) }));
+  await openClosedSpot(page);
+  const stale = page.locator('#tab-spot [data-closure="stale"]');
+  await expect(stale).toContainText('Park alerts out of date');
+  await expect(stale).toContainText(`from ${old}, 10 days ago`);
 });
 
 // A made-up cruise road for the fixture cruise spot (the fixture itself keeps
