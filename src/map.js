@@ -10,6 +10,8 @@ export { tilesFor };
 
 // Zones are drawn from this zoom in (Lucas's choice, from the Gemini build).
 export const ZONE_MIN_ZOOM = 13;
+// Other spots in view show as plain dots from this zoom (about 15 km across on a phone).
+export const SPOT_DOTS_MIN_ZOOM = 12;
 // Hanging swamps and soaks on sandstone, matched by vegetation community name.
 // The research file (data/habitat-zones.json) ties upland heath swamps and soaks
 // to Giant Burrowing Frog breeding seeps. Outlined from zoom 13.
@@ -504,17 +506,19 @@ export function mountMap(el, options = {}) {
     onPicked(picked, filter, ranking);
   }
 
-  // Zoomed in (13+), every other spot that fits the toggles and sits in view
-  // also gets a small unranked pin, so remote bush spots outside the top 10/20
-  // (e.g. West Head) are never invisible when he looks at that area.
+  // Zoomed in to a few suburbs across (12+), every other spot that fits the
+  // toggles and sits in view also gets a small plain dot, however low it ranks
+  // and even past the radius ring (Lucas, 26 Dec 2026: the numbered top 10 stays
+  // the same, but he still wants to see the rest when he zooms in). Zoomed out
+  // they go again, so the map never fills with dots.
   const extras = L.layerGroup().addTo(map);
   function drawExtras() {
     extras.clearLayers();
-    if (map.getZoom() < ZONE_MIN_ZOOM) { el.dataset.extraCount = '0'; return; }
+    if (map.getZoom() < SPOT_DOTS_MIN_ZOOM) { el.dataset.extraCount = '0'; return; }
     const shown = new Set(picked.map((p) => p.spot.id));
     const view = map.getBounds().pad(0.2);
     let n = 0;
-    for (const s of candidates(spots, filter)) {
+    for (const s of candidates(spots, { ...filter, radiusKm: Infinity })) {
       if (shown.has(s.id) || !view.contains([s.location.lat, s.location.lng])) continue;
       const icon = L.divIcon({ className: 'hf-spot hf-spot-extra', html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
       const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });
