@@ -59,3 +59,12 @@ Listed first from published lists and ranges, with records as support: Greater B
 - **Weather curves** for the new species are borrowed from their group (share 0), so Intel labels them as estimates. The weekly refit gives a species its own once it has enough records.
 - **Bathurst Grassland Earless Dragon** has no openly licensed photo (`noOpenPhotos`).
 - **Near the start point.** `scripts/species-ranges.py` keeps the 20 km squares each species has 2 or more Atlas records in since 1980. Intel uses them only to choose what to list. Search, targets and the life list still cover every species. Records can include strays, so a listed species is not proof of a wild population.
+
+## 26 Dec 2026 (every species recorded around a live spot)
+Compared Intel with every name the Atlas of Living Australia holds per 20 km square over the whole area (`scripts/species-coverage/`).
+
+- **Added**: Ruddy Tree Frog (split from the Red or Desert Tree Frog in 2025).
+- **Corrected**: Rough-scaled Snake is native on the Central Coast (Australian Museum) and is now a night snake, not a stray. Striped Rocket Frog lives here at its southern edge. All six sea turtles are now marked threatened (nationally listed). Dubious Dtella and Three-toed Snake-skink are strays and hidden.
+- **Filled out**: sea turtles, sea snakes, missing sizes, frog diets. Where research found nothing the profile says so.
+- **Left out**: pets, zoo animals and misfiled names, each with a reason in `scripts/species-coverage/names.json`.
+- `tests/unit/species-coverage.test.js` fails when a new spot's area has a species with no full profile.

@@ -11,7 +11,8 @@
 // 3. Small samples lean on their group's pooled curve: weight n / (n + 60).
 // 4. Base find rate p2: among "herp nights" (one observer, one evening, one
 //    2 km cell, 2+ herp records after 6pm) in cells where the species has ever
-//    been recorded, the share that logged it. People skip common species and
+//    been recorded, the share that logged it. Day reptiles use outings by
+//    day (7am to 7pm) instead. People skip common species and
 //    some nights are short, so this undercounts. Group floors in FLOORS are
 //    judgement calls until Lucas's walk logs calibrate them.
 
@@ -31,8 +32,9 @@ const SHRINK = 60;
 const CELL = 0.02; // degrees, about 2 km
 // Floors (judgement calls). Frogs are mostly heard, and iNaturalist undercounts
 // calls, so common callers (share of herp records 1% or more) start at 0.5,
-// below the 0.70 per-visit night detection in Heard et al. 2006.
-const FLOORS = { frogs: 0.15, frogsCommon: 0.5, snakes: 0.03, geckos: 0.1, dusk: 0.1 };
+// below the 0.70 per-visit night detection in Heard et al. 2006. Day snakes share
+// the night snakes' floor: nobody skips logging one, so few finds means rarely found.
+const FLOORS = { frogs: 0.15, frogsCommon: 0.5, snakes: 0.03, geckos: 0.1, dusk: 0.1, daySnakes: 0.03 };
 const CEILING = 0.9;
 
 const args = process.argv.slice(2);
@@ -209,11 +211,11 @@ async function main() {
       if (lp) hours.get(s.id)[lp.hour]++;
       if (bin >= 0 && bin < AFTER_SUNSET_HOURS && r.time >= '2015') nights.get(s.id)[bin]++;
     }
-    // Night visits (6pm to 3am) for night groups; late-afternoon visits
-    // (3pm to 8pm) for the dusk group.
+    // Night visits (6pm to 3am) for night groups; day visits (7am to 7pm) for
+    // the day group (id dusk).
     const kinds = [];
     if (lp && (lp.hour >= 18 || lp.hour < 3)) kinds.push('night');
-    if (lp && lp.hour >= 15 && lp.hour < 20) kinds.push('dusk');
+    if (lp && lp.hour >= 7 && lp.hour < 19) kinds.push('day');
     if (cell && r.user) {
       for (const kind of kinds) {
         const key = `${kind}|${r.user}|${lp.evening}|${cell}`;
@@ -274,14 +276,14 @@ async function main() {
     const afterSunset = norm(r.night.map((v, i) => wn * v + (1 - wn) * pooled[g].night[i])).map(r2);
 
     const present = cells.get(s.id);
-    const kind = g === 'dusk' ? 'dusk' : 'night';
+    const kind = g === 'dusk' ? 'day' : 'night';
     const nightsHere = herpNights.filter((v) => v.kind === kind && present.has(v.cell));
     const withS = nightsHere.filter((v) => v.species.has(s.id)).length;
-    const floor = g === 'frogs' && r.n / Math.max(1, totalHerps) >= 0.01 ? FLOORS.frogsCommon : FLOORS[g];
+    const floor = g === 'frogs' && r.n / Math.max(1, totalHerps) >= 0.01 ? FLOORS.frogsCommon : g === 'dusk' && s.taxon === 'snake' ? FLOORS.daySnakes : FLOORS[g];
     // Empirical rate with a weak pull to the floor when visits are few.
     const rate = (withS + 2 * floor) / (nightsHere.length + 2);
     const p2 = Math.min(CEILING, Math.max(floor, rate));
-    basis.push(`found on ${withS} of ${nightsHere.length} herp ${kind === 'dusk' ? 'late afternoons' : 'nights'} in its 2 km cells; floor ${floor}`);
+    basis.push(`found on ${withS} of ${nightsHere.length} herp ${kind === 'day' ? 'days' : 'nights'} in its 2 km cells; floor ${floor}`);
     return {
       id: s.id,
       season,

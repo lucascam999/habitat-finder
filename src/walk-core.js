@@ -226,13 +226,14 @@ export function hourlyRows(om, date, startedAt, endedAt, place) {
 
 /**
  * Search windows for the walk's own hours: after sunset for the night groups,
- * the part around sunset for the dusk group. Null where the walk missed it.
+ * daylight up to half an hour past sunset for the day group (`dusk`). Null
+ * where the walk missed it.
  */
 export function walkWindows(date, startedAt, endedAt, sunsetMin) {
   const a = minutesInto(date, startedAt);
   const b = minutesInto(date, endedAt);
   const win = (from, to) => (to - from >= 10 ? { start: hhmm(from), end: hhmm(to), hours: (to - from) / 60 } : null);
-  return { night: win(Math.max(a, sunsetMin), b), dusk: win(Math.max(a, sunsetMin - 60), Math.min(b, sunsetMin + 30)) };
+  return { night: win(Math.max(a, sunsetMin), b), dusk: win(a, Math.min(b, sunsetMin + 30)) };
 }
 export function sunsetMinutes(om, date) {
   const iso = om.daily.sunset[om.daily.time.indexOf(date)];
@@ -261,7 +262,7 @@ export function forecastMisses(before, after) {
 
 // ---- Review ---------------------------------------------------------------
 
-export const GROUP_NAME = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Night snakes', dusk: 'Dusk reptiles' };
+export const GROUP_NAME = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Night snakes', dusk: 'Day reptiles' };
 const GROUP_ORDER = ['frogs', 'geckos', 'snakes', 'dusk'];
 const ZONE_WORD = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek' };
 const FACTOR_WORD = { tempWindow: (v) => `${Math.round(v)}\u00b0`, meanMin10: (v) => `Nights averaging ${Math.round(v)}\u00b0 lately`, rhWindow: (v) => `${Math.round(v)}% humidity`, rain72: (v) => `${v} mm of rain in 3 days`, rain24: (v) => `${v} mm of rain in 24 hours`, rainDuring: (v) => `${v} mm/h of rain while out`, windMax: (v) => `${Math.round(v)} km/h wind`, gustMax: (v) => `${Math.round(v)} km/h gusts`, moonlight: () => 'Moonlight', cloudDay: (v) => `${Math.round(v)}% cloud through the day` };

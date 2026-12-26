@@ -2,7 +2,8 @@
 // unless given), then score. Works in the browser and in Node 18+. The app's
 // own spot scores use src/scores.js (one shared forecast, stored records).
 
-import { forecastUrl, nightInputs } from './weather.js';
+import { forecastUrl } from './weather.js';
+import { groupInputs } from './day.js';
 import { localUrls, parseLocal, since90 } from './local.js';
 import { scoreSpot } from './model.js';
 
@@ -31,7 +32,7 @@ export async function fetchInputs({ lat, lng, date, groupModels, timezone = 'Aus
   const out = {};
   for (const gm of groupModels.values()) {
     try {
-      out[gm.id] = nightInputs(om, date, gm.window, { lat, lng });
+      out[gm.id] = groupInputs(om, date, gm, { lat, lng });
     } catch {
       out[gm.id] = null;
     }

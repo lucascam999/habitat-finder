@@ -180,13 +180,15 @@ test('best spots are the true best of every matching spot, for each filter', asy
     const g = scorer.rows.get(s.id)?.score.groups;
     if (!g) return 0;
     if (f.speciesId) return anyOf(Object.values(g).flatMap((x) => x.species).filter((x) => x.speciesId === f.speciesId).map((x) => x.today));
-    if (f.time === 'dusk') return g.dusk?.today ?? 0;
-    if (f.group !== 'all') return anyOf(['frogs', 'snakes', 'geckos'].flatMap((k) => g[k]?.species ?? []).filter((x) => taxon.get(x.speciesId) === { snakes: 'snake', frogs: 'frog' }[f.group]).map((x) => x.today));
-    return scorer.site(s.id, kmBetween(f.origin, s.location)).value;
+    const kind = (groups) => anyOf(groups.flatMap((k) => g[k]?.species ?? []).filter((x) => taxon.get(x.speciesId) === { snakes: 'snake', frogs: 'frog' }[f.group]).map((x) => x.today));
+    const [day, night] = [f.time !== 'night', f.time !== 'day'];
+    if (f.group !== 'all') return Math.max(day ? kind(['dusk']) : 0, night ? kind(['frogs', 'snakes', 'geckos']) : 0);
+    const site = (time) => scorer.site(s.id, kmBetween(f.origin, s.location), time).value;
+    return Math.max(day ? site('day') : 0, night && !(s.openHoursOnly && day) ? site('night') : 0);
   };
   const filters = [
     {}, { top: 20 }, { radiusKm: 10 }, { radiusKm: 50 }, { mode: 'cruise' }, { effort: 'easy' }, { effort: 'hard' },
-    { group: 'snakes' }, { group: 'frogs' }, { time: 'dusk' }, { speciesId: 'golden-crowned-snake' }, { speciesId: 'giant-burrowing-frog' },
+    { group: 'snakes' }, { group: 'frogs' }, { time: 'day' }, { time: 'night' }, { time: 'day', group: 'snakes' }, { speciesId: 'golden-crowned-snake' }, { speciesId: 'giant-burrowing-frog' },
     { speciesId: 'southern-death-adder', radiusKm: 50 }
   ];
   for (const extra of filters) {

@@ -24,13 +24,14 @@ import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
 import { addFinds, fillFindWeather, findSummary, placedFinds } from './inat-finds.js';
+import { LOGGED_WINDOW } from './scoring/day.js';
 import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
-// night or dusk tag on each species instead of a separate Dusk tab.
+// night or day tag on each species instead of a separate tab.
 const GROUPS = [['all', 'All'], ['frog', 'Frogs'], ['snake', 'Snakes'], ['lizard', 'Lizards'], ['turtle', 'Turtles']];
 const TAXON = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle' };
-const ACTIVITY = { nocturnal: 'nocturnal', crepuscular: 'dusk and dawn', diurnal: 'by day, dusk only' };
+const ACTIVITY = { nocturnal: 'nocturnal', crepuscular: 'dusk and dawn', diurnal: 'by day' };
 const METHOD = {
   'spotlight-walk': 'Spotlight walk', listen: 'Listen', 'dusk-scan': 'Dusk scan', 'road-cruise': 'Road cruise',
   'creek-search': 'Creek search', 'rock-wall': 'Rock wall scan', 'not-a-field-target': 'Not a field target'
@@ -107,7 +108,7 @@ function svg(tag, attrs = {}, ...children) {
   for (const c of children) if (c) node.append(c);
   return node;
 }
-const GROUP_NAME = { frogs: 'frog', snakes: 'night snake', geckos: 'gecko', dusk: 'dusk' };
+const GROUP_NAME = { frogs: 'frog', snakes: 'night snake', geckos: 'gecko', dusk: 'day reptile' };
 const fmt = (x, unit) => `${Math.round(x)}${unit === '%' ? '%' : ` ${unit}`}`;
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -153,7 +154,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   const matrixBox = el('div', { class: 'cc-matrix' },
     el('div', { class: 'cc-y' }, el('span', {}, `${m.rain.max} mm`), el('span', { class: 'cc-ylab' }, rainShort), el('span', {}, '0')),
     el('div', { class: 'cc-plot' }, grid,
-      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, said.past ? 'Temperature while you were out' : groupModel.id === 'dusk' ? 'Temperature around sunset' : 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
+      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, said.past ? 'Temperature while you were out' : groupModel.id === 'dusk' ? 'Temperature, best hours by day' : 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
   const legend = el('div', { class: 'cc-legend' }, el('i', { class: 'cc-ramp', style: `background: linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})` }),
     el('div', { class: 'cc-ends' }, el('span', {}, 'Not worth going'), el('span', {}, 'Perfect')));
   const rainWord = m.rain.input === 'rain24' ? 'in 24 hours' : 'in 3 days';
@@ -239,7 +240,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
       t.walks ? el('p', {}, `${plural(t.walks, 'walk')} where we expect it. ${t.found ? `Found on ${t.found}, ${t.foundRight} of them in the right conditions.` : 'Not found yet.'}`) : list.length ? el('p', {}, 'None of your logged walks were at a spot where we expect this animal, so they are not counted.') : null,
       t.walks ? el('div', { class: 'cc-counts' }, count('right'), count('between'), count('wrong')) : null,
       rated.length ? el('p', { 'data-finds': '' }, `${plural(rated.length, 'more iNaturalist find')} with no walk logged: ${['right', 'between', 'wrong'].map((k) => [rated.filter((f) => f.fit === k).length, FIT[k].toLowerCase()]).filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(', ')}.`) : null,
-      byDay.length ? el('p', { 'data-day-finds': '' }, `${plural(byDay.length, 'iNaturalist find')} by day. The colours are for ${groupModel.id === 'dusk' ? 'around sunset' : 'after dark'}, so these are shown but not rated.`) : null,
+      byDay.length ? el('p', { 'data-day-finds': '' }, `${plural(byDay.length, 'iNaturalist find')} by day. The colours are for after dark, so these are shown but not rated.`) : null,
       finds.length ? el('details', { class: 'cc-each' }, el('summary', {}, 'See each iNaturalist find'), el('ul', {}, ...finds.map((f) => el('li', { 'data-find-id': f.id },
         el('i', { class: 'cc-dot', style: f.day ? false : `background: ${shade(f.v)}`, 'aria-hidden': 'true' }),
         el('div', {}, el('b', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener' }, `${past.when(f.at)}, ${past.clock(f.at)}`)),
@@ -324,6 +325,10 @@ export function renderIntel(root, data, ctx = {}) {
     }
   }
   const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set(['spots']) };
+  // After a refresh: the same search, group, filters and sorting.
+  const kept = ctx.place || {};
+  for (const k of ['q', 'group', 'sort', 'lifeView']) if (typeof kept[k] === typeof (state[k] ?? false)) state[k] = kept[k];
+  if (Array.isArray(kept.filters)) state.filters = new Set(kept.filters);
   const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
 
   // Targets are shared with the map's target picker through ctx when mounted
@@ -441,7 +446,7 @@ export function renderIntel(root, data, ctx = {}) {
           sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
         el('span', { class: 'meta in-sci' }, sp.scientificName),
         el('span', { class: 'in-row-tags' },
-          el('span', { class: `in-when ${when}` }, when === 'dusk' ? 'Dusk' : 'Night'),
+          el('span', { class: `in-when ${when}` }, when === 'dusk' ? (sp.activity === 'crepuscular' ? 'Dusk' : 'Day') : 'Night'),
           notTarget ? el('span', { class: 'in-when nt' }, 'Not a target') : null,
           el('span', { class: 'meta' }, tags.slice(0, 2).join(' · ')),
           (state.sort === 'rare' || state.sort === 'common') && localCounts ? el('span', { class: 'meta in-recs' }, `${localCounts.counts[sp.id] || 0} local records`) : null),
@@ -470,7 +475,7 @@ export function renderIntel(root, data, ctx = {}) {
         thumb(r.sp, photosFor.get(r.sp.id)?.[0]),
         el('span', { class: 'in-row-body' },
           el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName),
-          targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (dusk only)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
+          targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (by day)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
           monthStrip(r, nowMonth)));
       b.addEventListener('click', () => open(r.sp.id));
       return el('li', {}, b);
@@ -485,7 +490,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('summary', {}, el('b', {}, `Peaking in ${month}`), el('span', { class: 'meta' }, `${lead}. ${others} other species peaking.`)),
       ...part('Your targets', list.targets),
       ...part('Also at their best, by night', list.night),
-      ...part('Also at their best, at dusk', list.dusk),
+      ...part('Also at their best, by day', list.dusk),
       el('p', { class: 'meta' }, 'An estimate from Sydney records. Season only, not tonight\'s weather.'));
     card.addEventListener('toggle', () => { state.peakOpen = card.open; });
     return card;
@@ -604,7 +609,7 @@ export function renderIntel(root, data, ctx = {}) {
   function pastWalks(sp) {
     const spotOf = (log) => data.spots.find((s) => s.id === log.spotId) ?? null;
     const locOf = (log) => log.place ?? spotOf(log)?.location ?? null;
-    const usual = { night: groupModels.get(sp.group === 'dusk' ? 'frogs' : sp.group)?.window ?? { start: '20:00', end: '23:00' }, dusk: groupModels.get('dusk')?.window ?? { start: 'sunset-60', end: 'sunset+30' } };
+    const usual = { night: groupModels.get(sp.group === 'dusk' ? 'frogs' : sp.group)?.window ?? { start: '20:00', end: '23:00' }, dusk: LOGGED_WINDOW };
     return {
       on: state.walksFor === sp.id,
       onToggle: (on) => { state.walksFor = on ? sp.id : null; },
@@ -622,7 +627,7 @@ export function renderIntel(root, data, ctx = {}) {
         });
         const noPlace = logs.filter((l) => !locOf(l)).length;
         await fillFinds();
-        const all = addFinds(rows, myFinds(), { speciesId: sp.id, rainInput: m.rain.input, valueAt: m.at, fitOf });
+        const all = addFinds(rows, myFinds(), { speciesId: sp.id, rainInput: m.rain.input, valueAt: m.at, fitOf, dayAnimal: sp.group === 'dusk' });
         return { rows: all.rows, finds: all.finds, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - rows.length, noTime: all.noTime, noWeather: all.noWeather } };
       }
     };
@@ -646,9 +651,9 @@ export function renderIntel(root, data, ctx = {}) {
     const facts = el('div', { class: 'in-facts' });
     const fact = (value, label) => value && facts.append(el('div', {}, el('b', {}, value), el('span', {}, label)));
     fact(p.identification?.size?.replace(/^About /, ''), 'size');
-    fact({ nocturnal: 'Night', crepuscular: 'Dusk', diurnal: 'Day' }[sp.activity], sp.activity === 'diurnal' ? 'dusk group only' : 'active');
+    fact({ nocturnal: 'Night', crepuscular: 'Dusk', diurnal: 'Day' }[sp.activity], sp.activity === 'diurnal' ? 'by day only' : 'active');
     fact(p.triggers?.rain ? 'Rain' : null, p.triggers?.rain);
-    fact(TAXON[sp.taxon], sp.group === 'dusk' ? 'dusk group' : `${sp.group} group`);
+    fact(TAXON[sp.taxon], sp.group === 'dusk' ? 'day group' : `${sp.group} group`);
     const stage = stageOf(id);
     const months = stage ? section('Best months', monthStrip(stage, nowMonth, { large: true }),
       el('p', { class: 'meta' }, [
@@ -799,6 +804,7 @@ export function renderIntel(root, data, ctx = {}) {
   return {
     open,
     isOpen: () => !!state.open,
+    place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters] }),
     refresh: () => draw(),
     // A new username: fetch that person's iNat list now, then redraw.
     userChanged: () => { draw(); return syncInat(true); },

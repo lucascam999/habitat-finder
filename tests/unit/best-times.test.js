@@ -6,8 +6,8 @@ import { sunsetUtc } from '../../src/scoring/astro.js';
 import { clockFactor, nightClock } from '../../src/scoring/night-clock.js';
 import { bestStretch, clockText, evening, inputsAt, runs, spanText } from '../../src/scoring/times.js';
 import { scoreSpot } from '../../src/scoring/model.js';
-import { nightInputs } from '../../src/scoring/weather.js';
-import { headline, scaleTop, series, smoothPath } from '../../src/best-times.js';
+import { groupInputs } from '../../src/scoring/day.js';
+import { bothHeadline, headline, scaleTop, series, smoothPath } from '../../src/best-times.js';
 
 const groupModels = new Map(readJson('data/scoring-model.json').groups.map((g) => [g.id, g]));
 const profiles = new Map(readJson('data/activity-profiles.json').profiles.map((p) => [p.id, p]));
@@ -35,7 +35,7 @@ const spot = { id: 'x', zones: [{ name: 'Z', habitat: 'woodland-ridge', targets:
   { speciesId: 'red-crowned-toadlet', group: 'frogs', likelihood: 'likely' },
   { speciesId: 'eastern-water-skink', group: 'dusk', likelihood: 'likely' }] }] };
 function night(om, extra) {
-  const inputs = Object.fromEntries([...groupModels].map(([id, gm]) => [id, nightInputs(om, DATE, gm.window, place)]));
+  const inputs = Object.fromEntries([...groupModels].map(([id, gm]) => [id, groupInputs(om, DATE, gm, place)]));
   const score = scoreSpot({ spot, groupModels, profiles, inputs, date: DATE });
   return { score, eve: evening(score, { om, date: DATE, place, groupModels, profiles, ...extra }) };
 }
@@ -77,12 +77,18 @@ test('with steady weather the 8 to 11pm average matches the usual chance', () =>
   assert.ok(Math.abs(mean / score.groups.snakes.today - 1) < 0.1, `${mean} vs ${score.groups.snakes.today}`);
 });
 
-test('diurnal species are out of it once the dusk window shuts', () => {
+test('day species run from sunrise to just past sunset and never share a night score', () => {
   assert.ok(night(forecast()).eve.points.every((p) => !p.score.groups.dusk));
-  const { eve } = night(forecast(), { dusk: true });
+  const { eve } = night(forecast(), { parts: ['day', 'night'] });
+  assert.equal(eve.points[0].min, 5 * 60 + 30, 'starts at sunrise');
+  assert.equal(eve.points.at(-1).min, 24 * 60 + 30, 'ends at 1am');
   assert.deepEqual(Object.keys(eve.points[0].score.groups), ['dusk']);
-  assert.ok(eve.points[0].score.groups.dusk.today > 0);
-  for (const p of eve.points.filter((x) => x.min >= 20 * 60 + 35)) assert.equal(p.score.groups.dusk.today, 0);
+  const noon = eve.points.find((p) => p.min === 720);
+  assert.ok(noon.score.groups.dusk.today > 0);
+  assert.equal(noon.score.today, 0, 'night animals add nothing at noon');
+  for (const p of eve.points.filter((x) => x.min >= 20 * 60 + 35)) assert.equal(p.score.groups.dusk, undefined);
+  const day = night(forecast(), { parts: ['day'] }).eve;
+  assert.ok(day.points.every((p) => Object.keys(p.score.groups).join() === 'dusk'));
 });
 
 test('weather is read at the time: temperature between hours, gusts for their own hour', () => {
@@ -106,6 +112,19 @@ test('unsafe hours score 0, keep the calm value, and lead the headline on an uns
   assert.equal(h.title, 'No safe time tonight');
   assert.match(h.line, /gusts to 64 km\/h/);
   assert.equal(h.best, null);
+});
+
+test('day and night together: the better outing still ahead leads, and both are named', () => {
+  const pt = (min, value) => ({ min, value, calm: value, label: (value * 10).toFixed(1), vetoes: [] });
+  const day = [pt(540, 0.3), pt(570, 0.8), pt(600, 0.3)];
+  const dark = [pt(1200, 0.2), pt(1230, 0.5), pt(1260, 0.2)];
+  const outs = [{ part: 'day', rows: day, floor: 0, unsafe: false }, { part: 'night', rows: dark, floor: 0, unsafe: false }];
+  const am = bothHeadline([...day, ...dark], outs, 400);
+  assert.equal(am.title, 'Best 9:30 to 10am');
+  assert.equal(am.line, 'By day: 9:30 to 10am, 8.0/10. After dark: 8:30 to 9pm, 5.0/10.');
+  assert.equal(bothHeadline([...day, ...dark], outs, 900).title, 'Best 8:30 to 9pm', 'a time that has gone never leads');
+  const unsafe = bothHeadline([...day, ...dark], [outs[0], { ...outs[1], unsafe: true }], 400);
+  assert.match(unsafe.line, /After dark: not safe/);
 });
 
 test('best stretch, runs and clock words', () => {

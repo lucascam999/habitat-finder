@@ -118,7 +118,7 @@ export function matrixNodes(rows, name, { words = PAST, common = new Map(), stat
   function draw() {
     const shown = items.filter((r) => on.has(r.id));
     const f = items.find((r) => r.id === focus) ?? null;
-    // Dusk animals are judged on the dusk hours, so they get their own lines.
+    // Day animals are judged on the daylight hours, so they get their own lines.
     const night = shown.find((r) => r.group !== 'dusk')?.wx;
     const dusk = shown.find((r) => r.group === 'dusk')?.wx;
     const had = [night, dusk].filter((w) => w && Number.isFinite(w.tempWindow) && Number.isFinite(w.rain72)).map((w) => ({ w, x: px(w.tempWindow), y: py(w.rain72) }));
@@ -171,7 +171,7 @@ export function matrixNodes(rows, name, { words = PAST, common = new Map(), stat
         ? [el('b', {}, name(f.id)), `: best from ${Math.round(f.ideal.temp)}\u00b0, ${rainText(f)}${wants24 ? `, and ${Math.round(wants24.from)} mm or more in the last day` : ''}. ${words.had} ${Math.round(f.wx.tempWindow)}\u00b0 and ${Math.round(f.wx.rain72)} mm: ${shortfall(f)}.`]
         : ['Tap a species to see its best weather. Green is best.'])),
       el('div', { class: 'wm-keys', role: 'group', 'aria-label': 'Species' }, ...items.filter((r) => on.has(r.id)).map(chip), items.length > first.size ? more : null),
-      el('details', { class: 'wm-read' }, el('summary', { class: 'meta' }, 'How to read this chart'), el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines at dusk.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best.${flat.length ? ' No clear rain preference was found for the ones in the strip underneath, so go by temperature.' : ''} Bubbles that would overlap sit side by side.${state.sort === 'common' ? ' Most common means most sighting records near the spots.' : ''}`)));
+      el('details', { class: 'wm-read' }, el('summary', { class: 'meta' }, 'How to read this chart'), el('p', { class: 'meta' }, `${had.length > 1 ? `Dashed lines are ${words.lines} after dark, dotted lines before dark.` : `The dashed lines cross at ${words.lines}.`} Each bubble is a species at its best.${flat.length ? ' No clear rain preference was found for the ones in the strip underneath, so go by temperature.' : ''} Bubbles that would overlap sit side by side.${state.sort === 'common' ? ' Most common means most sighting records near the spots.' : ''}`)));
   }
   order(sorter.value);
   draw();
