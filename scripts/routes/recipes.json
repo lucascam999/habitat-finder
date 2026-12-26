@@ -6025,6 +6025,184 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "glenbrook-lagoon-loop",
+   "options": [
+    {
+     "id": "track",
+     "label": "Glenbrook Lagoon Circuit",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Loop around the lagoon from the end of Lagoon Drive.",
+     "waypoints": [
+      [
+       150.61495,
+       -33.75512
+      ],
+      [
+       150.61574,
+       -33.75495
+      ],
+      [
+       150.6166,
+       -33.75544
+      ],
+      [
+       150.61879,
+       -33.75675
+      ],
+      [
+       150.61813,
+       -33.75822
+      ],
+      [
+       150.61679,
+       -33.75866
+      ],
+      [
+       150.61579,
+       -33.75903
+      ],
+      [
+       150.61507,
+       -33.75895
+      ],
+      [
+       150.61495,
+       -33.7571
+      ],
+      [
+       150.61476,
+       -33.75575
+      ],
+      [
+       150.61495,
+       -33.75512
+      ]
+     ],
+     "return": "loop",
+     "source": "osm",
+     "allowOffBushland": "The first 130 m is road reserve (cadastre: no lot) between Lagoon Drive and the lagoon reserve, on the published circuit."
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "windsor-downs-mr-corns-trail",
+   "options": [
+    {
+     "id": "track",
+     "label": "Mr Corns Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Flat trail through the woodland from Sanctuary Drive to the clearing near the old water tank, and back the same way.",
+     "waypoints": [
+      [
+       150.80333,
+       -33.66113
+      ],
+      [
+       150.80615,
+       -33.65632
+      ],
+      [
+       150.8052,
+       -33.64981
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "sassafras-gully-springwood",
+   "options": [
+    {
+     "id": "track",
+     "label": "Sassafras Gully Walking Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Down from the end of Sassafras Gully Road to the creek, then along the gully and back the same way.",
+     "waypoints": [
+      [
+       150.55776,
+       -33.70439
+      ],
+      [
+       150.55706,
+       -33.70748
+      ],
+      [
+       150.5514,
+       -33.71211
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "hassans-walls-road-cruise-lithgow",
+   "options": [
+    {
+     "id": "track",
+     "label": "Hassans Walls Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive up through the reserve from Lithgow to the lookout car park, then east along the top road and back.",
+     "waypoints": [
+      [
+       150.1501,
+       -33.4955
+      ],
+      [
+       150.15095,
+       -33.51425
+      ],
+      [
+       150.16419,
+       -33.50491
+      ]
+     ],
+     "return": "same-way"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "caves-road-trail-black-range",
+   "options": [
+    {
+     "id": "track",
+     "label": "Caves Road Trail (Six Foot Track)",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From Black Range campground south-west on the Six Foot Track through tall native forest, and back the same way.",
+     "waypoints": [
+      [
+       150.0488,
+       -33.75465
+      ],
+      [
+       150.0481,
+       -33.7554
+      ],
+      [
+       150.03806,
+       -33.75806
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "allowOffBushland": "The first 125 m crosses Black Range campground, a public camping reserve (lot 7302 DP1135882) on the published Six Foot Track. The park starts right behind it."
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},
