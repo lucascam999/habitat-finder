@@ -27,6 +27,8 @@ async function openIntel(page, hash = '') {
   await expect(page.locator('#tab-intel')).toBeVisible();
 }
 
+const pane = (page, name) => page.locator('.in-tabs').getByRole('button', { name, exact: true }).click();
+
 test('lists every species with search and group filters', async ({ page }) => {
   await openIntel(page);
   const rows = page.locator('#tab-intel [data-species-id]');
@@ -51,6 +53,7 @@ test('lookalikes: side by side, open the other one, and back again', async ({ pa
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
+  await pane(page, 'Identify');
   const card = page.locator('[data-lookalike="dwarf-crowned-snake"]');
   await expect(card).toHaveAttribute('open', '');
   await expect(card.locator('figure img')).toHaveCount(2);
@@ -83,24 +86,47 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
 });
 
-test('field tips: general ones per kind of animal, then steps and facts on a species page', async ({ page }) => {
+test('field tips: a checklist page per kind of animal, ticks kept, back returns to the list', async ({ page }) => {
   await openIntel(page);
-  const card = page.locator('.ft-card');
-  await expect(card.locator('.ft-tips')).toBeHidden();
-  await card.locator('summary').click();
-  await card.getByRole('button', { name: 'Snakes' }).click();
-  await expect(card.getByRole('button', { name: 'Snakes' })).toHaveAttribute('aria-pressed', 'true');
-  expect(await card.locator('.ft-tips li').count()).toBeGreaterThan(3);
-  await expect(card.locator('.ft-tips li').first().locator('a').first()).toHaveAttribute('href', /^https?:/);
+  await page.getByRole('button', { name: /^Field tips/ }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Field tips');
+  await page.getByRole('button', { name: 'Snakes' }).click();
+  await expect(page.getByRole('heading', { name: 'Before you go' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'While you look' })).toBeVisible();
+  await expect(page.locator('.ft-checks li').first().locator('a').first()).toHaveAttribute('href', /^https?:/);
+  const box = page.getByRole('checkbox', { name: /Give it room/ });
+  await box.check();
+  // A refresh in the field keeps the page and the ticks.
+  await page.reload();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Field tips');
+  await page.getByRole('button', { name: 'Snakes' }).click();
+  await expect(box).toBeChecked();
+  await page.getByRole('button', { name: '‹ Intel' }).click();
+  await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();
+  await page.getByRole('button', { name: /^Field tips/ }).click();
+  await page.goBack();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Intel');
+});
+
+test('species page: four tabs, tips first, and a new species starts on Find it', async ({ page }) => {
+  await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
+  await expect(page.locator('.in-tabs button')).toHaveText(['Find it', 'Identify', 'About', 'Season']);
   const how = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'How to find it' }) });
+  await expect(how).toBeVisible();
   expect(await how.locator('.ft-tips li').count()).toBeGreaterThan(2);
+  await pane(page, 'About');
+  await expect(how).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Good to know' })).toBeVisible();
-  // Back on the list the card is as it was left.
+  await pane(page, 'Season');
+  await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
+  // Making it a target redraws the page but keeps the tab.
+  await page.getByRole('button', { name: /target/i }).first().click();
+  await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
   await page.getByRole('button', { name: 'Back to all species' }).click();
-  await expect(card.getByRole('button', { name: 'Snakes' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(card.locator('.ft-tips')).toBeVisible();
+  await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
+  await expect(how).toBeVisible();
 });
 
 test('a species link opens straight to its overview', async ({ page }) => {
@@ -227,6 +253,7 @@ test('star a spot and it shows in Me > Saved; unstar removes it', async ({ page 
 
 test('conditions chart: temperature x rain matrix and one strip per condition, with what each curve is based on', async ({ page }) => {
   await openIntel(page, '#species=red-crowned-toadlet');
+  await pane(page, 'Season');
   const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
   await expect(box).toBeVisible();
   await expect(box.locator('svg.cc-grid rect')).toHaveCount(21 * 17);
@@ -256,6 +283,7 @@ test('conditions chart: past walks show only while the button is on', async ({ p
   await expect(page.locator('#tab-tonight')).toContainText('Forecast from Open-Meteo as of');
   await page.getByRole('tab', { name: 'Intel' }).click();
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
+  await pane(page, 'Season');
   const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
   const button = box.getByRole('button', { name: 'Show my walks and finds' });
   await expect(box.locator('circle.cc-now')).toHaveCount(2); // chart and key
@@ -290,6 +318,7 @@ test('conditions chart: a failed weather lookup says so and leaves the walk out'
   await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', ''));
   await page.route(/archive-api\.open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   await openIntel(page, '#species=red-crowned-toadlet');
+  await pane(page, 'Season');
   await page.locator('[data-past-walks]').click();
   await expect(page.locator('.cc-past')).toContainText('Could not look up the weather for 1 walk');
   await expect(page.locator('.cc-grid .cc-walk')).toHaveCount(0);
@@ -332,6 +361,7 @@ test('conditions chart: iNaturalist finds are plotted with the weather at their 
   await page.route(/api\.inaturalist\.org\/v1\/observations\?/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: list }) }));
   await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'a_friend'));
   await openIntel(page, '#species=broad-tailed-gecko');
+  await pane(page, 'Season');
   await page.getByRole('button', { name: 'Show my walks and finds' }).click();
   const past = page.locator('.cc-past');
   await expect(past.locator('[data-finds]')).toContainText('2 more iNaturalist finds with no walk logged');

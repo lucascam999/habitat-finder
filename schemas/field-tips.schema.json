@@ -32,6 +32,10 @@
             "properties": {
               "title": { "type": "string", "minLength": 1 },
               "text": { "type": "string", "minLength": 1 },
+              "when": {
+                "description": "Animals records only, and required there: before (planning: when to go, what to bring) or during (what to do out there). Groups the checklist.",
+                "enum": ["before", "during"]
+              },
               "basis": {
                 "description": "study: a paper measured it. guide: a museum, government or expert guide says it. account: people who found the animal describe it. estimate: we worked it out from the sources.",
                 "enum": ["study", "guide", "account", "estimate"]

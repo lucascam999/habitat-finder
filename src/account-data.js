@@ -16,7 +16,7 @@ const PREFIX = 'hf.of.';
 const FILTER_KEY = 'hf.mapFilter.v1';
 
 /** Belongs to the phone, whoever is logged in. Any key not listed counts as personal. */
-const PHONE = new Set(['hf.theme.v1', 'hf.phone.v1', 'hf-offline', 'hf-offline-mode', 'hf-offline-v1', 'hf.forecast.v2',
+const PHONE = new Set(['hf.theme.v1', 'hf.tipTicks.v1', 'hf.phone.v1', 'hf-offline', 'hf-offline-mode', 'hf-offline-v1', 'hf.forecast.v2',
   'hf.inatLocalCounts.v1', 'hf-tonight-sort', 'hf.walkMap.v1', 'hf.spotEdits.v1', FILTER_KEY, ACCOUNT_KEY]);
 /** Personal, but not worth a warning: fetched again, or only the last places searched. */
 const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', 'hf.startPlaces.v1', 'hf.joinedWalks.v1', 'hf.sharing.v1', STATE_KEY]);
