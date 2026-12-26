@@ -1,0 +1,163 @@
+{
+  "id": "waterloo-trail-mount-arthur",
+  "name": "Waterloo Trail, Mount Arthur Reserve, Wellington",
+  "subareaId": "mount-arthur",
+  "location": {
+    "lat": -32.553,
+    "lng": 148.903,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Arthur Reserve car park, Bushrangers Creek Road",
+    "lat": -32.54848,
+    "lng": 148.90102,
+    "note": "Loop car park at the picnic area. The trail starts across the road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No hours were found for this reserve car park, so check the signs when you arrive."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "mount-arthur-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Trig Trail and Waterloo Trail",
+    "source": {
+      "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/mount-arthur-reserve",
+      "title": "NSW Government: Mount Arthur Reserve, car park and bushwalking trails",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW Crown Lands",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+      "title": "NSW cadastre: lot 7304 DP1134089, Mount Arthur Reserve, is Crown land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.553&lng=148.903&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 17,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry forest and rocky ground beside the trail",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ragged-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 98,
+    "surface": "Bush track"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Rocky underfoot",
+    "Shared with mountain bikes",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/mount-arthur-reserve",
+        "title": "NSW Government: Mount Arthur Reserve, car park and bushwalking trails",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW cadastre: lot 7304 DP1134089, Mount Arthur Reserve, is Crown land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.553&lng=148.903&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
