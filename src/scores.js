@@ -11,7 +11,7 @@ import { localDate } from './scoring/live.js';
 import { nightInputs, windowHours, roughLines } from './scoring/weather.js';
 import { DAY_GROUP, groupInputs, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
-import { getSnapshot, gridKey } from './scoring/forecast.js';
+import { getSnapshot, gridKey, SHARED_URL } from './scoring/forecast.js';
 import { forecastStore } from './forecast-store.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
@@ -51,6 +51,8 @@ export function createScorer(data, opts = {}) {
   const fetcher = opts.fetcher || ((u, i) => fetch(u, i));
   const storage = 'storage' in opts ? opts.storage : forecastStore;
   const now = opts.now || (() => Date.now());
+  // The shared forecast on the live app (tests and local runs ask Open-Meteo, or pass one in).
+  const sharedUrl = 'sharedUrl' in opts ? opts.sharedUrl : (globalThis.location?.hostname?.endsWith('github.io') ? SHARED_URL : null);
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
   // Learnt once when the app opens, so scores hold still while it is in use.
@@ -86,7 +88,7 @@ export function createScorer(data, opts = {}) {
 
   // One forecast snapshot for every spot, fetched once per scorer.
   let snapshotP = null;
-  const snapshot = () => (snapshotP ??= getSnapshot({ places: allSpots.map((s) => s.location), fetcher, storage, now }));
+  const snapshot = () => (snapshotP ??= getSnapshot({ places: allSpots.map((s) => s.location), fetcher, storage, now, sharedUrl }));
   let snap = null;
 
   // Records: the daily file, else one live lookup; null when neither works.
