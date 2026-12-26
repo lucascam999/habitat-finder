@@ -198,6 +198,24 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 /* Recent places line up with Home and GPS. */
 #start-panel [data-start-recent] { display: contents; }
 
+/* Why this spot: the card under a spot's name (src/why-card.js). */
+.why h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.why-list { list-style: none; margin: 0; padding: 0; font-size: 0.86rem; line-height: 1.4; color: var(--text-soft); }
+.why-list li { display: flex; gap: 8px; padding: 3px 0; }
+.why-list i { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 0.85rem; line-height: 18px; text-align: center; }
+.why-list .good i { background: var(--accent-soft); color: var(--on-accent-soft); }
+.why-list .bad i { background: var(--coral-tint); color: var(--coral); }
+.why-notable { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.why-sub { font-size: 0.78rem; font-weight: 600; margin-bottom: 6px; }
+.why-sub small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); }
+.why-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.why-sp { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.why-pic { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--panel-2); color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.why-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.why-name { font-size: 0.76rem; line-height: 1.25; }
+.why-sp b { font-size: 0.86rem; }
+.why-sp small { font-size: 0.68rem; line-height: 1.25; color: var(--muted); }
+
 /* Distance slider in the start panel. */
 .km-head { display: flex; align-items: baseline; justify-content: space-between; }
 .km-head output { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }

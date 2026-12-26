@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
-import { atHour, routeFakeForecast } from './fake-forecast.js';
+import { atHour, fakeForecastBody, routeFakeForecast } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -669,4 +669,30 @@ test('the kept forecast stays out of the space walks are saved in, however many 
   expect(kept.local).toBeNull();
   expect(kept.used).toBeLessThan(500000);
   expect(kept.store).toBeGreaterThan(1000);
+});
+
+test('why this spot: reasons and notable species head the spot page, and a species opens in Intel @site', async ({ page }) => {
+  await page.goto('/index.html#spot=darri-track');
+  const why = page.locator('#tab-spot .why');
+  await expect(why).toBeVisible({ timeout: 15000 });
+  await expect(why.locator('h3')).toContainText(/^Why /);
+  const n = await why.locator('[data-reason]').count();
+  expect(n).toBeGreaterThan(0);
+  expect(n).toBeLessThanOrEqual(3);
+  // Over the gust limit it says so once, and shows chances for a good night instead (never empty, in any season).
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
+    const body = JSON.parse(fakeForecastBody(route.request().url()));
+    for (const om of [body].flat()) om.hourly.wind_gusts_10m = om.hourly.time.map(() => 60);
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await page.evaluate(async () => (await import('/src/forecast-store.js')).forecastStore.setItem('hf.forecast.v2', 'null'));
+  await page.reload();
+  await expect(why.locator('h3')).toContainText('Why not', { timeout: 15000 });
+  await expect(why.locator('[data-reason="veto"]')).toContainText('Gusts up to 60 km/h');
+  await expect(page.locator('#tab-spot [data-veto]')).toHaveCount(0);
+  const first = why.locator('[data-notable]').first();
+  const id = await first.getAttribute('data-notable');
+  await first.click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
+  await expect(page.locator('#tab-intel h2').first()).toContainText(await page.evaluate(async (x) => (await (await fetch('/data/species.json')).json()).species.find((s) => s.id === x).commonName, id));
 });
