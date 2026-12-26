@@ -4336,6 +4336,187 @@
     }
    ],
    "noBestHabitat": true
+  },
+  {
+   "spotId": "shepherds-gully-old-road",
+   "options": [
+    {
+     "id": "track",
+     "label": "Shepherds Gully Road",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Up the old convict-era road beside the creek and back the same way.",
+     "waypoints": [
+      [
+       150.982448,
+       -33.355009
+      ],
+      [
+       150.986577,
+       -33.360649
+      ],
+      [
+       150.99277,
+       -33.361648
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "mount-olive-trail-popran",
+   "options": [
+    {
+     "id": "track",
+     "label": "Mount Olive Trail and Hominy Creek Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Along the management trail over the sandstone plateau, stopping before the steep drop to Hominy Creek, then back.",
+     "waypoints": [
+      [
+       151.187986,
+       -33.384617
+      ],
+      [
+       151.188434,
+       -33.389555
+      ],
+      [
+       151.182622,
+       -33.396057
+      ],
+      [
+       151.178188,
+       -33.403695
+      ],
+      [
+       151.17666,
+       -33.403988
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm",
+     "cutAtM": 2200
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "john-cousins-track-bathurst",
+   "options": [
+    {
+     "id": "track",
+     "label": "John Cousins Walking Track",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "Loop through the woodland reserve from the Boundary Road entrance.",
+     "waypoints": [
+      [
+       149.549956,
+       -33.423775
+      ],
+      [
+       149.550283,
+       -33.423689
+      ],
+      [
+       149.54975,
+       -33.428911
+      ],
+      [
+       149.548815,
+       -33.433545
+      ],
+      [
+       149.550986,
+       -33.43078
+      ],
+      [
+       149.552025,
+       -33.427227
+      ],
+      [
+       149.551253,
+       -33.424226
+      ],
+      [
+       149.550686,
+       -33.424047
+      ],
+      [
+       149.549956,
+       -33.423775
+      ]
+     ],
+     "return": "loop",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "eskdale-gulf-trail-winburndale",
+   "options": [
+    {
+     "id": "track",
+     "label": "Eskdale Gulf Trail",
+     "mode": "walk",
+     "pick": "main",
+     "summary": "From the edge of the pine forest down into the native bush of the reserve, and back up.",
+     "waypoints": [
+      [
+       149.79315,
+       -33.404953
+      ],
+      [
+       149.79504,
+       -33.401222
+      ],
+      [
+       149.797909,
+       -33.399484
+      ],
+      [
+       149.797263,
+       -33.395701
+      ],
+      [
+       149.795705,
+       -33.393051
+      ]
+     ],
+     "return": "same-way",
+     "source": "osm"
+    }
+   ],
+   "noBestHabitat": true
+  },
+  {
+   "spotId": "glowworm-tunnel-road-cruise",
+   "options": [
+    {
+     "id": "track",
+     "label": "Glowworm Tunnel Road",
+     "mode": "cruise",
+     "pick": "main",
+     "summary": "Slow drive along the last stretch of the unsealed plateau road to the Glow Worm Tunnel car park and back.",
+     "waypoints": [
+      [
+       150.2333,
+       -33.29047
+      ],
+      [
+       150.22319,
+       -33.24791
+      ]
+     ],
+     "return": "same-way"
+    }
+   ],
+   "noBestHabitat": true
   }
  ],
  "notMapped": {},
