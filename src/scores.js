@@ -82,13 +82,14 @@ export function createScorer(data, opts = {}) {
   const lift = visitLift(data.species || [], data['species-profiles'] || []);
   const besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
   const waterOf = waterNeed(data['species-profiles'] || [], (id) => speciesGroup.get(id));
-  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf);
+  const ephemeral = new Set((data['species-profiles'] || []).filter((p) => p.needs?.ephemeral).map((p) => p.id));
+  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf, (id) => speciesGroup.get(id), ephemeral);
   const ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
   // Share of the walk worth searching for a species: away from houses, and for
   // species tied to fresh water, within reach of it (26 Dec).
-  const searchedAt = (spotId) => {
+  const searchedAt = (spotId, inputs = {}) => {
     const bush = besideHouses(spotId);
-    const water = waterAt(spotId);
+    const water = waterAt(spotId, inputs?.frogs?.rain72 ?? 0);
     const own = ownAt(spotId);
     return (id) => bush(id) * water(id) * own(id);
   };
@@ -144,7 +145,7 @@ export function createScorer(data, opts = {}) {
       return { reason: `No forecast for ${day}` };
     }
     if (!listed.has(spot.id)) listed.set(spot.id, spotSpecies({ spot, profiles: profilesAt(spot), local: rec.local, herpTotal: rec.herpTotal, threatened, habitat: habitatFor(spot), speciesGroup, runoff: runoff.has(spot.id), lift }));
-    const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id), lift });
+    const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs), lift });
     return { score: { ...score, region: regionAt(spot)?.id ?? null } };
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [], profilesFor: (id) => regional.profilesFor((data['regional-profiles'] || []).find((r) => r.id === id) ?? null) });
@@ -522,7 +523,7 @@ export function createScorer(data, opts = {}) {
     // Judged by what the other walks taught, never by its own finds.
     let others = calibration;
     if (walkId && calibration) try { others = learn(walkId); } catch { others = null; }
-    const run = (inputs, hours) => ({ ...scoreSpot({ spot, groupModels: new Map([...modelsAt(spot, day)].filter(([id]) => inputs[id])), profiles: profilesAt(spot), inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id), lift }), region: regionAt(spot)?.id ?? null });
+    const run = (inputs, hours) => ({ ...scoreSpot({ spot, groupModels: new Map([...modelsAt(spot, day)].filter(([id]) => inputs[id])), profiles: profilesAt(spot), inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs), lift }), region: regionAt(spot)?.id ?? null });
     const usual = {};
     for (const gm of groupModels.values()) usual[gm.id] = groupInputs(om, day, gm, spot.location);
     const standard = run(usual);
