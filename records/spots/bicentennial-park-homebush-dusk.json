@@ -1,6 +1,10 @@
 {
   "id": "bicentennial-park-homebush-dusk",
-  "name": "Bicentennial Park, Homebush Bay (dusk)",
+  "name": "Bicentennial Park",
+  "formerNames": [
+    "Bicentennial Park, Homebush Bay (dusk)"
+  ],
+  "suburb": "Sydney Olympic Park",
   "subareaId": "homebush-bay-wetlands",
   "location": {
     "lat": -33.8375,
@@ -12,7 +16,9 @@
     "lat": -33.8422,
     "lng": 151.06226,
     "note": "Street parking near the Haslams Creek path. Check the signs: some bays need registration and none allow overnight parking.",
-    "nightGate": {"status":"none"}
+    "nightGate": {
+      "status": "none"
+    }
   },
   "walkInKm": 0,
   "methods": [
@@ -137,7 +143,7 @@
     "Look only: no handling of frogs."
   ],
   "hazards": [
-    "The park closes at sunset: this is a dusk walk, so be out by closing time",
+    "The park closes at sunset",
     "Cyclists use the shared paths: wear a light",
     "Mosquitoes near the wetlands"
   ],

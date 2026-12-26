@@ -24,7 +24,7 @@ export function buildSpotIndex(data) {
   return (data.spots || []).map((spot) => {
     const s = sub.get(spot.subareaId);
     const parts = [
-      spot.name, s?.name, s?.notes, acc.get(spot.accessId)?.name, spot.tenure?.landManager,
+      spot.name, ...(spot.formerNames || []), spot.suburb, s?.name, s?.notes, acc.get(spot.accessId)?.name, spot.tenure?.landManager,
       spot.parking?.name, spot.route?.name, ...(spot.howTo || []),
       ...(spot.methods || []).map((m) => METHOD_WORDS[m] || m),
       ...(spot.zones || []).flatMap((z) => [z.name, ZONE_WORDS[z.habitat] || z.habitat,

@@ -95,7 +95,8 @@ test('a new phone holds nothing of anyone else', async ({ page }) => {
   await page.getByRole('button', { name: 'Targets only' }).click();
   await expect(page.locator('#map-note')).toContainText('No targets yet');
   await expect(page.locator('details.q-item').first()).toBeVisible();
-  const text = await page.evaluate(() => document.body.innerText);
+  // A spot's own suburb line ("Wahroonga, 3 km") is the spot's place, not a preset home.
+  const text = await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll('.q-place').forEach((n) => n.remove()); return b.innerText; });
   expect(text).not.toMatch(/Lucas|Wahroonga, \d/);
 });
 

@@ -19,7 +19,7 @@ const GENERIC = new Set(['track', 'road', 'loop', 'walk', 'creek', 'fire trail',
 
 /** Names a closure notice might use for this spot: its route and its own name. */
 export function spotNames(spot, routeNames = []) {
-  const names = [spot.route?.name, spot.name?.split(/[,(]/)[0], ...routeNames]
+  const names = [spot.route?.name, spot.name?.split(/[,(]/)[0], ...(spot.formerNames || []).map((n) => n.split(/[,(]/)[0]), ...routeNames]
     .filter(Boolean)
     .map((n) => norm(n).trim())
     .filter((n) => n.length >= 6 && !GENERIC.has(n));
