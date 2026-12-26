@@ -15,7 +15,7 @@ beside houses when either is true:
 The real bush starts at the first point with 150 m of track ahead clear of both.
 Outside NSW only the building map answers, so check the aerial photo there.
 """
-import json, math, sys, time, urllib.parse, urllib.request
+import json, math, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
@@ -132,6 +132,7 @@ def measure_all(routes):
 
 
 if __name__ == '__main__':
+    subprocess.run(['node', str(ROOT / 'scripts/records/sync.mjs')], check=True)  # data/routes.json, from records/
     todo = set(sys.argv[1:])
     routes = json.loads((ROOT / 'data' / 'routes.json').read_text())['routes']
     found = measure_all([r for r in routes if not todo or r['id'] in todo])

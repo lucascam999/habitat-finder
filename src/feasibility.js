@@ -11,6 +11,8 @@ export const LIMITS = {
   parkingToStartM: 75, // no gap between the car and the drawn walk
   endToBusyRoadM: 30, // never turn around on the edge of a main road
   onNamedTrackPct: 25, // the main walk must follow the track it is named after
+  housesPct: 33, // share of the walk with houses close by, or squeezed between them
+  bushStartM: 300, // from the start to the first unbroken stretch of real bush
   lengthRatio: 1.3 // stated distance against the mapped line
 };
 
@@ -32,6 +34,8 @@ export function problems(spot, route, check, limits = LIMITS) {
     if (o.streetM > limits.streetM || (o.streetM + o.footpathM) / o.oneWayM > limits.streetShare) add('streets', o.id, `${o.streetM} m on streets and ${o.footpathM} m on street footpaths, of ${o.oneWayM} m`);
     if (o.unmappedM > limits.unmappedM) add('unmapped', o.id, `${o.unmappedM} m has no track on OpenStreetMap`);
     if (o.endToBusyRoadM < limits.endToBusyRoadM) add('ends-on-road', o.id, `turns around ${o.endToBusyRoadM} m from a main road`);
+    if (!(o.housesPct <= limits.housesPct)) add('houses', o.id, o.housesPct === undefined ? 'never measured against houses' : `${o.housesPct}% of the walk is beside houses`);
+    if (o.bushStartM > limits.bushStartM) add('late-bush', o.id, `the real bush starts ${o.bushStartM} m from the start of the walk`);
     const pick = route.options.find((x) => x.id === o.id)?.pick;
     if (pick === 'main' && o.onNamedTrackPct < limits.onNamedTrackPct) add('wrong-track', o.id, `only ${o.onNamedTrackPct}% follows "${spot.route.name}"`);
   }
