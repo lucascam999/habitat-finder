@@ -40,7 +40,7 @@ export function forecastCard({ ids, wx, place, when, hours, speciesById, groupMo
   head.append(title, line);
   const note = document.createElement('p');
   note.className = 'meta';
-  note.textContent = `Forecast for ${place}, ${hours}. Weather only, so a close match can still be a slim chance. The ideals are estimates.`;
+  note.textContent = `Forecast for your top spot, ${place}, ${hours}. Weather only, so a close match can still be a slim chance. The ideals are estimates.`;
   card.append(head, matrixNodes(rows, name, { common, state, mark, words: { had: 'Forecast', lines: 'the forecast', x: `Temperature, ${hours}` } }), note);
   return card;
 }
