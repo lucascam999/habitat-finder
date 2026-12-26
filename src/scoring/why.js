@@ -8,10 +8,10 @@
 //   (what helps) and of those losing the most to them (what holds it back);
 // - trip: search time left after the drive, the walk in and the track.
 // Each is sized in points out of 10, so the biggest ones win. With a species
-// or a Snakes / Frogs filter on, only those animals are looked at.
+// or a Frogs, Lizards or Snakes filter on, only those animals are looked at.
 // Pure functions, no DOM. docs/research/scoring-model.md, "Why this spot".
 import { kindOf, kindWho } from '../animals.js';
-import { BONUS, DAY_SCALE, NOVELTY, PARTS, SCALE, TRIP, worthOf } from './site.js';
+import { DAY_SCALE, PARTS, SCALE, TRIP, novelty, worthOf } from './site.js';
 import { DAY_GROUP, PART_GROUPS, partChance, partOfGroup, partVetoes } from './day.js';
 import { goFor, siteGo } from './go.js';
 import { pct } from './view.js';
@@ -56,7 +56,7 @@ const BIG_SKINK = /^(Tiliqua|Cyclodomorphus|Bellatorias|Egernia)\b/;
 export function isNotable(sp, profile) {
   if (!sp || sp.escapee || (profile?.share ?? 0) >= WHY.everydayShare) return false;
   if (sp.taxon === 'snake') return sp.family !== 'Typhlopidae';
-  if (sp.taxon === 'frog') return sp.family !== 'Bufonidae' && worthOf(sp, profile) >= WHY.frogNovelty;
+  if (sp.taxon === 'frog') return sp.family !== 'Bufonidae' && novelty(profile) >= WHY.frogNovelty;
   return COOL_FAMILIES.has(sp.family) || BIG_SKINK.test(sp.scientificName ?? '');
 }
 

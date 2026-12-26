@@ -7,12 +7,13 @@
 // - a spot with no forecast or no records is NOT scored (never scored as a
 //   perfect night or as zero records), and says why.
 // Display stays elsewhere: this only returns rows.
+import { breather } from './breathe.js';
 import { localDate } from './scoring/live.js';
 import { stormLevel } from './scoring/storms.js';
 import { nightInputs, timeIndex, windowHours, roughLines } from './scoring/weather.js';
 import { DAY_GROUP, groupInputs, hhmm, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
-import { getSnapshot, gridKey, SHARED_URL } from './scoring/forecast.js';
+import { fetchEarly, getSnapshot, gridKey, liveSharedUrl } from './scoring/forecast.js';
 import { forecastStore } from './forecast-store.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
@@ -32,19 +33,6 @@ import { timeLeft } from './gate-hours.js';
 import { kindChance, kindOf } from './animals.js';
 
 const CONCURRENCY = 4;
-/**
- * Hundreds of spots take a moment on a phone: score in short bursts, so a tap
- * or scroll in the middle of it still answers. Await the returned function
- * between spots.
- */
-function breather(burst = 60) {
-  let until = performance.now() + burst;
-  let rest = null;
-  return () => {
-    if (!rest && performance.now() >= until) rest = new Promise((done) => { setTimeout(() => { rest = null; until = performance.now() + burst; done(); }); });
-    return rest;
-  };
-}
 const DAY_TAXA = ['snake', 'lizard', 'turtle'];
 
 /** The same score with every species at its best-night chance. */
@@ -66,11 +54,11 @@ export function recordsFromFile(rec) {
  */
 export function createScorer(data, opts = {}) {
   const date = opts.date || localDate();
-  const fetcher = opts.fetcher || ((u, i) => fetch(u, i));
+  const fetcher = opts.fetcher || ((u, i) => (i ? fetch(u, i) : fetchEarly(u)));
   const storage = 'storage' in opts ? opts.storage : forecastStore;
   const now = opts.now || (() => Date.now());
   // The shared forecast on the live app (tests and local runs ask Open-Meteo, or pass one in).
-  const sharedUrl = 'sharedUrl' in opts ? opts.sharedUrl : (globalThis.location?.hostname?.endsWith('github.io') ? SHARED_URL : null);
+  const sharedUrl = 'sharedUrl' in opts ? opts.sharedUrl : liveSharedUrl();
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   const profiles = new Map((data['activity-profiles'] || []).map((p) => [p.id, p]));
   // Learnt once when the app opens, so scores hold still while it is in use.
@@ -229,13 +217,14 @@ export function createScorer(data, opts = {}) {
   const gateWalks = new Map();
   const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
 
+  let sunset = null; // asked for every score shown, and the same all day
   /**
    * Is there too little daylight left for a day outing (its best hours in a
    * row) on the day being scored? Then All means tonight only. Day, picked on
    * its own, still shows the day.
    */
   const dayOver = (day = date) => day === date && allSpots.length > 0
-    && now() > sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng) - (groupModels.get(DAY_GROUP)?.window.best ?? 0) * 3600000;
+    && now() > (sunset ??= sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng)) - (groupModels.get(DAY_GROUP)?.window.best ?? 0) * 3600000;
   /** The outings a Day / Night / All choice still covers. */
   const partsNow = (time, day = date) => (time === 'all' && dayOver(day) ? ['night'] : partsOf(time));
   /** Late in the day, what is left for a road behind a gate; null when it is not late, not such a road, or one drive no longer fits. */
@@ -255,6 +244,15 @@ export function createScorer(data, opts = {}) {
   function siteOf(spot, full, km, time, given = null) {
     const outings = given ?? partsNow(time, full.date); // what its colour is compared with
     const parts = given ?? partsFor(spot, time, full.date);
+    // The map, the lists and the colours all ask for the same one.
+    if (!siteScores.has(full)) siteScores.set(full, new Map());
+    const done = siteScores.get(full);
+    const key = `${km} ${time} ${outings} ${parts}`;
+    if (!done.has(key)) done.set(key, siteScoreOf(spot, full, km, time, outings, parts));
+    return done.get(key);
+  }
+  const siteScores = new WeakMap(); // score -> its site scores so far
+  function siteScoreOf(spot, full, km, time, outings, parts) {
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
@@ -284,7 +282,8 @@ export function createScorer(data, opts = {}) {
   let drop = new Set(); // species left out (Unseen only: the life list)
   // Each shown score carries where its night sits among past nights (go colours).
   const shown = (row) => { const score = drop.size ? excludeSpecies(row.score, drop) : row.score; return { ...row, score: { ...score, night: nightOf(score) } }; };
-  const resolved = () => allSpots.every((s) => rows.has(s.id) || unscored.has(s.id));
+  // Counted first: this is asked after every spot, and only the last one passes.
+  const resolved = () => rows.size + unscored.size >= allSpots.length && allSpots.every((s) => rows.has(s.id) || unscored.has(s.id));
   // Night verdict and spot tables use every spot, and only once all are
   // scored, so colours never depend on which spots happened to load first.
   // Only spots in the start point's own region count: a Blue Mountains night
@@ -322,6 +321,12 @@ export function createScorer(data, opts = {}) {
     const memo = new Map();
     const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return memo.get(key); };
     const sorted = (xs) => xs.sort((a, b) => a - b);
+    // Chance of missing each species at each spot, worked out in one pass: a list on screen asks for dozens of species.
+    const missedOf = () => once('missed', () => new Map(list.map((r) => {
+      const missed = {};
+      for (const g of Object.values(r.score.groups)) for (const s of g.species) missed[s.speciesId] = (missed[s.speciesId] ?? 1) * (1 - s.today);
+      return [r, missed];
+    })));
     const night = () => once('night', () => summarise(list.map((r) => r.score.night), { safeOnly: true }));
     const scale = !list.length ? null : {
       night: ({ group, speciesId }) => (speciesId ? night().species[speciesId] : night().groups[group]),
@@ -329,8 +334,8 @@ export function createScorer(data, opts = {}) {
         const kind = /^day-(.*)/.exec(table ?? '')?.[1];
         if (!speciesId && kind) return [pct(partChance(r.score, 'day', (id) => taxonOf.get(id) === kind))];
         if (!speciesId) return r.score.groups[table] ? [pct(r.score.groups[table].today)] : [];
-        const mine = Object.values(r.score.groups).flatMap((g) => g.species).filter((s) => s.speciesId === speciesId);
-        return mine.length ? [pct(1 - mine.reduce((m, s) => m * (1 - s.today), 1))] : [];
+        const missed = missedOf().get(r)[speciesId];
+        return missed === undefined ? [] : [pct(1 - missed)];
       }))),
       site: (outings = ['night']) => once(`site ${outings.join()}`, () => ({
         cap: rating?.(day, outings)?.go ?? null,
@@ -468,11 +473,11 @@ export function createScorer(data, opts = {}) {
     return weekPending.get(key);
   }
 
-  /** Score `spots` on each of `dates`. Resolves to [{ spot, date, score }]. */
-  async function scoreWeek(spots, dates = nextDates()) {
+  /** Score `spots` on each of `dates`, in the background if `quiet`. Resolves to [{ spot, date, score }]. */
+  async function scoreWeek(spots, dates = nextDates(), { quiet = false } = {}) {
     const jobs = spots.flatMap((s) => dates.map((d) => [s, d]));
     const out = [];
-    const breathe = breather();
+    const breathe = quiet ? breather(20, { quiet }) : breather();
     const worker = async () => {
       while (jobs.length) {
         await breathe();

@@ -1,8 +1,10 @@
 // The shared forecast feed and the request limits. Places and weather are made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getSnapshot, unpackFeed, gridKey, CHUNK, sharedMaxH } from '../../src/scoring/forecast.js';
-import { packFeed, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
+import { getSnapshot, unpackFeed, gridKey, CHUNK, sharedMaxH, packKept, unpackKept, prefetchShared, fetchEarly } from '../../src/scoring/forecast.js';
+import { fakeForecastBody } from '../e2e/fake-forecast.js';
+import { nightInputs } from '../../src/scoring/weather.js';
+import { packFeed, trimPast, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
 
 const NOW = Date.parse('2026-12-26T05:00:00Z');
 const om = (k) => ({ timezone: 'Australia/Sydney', utc_offset_seconds: 39600, elevation: 100, hourly: { time: ['2026-12-26T00:00', '2026-12-26T01:00'], temperature_2m: [k.length, 20], relative_humidity_2m: [80, 80], precipitation: [0, 0], wind_speed_10m: [5, 5], wind_gusts_10m: [10, 10], cloud_cover: [50, 50], weather_code: [1, 1] }, daily: { time: ['2026-12-26'], temperature_2m_min: [15], sunset: ['2026-12-26T20:05'] } });
@@ -73,4 +75,41 @@ test('the feed stays inside the daily limit as spots grow', () => {
     assert.ok(perDay <= DAILY_BUDGET + 1, `${n} spots: ${Math.round(perDay)} a day`);
   }
   assert.equal(everyHours(229), 3);
+});
+
+test('the kept copy comes back the same, with shared hours written once', async () => {
+  const at = (k, time) => ({ timezone: 'Australia/Sydney', utc_offset_seconds: 39600, hourly: { time, temperature_2m: time.map((_, i) => i + k.length) }, daily: { time: ['2026-12-26'], sunset: [`${k}T20:05`] } });
+  const time = Array.from({ length: 200 }, (_, i) => `2026-12-26T${i}`);
+  const snap = { asOf: '2026-12-26T04:00:00.000Z', source: 'Open-Meteo', byKey: { a: at('a', time), bb: at('bb', [...time]), odd: at('odd', time.slice(5)) } };
+  const text = await packKept(snap);
+  assert.deepEqual(unpackKept(JSON.parse(text)), snap);
+  assert.equal(text.split(`"${time[150]}"`).length - 1, 2); // once for all, once for the odd one out
+  assert.deepEqual(unpackKept(JSON.parse(JSON.stringify(snap))), snap); // a copy from before this
+  assert.equal(unpackKept(null), null);
+});
+
+test('the feed leaves out only past hours no score reads', () => {
+  const full = JSON.parse(fakeForecastBody('https://x/?latitude=-33.7&longitude=151.1'));
+  const slim = trimPast(full);
+  assert.equal(slim.hourly.time.length, full.hourly.time.length - 6 * 24);
+  assert.deepEqual(slim.daily, full.daily);
+  const place = { lat: -33.7, lng: 151.1 };
+  // Every day a phone can score, for every group's hours, from midnight on.
+  for (const date of full.daily.time.slice(10)) {
+    for (const window of [{ start: '00:00', end: '03:00' }, { start: '20:00', end: '23:00' }]) assert.deepEqual(nightInputs(slim, date, window, place), nightInputs(full, date, window, place));
+  }
+});
+
+test('the live feed starts downloading with the app and is used once', async () => {
+  const real = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (url) => { asked.push(url); return ok({ n: asked.length }); };
+  try {
+    prefetchShared('https://feed/a.json');
+    prefetchShared('https://feed/a.json');
+    assert.deepEqual(asked, ['https://feed/a.json']);
+    assert.equal((await (await fetchEarly('https://feed/other.json')).json()).n, 2);
+    assert.equal((await (await fetchEarly('https://feed/a.json')).json()).n, 1);
+    assert.equal((await (await fetchEarly('https://feed/a.json')).json()).n, 3);
+  } finally { globalThis.fetch = real; }
 });

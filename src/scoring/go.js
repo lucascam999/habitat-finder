@@ -171,20 +171,29 @@ let scaleOn = null;
 export function setScale(fn) { scaleOn = fn; }
 const scaleFor = (date) => (date && scaleOn ? scaleOn(date) : null);
 
+/** How many of `arr` (sorted) come before the first that fails `test`. Halving, as Plan asks for every spot on every day. */
+function countWhile(arr, test) {
+  let lo = 0;
+  let hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (test(arr[mid])) lo = mid + 1; else hi = mid;
+  }
+  return lo;
+}
+
 /** Percent of `arr` (sorted) that v beats, counting half of any ties. The best on its own is 100. */
 export function rankIn(arr, v) {
   if (!arr?.length) return null;
-  const below = arr.filter((x) => x < v - 1e-9).length;
-  const ties = arr.filter((x) => Math.abs(x - v) <= 1e-9).length;
+  const below = countWhile(arr, (x) => x < v - 1e-9);
+  const ties = countWhile(arr, (x) => x - v <= 1e-9) - below;
   return ((below + (ties > 1 ? ties / 2 : 1)) / arr.length) * 100;
 }
 
-/** Percent of spots in range whose potential is at or below v (null: unknown). */
+/** Percent of spots in range whose potential (`arr`, sorted) is at or below v (null: unknown). */
 export function spotPercentile(arr, v) {
   if (!arr?.length || v === null || v === undefined) return null;
-  let n = 0;
-  for (const x of arr) if (x <= v + 1e-12) n += 1;
-  return (n / arr.length) * 100;
+  return (countWhile(arr, (x) => x <= v + 1e-12) / arr.length) * 100;
 }
 
 /**

@@ -30,6 +30,9 @@ async function openMap(page, query = '') {
   await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
 }
 
+/** The forecast is kept just after the scores are drawn: wait for it before relying on it. */
+const forecastKept = (page) => expect.poll(() => page.evaluate(async () => ((await (await import('/src/forecast-store.js')).forecastStore.getItem('hf.forecast.v2')) || '').length)).toBeGreaterThan(1000);
+
 test('map: zone-coloured overview zoomed out, full zones from zoom 13, tap a zone @site', async ({ page }) => {
   await openMap(page);
   const box = page.locator('#map');
@@ -576,6 +579,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
     await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
     expect(await snapshot()).toEqual(first);
   }
+  await forecastKept(page);
   // Forecast down inside the hour: the kept snapshot answers, so nothing changes (stale fallback: unit test).
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   // Dropping every route also drops the made-up answers, so put them back: no test may reach the real services.
@@ -830,6 +834,7 @@ test('the kept forecast stays out of the space walks are saved in, however many 
   await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hf.forecast.v2', '{"old":true}'); } });
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  await forecastKept(page);
   const kept = await page.evaluate(async () => ({
     local: localStorage.getItem('hf.forecast.v2'),
     used: Object.keys(localStorage).reduce((n, k) => n + localStorage.getItem(k).length, 0),

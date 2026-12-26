@@ -89,10 +89,10 @@ export function spotView(full, speciesById, { top = 5, time = 'all', part = time
   let headline;
   const vetoes = partVetoes(score, part);
   if (vetoes.length) headline = `Not ${day ? 'today' : 'tonight'}: ${vetoes[0].label.toLowerCase()}`;
-  else if (day) headline = lead && lead.today >= 0.3 ? 'A good day out' : 'A quiet day';
+  else if (day) headline = lead && lead.today >= 0.3 ? 'A good day out' : 'Quiet here today';
   else if (strong.length >= 2) headline = 'An all-round night';
   else if (lead && lead.today >= 0.3) headline = `A ${GROUP_NOUN[lead.id]} night`;
-  else headline = 'A quiet night';
+  else headline = 'Quiet here tonight';
 
   const expected = Math.round(night.reduce((a, g) => a + g.expected, 0) * 10) / 10;
   const finds = expected < 0.5 ? 'a find is a long shot' : `about ${expected} species in ${score.hours} hours`;

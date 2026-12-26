@@ -4,6 +4,7 @@ import { loadAll, dataDir } from './load.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
+import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
@@ -233,6 +234,14 @@ function warningsLine() {
       : possible.length ? el('span', { class: 'storm-note', 'data-storms-possible': possible.join(',') }, ` Storm possible near some spots, ${span(possible)} (1 of 3 forecasts). `) : '',
     el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
+// A week's ratings ask how far every spot is a dozen times over: kept while the start point stays put.
+let farFrom = { at: '', km: new Map() };
+function kmFrom(origin, spot) {
+  const at = `${origin.lat},${origin.lng}`;
+  if (farFrom.at !== at) farFrom = { at, km: new Map() };
+  if (!farFrom.km.has(spot)) farFrom.km.set(spot, kmBetween(origin, spot.location));
+  return farFrom.km.get(spot);
+}
 /**
  * How good a day or night is near the start point (scoring/day-rating.js).
  * Today and Plan both use this, so they always agree. scoreOf gives a spot's
@@ -243,7 +252,7 @@ function ratingFor(spots, scoreOf, part, chase = {}) {
   const { kind, speciesId } = chase;
   // By day a kind counts only where it is out by day, so frogs have no day rating.
   const fits = (s) => (speciesId ? hasTarget(s, speciesId) : matchesTime(s, part, kind && part === 'day' ? kind.id : 'all')) && !(part === 'night' && s.openHoursOnly);
-  return dayRating(spots.filter((s) => !isClosed(s.id) && fits(s)).map((s) => ({ km: kmBetween(origin, s.location), score: scoreOf(s) })).filter((r) => r.score), { part, speciesId, group: kind ? kindWho(kind, part).group : undefined });
+  return dayRating(spots.filter((s) => !isClosed(s.id) && fits(s)).map((s) => ({ km: kmFrom(origin, s), score: scoreOf(s) })).filter((r) => r.score), { part, speciesId, group: kind ? kindWho(kind, part).group : undefined });
 }
 /**
  * The Today icon wears today's rating (Lucas, 26 Dec), so it can be read from
@@ -352,7 +361,7 @@ function siteWorking(site, km, species, view, night) {
   const top = site.top.filter((t) => t.adds >= 0.01).map((t) => `${nameOf(t.speciesId)} (${Math.round(t.today * 100)}%)`);
   const go = siteGo(site);
   const lines = [
-    `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Rare species, many species and snakes count most; common ${site.part === 'day' ? 'skinks' : 'frogs'} count little.`,
+    `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
     `${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}${top.length ? `, most from ${top.join(', ')}` : ''}.`,
     `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,
@@ -752,6 +761,20 @@ const vetoWord = (v) => (/gust/i.test(v.id) ? 'gusty' : /storm/i.test(v.id) ? 's
 function planSpecies(data, spots) {
   const ids = new Set(spots.flatMap((s) => s.zones.flatMap((z) => z.targets || []).map((t) => t.speciesId)));
   return data.species.filter((s) => ids.has(s.id)).sort((a, b) => a.commonName.localeCompare(b.commonName));
+}
+
+/**
+ * Score the week quietly once Today is up and the phone is free, so Plan opens
+ * at once however many spots there are. Opening Plan sooner scores what is left.
+ */
+let planReadied = null;
+function readyPlan(data) {
+  if (!scorer || planReadied === scorer) return;
+  planReadied = scorer;
+  setTimeout(() => {
+    if (document.visibilityState !== 'visible' || planReadied !== scorer) return;
+    scorer.scoreWeek(data.spots.filter((s) => !isClosed(s.id)), scorer.nextDates(7), { quiet: true }).catch((err) => console.warn('[habitat-finder] week ahead', err));
+  }, 4000);
 }
 
 async function drawPlanner() {
@@ -1858,6 +1881,7 @@ async function start() {
   const line = document.getElementById('loading-line');
   if (line) trackLoading(line);
   prefetchHabitat();
+  if (dataDir() === 'data') prefetchShared();
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
@@ -1896,7 +1920,8 @@ async function start() {
   }
 
   appData = data;
-  for (const r of data.routes || []) spotRoutes.set(r.id, withWalkStops(r, data.spots.find((s) => s.id === r.id), data.spots));
+  const spotById = new Map(data.spots.map((s) => [s.id, s]));
+  for (const r of data.routes || []) spotRoutes.set(r.id, withWalkStops(r, spotById.get(r.id), data.spots));
   walkMap = createWalkMap({
     getMap: () => mapCtl,
     routeFor: (id) => spotRoutes.get(id) || null,
@@ -1971,6 +1996,7 @@ async function start() {
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
+        if (ranking === 'tonight') readyPlan(data);
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });

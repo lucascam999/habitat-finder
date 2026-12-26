@@ -47,7 +47,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: angle-headed-dragon",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "asian-house-gecko",
@@ -167,7 +173,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: bandy-bandy",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "bar-sided-skink",
@@ -298,7 +310,13 @@
           "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "bathurst-grassland-earless-dragon",
@@ -360,7 +378,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Bathurst Grassland Earless Dragon",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "beeping-froglet",
@@ -430,7 +454,13 @@
           "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "black-rock-skink",
@@ -590,7 +620,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: blackish-blind-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "blotched-blue-tongue",
@@ -638,8 +674,33 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=37466&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: blotched-blue-tongue",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR00068",
+          "title": "Koenig, Shine & Shea 2001, Wildlife Research 28: 214-227",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Estimate from the related Eastern Blue-tongue, which keeps a home range of about 0.5 to 1.3 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Males about 12,700 m², females 5,100 m², gravid females 1,000 m²; 2 to 7 shelter sites each",
+            "studied": "Tiliqua scincoides",
+            "what": "Radio-tracking of 17 adults (estimate for this species)",
+            "region": "Suburban Sydney",
+            "source": {
+              "url": "https://doi.org/10.1071/WR00068",
+              "title": "Koenig, Shine & Shea 2001, Wildlife Research 28: 214-227",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "blue-mountains-tree-frog",
@@ -699,7 +760,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "blue-mountains-water-skink",
@@ -869,7 +936,13 @@
           "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "bougainvilles-skink",
@@ -1072,8 +1145,46 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=35234&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: broad-headed-snake",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0061711",
+          "title": "Croak, Crowther, Webb & Shine 2013, PLOS ONE 8: e61711",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Uses a home range of about 3 ha, stays about a week in one retreat, then moves roughly 130 to 160 m to the next, often back to the same rocks and trees.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "About 3 ha on average; about 4.4 ha in summer and 0.5 ha in winter",
+            "studied": "Hoplocephalus bungaroides",
+            "what": "Radio-tracking of 9 adults",
+            "region": "Wollemi and Yengo National Parks",
+            "source": {
+              "url": "https://doi.org/10.1371/journal.pone.0061711",
+              "title": "Croak, Crowther, Webb & Shine 2013, PLOS ONE 8: e61711",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "nightly-move",
+            "value": "About 134 m between successive retreats (159 m in a southern study); about 7.9 days in one retreat",
+            "metres": 134,
+            "studied": "Hoplocephalus bungaroides",
+            "what": "Same radio-tracking study",
+            "region": "Wollemi and Yengo National Parks",
+            "source": {
+              "url": "https://doi.org/10.1371/journal.pone.0061711",
+              "title": "Croak, Crowther, Webb & Shine 2013, PLOS ONE 8: e61711",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Population extent is not measured."
+      }
     },
     {
       "id": "broad-palmed-rocket-frog",
@@ -1178,7 +1289,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: broad-shelled-turtle",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "broad-tailed-gecko",
@@ -1318,7 +1435,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Brown-snouted Blind Snake",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "brown-toadlet",
@@ -1464,7 +1587,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: brown-tree-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "burtons-legless-lizard",
@@ -1529,7 +1658,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: burtons-legless-lizard",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "california-kingsnake",
@@ -1561,7 +1696,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: california-kingsnake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "cane-toad",
@@ -1616,9 +1757,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=553515&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: cane-toad",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41598-021-02828-5",
+          "title": "Shine, Alford, Blennerhasset et al. 2021, Scientific Reports 11",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "In long-settled eastern Australian populations toads are fairly sedentary, about 20 m a day, but at an invasion front they travel over 200 m a day.",
+        "figures": [
+          {
+            "measure": "nightly-move",
+            "value": "About 20 m a day in established populations, over 200 m a day at the invasion front",
+            "metres": 20,
+            "studied": "Rhinella marina",
+            "what": "650 radio-tracked toads pooled from 44 studies at 29 sites",
+            "region": "Eastern Australia, northern Australia and the native range",
+            "source": {
+              "url": "https://doi.org/10.1038/s41598-021-02828-5",
+              "title": "Shine, Alford, Blennerhasset et al. 2021, Scientific Reports 11",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Movement on the Sydney fringe, where toads are strays, is not studied."
+      }
     },
     {
       "id": "childrens-python",
@@ -1650,7 +1817,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: childrens-python",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "coastal-banjo-frog",
@@ -1887,7 +2060,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: common-scaly-foot",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "common-tree-snake",
@@ -1939,7 +2118,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: common-tree-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "copper-tailed-skink",
@@ -2297,7 +2482,27 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: diamond-python",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Wide-ranging: home ranges of up to 124 ha that overlap between snakes, and in spring males move long distances, often daily. Pythons also sit still for long spells in one spot.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Large, well-defined, overlapping home ranges of up to 124 ha",
+            "studied": "Morelia spilota spilota",
+            "what": "Radio-tracking of 15 adults for 4 to 32 months",
+            "region": "Two areas near Sydney",
+            "source": {
+              "url": "https://doi.org/10.1071/WR9880515",
+              "title": "Slip & Shine 1988, Australian Wildlife Research 15: 515-531",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Typical distance per move is not given in the abstract."
+      }
     },
     {
       "id": "dubious-dtella",
@@ -2391,7 +2596,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "dwarf-crowned-snake",
@@ -2442,7 +2653,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "Not given in the sources read."
+      "diet": "Not given in the sources read.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "dwyers-snake",
@@ -2524,7 +2741,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Dwyer's Snake",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "eastern-banjo-frog",
@@ -2641,7 +2864,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-bearded-dragon",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "eastern-blue-tongue",
@@ -2696,8 +2925,33 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=37456&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-blue-tongue",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR00068",
+          "title": "Koenig, Shine & Shea 2001, Wildlife Research 28: 214-227",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Keeps a home range of about half a hectare (females) to 1.3 ha (males), moving between 2 to 7 regular shelter sites.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Males about 12,700 m², females 5,100 m², gravid females 1,000 m²; 2 to 7 shelter sites each",
+            "studied": "Tiliqua scincoides",
+            "what": "Radio-tracking of 17 adults over six months",
+            "region": "Suburban Sydney",
+            "source": {
+              "url": "https://doi.org/10.1071/WR00068",
+              "title": "Koenig, Shine & Shea 2001, Wildlife Research 28: 214-227",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Movement in bushland may differ from the suburban study."
+      }
     },
     {
       "id": "eastern-brown-snake",
@@ -2747,7 +3001,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-brown-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "eastern-dwarf-tree-frog",
@@ -2908,6 +3168,12 @@
       "needs": {
         "water": "near",
         "why": "Coastal NSW rivers; almost entirely aquatic (NSW Environment; Hutchinson 2018)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -2960,11 +3226,50 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=39598&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: eastern-snake-necked-turtle",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://researchprofiles.canberra.edu.au/en/publications/terrestrial-activity-movements-and-spatial-ecology-of-an-australi-2/",
+          "title": "Terrestrial activity, movements and spatial ecology of Chelodina longicollis, Austral Ecology 33: 1045-1056 (2008)",
+          "checked": "2026-12-26"
         }
       ],
       "needs": {
         "water": "near",
         "why": "Freshwater swamps, billabongs, lagoons and slow-flowing rivers and creeks (Museums Victoria)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Highly mobile: turtles moved about 2.6 km in total over a home range of about 14 ha, often overland between wetlands, especially after rain.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "13.8 ha (SE 2.8); range length 757 m",
+            "metres": 757,
+            "studied": "Chelodina longicollis",
+            "what": "Radio-tracking and drift fence",
+            "region": "South-eastern Australia",
+            "source": {
+              "url": "https://researchprofiles.canberra.edu.au/en/publications/terrestrial-activity-movements-and-spatial-ecology-of-an-australi-2/",
+              "title": "Terrestrial activity, movements and spatial ecology of Chelodina longicollis, Austral Ecology 33: 1045-1056 (2008)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Total distance moved about 2,608 m (SE 305)",
+            "metres": 2608,
+            "studied": "Chelodina longicollis",
+            "what": "Same study",
+            "region": "South-eastern Australia",
+            "source": {
+              "url": "https://researchprofiles.canberra.edu.au/en/publications/terrestrial-activity-movements-and-spatial-ecology-of-an-australi-2/",
+              "title": "Terrestrial activity, movements and spatial ecology of Chelodina longicollis, Austral Ecology 33: 1045-1056 (2008)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Population extent is not measured."
       }
     },
     {
@@ -3314,7 +3619,13 @@
         ]
       },
       "diet": "Not given in the sources read.",
-      "conservation": "Not listed in NSW (NSW Government)."
+      "conservation": "Not listed in NSW (NSW Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "flatback-sea-turtle",
@@ -3378,7 +3689,13 @@
         ]
       },
       "diet": "Soft corals, sea cucumbers, shrimp, jellyfish and shellfish (Animal Diversity Web, via Wikipedia).",
-      "conservation": "Listed nationally as vulnerable (Australian Government)."
+      "conservation": "Listed nationally as vulnerable (Australian Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "fletchers-frog",
@@ -3436,7 +3753,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "giant-barred-frog",
@@ -3706,7 +4029,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: golden-crowned-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "great-barred-frog",
@@ -3952,7 +4281,13 @@
         ]
       },
       "diet": "Adults mainly graze seagrass (Spotila 2004, via Wikipedia).",
-      "conservation": "Listed nationally as vulnerable (Australian Government) and vulnerable in NSW (NSW Government)."
+      "conservation": "Listed nationally as vulnerable (Australian Government) and vulnerable in NSW (NSW Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "green-thighed-frog",
@@ -4350,7 +4685,13 @@
         ]
       },
       "diet": "Mostly sponges (NSW Government).",
-      "conservation": "Listed nationally as vulnerable (Australian Government)."
+      "conservation": "Listed nationally as vulnerable (Australian Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "heath-monitor",
@@ -4402,8 +4743,33 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=39441&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: heath-monitor",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR9930303",
+          "title": "Weavers 1993, Wildlife Research 20: 303-313",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "related-species",
+        "summary": "Estimate from the related Lace Monitor, whose males average about 65 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Mean 65 ha (SD 34) for adult males",
+            "studied": "Varanus varius",
+            "what": "Radio-tracking of 13 males for 2 to 19 months (estimate for this species)",
+            "region": "Lowland open forest, south-eastern Australia",
+            "source": {
+              "url": "https://doi.org/10.1071/WR9930303",
+              "title": "Weavers 1993, Wildlife Research 20: 303-313",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "highlands-copperhead",
@@ -4469,6 +4835,12 @@
       "needs": {
         "water": "wide",
         "why": "Woodland and open forest, usually near still water such as wetlands and small creeks (Australian Museum)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -4588,7 +4960,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: jacky-dragon",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "jervis-bay-tree-frog",
@@ -4653,7 +5031,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "lace-monitor",
@@ -4707,8 +5091,50 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=39469&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: lace-monitor",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR9930303",
+          "title": "Weavers 1993, Wildlife Research 20: 303-313",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO17078",
+          "title": "Lei 2018, Australian Journal of Zoology 65: 398-407",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Very wide-ranging: males averaged about 65 ha, and coastal adults used anywhere from half a hectare to almost 150 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Mean 65 ha (SD 34) for adult males",
+            "studied": "Varanus varius",
+            "what": "Radio-tracking of 13 males for 2 to 19 months",
+            "region": "Lowland open forest, south-eastern Australia",
+            "source": {
+              "url": "https://doi.org/10.1071/WR9930303",
+              "title": "Weavers 1993, Wildlife Research 20: 303-313",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "home-range",
+            "value": "0.5 to 147 ha across adults of both sexes",
+            "studied": "Varanus varius",
+            "what": "Tracking over two summers",
+            "region": "Coastal Queensland",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO17078",
+              "title": "Lei 2018, Australian Journal of Zoology 65: 398-407",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Population extent is not measured."
+      }
     },
     {
       "id": "land-mullet",
@@ -4763,7 +5189,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: land-mullet",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "leaden-delma",
@@ -4836,7 +5268,13 @@
           "checked": "2026-12-26"
         }
       ],
-      "diet": "Not given in the sources read."
+      "diet": "Not given in the sources read.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "leaf-green-tree-frog",
@@ -4993,7 +5431,13 @@
         ]
       },
       "diet": "Mainly jellyfish (NSW Government).",
-      "conservation": "Listed nationally as endangered (Australian Government). The NSW Government review read here had it as vulnerable in NSW."
+      "conservation": "Listed nationally as endangered (Australian Government). The NSW Government review read here had it as vulnerable in NSW.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "lesueurs-stony-creek-frog",
@@ -5292,7 +5736,13 @@
         ]
       },
       "diet": "Crabs, shellfish and sea urchins (WIRES).",
-      "conservation": "Listed nationally as endangered (Australian Government). The NSW Government review read here had it as vulnerable and recommended endangered."
+      "conservation": "Listed nationally as endangered (Australian Government). The NSW Government review read here had it as vulnerable and recommended endangered.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "mahonys-toadlet",
@@ -5361,6 +5811,12 @@
       "needs": {
         "water": "wide",
         "why": "Up to 400 m from its swamps (FrogID)."
+      },
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -5483,6 +5939,12 @@
       "needs": {
         "water": "wide",
         "why": "Moist, well-vegetated areas: wet forest, creek margins, dams, wetlands (Snake Catchers); close to damp habitats (UOW)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -5515,7 +5977,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: mary-river-turtle",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "mccoys-skink",
@@ -5620,7 +6088,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: mountain-dragon",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "mustard-bellied-snake",
@@ -5680,7 +6154,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: mustard-bellied-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "narrow-fringed-frog",
@@ -5741,7 +6221,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "nobbi-dragon",
@@ -5811,7 +6297,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Nobbi Dragon",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "northern-heath-frog",
@@ -5881,7 +6373,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "olive-headed-sea-snake",
@@ -5935,7 +6433,13 @@
         ]
       },
       "diet": "Not given in the sources read.",
-      "conservation": "Not listed in NSW (NSW Government)."
+      "conservation": "Not listed in NSW (NSW Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "olive-ridley-sea-turtle",
@@ -5999,7 +6503,13 @@
         ]
       },
       "diet": "Crabs, shrimp, shellfish, jellyfish and fish (WIRES; Wikipedia).",
-      "conservation": "Listed nationally as endangered (Australian Government)."
+      "conservation": "Listed nationally as endangered (Australian Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "ornate-burrowing-frog",
@@ -6180,8 +6690,33 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=35235&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: pale-headed-snake",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-arboreal-snakes-ihoplocephalus-stephensiii-ela/",
+          "title": "Fitzgerald, Shine & Lemckert: spatial ecology of Hoplocephalus stephensii (Macquarie University record)",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Estimate from the related Stephens' Banded Snake, which keeps to a set of shelter trees inside a home range of a few to 20 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Males about 20.2 ha, females about 5.4 ha; ranges overlapped by 27% on average",
+            "studied": "Hoplocephalus stephensii",
+            "what": "Radio-tracking of 16 snakes over 25 months (estimate for this species)",
+            "region": "Whian Whian State Forest, north-east NSW",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-arboreal-snakes-ihoplocephalus-stephensiii-ela/",
+              "title": "Fitzgerald, Shine & Lemckert: spatial ecology of Hoplocephalus stephensii (Macquarie University record)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "perons-tree-frog",
@@ -6339,7 +6874,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Pink-tailed Worm-lizard",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "pink-tongued-skink",
@@ -6394,7 +6935,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: pink-tongued-skink",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "pond-slider",
@@ -6437,7 +6984,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: pond-slider",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "proximus-blind-snake",
@@ -6499,7 +7052,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Proximus Blind Snake",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "punctate-worm-skink",
@@ -6621,9 +7180,35 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=25257&lat=-33.716&lng=151.117&radius=100&quality_grade=research",
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: red-backed-toadlet",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+          "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+          "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from the related Brown Toadlet, whose males nest within a few metres of the same spot year after year.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Next-year nests on average 1.9 to 5.4 m from the last; about 76% of males used one breeding patch for life",
+            "metres": 5,
+            "studied": "Pseudophryne bibronii",
+            "what": "Mark-recapture over 8 survey years (estimate for this species)",
+            "region": "Jervis Bay region, NSW",
+            "source": {
+              "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+              "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "red-bellied-black-snake",
@@ -6670,8 +7255,33 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=35153&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: red-bellied-black-snake",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/intraspecific-variation-in-thermoregulation-movements-and-habitat/",
+          "title": "Shine 1987, Journal of Herpetology 21: 165-177",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Activity ranges vary hugely between snakes, from a tiny patch to over 40 ha, and males range further in the mating season.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "About 0.02 ha to over 40 ha; larger in males during mating",
+            "studied": "Pseudechis porphyriacus",
+            "what": "Radio-tracking of 44 snakes for about 90 days each over four years",
+            "region": "Three study areas in south-eastern Australia",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/intraspecific-variation-in-thermoregulation-movements-and-habitat/",
+              "title": "Shine 1987, Journal of Herpetology 21: 165-177",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Daily distances are not given in the abstract."
+      }
     },
     {
       "id": "red-cornsnake",
@@ -6703,7 +7313,13 @@
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: red-cornsnake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "red-crowned-toadlet",
@@ -6951,7 +7567,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: red-naped-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "red-throated-skink",
@@ -7220,6 +7842,12 @@
       "needs": {
         "water": "wide",
         "why": "Rainforest, wet and open forest, heath and grassland near swamps or creeks (Australian Museum)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -7273,8 +7901,33 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=39414&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: sand-monitor",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR9930303",
+          "title": "Weavers 1993, Wildlife Research 20: 303-313",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "related-species",
+        "summary": "Estimate from the related Lace Monitor, whose males average about 65 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Mean 65 ha (SD 34) for adult males",
+            "studied": "Varanus varius",
+            "what": "Radio-tracking of 13 males for 2 to 19 months (estimate for this species)",
+            "region": "Lowland open forest, south-eastern Australia",
+            "source": {
+              "url": "https://doi.org/10.1071/WR9930303",
+              "title": "Weavers 1993, Wildlife Research 20: 303-313",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "saw-shelled-turtle",
@@ -7313,7 +7966,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: saw-shelled-turtle",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "screaming-tree-frog",
@@ -7476,7 +8135,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "Not given in the sources read."
+      "diet": "Not given in the sources read.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "shingleback",
@@ -7518,13 +8183,38 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=37460&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: shingleback",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR00068",
+          "title": "Koenig, Shine & Shea 2001, Wildlife Research 28: 214-227",
+          "checked": "2026-12-26"
         }
       ],
       "identification": {
         "features": "Large, rough, pine-cone scales, a big triangular head and a short, blunt tail, usually dark brown with or without yellow spots (Australian Museum).",
         "size": "Up to 41 cm"
       },
-      "diet": "Plants, snails and beetles; more plant food than other blue-tongues (Australian Museum)."
+      "diet": "Plants, snails and beetles; more plant food than other blue-tongues (Australian Museum).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Estimate from the related Eastern Blue-tongue, which keeps a home range of about 0.5 to 1.3 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Males about 12,700 m², females 5,100 m², gravid females 1,000 m²; 2 to 7 shelter sites each",
+            "studied": "Tiliqua scincoides",
+            "what": "Radio-tracking of 17 adults (estimate for this species)",
+            "region": "Suburban Sydney",
+            "source": {
+              "url": "https://doi.org/10.1071/WR00068",
+              "title": "Koenig, Shine & Shea 2001, Wildlife Research 28: 214-227",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "small-eyed-snake",
@@ -7575,7 +8265,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: small-eyed-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "smooth-toadlet",
@@ -7784,7 +8480,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Southern Brown Tree Frog",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "southern-death-adder",
@@ -7845,7 +8547,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: southern-death-adder",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "southern-forest-coolskink",
@@ -8038,7 +8746,13 @@
           "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "southern-rainbow-skink",
@@ -8371,7 +9085,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: spotted-python",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "stephens-banded-snake",
@@ -8429,8 +9149,46 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=35233&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: stephens-banded-snake",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-arboreal-snakes-ihoplocephalus-stephensiii-ela/",
+          "title": "Fitzgerald, Shine & Lemckert: spatial ecology of Hoplocephalus stephensii (Macquarie University record)",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Sits in one tree hollow for about 8 days at a time, then moves about 120 m at night to another of its 5 to 30 shelter trees. Home ranges are a few to 20 ha.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Males about 20.2 ha, females about 5.4 ha; ranges overlapped by 27% on average",
+            "studied": "Hoplocephalus stephensii",
+            "what": "Radio-tracking of 16 snakes over 25 months",
+            "region": "Whian Whian State Forest, north-east NSW",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-arboreal-snakes-ihoplocephalus-stephensiii-ela/",
+              "title": "Fitzgerald, Shine & Lemckert: spatial ecology of Hoplocephalus stephensii (Macquarie University record)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "nightly-move",
+            "value": "About 124 m on occasional night moves between shelter trees; about 8 days in one hollow",
+            "metres": 124,
+            "studied": "Hoplocephalus stephensii",
+            "what": "Same radio-tracking study",
+            "region": "Whian Whian State Forest, north-east NSW",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-arboreal-snakes-ihoplocephalus-stephensiii-ela/",
+              "title": "Fitzgerald, Shine & Lemckert: spatial ecology of Hoplocephalus stephensii (Macquarie University record)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Population extent is not measured."
+      }
     },
     {
       "id": "striped-marsh-frog",
@@ -8594,7 +9352,13 @@
           }
         ]
       },
-      "conservation": "Not listed; IUCN Least Concern."
+      "conservation": "Not listed; IUCN Least Concern.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "sudells-frog",
@@ -8663,7 +9427,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Sudell's Frog",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "thick-tailed-gecko",
@@ -8941,11 +9711,36 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=35178&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: tiger-snake",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR04020",
+          "title": "Butler, Malone & Clemann 2005, Wildlife Research 32: 165-171",
+          "checked": "2026-12-26"
         }
       ],
       "needs": {
         "water": "wide",
         "why": "Marsh, riparian, open forest and heath, often near creeks, dams and wetlands (Australian Museum)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Resident snakes keep a home range with a core area; moved snakes wander over ranges about six times larger.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "Moved snakes had home ranges about 6 times larger than residents; core ranges were similar",
+            "studied": "Notechis scutatus",
+            "what": "Radio-tracking of 14 snakes (6 resident, 8 moved), spring 2002 to autumn 2003",
+            "region": "Suburban parkland near Melbourne",
+            "source": {
+              "url": "https://doi.org/10.1071/WR04020",
+              "title": "Butler, Malone & Clemann 2005, Wildlife Research 32: 165-171",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Home range areas are not given in the abstract."
       }
     },
     {
@@ -9242,7 +10037,13 @@
         ]
       },
       "diet": "Only fish eggs (NSW Government).",
-      "conservation": "Not listed in NSW (NSW Government)."
+      "conservation": "Not listed in NSW (NSW Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "tusked-frog",
@@ -9305,7 +10106,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "tussock-skink",
@@ -9719,7 +10526,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "wallum-rocket-frog",
@@ -9836,11 +10649,48 @@
           "url": "https://www.inaturalist.org/observations?taxon_id=146186&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: water-dragon",
           "checked": "2026-12-19"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/small-breeding-season-home-ranges-and-egg-laying-migrations-in-ur/",
+          "title": "Baird, Baird & Shine 2021, Journal of Herpetology 55: 404-410",
+          "checked": "2026-12-26"
         }
       ],
       "needs": {
         "water": "near",
         "why": "Flowing water with tree cover and basking sites (Australian Museum)."
+      },
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Small, stable home ranges by the water, reused from year to year; about 4 in 10 females made a one-day trip out to lay eggs.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Breeding-season home ranges small for a large lizard; six females used part of the same areas 7 years apart",
+            "studied": "Intellagama lesueurii",
+            "what": "Daily mapping of females in 2009 and 2016",
+            "region": "Urban creek habitat",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/small-breeding-season-home-ranges-and-egg-laying-migrations-in-ur/",
+              "title": "Baird, Baird & Shine 2021, Journal of Herpetology 55: 404-410",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "25 of 65 females (38%) left their home range for one day, to lay eggs",
+            "studied": "Intellagama lesueurii",
+            "what": "Same study",
+            "region": "Urban creek habitat",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/small-breeding-season-home-ranges-and-egg-laying-migrations-in-ur/",
+              "title": "Baird, Baird & Shine 2021, Journal of Herpetology 55: 404-410",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "Home range areas are not given in the abstract."
       }
     },
     {
@@ -9959,7 +10809,13 @@
           "checked": "2026-12-19"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "white-lipped-snake",
@@ -10004,7 +10860,13 @@
           "title": "iNaturalist research-grade records within 100 km of northern Sydney: white-lipped-snake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "whites-skink",
@@ -10166,7 +11028,13 @@
           "checked": "2026-12-26"
         }
       ],
-      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum)."
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "yellow-bellied-sea-snake",
@@ -10225,7 +11093,13 @@
         ]
       },
       "diet": "Only fish, ambushed near the surface (Australian Museum).",
-      "conservation": "Not listed in NSW (NSW Government)."
+      "conservation": "Not listed in NSW (NSW Government).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "yellow-bellied-water-skink",
@@ -10363,7 +11237,13 @@
           "title": "iNaturalist research-grade records within 50 km of northern Sydney: yellow-faced-whipsnake",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "ruddy-tree-frog",
@@ -10442,7 +11322,13 @@
           "title": "iNaturalist research-grade records within 100 km of Mount Wilson: Ruddy Tree Frog",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "hunter-valley-delma",
@@ -10497,7 +11383,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "friendly-sunskink",
@@ -10691,7 +11583,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "red-tailed-calyptotis",
@@ -11036,7 +11934,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "canberra-grassland-earless-dragon",
@@ -11090,7 +11994,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Dragons default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "striped-legless-lizard",
@@ -11148,7 +12058,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "manning-river-turtle",
@@ -11207,6 +12123,12 @@
         "stream": true,
         "water": "near",
         "why": "Lives only in clear, fast-flowing rivers of the Manning catchment (NSW BioNet)."
+      },
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Turtles default to low fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -11346,7 +12268,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "little-whip-snake",
@@ -11410,7 +12338,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "dendys-toadlet",
@@ -11462,8 +12396,34 @@
           "url": "https://www.ala.org.au/",
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+          "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from the related Brown Toadlet, whose males nest within a few metres of the same spot year after year.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Next-year nests on average 1.9 to 5.4 m from the last; about 76% of males used one breeding patch for life",
+            "metres": 5,
+            "studied": "Pseudophryne bibronii",
+            "what": "Mark-recapture over 8 survey years (estimate for this species)",
+            "region": "Jervis Bay region, NSW",
+            "source": {
+              "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+              "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "davies-tree-frog",
@@ -11526,6 +12486,12 @@
       "needs": {
         "stream": true,
         "why": "Near streams in rainforest and wet sclerophyll forest (FrogID)."
+      },
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
       }
     },
     {
@@ -12201,8 +13167,34 @@
           "url": "https://www.ala.org.au/",
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+          "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+          "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from the related Brown Toadlet, whose males nest within a few metres of the same spot year after year.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Next-year nests on average 1.9 to 5.4 m from the last; about 76% of males used one breeding patch for life",
+            "metres": 5,
+            "studied": "Pseudophryne bibronii",
+            "what": "Mark-recapture over 8 survey years (estimate for this species)",
+            "region": "Jervis Bay region, NSW",
+            "source": {
+              "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+              "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "prong-snouted-blind-snake",
@@ -12251,7 +13243,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "eastern-robust-slider",
@@ -12367,7 +13365,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "hooded-scaly-foot",
@@ -12427,7 +13431,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     },
     {
       "id": "excitable-delma",
@@ -12493,7 +13503,13 @@
           "title": "Atlas of Living Australia: occurrence records",
           "checked": "2026-12-26"
         }
-      ]
+      ],
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied. Legless lizards and large skinks default to medium fidelity.",
+        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
+      }
     }
   ]
 }
