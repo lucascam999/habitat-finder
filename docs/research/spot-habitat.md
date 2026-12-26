@@ -135,3 +135,30 @@ Lucas expected Bobbin Head (Gibberagong Track) to score well by day, but it sat 
   - the 14 busiest walks (300 or more records) averaged 3.6, and the 25 quietest (under 60) averaged 3.8.
 
   Water decides the top of the day list: water dragons, water skinks and goannas. Studies of small urban bushland remnants found that common generalist lizards persist whatever the remnant size, while specialists need the larger reserves (Jellinek et al. 2004). So small reserves get no blanket cut, and specialists are left to their own habitat needs.
+
+## Fire history in the scores (27 Dec 2026)
+
+The research thread gave 41 species a sourced `fire.prefers` (recent, long-unburnt or none). Two checks were run on each preference against public iNaturalist records within 300 m of our walks. A walk counted only where its fire history is known: inside parks, or with a mapped fire.
+
+1. Walks where the species was recorded since 2019, against walks where others of its group were. Measure: AUC on years since the last fire that burnt at least 5% of the walk.
+2. Walk and year pairs from 2010, with years since fire worked out for the year of each record (capped at 20).
+
+Results, the first check then the second:
+
+| Species | Prefers | Check 1 | Check 2 |
+|---|---|---|---|
+| Copper-tailed Skink | recent | 0.59 (53 walks) | 0.61 (107) |
+| Eastern Banjo Frog | recent (related species) | 0.68 (10) | 0.69 (19) |
+| Dark-flecked Garden Skink | long unburnt | 0.51 | 0.57 |
+| Wallum Rocket Frog | recent | 0.54 | 0.55 |
+| Bandy-bandy | long unburnt (related species) | 0.53 | 0.54 |
+| Small-eyed Snake | recent | 0.50 | 0.52 |
+| Burton's Legless Lizard | long unburnt | 0.50 | 0.52 |
+| Cunningham's Skink | long unburnt | 0.48 | 0.48 |
+| Bar-sided Skink | recent (related species) | 0.47 | 0.46 |
+| White's Skink | long unburnt (related species) | 0.50 | 0.41 |
+| Pale-flecked Garden Skink | long unburnt | 0.42 | 0.44 |
+
+Weighted across species, 0.52 and 0.53. So the records barely follow the fire preferences. Records cluster along tracks, and fire maps are coarse beside them.
+
+Only Copper-tailed Skink and Eastern Banjo Frog held up in both checks, so only they are scored (`FIRE_TESTED`, `fireShare()` in `src/spot-habitat.js`). A walk burnt within 5 years counts in full for them, falling to 70% by 20 years. That is then set against the species' typical walk, as for land shape, capped at 1.5 times (judgement calls). Outside parks, a walk with no fire mapped stays unknown. The other preferences stay in the data for a recheck as records grow. The rest of the 41 have too few records to test.

@@ -191,6 +191,50 @@ export function landShare(checks = [], routes = [], profiles = [], water = () =>
   };
 }
 
+/**
+ * Fire, by species (27 Dec, Lucas: count it for species with a preference from
+ * recently burnt to long unburnt). Profiles carry the sourced preference
+ * (fire.prefers); the walk's history comes from scripts/spot-habitat/fire.py.
+ * Only preferences that also held on records count (docs/research/spot-habitat.md,
+ * "Fire history in the scores"): of the 12 tested, only these two did, in both
+ * the walk test and the walk-by-year test. The rest stay in the data unscored.
+ */
+export const FIRE_TESTED = new Set(['copper-tailed-skink', 'eastern-banjo-frog']);
+/** Years since a fire still counted as recent, and by when the walk counts as long unburnt; the least a walk keeps (judgement calls). */
+export const FIRE = { recentYears: 5, longYears: 20, floor: 0.7, cap: 1.5 };
+
+/** @returns {(spotId: string) => (speciesId: string) => number} */
+export function fireShare(checks = [], routes = [], profiles = [], year = new Date().getFullYear()) {
+  const pref = new Map(profiles.filter((p) => FIRE_TESTED.has(p.id) && ['recent', 'long-unburnt'].includes(p.fire?.prefers)).map((p) => [p.id, p.fire.prefers]));
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const since = new Map();
+  for (const c of checks) {
+    const f = (c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0])?.fire;
+    if (!f) continue;
+    // Outside parks, no fire on the map is unknown, never long unburnt.
+    if (f.lastSeason) since.set(c.id, year - Number(f.lastSeason.slice(0, 4)));
+    else if (f.parkPct >= 50) since.set(c.id, FIRE.longYears);
+  }
+  const ramp = (y) => Math.min(1, Math.max(0, (y - FIRE.recentYears) / (FIRE.longYears - FIRE.recentYears)));
+  const raw = (y, p) => (p === 'recent' ? 1 - (1 - FIRE.floor) * ramp(y) : FIRE.floor + (1 - FIRE.floor) * ramp(y));
+  const typical = new Map();
+  const median = (p) => {
+    if (!typical.has(p)) {
+      const v = [...since.values()].map((y) => raw(y, p)).sort((a, b) => a - b);
+      typical.set(p, v.length ? v[Math.floor(v.length / 2)] : 1);
+    }
+    return typical.get(p);
+  };
+  return (spotId) => {
+    const y = since.get(spotId);
+    return (id) => {
+      const p = pref.get(id);
+      if (!p || y === undefined) return 1;
+      return Math.min(raw(y, p) / median(p), FIRE.cap);
+    };
+  };
+}
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...
