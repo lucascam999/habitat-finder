@@ -288,6 +288,7 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-stats span { font-size: 0.68rem; color: var(--muted); }
 .profile-box { position: relative; }
 .profile { display: block; width: 100%; height: 64px; }
+.profile-wait { height: 64px; }
 .profile-axis { position: absolute; left: 2px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.62rem; color: var(--muted); pointer-events: none; }
 .sd-gap { margin-top: 10px; }
 .sd-mix { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 4px; background: var(--panel-2); }

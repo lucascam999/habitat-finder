@@ -8,6 +8,7 @@
 
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { roadInNote } from './road-in.js';
+import { hasLines } from './route-lines.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
@@ -272,7 +273,7 @@ function profileSvg(o, colour) {
 /**
  * Draw the spot detail into root.
  * @param {HTMLElement} root
- * @param {object} ctx { spot, route, access, speciesById, scoreView, selected, onSelect(optionId), onClose() }
+ * @param {object} ctx { spot, route, access, speciesById, scoreView, selected, onSelect(optionId), onClose(), linesFailed, onRetryLines() }
  */
 function shareButton(onShare) {
   const b = el('button', { type: 'button', class: 'btn', 'data-share-night': '' }, 'Share this night');
@@ -450,6 +451,9 @@ export function renderSpotDetail(root, ctx) {
   const { spot, route, access, speciesById, scoreView } = ctx;
   const options = orderedOptions(route);
   const o = options.find((x) => x.id === ctx.selected) || defaultOption(route);
+  // The line, heights and stops arrive just after the page (src/route-lines.js).
+  const waiting = Boolean(o) && !hasLines(route);
+  const waitText = (what) => el('div', { class: 'meta' }, ctx.linesFailed ? `No signal to load ${what}.` : `Loading ${what}...`);
 
   const head = el('div', { class: 'sd-head' },
     el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Back' }, '\u2039'),
@@ -507,6 +511,11 @@ export function renderSpotDetail(root, ctx) {
     const stats = el('div', { class: 'sd-stats' });
     for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
     parts.push(el('p', { class: 'sd-summary' }, o.summary), stats);
+    if (waiting && ctx.linesFailed) {
+      const again = el('button', { type: 'button', class: 'linkish', 'data-lines-again': '' }, 'Try again');
+      again.addEventListener('click', () => ctx.onRetryLines?.());
+      parts.push(el('div', { class: 'card sd-note', role: 'status', 'data-lines-failed': '' }, 'The route line could not load without signal. ', again));
+    }
     if (o.accessLeg) parts.push(el('div', { class: `gate-warn note sd-access${o.accessLeg.openRoadM ? ' road' : ''}`, role: 'note', 'data-access-leg': '' }, accessLegLine(o.accessLeg, o.parking)));
     if (o.parking) {
       parts.push(el('div', { class: 'card sd-note' }, `Starts from ${o.parking.name}, not the main spot parking.`));
@@ -518,13 +527,15 @@ export function renderSpotDetail(root, ctx) {
     parts.push(
       el('div', { class: 'card sd-section', 'data-section': 'climb' },
         el('div', { class: 'label' }, o.return === 'same-way' ? 'Climb profile, there and back' : 'Climb profile'),
-        profileSvg(o, ROUTE_COLOURS[o.pick]),
+        waiting ? el('div', { class: 'profile-wait' }, waitText('the climb')) : profileSvg(o, ROUTE_COLOURS[o.pick]),
         el('div', { class: 'label sd-gap' }, 'Habitat along this route'),
         bar,
         el('div', { class: 'meta' }, mix.map((m) => `${m.label} ${m.pct}%`).join(', '))));
 
     const stops = o.stops || [];
-    if (stops.length) {
+    if (stops.length && waiting) {
+      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), waitText('the stops')));
+    } else if (stops.length) {
       const list = el('ol', { class: 'sd-stops' });
       const said = new Map(); // text already shown, so repeat stops stay short
       for (const st of stops) {
@@ -610,7 +621,8 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'label' }, 'Rock underfoot'), rockBody);
   parts.push(rockBox);
   const points = o?.path?.length ? o.path : [[spot.location.lat, spot.location.lng]];
-  loadRock().then((fc) => {
+  // While the line is on its way the page is about to be drawn again, so wait for it.
+  if (!waiting || ctx.linesFailed) loadRock().then((fc) => {
     const mix = rockMix(fc, points);
     (rockBox.fold || rockBox).dataset.rock = mix.length ? 'ready' : 'none';
     if (!mix.length) {
@@ -660,7 +672,7 @@ export function renderSpotDetail(root, ctx) {
     ctx.onLog ? logButton(ctx.onLog) : null,
     ctx.onShare ? shareButton(ctx.onShare) : null));
 
-  if (route) {
+  if (route?.sources) {
     parts.push(el('details', { class: 'meta sd-sources' }, el('summary', {}, 'Map credits'),
       ...route.sources.flatMap((s, i) => [i ? '; ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
   }

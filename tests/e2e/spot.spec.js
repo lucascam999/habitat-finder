@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
+import { fakeForecastBody } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -287,4 +288,53 @@ test('Today Saved filter lists saved spots with a green star; targets carry the 
   // A target species shows the target mark in Intel.
   await page.getByRole('tab', { name: 'Intel' }).click();
   await expect(page.locator('#tab-intel [data-species-id] .mk-target').first()).toBeVisible();
+});
+
+test('spot detail: a route line is fetched when its spot is opened, and drawn in place @site', async ({ page }) => {
+  const asked = [];
+  let hold = null;
+  await page.route(/records\/routes\//, async (route) => { asked.push(route.request().url().match(/([^/]+)\.json/)[1]); await hold; await route.continue(); });
+  await ready(page);
+  expect(asked).toEqual([]);
+  let go;
+  hold = new Promise((resolve) => { go = resolve; });
+  await page.evaluate(() => { location.hash = '#spot=darri-track'; });
+  const detail = page.locator('#tab-spot');
+  // The page is there at once, with the numbers. Only the line, climb and stops are on their way.
+  await expect(detail.locator('.sd-stats')).toBeVisible();
+  await detail.locator('[data-open-all]').click();
+  await expect(detail.locator('.profile-wait')).toHaveText('Loading the climb...');
+  await expect(page.locator('#map .hf-route')).toHaveCount(0);
+  const view = () => page.evaluate(() => { const m = window.__hfMap.map; const c = m.getCenter(); return [c.lat.toFixed(4), c.lng.toFixed(4), m.getZoom()]; });
+  await page.waitForTimeout(600); // the map settles on the box round the route
+  const before = await view();
+  go();
+  await expect(page.locator('#map .hf-route')).toHaveCount(5);
+  await expect(detail.locator('.profile polyline')).toBeVisible(); // still open
+  await expect(detail.locator('.sd-stops li').first()).toBeVisible();
+  expect(await view()).toEqual(before);
+  expect(asked.filter((id) => id === 'darri-track')).toHaveLength(1);
+});
+
+test('spot detail: signal lost with the app open, saved spots still have their lines and others say why not', async ({ page, context }, testInfo) => {
+  await page.addInitScript(() => localStorage.setItem('hf.savedSpots.v1', '["darri-track"]'));
+  // This forecast is made up, so today's picks are ready too, as they are on a real day.
+  await page.route(/api\.open-meteo\.com/, (route) => route.fulfill({ contentType: 'application/json', body: fakeForecastBody(route.request().url()) }));
+  const got = new Set();
+  page.on('response', (r) => { const m = r.url().match(/records\/routes\/(.+)\.json/); if (m) got.add(m[1]); });
+  await ready(page);
+  await expect.poll(() => got.size).toBeGreaterThan(5);
+  await page.waitForLoadState('networkidle');
+  const other = await page.evaluate(async (have) => (await (await fetch('data/routes.json')).json()).routes.find((r) => !have.includes(r.id) && r.options[0]?.mode === 'walk').id, [...got]);
+  await context.setOffline(true);
+  await page.evaluate(() => { location.hash = '#spot=darri-track'; });
+  await expect(page.locator('#map .hf-route')).toHaveCount(5);
+  await page.evaluate((id) => { location.hash = `#spot=${id}`; }, other);
+  await expect(page.locator('#tab-spot [data-lines-failed]')).toBeVisible();
+  await expect(page.locator('#map .hf-route')).toHaveCount(0);
+  await context.setOffline(false);
+  await expect(page.locator('#map .hf-route').first()).toBeAttached();
+  await expect(page.locator('#tab-spot [data-lines-failed]')).toHaveCount(0);
+  // Map pictures nobody saved fail to load with no signal; anything else is a bug.
+  testInfo.errors_ = testInfo.errors_.filter((e) => !(/ERR_INTERNET_DISCONNECTED/.test(e) && !/records\/routes/.test(e)));
 });

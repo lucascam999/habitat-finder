@@ -1,6 +1,7 @@
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
-import { loadAll, dataDir } from './load.js';
+import { loadAll, dataDir, fetchJson } from './load.js';
+import { ALL_ROUTES, createRouteLines } from './route-lines.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
@@ -18,7 +19,7 @@ import { keepPlace, lastPlace, restoreScroll } from './reopen.js';
 import { mountHelp } from './help.js';
 import { toolFold } from './fold.js';
 import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
-import { spotsToSave } from './offline.js';
+import { savedJson, spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -907,6 +908,30 @@ let spotEditsShown = '';
 let walkMap = null;
 let spotReturnTab = 'tonight';
 const spotRoutes = new Map();
+// Every route is light at the start. A spot's lines come when it is opened (src/route-lines.js).
+let routeLines = null;
+let linesFailed = null; // the open spot, when its lines could not be reached
+/** Fetch the open spot's lines and draw it again, in place, once they are here. */
+function bringLines(id) {
+  routeLines.load(id).then((ok) => {
+    if (openSpotId !== id || document.body.dataset.view !== 'spot' || walkMap?.isOpen()) return;
+    linesFailed = ok ? null : id;
+    // Someone adding a road or gate keeps their form: only the map changes.
+    if (!recce?.isOpen()) redrawSpot();
+    else if (ok) showSpotOnMap(appData.spots.find((s) => s.id === id), document.getElementById('tab-spot').dataset.route, false);
+  });
+}
+// Signal can go at any time out there: have the lines ready for the walks most
+// likely to be opened next, which are his saved spots and today's picks.
+let readyTimer = null;
+function readyLines() {
+  clearTimeout(readyTimer);
+  readyTimer = setTimeout(() => routeLines?.loadAll([...loadSaved(), ...picked.map((p) => p.spot.id)]), 3000);
+}
+
+function showSpotOnMap(spot, optionId, fit) {
+  mapCtl?.showSite(spot, spotRoutes.get(spot.id) || null, optionId, ROUTE_COLOURS, (opt) => openSpot(spot.id, opt, false), fit, (n) => markStop(document.getElementById('tab-spot'), n, true));
+}
 
 function openSpot(id, optionId, fit = true) {
   const spot = appData?.spots.find((s) => s.id === id);
@@ -921,6 +946,8 @@ function openSpot(id, optionId, fit = true) {
   const site = row ? siteAt(id, kmTo(spot)) : null;
   const view = row ? viewOf(spot, row.score, site, species) : null;
   openSpotId = id;
+  const waiting = !routeLines.has(id);
+  if (linesFailed !== id || !waiting) linesFailed = null;
   renderSpotDetail(root, {
     spot,
     route,
@@ -945,6 +972,8 @@ function openSpot(id, optionId, fit = true) {
     onOpenSpecies: (sid) => { intelApi?.open(sid); showTab('intel'); },
     selected,
     noRouteReason: route?.notMapped,
+    linesFailed: linesFailed === id,
+    onRetryLines: () => { linesFailed = null; redrawSpot(); },
     onSelect: (opt) => openSpot(id, opt),
     onStopTap: (n) => mapCtl?.focusStop(n),
     onClose: () => closeSpot(),
@@ -954,7 +983,7 @@ function openSpot(id, optionId, fit = true) {
     accessById: new Map(appData.access.map((a) => [a.id, a])),
     onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
     isSaved: loadSaved().includes(id),
-    onToggleSave: () => { toggleSaved(id); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
+    onToggleSave: () => { toggleSaved(id); readyLines(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
     confirmRow: confirmRow?.(id),
@@ -963,9 +992,10 @@ function openSpot(id, optionId, fit = true) {
   showTab('spot');
   root.dataset.spot = id;
   root.dataset.route = selected ?? '';
-  mapCtl?.showSite(spot, route, selected, ROUTE_COLOURS, (opt) => openSpot(id, opt, false), fit, (n) => markStop(root, n, true));
+  showSpotOnMap(spot, selected, fit);
   if (mapCtl) recce?.draw(mapCtl.map, id);
   spotEditsShown = recce?.print(id);
+  if (waiting && !linesFailed) bringLines(id);
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
 }
 
@@ -1013,6 +1043,7 @@ function showSharePreview({ text, blob }) {
 // Leave the spot view: put the map back to the ranked pins.
 function leaveSpot() {
   openSpotId = null;
+  linesFailed = null;
   document.getElementById('zone-toast')?.remove();
   recce?.clear();
   mapCtl?.clearSite();
@@ -1793,7 +1824,7 @@ const RENDERERS = {
   intel(root, data) {
     intelApi = renderIntel(root, data, {
       place: keptIntel,
-      routeFor: (id) => spotRoutes.get(id) || null,
+      lines: routeLines,
       openSpot: (id) => openSpot(id),
       kmTo,
       inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
@@ -1823,7 +1854,7 @@ const RENDERERS = {
       shareCard: () => (sharing ? (shareBox ||= shareCard(sharing, backup)).node : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
-        getTargets: () => starred, routeFor: (id) => spotRoutes.get(id) || null,
+        getTargets: () => starred, lines: routeLines,
         get sharing() { return backup?.status().on ? sharing : null; },
         // Walks belong to an account (Lucas, 25 Dec). Looking around needs none.
         needsLogin: () => Boolean(backup) && !backup.status().on
@@ -1888,6 +1919,7 @@ async function start() {
   showTab(back.view ? first : location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : first);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
 
+  let routesSchema = null;
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
     const result = await loadAll();
@@ -1900,16 +1932,21 @@ async function start() {
     useSpecies(data.species);
     refreshWalked(data);
     renderIssues(result.issues);
+    routesSchema = result.routesSchema;
   } catch (err) {
     renderIssues([{ dataset: 'app', path: '$', message: err.message }]);
   }
 
   appData = data;
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
-  for (const r of data.routes || []) spotRoutes.set(r.id, withWalkStops(r, spotById.get(r.id), data.spots));
+  const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
+  for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
+  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish });
+  window.addEventListener('online', () => { if (openSpotId && linesFailed === openSpotId) { linesFailed = null; bringLines(openSpotId); } });
   walkMap = createWalkMap({
     getMap: () => mapCtl,
     routeFor: (id) => spotRoutes.get(id) || null,
+    loadLines: (id) => routeLines.load(id),
     speciesById: new Map(data.species.map((s) => [s.id, s])),
     onEnter: () => { recce?.clear(); if (document.body.dataset.view !== 'me') showTab('me'); }
   });
@@ -1981,13 +2018,13 @@ async function start() {
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
-        if (ranking === 'tonight') readyPlan(data);
+        if (ranking === 'tonight') { readyPlan(data); readyLines(); }
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
     window.__hfMap = mapCtl;
     // Offline mode B (Lucas, 20 Dec): keep today's spots saved on the phone.
-    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat' });
+    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES] : [] });
     window.__hfOffline = offlineApi;
     offlineApi.spotsChanged();
   } catch (err) {

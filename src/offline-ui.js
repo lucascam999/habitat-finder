@@ -31,7 +31,7 @@ const dayOf = (ms) => {
 };
 
 /**
- * @param {{ getSpots: () => object[], routesById: Map, habitatDir: string }} o
+ * @param {{ getSpots: () => object[], routesById: Map, habitatDir: string, files?: string[] }} o
  * @returns {{ spotsChanged: () => void, saveNow: () => Promise<void> }}
  */
 export function mountOffline(o) {
@@ -120,7 +120,7 @@ export function mountOffline(o) {
           zoneKeys = idx.tiles || [];
           zoneZoom = idx.tileZoom || 12;
         } catch { /* save without habitat tiles */ }
-        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, habitatDir: o.habitatDir, signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl) setLabel(savingText()); } });
+        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, habitatDir: o.habitatDir, files: o.files, signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl) setLabel(savingText()); } });
       } catch (err) {
         if (ctl.signal.aborted) return;
         lastError = err.message;
