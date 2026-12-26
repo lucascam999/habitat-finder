@@ -197,7 +197,8 @@ export function regionalPriors(spots, records, species, opts = {}) {
     const check = checks.get(spot.id);
     const lacks = (id) => !needsMet(needs.get(id), check);
     const thin = (h) => Boolean(everywhere && spot.location) && (own.n[h] ?? 0) < MIN_SURVEYED;
-    const inRange = (id) => (ranges.get(id) ?? []).some(([lat, lng]) => kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM);
+    // The latitude gap alone rules most squares out (a degree is over 111 km), so the full sum runs on few.
+    const inRange = (id) => (ranges.get(id) ?? []).some(([lat, lng]) => Math.abs(lat + SQUARE / 2 - spot.location.lat) * 111 <= RANGE_KM && kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM);
     // The habitat on this ground when enough spots show it, else the habitat.
     const key = (p, h) => (g && p.n[`${h}|${g}`] ? `${h}|${g}` : h);
     // A species the wider pool never saw in this habitat (one found only out here) keeps its own label.
