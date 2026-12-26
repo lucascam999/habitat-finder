@@ -357,7 +357,7 @@ function siteWorking(site, km, species, view, night) {
   const top = site.top.filter((t) => t.adds >= 0.01).map((t) => `${nameOf(t.speciesId)} (${Math.round(t.today * 100)}%)`);
   const go = siteGo(site);
   const lines = [
-    `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Rare species, many species and snakes count most; common ${site.part === 'day' ? 'skinks' : 'frogs'} count little.`,
+    `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
     `${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}${top.length ? `, most from ${top.join(', ')}` : ''}.`,
     `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,

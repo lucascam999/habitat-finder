@@ -8,55 +8,51 @@
 // site (diversity), several geckos, and above all snakes. One abundant species
 // must never carry the score on its own.
 //
-// Each species has a worth from how rarely it turns up in Sydney records,
-// with a bonus for snakes:
+// Each find is judged against how findable that species is (Lucas, 26 Dec
+// 2026): 4% for a Giant Burrowing Frog can be a great chance while 40% for a
+// Common Eastern Froglet is ordinary. So a species adds its chance tonight
+// divided by its chance at a spot where it surely lives on a perfect night
+// (its own p2 over the same search hours). The same rule for every species:
+// no group counts for more than another, and a snake on a night when snakes
+// are really moving scores well because that is rare for a snake, not
+// because of a bonus. This replaced the 20 Dec record-rarity worth and snake
+// bonus.
 //
-//   novelty = log(COMMON / share) / log(COMMON / RARE), clamped 0.1 to 1
-//   worth   = novelty, snakes max(novelty, 0.6) x 5
+//   worth    = 1 / (1 - (1 - p2) ^ (hours / 2))
+//   interest = sum over species of worth x chance (each adds 0 to 1)
 //
-// share is the species' share of all Sydney herp records (activity-profiles,
-// refreshed weekly). Records are biased toward conspicuous species, so this is
-// "how often people meet it", which is what Lucas means by common.
-//
-// Interest = sum over species of worth x chance (expected worth found in 2
-// hours). Adding, not taking the best, is what rewards diversity; a species can
-// add at most its worth, so a common species adds little however sure it is.
+// Adding, not taking the best, is what rewards variety.
 //
 //   Tonight = 1 - exp(-interest tonight / SCALE)
-//   Place   = 1 - exp(-interest on a perfect night / SCALE)
+//   Place   = 1 - exp(-interest on a perfect night / SCALE), shown, not scored
 //   Trip    = search time left after the drive, slowed on harder tracks
-//   score   = (70% Tonight + 30% Place) x (75% + 25% Trip)
+//   score   = Tonight x (75% + 25% Trip)
+//
+// Tonight's real chances lead: a spot's potential never lifts a night with
+// low chances (26 Dec 2026; it was 30% of the score before).
 //
 // Day and night are two outings, each with its own score out of 10 from its
-// own animals (Lucas, 26 Dec 2026). Until then day reptiles added half their
-// worth to the night score.
+// own animals (Lucas, 26 Dec 2026).
 //
-// SCALE (1.5) puts the best verified spot on a perfect night (20 Dec 2026,
-// interest about 2.4) at Place 0.8, leaving room above it for nights when the
-// snakes are out too. With a target species filter, the app ranks on that
-// species' own chance instead (see rankSpots and Tonight).
-// All of this is a set of judgement calls, written down in
+// SCALE puts the best verified spot on a perfect night at about 0.8. With a
+// target species filter, the app ranks on that species' own chance instead
+// (see rankSpots and Tonight). These are judgement calls, written down in
 // docs/research/scoring-model.md, "Site score".
 import { kmBetween } from '../data.js';
+import { DEFAULT_HOURS } from './model.js';
 import { PART_GROUPS, partVetoes } from './day.js';
 
 /** Parts of the score. */
-export const PARTS = Object.freeze({ tonight: 0.7, place: 0.3, tripFloor: 0.75 });
+export const PARTS = Object.freeze({ tonight: 1, place: 0, tripFloor: 0.75 });
 
 /** Record share bounds for novelty: at or above COMMON is everyday, at or below RARE is top worth. */
 export const NOVELTY = Object.freeze({ common: 0.05, rare: 0.001, min: 0.1 });
 
-/** Snake bonus. */
-export const BONUS = Object.freeze({ snakeFloor: 0.6, snake: 5 });
 
-/** Interest that gives a part of 1 - 1/e (about 0.63). */
-export const SCALE = 1.5;
-/**
- * The same for a day outing, set so the best verified spot is worth as much on
- * a perfect day as the best one on a perfect night (26 Dec 2026: interest 1.11
- * by day, 1.38 by night). Otherwise All would lean to one of them everywhere.
- */
-export const DAY_SCALE = 1.2;
+/** Interest that gives a part of 1 - 1/e (about 0.63). The best verified spots on a perfect night (26 Dec 2026, interest 20 to 22) come to about 0.84. */
+export const SCALE = 12;
+/** The same for a day outing: the best day spots (interest 17 to 19) come to about 0.8, as by night, so All leans to neither. */
+export const DAY_SCALE = 11;
 
 /** Trip time assumptions (judgement calls). */
 export const TRIP = Object.freeze({
@@ -106,12 +102,17 @@ export function searchHours(km, level, walkInKm = 0) {
   return { drive, walk, level: lvl, hours: left * (TRIP.difficulty[lvl] ?? TRIP.difficulty.moderate) };
 }
 
-/** How much a find of this species is worth, 0.05 to 5. */
-export function worthOf(sp, profile) {
+/** How everyday a species is from its share of Sydney records: 0.1 (everyday) to 1 (rare). Used to name notable finds, not in the score. */
+export function novelty(profile) {
   const share = profile?.share ?? 0;
   const { common, rare, min } = NOVELTY;
-  const novelty = share <= rare ? 1 : Math.min(1, Math.max(min, Math.log(common / share) / Math.log(common / rare)));
-  return sp?.taxon === 'snake' ? Math.max(novelty, BONUS.snakeFloor) * BONUS.snake : novelty;
+  return share <= rare ? 1 : Math.min(1, Math.max(min, Math.log(common / share) / Math.log(common / rare)));
+}
+
+/** How much a find of this species is worth: one over its chance where it surely lives on a perfect night. */
+export function worthOf(sp, profile, hours = DEFAULT_HOURS) {
+  const p2 = Math.min(0.999, Math.max(1e-4, profile?.p2 ?? 0.05));
+  return 1 / (1 - Math.pow(1 - p2, hours / 2));
 }
 
 /**
