@@ -68,3 +68,6 @@ Compared Intel with every name the Atlas of Living Australia holds per 20 km squ
 - **Filled out**: sea turtles, sea snakes, missing sizes, frog diets. Where research found nothing the profile says so.
 - **Left out**: pets, zoo animals and misfiled names, each with a reason in `scripts/species-coverage/names.json`.
 - `tests/unit/species-coverage.test.js` fails when a new spot's area has a species with no full profile.
+
+## 26 Dec 2026 (for the northern spots)
+Nine species that the new spots north to about 32.4 S need: Hunter Valley Delma (endangered), Friendly Sunskink, Eastern Ranges Rock Skink, Eastern Shovel-nosed Snake, Red-tailed Calyptotis, Eastern Crevice Skink, Moritz's Leaf-tailed Gecko (endangered), Blue-speckled Forest Skink, Mountain Stream Frog. All are native there by published range; three were left out this morning only because no spot was near them. Weather curves are borrowed from their groups. No source read gives a season for most of the skinks, and the profiles say so.
