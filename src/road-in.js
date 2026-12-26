@@ -7,17 +7,21 @@ const WET = { '4wd': 'needs a 4WD when wet', 'dry-only': 'dry weather only', 'ca
 const TEXT = {
   '4wd-only': 'A normal car should not take this road.',
   '4wd-advised': 'A normal car may struggle on this road.',
-  unsealed: 'Take it slowly, and check it again after rain.'
+};
+const CAR = {
+  fine: 'Official advice says a normal car is fine',
+  'not-confirmed': 'No official word on whether a normal car can do it, so that is not confirmed.'
 };
 
 /** The note about the road in: { title, text, source, strong }, or null when it needs none. */
 export function roadInNote(spot) {
   const r = spot.parking?.roadIn;
   if (!r) return null;
+  const advice = TEXT[r.level] ?? (r.normalCar === 'fine' ? `${CAR.fine}${r.wet === '4wd' || r.wet === 'dry-only' ? " when it's dry" : ''}.` : CAR['not-confirmed']);
   const dirt = r.dirtKm ? `About ${r.dirtKm} km of dirt road before you park. ` : '';
   return {
     title: LEVEL[r.level] + (r.wet ? `, ${WET[r.wet]}` : ''),
-    text: dirt + TEXT[r.level],
+    text: dirt + advice,
     source: r.source,
     strong: r.level !== 'unsealed' || Boolean(r.wet)
   };
