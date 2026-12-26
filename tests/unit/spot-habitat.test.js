@@ -193,3 +193,15 @@ test('land shape: each species gains on the land its sources name, never on land
   assert.equal(at('ridge-walk')('no-land'), 1, 'no sourced land: unknown, left alone');
   assert.equal(at('unmeasured')('rock-gecko'), 1, 'walk not measured: unknown, never zero');
 });
+
+test('tidal water counts only for species shown to use brackish water (27 Dec)', async () => {
+  const { waterShare } = await import('../../src/spot-habitat.js');
+  // Made-up walk beside a tidal creek with little fresh water.
+  const checks = [{ id: 'tidal-walk', options: [{ id: 'a', trailWater: { near: 10, nearAny: 10, wide: 40, wideAny: 40, nearAll: 90, wideAll: 100, gully: 0 } }] }];
+  const need = (id) => ({ 'salt-lizard': 'near', 'fresh-lizard': 'near', 'pond-frog': 'near' })[id] ?? null;
+  const group = (id) => (id === 'pond-frog' ? 'frogs' : 'dusk');
+  const at = waterShare(checks, [], need, group, new Set(), new Set(['salt-lizard']))('tidal-walk');
+  assert.equal(at('salt-lizard'), 0.9);
+  assert.equal(at('fresh-lizard'), 0.25, 'fresh-water species: tidal water never counts');
+  assert.equal(at('pond-frog'), 0.25, 'frogs: tidal water never counts');
+});

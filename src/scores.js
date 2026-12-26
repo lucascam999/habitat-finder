@@ -83,7 +83,8 @@ export function createScorer(data, opts = {}) {
   const besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
   const waterOf = waterNeed(data['species-profiles'] || [], (id) => speciesGroup.get(id));
   const ephemeral = new Set((data['species-profiles'] || []).filter((p) => p.needs?.ephemeral).map((p) => p.id));
-  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf, (id) => speciesGroup.get(id), ephemeral);
+  const brackish = new Set((data['species-profiles'] || []).filter((p) => p.needs?.brackish).map((p) => p.id));
+  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf, (id) => speciesGroup.get(id), ephemeral, brackish);
   const ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
   const landAt = landShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
   // Share of the walk worth searching for a species: away from houses, for
