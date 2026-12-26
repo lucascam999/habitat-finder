@@ -399,6 +399,7 @@ Lucas asked why Plan's scores were so similar every day. Plan showed the best si
 **Limits.** Records say what people met, not what was out. The check is for nights and snakes only: the by day rating and how it drops have not been checked the same way. The percentiles compare with the whole year, so most midsummer nights rate well.
 
 **Great-night alert.** It waited for a spot at 8/10, which cannot happen: the best spot reaches 6.8 on a perfect night with the drive counted. It now goes by the night's rating, 9 or more, about 15 nights a year on the same weather, with about twice the snake records of an average night.
+- **Inside the search distance (Lucas, 27 Dec 2026).** In the app the rating covers every spot within the distance set beside the start point, and no others, on Today and Plan alike. The 30 km or nearest 10 rule now serves only the great-night alert, which has no search distance.
 
 ## Ground, needs and thin country (26 Dec 2026)
 
