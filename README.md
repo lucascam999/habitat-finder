@@ -29,7 +29,7 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 
 ## Can the walk really be done?
 
-`build.py` draws a route; it does not prove a person can walk it. `scripts/feasibility/check.py` lays every route over a second map (OpenStreetMap) and measures what is under it: main roads, streets, gaps with no track, how far the parking pin is from a road, any gap between the car and the start, turnarounds on a road, how much of the walk runs beside houses (`houses.py`: at most a third, with real bush within 300 m of the start), and whether a cruise has a public car park. Limits are in `src/feasibility.js`. `tests/unit/feasibility.test.js` fails when a spot breaks one, or when its route or parking changed after its last check.
+`build.py` draws a route; it does not prove a person can walk it. `scripts/feasibility/check.py` lays every route over a second map (OpenStreetMap) and measures what is under it: main roads, streets, gaps with no track, how far the parking pin is from a road, any gap between the car and the start, turnarounds on a road, how much of the walk runs beside houses (`houses.py`: at most a third, with real bush within 300 m of the start), whether anything touches a no-entry water catchment or a declared Aboriginal Place (`protected.py`), and whether a cruise has a public car park. Limits are in `src/feasibility.js`. `tests/unit/feasibility.test.js` fails when a spot breaks one, or when its route or parking changed after its last check.
 
 After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <spotId>`. Fix what it finds. Only add a `reviewed` reason to `records/feasibility/<spotId>.json` when a source or an aerial photo settles it, and take the spot out if nothing does.
 
