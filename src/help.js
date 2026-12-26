@@ -34,6 +34,7 @@ function sections({ spotCount, speciesCount }) {
       ['Save a spot?', 'Open it and tap the star.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
+      ['Add someone to a walk?', 'Me, then Log. Open Night review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
       ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved.'],
@@ -73,7 +74,7 @@ function sections({ spotCount, speciesCount }) {
       p('Don\u2019t touch or handle wildlife, and call 000 in an emergency.')]],
     ['privacy', 'Your information', () => [
       p('You can look around without an account. Your home stays on this phone until you log in, then it goes with your account.'),
-      p('Recording walks needs an account. Your walks, photos, targets, saved spots and home go with it. Logging out clears them from the phone. Other users cannot see them, but the person who runs the app can reach the online copy.')]]
+      p('Recording walks needs an account. Your walks, photos, targets, saved spots and home go with it. Logging out clears them from the phone. Other users cannot see them, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
   ];
 }
 

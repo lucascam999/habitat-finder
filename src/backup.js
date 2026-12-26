@@ -334,6 +334,8 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
       storage.removeItem(ACCOUNT_KEY);
       Object.assign(status, { error: '', needsSignIn: false });
       if (clean && photos) for (const id of ids) await photos.removePhotos(id);
+      // Photos of walks they joined are only copies.
+      if (photos) for (const id of new Set((await photos.allPhotos()).map((p) => p.logId).filter((x) => x.startsWith('joined-')))) await photos.removePhotos(id);
       bringBack(storage, GUEST);
       await photos?.bringBack(GUEST);
       tell();
