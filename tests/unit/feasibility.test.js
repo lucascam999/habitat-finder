@@ -47,14 +47,16 @@ test('no walk or cruise breaks a limit without a written reason', () => {
   assert.deepEqual(bad, []);
 });
 
-test('a made-up walk along a main road, with a bad pin, is caught', () => {
+test('a made-up walk along a main road, behind houses, with a bad pin, is caught', () => {
   const spot = { route: { name: 'Test Track' }, difficulty: { distanceKm: 2 } };
   const route = { options: [{ id: 'a', pick: 'main', lengthKm: 5 }] };
-  const good = { parkingToRoadM: 5, options: [{ id: 'a', mode: 'walk', oneWayM: 1000, trackM: 1000, footpathM: 0, streetM: 0, busyM: 0, unmappedM: 0, parkingToStartM: 5, endToBusyRoadM: 100, onNamedTrackPct: 100, roads: {} }] };
+  const good = { parkingToRoadM: 5, options: [{ id: 'a', mode: 'walk', oneWayM: 1000, trackM: 1000, footpathM: 0, streetM: 0, busyM: 0, unmappedM: 0, parkingToStartM: 5, endToBusyRoadM: 100, onNamedTrackPct: 100, housesPct: 10, bushStartM: 40, roads: {} }] };
   const near = { ...spot, difficulty: { distanceKm: 5 } };
   assert.deepEqual(problems(near, route, good), []);
-  const bad = { parkingToRoadM: 90, afterGateBusyM: 400, options: [{ ...good.options[0], busyM: 700, streetM: 300, unmappedM: 200, parkingToStartM: 160, endToBusyRoadM: 5, onNamedTrackPct: 0, accessBusyM: 300, roads: { 'Main Rd': 700 } }] };
+  const bad = { parkingToRoadM: 90, afterGateBusyM: 400, options: [{ ...good.options[0], busyM: 700, streetM: 300, unmappedM: 200, parkingToStartM: 160, endToBusyRoadM: 5, onNamedTrackPct: 0, housesPct: 61, bushStartM: 950, accessBusyM: 300, roads: { 'Main Rd': 700 } }] };
   const found = problems(spot, route, bad);
-  assert.deepEqual(new Set(found.map((p) => p.issue)), new Set(['parking', 'access-road', 'busy-road', 'streets', 'unmapped', 'start-gap', 'ends-on-road', 'wrong-track', 'length']));
+  assert.deepEqual(new Set(found.map((p) => p.issue)), new Set(['parking', 'access-road', 'busy-road', 'streets', 'unmapped', 'start-gap', 'ends-on-road', 'wrong-track', 'houses', 'late-bush', 'length']));
+  const { housesPct, ...unmeasured } = good.options[0];
+  assert.deepEqual(problems(near, route, { ...good, options: [unmeasured] }).map((p) => p.issue), ['houses']);
   assert.ok(unsettled(found, [{ issue: 'parking' }]).every((p) => p.issue !== 'parking'));
 });

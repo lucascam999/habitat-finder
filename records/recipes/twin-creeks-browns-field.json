@@ -3,49 +3,58 @@
  "options": [
   {
    "id": "creek",
-   "label": "Twin Creeks track",
+   "label": "Creek and ridge loop",
    "mode": "walk",
    "pick": "main",
    "source": "osm",
-   "summary": "From Browns Field down the creek track and along Twin Creeks toward Mitchell Crescent, back the same way.",
+   "summary": "Down Twin Creeks from Mitchell Crescent, up to the ridge and back along the Howson Trail.",
+   "return": "loop",
    "waypoints": [
     [
-     151.10903,
-     -33.7343
+     151.11393,
+     -33.73687
     ],
     [
-     151.1075,
-     -33.73856
+     151.1077,
+     -33.73865
+    ],
+    [
+     151.1079,
+     -33.73998
+    ],
+    [
+     151.1086,
+     -33.7402
+    ],
+    [
+     151.1118,
+     -33.7393
+    ],
+    [
+     151.1129,
+     -33.7377
     ],
     [
      151.11393,
      -33.73687
     ]
-   ],
-   "stops": [
-    {
-     "atFrac": 1.0,
-     "title": "Near Mitchell Crescent",
-     "habitat": "wet-forest-gully",
-     "text": "Turn back here and retrace the creek track. The track is not signposted, so keep a downloaded map open."
-    }
    ]
   },
   {
    "id": "gully",
-   "label": "Rainforest gully only",
+   "label": "Creek only",
    "mode": "walk",
    "pick": "short",
    "source": "osm",
-   "summary": "The short rainforest stretch of creek track below Browns Field, back the same way.",
+   "summary": "Down Twin Creeks from Mitchell Crescent and back the same way.",
    "waypoints": [
     [
-     151.10903,
-     -33.7343
+     151.11393,
+     -33.73687
     ],
     [
-     151.1075,
-     -33.73856
+     151.1077,
+     -33.73865
     ]
    ]
   }
