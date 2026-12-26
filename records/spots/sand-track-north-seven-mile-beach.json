@@ -1,0 +1,139 @@
+{
+  "id": "sand-track-north-seven-mile-beach",
+  "name": "Sand Track Walk, Seven Mile Beach",
+  "subareaId": "seven-mile-beach-gerroa",
+  "location": {
+    "lat": -34.782,
+    "lng": 150.787,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Seven Mile Beach picnic area, Gerroa",
+    "lat": -34.77926,
+    "lng": 150.79419,
+    "note": "Parking beside the start of the track, off Crooked River Road.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "seven-mile-beach-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Sand Track Walk (North)",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/seven-mile-beach-national-park/visitor-info",
+      "title": "NPWS: Seven Mile Beach National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/seven-mile-beach-national-park/visitor-info",
+      "title": "NPWS: Seven Mile Beach National Park visitor info (always open)",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.782&lng=150.787&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 15,
+    "last90Days": 3,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Tall coastal forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.0,
+    "ascentM": 0,
+    "surface": "Flat sandy walking track"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track junctions in daylight.",
+    "Follow the track north-west from the parking, then left where it bends south-west.",
+    "Scan logs, leaf litter edges and tree trunks from the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Ticks in the undergrowth",
+    "The road is close to the track in places",
+    "Watch for falling limbs in wind"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/seven-mile-beach-national-park/visitor-info",
+        "title": "NPWS: Seven Mile Beach National Park visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.782&lng=150.787&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

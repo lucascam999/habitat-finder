@@ -1,0 +1,24 @@
+{
+  "id": "red-point-road-cruise-jervis-bay",
+  "asOf": "2026-12-26",
+  "radiusKm": 2,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "perons-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 7,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.982&lng=150.747&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
