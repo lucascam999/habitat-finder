@@ -5,6 +5,8 @@ import { kmBetween } from './data.js';
 
 /** A walk's parking this far from the cruise line counts as on the way. */
 export const WALK_STOP_M = 450;
+/** Degrees, about 1 km: a walk this far outside the box round a cruise line can't be on the way. */
+const BOX = 0.01;
 
 /**
  * Add walk stops to every cruise option of a route. Returns a new route; the input is left alone.
@@ -23,8 +25,13 @@ export function withWalkStops(route, spot, spots) {
       o.path.forEach(([lat, lng], i) => { const m = kmBetween({ lat, lng }, p) * 1000; if (m < best.m) best = { i, m }; });
       return best;
     };
+    const lats = o.path.map((q) => q[0]);
+    const lngs = o.path.map((q) => q[1]);
+    const [south, north, west, east] = [Math.min(...lats) - BOX, Math.max(...lats) + BOX, Math.min(...lngs) - BOX, Math.max(...lngs) + BOX];
     const added = [];
     for (const w of walks) {
+      const { lat, lng } = w.parking;
+      if (lat < south || lat > north || lng < west || lng > east) continue;
       const near = at(w.parking);
       if (near.m > WALK_STOP_M) continue;
       const off = near.m < 60 ? 'beside the road' : `${Math.round(near.m / 10) * 10} m off the route`;
