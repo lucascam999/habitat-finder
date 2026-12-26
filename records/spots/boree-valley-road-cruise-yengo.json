@@ -1,0 +1,206 @@
+{
+  "id": "boree-valley-road-cruise-yengo",
+  "name": "Boree Valley Road night cruise, Yengo",
+  "subareaId": "yengo-boree-valley",
+  "location": {
+    "lat": -33.037,
+    "lng": 151.073,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Big clearing beside Boree Valley Road",
+    "lat": -33.0415,
+    "lng": 151.0589,
+    "note": "Large bare clearing on the ridge, seen on aerial photos. Room to park right off the road and turn around."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "yengo-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Boree Valley Road",
+    "source": {
+      "url": "https://www.cessnock.nsw.gov.au/files/assets/public/hptrim/website-plans-strategies-do-not-change/unsealed-roads-maintenance-_-updated-_-schedule-2020-_-ccc-website-doc.pdf",
+      "title": "Cessnock City Council: unsealed roads schedule, Boree Track (Crown and national park) kept up from Upper Yango Creek Road for 15 km",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.037&lng=151.073&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 13,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry sandstone ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 6.4,
+    "ascentM": 38,
+    "surface": "Unsealed, dry weather only. A car with clearance is best"
+  },
+  "howTo": [
+    "Drive it first in daylight to see the surface.",
+    "Cruise this stretch at a crawl after dark, best on a warm, humid night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Pull right off the road to search on foot with a headlamp.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The surface can be rutted, and slippery or impassable after rain",
+    "Four-wheel drives use the road",
+    "Remote: carry water and an offline map",
+    "No phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.cessnock.nsw.gov.au/files/assets/public/hptrim/website-plans-strategies-do-not-change/unsealed-roads-maintenance-_-updated-_-schedule-2020-_-ccc-website-doc.pdf",
+        "title": "Cessnock City Council: unsealed roads schedule, Boree Track (Crown and national park) kept up from Upper Yango Creek Road for 15 km",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/yengo-national-park/visitor-info",
+        "title": "NPWS: Yengo National Park visitor info (always open, may close for weather or fire danger)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.037&lng=151.073&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Cessnock council lists this road, as Boree Track, among the unsealed roads it keeps up. National Parks says Yengo is always open. No gate is mapped on this line.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/yengo-national-park/visitor-info",
+      "title": "NPWS: Yengo National Park visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  }
+}
