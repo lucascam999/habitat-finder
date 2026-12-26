@@ -1,0 +1,270 @@
+{
+  "id": "kings-tableland-road-cruise",
+  "name": "Kings Tableland Road night cruise",
+  "subareaId": "kings-tableland",
+  "location": {
+    "lat": -33.778,
+    "lng": 150.392,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Kedumba Valley Road car park, Wentworth Falls",
+    "lat": -33.77046,
+    "lng": 150.37601,
+    "note": "Unsealed public car park before the Kedumba gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Kings Tableland Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/wentworth-falls-to-mcmahons-point/visitor-info",
+      "title": "NPWS: Wentworth Falls to McMahons Point, area always open, 2WD in dry weather, boggy and potholed after rain",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.778&lng=150.392&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 38,
+    "last90Days": 5,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry forest both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Swampy heads beside the road",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 14,
+    "ascentM": 233,
+    "surface": "Unsealed, 2WD in dry weather only"
+  },
+  "howTo": [
+    "Drive at a crawl after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "The long straight stretches through dry forest warm up in the day: watch the wheel tracks for snakes and geckos.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Turn around well before McMahons Point. Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Boggy and potholed after rain: skip it in a 2WD if it has been wet",
+    "No phone signal further south",
+    "Wallabies and wombats on the road"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/wentworth-falls-to-mcmahons-point/visitor-info",
+        "title": "NPWS: Wentworth Falls to McMahons Point, area always open, 2WD in dry weather, boggy and potholed after rain",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.778&lng=150.392&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS lists the area as always open and mentions no gate on Kings Tableland Road before McMahons Point. OpenStreetMap maps no gate on the road itself.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/wentworth-falls-to-mcmahons-point/visitor-info",
+      "title": "NPWS: Wentworth Falls to McMahons Point, area always open, 2WD in dry weather, boggy and potholed after rain",
+      "checked": "2026-12-26"
+    }
+  }
+}

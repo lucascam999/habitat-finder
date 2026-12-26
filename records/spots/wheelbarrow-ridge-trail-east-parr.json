@@ -1,0 +1,162 @@
+{
+  "id": "wheelbarrow-ridge-trail-east-parr",
+  "name": "Wheelbarrow Ridge Trail, east end",
+  "subareaId": "wheelbarrow-ridge-parr",
+  "location": {
+    "lat": -33.4045,
+    "lng": 150.919,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Powerline clearing, Wheelbarrow Ridge Trail",
+    "lat": -33.4066,
+    "lng": 150.9276,
+    "note": "Bare clearing under the powerlines. Leave the service track clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "parr-sca",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Wheelbarrow Ridge Trail",
+    "source": {
+      "url": "https://tracks.4x4earth.com/4wd-track/wheelbarrow-ridgecolo-river/1664",
+      "title": "4x4 Earth: Wheelbarrow Ridge drive from the Webbs Creek ferry side to Putty Road, dirt, AWD in dry weather",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.4045&lng=150.919&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 3,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry sandstone ridge",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rocky heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.9,
+    "ascentM": 19,
+    "surface": "Sandy vehicle track"
+  },
+  "howTo": [
+    "Drive in from the Webbs Creek ferry side in daylight, in dry weather.",
+    "Walk the ridge track slowly, checking sandy edges, trunks and rock faces beside it. Look only: never lift or flip rocks.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "An occasional four-wheel drive uses the track: step well off",
+    "Slippery when wet",
+    "Remote: carry water and an offline map",
+    "No phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://tracks.4x4earth.com/4wd-track/wheelbarrow-ridgecolo-river/1664",
+        "title": "4x4 Earth: Wheelbarrow Ridge drive from the Webbs Creek ferry side to Putty Road, dirt, AWD in dry weather",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/parr-state-conservation-area/visitor-info",
+        "title": "NPWS: Parr State Conservation Area visitor info (always open, may close for weather or fire danger)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.4045&lng=150.919&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
