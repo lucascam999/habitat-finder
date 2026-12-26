@@ -1,0 +1,111 @@
+{
+  "id": "mount-armour-trail-yerranderie",
+  "name": "Mount Armour Trail, Yerranderie",
+  "subareaId": "mount-armour-yerranderie",
+  "location": {
+    "lat": -34.149,
+    "lng": 150.168,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Armour Trail junction, Colong Stock Route",
+    "lat": -34.1526,
+    "lng": 150.1717,
+    "note": "Pull fully off the road where the trail leaves it. Keep the trail clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Mount Armour Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+      "title": "NPWS: Southern Blue Mountains area visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+      "title": "NPWS: Southern Blue Mountains area visitor info, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.149&lng=150.168&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.5,
+    "ascentM": 0,
+    "surface": "Dirt fire trail"
+  },
+  "howTo": [
+    "Follow the trail past the edge of the clearing and into the forest. Stay on the trail: the paddock beside it is private.",
+    "Scan logs, rocks and tree trunks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Very remote: little or no phone signal, fuel up in Oberon or Taralga",
+    "AWD or 4WD recommended to get here. Check the road with the Oberon NPWS office after rain",
+    "No signs on this trail: keep to the map line",
+    "Burnt in the 2019 to 2020 fires: watch for falling limbs in wind"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/southern-blue-mountains-area/visitor-info",
+        "title": "NPWS: Southern Blue Mountains area visitor info, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
+        "title": "NPWS: 4WD Oberon Colong historic stock route, unsealed, AWD or 4WD recommended",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.149&lng=150.168&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
