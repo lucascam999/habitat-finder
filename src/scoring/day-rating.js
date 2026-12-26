@@ -1,0 +1,67 @@
+// One rating per day (Lucas, 26 Dec 2026): how good a day or a night is near
+// the start point, out of 10. It answers WHEN to go; spot scores answer WHERE.
+// Plan used to show the best single spot anywhere, and with 200 spots one is
+// always decent, so every day looked alike.
+//
+// Rating = the mean, over spots near the start that are safe that night, of
+// how the night compares with past nights for the spot's own animals (nightOf
+// in go.js: 9 means better than 9 in 10 nights). A spot over a safety limit
+// is left out, not counted as 0. Under half of the spots safe, the rating
+// drops in step with how few are left (the half is a judgement call).
+// Tests on 2023 to 2026 nights: docs/research/scoring-model.md, "Day rating".
+
+import { goLevel } from './go.js';
+import { DAY_GROUP } from './day.js';
+
+/** Near the start, the same 30 km the map opens with; the nearest few where spots are sparse. */
+export const NEAR = Object.freeze({ km: 30, minSpots: 10 });
+/** Share of near spots that must be safe before the rating starts to drop. */
+export const SAFE_SHARE = 0.5;
+
+/** The spots nearest the start that a rating covers: rows of { km }. */
+export function nearRows(rows) {
+  const sorted = [...rows].sort((a, b) => a.km - b.km);
+  const within = sorted.filter((r) => r.km <= NEAR.km);
+  return within.length >= NEAR.minSpots ? within : sorted.slice(0, NEAR.minSpots);
+}
+
+/** One spot's night among past nights for what is chased: { pct, vetoed }. */
+function placeOf(score, { part, group, speciesId }) {
+  const n = score.night;
+  if (!n) return null;
+  if (speciesId) return n.species[speciesId];
+  if (group) return n.groups[group];
+  return part === 'day' ? n.day : { pct: n.overall, vetoed: n.overallVetoed };
+}
+
+/**
+ * @param {{ km: number, score: object }[]} rows  one date, every spot with something to chase then
+ * @param {{ part?: 'day'|'night', group?: string, speciesId?: string }} what
+ * @returns {{ part, ten: number, go: object, safe: number, total: number, vetoes: object[] } | null}
+ *   null when no spot has a forecast
+ */
+export function dayRating(rows, { part = 'night', group, speciesId } = {}) {
+  const near = nearRows(rows.map((r) => ({ km: r.km, score: r.score, at: placeOf(r.score, { part, group, speciesId }) })).filter((r) => r.at && Number.isFinite(r.at.pct)));
+  if (!near.length) return null;
+  const safe = near.filter((r) => !r.at.vetoed);
+  const mean = safe.length ? safe.reduce((a, r) => a + r.at.pct, 0) / safe.length : 0;
+  const ten = Math.round(mean * Math.min(1, safe.length / near.length / SAFE_SHARE)) / 10;
+  const vetoes = near.filter((r) => r.at.vetoed).flatMap((r) => Object.values(r.score.groups)
+    .filter((g) => (speciesId ? g.species.some((s) => s.speciesId === speciesId) : group ? g.id === group : (g.id === DAY_GROUP) === (part === 'day')))
+    .flatMap((g) => g.conditions?.vetoes ?? []));
+  // The colour comes from the number shown, so the same number is always the same colour.
+  const go = { ...goLevel(Math.round(ten * 10), !safe.length, part), unit: part };
+  return { part, ten, go, safe: safe.length, total: near.length, vetoes: [...new Map(vetoes.map((v) => [v.id, v])).values()] };
+}
+
+/** The better of the ratings; the first wins a tie. */
+export const betterRating = (ratings) => ratings.filter(Boolean).reduce((a, b) => (a && a.ten >= b.ten ? a : b), null);
+
+/** Why spots are out, in a few words: "23% of spots near you too gusty". Empty when all are safe. */
+export function unsafeShare(r) {
+  if (!r || r.safe === r.total) return '';
+  const word = (v) => (/gust/i.test(v.id) ? 'too gusty' : /storm/i.test(v.id) ? 'stormy' : /flood|rain/i.test(v.id) ? 'too wet' : /heat/i.test(v.id) ? 'too hot' : 'unsafe');
+  const words = [...new Set(r.vetoes.map(word))];
+  const pct = Math.max(1, Math.round((1 - r.safe / r.total) * 100));
+  return `${r.safe ? `${Math.min(99, pct)}% of` : 'all'} spots near you ${words.join(' or ') || 'unsafe'}`;
+}

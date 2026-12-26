@@ -327,3 +327,17 @@ Lucas: scores must work the same everywhere, any time. The season curves, rarity
 - **Normals (2016 to 2025, gap to Sydney's evenings).** Upper Blue Mountains (986 m) 5 to 6.5 C cooler; Kanangra (1,101 m) 6 to 7.5 cooler; Southern Highlands (668 m) 4 to 5 cooler; Capertee and Rylstone 1 to 4 cooler in winter, near Sydney in summer; Watagans the same; Central Coast and lower Hunter about 1 C warmer.
 - **What changed (26 Dec, same forecast before and after).** All 76 Sydney spots unchanged. Mountain frog chances up (Mount Wilson walks about 55% to 70% tonight), but site scores down a little (for example Darwins Walk 3.5 to 3.3), because species common in the mountains (Blue Mountains Tree Frog, Yellow-bellied Water Skink, Mountain Dragon) no longer count as great rarities. Central Coast frogs a little down (warmer normal). Southern Highlands up (Starlights 1.6 to 2.0).
 - **Limits.** One climate per region, taken at its centre: a spot well above or below it is not adjusted for its own elevation. Intel's condition charts, season bars and "peaking this month" follow the start point's region (26 Dec); a species with its own regional season counts its regional records, so it is not called borrowed there. Night bands (go colours) are still percentiles of Sydney nights, but since the curves now sit in local climate a mountain night is judged against what its own animals are used to.
+
+## Day rating (26 Dec 2026)
+
+Lucas asked why Plan's scores were so similar every day. Plan showed the best single spot anywhere. With about 200 spots one is nearly always around 5, 30% of a spot's score never moves with the weather, and the 1 - exp curve flattens the rest. Now each day has one rating out of 10 for how good it is near the start (`src/scoring/day-rating.js`). Today's verdict and the great-night alert use the same rating. Spot scores are unchanged.
+
+**Formula.** Rating = mean over the safe spots within 30 km (the nearest 10 where spots are sparse) of the night's percentile among past nights for that spot's animals (docs/research/night-bands.md), divided by 10, times min(1, share of spots safe / 0.5). Day and night are rated apart and Everything shows the better one. The colour comes from the rounded number.
+
+**Why safe spots only.** Checked on 1,356 Sydney nights from 2023 with archive weather at 8 points within 30 km, against iNaturalist night snake records per 100 other night records. Counting gusty spots as 0 sorted summer nights hardly at all (AUC 0.535, top fifth 1.0 to 1.3 times the bottom fifth). Leaving them out gave AUC 0.616 and 2.5 to 2.9 times. The gain in AUC was 0.04 to 0.13 (95% bootstrap).
+
+**Judgement calls.** The 30 km, the 10 spots, and where the drop starts. Starting it at 0.6, 0.75 or 0.9 sorted summer nights worse (0.612, 0.579, 0.560). A quarter did as well as a half (0.617), but only 36 of 1,448 nights were patchy with under half safe, so the more cautious half stays.
+
+**Limits.** Records say what people met, not what was out. The check is for nights and snakes only: the by day rating and how it drops have not been checked the same way. The percentiles compare with the whole year, so most midsummer nights rate well.
+
+**Great-night alert.** It waited for a spot at 8/10, which cannot happen: the best spot reaches 6.8 on a perfect night with the drive counted. It now goes by the night's rating, 9 or more, about 15 nights a year on the same weather, with about twice the snake records of an average night.
