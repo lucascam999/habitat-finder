@@ -81,3 +81,18 @@ test('every region in the file has normals, and mountains are cooler than Sydney
     assert.ok(r.climate.evening[0] < syd.climate.evening[0] - 2, `${id} not cooler in January`);
   }
 });
+
+test('Intel: seasons and condition curves follow the start point region', async () => {
+  const { seasonStage } = await import('../../src/peaking.js');
+  const groupModels = new Map(readJson('data/scoring-model.json').groups.map((g) => [g.id, g]));
+  const base = new Map(readJson('data/activity-profiles.json').profiles.map((p) => [p.id, p]));
+  const ctx = regionalContext(readJson('data/regional-profiles.json').regions, base, groupModels);
+  const mountains = ctx.regionOf({ lat: -33.5, lng: 150.38 });
+  assert.equal(mountains.id, 'blue-mountains');
+  const frog = ctx.profilesFor(mountains).get('blue-mountains-tree-frog');
+  // Thin in Sydney's records, plenty in the mountains: its own curve there.
+  assert.equal(seasonStage(base.get('blue-mountains-tree-frog'), 10).borrowed, true);
+  assert.equal(seasonStage(frog, 10).borrowed, false);
+  const temp = (m) => m.get('frogs').factors.find((f) => f.input === 'tempWindow').points[0][0];
+  assert.ok(temp(ctx.modelsFor(mountains, '2026-12-26')) < temp(groupModels));
+});
