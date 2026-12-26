@@ -36,6 +36,9 @@ test('the same number is always the same colour', () => {
 test('only near spots count, or the nearest few where spots are sparse', () => {
   assert.equal(dayRating([...many(10, 50), ...many(50, 95, { km: 90 })]).ten, 5);
   assert.equal(nearRows([...many(3, 50, { km: 80 }), ...many(20, 50, { km: 200 })]).length, 10);
+  // With a search distance, only what is inside it counts, however few.
+  assert.equal(dayRating([...many(2, 50, { km: 10 }), ...many(50, 95, { km: 90 })], { within: 30 }).ten, 5);
+  assert.equal(dayRating(many(20, 95, { km: 90 }), { within: 30 }), null);
 });
 
 test('rates a group, a species or the day, and says nothing without a forecast', () => {
