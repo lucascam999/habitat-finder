@@ -43,7 +43,8 @@ const scrolled = (page) => page.evaluate(() => Math.round(document.getElementByI
 // The app stops correcting within 2 px, so allow a few either way.
 const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scrolled(page)) - top)).toBeLessThanOrEqual(5);
 
-test('refresh: every tab stays put with its scroll, filters and search @site', async ({ page }) => {
+// Two tests, not one: each refresh loads the whole app again, and six loads ran close to the time limit.
+test('refresh: Today, Plan and Me stay put with their scroll and filters @site', async ({ page }) => {
   await page.goto('/index.html');
   await ready(page);
   await view(page, 'map');
@@ -58,14 +59,19 @@ test('refresh: every tab stays put with its scroll, filters and search @site', a
   await page.locator('#tab-plan [data-metric="frogs"]').click();
   await refresh(page);
   await view(page, 'plan');
-  await expect(page.locator('#tab-plan [data-metric="frogs"]')).toHaveAttribute('aria-pressed', 'true');
+  // Plan scores every spot for the week before it draws, so allow the same wait as Today above.
+  await expect(page.locator('#tab-plan [data-metric="frogs"]')).toHaveAttribute('aria-pressed', 'true', { timeout: 15000 });
 
   await tab(page, 'me').click();
   await page.locator('[data-me-pane="life"]').click();
   await refresh(page);
   await view(page, 'me');
   await expect(page.locator('[data-me-pane="life"]')).toHaveAttribute('aria-pressed', 'true');
+});
 
+test('refresh: Intel stays put with its search and open species @site', async ({ page }) => {
+  await page.goto('/index.html');
+  await ready(page);
   await tab(page, 'intel').click();
   await page.locator('#tab-intel .in-search').first().fill('gecko');
   await refresh(page);
