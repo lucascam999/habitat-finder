@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock, sydneyDst } from '../../src/spot-detail.js';
+import { driveMin, sydneyDst, timeLeft } from '../../src/gate-hours.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -180,6 +181,20 @@ test('gate warning: vehicle gate vs whole park, right time for the season', () =
   assert.equal(gateWarning(walk, { closure: 'none', hours: { daylightSaving: null, standard: null } }, summer), null);
   const only = gateWarning({ ...cruise, openHoursOnly: { reason: 'vehicle-gate', outByMinutes: 15 } }, gate, summer);
   assert.match(only.text, /be out by 8:15pm/);
+});
+
+test('a road behind a gate stays on while one drive still fits before the gate shuts', () => {
+  const spot = { openHoursOnly: { outByMinutes: 15 } };
+  const access = { hours: { daylightSaving: { open: '06:00', close: '20:30' }, standard: { open: '06:00', close: '18:00' } } };
+  const route = { options: [{ mode: 'cruise', return: 'same-way', lengthKm: 5, path: [[0, 0], [1, 1]] }] };
+  assert.equal(driveMin(route), 24);
+  const left = (iso) => timeLeft(spot, access, route, new Date(iso));
+  assert.deepEqual(left('2027-01-10T18:10:00+11:00'), { startMin: 1080, endMin: 1215 });
+  assert.ok(left('2027-01-10T19:51:00+11:00'));
+  assert.equal(left('2027-01-10T19:52:00+11:00'), null);
+  assert.ok(left('2027-07-10T17:21:00+10:00'));
+  assert.equal(left('2027-07-10T17:22:00+10:00'), null);
+  assert.equal(timeLeft({}, access, route, new Date('2027-01-10T12:00:00+11:00')), null);
 });
 
 test('parking behind a gate: the note says the car must be out and gives the parking outside', () => {

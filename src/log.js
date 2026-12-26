@@ -312,7 +312,7 @@ export function renderLog(root, data, ctx = {}) {
     if (!row) return null;
     const spot = spots.get(spotId);
     const km = ctx.kmTo?.(spot) ?? null;
-    return { kind, savedAt: nowTime(), date: scorer.date, forecastAsOf: scorer.status().forecastAsOf, km, ...slimScore(row.score, scorer.site(spotId, km, scorer.partsNow('all')[0])?.ten ?? null), weather: scorer.inputsNear(spot.location, 'frogs') };
+    return { kind, savedAt: nowTime(), date: scorer.date, forecastAsOf: scorer.status().forecastAsOf, km, ...slimScore(row.score, scorer.site(spotId, km, scorer.partsFor(spot, 'all')[0])?.ten ?? null), weather: scorer.inputsNear(spot.location, 'frogs') };
   }
 
   // The weather for the last hours is still a forecast until the next day.

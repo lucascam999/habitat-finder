@@ -14,7 +14,7 @@ export const PART_GROUPS = Object.freeze({ day: [DAY_GROUP], night: NIGHT_GROUPS
 export const partsOf = (time) => (time === 'all' ? ['day', 'night'] : [time === 'day' ? 'day' : 'night']);
 export const partOfGroup = (group) => (group === DAY_GROUP ? 'day' : 'night');
 
-const hhmm = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+export const hhmm = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 
 /**
  * Weather inputs for a group's search window. A window with `best: 3` is a
