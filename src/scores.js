@@ -427,5 +427,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

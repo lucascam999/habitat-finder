@@ -74,7 +74,7 @@ export function groupConditions(groupModel, inputs) {
     const mult = raw === null ? 1 : raw;
     if (f.affects === 'detection') detection *= mult;
     else activity *= mult;
-    return { key: f.key, label: f.label, input: f.input, value: value ?? null, multiplier: round2(mult), missing: raw === null, affects: f.affects, judgementCall: f.judgementCall, evidence: f.evidence, why: f.why };
+    return { key: f.key, label: f.label, input: f.input, value: value ?? null, multiplier: round2(mult), low: Math.min(...f.points.map((p) => p[1])), missing: raw === null, affects: f.affects, judgementCall: f.judgementCall, evidence: f.evidence, why: f.why };
   });
   const vetoes = groupModel.vetoes
     .filter((v) => inputs[v.input] !== null && inputs[v.input] !== undefined && inputs[v.input] > v.above)

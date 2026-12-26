@@ -1,0 +1,196 @@
+{
+  "id": "duck-river-track-wategora-reserve",
+  "name": "Duck River track, Wategora Reserve",
+  "subareaId": "duck-river-wategora",
+  "location": {
+    "lat": -33.8675,
+    "lng": 151.0135,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Everley Road, South Granville",
+    "lat": -33.8705,
+    "lng": 151.01216,
+    "note": "Park legally on Everley Road by the sports fields, where the track heads north beside Duck River. The road end is a gravel lane between the fields: if a gate is shut across it, park on the sealed street outside."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cumberland-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Wategora Reserve bush track",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.8675/151.0135",
+      "title": "OpenStreetMap: Duck River track from Everley Road north through Wategora Reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Cumberland City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: the route runs on RE1 public recreation and C2 environmental conservation land along Duck River",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.867&lng=151.0135&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 192,
+    "last90Days": 5,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Duck River banks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-short-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Cumberland Plain woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.5,
+    "ascentM": 10,
+    "surface": "Dirt track"
+  },
+  "howTo": [
+    "Park at the end of Everley Road and take the track north beside Duck River into Wategora Reserve.",
+    "Listen for frogs along the river and scan the track edges for skinks at dusk.",
+    "Turn around before Wellington Road, a busy road, and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Wellington Road past the turnaround is busy: don't cross it",
+    "Low ground floods when Duck River is high"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.cumberland.nsw.gov.au/sites/default/files/inline-files/plan-of-management-duck-river-foreshore.pdf",
+        "title": "Duck River foreshore plan of management (former Auburn City Council, now Cumberland): council parkland along Duck River including Peter Hislop Park, Everley Road; no opening hours stated",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://resources.austplants.com.au/stories/wategora-reserve-with-acacia-pubescens/",
+        "title": "Australian Plants Society: Wategora Reserve, South Granville, an 11 ha Cumberland Plain bushland remnant walked on the Duck River track",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning zones: the route runs on RE1 public recreation and C2 environmental conservation land along Duck River",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8675/151.0135",
+        "title": "OpenStreetMap: Duck River track from Everley Road north through Wategora Reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.867&lng=151.0135&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

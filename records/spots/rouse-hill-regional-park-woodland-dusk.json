@@ -1,0 +1,187 @@
+{
+  "id": "rouse-hill-regional-park-woodland-dusk",
+  "name": "Rouse Hill Regional Park woodland (dusk)",
+  "subareaId": "rouse-hill-regional-park",
+  "location": {
+    "lat": -33.6805,
+    "lng": 150.911,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Worcester Road, Rouse Hill",
+    "lat": -33.6815,
+    "lng": 150.9074,
+    "note": "Park on the Worcester Road verge by the park entrance, outside the gate. The park closes at 8pm in summer."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "rouse-hill-rp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Rouse Hill Regional Park tracks",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.6805/150.9110",
+      "title": "OpenStreetMap: tracks through the woodland of Rouse Hill Regional Park from Worcester Road",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Rouse Hill Regional Park along the whole route",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6805&lng=150.911&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 43,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Cumberland Plain woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek line and dams",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.0,
+    "ascentM": 22,
+    "surface": "Dirt tracks"
+  },
+  "howTo": [
+    "Park on Worcester Road outside the park entrance and walk in on the woodland track heading east.",
+    "Walk at dusk, scanning the track edges for skinks and snakes and listening for frogs along the creek line.",
+    "Turn around where this map line ends north of the woodland and come back the same way.",
+    "The park closes at 8pm in summer and 6pm in winter: be out by closing time.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "The park closes in the evening: this is a dusk walk, so be out by closing time",
+    "Brown snakes in the grassy woodland on warm evenings: watch your feet"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/rouse-hill-regional-park/visitor-info",
+        "title": "NPWS: Rouse Hill Regional Park, entry from Worcester Road, Rouse Hill; open 8am to 8pm September to April and 8am to 6pm May to August",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Rouse Hill Regional Park along the whole route",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.6805/150.9110",
+        "title": "OpenStreetMap: tracks through the woodland of Rouse Hill Regional Park from Worcester Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6805&lng=150.911&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
