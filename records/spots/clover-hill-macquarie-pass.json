@@ -1,0 +1,184 @@
+{
+  "id": "clover-hill-macquarie-pass",
+  "name": "Clover Hill Road, Macquarie Pass",
+  "subareaId": "macquarie-pass",
+  "location": {
+    "lat": -34.567,
+    "lng": 150.655,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Clover Hill Road car park, off the Illawarra Highway",
+    "lat": -34.56579,
+    "lng": 150.66198,
+    "note": "Small gravel car park outside the gate. The turn-off is on a bend of the highway, so slow down early."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "macquarie-pass-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Clover Hill Road (Clover Hill trail)",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+      "title": "NPWS: Clover Hill trail visitor info, 6 km return, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+      "title": "NPWS: Clover Hill trail visitor info, 6 km return, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.567&lng=150.655&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 92,
+    "last90Days": 6,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Escarpment rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mccoys-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek crossings and Macquarie Rivulet",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.9,
+    "ascentM": 38,
+    "surface": "Closed gravel road, steady climb"
+  },
+  "howTo": [
+    "Walk past the gate and follow the old road through the rainforest. It is wide and easy to scan.",
+    "Stop at each creek crossing, turn your light off and listen. Stream frogs sit on the rocks and road edges here.",
+    "Check tree trunks, vines and the road surface for pythons on warm nights.",
+    "Turn around where the map line ends. The rest is a rough, unsigned track to the falls, not one for the dark."
+  ],
+  "hazards": [
+    "Busy, narrow highway at the car park: take care pulling in and out",
+    "Leeches, and slippery rock at the creeks",
+    "The highway can close after heavy rain: check Live Traffic before you go",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/clover-hill-trail/visitor-info",
+        "title": "NPWS: Clover Hill trail visitor info, 6 km return, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/macquarie-pass-national-park/local-alerts",
+        "title": "NPWS: Macquarie Pass alerts, rivulet access only from Clover Hill Road",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.567&lng=150.655&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

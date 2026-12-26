@@ -1,0 +1,136 @@
+{
+  "id": "red-hill-fire-trail",
+  "name": "Red Hill Fire Trail, Mount Wilson Road",
+  "subareaId": "bells-line-mount-banks",
+  "location": {
+    "lat": -33.541,
+    "lng": 150.353,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Pull-off at the start of the trail, Mount Wilson Road",
+    "lat": -33.54269,
+    "lng": 150.34383,
+    "note": "Dirt pull-off beside the trail, about 1 km from Bells Line of Road, before the landslip. Keep the trail clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Red Hill Fire Trail",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Blue Mountains National Park",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.541&lng=150.353&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 6,
+    "last90Days": 0,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Dry ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.8,
+    "ascentM": 56,
+    "surface": "Wide, gentle fire trail"
+  },
+  "howTo": [
+    "Walk the fire trail along the ridge, scanning the wheel tracks and edges for snakes.",
+    "Check stumps, bark and rock from the trail for geckos. Leave everything where it lies.",
+    "Turn around at the end of the map line and come back the same way.",
+    "It starts before the landslip lights, so it still works if Mount Wilson village is cut off. Few people search here at night, so low record counts mean few observers, not few animals.",
+    "The route sits at about 920 to 970 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "No walking guide describes this trail: its line comes from maps, and nobody has checked its condition",
+    "Traffic passes the pull-off at speed: park right off the road",
+    "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap contributors, via Overture Maps: the named track",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mount-wilson-area/visitor-info",
+        "title": "NPWS: Mount Wilson area, always open but may close for poor weather or fire danger",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.abc.net.au/news/2026-12-15/blue-mountains-mount-wilson-road-reopening/107488168",
+        "title": "ABC News: Mount Wilson Road reopens to visitors from 21 December 2026, single lane under traffic control",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Blue Mountains National Park",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.541&lng=150.353&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  }
+}

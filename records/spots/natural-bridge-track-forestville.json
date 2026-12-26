@@ -1,0 +1,237 @@
+{
+  "id": "natural-bridge-track-forestville",
+  "name": "Natural Bridge track from Currie Rd (Garigal, Forestville)",
+  "subareaId": "garigal-bantry-bay",
+  "location": {
+    "lat": -33.765,
+    "lng": 151.225,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Currie Rd, Forestville (street parking at the Currie Road Trail gate)",
+    "lat": -33.76005,
+    "lng": 151.2246,
+    "note": "Street parking on Currie Rd at the trail gate (NPWS lists Currie Rd as a start). Outside the park. Never block the gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "garigal-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Natural Bridge track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/natural-bridge-track-to-davidson-park/visitor-info",
+      "title": "NPWS: Natural Bridge track to Davidson Park (from Grattan Cres or Currie Rd, Forestville; 6.8 km one way, grade 3, formed track, short steep hills, many steps)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Garigal National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.765&lng=151.225&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 164,
+    "last90Days": 8,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone slopes and the natural bridge",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek gully under the bridge",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.3,
+    "ascentM": null,
+    "surface": "Formed track with short steep hills and many steps (NPWS: grade 3; full walk 6.8 km one way)"
+  },
+  "howTo": [
+    "Park on Currie Rd and follow the Currie Road Trail onto the Natural Bridge track, past the sandstone natural bridge, then back the same way. NPWS gives the full track as 6.8 km one way to Davidson Park.",
+    "Garigal National Park closes at 8pm in daylight saving (6pm otherwise), and NPWS treats entering after close as an offence.",
+    "Water Dragons, Water Skinks and Red-bellied Black Snakes are well recorded along the creek at dusk; after dark listen for tree frogs and torch rock faces for Diamond Pythons and geckos. Look, never touch or lift."
+  ],
+  "hazards": [
+    "Many steps and short steep hills",
+    "Garigal NP closes at 8pm in daylight saving, 6pm otherwise (NPWS)",
+    "Check NPWS alerts: parts of this track have had closures"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/natural-bridge-track-to-davidson-park/visitor-info",
+        "title": "NPWS: Natural Bridge track to Davidson Park (from Grattan Cres or Currie Rd, Forestville; 6.8 km one way, grade 3, formed track, short steep hills, many steps)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/garigal-national-park/visitor-info",
+        "title": "NPWS: Garigal National Park is open 6am to 6pm, 8pm in daylight saving",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Garigal National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.765&lng=151.225&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

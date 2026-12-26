@@ -1,0 +1,169 @@
+{
+  "id": "chiltern-trail-ingleside",
+  "name": "Chiltern Trail to McCarrs Creek (Ingleside)",
+  "subareaId": "mccarrs-creek-west-head",
+  "location": {
+    "lat": -33.664,
+    "lng": 151.262,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Chiltern Rd near its end, Ingleside (street)",
+    "lat": -33.6672,
+    "lng": 151.2665,
+    "note": "Roadside on Chiltern Rd. Semi-rural street: park legally, off private driveways, never across the trail gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Chiltern Trail",
+    "source": {
+      "url": "https://hikingtheworld.blog/2020/06/05/secrets-of-the-chiltern-trail-ku-ring-gai-np/",
+      "title": "Hiking the World: Secrets of the Chiltern Trail (fire trail from the end of Chiltern Rd, Ingleside, down to a locked gate at McCarrs Creek Rd opposite Lower Gledhill Falls; roadside parking near the end of Chiltern Rd; wide fire trail with a few steep rocky sections; 6.6 km return)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the Chiltern Trail is in Ku-ring-gai Chase NP after the first stretch from the end of Chiltern Rd (a public road, NSW Transport Theme); the park is always open",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.664&lng=151.262&radius=0.9&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 900 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.9,
+    "allTime": 115,
+    "last90Days": 8,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone outcrops and heath on the upper trail",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Lower slopes above McCarrs Creek",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.9,
+    "ascentM": 150,
+    "surface": "Wide fire trail with a few steep, rocky sections (Hiking the World: 6.6 km return, about 150 m climb)"
+  },
+  "howTo": [
+    "Park on Chiltern Rd near its end and walk in on the Chiltern Trail fire trail.",
+    "Work the sandstone outcrops beside the upper trail slowly by headlamp for snakes and geckos. Look, never touch or lift.",
+    "Lower down, stop and listen for frogs before using a torch. Threatened frogs here are listen only, at area level.",
+    "Turn back at the mapped end, about 1.5 km in and 100 m before the locked gate at McCarrs Creek Rd. Never walk out onto McCarrs Creek Rd: it has no verge and an 80 km/h limit. Stay on the fire trail at night: the side trips to the outcrops and Crystal Creek are off-track scrub."
+  ],
+  "hazards": [
+    "Never step onto McCarrs Creek Rd at the bottom gate: no verge, fast traffic",
+    "Steep, rocky fire trail sections and a 150 m climb back out",
+    "Off-track side trips are thick scrub with rock clambers: stay on the fire trail at night"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://hikingtheworld.blog/2020/06/05/secrets-of-the-chiltern-trail-ku-ring-gai-np/",
+        "title": "Hiking the World: Secrets of the Chiltern Trail (fire trail from the end of Chiltern Rd, Ingleside, down to a locked gate at McCarrs Creek Rd opposite Lower Gledhill Falls; roadside parking near the end of Chiltern Rd; wide fire trail with a few steep rocky sections; 6.6 km return)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the Chiltern Trail is in Ku-ring-gai Chase NP after the first stretch from the end of Chiltern Rd (a public road, NSW Transport Theme); the park is always open",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.664&lng=151.262&radius=0.9&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 900 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

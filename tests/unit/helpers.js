@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DATASETS, buildSchema } from '../../src/data.js';
+import { sync } from '../../scripts/records/sync.mjs';
+
+sync(); // so running one test file on its own never reads old data
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const readJson = (rel) => JSON.parse(readFileSync(ROOT + rel, 'utf8'));

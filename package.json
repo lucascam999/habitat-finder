@@ -4,9 +4,10 @@
   "type": "module",
   "description": "Personal field web app for finding herps at night.",
   "scripts": {
+    "sync": "node scripts/records/sync.mjs",
     "serve": "node scripts/serve.mjs",
     "test": "npm run test:unit && npm run test:e2e",
-    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:unit": "node scripts/records/sync.mjs && node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test"
   },
   "devDependencies": {

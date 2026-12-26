@@ -1,0 +1,167 @@
+{
+  "id": "sandy-trail-agnes-banks",
+  "name": "Sandy Trail, Agnes Banks Nature Reserve",
+  "subareaId": "agnes-banks-sand-plain",
+  "location": {
+    "lat": -33.641,
+    "lng": 150.694,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Rickards Road verge at the reserve entrance",
+    "lat": -33.64026,
+    "lng": 150.68713,
+    "note": "NPWS says to park along Rickards Road near the reserve entrance. No car park."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "agnes-banks-nr",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Sandy Trail",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=16/-33.6410/150.6940",
+      "title": "OpenStreetMap: Sandy Trail from Rickards Road into the reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the walk stays inside Agnes Banks Nature Reserve",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.641&lng=150.694&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 38,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Banksia sand heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Castlereagh woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.0,
+    "ascentM": 2,
+    "surface": "Soft sand fire trail"
+  },
+  "howTo": [
+    "Park on Rickards Road near the reserve entrance and walk east along Sandy Trail.",
+    "Walk slowly and scan the sand with a torch: burrowing frogs come up after warm rain, and small snakes cross the track on warm, humid nights.",
+    "Turn around where this map line ends, before the trail leaves the reserve, and come back the same way.",
+    "Look only: no rock or log flipping, and leave the sand and leaf litter as you found it."
+  ],
+  "hazards": [
+    "Soft sand: slow going, and hard to run from in an emergency",
+    "Snakes, including venomous species, on the track at night: watch your feet",
+    "Flat and featureless at night: stay on the trail and carry a map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://nationalparks.nsw.gov.au/things-to-do/guided-tours/agnes-banks-guided-bird-and-nature-walks/visitor-info",
+        "title": "NPWS: Agnes Banks guided walks, reserve open; parking along Rickards Road near the reserve entrance",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/agnes-banks-nature-reserve",
+        "title": "NPWS: Agnes Banks Nature Reserve, status open; no opening hours or gate listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the walk stays inside Agnes Banks Nature Reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.6410/150.6940",
+        "title": "OpenStreetMap: Sandy Trail from Rickards Road into the reserve",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.641&lng=150.694&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

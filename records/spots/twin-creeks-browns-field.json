@@ -1,0 +1,165 @@
+{
+  "id": "twin-creeks-browns-field",
+  "name": "Twin Creeks and Browns Field (Wahroonga)",
+  "subareaId": "lane-cove-headwaters",
+  "location": {
+    "lat": -33.738,
+    "lng": 151.11,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Campbell Drive at the Browns Field entry, Wahroonga (street)",
+    "lat": -33.7339,
+    "lng": 151.1094,
+    "note": "Park on Campbell Drive, not in the gated oval car park. Residential street: park legally and quietly."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Twin Creeks and Browns Field Track",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Twin-Creeks-and-Browns-Field-Track",
+      "title": "Ku-ring-gai Council: Twin Creeks and Browns Field Track (Campbell Drive via Twin Creeks to Mitchell Crescent, Wahroonga; 4 km return, moderate, steep rough sections and steps; rainforest along the creek, then tall eucalypt forest)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Twin Creeks Reserve and Browns Field are outside the NPWS estate; Lane Cove NP is about 1 km west",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.738&lng=151.11&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 38,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Rainforest creek line below Browns Field",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Creek crossings and pools",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Blackbutt slopes and Howson fire trail ridge",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.5,
+    "ascentM": null,
+    "surface": "Narrow creek track with steps and creek crossings, then fire trail (KRG: 4 km return, moderate)"
+  },
+  "howTo": [
+    "Park on Campbell Drive and start at Browns Field.",
+    "Follow the creek track downstream, stopping at each pool and crossing to listen for frogs.",
+    "Scan sandstone faces and fallen timber edges by headlamp for Broad-tailed Geckos. Look, never touch or lift.",
+    "Return the way you came. Do not come back through the streets. The track is not signposted: carry a downloaded map."
+  ],
+  "hazards": [
+    "Creek crossings and slippery ground after rain",
+    "Steep, rough sections and steps (KRG)",
+    "Track not signposted"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Twin-Creeks-and-Browns-Field-Track",
+        "title": "Ku-ring-gai Council: Twin Creeks and Browns Field Track (Campbell Drive via Twin Creeks to Mitchell Crescent, Wahroonga; 4 km return, moderate, steep rough sections and steps; rainforest along the creek, then tall eucalypt forest)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-things-to-do/twin-creeks-and-browns-field-track-brochure.pdf",
+        "title": "Ku-ring-gai Council: Twin Creeks and Browns Field Track brochure (Campbell Drive to Mitchell Crescent; Browns Field in a volcanic diatreme; Lane Cove catchment)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://escapeandexplore.com.au/tracks-trails/kuringais-last-subtropical-forest/",
+        "title": "Escape and Explore: Ku-ring-gai's last subtropical forest (starts at Browns Field at the bottom of Campbell Drive; creek track, creek crossings, fire trail through Twin Creeks Reserve to Howson Oval; not signposted)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Twin Creeks Reserve and Browns Field are outside the NPWS estate; Lane Cove NP is about 1 km west",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.738&lng=151.11&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

@@ -11,12 +11,14 @@ Usage:
 
 The list is private working data. Nothing in it goes in the app until it passes the full checks.
 """
-import importlib.util, json, math, re, sys
+import importlib.util, json, math, re, subprocess, sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+SYNC = ['node', ROOT / 'scripts/records/sync.mjs']
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 CELL_KM, REACH_KM = 30, 18  # each square is read 3 km past its edge, so walks that cross it are whole
 
 

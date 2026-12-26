@@ -1,0 +1,59 @@
+{
+ "spotId": "blue-gum-walk",
+ "options": [
+  {
+   "id": "gully",
+   "label": "Blue Gum Walk",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Down the Rosemead fire trail to the Blue Gum Walk, over to Waitara Creek and up the creek a short way, back the same way.",
+   "waypoints": [
+    [
+     151.0868,
+     -33.7005
+    ],
+    [
+     151.08394,
+     -33.6945
+    ],
+    [
+     151.08196,
+     -33.69422
+    ],
+    [
+     151.07949,
+     -33.69791
+    ]
+   ],
+   "source": "osm"
+  },
+  {
+   "id": "first-descent",
+   "label": "First descent",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The first kilometre from Rosemead Rd toward the creek, turning back before the bottom.",
+   "waypoints": [
+    [
+     151.0868,
+     -33.7005
+    ],
+    [
+     151.08394,
+     -33.6945
+    ],
+    [
+     151.08196,
+     -33.69422
+    ],
+    [
+     151.07949,
+     -33.69791
+    ]
+   ],
+   "cutAtM": 900,
+   "source": "osm"
+  }
+ ],
+ "noBestHabitat": true
+}

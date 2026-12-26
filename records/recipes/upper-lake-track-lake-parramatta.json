@@ -1,0 +1,38 @@
+{
+ "spotId": "upper-lake-track-lake-parramatta",
+ "options": [
+  {
+   "id": "track",
+   "label": "Upper Lake Track",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From Lackey Street up Illawong Drive to the dam, then north along the Upper Lake Track and back.",
+   "waypoints": [
+    [
+     151.00616,
+     -33.79345
+    ],
+    [
+     151.00735,
+     -33.79131
+    ],
+    [
+     151.00525,
+     -33.79105
+    ],
+    [
+     151.00865,
+     -33.78999
+    ],
+    [
+     151.00995,
+     -33.78645
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "Illawong Drive and the mown visitor area by the dam wall are part of Lake Parramatta Reserve (Crown lots 7022 and 7023//DP1124101 and 7028//DP1124167, NSW Cadastre), not private land. The bushland layer leaves out cleared parts of the reserve."
+  }
+ ],
+ "noBestHabitat": true
+}

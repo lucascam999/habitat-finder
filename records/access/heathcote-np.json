@@ -1,0 +1,30 @@
+{
+  "id": "heathcote-np",
+  "name": "Heathcote National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Heathcote National Park",
+  "closure": "whole-park",
+  "hours": {
+    "daylightSaving": {
+      "open": "06:00",
+      "close": "20:00"
+    },
+    "standard": {
+      "open": "07:00",
+      "close": "17:00"
+    }
+  },
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Street parking in Waterfall or Heathcote, outside the park."
+  },
+  "notes": "NPWS gives the hours as sunrise to sunset, so the clock times here are approximate (Sydney sunset is about 8pm in summer and 5pm in winter). The Woronora water catchment to the west is no-entry.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info",
+      "title": "NPWS: Heathcote National Park visitor info (open sunrise to sunset)",
+      "checked": "2026-12-26"
+    }
+  ]
+}

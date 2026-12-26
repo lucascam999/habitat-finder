@@ -1,0 +1,152 @@
+{
+  "id": "duffys-wharf-track",
+  "name": "Duffys Wharf Track to Cowan Creek (Duffys Forest)",
+  "subareaId": "bobbin-head-cowan-creek",
+  "location": {
+    "lat": -33.666,
+    "lng": 151.176,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Booralie Rd, Duffys Forest (street)",
+    "lat": -33.6686,
+    "lng": 151.1812,
+    "note": "Street parking at the road end by the trail gate. Never block the gate or driveways. No park gate: usable all night."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Slades Trail and Duffys Wharf Track",
+    "source": {
+      "url": "https://hikingtheworld.blog/2020/03/29/duffys-wharf-track-and-slades-trail",
+      "title": "Hiking the World: Duffys Wharf Track and Slades Trail (from the end of Booralie Rd, Duffys Forest, at a rusty gate; 100 m of Slades Trail, then Duffys Wharf Track down to Cowan Creek; fire trail narrowing to a bush track; 170 m ascent)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.176&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 18,
+    "last90Days": 1,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone slopes above the creek",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Cowan Creek gully and fern line",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 1.9,
+    "ascentM": 170,
+    "surface": "Fire trail, then a narrower bush track down to Cowan Creek (Hiking the World: 170 m ascent)"
+  },
+  "howTo": [
+    "Park at the end of Booralie Rd, Duffys Forest, walk about 100 m along Slades Trail and veer right onto Duffys Wharf Track.",
+    "Walk down slowly by headlamp, checking the sandstone edges, and stop to listen for frogs in the gully. Threatened frogs are listen only, at area level.",
+    "Turn back at the wharf and return the same way. Skip the off-track spur to Slades Lookout at night. Look, never touch or lift."
+  ],
+  "hazards": [
+    "170 m climb back out",
+    "Mangrove and tidal mud at the creek: stay on the track",
+    "Park may close in poor weather or high fire danger (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://hikingtheworld.blog/2020/03/29/duffys-wharf-track-and-slades-trail",
+        "title": "Hiking the World: Duffys Wharf Track and Slades Trail (from the end of Booralie Rd, Duffys Forest, at a rusty gate; 100 m of Slades Trail, then Duffys Wharf Track down to Cowan Creek; fire trail narrowing to a bush track; 170 m ascent)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+        "title": "NPWS: Ku-ring-gai Chase National Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.666&lng=151.176&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

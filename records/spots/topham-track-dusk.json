@@ -1,0 +1,162 @@
+{
+  "id": "topham-track-dusk",
+  "name": "Topham track heath, dusk only (West Head)",
+  "subareaId": "west-head-plateau",
+  "location": {
+    "lat": -33.603,
+    "lng": 151.261,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Topham trackhead parking, West Head Rd (inside the gate)",
+    "lat": -33.6094,
+    "lng": 151.2692,
+    "insideGate": true,
+    "note": "Inside the West Head gate. Dusk walks in daylight saving only, car out through the gate by 8:15pm."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kcnp-west-head",
+  "route": {
+    "kind": "walking-track",
+    "name": "Topham walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/topham-walking-track/visitor-info",
+      "title": "NPWS: Topham walking track (trackhead on the left of West Head Rd; parking near the track; 3.7 km return, grade 4, formed track with gentle hills; limited signage and mobile reception)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.603&lng=151.261&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 52,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge heath along the track",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Heath soaks and swales",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 3.7,
+    "ascentM": null,
+    "surface": "Formed track with gentle hills and occasional steps (NPWS: 3.7 km return, grade 4)"
+  },
+  "howTo": [
+    "Daylight saving only. Drive in through the West Head gate after about 7pm, pay the $12 vehicle entry in the Park'nPay app, and park at the trackhead.",
+    "Hard rule: be back at the car by 8:00pm and through the gate by 8:15pm. The gate locks at 8:30pm. Never start this walk in standard time, when the gate locks at 6pm.",
+    "Walk the ridge heath slowly in the last light for monitors and legless lizards. Look, never touch or lift.",
+    "Stop at any wet swale and listen for frogs before using a torch. Threatened frogs here are listen only, at area level."
+  ],
+  "hazards": [
+    "Gate locks at 8:30pm: being late means being locked in",
+    "Limited signage and mobile reception (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/topham-walking-track/visitor-info",
+        "title": "NPWS: Topham walking track (trackhead on the left of West Head Rd; parking near the track; 3.7 km return, grade 4, formed track with gentle hills; limited signage and mobile reception)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.603&lng=151.261&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://aussiepythons.com/threads/ku-ring-gai-chase-national-park.107755",
+        "title": "Aussie Pythons forum: Ku-ring-gai Chase NP trip reports (Bandy-bandy, Golden-crowned Snake, Yellow-faced Whipsnake; Lace and Heath Monitors at West Head)",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

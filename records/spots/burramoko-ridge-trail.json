@@ -1,0 +1,182 @@
+{
+  "id": "burramoko-ridge-trail",
+  "name": "Burramoko Ridge Trail, Blackheath",
+  "subareaId": "blackheath-grose-rim",
+  "location": {
+    "lat": -33.612,
+    "lng": 150.296,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Near the locked gate, Ridgewell Road",
+    "lat": -33.62124,
+    "lng": 150.28866,
+    "note": "Small area that fills on weekends. Do not block the gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Burramoko Ridge Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/burramoko-ridge-hanging-rock-trail/visitor-info",
+      "title": "NPWS: Burramoko Ridge trail from the locked gate on Ridgewell Road",
+      "checked": "2026-12-25"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Blue Mountains National Park",
+      "checked": "2026-12-25"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.612&lng=150.296&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 2,
+    "allTime": 115,
+    "last90Days": 8,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Heath and rock patches",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "black-rock-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.9,
+    "ascentM": 59,
+    "surface": "Wide, gentle fire trail"
+  },
+  "howTo": [
+    "Go round the locked gate and follow the wide fire trail along the ridge.",
+    "Watch the trail surface for snakes and listen at any wet patches after rain.",
+    "Turn around about half way at the end of the map line. The full trail ends at the Hanging Rock cliffs, which are no place to be at night.",
+    "The route sits at about 1020 to 1060 m, so it is colder than Sydney. Pick the warmest night for snakes."
+  ],
+  "hazards": [
+    "Boggy after rain",
+    "Mountain bikes use this trail",
+    "Do not go on to Hanging Rock in the dark: unfenced, with a long drop",
+    "Mobile reception is limited out here (NPWS). Tell someone your plan and carry a second light"
+  ],
+  "verified": {
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/burramoko-ridge-hanging-rock-trail/visitor-info",
+        "title": "NPWS: Burramoko Ridge trail from the locked gate on Ridgewell Road",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.trailhiking.com.au/hikes/burramoko-ridge-hanging-rock-cycle-trail/",
+        "title": "Trail Hiking Australia: Burramoko Ridge trail, 10 km return in full, boggy after rain",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+        "title": "NPWS: Blue Mountains National Park, always open but may close for poor weather or fire danger",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Blue Mountains National Park",
+        "checked": "2026-12-25"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.612&lng=150.296&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-25"
+      }
+    ]
+  }
+}

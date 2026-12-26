@@ -1,0 +1,137 @@
+{
+  "id": "long-trail-duffys-forest",
+  "name": "Long Trail ridge to Peach Trees (Duffys Forest)",
+  "subareaId": "bobbin-head-cowan-creek",
+  "location": {
+    "lat": -33.65,
+    "lng": 151.185,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Cullamine Rd, Duffys Forest (street)",
+    "lat": -33.6633,
+    "lng": 151.1897,
+    "note": "Street parking at the road end. Never block the trail gate or driveways. No park gate: usable all night."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Perimeter Trail and Long Trail",
+    "source": {
+      "url": "https://hikingtheworld.blog/2020/04/17/long-trail-ku-ring-gai-chase-np",
+      "title": "Hiking the World: Long Trail (from the end of Cullamine Rd, Duffys Forest, via the Perimeter Trail and Long Trail past the Cowan Track junction and Roach Trig to Peach Trees lookout over Cowan Creek; 10.4 km return, 210 m ascent; sandy fire trail with rocky sections; watch for bikes)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.65&lng=151.185&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 10,
+    "last90Days": 0,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandy ridge heath and open sandstone",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Ridge-top soaks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 5.1,
+    "ascentM": 120,
+    "surface": "Sandy fire trail, mostly flat, with rocky and some steep sections (Hiking the World: 10.4 km return to Peach Trees, 210 m ascent)"
+  },
+  "howTo": [
+    "Park at the end of Cullamine Rd, Duffys Forest, and take the Perimeter Trail a short way to the Long Trail turn-off.",
+    "Walk the Long Trail north along the ridge by headlamp, slowly over the open sandstone sections. Turn back after about 3 km, or go on to Peach Trees lookout over Cowan Creek.",
+    "Same long, little-searched sandstone ridge country as the rest of Ku-ring-gai Chase: few records mean few observers. Look, never touch or lift.",
+    "Aboriginal engraving sites are nearby: stay on the trail and never walk on engravings."
+  ],
+  "hazards": [
+    "Mountain bikes use the trail, mostly by day",
+    "Loose rock on the steeper sections",
+    "Park may close in poor weather or high fire danger (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://hikingtheworld.blog/2020/04/17/long-trail-ku-ring-gai-chase-np",
+        "title": "Hiking the World: Long Trail (from the end of Cullamine Rd, Duffys Forest, via the Perimeter Trail and Long Trail past the Cowan Track junction and Roach Trig to Peach Trees lookout over Cowan Creek; 10.4 km return, 210 m ascent; sandy fire trail with rocky sections; watch for bikes)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kuringgai-chase-national-park/visitor-info",
+        "title": "NPWS: Ku-ring-gai Chase National Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.65&lng=151.185&radius=1.0&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

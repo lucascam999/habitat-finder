@@ -1,0 +1,131 @@
+{
+  "id": "refuge-rock-trail-trevors-lane",
+  "name": "Refuge Rock Trail from Trevors Lane (Cherrybrook)",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.709,
+    "lng": 151.0605,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Trevors Ln, Cherrybrook (street)",
+    "lat": -33.7083,
+    "lng": 151.0577,
+    "note": "Park legally at the end of the lane, never across the management trail gate."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "berowra-valley-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trevors Lane Trail and Refuge Rock Trail",
+    "source": {
+      "url": "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/berowra-valley-regional-park/cherrybrook-to-refuge-rock.html",
+      "title": "Wild Walks: Cherrybrook to Refuge Rock (finish at the end of Trevors Ln, Cherrybrook, -33.7083, 151.0577, free parking; management trails under the powerlines; grade 3; not all cliffs are fenced; faint track on rock platforms)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the Trevors Lane and Refuge Rock trails are in Berowra Valley National Park (always open), not the regional park; the first 100 m from the end of Trevors Ln is outside the estate",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.709&lng=151.0605&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 57,
+    "last90Days": 3,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge heath and rock outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Ridge woodland along the management trails",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.2,
+    "ascentM": null,
+    "surface": "Management trail (fire trail) along the ridge (Hornsby: Refuge Rock walk 2 km, easy)"
+  },
+  "howTo": [
+    "Park at the end of Trevors Ln and walk in on the Trevors Lane Trail.",
+    "Turn onto the Refuge Rock Trail and walk slowly, scanning rock outcrops beside the trail by headlamp for geckos. Look, never touch or lift.",
+    "Turn back where the trail meets the Refuge Rock platform. Do not go out onto the rock or down to the natural arch at night: the cliffs are not all fenced and the track on the rock is faint."
+  ],
+  "hazards": [
+    "Unfenced cliffs at Refuge Rock: turn back before the rock platform at night",
+    "Faint track on rock platforms (Wild Walks)",
+    "Powerline easement: keep to the trail"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/berowra-valley-regional-park/cherrybrook-to-refuge-rock.html",
+        "title": "Wild Walks: Cherrybrook to Refuge Rock (finish at the end of Trevors Ln, Cherrybrook, -33.7083, 151.0577, free parking; management trails under the powerlines; grade 3; not all cliffs are fenced; faint track on rock platforms)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/Bushwalking-in-Hornsby.pdf",
+        "title": "Hornsby Shire Council: Bushwalking in Hornsby (Refuge Rock walk from Trevor Lane off Purchase Rd, Cherrybrook; 2 km, easy)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the Trevors Lane and Refuge Rock trails are in Berowra Valley National Park (always open), not the regional park; the first 100 m from the end of Trevors Ln is outside the estate",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.709&lng=151.0605&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

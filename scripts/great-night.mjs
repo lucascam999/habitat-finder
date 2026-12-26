@@ -21,6 +21,9 @@ import { closuresFor } from '../src/closures.js';
 import { alertIssue, strictFetcher } from '../src/great-night.js';
 import { recordsFromFile } from '../src/scores.js';
 import { regionalPriors, notFieldTargets, profileZones } from '../src/scoring/habitat-prior.js';
+import { sync } from './records/sync.mjs';
+
+sync();
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);

@@ -299,6 +299,32 @@ test('map: real data switches from habitat ranking to tonight\'s scores @site', 
   expect(n).toBeLessThanOrEqual(10);
 });
 
+test('map: zoomed in, the other spots in view show as plain dots, and go again zoomed out @site', async ({ page }) => {
+  await openMap(page);
+  const box = page.locator('#map');
+  await expect(box).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
+  const ranked = await page.locator('[data-map-spot]:not([data-extra])').count();
+  // Zoom in on the first ranked spot.
+  await page.evaluate(() => {
+    const m = window.__hfMap.map;
+    const pins = [...document.querySelectorAll('[data-map-spot]')].map((n) => m.layerPointToLatLng(L_pos(n)));
+    function L_pos(n) { const t = n.style.transform.match(/translate3d\((-?[\d.]+)px, (-?[\d.]+)px/); return { x: Number(t[1]), y: Number(t[2]) }; }
+    m.setView(pins[0], 12, { animate: false });
+  });
+  await expect(box).not.toHaveAttribute('data-extra-count', '0');
+  const dots = page.locator('[data-map-spot][data-extra]');
+  await expect(dots.first()).toBeVisible();
+  await expect(dots.first().locator('.hf-rank')).toHaveText('');
+  expect(await page.locator('[data-map-spot]:not([data-extra])').count()).toBe(ranked);
+  await page.evaluate(() => window.__hfMap.map.setZoom(10, { animate: false }));
+  await expect(box).toHaveAttribute('data-extra-count', '0');
+  await expect(dots).toHaveCount(0);
+  // A dot opens its spot like any other.
+  await page.evaluate(() => window.__hfMap.map.setZoom(12, { animate: false }));
+  await dots.first().click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
+});
+
 test('today: quick rows open a drop-down overview and tap again to close @site', async ({ page }) => {
   await atHour(page, 7);
   await openMap(page);

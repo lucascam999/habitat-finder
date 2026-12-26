@@ -1,0 +1,50 @@
+{
+ "spotId": "chiltern-trail-ingleside",
+ "options": [
+  {
+   "id": "trail",
+   "label": "Down toward McCarrs Creek",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Chiltern Trail from Chiltern Rd down toward McCarrs Creek, turning back before the locked gate at McCarrs Creek Rd.",
+   "waypoints": [
+    [
+     151.26681,
+     -33.66744
+    ],
+    [
+     151.25696,
+     -33.66247
+    ]
+   ],
+   "cutAtM": 1450,
+   "stops": [
+    {
+     "atFrac": 1.0,
+     "title": "Turn back before the gate",
+     "habitat": "wet-forest-gully",
+     "text": "Turn back here. Never walk out onto McCarrs Creek Rd at night."
+    }
+   ]
+  },
+  {
+   "id": "outcrops",
+   "label": "Upper outcrops",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The upper Chiltern Trail past the sandstone outcrops, back the same way.",
+   "waypoints": [
+    [
+     151.26681,
+     -33.66744
+    ],
+    [
+     151.25696,
+     -33.66247
+    ]
+   ],
+   "cutAtM": 1200
+  }
+ ],
+ "noBestHabitat": true
+}

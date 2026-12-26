@@ -1,0 +1,65 @@
+{
+ "note": "Waypoints are [lng, lat]. The builder routes between them along mapped tracks only. cutAtM turns back part way. stops.atM is metres from the start.",
+ "routes": [],
+ "notMapped": {},
+ "outsideParking": [
+  {
+   "name": "Roadside pull-off at the bottom of Centre Trail, Liberator General San Martin Dr (outside the West Head gate)",
+   "lat": -33.65234,
+   "lng": 151.25568,
+   "accessId": "kcnp-west-head",
+   "note": "A roadside gravel pull-off you have used: confirmed first-hand, and visible on NSW aerial imagery. It is not signed official parking, so check for signs.",
+   "sources": [
+    {
+     "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+     "title": "NSW Spatial Services aerial imagery (CC BY): gravel shoulder where Centre Trail meets Liberator General San Martin Dr",
+     "checked": "2026-12-23"
+    },
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "title": "OpenStreetMap via Overture Maps: gate on West Head Rd just past the Liberator General San Martin Dr junction",
+     "checked": "2026-12-23"
+    }
+   ],
+   "confirmedBy": "Lucas, first-hand (23 Dec 2026): a decent, safe pull-off"
+  }
+ ],
+ "closedAtNight": [
+  {
+   "road": "WEST HEAD",
+   "gate": [
+    151.25935,
+    -33.65363
+   ],
+   "beyond": [
+    151.26186,
+    -33.64326
+   ],
+   "bbox": [
+    151.24,
+    -33.67,
+    151.31,
+    -33.57
+   ],
+   "note": "West Head Rd past the gate just beyond the Liberator General San Martin Dr junction (gate from OpenStreetMap; Lucas confirmed the pull-off beside it, 23 Dec). Shut to cars 8:30pm to 6am in daylight saving, 6pm to 6am otherwise."
+  },
+  {
+   "road": "DRY LAKES",
+   "gate": [
+    150.54346,
+    -34.20877
+   ],
+   "beyond": [
+    150.54916,
+    -34.21749
+   ],
+   "bbox": [
+    150.535,
+    -34.225,
+    150.56,
+    -34.2
+   ],
+   "note": "Dry Lakes Road between its two gates in Thirlmere Lakes National Park (both on OpenStreetMap; the southern one is tagged locked, private to cars). On the NSW aerial photo cars park outside the northern gate and only a sandy trail runs beyond it."
+  }
+ ]
+}

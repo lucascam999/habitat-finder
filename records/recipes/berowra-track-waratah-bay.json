@@ -1,0 +1,53 @@
+{
+ "spotId": "berowra-track-waratah-bay",
+ "options": [
+  {
+   "id": "bay",
+   "label": "Down to Waratah Bay",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Berowra Track from the station down Waratah Gully to the bay, back the same way.",
+   "waypoints": [
+    [
+     151.15345,
+     -33.62306
+    ],
+    [
+     151.1537,
+     -33.6235
+    ],
+    [
+     151.1613,
+     -33.6472
+    ]
+   ],
+   "cutAtM": 1750,
+   "source": "osm",
+   "allowOffBushland": "The first 300 m is the public road bridge over the railway and motorway from Berowra station to the park gate, the signed start of the Berowra Track."
+  },
+  {
+   "id": "upper",
+   "label": "Upper gully",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "The first part of the descent, turning back before the steepest steps.",
+   "waypoints": [
+    [
+     151.15345,
+     -33.62306
+    ],
+    [
+     151.1537,
+     -33.6235
+    ],
+    [
+     151.1613,
+     -33.6472
+    ]
+   ],
+   "cutAtM": 850,
+   "source": "osm",
+   "allowOffBushland": "The first 300 m is the public road bridge over the railway and motorway from Berowra station to the park gate, the signed start of the Berowra Track."
+  }
+ ]
+}

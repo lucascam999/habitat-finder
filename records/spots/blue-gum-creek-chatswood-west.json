@@ -1,0 +1,152 @@
+{
+  "id": "blue-gum-creek-chatswood-west",
+  "name": "Blue Gum Creek, Blue Gum Reserve (Chatswood West)",
+  "subareaId": "lane-cove-middle-chatswood",
+  "location": {
+    "lat": -33.7905,
+    "lng": 151.17,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Dulwich Rd, Chatswood (street, opposite Peckham Ave)",
+    "lat": -33.7915,
+    "lng": 151.1754,
+    "note": "Willoughby Council names the mowed area at Dulwich Rd opposite Peckham Ave as part of the reserve. Park legally on the street."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "willoughby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Blue Gum Creek track, Blue Gum Reserve",
+    "source": {
+      "url": "https://cwwpa.org/walking-trails/",
+      "title": "Chatswood West Ward Progress Association: walking trails (from Kooba Ave the trail continues up Blue Gum Creek to Dulwich Rd; button gates at the old Acoustics Laboratories property)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Willoughby City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://willoughby.nsw.gov.au/Residents/Parks-and-recreation/Parks-reserves-and-playgrounds/Blue-Gum-Reserve",
+      "title": "Willoughby City Council: Blue Gum Reserve, 14.4 ha bushland reserve, Greville St, Chatswood",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7905&lng=151.17&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 700 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.7,
+    "allTime": 52,
+    "last90Days": 2,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Blue Gum Creek and its sandstone banks",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.5,
+    "ascentM": null,
+    "surface": "Bush track along the creek; about 1 km each way between Dulwich Rd and Kooba Ave, measured roughly off OpenStreetMap (estimate)"
+  },
+  "howTo": [
+    "Park on Dulwich Rd and walk west down Blue Gum Creek through the reserve, as far as the Kooba Ave end, then come back the same way.",
+    "Scan the sandstone banks and boulders by headlamp for Broad-tailed Geckos, and stop to listen for frogs at the pools.",
+    "Do not carry on west past Millwood Ave into Fullers Park: part of that stretch is Lane Cove NP, which is closed at night."
+  ],
+  "hazards": [
+    "Small urban reserve: creek rises fast in heavy rain (stormwater)",
+    "Uneven rocky track beside the creek",
+    "Gated private land (the old Acoustics Laboratories site) on the Rifle Range track to the south: stay on Blue Gum Creek"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://willoughby.nsw.gov.au/Environment/Bushland-and-Wildlife/Bushwalking-Tracks/Tracks/Blue-Gum-Reserve-Walking-Tracks",
+        "title": "Willoughby City Council: Blue Gum Reserve walking tracks (Blue Gum High Forest remnant, endangered ecological community)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://cwwpa.org/walking-trails/",
+        "title": "Chatswood West Ward Progress Association: walking trails (from Kooba Ave the trail continues up Blue Gum Creek to Dulwich Rd; button gates at the old Acoustics Laboratories property)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.7910/151.1720",
+        "title": "OpenStreetMap: Blue Gum Creek track through Blue Gum Reserve to Dulwich Rd",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Blue Gum Reserve is outside Lane Cove NP; the Fullers Park stretch downstream is partly inside it",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7905&lng=151.17&radius=0.7&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 700 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

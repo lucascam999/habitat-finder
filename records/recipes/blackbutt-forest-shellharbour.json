@@ -1,0 +1,47 @@
+{
+ "spotId": "blackbutt-forest-shellharbour",
+ "options": [
+  {
+   "id": "track",
+   "label": "Blackbutt West Firetrail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From the street into the forest on a foot track, then along the main fire trail, and back.",
+   "waypoints": [
+    [
+     150.846897,
+     -34.566502
+    ],
+    [
+     150.847645,
+     -34.566443
+    ],
+    [
+     150.848642,
+     -34.566617
+    ],
+    [
+     150.849891,
+     -34.568138
+    ],
+    [
+     150.849317,
+     -34.569575
+    ],
+    [
+     150.851912,
+     -34.569737
+    ],
+    [
+     150.854405,
+     -34.570542
+    ]
+   ],
+   "return": "same-way",
+   "cutAtM": 1350,
+   "source": "osm",
+   "allowOffBushland": "The bushland layer leaves out this council reserve. Shellharbour City Council publishes it as the public Blackbutt Forest Reserve."
+  }
+ ],
+ "noBestHabitat": true
+}

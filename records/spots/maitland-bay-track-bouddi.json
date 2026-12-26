@@ -1,0 +1,162 @@
+{
+  "id": "maitland-bay-track-bouddi",
+  "name": "Maitland Bay track and Bullimah Spur (Bouddi)",
+  "subareaId": "bouddi-peninsula",
+  "location": {
+    "lat": -33.521,
+    "lng": 151.387,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Maitland Bay Information Centre car park, The Scenic Rd",
+    "lat": -33.5199,
+    "lng": 151.3828,
+    "note": "NPWS car park at the trackhead, $8 vehicle entry. No gate listed."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "bouddi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Maitland Bay track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/maitland-bay-track/visitor-info",
+      "title": "NPWS: Maitland Bay track (from the Maitland Bay Information Centre, 174 The Scenic Rd; 2 km return, grade 3, short steep hills, occasional steps)",
+      "checked": "2026-12-22"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Bouddi National Park",
+      "checked": "2026-12-22"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.387&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1000 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1,
+    "allTime": 43,
+    "last90Days": 2,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Moist forest down the gully to Maitland Bay",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "land-mullet",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dwarf-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone ridge heath on Bullimah Spur",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 1.6,
+    "ascentM": null,
+    "surface": "Formed track with some obstacles, short steep hills, occasional steps (NPWS: 2 km return, grade 3)"
+  },
+  "howTo": [
+    "Park at the Maitland Bay Information Centre and walk down the gully track toward Maitland Bay, back the same way. Bullimah Spur (2.4 km return) branches off for ridge heath.",
+    "Dusk: Land Mullets and Lace Monitors bask by the track in the gully; slow down near logs and rock.",
+    "After dark: torch the gully for Small-eyed Snakes and Dwarf Crowned Snakes, and the ridge rocks for Diamond Pythons and Broad-tailed Geckos. Look, never touch or lift. Threatened frogs (Red-crowned Toadlet) are at area level only."
+  ],
+  "hazards": [
+    "Steep return climb from the beach",
+    "Unfenced rocky knoll on Bullimah Spur (NPWS)",
+    "Unpatrolled beach with strong rips; limited mobile reception (NPWS)",
+    "The coastal walk past the beach junction runs along unfenced cliffs: do not follow it at night"
+  ],
+  "verified": {
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/maitland-bay-track/visitor-info",
+        "title": "NPWS: Maitland Bay track (from the Maitland Bay Information Centre, 174 The Scenic Rd; 2 km return, grade 3, short steep hills, occasional steps)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bullimah-spur-track/visitor-info",
+        "title": "NPWS: Bullimah Spur track (same start; 2.4 km return; unfenced rocky knoll about 500 m in)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bouddi-national-park/visitor-info",
+        "title": "NPWS: Bouddi National Park is always open but may close in poor weather or fire danger",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Bouddi National Park",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.521&lng=151.387&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1000 m",
+        "checked": "2026-12-22"
+      }
+    ]
+  }
+}

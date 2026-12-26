@@ -1,0 +1,165 @@
+{
+  "id": "callicoma-walk-cherrybrook",
+  "name": "Callicoma Walk to Berowra Creek (Cherrybrook)",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.7205,
+    "lng": 151.051,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Macquarie Drive, Cherrybrook (street, near the Shepherds Drive roundabout)",
+    "lat": -33.72104,
+    "lng": 151.04615,
+    "note": "Street beside the track entry, so no road to cross. Check signs. Do not use the shopping centre or any gated car park."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "rock-wall",
+    "listening"
+  ],
+  "accessId": "hornsby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Callicoma Walk (Blackwattle, Callicoma and Pecan tracks)",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/HSC01849-Self-Guided-Maps_Callicoma_FA.pdf",
+      "title": "Hornsby Shire Council: Callicoma Walk self-guided map (start points at Francis Greenway/Macquarie Dr and Shepherds/Macquarie Dr at the Lakes of Cherrybrook; Nyrippin Creek crossing, Coachwood Grotto, sandstone overhangs, Berowra Creek confluence; no hours listed)",
+      "checked": "2026-12-19"
+    }
+  },
+  "tenure": {
+    "landManager": "Hornsby Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: the Blackwattle track from the Lakes of Cherrybrook is outside the NPWS estate (Hornsby council land); the Callicoma and Pecan tracks to Berowra Creek are in Berowra Valley NP, which is always open; no Berowra Valley Regional Park land on this route",
+      "checked": "2026-12-19"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7205&lng=151.051&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 800 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 0.8,
+    "allTime": 277,
+    "last90Days": 16,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Coachwood Grotto and Blackbutt gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Sandstone overhangs and ridge",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Nyrippin Creek and the Berowra Creek confluence",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.1,
+    "ascentM": null,
+    "surface": "Bush track and fire trail down to Berowra Creek and back (full Callicoma loop 5.1 km, grade 3)"
+  },
+  "howTo": [
+    "Park on Macquarie Drive near the Shepherds Drive roundabout, by the Lakes of Cherrybrook, and take the Blackwattle track east into the bush.",
+    "Follow the Callicoma and Pecan tracks down to Berowra Creek, stopping at the overhangs to scan by headlamp. Look, never touch or lift.",
+    "At Berowra Creek, stand still and listen for frogs, then return the same way.",
+    "Do not walk on Total Fire Ban days (Hornsby Council)."
+  ],
+  "hazards": [
+    "Creek crossings and slippery, loose surfaces (Hornsby Council)",
+    "Fallen timber and sloping ground",
+    "Patchy mobile coverage: download the map first"
+  ],
+  "verified": {
+    "date": "2026-12-19",
+    "sources": [
+      {
+        "url": "https://www.hornsby.nsw.gov.au/Discover-Hornsby/Walks/Callicoma-Walk",
+        "title": "Hornsby Shire Council: Callicoma Walk (start at Francis Greenway Dr and Macquarie Dr, Cherrybrook; 5.1 km, grade 3; creek crossings, slippery surfaces, no Total Fire Ban days)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.hornsby.nsw.gov.au/_resources/documents/lifestyle/bushlands/HSC01849-Self-Guided-Maps_Callicoma_FA.pdf",
+        "title": "Hornsby Shire Council: Callicoma Walk self-guided map (start points at Francis Greenway/Macquarie Dr and Shepherds/Macquarie Dr at the Lakes of Cherrybrook; Nyrippin Creek crossing, Coachwood Grotto, sandstone overhangs, Berowra Creek confluence; no hours listed)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.trailhiking.com.au/callicoma-loop",
+        "title": "Trail Hiking Australia: Callicoma Loop (start -33.7217, 151.0442 on Shepherds Drive at the Lakes of Cherrybrook)",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: the Blackwattle track from the Lakes of Cherrybrook is outside the NPWS estate (Hornsby council land); the Callicoma and Pecan tracks to Berowra Creek are in Berowra Valley NP, which is always open; no Berowra Valley Regional Park land on this route",
+        "checked": "2026-12-19"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7205&lng=151.051&radius=0.8&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 800 m",
+        "checked": "2026-12-19"
+      }
+    ]
+  }
+}

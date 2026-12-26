@@ -1,0 +1,156 @@
+{
+  "id": "mount-kembla-ring-track",
+  "name": "Mount Kembla Ring Track",
+  "subareaId": "illawarra-escarpment-kembla",
+  "location": {
+    "lat": -34.445,
+    "lng": 150.799,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Kembla car park, Cordeaux Road",
+    "lat": -34.43946,
+    "lng": 150.7925,
+    "note": "Large car park at the top of Cordeaux Road, at the start of the Ring and Summit tracks. The gate past it leads into a no-entry water catchment."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "illawarra-escarpment-sca",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Kembla Ring Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kembla-ring-track",
+      "title": "NPWS: Mount Kembla Ring track, 5.3 km loop, Grade 4, always open, daylight walking recommended",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kembla-ring-track",
+      "title": "NPWS: Mount Kembla Ring track, 5.3 km loop, Grade 4, always open, daylight walking recommended",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.445&lng=150.799&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 75,
+    "last90Days": 25,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Rainforest and tall wet forest under the mountain",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.4,
+    "ascentM": 101,
+    "surface": "Rainforest track, steep and rough in places"
+  },
+  "howTo": [
+    "Park at the big car park at the top of Cordeaux Road. The Ring Track starts at its east end.",
+    "The track drops quickly into rainforest. Go slowly and scan ferns, trunks, wet banks and the leaf litter beside the track.",
+    "Turn around where the map line ends and come back the same way. The rest of the loop finishes on Cordeaux Road, which has cars on it.",
+    "Leeches are likely after rain."
+  ],
+  "hazards": [
+    "Steep, slippery track: NPWS recommends it for daylight, so take a spare light and go with someone",
+    "Old coal mine entrances are closed: keep out",
+    "Do not go past the gate west of the car park: no-entry water catchment"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kembla-ring-track",
+        "title": "NPWS: Mount Kembla Ring track, 5.3 km loop, Grade 4, always open, daylight walking recommended",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/illawarra-escarpment-state-conservation-area/visitor-info",
+        "title": "NPWS: Illawarra Escarpment State Conservation Area, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.445&lng=150.799&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

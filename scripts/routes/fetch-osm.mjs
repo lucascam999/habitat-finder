@@ -5,6 +5,9 @@
 // compact list of ways with their tags and geometry, used by build.py.
 // OpenStreetMap data (c) OpenStreetMap contributors, ODbL 1.0.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { sync } from '../records/sync.mjs';
+
+sync();
 
 const PAD = 0.02; // degrees around parking and spot, about 2 km
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter'];

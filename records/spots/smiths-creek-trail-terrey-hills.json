@@ -1,0 +1,158 @@
+{
+  "id": "smiths-creek-trail-terrey-hills",
+  "name": "Smiths Creek Trail (Terrey Hills, Ku-ring-gai Chase)",
+  "subareaId": "terrey-hills-smiths-creek",
+  "location": {
+    "lat": -33.665,
+    "lng": 151.211,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Booligal Rd, Terrey Hills (street)",
+    "lat": -33.674,
+    "lng": 151.2083,
+    "note": "Limited street parking at the road end. Never block the trail gate or driveways. Outside any park gate, usable all night."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "creek",
+    "listening"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Perimeter Trail and Smiths Creek West Trail",
+    "source": {
+      "url": "https://hikingtheworld.blog/2020/04/16/smiths-creek-trail-ku-ring-gai-chase-np/",
+      "title": "Hiking the World: Smiths Creek Trail (from the end of Booligal Rd, Terrey Hills, limited parking; 100 m of Perimeter Trail then Smiths Creek Trail to the creek; wide fire trail, 5.8 km return, 185 m ascent, easy; muddy at the tidal creek)",
+      "checked": "2026-12-21"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+      "checked": "2026-12-21"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.668&lng=151.212&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1200 m",
+      "checked": "2026-12-25"
+    },
+    "radiusKm": 1.2,
+    "allTime": 21,
+    "last90Days": 0,
+    "checked": "2026-12-25"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland and heath along the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Smiths Creek and gully soaks",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5.8,
+    "ascentM": 185,
+    "surface": "Wide fire trail, mostly flat, then down to the creek (Hiking the World: 5.8 km return, 185 m ascent)"
+  },
+  "howTo": [
+    "Park at the end of Booligal Rd and walk about 100 m along the Perimeter Trail to the Smiths Creek Trail junction.",
+    "Walk the fire trail slowly by headlamp for snakes on the trail edges, then stop and listen for frogs as it drops to Smiths Creek. Threatened frogs are listen only, at area level.",
+    "Turn back at the creek: the lower creek is tidal, muddy and mangrove-lined. Look, never touch or lift.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Muddy, tidal creek bank at the bottom: stay on the trail",
+    "185 m climb back out",
+    "Park may close in poor weather or high fire danger (NPWS)"
+  ],
+  "verified": {
+    "date": "2026-12-21",
+    "sources": [
+      {
+        "url": "https://hikingtheworld.blog/2020/04/16/smiths-creek-trail-ku-ring-gai-chase-np/",
+        "title": "Hiking the World: Smiths Creek Trail (from the end of Booligal Rd, Terrey Hills, limited parking; 100 m of Perimeter Trail then Smiths Creek Trail to the creek; wide fire trail, 5.8 km return, 185 m ascent, easy; muddy at the tidal creek)",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/horse-riding-trails/perimeter-trail/visitor-info",
+        "title": "NPWS: Perimeter Trail, a 7 km walking, cycling and horse trail at Terrey Hills; park always open",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park",
+        "title": "NPWS: Ku-ring-gai Chase NP is always open; West Head gates close 8.30pm to 6am in daylight saving and 6pm to 6am otherwise",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Ku-ring-gai Chase National Park",
+        "checked": "2026-12-21"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.668&lng=151.212&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1200 m",
+        "checked": "2026-12-21"
+      }
+    ]
+  }
+}

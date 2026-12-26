@@ -28,7 +28,7 @@ Sources: NSW Water Theme HydroLine, NSW Seamless Geology, DCCEEW Estuaries, NPWS
 Government, CC BY); ESA WorldCover 2021 v200 (CC BY 4.0, 10 m satellite land
 cover); the app's own habitat and rock tiles.
 """
-import hashlib, importlib.util, json, math, sys
+import hashlib, importlib.util, json, math, subprocess, sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -45,6 +45,8 @@ from shapely.geometry import LineString, shape
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
+SYNC = ['node', ROOT / 'scripts/records/sync.mjs']
+subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = ROOT / 'data' / 'spot-habitat.json'
 BOX = (150.12, -33.95, 151.55, -33.28)  # spots in here share one land cover read; others get their own box
 PAD = 0.15
@@ -278,6 +280,7 @@ def main(cache, ids):
             old[i] = rec
     head = ('{"schemaVersion":1,"source":"NSW Water Theme, DCCEEW Estuaries, NPWS Fire History, ESA WorldCover 2021","checks":[\n')
     OUT.write_text(head + ',\n'.join(json.dumps(old[i], separators=(',', ':')) for i in spots if i in old) + '\n]}\n')
+    subprocess.run(SYNC, check=True)  # save the records that changed
     print(f'{len(todo)} spots checked. Now run: node --test tests/unit/spot-habitat.test.js')
 
 
