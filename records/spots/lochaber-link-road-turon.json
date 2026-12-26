@@ -1,0 +1,141 @@
+{
+  "id": "lochaber-link-road-turon",
+  "name": "Lochaber Link Road walk, Turon National Park",
+  "subareaId": "turon-lochaber",
+  "location": {
+    "lat": -33.173,
+    "lng": 149.967,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lochaber Road at Lochaber Link Road",
+    "lat": -33.1652,
+    "lng": 149.96755,
+    "note": "Pull right off at the junction, clear of both roads."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "turon-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Lochaber Link Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/turon-national-park/visitor-info",
+      "title": "NPWS: Turon National Park visitor info: always open, unsealed roads",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.173&lng=149.967&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 4,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry stringybark forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.9,
+    "ascentM": 0,
+    "surface": "Unsealed park road"
+  },
+  "howTo": [
+    "Walk the quiet park road south from the junction.",
+    "Check trunks, fallen timber and the road edges by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Vehicles use the road: step well off",
+    "Kangaroos on the roads in",
+    "Cold nights: about 830 m up",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/turon-national-park/visitor-info",
+        "title": "NPWS: Turon National Park visitor info: always open, unsealed roads",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.173&lng=149.967&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "chittaway-point-trail-tuggerah",
+  "name": "Chittaway Point Trail, Tuggerah Lake",
+  "subareaId": "chittaway-tuggerah",
+  "location": {
+    "lat": -33.3197,
+    "lng": 151.443,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of the road at the Chittaway Point Trail",
+    "lat": -33.3198,
+    "lng": 151.4483,
+    "note": "Small bare turning area at the trail entrance, next to houses. Arrive quietly and leave the gate clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "tuggerah-sca",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Chittaway Point Trail",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/tuggerah-nature-reserve-state-conservation-area-statement-of-management-intent-140237.pdf",
+      "title": "NPWS: Tuggerah Nature Reserve and State Conservation Area statement of management intent",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.3197&lng=151.443&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 79,
+    "last90Days": 8,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Paperbark swamp",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tusked-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "haswells-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.1,
+    "ascentM": 0,
+    "surface": "Flat management trail, can be under water after rain"
+  },
+  "howTo": [
+    "Walk the trail west from the street, away from the houses.",
+    "Stop often and listen: this is a frog walk, best on a warm night after rain.",
+    "Check paperbark trunks and the trail edges by headlamp.",
+    "Turn back where this map line ends, or sooner if the trail is under water."
+  ],
+  "hazards": [
+    "Lots of mosquitoes",
+    "The trail can flood after rain",
+    "Red-bellied Black Snakes live here: wear boots and long pants"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/tuggerah-nature-reserve-state-conservation-area-statement-of-management-intent-140237.pdf",
+        "title": "NPWS: Tuggerah Nature Reserve and State Conservation Area statement of management intent",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/tuggerah-state-conservation-area",
+        "title": "NPWS: Tuggerah State Conservation Area (no closing hours listed)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.3197&lng=151.443&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
