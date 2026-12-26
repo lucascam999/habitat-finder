@@ -34,7 +34,10 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    not from the same start, and starts close to the bush are taken first. The
    search uses a quick form of `scripts/feasibility/houses.py` with tighter
    limits, because it reads about 7 points low. `mark_houses.py` then runs the exact
-   measure on the finished list and marks what fails. Nothing is dropped for it.
+   measure on the finished list and marks what fails. Nothing is dropped for it. Anything in
+   a no-entry catchment or a protected Aboriginal place
+   (`scripts/feasibility/protected.py`) is taken out there. That map of catchments
+   covers WaterNSW only: Hunter Water's closed areas have to be checked by hand.
 6. **Limits**: the same ones as `src/feasibility.js` (a unit test keeps them
    equal), plus height data for climb and steep ground 40 m to each side, and
    mapped cliff lines.
@@ -53,7 +56,8 @@ All limits in `config.json` are judgement calls.
 ## Shortlist for a whole region
 
 `.github/workflows/area-shortlist.yml` (Actions > Area shortlist) runs this over
-everything within a radius of one or more centres and leaves one ranked list as
+everything within a radius of one or more centres (or a ring, such as
+`100-200`, for only what lies between the two distances) and leaves one ranked list as
 the run's `shortlist` artifact (kept 7 days). To change only the finder's rules,
 give `tiles_run` an earlier run's id and it reuses those habitat tiles. It uses `--shortlist`, which keeps walks a
 person can settle and says in `check` what to settle: council land zoned C1 or

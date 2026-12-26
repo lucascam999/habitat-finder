@@ -1,7 +1,7 @@
 """Named parks and reserves from OpenStreetMap (through Overture), for the area shortlist.
 
 Usage:
-  python3 -I scripts/areas/reserves.py <radiusKm> <out.json> <lat,lng> [<lat,lng> ...]
+  python3 -I scripts/areas/reserves.py <radius> <out.json> <lat,lng> [<lat,lng> ...]
 
 Council reserves are on no NSW government layer by name, and their zoning alone does not show they are open to
 everyone. This gives their name and outline, so none is missed and none is marked down as "unknown land".
@@ -23,7 +23,7 @@ SKIP = re.compile(r'golf|school|college|private|cemetery|memorial gardens|scout|
 
 
 def main():
-    radius, out, centres = float(sys.argv[1]) + 25, sys.argv[2], [tuple(map(float, s.split(','))) for s in sys.argv[3:]]
+    radius, out, centres = float(sys.argv[1].split('-')[-1]) + 25, sys.argv[2], [tuple(map(float, s.split(','))) for s in sys.argv[3:]]
     spec = importlib.util.spec_from_file_location('feas', ROOT / 'scripts' / 'feasibility' / 'check.py')
     feas = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(feas)

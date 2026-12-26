@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       centres: { description: 'lat,lng pairs, space between', default: '-33.7186,151.117 -33.51,150.37' }
-      radius_km: { description: 'Radius in km', default: '100' }
+      radius_km: { description: 'Radius in km, or a ring such as 100-200', default: '100' }
       tiles_run: { description: 'Run id to reuse habitat tiles from (same centres, under 7 days old); empty builds them', default: '' }
 
 permissions:
@@ -44,8 +44,8 @@ jobs:
           import json
           p = json.load(open('plan.json'))
           deal = lambda xs, n: json.dumps([{'n': i, 'list': ' '.join(xs[i::n])} for i in range(n) if xs[i::n]])
-          print('tiles=' + deal(p['tiles'], 16))
-          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], 12))
+          print('tiles=' + deal(p['tiles'], min(48, max(16, len(p['tiles']) // 30))))
+          print('cells=' + deal([f'{a},{b}' for a, b in p['cells']], min(30, max(12, len(p['cells']) // 6))))
           PY
 
   habitat:
@@ -80,6 +80,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 12
       matrix:
         shard: ${{ fromJson(needs.plan.outputs.cells) }}
     steps:
