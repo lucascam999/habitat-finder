@@ -15,7 +15,9 @@ ground, so rock, ridges and sunny dry slopes count the same way, and no one kind
 The measures are scripts/spot-habitat/trailwater.py (the same as every spot's check): near, wide and gully for
 water, and land (ridge, valley, rockFace, sunny, flat) from the NSW 5 m ground model. Each kind of animal gets a
 fit from 0 to 10 (GROUPS below); the rank goes up by up to BONUS for the best fit and a little for the second, so a
-place good for two kinds of animals beats one good for one. Where the ground model could only be read at 10 or 20 m
+place good for two kinds of animals beats one good for one. A place that fails the bush rule
+(scripts/feasibility/bush-rule.json: under 40% real bush within 100 m either side, or the backs of houses with no
+creek, gully or rock to check) drops BUSH_OFF points and says why in `check`, so parks and suburban strips fall away. Where the ground model could only be read at 10 or 20 m
 the fit is less certain, never lower. Where nothing could be read the place gets the middle bonus and says so.
 All weights are judgement calls. The list stays private: a good fit does not say an animal is there.
 """
@@ -25,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BONUS, SECOND = 2.0, 0.5
+BUSH_OFF = 4  # rank points off a place that fails the bush rule (judgement call)
 SUITS = 6  # a fit of 6 or more is listed as suiting that kind of animal
 LABEL = {'frogs': 'frogs', 'snakes': 'night snakes', 'rock': 'geckos and rock lizards', 'sun': 'day reptiles'}
 
@@ -60,14 +63,43 @@ def groups(t, mix):
     return {k: round(v, 1) for k, v in (('frogs', frogs), ('snakes', snakes), ('rock', rock), ('sun', sun))}
 
 
+def cv():
+    spec = importlib.util.spec_from_file_location('cover', ROOT / 'scripts' / 'spot-habitat' / 'cover.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def measure(job):
-    rid, path, cache = job
+    rid, path, cache, old = job
+    route = {'id': rid, 'options': [{'id': 'main', 'path': path}]}
+    out = old
     try:
-        out = tw().trail_water({'id': rid, 'options': [{'id': 'main', 'path': path}]}, Path(cache))
-        return rid, out.get('main') or None
+        if out is None: out = tw().trail_water(route, Path(cache)).get('main') or None
     except Exception as e:  # unknown here, never none
         print(rid, 'unreadable:', e, flush=True)
-        return rid, None
+    try:
+        b = cv().beside(route, Path(cache)).get('main')
+        if b and out is not None: out = {**out, 'bushBeside': b}
+        elif b: out = {'bushBeside': b}
+    except Exception as e:
+        print(rid, 'bush unreadable:', e, flush=True)
+    return rid, out
+
+
+RULE = json.loads((ROOT / 'scripts' / 'feasibility' / 'bush-rule.json').read_text())
+
+
+def bush_faults(t, r):
+    """The same rule as tests/unit/bush-beside.test.js, on a shortlist place (Lucas, 27 Dec 2026)."""
+    b, out = t.get('bushBeside'), []
+    if not b: return out
+    if b['m100'] < RULE['minBeside100']: out.append(f"only {b['m100']}% real bush within 100 m either side: likely park or built-up ground")
+    land, f = t.get('land') or {}, RULE['features']
+    feature = t.get('near', 0) >= f['near'] or t.get('gully', 0) >= f['gully'] or land.get('rockFace', 0) >= f['rockFace']
+    if r.get('housesPct', 0) >= RULE['housesFrom'] and b['m100'] < RULE['goodBeside100'] and not feature:
+        out.append(f"{r['housesPct']}% beside houses with no creek, gully or rock face beside the trail")
+    return out
 
 
 def km(a, b):
@@ -82,10 +114,10 @@ def rank(src, cache, out, within=None, workers=3):
     d = json.loads(Path(src).read_text())
     rows = [r for r in d['spots'] if r['kind'] in ('walk', 'cruise') and len(r['path']) > 1]
     if within: rows = [r for r in rows if km(r['path'][0], d['centres'][0]) <= within]
-    todo = sorted((r for r in rows if r['id'] not in got), key=lambda r: km(r['path'][0], d['centres'][0]))
+    todo = sorted((r for r in rows if r['id'] not in got or (got[r['id']] or {}).get('bushBeside') is None), key=lambda r: km(r['path'][0], d['centres'][0]))
     print(len(rows), 'to measure,', len(todo), 'not done yet', flush=True)
     with ProcessPoolExecutor(workers) as ex:
-        for n, f in enumerate(as_completed([ex.submit(measure, (r['id'], r['path'], str(cache))) for r in todo]), 1):
+        for n, f in enumerate(as_completed([ex.submit(measure, (r['id'], r['path'], str(cache), got.get(r['id']))) for r in todo]), 1):
             rid, t = f.result()
             got[rid] = t
             if n % 10 == 0 or n == len(todo):
@@ -96,13 +128,18 @@ def rank(src, cache, out, within=None, workers=3):
     bonuses = []
     for r in d['spots']:
         t = got.get(r['id']) if r['id'] in done else None
-        if not t: continue
+        if not t or 'near' not in t: continue
         g = groups(t, r.get('habitatMix') or {})
         top, second = sorted(g.values(), reverse=True)[:2]
         r['terrain'] = {**{k: t[k] for k in ('near', 'wide', 'gully') if k in t}, **(t.get('land') or {})}
         r['fit'] = g
         r['suits'] = [LABEL[k] for k, v in sorted(g.items(), key=lambda kv: -kv[1]) if v >= SUITS]
         r['terrainBonus'] = round(BONUS * top / 10 + SECOND * second / 10, 1)
+        if t.get('bushBeside'): r['bushBeside'] = t['bushBeside']
+        faults = bush_faults(t, r)
+        if faults:  # not real bush either side: kept, but well down the list and marked
+            r['terrainBonus'] = round(r['terrainBonus'] - BUSH_OFF, 1)
+            r['check'] = r.get('check', []) + faults
         if (t.get('land') or {}).get('cellM', 5) > 5: r['check'] = r.get('check', []) + ['the land shapes: the ground model could only be read coarse here']
         bonuses.append(r['terrainBonus'])
     mid = sorted(bonuses)[len(bonuses) // 2] if bonuses else 0
