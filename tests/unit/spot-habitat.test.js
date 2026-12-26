@@ -145,3 +145,26 @@ test('habitat share: each species is searched only on the part of the walk in it
   assert.equal(at('town')('heath-gecko'), 1, 'too little mapped to judge');
   assert.equal(at('nowhere')('heath-gecko'), 1);
 });
+
+test('trail water: water beside the trail, small streams over rivers, gullies after rain (26 Dec)', async () => {
+  const { waterShare, waterNeed, WATER_FLOOR, GULLY } = await import('../../src/spot-habitat.js');
+  // Made-up spots and species.
+  const tw = (near, nearAny, gully) => ({ near, nearAny, wide: near, wideAny: nearAny, gully });
+  const checks = [
+    { id: 'creekside', options: [{ id: 'a', trailWater: tw(80, 80, 0) }] },
+    { id: 'river', options: [{ id: 'a', trailWater: tw(24, 80, 0) }] },
+    { id: 'ridge', options: [{ id: 'a', trailWater: tw(0, 0, 30) }] },
+    { id: 'old', options: [{ id: 'a', freshNearPct: 60 }] },
+  ];
+  const group = { 'pond-frog': 'frogs', 'puddle-toadlet': 'frogs', 'river-dragon': 'dusk' };
+  const need = waterNeed([{ id: 'river-dragon', needs: { water: 'near', why: 'made up' } }], (id) => group[id]);
+  const at = waterShare(checks, [], need, (id) => group[id], new Set(['puddle-toadlet']));
+  assert.equal(at('creekside')('pond-frog'), 0.8);
+  assert.equal(at('river')('pond-frog'), WATER_FLOOR, 'a big river beside the trail counts little for frogs');
+  assert.equal(at('river')('river-dragon'), 0.8, 'but in full for a species that uses rivers');
+  assert.equal(at('ridge', 0)('pond-frog'), WATER_FLOOR, 'a dry gully adds little for a pond frog');
+  assert.ok(Math.abs(at('ridge', 0)('puddle-toadlet') - Math.max(0.3 * GULLY.ephemeralDry, WATER_FLOOR)) < 1e-9);
+  assert.equal(at('ridge', 60)('puddle-toadlet'), 0.3 * GULLY.ephemeralSoaked, 'after heavy rain gullies count in full for temporary-water breeders');
+  assert.equal(at('ridge', 60)('river-dragon'), WATER_FLOOR, 'gullies never count for water species that are not frogs');
+  assert.equal(at('old')('pond-frog'), 0.6, 'trail not measured yet: the 100 m share');
+});

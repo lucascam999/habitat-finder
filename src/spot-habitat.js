@@ -33,27 +33,51 @@ export function waterNeed(profiles = [], groupOf = () => null) {
   return (id) => own.get(id) ?? (groupOf(id) === 'frogs' && !SALT_OK.has(id) ? 'near' : null);
 }
 
+/** Size weights for water species that are not frogs: they keep their own needs (rivers count in full for Water Dragon and turtles). */
+const ANY = { near: 'nearAny', wide: 'wideAny' };
+/** What a gully or dip beside the trail is worth, as a share of a trail beside mapped water (judgement calls; research thread, 26 Dec). */
+export const GULLY = { frogs: 0.15, ephemeralDry: 0.3, ephemeralWet: 0.6, ephemeralSoaked: 1 };
+/** Rain in the last 72 hours (mm) that wets gullies, and that floods them (NSW survey guide for threatened frogs: Giant Burrowing Frog within a week of 100 mm in 3 days). */
+export const GULLY_RAIN = { wet: 20, soaked: 50 };
+
+/** How much an unmapped gully beside the trail is worth tonight for a species, from rain in the last 72 hours. */
+export function gullyWorth(id, group, ephemeral, rain72) {
+  if (ephemeral.has(id)) return rain72 >= GULLY_RAIN.soaked ? GULLY.ephemeralSoaked : rain72 >= GULLY_RAIN.wet ? GULLY.ephemeralWet : GULLY.ephemeralDry;
+  return group === 'frogs' ? GULLY.frogs : 0;
+}
+
 /**
  * Share of a spot's main walk worth searching for a species tied to fresh
- * water: the share within 100 m (near) or 300 m (wide) of a mapped fresh
- * creek of any size, lake, pond, dam, swamp or freshwater wetland, measured
- * by scripts/spot-habitat/water.py. Tidal water does not count. Never below
- * WATER_FLOOR (unmapped soaks: unknown, never no frogs); 1 where the walk
- * was never measured or the species does not follow water.
- * @returns {(spotId: string) => (speciesId: string) => number}
+ * water, from the trail itself (26 Dec, Lucas: he stays on the trail, small
+ * streams beat rivers, gullies hold water after rain). Uses trailWater from
+ * scripts/spot-habitat/trailwater.py: frogs read the size-weighted share
+ * (small streams, soaks, ponds and swamps full, named creeks 0.7, rivers
+ * 0.3), other water species any water in full. Unmapped gullies and dips add
+ * by gullyWorth(): most for species that breed in temporary water
+ * (needs.ephemeral), more after rain. Tidal water never counts. Falls back to
+ * the 100 m share (freshNearPct) where the trail was not measured. Never
+ * below WATER_FLOOR; 1 where nothing was measured or the species does not
+ * follow water.
+ * @returns {(spotId: string, rain72?: number) => (speciesId: string) => number}
  */
-export function waterShare(checks = [], routes = [], need = () => null) {
+export function waterShare(checks = [], routes = [], need = () => null, groupOf = () => null, ephemeral = new Set()) {
   const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
-  const pct = new Map();
+  const at = new Map();
   for (const c of checks) {
     const o = c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0];
-    if (o && o.freshNearPct != null) pct.set(c.id, { near: o.freshNearPct, wide: o.freshWidePct ?? o.freshNearPct });
+    if (o?.trailWater) at.set(c.id, { trail: o.trailWater });
+    else if (o && o.freshNearPct != null) at.set(c.id, { old: { near: o.freshNearPct, wide: o.freshWidePct ?? o.freshNearPct } });
   }
-  return (spotId) => {
-    const p = pct.get(spotId);
+  return (spotId, rain72 = 0) => {
+    const p = at.get(spotId);
     return (id) => {
       const n = p && need(id);
-      return n ? Math.max(p[n] / 100, WATER_FLOOR) : 1;
+      if (!n) return 1;
+      if (p.old) return Math.max(p.old[n] / 100, WATER_FLOOR);
+      const frog = groupOf(id) === 'frogs';
+      const w = p.trail[frog ? n : ANY[n]] / 100;
+      const g = ((p.trail.gully ?? 0) / 100) * gullyWorth(id, groupOf(id), ephemeral, rain72);
+      return Math.max(Math.min(1, w + g), WATER_FLOOR);
     };
   };
 }

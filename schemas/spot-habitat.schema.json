@@ -49,6 +49,27 @@
               "sandstonePct": { "$ref": "#/$defs/pct" },
               "freshNearPct": { "$ref": "#/$defs/pct", "description": "Share of the line within 100 m of fresh water: a mapped creek, lake, pond, dam, swamp or freshwater wetland not in tidal water (scripts/spot-habitat/water.py). Soaks too small to map are missed." },
               "freshWidePct": { "$ref": "#/$defs/pct", "description": "The same within 300 m." },
+              "trailLand": {
+                "type": "object",
+                "description": "The shape of the land within 20 m of the trail, as shares of the walk (scripts/spot-habitat/landform.py, NSW 5 m ground model): ridge and valley (100 m topographic position, 4 m), rockFace (slope 40 degrees or more), sunny (north-facing, 8 degrees or more), flat (under 3 degrees). cellM is the model's cell size; coarser than 5 m finds fewer small features. Judgement calls.",
+                "additionalProperties": false,
+                "required": ["ridge", "valley", "rockFace", "sunny", "flat", "cellM"],
+                "properties": {
+                  "ridge": { "$ref": "#/$defs/pct" }, "valley": { "$ref": "#/$defs/pct" }, "rockFace": { "$ref": "#/$defs/pct" },
+                  "sunny": { "$ref": "#/$defs/pct" }, "flat": { "$ref": "#/$defs/pct" }, "cellM": { "type": "number", "minimum": 1 }
+                }
+              },
+              "trailWater": {
+                "type": "object",
+                "description": "Water you can search from the trail itself, sampled every 10 m (scripts/spot-habitat/trailwater.py): near and wide weigh each sample by distance to fresh water (full to 15 m, none past 50 m; full to 100 m, none past 300 m) and by its size (small streams, soaks, ponds and swamps 1, named creeks 0.7, rivers 0.3); nearAny and wideAny count any size in full; gully is the share of the walk beside an unmapped gully or dip from the 5 m ground model, likely wet after rain. Judgement calls.",
+                "additionalProperties": false,
+                "required": ["near", "nearAny", "wide", "wideAny"],
+                "properties": {
+                  "near": { "$ref": "#/$defs/pct" }, "nearAny": { "$ref": "#/$defs/pct" },
+                  "wide": { "$ref": "#/$defs/pct" }, "wideAny": { "$ref": "#/$defs/pct" },
+                  "gully": { "$ref": "#/$defs/pct" }
+                }
+              },
               "burntPct": { "$ref": "#/$defs/pct" }
             }
           }

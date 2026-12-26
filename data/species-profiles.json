@@ -2482,7 +2482,11 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "needs": {
+        "ephemeral": true,
+        "why": "Nests on land; eggs hatch when rain floods the nest (FrogID)."
+      }
     },
     {
       "id": "brown-tree-snake",
@@ -3210,7 +3214,11 @@
             "checked": "2026-12-26"
           }
         }
-      ]
+      ],
+      "needs": {
+        "ephemeral": true,
+        "why": "Flooded ditches and grassland as well as ponds (FrogID)."
+      }
     },
     {
       "id": "common-scaly-foot",
@@ -6635,7 +6643,8 @@
         "ground": "not-clay",
         "stream": true,
         "water": "wide",
-        "why": "Heath, woodland and open dry forest on any soil type except clay; breeds in soaks or pools in first and second order streams and spends more than 95% of its time up to 300 m from them (NSW BioNet). In the Sydney region restricted to Hawkesbury Sandstone (FrogID)."
+        "why": "Heath, woodland and open dry forest on any soil type except clay; breeds in soaks or pools in first and second order streams and spends more than 95% of its time up to 300 m from them (NSW BioNet). In the Sydney region restricted to Hawkesbury Sandstone (FrogID). Ephemeral flowing streams with pools; survey within about a week of heavy rain (NSW survey guide for threatened frogs).",
+        "ephemeral": true
       },
       "summary": "Big, dark burrowing frog of Sydney sandstone with a soft, owl-like call. Spends more than 95% of its life in the bush away from water and comes to creek pools and soaks mainly around heavy rain.",
       "when": {
@@ -7773,6 +7782,10 @@
           }
         ],
         "unknown": "Movement over seasons or years, and how far frogs travel to breeding pools, are not known."
+      },
+      "needs": {
+        "ephemeral": true,
+        "why": "Breeds in flooded sites after heavy rain (NSW survey guide for threatened frogs)."
       }
     },
     {
@@ -12502,7 +12515,8 @@
       "needs": {
         "ground": "sandstone",
         "water": "near",
-        "why": "Open forest mostly on Hawkesbury and Narrabeen sandstones, in periodically wet drainage lines below sandstone ridges (NSW BioNet). Found only on Triassic sandstones; non-breeding habitat is native vegetation within 100 m of breeding habitat (NSW survey guide)."
+        "why": "Open forest mostly on Hawkesbury and Narrabeen sandstones, in periodically wet drainage lines below sandstone ridges (NSW BioNet). Found only on Triassic sandstones; non-breeding habitat is native vegetation within 100 m of breeding habitat (NSW survey guide). Ephemeral streams and pools in sandstone drainage lines (NSW survey guide for threatened frogs).",
+        "ephemeral": true
       },
       "sources": [
         {
@@ -12543,6 +12557,11 @@
         {
           "url": "https://openresearch.newcastle.edu.au/articles/thesis/The_role_of_bet-hedging_in_the_life-history_strategy_of_the_red-crowned_toadlet_Pseudophryne_australis_Gray_1835_Anura_Myobatrachidae_/29670758",
           "title": "Thumm 2004, PhD thesis, University of Newcastle: The role of bet-hedging in the life-history strategy of the Red-crowned Toadlet",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3389/fcosc.2023.1226658",
+          "title": "Byrne & Silla 2023, Frontiers in Conservation Science 4: 1226658",
           "checked": "2026-12-26"
         }
       ],

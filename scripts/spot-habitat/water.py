@@ -16,7 +16,7 @@ as a floor, never as proof of no water.
 Sources: NSW Water Theme (NSW Spatial Services, CC BY 4.0), DCCEEW Estuaries,
 the app's habitat tiles (NSW vegetation maps).
 """
-import hashlib, importlib.util, json, math, subprocess, sys
+import hashlib, importlib.util, json, math, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -39,15 +39,30 @@ def metres(lat):
     return lambda g: transform(g, lambda xy: xy * k)
 
 
+HABITAT = Path(os.environ.get('HABITAT_DIR') or ROOT / 'data' / 'habitat')
+
+
 def wetland(box, m):
-    """Freshwater wetland polygons from the app's habitat tiles (zoom 12)."""
+    """Freshwater wetland polygons from the habitat map's zone tiles (zoom 12).
+
+    The repo holds only the 30 km build; the full map is habitat.tar.gz on the
+    habitat-data release. Unpack it and set HABITAT_DIR to its folder. A box
+    reaching tiles the map in use never built stops the run, so missing tiles
+    never read as no wetland (26 Dec 2026)."""
     n = 2 ** 12
     tx = lambda x: int((x + 180) / 360 * n)
     ty = lambda y: int((1 - math.asinh(math.tan(math.radians(y))) / math.pi) / 2 * n)
+    built = set(json.loads((HABITAT / 'index.json').read_text())['tiles'])
+    full = os.environ.get('HABITAT_DIR') is not None
     out = []
     for x in range(tx(box[0]), tx(box[2]) + 1):
         for y in range(ty(box[3]), ty(box[1]) + 1):
-            f = ROOT / 'data' / 'habitat' / 'zones' / f'{x}_{y}.json'
+            key = f'{x}_{y}'
+            f = HABITAT / 'zones' / f'{key}.json'
+            if key in built and not f.exists():
+                raise SystemExit(f'habitat tile {key} is listed but missing in {HABITAT}')
+            if key not in built and not full:
+                raise SystemExit(f'habitat tile {key} is outside the repo build: unpack habitat.tar.gz from the habitat-data release and set HABITAT_DIR')
             if f.exists():
                 out += [m(shape(p['geometry']).buffer(0)) for p in json.loads(f.read_text())['features'] if p['properties'].get('z') == 'wetland-creek']
     return out

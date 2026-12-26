@@ -67,6 +67,10 @@
             "stream": {
               "const": true
             },
+            "ephemeral": {
+              "const": true,
+              "description": "Breeds in temporary water (rain-filled gullies, seepage lines, flooded ground), so unmapped gullies beside a walk count for it, most after rain (src/spot-habitat.js gullyWorth)."
+            },
             "water": {
               "enum": [
                 "near",
