@@ -1,0 +1,158 @@
+{
+  "id": "goodenia-rainforest-track",
+  "name": "Goodenia Rainforest track",
+  "subareaId": "south-east-forest",
+  "location": {
+    "lat": -36.9,
+    "lng": 149.72,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Goodenia Rainforest picnic area",
+    "lat": -36.90005,
+    "lng": 149.71604,
+    "note": "Official parking for the track.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 9,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-27"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "south-east-forest-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Goodenia Rainforest walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/goodenia-rainforest-walking-track/visitor-info",
+      "title": "NPWS: Goodenia Rainforest walking track",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/goodenia-rainforest-walking-track/visitor-info",
+      "title": "NPWS: Goodenia Rainforest walking track",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.9&lng=149.72&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 2,
+    "allTime": 8,
+    "last90Days": 1,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Rainforest gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.2,
+    "ascentM": 69,
+    "surface": "Dirt walking track"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track in daylight.",
+    "Go slowly: listen for frogs and check wet logs and fern trunks for geckos and frogs.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Slippery rocks and roots",
+    "No phone signal",
+    "Leeches and ticks"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/goodenia-rainforest-walking-track/visitor-info",
+        "title": "NPWS: Goodenia Rainforest walking track",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/south-east-forest-national-park/visitor-info",
+        "title": "NPWS: South East Forest National Park visitor info (always open)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.9&lng=149.72&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
+}
