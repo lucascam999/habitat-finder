@@ -153,6 +153,13 @@ def polys(g):
     return union(parts) if parts else shapely.Polygon()
 
 
+def keep_away(shapes):
+    """Private land grown by BUFFER_M. Each shape is grown before joining: joining
+    first can lose a hair-thin strip of a big rural zone along a forest edge, and
+    bush was then drawn on it (tile 3755_2490 near Narooma, 27 Dec 2026)."""
+    return union([g.buffer(BUFFER_M, quad_segs=4) for g in shapes])
+
+
 def rounded(g, grid):
     """Coordinates rounded to `grid` for the file. The usual way can fail on a few
     ragged shapes: those are rounded point by point, then repaired."""
@@ -236,7 +243,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         private += houses
     pub = union(public).intersection(tile) if public else shapely.Polygon()
     if private:
-        pub = pub.difference(union(private).buffer(BUFFER_M, quad_segs=4))
+        pub = pub.difference(keep_away(private))
     if crown:
         # Cut homes and business land everywhere, and any other private zone
         # outside the reserves (it sits next door), each grown 15 m.
@@ -245,7 +252,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         cut = [g for g in cut if not g.is_empty]
         reserve = reserves_all.intersection(tile)
         if cut:
-            reserve = reserve.difference(union(cut).buffer(BUFFER_M, quad_segs=4))
+            reserve = reserve.difference(keep_away(cut))
         pub = shapely.union(pub, polys(reserve))
     if extra:
         pub = shapely.union(pub, polys(union(extra).intersection(tile)))
