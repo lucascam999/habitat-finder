@@ -1,0 +1,79 @@
+{
+  "$id": "road-closures",
+  "title": "Road closures that cut places off",
+  "description": "Roads or areas that are closed to the public, from a council, NPWS or Transport for NSW source, with the boxes of country that can't be reached while they stay closed. tests/unit/road-closures.test.js fails if any spot parks inside a box. Re-check every record before its 'recheck' date; remove it once the source says the road is open again.",
+  "file": {
+    "key": "closures"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "road",
+        "status",
+        "detail",
+        "cutsOff",
+        "checked",
+        "recheck",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "road": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The closed road or area, in the source's words."
+        },
+        "status": {
+          "enum": [
+            "closed",
+            "no-public-access"
+          ],
+          "description": "closed: shut to all traffic. no-public-access: only residents, escorts or staff."
+        },
+        "since": {
+          "type": "string",
+          "minLength": 4
+        },
+        "reopening": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The source's reopening date or words, if it gives any."
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutsOff": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Boxes [west, south, east, north] in degrees that can't be reached by car or on foot while the closure lasts.",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "checked": {
+          "type": "string",
+          "format": "date"
+        },
+        "recheck": {
+          "type": "string",
+          "format": "date",
+          "description": "Look at the source again by this date."
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        }
+      }
+    }
+  }
+}

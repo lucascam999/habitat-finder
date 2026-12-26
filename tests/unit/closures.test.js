@@ -87,3 +87,59 @@ test('bold text inside an alert body stays in that alert', () => {
   assert.equal(alerts[0].title, 'Wombat Flat closed');
   assert.match(alerts[0].text, /closed to the public between sunset and sunrise for made-up works\. Penalties apply/);
 });
+
+// Made-up alerts API answer and park page, shaped like the parks website's own.
+const PARK = '{AAAA-1111}';
+const at = (id) => [{ ContentDataFeedItemId: id }];
+const API = {
+  Alerts: [
+    { AlertId: 'a1', Type: 'Closure', Title: 'Closure due to rockfall', LocationDetail: '**Where:** All parts of [Example Creek Track](/things-to-do/walking-tracks/example) (see on map).', Description: '<p>Closed for <b>repairs</b>.</p>', AlertStatus: 'Current', FirstPublishDate: '2026-12-01T00:00:00Z', LastReviewedDate: '2026-12-20T00:00:00Z', Locations: at('cccc-3333') },
+    { AlertId: 'a2', Type: 'Closure', Title: 'Closure due to flood damage', LocationDetail: '**Where:** All parts of [Example National Park](/visit-a-park/parks/example) (see on map).', Description: 'Flood damage.', AlertStatus: 'Current', Locations: at('AAAA-1111') },
+    { AlertId: 'a7', Type: 'Closure', Title: 'Closure due to safety risk', LocationDetail: '**Where:** Some parts of [Example National Park](/visit-a-park/parks/example) (see on map). Only applies to: Example Lookout (see map). **When:** soon', Description: 'Lookout shut.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
+    { AlertId: 'a3', Type: 'Other alerts', Title: 'Total fire ban', Description: 'No fires.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
+    { AlertId: 'a4', Type: 'Fire', Title: 'Hazard reduction burn', Description: 'Smoke.', AlertStatus: 'Current', Locations: [] },
+    { AlertId: 'a5', Type: 'Closed areas', Title: 'Future closure', Description: 'Soon.', AlertStatus: 'Upcoming', Locations: at('aaaa-1111') },
+    { AlertId: 'a6', Type: 'Closed areas', Title: 'Other park track closed', Description: 'Elsewhere.', AlertStatus: 'Current', Locations: at('bbbb-2222') }
+  ],
+  AlertsMeta: { LocationAlerts: [
+    { ContentDataFeedItemId: 'cccc-3333', ParentId: 'aaaa-1111', AlertIds: ['a1'] },
+    { ContentDataFeedItemId: 'aaaa-1111', AlertIds: ['a2', 'a3', 'a4'] },
+    { ContentDataFeedItemId: 'bbbb-2222', AlertIds: ['a6'] }
+  ] }
+};
+
+test('alerts API parser keeps this park\'s closures and hazards (inside it too), drops upcoming, other notices and other parks', async () => {
+  const { parseApi } = await import('../../scripts/park-alerts.mjs');
+  const { normId } = await import('../../scripts/park-alerts.mjs');
+  const got = parseApi(API, 'Example National Park', normId(PARK), 'https://example.org/p', '2026-12-26');
+  assert.deepEqual(got.map((a) => [a.kind, a.title]), [
+    ['area-closed', 'Closure due to rockfall: Example Creek Track'],
+    ['park-closed', 'Closure due to flood damage: Example National Park'],
+    ['area-closed', 'Closure due to safety risk: Example National Park (partial: Example Lookout)'],
+    ['other', 'Hazard reduction burn']]);
+  assert.match(got[0].text, /^Where: All parts of Example Creek Track \(see on map\)\. Closed for repairs/);
+  assert.equal(got[0].published, '2026-12-20T00:00:00Z');
+  assert.equal(got[0].source.checked, '2026-12-26');
+});
+
+test('park pages: sitemap slug, alerts address and location id', async () => {
+  const { parkPages, pageInfo } = await import('../../scripts/park-alerts.mjs');
+  const xml = '<url><loc>https://www.nationalparks.nsw.gov.au/visit-a-park/parks/example-national-park</loc></url>';
+  assert.deepEqual([...parkPages(xml, new Set(['Example National Park', 'Nowhere Reserve']))], [['Example National Park', 'example-national-park'], ['Nowhere Reserve', null]]);
+  assert.deepEqual(pageInfo('<div id="root" data-alerts-url="https://api.example.org/alerts/ABC-123" data-location-id="{DEF-456}"></div>'), { alertsUrl: 'https://api.example.org/alerts/ABC-123', locationId: 'def-456' });
+  assert.deepEqual(pageInfo('<div></div>'), { alertsUrl: null, locationId: null });
+});
+
+test('robots rules for every crawler are respected', async () => {
+  const { robotsAllow } = await import('../../scripts/park-alerts.mjs');
+  assert.equal(robotsAllow('User-agent: *\nDisallow: /api/', '/api/v1/x'), false);
+  assert.equal(robotsAllow('User-agent: somebot\nDisallow: /\n\nUser-agent: *\nDisallow: /private', '/api/v1/x'), true);
+  assert.equal(robotsAllow('', '/api'), true);
+});
+
+test('feed date is the newest build or item date, so a stalled feed shows its age', async () => {
+  const { feedDate, daysBetween, STALE_DAYS } = await import('../../scripts/park-alerts.mjs');
+  const xml = '<rss><channel><lastBuildDate>Tue, 20 Oct 2026 19:09:41 +1100</lastBuildDate><item><pubDate>Mon, 19 Oct 2026 10:00:00 +1100</pubDate></item></channel></rss>';
+  assert.equal(feedDate(xml), '2026-10-20');
+  assert.ok(daysBetween(feedDate(xml), '2026-12-26') > STALE_DAYS);
+});

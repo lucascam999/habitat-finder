@@ -1,8 +1,11 @@
 name: Park closures
 
-# Every 2 hours: read the NSW National Parks alerts feed, keep the closures
-# for our parks (access.npwsPark) in data/park-alerts.json, commit when they
-# change (or once a day, so the app can show how fresh they are), redeploy.
+# Every 2 hours: read each of our parks' alerts (access.npwsPark) from the
+# parks website and the alerts API its pages point at, keep them in
+# data/park-alerts.json, commit when they change, redeploy.
+# The job FAILS (and GitHub emails the owner) when a park can't be read or the
+# newest data is more than 3 days old. A stale file is still committed first,
+# so the app shows its real date and warns.
 
 on:
   schedule:
@@ -26,7 +29,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Read the NPWS alerts feed
+      - name: Read the NPWS park alerts
+        id: read
+        continue-on-error: true
         run: node scripts/park-alerts.mjs
       - name: Unit and data tests
         run: npm run test:unit
@@ -37,7 +42,7 @@ jobs:
           git config user.name "habitat-finder-alerts"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/park-alerts.json
-          git commit -m "Park closures: NPWS alerts feed update"
+          git commit -m "Park closures: NPWS alerts update"
           git pull --rebase
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -46,3 +51,8 @@ jobs:
         run: gh workflow run ci.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Fail loudly when the alerts could not be read or are stale
+        if: steps.read.outcome == 'failure'
+        run: |
+          echo "::error::Park alerts could not be read, or the newest data is more than 3 days old. See the 'Read the NPWS park alerts' step."
+          exit 1
