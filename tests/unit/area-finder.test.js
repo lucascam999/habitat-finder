@@ -34,3 +34,10 @@ test('published walks: every record has a National Parks link and a point in or 
     assert.ok(w.lat > -38 && w.lat < -28 && w.lng > 140 && w.lng < 160, w.name);
   }
 });
+
+test('the finder has a worth for every kind of habitat on the map, so a new one cannot stop a search', () => {
+  const { $defs, properties } = JSON.parse(readFileSync(new URL('../../schemas/routes.schema.json', import.meta.url), 'utf8'));
+  const kinds = [...JSON.stringify({ $defs, properties }).matchAll(/"enum":(\[[^\]]*"heath-rock"[^\]]*\])/g)].flatMap((m) => JSON.parse(m[1]));
+  assert.ok(kinds.length > 3);
+  for (const k of kinds) assert.equal(typeof cfg.zoneWeight[k], 'number', k);
+});

@@ -55,7 +55,7 @@ def groups(t, mix):
     frogs = 10 * (0.75 * cap(t.get('near', 0) + 0.5 * t.get('gully', 0) + t.get('wide', 0) / 12, 50) + 0.25 * cap(wet, 60))
     a, b = cap(2 * land.get('rockFace', 0) + 0.4 * land.get('ridge', 0), 30), cap(mix.get('heath-rock', 0), 40)
     rock = 10 * (0.65 * max(a, b) + 0.35 * min(a, b))
-    sun = 10 * (0.6 * cap(land.get('sunny', 0) + 0.5 * land.get('ridge', 0), 80) + 0.4 * cap(mix.get('heath-rock', 0) + mix.get('woodland-ridge', 0), 70))
+    sun = 10 * (0.6 * cap(land.get('sunny', 0) + 0.5 * land.get('ridge', 0), 80) + 0.4 * cap(mix.get('heath-rock', 0) + mix.get('woodland-ridge', 0) + mix.get('grassy-woodland', 0), 70))
     snakes = 0.4 * frogs + 0.3 * rock + 0.3 * sun
     return {k: round(v, 1) for k, v in (('frogs', frogs), ('snakes', snakes), ('rock', rock), ('sun', sun))}
 
