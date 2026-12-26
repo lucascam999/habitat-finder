@@ -205,3 +205,20 @@ test('tidal water counts only for species shown to use brackish water (27 Dec)',
   assert.equal(at('fresh-lizard'), 0.25, 'fresh-water species: tidal water never counts');
   assert.equal(at('pond-frog'), 0.25, 'frogs: tidal water never counts');
 });
+
+test('fire: only tested preferences count; unmapped outside parks stays unknown (27 Dec)', async () => {
+  const { fireShare, FIRE } = await import('../../src/spot-habitat.js');
+  // Made-up walks; the species ids are real only so FIRE_TESTED applies.
+  const checks = [
+    { id: 'just-burnt', options: [{ id: 'a', fire: { parkPct: 90, fires: [], lastSeason: '2024-25', lastPct: 80, lastType: 'planned', seasons10: 1, seasons20: 1, seasons30: 1 } }] },
+    { id: 'mid', options: [{ id: 'a', fire: { parkPct: 90, fires: [], lastSeason: '2014-15', lastPct: 80, lastType: 'wildfire', seasons10: 0, seasons20: 1, seasons30: 1 } }] },
+    { id: 'old', options: [{ id: 'a', fire: { parkPct: 90, fires: [], lastSeason: '1994-95', lastPct: 80, lastType: 'wildfire', seasons10: 0, seasons20: 0, seasons30: 1 } }] },
+    { id: 'town', options: [{ id: 'a', fire: { parkPct: 0, fires: [], seasons10: 0, seasons20: 0, seasons30: 0 } }] }
+  ];
+  const profiles = [{ id: 'copper-tailed-skink', fire: { prefers: 'recent' } }, { id: 'untested', fire: { prefers: 'recent' } }];
+  const at = fireShare(checks, [], profiles, 2026);
+  assert.ok(at('just-burnt')('copper-tailed-skink') > at('old')('copper-tailed-skink'), 'recent fire lifts a species that likes it');
+  assert.ok(at('just-burnt')('copper-tailed-skink') <= FIRE.cap);
+  assert.equal(at('town')('copper-tailed-skink'), 1, 'no fire mapped outside parks: unknown');
+  assert.equal(at('old')('untested'), 1, 'a preference that failed the records test is not scored');
+});
