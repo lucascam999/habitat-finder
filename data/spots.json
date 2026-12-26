@@ -31267,6 +31267,243 @@
           }
         ]
       }
+    },
+    {
+      "id": "allenby-park-brookvale-creek",
+      "name": "Allenby Park, Brookvale Creek",
+      "subareaId": "allenby-park",
+      "location": {
+        "lat": -33.7613,
+        "lng": 151.2565,
+        "precision": "area"
+      },
+      "parking": {
+        "name": "End of Clearview Place, Allambie Heights",
+        "lat": -33.76104,
+        "lng": 151.26098,
+        "note": "Street parking at the end of Clearview Place in the business park, outside any private car park. Quiet after business hours."
+      },
+      "walkInKm": 0,
+      "methods": [
+        "trail",
+        "listening"
+      ],
+      "accessId": "northern-beaches-council-bushland",
+      "route": {
+        "kind": "walking-track",
+        "name": "Allenby track",
+        "source": {
+          "url": "https://hikingtheworld.blog/2022/01/31/allenby-park-brookvale",
+          "title": "Hiking the World: Allenby Park walk from the end of Clearview Place along Brookvale Creek past Allenby Falls; access from Owen Stanley Avenue not permitted",
+          "checked": "2026-12-26"
+        }
+      },
+      "tenure": {
+        "landManager": "Northern Beaches Council",
+        "publicLand": true,
+        "source": {
+          "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/allenby-park-bushland-reserve",
+          "title": "Northern Beaches Council: Allenby Park Bushland Reserve, two creek lines with coachwood rainforest, heath and woodland on the ridges; Wildlife Protection Area; no hours listed",
+          "checked": "2026-12-26"
+        }
+      },
+      "sightings": {
+        "source": {
+          "url": "https://www.inaturalist.org/observations?lat=-33.7615&lng=151.2565&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+          "title": "iNaturalist: research-grade herp records within 2000 m",
+          "checked": "2026-12-26"
+        },
+        "radiusKm": 2,
+        "allTime": 393,
+        "last90Days": 34,
+        "checked": "2026-12-26"
+      },
+      "zones": [
+        {
+          "name": "Brookvale Creek rainforest",
+          "habitat": "wet-forest-gully",
+          "targets": [
+            {
+              "speciesId": "perons-tree-frog",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "common-eastern-froglet",
+              "group": "frogs",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "striped-marsh-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "leaf-green-tree-frog",
+              "group": "frogs",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "red-crowned-toadlet",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "giant-burrowing-frog",
+              "group": "frogs",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "golden-crowned-snake",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "diamond-python",
+              "group": "snakes",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "marsh-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "water-dragon",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "eastern-water-skink",
+              "group": "dusk",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "red-bellied-black-snake",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "weasel-skink",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "gully-shadeskink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-tree-snake",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        },
+        {
+          "name": "Sandstone slopes and ridge",
+          "habitat": "woodland-ridge",
+          "targets": [
+            {
+              "speciesId": "broad-tailed-gecko",
+              "group": "geckos",
+              "likelihood": "likely"
+            },
+            {
+              "speciesId": "bandy-bandy",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "southern-death-adder",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "blackish-blind-snake",
+              "group": "snakes",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "lace-monitor",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "eastern-blue-tongue",
+              "group": "dusk",
+              "likelihood": "possible"
+            },
+            {
+              "speciesId": "heath-monitor",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "common-scaly-foot",
+              "group": "dusk",
+              "likelihood": "occasional"
+            },
+            {
+              "speciesId": "cunninghams-skink",
+              "group": "dusk",
+              "likelihood": "occasional"
+            }
+          ]
+        }
+      ],
+      "difficulty": {
+        "level": "moderate",
+        "distanceKm": 1.8,
+        "ascentM": 40,
+        "surface": "Bush track with timber stairs, boardwalk and creek crossings"
+      },
+      "howTo": [
+        "Park at the end of Clearview Place and take the concrete path beside the fence into the bush along Brookvale Creek.",
+        "Follow the creek past Allenby Falls and on up the valley, scanning sandstone ledges for geckos and listening for frogs.",
+        "Turn around where this map line ends, before the track climbs out to the houses, and come back the same way.",
+        "Look only: no rock or log flipping."
+      ],
+      "hazards": [
+        "Timber stairs, boardwalk and creek crossings: slippery when wet",
+        "Low sandstone cliffs beside the falls: stay on the track at night",
+        "Brookvale Creek rises fast in heavy rain"
+      ],
+      "verified": {
+        "date": "2026-12-26",
+        "sources": [
+          {
+            "url": "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/allenby-park-bushland-reserve",
+            "title": "Northern Beaches Council: Allenby Park Bushland Reserve, two creek lines with coachwood rainforest, heath and woodland on the ridges; Wildlife Protection Area; no hours listed",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://hikingtheworld.blog/2022/01/31/allenby-park-brookvale",
+            "title": "Hiking the World: Allenby Park walk from the end of Clearview Place along Brookvale Creek past Allenby Falls; access from Owen Stanley Avenue not permitted",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.openstreetmap.org/#map=17/-33.7612/151.2565",
+            "title": "OpenStreetMap: Allenby track and the creek path west from Clearview Place",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+            "title": "NSW planning zones and cadastre: Allenby Park bushland reserve (Northern Beaches Council)",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+            "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+            "checked": "2026-12-26"
+          },
+          {
+            "url": "https://www.inaturalist.org/observations?lat=-33.7615&lng=151.2565&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+            "title": "iNaturalist: research-grade herp records within 2000 m",
+            "checked": "2026-12-26"
+          }
+        ]
+      }
     }
   ]
 }
