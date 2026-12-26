@@ -19,7 +19,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'species-ranges.json'
-BOX = {'south': -34.8, 'north': -32.4, 'west': 149.2, 'east': 152.4}
+BOX = {'south': -34.8, 'north': -32.2001, 'west': 149.0, 'east': 152.5999}
 CELL = 0.2
 MIN_RECORDS = 2
 # Names the Atlas still files some of our species under.
