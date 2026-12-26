@@ -46,7 +46,7 @@ export const seasonWord = (s) => (s >= 0.8 ? 'peak season' : s >= 0.5 ? 'in seas
  * Headline and the line under it. On a night over a safety limit it leads with
  * that, never with a time to go.
  */
-export function headline(rows, { nightUnsafe = false, floor = 0, when = 'tonight' } = {}) {
+export function headline(rows, { nightUnsafe = false, floor = 0, when = 'tonight', nowMin = null } = {}) {
   const unsafe = runs(rows, (r) => r.vetoes.length > 0);
   const best = bestStretch(rows, floor);
   const worst = [...new Map(rows.flatMap((r) => r.vetoes).sort((a, b) => a.value - b.value).map((v) => [v.id, v])).values()].map(vetoText).join(', ');
@@ -56,6 +56,9 @@ export function headline(rows, { nightUnsafe = false, floor = 0, when = 'tonight
     return { title: `No safe time ${when}`, line: `Over a safety limit ${spans}: ${worst}. The dashed line is how it looks if it eases.`, best };
   }
   if (unsafe.length && nightUnsafe) return { title: `Not safe ${spans}`, line: `${worst[0].toUpperCase()}${worst.slice(1)}. The dashed line is how it looks if it eases. Forecasts shift, so check warnings before trusting the calmer hours.`, best };
+  // The best has been and gone: lead with the best still to come.
+  const later = nowMin !== null && best.to <= nowMin ? bestStretch(rows.filter((r) => r.min + STEP > nowMin), floor) : null;
+  if (later) return { title: `Best from now ${spanText(later)}`, line: `The day's best was ${spanText(best)}.${unsafe.length ? ` Not safe ${spans}: ${worst}.` : ''}`, best: later, bests: [best, later] };
   const peak = best.flat ? `Much the same all ${when === 'tonight' ? 'evening' : 'day'}` : `Best ${spanText(best)}`;
   const after = rows.filter((r) => r.min >= best.to);
   const low = after.reduce((a, r) => (!a || r.calm < a.calm ? r : a), null);
@@ -140,7 +143,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric: ask
     const nightUnsafe = both || chase ? (over.day || !byDay) && (over.night || !byNight) : dayMetric ? over.day : over.night;
     const head = both
       ? bothHeadline(rows, ['day', 'night'].map((part) => ({ part, rows: averageRows(day, part).map(words), floor: restingValue(day, part), unsafe: Boolean(over[part]) })), nowMin)
-      : headline(rows, { nightUnsafe, floor: plain ? restingValue(day, dayMetric ? 'day' : 'night') : 0, when });
+      : headline(rows, { nightUnsafe, floor: plain ? restingValue(day, dayMetric ? 'day' : 'night') : 0, when, nowMin });
     const marks = nightUnsafe ? [] : (head.bests ?? [head.best]).filter((b) => b && !b.flat);
     const top = scaleTop(Math.max(...rows.map((r) => r.calm)));
     const y = (v) => PAD.top + (1 - v / top) * (H - PAD.top - PAD.bottom);

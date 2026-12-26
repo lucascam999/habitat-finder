@@ -164,6 +164,14 @@ test('species follow the average: chance over all the spots, activity where they
   });
 });
 
+test('a best time that has passed never leads the title', () => {
+  const rows = [3, 9, 5, 4].map((value, i) => ({ min: 720 + i * 30, value, calm: value, vetoes: [], label: `${value}%` }));
+  assert.equal(headline(rows, { nowMin: 725 }).title, 'Best 12:30 to 1pm');
+  const h = headline(rows, { nowMin: 785 });
+  assert.match(h.title, /^Best from now 1/);
+  assert.equal(h.line, "The day's best was 12:30 to 1pm.");
+});
+
 test('best stretch, runs and clock words', () => {
   const pts = [0.2, 0.5, 0.95, 1, 0.92, 0.4].map((value, i) => ({ min: 1200 + i * 30, value }));
   const b = bestStretch(pts);
