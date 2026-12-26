@@ -1,0 +1,29 @@
+{
+  "id": "clemens-road-ridge-trail-mittagong",
+  "asOf": "2026-12-26",
+  "radiusKm": 2,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 3,
+      "last90": 1
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.391&lng=150.405&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
