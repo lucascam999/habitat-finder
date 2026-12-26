@@ -43,6 +43,10 @@ REAL = {'no entry, or a cultural site', 'track names say no entry, canyon or cli
         'beside a cliff or very steep ground', 'named in a current NPWS closure notice'}
 
 
+CULTURAL = re.compile('|'.join(json.loads((ROOT / 'scripts' / 'areas' / 'config.json').read_text())['culturalPlaces']), re.I)
+def cultural(*names): return any(CULTURAL.search(n or '') for n in names)
+
+
 def points(path):
     """About one point every 25 m, on a grid, to see whether two walks use the same track."""
     out = set()
@@ -113,6 +117,7 @@ def join(radius, results, out, centres):
             start = r['path'][0]
             if min(km(start, c) for c in centres) > radius or max(abs(start[0] - d['centre'][0]) * 110.574, km((d['centre'][0], start[1]), d['centre'])) > CELL_KM / 2 + 0.05:
                 continue
+            if cultural(r['name'], *r['land']): left['no entry, or a cultural site'] += 1; continue
             r['kmFrom'] = [round(km(start, c), 1) for c in centres]
             r['check'], r['rank'] = to_check(r), rank(r)
             rows.append(r)
@@ -128,6 +133,7 @@ def join(radius, results, out, centres):
         got = {fate.get(i) for i in p.pop('spots')}
         p['status'] = 'live' if p['live'] or 'live' in got else 'listed' if 'listed' in got else 'left out'
         p['kmFrom'] = [round(km(p['at'], c), 1) for c in centres]
+        if cultural(p['name']): p.update(status='left out', why='no entry, or a cultural site')
         if p['status'] != 'left out': p.pop('why', None)
         elif p['why'] not in REAL: p['status'] = 'put back'
     Path(out).write_text(json.dumps({'schemaVersion': 1, 'built': date.today().isoformat(), 'status': 'UNCHECKED: private shortlist, never for the app until fully checked',
