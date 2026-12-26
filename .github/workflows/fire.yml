@@ -1,0 +1,53 @@
+name: Fire history
+
+# Monthly: re-read the NPWS and NSW RFS fire history maps and the FESM
+# severity maps along every walk (scripts/spot-habitat/fire.py), so newly
+# mapped fires and burns reach the scores. Commits the changed spot-habitat
+# records and redeploys. No Claude involved.
+
+on:
+  schedule:
+    - cron: '23 17 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fire-history
+  cancel-in-progress: false
+
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install shapely
+      - name: Read fire history along every walk
+        run: python3 -I scripts/spot-habitat/fire.py "$RUNNER_TEMP/fire"
+      - name: Unit and data tests
+        run: npm run test:unit
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          if git diff --quiet -- records; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "habitat-finder-fire"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add records/spot-habitat
+          git commit -m "Fire history: monthly update"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy (pushes from this job do not trigger other workflows)
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

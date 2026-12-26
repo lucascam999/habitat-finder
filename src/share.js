@@ -98,7 +98,7 @@ export async function cardImage(c) {
   const maxW = W - 2 * L;
   x.fillStyle = C.muted;
   x.font = font(30, 500);
-  x.fillText(`HABITAT FINDER \u00b7 ${c.when.toUpperCase()}`, L, y);
+  x.fillText(`HERP FINDER \u00b7 ${c.when.toUpperCase()}`, L, y);
   y += 90;
   x.fillStyle = C.text;
   x.font = font(68, 700);

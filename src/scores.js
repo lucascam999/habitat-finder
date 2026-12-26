@@ -454,8 +454,6 @@ export function createScorer(data, opts = {}) {
   const weekRows = new Map(); // `${spotId}|${date}` -> { spot, date, score }, Unseen only applied
   const weekRaw = new Map();
   const weekPending = new Map();
-  const weatherByDate = new Map(); // date -> frogs/snakes inputs at the first spot
-  const dayWeatherByDate = new Map(); // the same for the best hours by day
 
   /** The next `n` local dates starting today. */
   function nextDates(n = 7) {
@@ -493,19 +491,6 @@ export function createScorer(data, opts = {}) {
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
     recolour();
-    if (spots[0]) {
-      const s = await snapshot();
-      const om = s?.byKey[gridKey(spots[0].location.lat, spots[0].location.lng)];
-      for (const d of dates) {
-        if (weatherByDate.has(d)) continue;
-        let w = null;
-        try { w = om ? nightInputs(om, d, groupModels.get('frogs').window, spots[0].location) : null; } catch { w = null; }
-        weatherByDate.set(d, w);
-        let dw = null;
-        try { dw = om && groupModels.has(DAY_GROUP) ? groupInputs(om, d, groupModels.get(DAY_GROUP), spots[0].location) : null; } catch { dw = null; }
-        dayWeatherByDate.set(d, dw);
-      }
-    }
     return out;
   }
 
@@ -543,5 +528,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, weatherByDate, dayWeatherByDate, dayOver, partsNow, partsFor, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

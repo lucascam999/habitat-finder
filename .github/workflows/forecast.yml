@@ -45,7 +45,7 @@ jobs:
           if [ ! -f "$RUNNER_TEMP/forecast.json" ]; then echo "Nothing new to publish"; exit 0; fi
           mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
           cp "$RUNNER_TEMP/forecast.json" forecast.json
-          printf 'Shared forecast for Habitat Finder, written by .github/workflows/forecast.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/), CC BY 4.0.\n' > README.md
+          printf 'Shared forecast for Herp Finder, written by .github/workflows/forecast.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/), CC BY 4.0.\n' > README.md
           git init -q -b forecast
           git config user.name "habitat-finder-forecast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

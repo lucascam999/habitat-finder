@@ -276,7 +276,7 @@ function profileSvg(o, colour) {
  * @param {object} ctx { spot, route, access, speciesById, scoreView, selected, onSelect(optionId), onClose(), linesFailed, onRetryLines() }
  */
 function shareButton(onShare) {
-  const b = el('button', { type: 'button', class: 'btn', 'data-share-night': '' }, 'Share this night');
+  const b = el('button', { type: 'button', class: 'btn', 'data-share-night': '' }, 'Share');
   b.addEventListener('click', onShare);
   return b;
 }

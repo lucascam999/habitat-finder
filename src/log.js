@@ -403,7 +403,7 @@ export function renderLog(root, data, ctx = {}) {
       found: foundFrom(finds),
       ...(otherFinds ? { otherFinds } : {}),
       ...(notes ? { notes } : {}),
-      targets: [], modelVersion: 'pending', source: 'Logged in the Habitat Finder app',
+      targets: [], modelVersion: 'pending', source: 'Logged in the Herp Finder app',
       ...(startedAt ? { startedAt } : {}), ...(endedAt ? { endedAt } : {}),
       ...(track?.length > 1 ? { track, km: trackKm(track) } : {}), ...(before ? { before } : {})
     });
@@ -504,7 +504,7 @@ export function renderLog(root, data, ctx = {}) {
       photoStore.reassign('active', id).then((n) => { if (n) { logsChanged(); draw(); } }).catch(() => {});
       setActive(null);
       const n = Object.keys(walk.finds).length;
-      flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved as a blank night. Blanks teach the scores too.');
+      flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved with nothing found. That still helps your scores.');
       openReview(id);
       return;
     }
@@ -902,7 +902,7 @@ export function renderLog(root, data, ctx = {}) {
     const seen = log.found.filter((f) => f.how === 'seen').length;
     const count = log.found.length
       ? `${log.found.length} species${seen ? `, ${seen} seen` : ''}`
-      : 'blank night';
+      : 'nothing found';
     const dist = coveredKm(log);
     const kmText = dist.walk || dist.drive ? `, ${[dist.walk ? `${dist.walk} km${dist.drive ? ' walked' : ''}` : null, dist.drive ? `${dist.drive} km driven` : null].filter(Boolean).join(' and ')}${dist.estimate ? ' drawn' : ''}` : log.km ? `, ${log.km} km` : '';
     const meta = [log.startedAt && log.endedAt ? `${clockText(log.startedAt)} to ${clockText(log.endedAt)}` : null, `${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${kmText}`, count].filter(Boolean).join(' \u00b7 ');
@@ -998,7 +998,7 @@ export function renderLog(root, data, ctx = {}) {
       list.append(walkCard(log));
     }
     const csv = el('button', { type: 'button', class: 'chip' }, 'Export CSV');
-    csv.addEventListener('click', () => download(`habitat-finder-walks-${localDate()}.csv`, logsToCsv(everyLog(), {
+    csv.addEventListener('click', () => download(`herp-finder-walks-${localDate()}.csv`, logsToCsv(everyLog(), {
       spotName, speciesName, targetsFor: (log) => spotTargets(spots.get(log.spotId)).map((t) => t.speciesId)
     }), 'text/csv'));
     const json = el('button', { type: 'button', class: 'chip' }, 'Export everything');
