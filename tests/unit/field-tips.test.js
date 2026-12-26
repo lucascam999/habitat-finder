@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson, loadFiles, loadSchemas } from './helpers.js';
 import { checkAll } from '../../src/data.js';
-import { KINDS } from '../../src/field-tips.js';
+import { KINDS, TICKS_KEY, readTicks } from '../../src/field-tips.js';
 
 const { records } = readJson('data/field-tips.json');
 const { data, issues } = checkAll(loadFiles('data'), loadSchemas());
@@ -21,6 +21,17 @@ test('every tip record passes its checks', () => {
 
 test('each kind of animal has general tips', () => {
   assert.deepEqual(records.filter((r) => r.kind === 'animals').map((r) => r.id).sort(), KINDS.map(([id]) => id).sort());
+});
+
+test('general tips say when they apply, so the checklist can group them; species tips do not', () => {
+  for (const r of records) for (const t of r.tips) assert.equal(Boolean(t.when), r.kind === 'animals', `${r.id}: ${t.title}`);
+});
+
+test('ticks last one outing, past midnight included', () => {
+  const at = Date.parse('2026-12-27T10:00:00Z');
+  const store = { getItem: (k) => (k === TICKS_KEY ? JSON.stringify({ at, done: ['frog|A'] }) : null) };
+  assert.ok(readTicks(store, at + 5 * 3600000).has('frog|A'));
+  assert.equal(readTicks(store, at + 13 * 3600000).size, 0);
 });
 
 test('every species shown has tips, or facts alone when it is not a field target', () => {
