@@ -117,7 +117,7 @@ Lucas asked why the Bobbin Head cruise showed about 89% for frogs. The find rate
 | Geckos | 0.15 | Ground geckos 0.4 |
 | Dusk reptiles | 0.2 | Snakes, monitors, large lizards, legless lizards and turtles 1 |
 
-The direction for frogs comes from the national frog survey guidelines (road drives suit big mobile frogs and miss tree frogs and small ones) and for snakes from Hartmann et al. 2009. **Every size is a judgement call**: no Australian study found compares driving with walking per hour. Lucas's logged cruises carry the rate, so a blank drive counts less against a species a car rarely finds.
+The direction for frogs comes from the national frog survey guidelines (road drives suit big mobile frogs and miss tree frogs and small ones) and for snakes from five overseas studies, listed below. **Every size is an estimate**: no Australian study found compares driving with walking per hour. Lucas's logged cruises carry the rate, so a blank drive counts less against a species a car rarely finds.
 
 ### Are cruises scored too low against walks? (checked 26 Dec 2026)
 
@@ -125,8 +125,19 @@ Walks and cruises now share one top list, and no cruise made the top 10 near Syd
 
 - **For snakes, cruises already lead.** All spots 20 km away, made-up nights: with 24 C, humid and 8 mm of rain in 3 days, the best cruise has a 17% chance of a snake in 2 hours and the best walk 13%. Cruises fill 8 of the top 10 for snakes on that night, 5 on a warm dry night and 10 on a mild damp one.
 - **For everything, walks lead because of frogs.** Most frogs are found by call at water, which a car drives past. On the same humid night the best cruise is 15th (4.0 against 5.6), on a hot dry night 7th (4.3 against 5.0), and after 30 mm of rain 42nd.
-- **The one number that decides it is the snake rate, 1.5.** At 3, cruises would take 5 to 7 of the top 10 on every one of those nights. The only study found that gives both rates for one place works out at about 3 (Hartmann 2009, Brazil, road-killed snakes possibly counted, people in the car not given). In arid Australia a drive found roughly 1.3 to 1.9 snakes an hour, 91% of them alive (our sum from McDonald 2012: 375 snakes in 11,858 km at 40 to 60 km/h), but nobody walked there to compare. The Australian reptile guidelines cite Milton 1980 as finding road transects the most efficient method, with the most variable results (those reptile and arid figures were read through a page reader: [guidelines](https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-reptiles.pdf), [McDonald 2012](https://www.researchgate.net/publication/256941629_Snakes_on_roads_An_arid_Australian_perspective)).
-- **Why it stays.** The direction is right and well supported. The size is not measured for Sydney, and 1.5 already sits near half of the one estimate on a log scale (1.7), the same caution used for the species curves. Raising it would put cruises on top on the strength of one Brazilian forest.
+- **The one number that decides it is the snake rate, 1.5.** At 3, cruises would take 5 to 7 of the top 10 on every one of those nights. So the studies that measured both were looked for and read in part (26 Dec 2026, first found by Claude Duet, then each checked):
+
+| Study | By car, snakes an hour | On foot | Car against foot |
+|---|---|---|---|
+| [Outeiral 2005](https://tede2.pucrs.br/tede2/bitstream/tede/300/1/397522.pdf), hills, southern Brazil | 0.067 (29 snakes) | 0.038 (80) | 1.8 |
+| [Flesch et al. 2007](https://pubs.usgs.gov/of/2007/1296/of2007-1296.pdf), desert, Arizona | 0.56 (22) | 0.26 or 0.50 | 1.1 to 2.5 |
+| [Hartmann et al. 2009](https://labvert.ib.usp.br/snake-assemblage-picinguaba.pdf), rainforest, Brazil | 0.3 to 0.4 | 0.11 | about 3 (up to 3.6) |
+| [Persons et al. 2006](https://npshistory.com/publications/manz/ofr-2006-1232.pdf), desert, California | 0.050 (4) | 0.021 to 0.028 (3 or 4) | about 2 |
+| [Powell et al. 2006](https://pubs.usgs.gov/of/2005/1187/of2005-1187.pdf), river canyon, New Mexico | 0.085 (3) | 0.18 (about 20) | 0.5 |
+
+- **Why it stays at 1.5.** The rates are our sums from each study's totals. Their average (geometric, taking the middle of each range) is about 1.5, or about 2 without the river canyon. It is still an **estimate**: the counts are small, many walks were by day while most drives were at night, some road-killed snakes are in the car counts, hours are counted per person in some and not in others, and none of it is Australian.
+- **Along water, walking wins.** The one river study found twice as many on foot. No separate rate is set for creek roads: it rests on 3 road snakes and on gartersnakes, which live at the water's edge.
+- **Nearest Australian figure.** A drive near Alice Springs found roughly 1.3 to 1.9 snakes an hour, 91% of them alive (our sum from [McDonald 2012](https://www.researchgate.net/publication/256941629_Snakes_on_roads_An_arid_Australian_perspective): 375 snakes in 11,858 km at 40 to 60 km/h). Nobody walked there to compare. The [Australian reptile guidelines](https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-reptiles.pdf) cite Milton 1980 as finding road transects the most efficient method, with the most variable results.
 - **What would change it.** Logged drives, blank ones included, or a study of driving against walking for east coast snakes.
 
 ## How it keeps learning
@@ -328,6 +339,15 @@ Lucas: scores must work the same everywhere, any time. The season curves, rarity
 - **What changed (26 Dec, same forecast before and after).** All 76 Sydney spots unchanged. Mountain frog chances up (Mount Wilson walks about 55% to 70% tonight), but site scores down a little (for example Darwins Walk 3.5 to 3.3), because species common in the mountains (Blue Mountains Tree Frog, Yellow-bellied Water Skink, Mountain Dragon) no longer count as great rarities. Central Coast frogs a little down (warmer normal). Southern Highlands up (Starlights 1.6 to 2.0).
 - **Limits.** One climate per region, taken at its centre: a spot well above or below it is not adjusted for its own elevation. Intel's condition charts, season bars and "peaking this month" follow the start point's region (26 Dec); a species with its own regional season counts its regional records, so it is not called borrowed there. Night bands (go colours) are still percentiles of Sydney nights, but since the curves now sit in local climate a mountain night is judged against what its own animals are used to.
 
+## Shared forecast and Open-Meteo's limits (26 Dec 2026)
+
+Open-Meteo's free tier allows 600 calls a minute, 5,000 an hour and 10,000 a day, counted per IP address, for non-commercial use ([terms](https://open-meteo.com/en/terms)). Each location in a request counts as a call, and a request over 14 days or 10 variables counts as more, fractionally ([pricing](https://open-meteo.com/en/pricing), [multi-location note](https://openmeteo.substack.com/p/weather-data-for-multiple-locations)). The app asks for 17 days (10 past, 7 ahead) and 9 variables, so about 1.2 calls per spot.
+
+- **Before.** Every phone asked for every spot in one request: about 280 calls a load at 229 spots, 600 at about 500 spots (the per-minute limit, so loads would start failing) and 1,200 at 1,000. People sharing one connection (a home, or a mobile carrier that puts many phones behind one address) share the limits.
+- **Now.** `.github/workflows/forecast.yml` runs `scripts/forecast-feed.mjs` hourly; it fetches every spot in requests of 100 places, 30 seconds apart, about every 3 hours (more spaced out as spots grow, so the feed stays under 7,000 calls a day), and publishes one packed file on the `forecast` branch. The live app reads that file first (`SHARED_URL` in `src/scoring/forecast.js`), so a phone makes no Open-Meteo calls at all. Everyone gets the same forecast, so the same spot shows the same score on every phone.
+- **Fallbacks, unchanged in what they show.** A spot added since the feed ran is fetched directly on its own. A feed older than its own refresh interval plus 3 hours, or missing, means the phone asks Open-Meteo itself, in requests of 100 places. Then MET Norway, then the last kept forecast, as before.
+- **Great-night alert** scores with the app's own scorer and reads the same feed, so it agrees with the app and costs no Open-Meteo calls; it falls back to its own requests if the feed is stale.
+- **Cost at a glance (calls a day):** feed about 2,200 at 229 spots, about 4,900 at 500 and about 5,800 at 1,000 (refreshing every 5 hours), whatever the number of phones.
 ## Day rating (26 Dec 2026)
 
 Lucas asked why Plan's scores were so similar every day. Plan showed the best single spot anywhere. With about 200 spots one is nearly always around 5, 30% of a spot's score never moves with the weather, and the 1 - exp curve flattens the rest. Now each day has one rating out of 10 for how good it is near the start (`src/scoring/day-rating.js`). Today's verdict and the great-night alert use the same rating. Spot scores are unchanged.

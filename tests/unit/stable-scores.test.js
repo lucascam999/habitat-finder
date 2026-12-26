@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { checkAll } from '../../src/data.js';
 import { createScorer } from '../../src/scores.js';
 import { siteGo, goFor, getCurrentNight } from '../../src/scoring/go.js';
-import { batchUrl, gridKey, splitBatch } from '../../src/scoring/forecast.js';
+import { batchUrl, gridKey, splitBatch, CHUNK } from '../../src/scoring/forecast.js';
 import { loadFiles, loadSchemas } from './helpers.js';
 
 const { data } = checkAll(loadFiles('data'), loadSchemas());
@@ -113,7 +113,8 @@ test('every spot has stored records from the daily file', () => {
 test('ten loads with slow, out of order requests give identical scores, order and colours', async () => {
   const first = await load(1);
   assert.equal(first.scorer.rows.size, data.spots.length, 'every spot scored');
-  assert.equal(first.calls.filter((u) => u.includes('open-meteo')).length, 1, 'one forecast request');
+  const keys = new Set(data.spots.map((s) => gridKey(s.location.lat, s.location.lng)));
+  assert.equal(first.calls.filter((u) => u.includes('open-meteo')).length, Math.ceil(keys.size / CHUNK), 'one forecast request per 100 places, never one per spot');
   assert.equal(first.calls.filter((u) => u.includes('inaturalist')).length, 0, 'no live record lookups');
   for (let seed = 2; seed <= 10; seed++) {
     const again = await load(seed * 7919);

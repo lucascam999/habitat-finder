@@ -1,0 +1,161 @@
+{
+  "id": "prospect-creek-path-mirambeena",
+  "name": "Prospect Creek path, Mirambeena",
+  "subareaId": "mirambeena-prospect-creek",
+  "location": {
+    "lat": -33.902,
+    "lng": 150.976,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Beatty Parade, Georges Hall",
+    "lat": -33.90993,
+    "lng": 150.97564,
+    "note": "Park legally on Beatty Parade at the southern end of the path, beside Prospect Creek."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "canterbury-bankstown-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Prospect Creek Shared Path",
+    "source": {
+      "url": "https://www.openstreetmap.org/#map=15/-33.9020/150.9760",
+      "title": "OpenStreetMap: Prospect Creek Shared Path from Beatty Parade to Bedwell Avenue",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "City of Canterbury-Bankstown",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning zones: the path runs on RE1 public recreation lots, with a short stretch of road reserve by Hynes Street",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.902&lng=150.976&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1500 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.5,
+    "allTime": 28,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Prospect Creek banks and wetlands",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 5.0,
+    "ascentM": 36,
+    "surface": "Sealed shared path"
+  },
+  "howTo": [
+    "Park on Beatty Parade and join the Prospect Creek Shared Path heading north along the creek.",
+    "Walk the creek side slowly, scanning the banks and wetland edges with a headlamp and listening for frogs.",
+    "Turn around at the wetland pond near Bedwell Avenue and come back the same way.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "Shared path: watch for cyclists, even after dark",
+    "Henry Lawson Drive runs close by in the middle section: stay on the path",
+    "Low ground floods when Prospect Creek is high"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.cbcity.nsw.gov.au/mirambeena-regional-park",
+        "title": "City of Canterbury-Bankstown: Mirambeena Regional Park, 110 Henry Lawson Drive, Georges Hall, with natural bush, wetlands, walking and cycling tracks; no hours listed",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mirambeena_Regional_Park",
+        "title": "Wikipedia: Mirambeena Regional Park, bounded by Prospect Creek and Henry Lawson Drive; river-flat eucalypt forest, Cumberland Plain Woodland remnants and Sydney Freshwater Wetlands",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning zones: the path runs on RE1 public recreation lots, with a short stretch of road reserve by Hynes Street",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=15/-33.9020/150.9760",
+        "title": "OpenStreetMap: Prospect Creek Shared Path from Beatty Parade to Bedwell Avenue",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.902&lng=150.976&radius=1.5&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1500 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
