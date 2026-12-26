@@ -1,0 +1,160 @@
+{
+  "id": "wattle-ridge-road-night-cruise",
+  "name": "Wattle Ridge Road night cruise, Hill Top",
+  "subareaId": "hill-top-bargo-river",
+  "location": {
+    "lat": -34.318,
+    "lng": 150.465,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Start of the bush, Wattle Ridge Road",
+    "lat": -34.3291,
+    "lng": 150.4793,
+    "note": "Pull off beside the side trail where the bush starts, past the last houses. Keep the trail clear."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "bargo-sca",
+  "route": {
+    "kind": "public-road",
+    "name": "Wattle Ridge Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+      "title": "NPWS: Starlights trail, starts at the Wattle Ridge car park at the end of this road, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+      "title": "NPWS: Starlights trail, starts at the Wattle Ridge car park at the end of this road, always open",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.318&lng=150.465&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 2,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 9.1,
+    "ascentM": 52,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly north-west and back. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off, then search on foot beside the road.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Narrow dirt road, slippery after rain",
+    "Wallabies and wombats on the road",
+    "Shooting range off the south-west side of the road: stay out of its fenced land",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+        "title": "NPWS: Starlights trail, starts at the Wattle Ridge car park at the end of this road, always open",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
+        "title": "NPWS: Bargo State Conservation Area visitor info (always open)",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.318&lng=150.465&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "The public road to the National Parks car park at Wattle Ridge, which NPWS lists as always open. No gate is mapped on this section.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/starlights-trail/visitor-info",
+      "title": "NPWS: Starlights trail, starts at the Wattle Ridge car park at the end of this road, always open",
+      "checked": "2026-12-26"
+    }
+  }
+}
