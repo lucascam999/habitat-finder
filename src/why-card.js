@@ -2,6 +2,7 @@
 // what helps and what holds it back today, then a few notable species.
 // The wording and numbers come from src/scoring/why.js.
 import { targetMark } from './marks.js';
+import { levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -38,7 +39,7 @@ export function whyCard(why, { photosOf = () => [], onOpenSpecies } = {}) {
   const species = why.notable.map((s) => {
     const b = el('button', { type: 'button', class: 'why-sp', 'data-notable': s.id },
       picture(s.name, photosOf(s.id)[0]),
-      el('span', { class: 'why-name' }, targetMark(s.id), s.name),
+      el('span', { class: 'why-name' }, targetMark(s.id), s.name, s.level ? levelTag(s.level) : null),
       el('b', {}, `${s.pct}%`),
       s.threatened ? el('small', {}, 'threatened, area level only') : null);
     b.addEventListener('click', () => onOpenSpecies?.(s.id));
