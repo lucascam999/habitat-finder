@@ -74,10 +74,14 @@ test('explore: a region opens its walks and comes back to where you were', async
   await expect(tab(page).locator(`[data-region="${id}"]`)).toBeInViewport();
 });
 
-test('explore: a species opens in Intel, and a refresh keeps the region open', async ({ page }) => {
+test('explore: a species opens in Intel, and a refresh keeps the region open', async ({ page }, testInfo) => {
   await open(page, '#region=myall-port-stephens');
   await expect(tab(page).locator('h2')).toHaveText('Myall Lakes and Port Stephens');
+  // Refreshing cancels whatever is still loading, which the browser reports as aborted requests.
+  // Only those, and only while leaving, are dropped (the same as refresh.spec.js).
+  const before = testInfo.errors_.length;
   await page.reload();
+  testInfo.errors_.push(...testInfo.errors_.splice(before).filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(tab(page).locator('h2')).toHaveText('Myall Lakes and Port Stephens');
   await tab(page).locator('[data-explore-back]').click();
