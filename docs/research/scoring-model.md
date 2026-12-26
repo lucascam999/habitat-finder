@@ -334,6 +334,8 @@ Lucas asked why Plan's scores were so similar every day. Plan showed the best si
 
 **Formula.** Rating = mean over the safe spots within 30 km (the nearest 10 where spots are sparse) of the night's percentile among past nights for that spot's animals (docs/research/night-bands.md), divided by 10, times min(1, share of spots safe / 0.5). Day and night are rated apart and Everything shows the better one. The colour comes from the rounded number.
 
+**On screen.** Days and nights show a word, a colour and a bar, never a number (Lucas, 26 Dec 2026: 9 for a day beside 5 for its best spot read as one scale when they are two). Only spots have scores out of 10.
+
 **Why safe spots only.** Checked on 1,356 Sydney nights from 2023 with archive weather at 8 points within 30 km, against iNaturalist night snake records per 100 other night records. Counting gusty spots as 0 sorted summer nights hardly at all (AUC 0.535, top fifth 1.0 to 1.3 times the bottom fifth). Leaving them out gave AUC 0.616 and 2.5 to 2.9 times. The gain in AUC was 0.04 to 0.13 (95% bootstrap).
 
 **Judgement calls.** The 30 km, the 10 spots, and where the drop starts. Starting it at 0.6, 0.75 or 0.9 sorted summer nights worse (0.612, 0.579, 0.560). A quarter did as well as a half (0.617), but only 36 of 1,448 nights were patchy with under half safe, so the more cautious half stays.
