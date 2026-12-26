@@ -1,0 +1,162 @@
+{
+  "id": "hermitage-foreshore-track-dusk",
+  "name": "Hermitage Foreshore track, Vaucluse (dusk)",
+  "subareaId": "nielsen-park-hermitage",
+  "location": {
+    "lat": -33.854,
+    "lng": 151.266,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tingara Avenue, Vaucluse",
+    "lat": -33.85766,
+    "lng": 151.26903,
+    "note": "Street parking near the end of Tingara Avenue, where the foreshore track starts. Check the signs: parking is restricted in places. Houses nearby: keep noise and torches down."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "sydney-harbour-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Hermitage Foreshore Walk",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track/visitor-info",
+      "title": "NPWS: Hermitage Foreshore track, 1.8 km one way from Nielsen Park, Vaucluse, formed track with many steps; street parking on Greycliffe Avenue",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Sydney Harbour National Park along the whole route",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.854&lng=151.266&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 1200 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 1.2,
+    "allTime": 102,
+    "last90Days": 4,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone foreshore heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Harbour-side woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.8,
+    "ascentM": 24,
+    "surface": "Formed track with many steps"
+  },
+  "howTo": [
+    "Park on Tingara Avenue and join the Hermitage Foreshore track heading north along the harbour.",
+    "Walk at dusk, scanning sandstone ledges and walls for geckos and skinks.",
+    "Turn around where this map line ends, about halfway to Nielsen Park, and come back the same way.",
+    "The park closes at sunset: be out by closing time.",
+    "Look only: no rock or log flipping."
+  ],
+  "hazards": [
+    "The park closes at sunset: this is a dusk walk, so be out by closing time",
+    "Many steps and rocky sections by the water: slippery when wet"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track/visitor-info",
+        "title": "NPWS: Hermitage Foreshore track, 1.8 km one way from Nielsen Park, Vaucluse, formed track with many steps; street parking on Greycliffe Avenue",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/visitor-info",
+        "title": "NPWS: Sydney Harbour National Park is open sunrise to sunset",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Sydney Harbour National Park along the whole route",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/#map=16/-33.8545/151.2665",
+        "title": "OpenStreetMap: Hermitage Foreshore Walk from Tingara Avenue, Vaucluse",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.854&lng=151.266&radius=1.2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 1200 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
