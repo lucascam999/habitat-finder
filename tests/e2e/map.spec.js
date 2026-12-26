@@ -486,8 +486,8 @@ test('today: Day, Night and All each score their own animals, and the map follow
   await page.reload();
   await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /, Late night, All animals/);
   // The choice survives a reload, and the old Dusk choice comes back as Day.
-  await page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; f.filter.mode = 'walk'; delete f.modes; localStorage.setItem(k, JSON.stringify(f)); });
-  await page.reload();
+  // Written and reloaded in one go: a score arriving in between would save the filter on screen over it.
+  await Promise.all([page.waitForEvent('load'), page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; f.filter.mode = 'walk'; delete f.modes; localStorage.setItem(k, JSON.stringify(f)); location.reload(); })]);
   await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Walks and cruises, Day, All animals/);
   // From then on the choice is kept.
   await page.evaluate(() => window.__hfMap.setFilter({ mode: 'walk' }));

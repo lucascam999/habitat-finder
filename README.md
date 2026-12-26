@@ -10,7 +10,7 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 |---|---|
 | `index.html`, `src/` | App logic and UI. Plain ES modules, no build step. |
 | `records/` | One small file per spot for its details, route, checks and local records, and one per subarea and access record. Add and change spots here. |
-| `data/` | Species, habitat and the rest. Data only, no logic. `spots.json`, `routes.json`, `access.json`, `subareas.json`, `feasibility.json`, `spot-habitat.json` and `local-records.json` are joined from `records/` and are not in git. |
+| `data/` | Species, habitat and the rest. Data only, no logic. `spots.json`, `routes.json`, `access.json`, `subareas.json`, `feasibility.json`, `spot-habitat.json` and `local-records.json` are joined from `records/` and are not in git. The app starts with `routes-light.json`, also made there: every route without its line, climb and stop notes, which come from `records/routes/<id>.json` when a spot is opened (`src/route-lines.js`). |
 | `schemas/` | JSON schemas every data record is checked against when the app loads. |
 | `tests/unit/` | Node tests: validator, schemas, cross-file rules, house style. |
 | `tests/e2e/` | Headless Chromium tests of the real app. Fail on any console error. |
