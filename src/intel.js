@@ -38,7 +38,7 @@ const METHOD = {
   'spotlight-walk': 'Spotlight walk', listen: 'Listen', 'dusk-scan': 'Dusk scan', 'road-cruise': 'Road cruise',
   'creek-search': 'Creek search', 'rock-wall': 'Rock wall scan', 'not-a-field-target': 'Not a field target'
 };
-const ZONE = { 'wet-forest-gully': 'Wet forest / gully', 'woodland-ridge': 'Woodland / ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland / creek' };
+const ZONE = { 'wet-forest-gully': 'Wet forest / gully', 'woodland-ridge': 'Woodland / ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland / creek', 'grassy-woodland': 'Grassy woodland / grassland' };
 // Plain names for the families in the list (sort by family).
 const FAMILY_NAME = {
   Scincidae: 'Skinks', Elapidae: 'Elapid snakes', Pelodryadidae: 'Tree frogs', Myobatrachidae: 'Ground frogs',

@@ -59,7 +59,7 @@ NEAR, WIDE = 100, 300
 CLEAN_PCT = 5  # effective imperviousness of a lightly built catchment, Tippler et al. 2012
 FARM_PCT = 10  # cleared land; Tunks and Colah Creeks (11 and 17%) measured off the clean range
 FIRE_YEARS = 10
-HABITATS = ('wet-forest-gully', 'woodland-ridge', 'heath-rock', 'wetland-creek')
+HABITATS = ('wet-forest-gully', 'woodland-ridge', 'heath-rock', 'wetland-creek', 'grassy-woodland')
 
 spec = importlib.util.spec_from_file_location('streams', ROOT / 'scripts' / 'streams' / 'build.py')
 streams = importlib.util.module_from_spec(spec)

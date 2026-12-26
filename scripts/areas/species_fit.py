@@ -26,7 +26,7 @@ ENV = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
 SPATIAL = 'https://portal.spatial.nsw.gov.au/server/rest/services'
 ROCKS = 'https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_%s/MapServer/%d'
 KM_LAT = 110.574
-NAMES = {'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek'}
+NAMES = {'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', 'grassy-woodland': 'grassy woodland and grassland'}
 
 
 def km(a, b):

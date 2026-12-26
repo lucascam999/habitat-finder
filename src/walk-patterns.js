@@ -11,7 +11,7 @@ import { GROUP_NAME, hourText, localTime, minutesInto } from './walk-core.js';
 export const ENOUGH_WALKS = 5;
 export const ENOUGH_FINDS = 8;
 
-const ZONES = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', none: 'unmapped or cleared ground' };
+const ZONES = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', 'grassy-woodland': 'grassy woodland and grassland', none: 'unmapped or cleared ground' };
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const nums = (xs) => xs.filter((x) => typeof x === 'number' && Number.isFinite(x));
 const plural = (n, w, many = `${w}s`) => `${n} ${n === 1 ? w : many}`;
