@@ -7,7 +7,7 @@
 import { validate } from './validate.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'notable-animals', 'spot-habitat', 'feasibility', 'water-tests', 'species-photos', 'lookalikes', 'species-ranges', 'regional-profiles', 'explore-regions'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'notable-animals', 'spot-habitat', 'feasibility', 'water-tests', 'species-photos', 'lookalikes', 'species-ranges', 'regional-profiles', 'explore-regions', 'field-tips'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {
@@ -175,7 +175,14 @@ export function checkCrossRules(data) {
     return !message;
   });
 
-  return { data: { ...data, spots, routes, 'species-photos': speciesPhotos, lookalikes }, issues };
+  // Species tips belong to a species we have.
+  const fieldTips = (data['field-tips'] || []).filter((r) => {
+    if (r.kind !== 'species' || species.has(r.id)) return true;
+    issues.push({ dataset: 'field-tips', id: r.id, path: '$', message: `species "${r.id}" not found` });
+    return false;
+  });
+
+  return { data: { ...data, spots, routes, 'species-photos': speciesPhotos, lookalikes, 'field-tips': fieldTips }, issues };
 }
 
 /**

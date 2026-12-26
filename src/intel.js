@@ -8,6 +8,7 @@
 
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
+import { speciesTips, tipsCard } from './field-tips.js';
 import { speciesNear } from './species-range.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -592,7 +593,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      peakCard(), search, groups, fold,
+      tipsCard(data['field-tips'], state), peakCard(), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
@@ -726,6 +727,7 @@ export function renderIntel(root, data, ctx = {}) {
     const look = (p.identification?.lookAlikes || []).length
       ? el('ul', { class: 'in-look' }, ...p.identification.lookAlikes.map((l) => el('li', {}, el('b', {}, l.name), ` ${l.howToTell}`)))
       : null;
+    const tips = speciesTips(id, data['field-tips']);
     const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
@@ -748,8 +750,9 @@ export function renderIntel(root, data, ctx = {}) {
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
       facts.childElementCount ? facts : null,
+      section('How to find it', methods, tips?.tips || para(p.how?.text)),
+      section('Good to know', tips?.facts),
       months,
-      section('How to find it', methods, para(p.how?.text)),
       section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
       modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
       section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
