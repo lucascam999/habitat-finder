@@ -416,36 +416,6 @@
       ]
     },
     {
-      "id": "georges-river-np",
-      "name": "Georges River National Park",
-      "landManager": "NSW National Parks and Wildlife Service",
-      "npwsPark": "Georges River National Park",
-      "closure": "whole-park",
-      "hours": {
-        "daylightSaving": {
-          "open": "06:00",
-          "close": "19:30"
-        },
-        "standard": {
-          "open": "06:00",
-          "close": "18:30"
-        }
-      },
-      "nightWalkInLegal": false,
-      "roadCruiseLegal": true,
-      "parking": {
-        "rule": "No evening parking inside the park."
-      },
-      "notes": "NPWS: open 6am to 7:30pm in daylight saving, 6am to 6:30pm otherwise. Public through-roads only for night cruising.",
-      "sources": [
-        {
-          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
-          "title": "NPWS: Georges River NP visitor info (6am to 7:30pm daylight saving, 6:30pm otherwise)",
-          "checked": "2026-12-22"
-        }
-      ]
-    },
-    {
       "id": "manly-dam",
       "name": "Manly Dam (Manly Warringah War Memorial State Park)",
       "landManager": "Northern Beaches Council",
@@ -1228,6 +1198,59 @@
         {
           "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bargo-state-conservation-area/visitor-info",
           "title": "NPWS: Bargo State Conservation Area visitor info (always open)",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "georges-river-np",
+      "name": "Georges River National Park",
+      "landManager": "NSW National Parks and Wildlife Service",
+      "npwsPark": "Georges River National Park",
+      "closure": "whole-park",
+      "hours": {
+        "daylightSaving": {
+          "open": "06:00",
+          "close": "19:30"
+        },
+        "standard": {
+          "open": "06:00",
+          "close": "18:30"
+        }
+      },
+      "nightWalkInLegal": false,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park on the street outside the park. The car parks inside are behind gates that close."
+      },
+      "notes": "NPWS lists the park as open 6am to 7:30pm in daylight saving and 6am to 6:30pm at other times.",
+      "sources": [
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/georges-river-national-park/visitor-info",
+          "title": "NPWS: Georges River National Park visitor info",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "engadine-woronora-bushland",
+      "name": "Woronora River bushland, Engadine",
+      "landManager": "Public bushland zoned C2 in Sutherland Shire",
+      "closure": "none",
+      "hours": {
+        "daylightSaving": null,
+        "standard": null
+      },
+      "nightWalkInLegal": true,
+      "roadCruiseLegal": false,
+      "parking": {
+        "rule": "Park along the side of Woronora Road, never in front of the gate, where no parking signs apply."
+      },
+      "notes": "The published walk says this is not national park, and that walkers go around the side of the vehicle gate. No closing hours were found: that is absence of a stated closure, not a written permission, so check signs on the night.",
+      "sources": [
+        {
+          "url": "https://walkmyworld.com/posts/engadine-lagoon",
+          "title": "Walk My World: Engadine Lagoon walk, start, parking and gate",
           "checked": "2026-12-26"
         }
       ]
