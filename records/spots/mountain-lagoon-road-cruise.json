@@ -1,0 +1,215 @@
+{
+  "id": "mountain-lagoon-road-cruise",
+  "name": "Mountain Lagoon Road night cruise",
+  "subareaId": "bilpin-mountain-lagoon",
+  "location": {
+    "lat": -33.476,
+    "lng": 150.56,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mountain Lagoon car park, Mountain Lagoon Road",
+    "lat": -33.4733,
+    "lng": 150.57238,
+    "note": "Small public car park beside the road."
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "wollemi-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Mountain Lagoon Road",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/south-east-wollemi-national-park-horse-riding-management-plan-230017.pdf",
+      "title": "NPWS: South-east Wollemi horse riding plan, Mountain Lagoon Road is the access to public trails",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.476&lng=150.56&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 4,
+    "last90Days": 1,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Dry ridge forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Tall forest in sheltered bends",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 7.9,
+    "ascentM": 0,
+    "surface": "Narrow public road"
+  },
+  "howTo": [
+    "Drive at a crawl after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Stay on the road past the few farms along it, and dip your lights for them.",
+    "Pull right off before you get out, then search the park side of the verge on foot with a headlamp.",
+    "Warm nights after rain are best, when frogs cross between the gullies."
+  ],
+  "hazards": [
+    "Narrow, winding road with blind bends",
+    "Local traffic, wallabies and wombats at night",
+    "No phone signal in parts"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/south-east-wollemi-national-park-horse-riding-management-plan-230017.pdf",
+        "title": "NPWS: South-east Wollemi horse riding plan, Mountain Lagoon Road is the access to public trails",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://hikingtheworld.blog/2023/02/10/tootie-creek-loop-wollemi",
+        "title": "Hiking the World: Tootie Creek loop, reached by car along Mountain Lagoon Road from Bilpin",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.476&lng=150.56&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road to homes at Mountain Lagoon and the access NPWS names for its trails there. OpenStreetMap maps no gate on it.",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/south-east-wollemi-national-park-horse-riding-management-plan-230017.pdf",
+      "title": "NPWS: South-east Wollemi horse riding plan, Mountain Lagoon Road is the access to public trails",
+      "checked": "2026-12-26"
+    }
+  }
+}
