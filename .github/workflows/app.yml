@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   android:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -86,8 +87,12 @@ jobs:
           retention-days: 14
 
   iphone:
-    # The newest Macs were all taken: a job waited 15 minutes, then was dropped.
-    runs-on: macos-15
+    # GitHub drops a job no Mac has taken after 15 minutes, so ask for three kinds.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -111,6 +116,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: iphone-pictures
+          name: iphone-pictures-${{ matrix.mac }}
           path: shots
           retention-days: 14
