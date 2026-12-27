@@ -537,6 +537,15 @@ export function mountMap(el, options = {}) {
     setFilter({ radiusKm: handleKm() });
   });
 
+  // The view to start from: the search radius, plus any saved spots past it.
+  function wholeView() {
+    const b = L.latLngBounds(radiusBounds(filter));
+    if (filter.savedOnly) for (const s of candidates(spots, filter)) b.extend([s.location.lat, s.location.lng]);
+    return b;
+  }
+  // Saved spots sit right on the edge, so they need more room under the buttons than the ring does.
+  const showWhole = () => map.fitBounds(wholeView(), filter.savedOnly ? { ...FIT, paddingTopLeft: [24, 145], paddingBottomRight: [24, 250] } : FIT);
+
   // Rank with tonight's scores once every candidate is scored; until then
   // (or with no scorer) rank on habitat, and say which in data-ranking.
   let ranking = 'habitat';
@@ -678,11 +687,12 @@ export function mountMap(el, options = {}) {
     drawSpots();
     updateHeat();
     if ((patch.origin && patch.origin !== before) || (fit && !siteOn)) {
-      map.fitBounds(radiusBounds(filter), FIT);
+      showWhole();
     }
   }
   placeRing();
   drawSpots();
+  if (filter.savedOnly && !Number.isFinite(v?.zoom)) showWhole();
 
   // Spot detail: the site with its route options, parking and numbered stops.
   // While a site is open the other pins and the radius ring step aside.
@@ -814,7 +824,7 @@ export function mountMap(el, options = {}) {
     framed = null;
     delete el.dataset.site;
     delete el.dataset.siteRoute;
-    map.fitBounds(radiusBounds(filter), FIT);
+    showWhole();
   }
 
   /** Fade the habitat colours to this opacity, or null for normal. */

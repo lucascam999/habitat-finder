@@ -400,8 +400,11 @@ body[data-view="spot"] .topbar { display: none; }
 .filter-body .label { margin-top: 8px; }
 .filter-body .tog { background: var(--panel-2); }
 .filter-body .tog button { min-height: 38px; padding: 6px 16px; }
-.only-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+.only-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; }
 .only-chips .chip { min-height: 40px; padding: 6px 4px; text-align: center; }
+#saved-only .mk-saved { margin-right: 5px; }
+#saved-only[aria-pressed="true"] .mk-saved { color: inherit; }
+.filter-panel[data-saved] :is([data-for="top"], [data-toggle="top"]) { display: none; }
 .filter-body > [data-unseen-note]:empty { display: none; }
 .filter-panel .done {
   font: inherit; font-weight: 650; font-size: 0.95rem; width: 100%; min-height: 46px; border: 0; border-radius: 14px;

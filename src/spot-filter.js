@@ -19,6 +19,7 @@ export const DEFAULT_FILTER = Object.freeze({
   top: 10, // 10 | 20
   group: 'all', // all | frogs | lizards | snakes (animals.js)
   speciesId: null, // rank by one target species
+  savedOnly: false, // every saved (starred) spot, however far or low it ranks
   newOnly: false, // hide spots he has already walked
   unseen: false, // score only species not yet seen (life list)
   targetsOnly: false, // score only starred target species
@@ -36,6 +37,12 @@ export function useWalked(ids = []) {
 }
 export function isWalked(spot) {
   return walked.has(spot.id);
+}
+
+// Spot ids he has starred (saved.js).
+let saved = new Set();
+export function useSaved(ids = []) {
+  saved = new Set(ids);
 }
 
 /** Give the filter the species list, so Lizards or Snakes works by day too. */
@@ -92,27 +99,29 @@ export function habitatScore(spot, time, speciesId = null, group = 'all') {
   return sum;
 }
 
-/** Spots that pass the toggles and lie inside the radius, unranked. */
+/** Spots that pass the toggles and lie inside the radius (saved spots: at any distance), unranked. */
 export function candidates(spots, filter = DEFAULT_FILTER) {
   const f = { ...DEFAULT_FILTER, ...filter };
   // A gated road locked around dark is a day cruise only.
   return spots.filter((s) => matchesMode(s, f.mode) && !(s.openHoursOnly && f.time === 'night') && (whenOf(f) !== 'late' || staysOpen(s)) && (f.speciesId || matchesTime(s, f.time, f.group)) &&
-    matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && !(f.newOnly && walked.has(s.id)) && kmBetween(f.origin, s.location) <= f.radiusKm);
+    matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && !(f.newOnly && walked.has(s.id)) &&
+    (f.savedOnly ? saved.has(s.id) : kmBetween(f.origin, s.location) <= f.radiusKm));
 }
 
 /**
  * Filter and rank. `scoreOf(spot, filter)` replaces the habitat ranking with
  * the scoring engine's value. A spot worth 0 tonight still shows, below the
  * others, when `backupOf(spot)` gives it a value to be ordered on (Lucas,
- * 24 Dec: always show the best spots, even on a terrible night).
+ * 24 Dec: always show the best spots, even on a terrible night). With Saved on,
+ * every saved spot shows, not just the top few (Lucas, 27 Dec 2026).
  * Returns [{ spot, rank, km, score }], best first.
  */
 export function pickSpots(spots, filter = DEFAULT_FILTER, scoreOf = (s, f) => habitatScore(s, f.time, f.speciesId, f.group), backupOf = () => 0) {
   const f = { ...DEFAULT_FILTER, ...filter };
   return candidates(spots, f)
     .map((s) => ({ spot: s, km: kmBetween(f.origin, s.location), score: scoreOf(s, f), backup: backupOf(s, f) }))
-    .filter((x) => x.score > 0 || x.backup > 0)
+    .filter((x) => f.savedOnly || x.score > 0 || x.backup > 0)
     .sort((a, b) => b.score - a.score || b.backup - a.backup || a.km - b.km)
-    .slice(0, f.top)
+    .slice(0, f.savedOnly ? Infinity : f.top)
     .map((x, i) => ({ ...x, rank: i + 1, km: Math.round(x.km * 10) / 10 }));
 }
