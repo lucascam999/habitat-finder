@@ -150,14 +150,30 @@ export function parseQldList(html) {
   return [...out.values()];
 }
 
+/**
+ * A notice without its lists of what is still open. Those start at a heading
+ * ("OPEN Areas:") and run over any smaller headings and lists under it, until
+ * a heading about closures or an ordinary sentence.
+ */
+export function withoutOpen(html) {
+  let open = false;
+  return html.replace(/<(p|h[2-6]|ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi, (all, tag, inner) => {
+    if (/^[uo]l$/i.test(tag)) return open ? ' ' : all;
+    const words = plain(inner);
+    const heading = !/^p$/i.test(tag) || words.endsWith(':') || !plain(inner.replace(/<(strong|b)\b[^>]*>[\s\S]*?<\/\1>/gi, ' '));
+    if (!heading || /clos/i.test(words)) open = false;
+    else if (/\bopen\b/i.test(words)) open = true;
+    return open ? ' ' : all;
+  });
+}
+
 /** One alert's own page: whether the whole park is shut, and its words without the list of what is still open. */
 export function parseQldAlert(html) {
   const status = plain((html.match(/<p class="status[^"]*">([\s\S]*?)<\/p>/) || [])[1] || '');
   const from = html.indexOf('<p class="introduction">');
   const to = html.indexOf('<div id="parks-map"', from);
   if (from < 0 || to < 0) return null;
-  const body = html.slice(from, to)
-    .replace(/<p>((?:(?!<\/p>)[\s\S])*)<\/p>\s*<ul>[\s\S]*?<\/ul>/gi, (all, head) => (/\bopen\b/i.test(head) && !/clos/i.test(head) ? '' : all));
+  const body = withoutOpen(html.slice(from, to));
   return { whole: /entire park is closed/i.test(status), closes: /clos/i.test(status), text: plain(body).slice(0, TEXT_MAX) };
 }
 

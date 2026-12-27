@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actAlerts, metresToLine, parseQldAlert, parseQldList, parseQldRoads, qldDates, qldReportDate, readState, spotsOnRoad, vicAlerts, vicKind, vicParks } from '../../scripts/state-alerts.mjs';
+import { actAlerts, metresToLine, parseQldAlert, parseQldList, parseQldRoads, qldDates, qldReportDate, readState, spotsOnRoad, vicAlerts, vicKind, vicParks, withoutOpen } from '../../scripts/state-alerts.mjs';
 import { withLast } from '../../scripts/park-alerts.mjs';
 import { spotClosure, trackingOf } from '../../src/closures.js';
 import { STATES } from '../../src/states.js';
@@ -60,6 +60,12 @@ test('Queensland: an alert page loses its list of what is still open', () => {
   assert.doesNotMatch(part.text, /Glider/);
   assert.equal(parseQldAlert(page('Entire park is closed to the public')).whole, true);
   assert.equal(parseQldAlert('<html>something else</html>'), null);
+});
+
+test('Queensland: open areas split under smaller headings are left out too', () => {
+  const text = withoutOpen('<p><strong>CLOSED Areas:</strong></p><p><em><strong>North section</strong></em></p><ul><li>Possum circuit</li></ul><p><strong>OPEN Areas:</strong></p><ul><li>Border walk</li></ul><p><em><strong>North section</strong></em></p><ul><li>Glider circuit</li></ul><p>Permits are suspended.</p><ul><li>Quoll track</li></ul>');
+  for (const kept of ['Possum', 'Permits', 'Quoll']) assert.match(text, new RegExp(kept));
+  for (const gone of ['Border', 'Glider', 'OPEN']) assert.doesNotMatch(text, new RegExp(gone));
 });
 
 test('Queensland roads: only roads shut to everyone, matched by full road name', () => {
