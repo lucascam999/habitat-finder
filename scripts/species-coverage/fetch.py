@@ -25,6 +25,7 @@ BOXES = [
     (-290, -278, 1522, 1536),  # Border Ranges, for Explore
     (-376, -358, 1490, 1506),  # South coast to Eden
     (-316, -290, 1516, 1536),  # North coast, Port Macquarie to the Clarence
+    (-318, -298, 1484, 1506),  # Warrumbungles, Pilliga and Kaputar
 ]
 MIN_RECORDS = 2
 

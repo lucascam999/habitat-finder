@@ -106,7 +106,7 @@ async function fetchClimate(point) {
   return { ...climateOf(d.hourly), elevationM: Math.round(d.elevation), point, years: CLIMATE_YEARS.map((x) => x.slice(0, 4)).join(' to ') };
 }
 
-const isParentHere = (s, region) => s.inatRollupLat && taxonMap([s], region.centre.lat).has(s.inatRollupId);
+const isParentHere = (s, region) => s.inatRollupLat && taxonMap([s], region.centre.lat, region.centre.lng).has(s.inatRollupId);
 
 async function main() {
   const file = JSON.parse(readFileSync(new URL('data/regional-profiles.json', ROOT)));
