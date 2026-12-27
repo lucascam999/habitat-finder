@@ -1,0 +1,217 @@
+{
+  "id": "hobart-beach-lake-track",
+  "name": "Hobart Beach lake track",
+  "subareaId": "bournda-coast",
+  "location": {
+    "lat": -36.79,
+    "lng": 149.93,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bournda Environmental Education Centre car park",
+    "lat": -36.79264,
+    "lng": 149.92948,
+    "note": "Marked car park at the end of the road. Park entry fee: $8 per vehicle per day.",
+    "nightGate": {
+      "status": "none",
+      "why": "A gate is mapped on the way in, marked open to the public, and National Parks lists the park as always open."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 1,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-27"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "bournda-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Track beside Wallagoot Lake",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bournda-national-park/visitor-info",
+      "title": "NPWS: Bournda National Park visitor info (always open)",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bournda-national-park/visitor-info",
+      "title": "NPWS: Bournda National Park visitor info (always open)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.79&lng=149.93&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 2,
+    "allTime": 101,
+    "last90Days": 5,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Ponds and swamp edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coastal heath and scrub",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coastal woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.6,
+    "ascentM": 0,
+    "surface": "Dirt walking track"
+  },
+  "howTo": [
+    "Start about an hour before sunset so you see the track in daylight.",
+    "The ponds in the first kilometre are the best place to listen for frogs.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "Turn around where the map line ends."
+  ],
+  "hazards": [
+    "Passes a campground: keep noise and torches down",
+    "Muddy and slippery after rain",
+    "Ticks and mosquitoes"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bournda-national-park/visitor-info",
+        "title": "NPWS: Bournda National Park visitor info (always open)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0",
+        "title": "WaterNSW special areas layer: route is outside every no-entry catchment",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.79&lng=149.93&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Wallagoot"
+}

@@ -52961,6 +52961,107 @@
         ],
         "unknown": "No study of NSW populations found. Fire: no study found (searched OpenAlex, Duet leads)."
       }
+    },
+    {
+      "id": "eastern-smooth-froglet",
+      "summary": "Small ground frog of damp forest and grassland that calls in late summer and autumn. In NSW it lives only in the far south-east.",
+      "when": {
+        "text": "Breeds from summer to autumn (FrogID). In Victoria it is met most in late summer and autumn, and calls most from January to May (North Central CMA).",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Eggs wait on land and hatch once the ground floods (North Central CMA). Group evidence: calling follows season most, then warmth over the past 10 days, then recent rain; avoid cold, windy, dry nights and heavy rain (evidence: thompson-2022-frogid, lemckert-penman-mahony-2013, nsw-frog-survey-guide-2020).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest, wet and dry forest, grassland and alpine areas (FrogID), in damp low ground that later floods, near ponds and swamps.",
+        "microhabitat": "Moist leaf litter and the base of grass tussocks, near water.",
+        "zones": [
+          "wetland-creek",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen beside damp dips, ditches and swamp edges in late summer and autumn. Males call from the ground under litter and tussocks, so you will hear far more than you see."
+      },
+      "call": "One long harsh note, then a fast run of short notes: \"wa-a-a-a-a-ark pip-pip-pip-pip\" (Frogs of Australia).",
+      "identification": {
+        "features": "Brown-grey or red-brown above, often with a dark bar between the eyes and dark patches along the upper lip. Some have a pink or orange-brown patch in the groin. Males have a yellow throat. No webbing or toe pads (FrogID).",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Common Eastern Froglet",
+            "howToTell": "Go by the call: a long harsh note and then fast pips, not a steady crick."
+          }
+        ]
+      },
+      "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
+      "conservation": "Not listed.",
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays 90 to 160 eggs in sticky clumps in damp leaf litter or grass tussocks, on ground that will flood later. In dry spells hatching can wait up to four months.",
+            "source": {
+              "url": "https://www.nccma.vic.gov.au/sites/default/files/publications/nccma-10436-victorian_smooth_froglet_fact_sheet.pdf",
+              "title": "North Central CMA: Victorian Smooth Froglet fact sheet",
+              "checked": "2026-12-27"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "breeding",
+            "text": "Tadpoles stay near the bottom of still water and take five to six months to become frogs.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/geocrinia-victoriana/",
+              "title": "FrogID: Eastern Smooth Froglet",
+              "checked": "2026-12-27"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/geocrinia-victoriana/",
+          "title": "FrogID: Eastern Smooth Froglet",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.nccma.vic.gov.au/sites/default/files/publications/nccma-10436-victorian_smooth_froglet_fact_sheet.pdf",
+          "title": "North Central CMA: Victorian Smooth Froglet fact sheet",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://frogs.org.au/frogs/species/Geocrinia/victoriana/",
+          "title": "Frogs of Australia: Geocrinia victoriana",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://australian.museum/learn/animals/frogs/frogs-class-amphibia/",
+          "title": "Australian Museum: Frogs, Class Amphibia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25246",
+          "title": "iNaturalist taxon: Geocrinia victoriana",
+          "checked": "2026-12-27"
+        }
+      ],
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "North Central CMA fact sheet: eggs are laid in damp leaf litter and tussocks near water and hatch once the area floods."
+      }
     }
   ]
 }
