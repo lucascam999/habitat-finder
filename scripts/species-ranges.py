@@ -46,6 +46,7 @@ BOXES = [
     (-37.8, -36.2001, 141.4, 142.7999),  # Victoria: the Grampians, Mount Arapiles and Little Desert (28 Dec)
     (-38.1, -37.2001, 147.1, 148.2999), (-38.1, -37.2001, 148.3, 149.1999),
     (-38.1, -37.2001, 149.2, 150.0999),  # East Gippsland: Mitchell River to Mallacoota (28 Dec)
+    (-38.0, -37.2001, 144.0, 146.1999),  # Ranges around Melbourne: Brisbane Ranges to Bunyip and Cathedral Range (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2

@@ -46,6 +46,8 @@ BOXES = [
     (-380, -374, 1470, 1476),  # Victoria: Mitchell River
     (-378, -366, 1418, 1428),  # Victoria: the Grampians and Mount Arapiles
     (-368, -362, 1414, 1424),  # Victoria: Little Desert
+    (-380, -372, 1440, 1448),  # Victoria: Brisbane Ranges, Werribee Gorge, Lerderderg
+    (-382, -372, 1450, 1462),  # Victoria: Dandenongs, Warrandyte, Kinglake, Bunyip, Cathedral Range
 ]
 MIN_RECORDS = 2
 

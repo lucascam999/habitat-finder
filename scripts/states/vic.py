@@ -68,6 +68,15 @@ CREDITS = [
 ]
 
 
+def sound(g):
+    """A shape made valid. The exact repair can fail on a shape that crosses itself:
+    the slower one, which keeps only areas, is used then (tile 3700_2512, Warrandyte)."""
+    try:
+        return shapely.make_valid(g)
+    except shapely.GEOSException:
+        return shapely.make_valid(g, method='structure', keep_collapsed=False)
+
+
 def ask(url, q, form=False):
     body = urllib.parse.urlencode(q)
     for attempt in range(5):
@@ -223,8 +232,12 @@ def land(box, kinds, offset_deg=None):
     return made(shapes(PUBLIC_LAND, box, '1=1', 'name,labelshort,mmgt_ongrd,mng_group', 'objectid', offset_deg), lambda p: p if keep(p) else None)
 
 
+# Parks renamed since the land map was drawn, by the name Parks Victoria uses now.
+RENAMED = {'LERDERDERG STATE PARK': 'WOMBAT-LERDERDERG NATIONAL PARK'}
+
+
 def estate(box):
-    return made(land(box, PARKS), lambda p: {'NAME': p['name'], 'NAME_SHORT': p['name'], 'TYPE': p['mmgt_ongrd']})
+    return made(land(box, PARKS), lambda p: {'NAME': RENAMED.get(p['name'], p['name']), 'NAME_SHORT': RENAMED.get(p['name'], p['name']), 'TYPE': p['mmgt_ongrd']})
 
 
 def lots(box):
@@ -349,7 +362,7 @@ BUILT = ('R2', 'R5', 'RU5', 'E4')
 
 def ground(box):
     """Public land, private land and vegetation for the habitat map."""
-    geom = lambda f: shapely.make_valid(shape(f['geometry']))
+    geom = lambda f: sound(shape(f['geometry']))
     zone = {f: z['id'] for z in json.loads(ZONE_FILE.read_text())['zones'] for f in z['formations']}
     shut = no_entry(box)
     public = [geom(f) for f in land(box, PARKS + BUSH + ('STATE FOREST',))]
