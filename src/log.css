@@ -328,3 +328,24 @@ details.wf-row > summary::-webkit-details-marker { display: none; }
 .wm-day > summary { cursor: pointer; min-height: 40px; }
 .wm-day { margin-top: 12px; }
 .wm-day > summary .meta { display: block; margin-top: 3px; }
+
+/* After-walk checklist (src/after-walk.js): tick boxes in tiles, Lucas's pick. */
+.rv-card.aw { scroll-margin-top: 90px; }
+.aw-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.aw-head .label { margin: 0; }
+.aw-head .chip { min-height: 40px; min-width: 72px; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--accent); }
+.rv-card.aw p.meta { margin-top: 2px; }
+.rv-card.aw.open { background: none; border: 0; padding: 4px 0 0; }
+.aw.open > .label, .aw.open > .meta { padding-left: 4px; }
+.aw-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.aw-tile { min-width: 0; padding: 12px 12px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.aw-tile b { display: block; margin-bottom: 4px; font-size: 0.88rem; font-weight: 600; line-height: 1.25; }
+.aw-tick { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
+.aw-tick::before { content: ""; box-sizing: border-box; flex: none; width: 22px; height: 22px; border: 2px solid var(--muted); border-radius: 6px; font-size: 0.85rem; font-weight: 800; line-height: 18px; text-align: center; }
+.aw-tick[aria-pressed="true"] { font-weight: 700; }
+.aw-tick[aria-pressed="true"]::before { content: "\2713"; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+#tab-log .aw-done { align-self: end; min-height: 48px; margin: 0; }
+.aw-tile:nth-child(even) + .aw-done { grid-column: 1 / -1; }
+.aw-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 8px 0 0; font-size: 0.88rem; }
+.aw-sum dt { color: var(--muted); font-size: 0.76rem; }
+.aw-sum dd { margin: 0; font-weight: 600; }

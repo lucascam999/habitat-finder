@@ -8,6 +8,7 @@ import { LAND, heightText, pinError } from './terrain.js';
 import { distText } from './walk-place.js';
 import { heardAs } from './log-core.js';
 import { obsRow } from './inat-assign.js';
+import { conditionsCard } from './after-walk.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -88,7 +89,8 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
  *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
  *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsIds, 'remove'), onAdd(obsIds), onGpx() or null,
- *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags) }
+ *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags),
+ *   day: true for a walk all in daylight, asking { open, onOpen(bool), onChange(conditions) -> false when not saved } }
  */
 export function reviewNodes(o) {
   const { log, spot, route, name, speciesById } = o;
@@ -105,6 +107,7 @@ export function reviewNodes(o) {
 
   // Someone else's walk that he joined is read only.
   const mine = !o.joined;
+  if (mine) out.push(conditionsCard({ conditions: log.conditions, method: log.method, day: o.day, ...o.asking }));
   // Fill the gaps first: times and a route make everything below better.
   if (mine && (!log.startedAt || !log.endedAt)) {
     const start = el('input', { type: 'time', class: 'lg-input', 'aria-label': 'Start time' });
