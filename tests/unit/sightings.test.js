@@ -119,3 +119,18 @@ test('new sightings: one request covers every spot, and staleness is reported', 
   assert.equal(troubles({ checkedAt: '2026-12-26T10:00:00Z', daily: '2026-12-25', now }).length, 2);
   assert.match(troubles({ checkedAt: null, daily: '2026-12-27', now })[0], /never worked/);
 });
+
+test('an animal only wild further north is left out south of its line', async () => {
+  const { isStray, parseLocal } = await import('../../src/scoring/local.js');
+  const turtle = { id: 'made-up-turtle', inatTaxonId: 900, nativeNorthOf: -29.5, activity: 'diurnal' };
+  assert.equal(isStray(turtle, -33.8), true);
+  assert.equal(isStray(turtle, -27.4), false);
+  assert.equal(isStray({ id: 'local' }, -33.8), false);
+  const resp = { results: [{ taxon: { id: 900 }, count: 4 }] };
+  assert.deepEqual(parseLocal({ allTime: resp }, [turtle], -33.8, 151).local, {});
+  assert.equal(parseLocal({ allTime: resp }, [turtle], -27.4, 152.8).local['made-up-turtle'].allTime, 4);
+  const seen = { records: [{ taxonId: 900, speciesId: 'made-up-turtle', name: 'x', observed: '2026-12-20', grade: 'research', obscured: false, url: 'https://www.inaturalist.org/observations/1' }] };
+  const by = new Map([[turtle.id, turtle]]);
+  assert.equal(feedBySpecies(seen, by, '2026-12-21', -33.8).day.length, 0);
+  assert.equal(feedBySpecies(seen, by, '2026-12-21', -27.4).day.length, 1);
+});

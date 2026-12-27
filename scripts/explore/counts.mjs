@@ -9,7 +9,7 @@
 // against the region's own best month. An estimate: it follows people as well as animals.
 // Every run works the months out again for all regions, since quiet ones lean on their state.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { taxonMap } from '../../src/scoring/local.js';
+import { isStray, taxonMap } from '../../src/scoring/local.js';
 
 const FILE = new URL('../../data/explore-regions.json', import.meta.url);
 const API = 'https://api.inaturalist.org/v1/';
@@ -60,7 +60,7 @@ async function count(region) {
   const all = await month({});
   const counts = { total: species.length, frogs: inGroup(TAXON.frogs), snakes: inGroup(TAXON.snakes), turtles: inGroup(TAXON.turtles) };
   counts.lizards = counts.total - counts.frogs - counts.snakes - counts.turtles;
-  const ours = taxonMap(SPECIES, lat, lng);
+  const ours = taxonMap(SPECIES.filter((s) => !isStray(s, lat)), lat, lng);
   const speciesFound = found.results.filter((r) => !SEA.test(r.taxon.name)).map((r) => ours.get(r.taxon.id)).filter(Boolean);
   return { counts, speciesFound, monthly: { found: herps, all } };
 }

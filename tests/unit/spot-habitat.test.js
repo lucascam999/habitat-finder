@@ -185,6 +185,13 @@ test('habitat share: each species is searched only on the part of the walk in it
   assert.equal(at('nowhere')('heath-gecko'), 1);
 });
 
+test('a frog that nests on land is not scored on water', async () => {
+  const { waterNeed } = await import('../../src/spot-habitat.js');
+  const need = waterNeed([{ id: 'land-frog', needs: { water: 'none', why: 'made up' } }], () => 'frogs');
+  assert.equal(need('land-frog'), null);
+  assert.equal(need('pond-frog'), 'near');
+});
+
 test('trail water: water beside the trail, small streams over rivers, gullies after rain (26 Dec)', async () => {
   const { waterShare, waterNeed, WATER_FLOOR, GULLY } = await import('../../src/spot-habitat.js');
   // Made-up spots and species.

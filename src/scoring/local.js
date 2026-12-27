@@ -35,7 +35,10 @@ export function since90(date) {
  * line is a judgement call from where iNaturalist has each subspecies (27 Dec 2026).
  */
 // East Gippsland is on the coast side, though it lies west of 149.5: its pythons are Diamond Pythons.
-export const isInland = (lat, lng) => lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : 151.6);
+// North of 23 S the coast bends west: everything covered there so far is on the coast side.
+export const isInland = (lat, lng) => lat < -23 && lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : 151.6);
+/** A species that is wild further north: south of its line a record is an escaped pet, a stowaway or a moved animal. */
+export const isStray = (s, lat) => s?.nativeNorthOf !== undefined && lat !== undefined && lat <= s.nativeNorthOf;
 export const taxonMap = (species, lat = -33.7, lng = 153.5) => {
   const here = ({ above = -90, below = 90, inland = false } = {}) => lat > above && lat <= below && inland === isInland(lat, lng);
   return new Map(species.filter((s) => s.inatTaxonId).flatMap((s) => [[s.inatTaxonId, s.id], ...(s.inatRollupId && here(s.inatRollupLat) ? [[s.inatRollupId, s.id]] : [])]));
@@ -43,7 +46,7 @@ export const taxonMap = (species, lat = -33.7, lng = 153.5) => {
 
 function countsBySpecies(resp, species, lat, lng) {
   const out = {};
-  const byTaxon = taxonMap(species, lat, lng);
+  const byTaxon = taxonMap(species.filter((s) => !isStray(s, lat)), lat, lng);
   for (const r of resp?.results ?? []) {
     const ours = new Set([r.taxon.id, ...(r.taxon.ancestor_ids ?? [])].map((id) => byTaxon.get(id)).filter(Boolean));
     for (const id of ours) out[id] = (out[id] ?? 0) + r.count;
@@ -100,7 +103,7 @@ export function nearWalk(lat, lng, spot, route, m = VISIT_M) {
  * @returns {Record<string, number>}
  */
 export function countVisits(observations, species, spot, route) {
-  const byTaxon = taxonMap(species, spot.location?.lat);
+  const byTaxon = taxonMap(species.filter((s) => !isStray(s, spot.location?.lat)), spot.location?.lat, spot.location?.lng);
   const seen = {};
   for (const o of observations) {
     if (o.obscured || !o.location || !o.observed_on || (o.positional_accuracy ?? 0) > VISIT_M) continue;

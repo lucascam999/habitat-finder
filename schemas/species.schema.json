@@ -23,7 +23,7 @@
         "commonName": { "type": "string", "minLength": 1 },
         "scientificName": { "type": "string", "minLength": 1 },
         "group": { "$ref": "#/$defs/group" },
-        "taxon": { "enum": ["frog", "snake", "lizard", "turtle"], "description": "From the iNaturalist taxon ancestry (Anura, Serpentes, other Squamata, Testudines). Lets the map filter snakes or frogs at dusk too." },
+        "taxon": { "enum": ["frog", "snake", "lizard", "turtle", "crocodile"], "description": "From the iNaturalist taxon ancestry (Anura, Serpentes, other Squamata, Testudines, Crocodylia). Lets the map filter snakes or frogs at dusk too." },
         "activity": { "enum": ["nocturnal", "crepuscular", "diurnal"] },
         "family": { "type": "string", "pattern": "^[A-Z][a-z]+idae$", "description": "Family, from iNaturalist taxonomy (the inatTaxonId source)." },
         "threatened": { "type": "boolean", "description": "On the NSW or national threatened list, or on its own state's list when NSW does not have it. Also keeps its places at area level." },
@@ -39,6 +39,7 @@
             "redList": { "$ref": "#/$defs/listing", "description": "IUCN Red List, worldwide. The only one of the three with near threatened, and it gives no legal protection." }
           }
         },
+        "nativeNorthOf": { "type": "number", "minimum": -45, "maximum": -10, "description": "Wild only north of this latitude. Records at spots south of it are escaped or moved animals and are not counted, shown or scored (isStray in src/scoring/local.js)." },
         "escapee": { "type": "boolean", "description": "Escaped, released or translocated pet with no wild population here. Hidden from Intel (Lucas, 19 Dec)." },
         "inatTaxonId": { "type": ["integer", "null"], "minimum": 1 },
         "noOpenPhotos": { "type": "boolean", "description": "No openly licensed photo of this species could be found, so it has none. Intel says so." },

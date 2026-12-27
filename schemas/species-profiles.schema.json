@@ -108,9 +108,10 @@
             "water": {
               "enum": [
                 "near",
-                "wide"
+                "wide",
+                "none"
               ],
-              "description": "How close to fresh water (creek, pond, dam, swamp, freshwater wetland) the source says it lives: near = beside it (scored on the share of the walk within 100 m), wide = within a few hundred metres (share within 300 m). Frogs without it count as near unless they breed in brackish water (src/spot-habitat.js waterNeed)."
+              "description": "How close to fresh water (creek, pond, dam, swamp, freshwater wetland) the source says it lives: near = beside it (scored on the share of the walk within 100 m), wide = within a few hundred metres (share within 300 m), none = a frog that lays its eggs on land and never needs a creek or pond, so it is scored on its habitat instead. Frogs without it count as near unless they breed in brackish water (src/spot-habitat.js waterNeed)."
             },
             "why": {
               "type": "string",
