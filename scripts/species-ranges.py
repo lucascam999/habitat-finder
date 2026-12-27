@@ -53,6 +53,8 @@ BOXES = [
     (-39.0, -38.2001, 143.0, 144.3999),  # Otways: Anglesea to Moonlight Head (28 Dec)
     (-39.2, -38.8001, 146.2, 146.5999),  # Wilsons Promontory (28 Dec)
     (-38.6, -38.2001, 146.4, 146.7999),  # Tarra-Bulga (28 Dec)
+    (-37.2, -36.8001, 146.6, 147.7999),  # Victorian Alps: Bogong High Plains and Hotham (28 Dec)
+    (-38.0, -37.6001, 146.2, 146.5999),  # Baw Baw (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
