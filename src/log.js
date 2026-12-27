@@ -33,7 +33,7 @@ import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
 import { cachedFindObs, getInatUser, isOwner, refreshInatLife, repoWalksFor } from './inat-life.js';
-import { assign, assignCard, toAssign } from './inat-assign.js';
+import { assign, pendingCard, toAssign } from './inat-assign.js';
 import { placedFinds, spotsNearFinds } from './inat-finds.js';
 import { addFromInat, cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkOf, walkSightings } from './inat-walks.js';
 import { backupOn, logsChanged } from './backup.js';
@@ -612,6 +612,7 @@ export function renderLog(root, data, ctx = {}) {
     view = 'review';
     reviewId = id;
     openFinds.clear();
+    lastAssigned = null;
     loadSightings();
     draw({ top: true });
     refreshReview(id);
@@ -666,7 +667,7 @@ export function renderLog(root, data, ctx = {}) {
       if (want.some(lines.has) && root.isConnected && latest.get(root) === mounted && !active() && (view === 'home' || view === 'review')) draw();
     });
   }
-  const NO_SIGHTINGS = { others: [], herps: [], more: [], pending: [], toAdd: [], unnamed: [] };
+  const NO_SIGHTINGS = { others: [], waiting: [], herps: [], more: [], pending: [], toAdd: [], unnamed: [] };
   const sightingsFor = (log) => (linesIn ? walkSightings(log, cachedWalkObs(storage), { walks: allLogs().map(placeOf), walkOf: readWalkOf(storage), list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon }) : NO_SIGHTINGS);
   let asked = false;
   function loadSightings(force = false) {
@@ -675,7 +676,7 @@ export function renderLog(root, data, ctx = {}) {
     refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
   // "Update" beside iNaturalist on Me (Lucas, 28 Dec 2026): looks now and puts
-  // every reptile and frog on the walk it is from. Unclear ones go to "To assign".
+  // every reptile and frog on the walk it is from. The rest wait in "Pending observations".
   const RECENT_MS = 14 * 86400000; // why a sighting was left off is only said for new ones
   const inatNode = el('section', { class: 'card me-inat', 'aria-label': 'iNaturalist' });
   let inatState = {};
@@ -724,10 +725,7 @@ export function renderLog(root, data, ctx = {}) {
     }
   }
   function undoInat() {
-    for (const w of inatState.added) {
-      // A walk that came with the app goes back to its own copy.
-      if (w.wasLocal) patchWalk(w.id, { found: w.before }); else { saveLocal(localLogs().filter((l) => l.id !== w.id)); derived.delete(w.id); }
-    }
+    inatState.added.forEach(restoreWalk);
     inatState = { text: 'Taken off again.' };
     if (!active()) draw();
     ctx.onInat?.();
@@ -742,8 +740,8 @@ export function renderLog(root, data, ctx = {}) {
     const link = (text, attrs, fn) => { const b = el('button', { type: 'button', class: 'linkish', ...attrs }, text); b.addEventListener('click', fn); return b; };
     const added = st.added || [];
     const undo = added.length && added.every((w) => JSON.stringify(getLog(w.id)?.found) === w.after) ? link('Undo', { 'data-inat-undo': '' }, undoInat) : null;
-    const waiting = st.text && !st.busy && linesIn ? assignRows().length : 0;
-    const pick = waiting ? link(`${waiting} to assign`, { 'data-inat-assign': '' }, () => { if (!active()) { view = 'home'; draw(); } ctx.openLog?.(); root.querySelector('[data-assign-card]')?.scrollIntoView({ block: 'center' }); }) : null;
+    const waiting = st.text && !st.busy && linesIn ? pendingWalks().reduce((n, w) => n + w.rows.length, 0) + assignRows().length : 0;
+    const pick = waiting ? link(`${waiting} pending`, { 'data-inat-assign': '' }, () => { if (!active()) { view = 'home'; draw(); } ctx.openLog?.(); root.querySelector('[data-assign-card]')?.scrollIntoView({ block: 'center' }); }) : null;
     inatNode.replaceChildren(...[
       el('div', { class: 'me-home-row' }, el('div', {}, el('b', {}, 'iNaturalist'), el('span', { class: 'meta' }, when)), go),
       el('div', { role: 'status' }, st.text ? el('p', { class: 'meta' }, st.text) : null,
@@ -753,19 +751,61 @@ export function renderLog(root, data, ctx = {}) {
     ].filter(Boolean));
   }
   // Sightings that could be from more than one walk or spot, in one list.
-  let lastAssigned = null;
+  // `sights` saves working every walk out twice in one draw.
+  function pendingWalks(sights = new Map()) {
+    return allLogs().map((log) => {
+      const s = sights.get(log.id) || sightingsFor(log);
+      const meta = (x) => [clockText(x.at), x.why, x.hidden ? 'place hidden by iNaturalist' : null].filter(Boolean).join(', ');
+      const kinds = new Map(s.herps.map((x) => [x.speciesId, x]));
+      return { id: log.id, name: whereName(log), when: longDate(log.date), rows: [
+        ...[...kinds.values()].map((x) => ({ ...x, meta: meta(x), ids: herpIds(s, x.speciesId) })),
+        ...s.waiting.map((x) => ({ ...x, meta: meta(x), ids: [x.id] }))] };
+    }).filter((w) => w.rows.length);
+  }
+  const herpIds = (s, speciesId) => s.toAdd.filter((y) => y.speciesId === speciesId).map((y) => y.id);
+  // Put sightings on a walk because he said so: reptiles and frogs become
+  // finds, other animals show on it. Returns what is needed to undo it.
+  function putOn(id, ids) {
+    setPick(ids, 'add', storage);
+    setWalkOf(ids, id, storage);
+    const log = getLog(id);
+    const rows = sightingsFor(log).toAdd.filter((x) => ids.includes(x.id));
+    const was = { id, wasLocal: localLogs().some((l) => l.id === id), before: log.found };
+    if (!rows.length || !patchWalk(id, { found: addFromInat(log.found, rows) })) return { ids };
+    enrich(id);
+    return { ids, walk: { ...was, after: JSON.stringify(getLog(id).found) } };
+  }
+  function restoreWalk(w) {
+    if (JSON.stringify(getLog(w.id)?.found) !== w.after) return; // changed since
+    // A walk that came with the app goes back to its own copy.
+    if (w.wasLocal) patchWalk(w.id, { found: w.before }); else { saveLocal(localLogs().filter((l) => l.id !== w.id)); derived.delete(w.id); }
+  }
+  let lastAssigned = null; // { text, undo() }
+  const openPending = new Set();
   function assignRows() {
     const walks = allLogs().map(placeOf);
     const finds = placedFinds({ speciesByTaxon: byTaxon, walks, spots: data.spots.map((s) => ({ id: s.id, paths: trailsOf(s.id) })), store: storage });
     return toAssign(finds, walks.flatMap((w) => sightingsFor(w.log).pending), { name: speciesName, spotOfWalk: (id) => getLog(id)?.spotId ?? null });
   }
-  function assignBox() {
+  function pendingBox(sights) {
     if (!linesIn) return null;
-    return assignCard(assignRows(), {
+    return pendingCard(pendingWalks(sights), assignRows(), {
+      open: openPending,
+      onAdd: (groups, text) => {
+        const done = groups.map((g) => putOn(g.id, g.ids));
+        lastAssigned = { text, undo: () => { for (const d of done) { if (d.walk) restoreWalk(d.walk); setPick(d.ids, undefined, storage); setWalkOf(d.ids, undefined, storage); } } };
+        draw();
+      },
+      onLeave: (ids, name, w) => { setPick(ids, 'remove', storage); lastAssigned = { text: `${name} left off ${w.name}.`, undo: () => setPick(ids, undefined, storage) }; draw(); },
       when: (at) => `${longDate(nightDate(at))}, ${clockText(at)}`, spotName, last: lastAssigned,
       walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
-      onPick: (r, pick, to) => { assign(r.ids, pick, storage); lastAssigned = { ids: r.ids, name: r.name, to }; draw(); },
-      onUndo: () => { assign(lastAssigned.ids, { undo: true }, storage); lastAssigned = null; draw(); }
+      onPick: (r, pick, to) => {
+        assign(r.ids, pick, storage);
+        const done = pick.walk ? putOn(pick.walk, r.ids) : null;
+        lastAssigned = { text: `${r.name}: ${to}.`, undo: () => { if (done?.walk) restoreWalk(done.walk); if (done) setPick(r.ids, undefined, storage); assign(r.ids, { undo: true }, storage); } };
+        draw();
+      },
+      onUndo: () => { lastAssigned.undo(); lastAssigned = null; draw(); }
     });
   }
   // A new username mounts the Log again in the same place: the old one goes quiet.
@@ -853,9 +893,11 @@ export function renderLog(root, data, ctx = {}) {
         },
         sightings: log.joined ? null : sightingsFor(log),
         onPick: (obsId, pick) => { setPick(obsId, pick, storage); draw(); },
+        onAdd: (ids) => { putOn(log.id, ids); draw(); refreshReview(log.id); },
+        onGpx: log.track?.length > 1 ? () => download(`${log.id}.gpx`, toGpx(log, whereName(log)), 'application/gpx+xml') : null,
         otherWalks: allLogs().filter((l) => l.id !== log.id && l.date === log.date).map((l) => ({ id: l.id, name: whereName(l) })),
         walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
-        onWalkOf: (ids, walkId) => { setWalkOf(ids, walkId, storage); draw(); },
+        onWalkOf: (ids, walkId) => { if (walkId === 'none') setWalkOf(ids, 'none', storage); else putOn(walkId, ids); draw(); if (walkId === log.id) refreshReview(log.id); },
         // A find logged on the wrong walk, with its pin, time and taps.
         onMoveFind: (speciesId, walkId) => {
           const to = getLog(walkId);
@@ -867,11 +909,6 @@ export function renderLog(root, data, ctx = {}) {
           patchWalk(log.id, { found: log.found.filter((x) => x.speciesId !== speciesId) });
           if (f.inat) setWalkOf(f.inat, walkId, storage);
           flash(`${speciesName(speciesId)} moved to ${whereName(to)}.`);
-          draw();
-          refreshReview(log.id);
-        },
-        onAddFind: (x) => {
-          patchWalk(log.id, { found: addFromInat(log.found, sightingsFor(log).toAdd.filter((y) => y.speciesId === x.speciesId)) });
           draw();
           refreshReview(log.id);
         },
@@ -1027,21 +1064,21 @@ export function renderLog(root, data, ctx = {}) {
     ];
   }
 
-  function walkCard(log) {
+  function walkCard(log, s) {
     const chips = el('div', { class: 'lg-chips' });
     for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}`)));
     const weather = log.weatherNote || weatherLine(log.weather);
     // Compact card (Lucas, 21 Dec): a count on the card, species behind a tap.
     const seen = log.found.filter((f) => f.how === 'seen').length;
-    const count = log.found.length
-      ? `${log.found.length} species${seen ? `, ${seen} seen` : ''}`
-      : 'nothing found';
+    const pending = new Set(s.herps.map((x) => x.speciesId)).size + s.waiting.length;
+    const count = [log.found.length ? `${log.found.length} species${seen ? `, ${seen} seen` : ''}` : null,
+      s.others.length ? `${s.others.length} other animal${s.others.length === 1 ? '' : 's'}` : null, pending ? `${pending} pending` : null].filter(Boolean).join(', ') || 'nothing found';
     const dist = coveredKm(log);
     const kmText = dist.walk || dist.drive ? `, ${[dist.walk ? `${dist.walk} km${dist.drive ? ' walked' : ''}` : null, dist.drive ? `${dist.drive} km driven` : null].filter(Boolean).join(' and ')}${dist.estimate ? ' drawn' : ''}` : log.km ? `, ${log.km} km` : '';
     const meta = [log.startedAt && log.endedAt ? `${clockText(log.startedAt)} to ${clockText(log.endedAt)}` : null, `${log.hours} h ${log.method === 'cruise' ? 'cruise' : 'walk'}${kmText}`, count].filter(Boolean).join(' \u00b7 ');
-    const review = el('button', { type: 'button', class: 'btn lg-review', 'data-review': log.id, 'aria-label': `Review of ${whereName(log)} on ${longDate(log.date)}` }, 'Night review');
+    const review = el('button', { type: 'button', class: 'btn lg-review', 'data-review': log.id, 'aria-label': `Review of ${whereName(log)} on ${longDate(log.date)}` }, 'Review');
     review.addEventListener('click', () => { flashMsg = null; openReview(log.id); });
-    const also = [log.otherFinds, ...(log.joined ? [] : sightingsFor(log).others.map((x) => x.name))].filter(Boolean).join(', ');
+    const also = [log.otherFinds, ...s.others.map((x) => x.name)].filter(Boolean).join(', ');
     const extra = [log.found.length ? chips : null, also ? el('div', { class: 'meta' }, `Also: ${also}`) : null,
       weather ? el('div', { class: 'meta' }, weather) : null, log.notes ? el('p', {}, log.notes) : null].filter(Boolean);
     const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
@@ -1061,11 +1098,6 @@ export function renderLog(root, data, ctx = {}) {
     if (log.origin === 'joined') card.append(photoStrip(log.id));
     if (log.origin === 'phone') {
       card.append(photoStrip(log.id));
-      if (log.track?.length > 1) {
-        const gpx = el('button', { type: 'button', class: 'linkish lg-gpx' }, 'Download GPS track (GPX)');
-        gpx.addEventListener('click', () => download(`${log.id}.gpx`, toGpx(log, whereName(log)), 'application/gpx+xml'));
-        card.append(gpx);
-      }
       const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${whereName(log)}` }, 'Delete');
       del.addEventListener('click', () => {
         if (!del.dataset.confirm) {
@@ -1147,12 +1179,13 @@ export function renderLog(root, data, ctx = {}) {
     const patterns = el('button', { type: 'button', class: 'btn', 'data-patterns': '' }, 'Patterns across your walks');
     patterns.addEventListener('click', () => { view = 'patterns'; flashMsg = null; draw({ top: true }); fillPatterns(); });
     const logs = everyLog();
+    const sights = new Map(allLogs().map((l) => [l.id, sightingsFor(l)]));
     const list = el('div', { class: 'lg-list' });
     let month = '';
     for (const log of logs) {
       const m = monthLabel(log.date);
       if (m !== month) { month = m; list.append(el('h3', { class: 'label lg-sec' }, m)); }
-      list.append(walkCard(log));
+      list.append(walkCard(log, sights.get(log.id) || NO_SIGHTINGS));
     }
     const csv = el('button', { type: 'button', class: 'chip' }, 'Export CSV');
     csv.addEventListener('click', () => download(`herp-finder-walks-${localDate()}.csv`, logsToCsv(everyLog(), {
@@ -1172,10 +1205,10 @@ export function renderLog(root, data, ctx = {}) {
     return [
       el('div', { class: 'lg-top' }, el('h2', {}, 'Log'), el('span', { class: 'meta' }, `${logs.length} walk${logs.length === 1 ? '' : 's'}, ${speciesSeen} species, ${finds} finds`)),
       flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
+      pendingBox(sights),
       ctx.needsLogin?.() ? el('div', { class: 'card empty muted', 'data-needs-login': '' }, 'Log in at the top of this page to record a walk.') : el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         where.node, hint, method, start, el('div', { class: 'lg-past-link' }, past)),
-      assignBox(),
       allLogs().length > 1 ? patterns : null,
       logs.length ? list : ctx.needsLogin?.() ? null : el('div', { class: 'card empty muted' }, 'No walks yet.'),
       !logs.length ? null : el('details', { class: 'lg-export' }, el('summary', {}, 'Export walks'), csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))

@@ -218,7 +218,7 @@ test('nothing that leaves the phone carries a position, a line or a note', () =>
   assert.doesNotMatch(JSON.stringify(kept), /33\.7|151\.1/);
 });
 
-test('own iNaturalist sightings match by time and place, and only notable ones show', () => {
+test('own iNaturalist sightings match by time and place, and wait until he adds them', () => {
   const log = { ...walk(1), drawn: [{ mode: 'walk', path: [[-33.71, 151.15], [-33.712, 151.15]] }] };
   const o = (id, up, x = {}) => ({ id, on: '2026-12-01', at: '2026-12-01T21:00:00+11:00', lat: -33.711, lng: 151.1502, acc: 10, hidden: false, photo: null, ...x, taxon: { id, rank: 'species', name: `T${id}`, common: `T${id}`, up, threatened: false, introduced: false, ...x.taxon } });
   assert.equal(onWalk(o(1, []), log), 'yes');
@@ -231,11 +231,13 @@ test('own iNaturalist sightings match by time and place, and only notable ones s
   const list = [{ taxonId: 500, why: 'Night hunter' }];
   const species = new Map([[24, 'g'], [25, 'other-gecko']]); // g is already logged
   const s = walkSightings(log, cache, { list, speciesByTaxon: species });
-  assert.deepEqual(s.others.map((x) => [x.id, x.why]), [[10, 'Night hunter'], [21, 'Only 4 records within 30 km'], [23, 'Threatened species']]);
+  assert.deepEqual(s.others, []);
+  assert.deepEqual(s.waiting.map((x) => [x.id, x.why]), [[10, 'Night hunter'], [21, 'Only 4 records within 30 km'], [23, 'Threatened species'], [20, null], [22, null], [26, null]]); // notable first
   assert.deepEqual(s.herps.map((x) => x.speciesId), ['other-gecko']);
-  assert.deepEqual(s.more.map((x) => x.id), [20, 22, 26]);
+  assert.deepEqual(s.more, []);
   const again = walkSightings(log, cache, { list, speciesByTaxon: species, picks: { 10: 'remove', 26: 'add', 25: 'remove' } });
-  assert.deepEqual(again.others.map((x) => x.id), [21, 23, 26]);
+  assert.deepEqual([again.others, again.more, again.waiting].map((l) => l.map((x) => x.id)), [[26], [10], [21, 23, 20, 22]]);
+  assert.deepEqual(walkSightings({ ...log, id: 'w' }, cache, { list, speciesByTaxon: species, walkOf: { 21: 'w' }, walks: [{ log: { ...log, id: 'w' } }] }).others.map((x) => x.id), [21]); // said to be from this walk
   assert.deepEqual(again.herps, []);
   assert.equal(slimObs({ id: 1, captive: true, taxon: {} }), null);
 });

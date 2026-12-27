@@ -124,7 +124,8 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' }).first();
   await expect(card.locator('.lg-photos img')).toHaveCount(1);
   const download = page.waitForEvent('download');
-  await card.getByRole('button', { name: /GPX/ }).click();
+  await card.locator('[data-review]').click();
+  await page.getByRole('button', { name: /GPX/ }).click();
   expect((await download).suggestedFilename()).toMatch(/\.gpx$/);
 });
 
