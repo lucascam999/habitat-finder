@@ -13,13 +13,15 @@ public class WalkRecorderPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerD
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "read", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "read", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "position", returnType: CAPPluginReturnPromise)
     ]
 
     private static let pageSize = 2000
     private static let longestWalk: TimeInterval = 14 * 3600
 
     private var manager: CLLocationManager?
+    private let finder = PositionFinder()
     private var waiting: [CAPPluginCall] = []
     private var recording = false
     private var startedAt = Date()
@@ -100,6 +102,11 @@ public class WalkRecorderPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerD
         }
     }
 
+    /// Where the phone is now, once. The page's own way of asking brings up a second question every time the app opens.
+    @objc func position(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.finder.find(call) }
+    }
+
     public func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         if manager.authorizationStatus != .notDetermined { settle(manager) }
     }
@@ -134,5 +141,48 @@ public class WalkRecorderPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerD
             // Readable while the phone is locked, or a locked phone would record nothing.
             try? data.write(to: file, options: [.completeFileProtectionUntilFirstUserAuthentication])
         }
+    }
+}
+
+final class PositionFinder: NSObject, CLLocationManagerDelegate {
+    private var manager: CLLocationManager?
+    private var waiting: [CAPPluginCall] = []
+
+    func find(_ call: CAPPluginCall) {
+        waiting.append(call)
+        let manager = self.manager ?? CLLocationManager()
+        self.manager = manager
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        if manager.authorizationStatus == .notDetermined { manager.requestWhenInUseAuthorization() } else { ask(manager) }
+    }
+
+    private func ask(_ manager: CLLocationManager) {
+        guard !waiting.isEmpty else { return }
+        guard [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) else {
+            answer { $0.reject("Location is not allowed", "DENIED") }
+            return
+        }
+        manager.requestLocation()
+    }
+
+    private func answer(_ reply: (CAPPluginCall) -> Void) {
+        let calls = waiting
+        waiting = []
+        calls.forEach(reply)
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        if manager.authorizationStatus != .notDetermined { ask(manager) }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        answer { $0.reject(error.localizedDescription, "UNAVAILABLE") }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let at = locations.last else { return }
+        let fix: [Double] = [(at.timestamp.timeIntervalSince1970 * 1000).rounded(), at.coordinate.latitude, at.coordinate.longitude, at.horizontalAccuracy, at.speed, at.course]
+        answer { $0.resolve(["fix": fix]) }
     }
 }

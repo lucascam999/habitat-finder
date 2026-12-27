@@ -58,6 +58,40 @@ export function walkRecorder() {
   };
 }
 
+// ---- Where you are, on an iPhone ---------------------------------------------
+
+/**
+ * Stands in for navigator.geolocation. An iPhone app that shows a web page is
+ * asked "website would like your location" on every opening, on top of the app's
+ * own question. The phone's side answers instead, so it is asked once.
+ */
+export function phoneLocation() {
+  const get = (ok, fail = () => {}, { timeout = Infinity } = {}) => {
+    let over = false;
+    const once = (f) => (x) => { if (over) return; over = true; clearTimeout(timer); f(x); };
+    const no = once((code) => fail({ code, message: 'No location', PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 }));
+    const timer = timeout < 2 ** 31 ? setTimeout(() => no(3), timeout) : undefined;
+    call('WalkRecorder', 'position').then(once(({ fix: [timestamp, latitude, longitude, accuracy, speed, heading] }) => ok({
+      timestamp,
+      coords: { latitude, longitude, accuracy, altitude: null, altitudeAccuracy: null, speed: speed < 0 ? null : speed, heading: heading < 0 ? null : heading }
+    })), (err) => no(err?.code === 'DENIED' ? 1 : 2));
+  };
+  const watches = new Map();
+  let last = 0;
+  return {
+    getCurrentPosition: get,
+    watchPosition(ok, fail, options) {
+      const id = ++last;
+      const again = () => { if (watches.has(id)) watches.set(id, setTimeout(look, 2000)); };
+      const look = () => get((pos) => { if (watches.has(id)) ok(pos); again(); }, (err) => { if (watches.has(id)) fail?.(err); if (err.code !== 1) again(); }, options);
+      watches.set(id, 0);
+      look();
+      return id;
+    },
+    clearWatch(id) { clearTimeout(watches.get(id)); watches.delete(id); }
+  };
+}
+
 // ---- Sharing and saving files ----------------------------------------------
 
 const toBase64 = (blob) => new Promise((resolve, reject) => {
@@ -103,6 +137,9 @@ export function setUpApp() {
   if (!inApp()) return;
   document.documentElement.dataset.app = cap().getPlatform();
 
+  if (cap().getPlatform() === 'ios' && has('WalkRecorder')) {
+    Object.defineProperty(navigator, 'geolocation', { value: phoneLocation(), configurable: true });
+  }
   if (!navigator.share && has('Share') && has('Filesystem')) {
     navigator.canShare = () => true;
     navigator.share = share;

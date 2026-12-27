@@ -4,7 +4,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createTracker } from '../../src/gps.js';
-import { inApp, onAppBack, setUpApp, walkRecorder } from '../../src/native.js';
+import { inApp, onAppBack, phoneLocation, setUpApp, walkRecorder } from '../../src/native.js';
 
 const T0 = Date.parse('2026-12-27T10:00:00Z');
 const settle = () => new Promise((r) => setTimeout(r, 5));
@@ -116,4 +116,21 @@ test('back closes what is open, then goes back a page, then leaves without closi
     onAppBack(() => false);
     Object.assign(globalThis, real);
   }
+});
+
+test('an iPhone is asked where it is through the app, not the page', async () => {
+  let answer = async () => ({ fix: [T0, -33.7, 151.1, 9, -1, -1] });
+  Capacitor.nativePromise = (_, method) => { assert.equal(method, 'position'); return answer(); };
+  const geo = phoneLocation();
+  const ask = (o) => new Promise((r) => geo.getCurrentPosition(r, r, o));
+  assert.deepEqual((await ask()).coords, { latitude: -33.7, longitude: 151.1, accuracy: 9, altitude: null, altitudeAccuracy: null, speed: null, heading: null });
+  let seen = 0;
+  const id = geo.watchPosition(() => { seen++; });
+  await settle();
+  geo.clearWatch(id);
+  assert.equal(seen, 1);
+  answer = async () => { throw Object.assign(new Error('no'), { code: 'DENIED' }); };
+  assert.equal((await ask()).code, 1);
+  answer = () => new Promise(() => {});
+  assert.equal((await ask({ timeout: 5 })).code, 3);
 });
