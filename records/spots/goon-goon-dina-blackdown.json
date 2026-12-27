@@ -1,0 +1,250 @@
+{
+  "id": "goon-goon-dina-blackdown",
+  "name": "Goon Goon Dina, Blackdown",
+  "subareaId": "blackdown-tableland",
+  "location": {
+    "lat": -23.787,
+    "lng": 149.059,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Munall camping area, day parking",
+    "lat": -23.7933,
+    "lng": 149.0663,
+    "note": "Beside the road on the western side of Munall camping area, clear of camp sites. The track starts there.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says Blackdown Tableland National Park is open 24 hours a day and lists no gate at this car park."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/blackdown-tableland/walks/walks-in-the-mimosa-creek-area",
+        "title": "Queensland Parks: walks in the Mimosa Creek area (unsealed, fine for a 2WD driven with caution)",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 4
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "blackdown-tableland-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Goon Goon Dina circuit",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/blackdown-tableland/walks/walks-in-the-mimosa-creek-area",
+      "title": "Queensland Parks: Goon Goon Dina, 2.5 km circuit, open 24 hours",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-23.787&lng=149.059&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 167,
+    "last90Days": 16,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Tall forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "rough-throated-leaf-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "major-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bauhinia-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Mimosa Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "scarlet-sided-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "great-brown-broodfrog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "saw-shelled-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.4,
+    "ascentM": 42,
+    "surface": "Formed track, loose gravel, creek crossing"
+  },
+  "howTo": [
+    "After rain, listen at pools and small creek crossings before you look. Search from the track.",
+    "Check trunks, logs and boulders for geckos.",
+    "On warm nights walk slowly and watch the track ahead, and ledges at head height, for snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Slippery rocks where the track crosses Mimosa Creek",
+    "Loose pea gravel makes the track slippery",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/blackdown-tableland/walks/walks-in-the-mimosa-creek-area",
+        "title": "Queensland Parks: Goon Goon Dina, 2.5 km circuit, open 24 hours",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Fitzroy.html",
+        "title": "Queensland Traffic, Fitzroy: no closure on the roads in",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-23.787&lng=149.059&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Blackdown"
+}

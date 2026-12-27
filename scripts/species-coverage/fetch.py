@@ -52,6 +52,10 @@ BOXES = [
     (-216, -200, 1480, 1494),  # Eungella, Mackay and the Whitsundays
     (-274, -264, 1512, 1522),  # Bunya Mountains
     (-262, -258, 1528, 1534),  # Cooloola and Rainbow Beach (28 Dec)
+    (-250, -244, 1506, 1514),  # Cania Gorge
+    (-252, -248, 1480, 1484),  # Carnarvon Gorge
+    (-240, -234, 1488, 1494),  # Blackdown Tableland
+    (-236, -230, 1502, 1510),  # Rockhampton
     (-392, -382, 1430, 1444),  # Otways: Anglesea to Moonlight Head (28 Dec)
     (-392, -388, 1460, 1466),  # Victoria: Wilsons Promontory
     (-386, -382, 1464, 1468),  # Victoria: Tarra-Bulga

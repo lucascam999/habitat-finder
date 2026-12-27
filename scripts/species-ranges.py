@@ -35,6 +35,10 @@ BOXES = [
     (-21.6, -20.0001, 148.0, 149.3999),  # Eungella, Mackay and the Whitsundays (28 Dec)
     (-27.4, -26.4001, 151.2, 152.1999),  # Bunya Mountains (28 Dec)
     (-26.0, -25.6001, 152.8, 153.3999),  # Cooloola and Rainbow Beach (28 Dec)
+    (-25.0, -24.4001, 150.6, 151.3999),  # Cania Gorge (28 Dec)
+    (-25.2, -24.8001, 148.0, 148.3999),  # Carnarvon Gorge (28 Dec)
+    (-24.0, -23.4001, 148.8, 149.3999),  # Blackdown Tableland (28 Dec)
+    (-23.6, -23.0001, 150.2, 150.9999),  # Rockhampton (28 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
@@ -132,7 +136,7 @@ def where(sp, boxes):
             continue
         in_middle = not in_north and south >= -32 and west >= 151.6
         other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
-        inland = south < TROPICS_SOUTH and east < (147 if north <= -37.2 else 149.5 if south < -32 else 151.6)
+        inland = south < TROPICS_SOUTH and east < (147 if north <= -37.2 else 149.5 if south < -32 else 151.6 if south < -29 else 148)
         if inland:
             south_only = other - set(INLAND) if sp['id'] not in ONLY_NORTH else set()
             use = [n for n in names if INLAND.get(n, sp['id']) == sp['id'] and n not in south_only]

@@ -69,6 +69,9 @@ test('a plain carpet python is a Diamond Python in East Gippsland and the inland
   assert.equal(isInland(-37.68, 148.55), false);
   assert.equal(isInland(-36.65, 144.22), true);
   assert.equal(isInland(-36.4, 148.4), true, 'north of 37.2 S the old line holds');
+  assert.equal(isInland(-25.06, 148.23), false, 'Carnarvon Gorge has the coastal one');
+  assert.equal(isInland(-23.34, 150.58), false, 'so does Rockhampton');
+  assert.equal(isInland(-29.5, 147), true);
 });
 
 test("White's Skink: an old southern name east of Cape Conran means the northern animal", async () => {

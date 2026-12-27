@@ -49,7 +49,8 @@ OLD_NAME = {
     'robust-velvet-gecko': 'Nebulifera robusta', 'sphagnum-frog': 'Philoria sphagnicolus'
 }
 # Queensland animals BioNet has a name for, with no wild population in NSW.
-NOT_NSW = {'baw-baw-frog', 'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle'}
+NOT_NSW = {'baw-baw-frog', 'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle',
+           'ornamental-snake', 'fitzroy-river-turtle', 'brigalow-scaly-foot', 'rough-throated-leaf-tailed-gecko', 'bauhinia-dragon', 'chain-backed-dtella', 'short-necked-worm-skink'}
 # Nor do the far-north species, but for these few that reach inland NSW.
 NOT_NSW |= set(json.loads((pathlib.Path(__file__).resolve().parent / 'species-coverage' / 'names.json').read_text())['tropics']['species']) - {
     'zigzag-velvet-gecko', 'eastern-fat-tailed-gecko', 'eastern-firetail-skink', 'short-footed-frog'}
@@ -165,6 +166,8 @@ def status_for(sp, rows, lists):
     page = f"https://threatenedspecies.bionet.nsw.gov.au/profile?id={row['TSProfileID']}" if row['TSProfileID'] else BIONET
     for key, field in (('nsw', 'stateConservation'), ('national', 'countryConservation')):
         out[key] = {'level': LEVEL[row[field]], **renamed, 'source': {'url': page, 'title': 'NSW Government BioNet', 'checked': TODAY}}
+    if out['national']['level'] == 'NL':  # BioNet can miss a national listing of an animal from outside NSW
+        out.update(on_list(sp, 'national', lists))
     out.update(FIXES.get(sp['id'], {}))
     red = red_list([sp['scientificName'], row['scientificName']])
     if red:

@@ -9301,7 +9301,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
       "status": {
         "vic": {
           "level": "E",
@@ -9320,10 +9320,10 @@
           }
         },
         "national": {
-          "level": "NL",
+          "level": "V",
           "source": {
-            "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames",
-            "title": "NSW Government BioNet",
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
             "checked": "2026-12-28"
           }
         },
@@ -17586,10 +17586,10 @@
           }
         },
         "national": {
-          "level": "NL",
+          "level": "E",
           "source": {
-            "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames",
-            "title": "NSW Government BioNet",
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
             "checked": "2026-12-28"
           }
         },
@@ -17736,6 +17736,330 @@
         {
           "url": "https://reptile-database.reptarium.cz/species?genus=Praeteropus&species=brevicollis",
           "title": "Reptile Database: Praeteropus brevicollis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bauhinia-dragon",
+      "commonName": "Bauhinia Two-lined Dragon",
+      "scientificName": "Diporiphora phaeospinosa",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 146092,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/146092",
+          "title": "iNaturalist taxon: Diporiphora phaeospinosa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://escholarship.org/content/qt7kn5x6cg/qt7kn5x6cg.pdf",
+          "title": "Edwards and Melville 2011: a review of the nobbi dragons, with this species named as new",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=phaeospinosa",
+          "title": "Reptile Database: Diporiphora phaeospinosa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Diporiphora/phaeospinosa",
+          "title": "Australian Reptile Online Database: Bauhinia Two-lined Dragon",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "chain-backed-dtella",
+      "commonName": "Chain-backed Dtella",
+      "scientificName": "Gehyra catenata",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Gekkonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 34639,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/34639",
+          "title": "iNaturalist taxon: Gehyra catenata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-109520/biostor-109520.pdf",
+          "title": "Low 1979: A new species of gecko, genus Gehyra, from Queensland (The Victorian Naturalist 96)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Gehyra/catenata",
+          "title": "Australian Reptile Online Database: Chain-backed Dtella",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=catenata",
+          "title": "Reptile Database: Gehyra catenata",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brigalow-scaly-foot",
+      "commonName": "Brigalow Scaly-foot",
+      "scientificName": "Paradelma orientalis",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Pygopodidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 36973,
+      "notes": "Activity class: nocturnal (Tremul 2000).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/36973",
+          "title": "iNaturalist taxon: Paradelma orientalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-239825/biostor-239825.pdf",
+          "title": "Tremul 2000: Breeding, feeding and climbing in Paradelma orientalis (Memoirs of the Queensland Museum 45)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Paradelma/orientalis",
+          "title": "Australian Reptile Online Database: Brigalow Scaly-foot",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Paradelma&species=orientalis",
+          "title": "Reptile Database: Paradelma orientalis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "rough-throated-leaf-tailed-gecko",
+      "commonName": "Rough-throated Leaf-tailed Gecko",
+      "scientificName": "Saltuarius salebrosus",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Carphodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 33839,
+      "notes": "Activity class: nocturnal (via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/33839",
+          "title": "iNaturalist taxon: Saltuarius salebrosus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-205370/biostor-205370.pdf",
+          "title": "Couper, Covacevich and Moritz 1993: A review of the leaf-tailed geckos (Memoirs of the Queensland Museum 34)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Saltuarius_salebrosus",
+          "title": "Wikipedia: Saltuarius salebrosus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saltuarius&species=salebrosus",
+          "title": "Reptile Database: Saltuarius salebrosus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "golden-tailed-gecko",
+      "commonName": "Golden-tailed Gecko",
+      "scientificName": "Strophurus taenicauda",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "status": {
+        "qld": {
+          "level": "NT",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "nsw": {
+          "level": "NL",
+          "source": {
+            "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "NL",
+          "source": {
+            "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/5789519",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 33194,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/33194",
+          "title": "iNaturalist taxon: Strophurus taenicauda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://treatment.plazi.org/id/039187B8-FFFD-146F-FF72-FA81FF79FB16",
+          "title": "Brown, Worthington Wilmer and Macdonald 2012: the northern Golden-tailed Gecko (Zootaxa 3243)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://publish.csiro.au/WR/WR20115",
+          "title": "The golden-tailed gecko: a disturbance-tolerant species in a fragmenting environment (Wildlife Research)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Strophurus_taenicauda",
+          "title": "Wikipedia: Strophurus taenicauda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=taenicauda",
+          "title": "Reptile Database: Strophurus taenicauda",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ornamental-snake",
+      "commonName": "Ornamental Snake",
+      "scientificName": "Denisonia maculata",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "DD",
+          "source": {
+            "url": "https://www.gbif.org/species/5222010",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 35028,
+      "notes": "Activity class: nocturnal (Fitzroy Basin Association).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35028",
+          "title": "iNaturalist taxon: Denisonia maculata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://fba.org.au/wp-content/uploads/2024/09/FBA259-RDP_BrigalowSpecies_Ornamental-snakes-on-brigalow_FACT-SHEET_FINAL.pdf",
+          "title": "Fitzroy Basin Association fact sheet: Ornamental snakes on brigalow",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Denisonia&species=maculata",
+          "title": "Reptile Database: Denisonia maculata",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "fitzroy-river-turtle",
+      "commonName": "Fitzroy River Turtle",
+      "scientificName": "Rheodytes leukops",
+      "group": "dusk",
+      "taxon": "turtle",
+      "family": "Chelidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "V",
+          "source": {
+            "url": "https://www.gbif.org/species/2442086",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 39605,
+      "notes": "Activity class: treated as a day turtle, a judgement call: it rarely shows itself at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39605",
+          "title": "iNaturalist taxon: Rheodytes leukops",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7946",
+          "title": "Turtles of the World: Rheodytes leukops",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Fitzroy_River_turtle",
+          "title": "Wikipedia: Fitzroy River turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Rheodytes&species=leukops",
+          "title": "Reptile Database: Rheodytes leukops",
           "checked": "2026-12-27"
         }
       ]
