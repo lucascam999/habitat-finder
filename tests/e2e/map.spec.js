@@ -530,6 +530,8 @@ test('map: real data switches from habitat ranking to tonight\'s scores @site', 
 });
 
 test('map: zoomed in, the other spots in view show as plain dots, and go again zoomed out @site', async ({ page }) => {
+  // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
+  test.setTimeout(60000);
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
@@ -571,6 +573,8 @@ test('map: zoomed in, the other spots in view show as plain dots, and go again z
 });
 
 test('today: quick rows open a drop-down overview and tap again to close @site', async ({ page }) => {
+  // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
+  test.setTimeout(60000);
   await atHour(page, 7);
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
@@ -658,6 +662,8 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
 });
 
 test('today: Day, Night and All each score their own animals, and the map follows @site', async ({ page }) => {
+  // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
+  test.setTimeout(60000);
   await atHour(page, 7);
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
