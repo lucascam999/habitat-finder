@@ -30,12 +30,18 @@ export const WATER_FLOOR = 0.25;
  * Bell Frog: they breed in water only a little salty (up to about 5 ppt,
  * model.js SALT_TOLERANT), while a tidal mangrove creek runs near seawater
  * (about 35 ppt), so tidal water beside a walk does not count for them either
- * (27 Dec, after Lucas saw Gibberagong still high for frogs).
+ * (27 Dec, after Lucas saw Gibberagong still high for frogs). 'none' in the
+ * profile is for frogs that nest on land and never need a creek or pond
+ * (nursery frogs of the Wet Tropics): they are scored on habitat instead.
  * @returns {(speciesId: string) => 'near'|'wide'|null}
  */
 export function waterNeed(profiles = [], groupOf = () => null) {
   const own = new Map(profiles.filter((p) => p.needs?.water).map((p) => [p.id, p.needs.water]));
-  return (id) => own.get(id) ?? (groupOf(id) === 'frogs' ? 'near' : null);
+  return (id) => {
+    const w = own.get(id);
+    if (w === 'none') return null;
+    return w ?? (groupOf(id) === 'frogs' ? 'near' : null);
+  };
 }
 
 /** Size weights for water species that are not frogs: they keep their own needs (rivers count in full for Water Dragon and turtles). */

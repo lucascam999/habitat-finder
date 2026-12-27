@@ -6,6 +6,7 @@
 // Records are area activity, never a place to go: the feed holds no
 // coordinates or place names, and obscured records stay obscured.
 
+import { isStray } from './scoring/local.js';
 import { dayText } from './sydney-time.js';
 
 const DAY = 86400000;
@@ -84,14 +85,15 @@ export function clock(time) {
  * @param {object} feed  One record of data/sightings.json.
  * @param {Map<string, object>} speciesById
  * @param {string} today  Local YYYY-MM-DD.
+ * @param {number} [lat]  The spot's latitude, to leave out animals only wild further north.
  * @returns {{night: object[], day: object[], last90Days: number, last7Days: number}}
  */
-export function feedBySpecies(feed, speciesById, today) {
+export function feedBySpecies(feed, speciesById, today, lat) {
   const rows = new Map();
   for (const r of feed?.records ?? []) {
     const key = r.speciesId || `t${r.taxonId}`;
     const sp = r.speciesId ? speciesById.get(r.speciesId) : null;
-    if (sp?.escapee) continue;
+    if (sp?.escapee || isStray(sp, lat)) continue;
     let row = rows.get(key);
     if (!row) {
       row = {

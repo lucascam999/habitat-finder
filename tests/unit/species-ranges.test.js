@@ -30,6 +30,6 @@ test('mountain species stay out of a coastal list, and the reverse', () => {
 });
 
 test('a start point outside the covered area lists everything', () => {
-  assert.equal(at(-16.9, 145.7), null);
+  assert.equal(at(-12.4, 130.9), null);
   assert.equal(speciesNear([], { lat: -33.7, lng: 151.1 }, 30), null);
 });

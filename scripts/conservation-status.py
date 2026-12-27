@@ -19,6 +19,7 @@ Escaped pets are skipped: they are not wild here and the app hides them.
 """
 import datetime
 import json
+import pathlib
 import sys
 import urllib.parse
 import urllib.request
@@ -49,6 +50,9 @@ OLD_NAME = {
 }
 # Queensland animals BioNet has a name for, with no wild population in NSW.
 NOT_NSW = {'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle'}
+# Nor do the far-north species, but for these few that reach inland NSW.
+NOT_NSW |= set(json.loads((pathlib.Path(__file__).resolve().parent / 'species-coverage' / 'names.json').read_text())['tropics']['species']) - {
+    'zigzag-velvet-gecko', 'eastern-fat-tailed-gecko', 'eastern-firetail-skink', 'short-footed-frog'}
 
 TURTLES = {'url': 'https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles', 'title': 'Australian Government: Marine turtles in Australia', 'checked': '2026-12-27'}
 FIXES = {
@@ -153,10 +157,10 @@ def status_for(sp, rows, lists):
     level = bool(out)
     if not row:
         out.update(on_list(sp, 'national', lists))
-        red = out and red_list([sp['scientificName'], next(iter(out.values())).get('listedAs')])
-        if red:
+        red = red_list([sp['scientificName'], next(iter(out.values()), {}).get('listedAs')])
+        if red and (out or red[0] in LISTED | {'NT'}):
             out['redList'] = red_line(red)
-        return out or None, None if out else 'no BioNet name matched'
+        return out or None, None if out or sp['id'] in NOT_NSW else 'no BioNet name matched'
     renamed = {'listedAs': row['scientificName']} if row['scientificName'] != sp['scientificName'] else {}
     page = f"https://threatenedspecies.bionet.nsw.gov.au/profile?id={row['TSProfileID']}" if row['TSProfileID'] else BIONET
     for key, field in (('nsw', 'stateConservation'), ('national', 'countryConservation')):
@@ -191,6 +195,8 @@ def main():
         # Another state's list counts when NSW has no such animal.
         at_home = status and [v for k, v in status.items() if k in (('nsw', 'national') if 'nsw' in status else ('vic', 'qld', 'national'))]
         on_a_list = bool(at_home and {x['level'] for x in at_home} & LISTED)
+        if status and not {x['level'] for x in at_home} & (LISTED | {'NT'}):  # on no law's list: the Red List decides, as levelOf in src/status.js does
+            on_a_list = status.get('redList', {}).get('level') in LISTED
         if on_a_list != sp['threatened']:
             print(f"{sp['id']}: threatened is {sp['threatened']} but the lists say {on_a_list}, check by hand")
         if '--write' in sys.argv:

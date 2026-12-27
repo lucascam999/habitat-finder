@@ -337,6 +337,14 @@ TIDAL_TEXT = {
     'creekside': ('Tidal creek edge{name}',
                   'The track runs beside tidal water here. Walk slowly and scan the banks, mangrove edge and leaf litter for snakes. Frogs call from fresh soaks above the tide, not the salt water.'),
 }
+# Queensland from Gladstone north: the government says no waterway there is crocodile
+# free and to stay more than 5 m from the edge, so a stop never sends anyone to the water.
+CROC_SOUTH = -24.2
+CROC_TEXT = {
+    'crossing': 'Crocodile country: do not stop at the water or wade in. Listen for calling frogs from the track before and after the crossing, more than 5 m back, and scan trunks and low leaves there. Never cross a flooded creek.',
+    'waterfall': 'Crocodile country: keep out of the water and stay more than 5 m from the pool. Listen from the track or lookout, then scan the leaves and rock beside the track.',
+    'creekside': 'The track runs beside the creek here, and this is crocodile country. Stay on the track, keep moving and never go down to the bank. Listen as you walk, and scan trunks and low leaves on the side away from the water.',
+}
 STOP_RANK = {'road-crossing': 0, 'crossing': 0, 'waterfall': 1, 'note': 2, 'creekside': 3, 'rock': 4}
 
 def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False, saline=None):
@@ -398,6 +406,8 @@ def find_stops(line, creeks, falls, contours, ctree, max_stops=8, cruise=False, 
         title, habitat, text = STOP_TEXT[k]
         if k in TIDAL_TEXT and saline is not None and not saline.is_empty and saline.distance(line.interpolate(d)) <= TIDAL_M:
             title, text = TIDAL_TEXT[k]
+        if k in CROC_TEXT and ll(line.coords[0])[1] > CROC_SOUTH:
+            text = CROC_TEXT[k]
         out.append({'kind': k, 'd': d, 'title': title.format(name=f': {name}' if name else ''), 'habitat': habitat, 'text': text})
     return out
 
