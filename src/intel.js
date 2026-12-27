@@ -6,6 +6,7 @@
 // tap. Photos come from iNaturalist with their licence and observer shown;
 // without a network the app falls back to a coloured initial.
 
+import { onReturn } from './away.js';
 import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
@@ -409,7 +410,7 @@ export function renderIntel(root, data, ctx = {}) {
   syncInat();
   globalThis.addEventListener?.('hf-inat-update', () => syncInat()); // the Update button on Me has just fetched them
   // The app is often left open for days: look for new sightings on coming back to it.
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncInat(); });
+  onReturn((long) => { if (long) syncInat(); });
   inatRows.last = inatRows();
   const lifeWhere = (l) => ({ inat: 'iNaturalist', frogid: 'FrogID' }[l.firstFrom] || l.placeName || spotName(l.spotId));
   const lifeCounts = (l) => [l.walks ? `${l.walks} walk${l.walks === 1 ? '' : 's'}` : null, l.inat ? `${l.inat} iNaturalist observation${l.inat === 1 ? '' : 's'}` : null, l.frogid ? `${l.frogid} FrogID recording${l.frogid === 1 ? '' : 's'}` : null].filter(Boolean).join(', ');

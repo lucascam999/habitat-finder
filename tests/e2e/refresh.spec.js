@@ -148,3 +148,27 @@ test('opening the app fresh starts on the map', async ({ page }) => {
   await ready(page);
   await view(page, 'map');
 });
+
+test('an app the phone dropped comes back where it was, unless that was long ago', async ({ page, context, baseURL }) => {
+  // What the Android app does (MainActivity.java): the window is gone, and a cookie says why.
+  const dropped = async (minutes) => {
+    await leaving(page, () => page.goto('about:blank'));
+    await context.addCookies([{ name: 'hf-back', value: '1', url: baseURL }]);
+    await page.addInitScript((m) => {
+      if (location.protocol === 'about:') return;
+      sessionStorage.clear();
+      const p = JSON.parse(localStorage.getItem('hf-place'));
+      if (p) localStorage.setItem('hf-place', JSON.stringify({ ...p, at: p.at - m * 60000 }));
+    }, minutes);
+    await page.goto('/index.html');
+    await ready(page);
+  };
+  await page.goto('/index.html');
+  await ready(page);
+  await tab(page, 'plan').click();
+  await dropped(5);
+  await view(page, 'plan');
+  expect(await page.evaluate(() => document.cookie)).not.toContain('hf-back');
+  await dropped(120);
+  await view(page, 'map');
+});
