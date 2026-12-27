@@ -239,8 +239,18 @@ test('every spot whose parking is described as inside a gate carries the insideG
     const text = `${s.parking.name}. ${s.parking.note || ''}`;
     if (!s.openHoursOnly && /inside the (\w+ ){0,3}gate/i.test(text)) {
       assert.equal(s.parking.insideGate, true, `${s.id}: parking.insideGate missing`);
-      assert.ok(outsideParking(s, spots), `${s.id}: no parking outside the gate in the data`);
+      assert.ok(outsideParking(s, spots, data.routes.find((r) => r.id === s.id)), `${s.id}: no parking outside the gate in the data`);
     }
+  }
+});
+
+test('a place to stop and look is published, sits beside a walk, and is never a target', () => {
+  const sites = data.routes.flatMap((r) => r.options.flatMap((o) => (o.stops || []).filter((st) => st.kind === 'site').map((st) => ({ ...st, id: r.id }))));
+  assert.ok(sites.length, 'some walks pass one');
+  for (const st of sites) {
+    assert.match(st.source?.url ?? '', /^https:\/\/(www\.nationalparks\.nsw\.gov\.au|[\w.-]+\.nsw\.gov\.au)\//, `${st.id}: only sites National Parks or a council publishes for visitors`);
+    assert.match(st.text, /never touch/i, `${st.id}: says not to touch`);
+    assert.deepEqual(stopTargets({ zones: [{ habitat: st.habitat, targets: [{ speciesId: 'diamond-python', group: 'snakes', likelihood: 'likely' }] }] }, st, 'night'), []);
   }
 });
 

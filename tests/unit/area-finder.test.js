@@ -15,13 +15,13 @@ test('unchecked spots never reach the app: only data.js may read them, to valida
   }
 });
 
-test('names that mean danger, no entry or a cultural site are refused', () => {
+test('names that mean danger or no entry are refused, and names of Aboriginal sites are not', () => {
   const re = new RegExp(cfg.rejectNames.join('|'), 'i');
-  for (const n of ['Hat Hill Canyon Entry Track', 'Red Hands Cave Track', 'Lambs Hill Exit Track', 'Private Road']) assert.match(n, re);
-  for (const n of ['Boronia Point Trail', 'Waterfall Track']) assert.doesNotMatch(n, re);
+  for (const n of ['Hat Hill Canyon Entry Track', 'Lambs Hill Exit Track', 'Private Road']) assert.match(n, re);
+  for (const n of ['Boronia Point Trail', 'Waterfall Track', 'Red Hands Cave Track', 'Elvina Trail', 'Aboriginal Heritage Walk']) assert.doesNotMatch(n, re);
 });
 
-test('the shortlist still refuses Aboriginal areas and historic sites, and only relaxes nature reserves', () => {
+test('the shortlist still refuses historic sites, and only relaxes nature reserves', () => {
   const strict = cfg.skipParkTypes.split('|');
   assert.deepEqual(strict.filter((t) => !cfg.skipParkTypesShortlist.split('|').includes(t)), ['nature reserve']);
 });

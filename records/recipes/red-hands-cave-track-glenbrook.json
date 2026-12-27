@@ -1,0 +1,42 @@
+{
+ "spotId": "red-hands-cave-track-glenbrook",
+ "options": [
+  {
+   "id": "track",
+   "label": "Red Hands Cave Walking Track",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Up Campfire Creek from the causeway to Red Hands Cave, back the same way.",
+   "waypoints": [
+    [
+     150.6177,
+     -33.7798
+    ],
+    [
+     150.5908,
+     -33.7823
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "stops": [
+    {
+     "kind": "site",
+     "near": [
+      150.59098,
+      -33.78227
+     ],
+     "title": "Red Hands Cave",
+     "habitat": "wet-forest-gully",
+     "text": "Layers of Aboriginal hand prints and stencils in a sandstone overhang. Look from the track. Never touch, step on or wet the rock. No flash photos.",
+     "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/red-hands-cave",
+      "title": "NPWS: Red Hands Cave",
+      "checked": "2026-12-27"
+     }
+    }
+   ]
+  }
+ ],
+ "noBestHabitat": true
+}
