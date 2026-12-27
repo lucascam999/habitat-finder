@@ -1,6 +1,6 @@
 // Listens for frogs on the phone itself: the microphone feeds a sound model
-// (vendor/frog-sound) in a background worker. Nothing is recorded, kept or
-// sent. The model downloads once, the first time it is switched on, into its
+// (vendor/frog-sound) in a background worker. It holds only the last few
+// seconds, in memory, and sends nothing. The model downloads once, the first time it is switched on, into its
 // own cache, so it works later with no signal.
 //
 // Android gives the microphone to one app at a time, so it lets go whenever
@@ -18,9 +18,10 @@ export const FILES = {
   wasm: ['vendor/ort/ort-wasm-simd-threaded.wasm', 14848852]
 };
 export const TOTAL = Object.values(FILES).reduce((n, [, size]) => n + size, 0);
-const RATE = 32000; // what the model was trained on
+export const RATE = 32000; // what the model was trained on
 const WINDOW = 3 * RATE;
 const STEP = 1.5 * RATE;
+const KEEP = 10 * RATE; // long enough to hear a call by, for a frog he adds
 const SILENT_MS = 4000;
 
 const supported = () => Boolean(globalThis.navigator?.mediaDevices?.getUserMedia && globalThis.AudioWorkletNode && globalThis.Worker);
@@ -111,7 +112,7 @@ async function getFiles(onProgress, signal) {
 }
 
 /**
- * @param {object} o { onLabels(labels), onScores(scores, at), onChange() }
+ * @param {object} o { onLabels(labels), onScores(scores, at, clip), onChange() }; clip() copies the last seconds heard
  * state(): { on, phase: off | download | start | listen | away | error, done: 0 to 1, loud: number[], silent, error }
  */
 export function createListener({ onLabels = () => {}, onScores = () => {}, onChange = () => {} } = {}) {
@@ -175,7 +176,7 @@ export function createListener({ onLabels = () => {}, onScores = () => {}, onCha
     if (token !== run || mic !== own) return;
     const node = new AudioWorkletNode(own.ctx, 'hf-mic', { numberOfOutputs: 0 });
     own.ctx.createMediaStreamSource(stream).connect(node);
-    const ring = new Float32Array(WINDOW);
+    const ring = new Float32Array(KEEP);
     let have = 0;
     let fresh = 0;
     let busy = false;
@@ -183,13 +184,13 @@ export function createListener({ onLabels = () => {}, onScores = () => {}, onCha
       busy = false;
       if (token !== run) return;
       if (data.error) { fail(new Error(data.error)); return; }
-      onScores(data.scores, Date.now());
+      onScores(data.scores, Date.now(), () => ring.slice(Math.max(0, KEEP - have)));
       onChange();
     };
     node.port.onmessage = ({ data }) => {
       if (token !== run) return;
       ring.copyWithin(0, data.length);
-      ring.set(data, WINDOW - data.length);
+      ring.set(data, KEEP - data.length);
       have += data.length;
       fresh += data.length;
       let sum = 0;
@@ -204,7 +205,7 @@ export function createListener({ onLabels = () => {}, onScores = () => {}, onCha
       if (!busy && !silent && have >= WINDOW && fresh >= STEP) {
         busy = true;
         fresh = 0;
-        const audio = level(ring);
+        const audio = level(ring.subarray(KEEP - WINDOW));
         worker.postMessage({ audio }, [audio.buffer]);
       }
     };

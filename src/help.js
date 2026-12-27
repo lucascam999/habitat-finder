@@ -55,7 +55,7 @@ function sections({ spotCount, speciesCount }) {
       ['How close to ideal weather', 'The dashed lines cross at the forecast. The nearer a bubble, the better it suits that animal. The side of the chart changes with the animals: rain for frogs, sun for day reptiles, rain falling while you are out for night snakes, wind for geckos. On Plan, tap a day and the lines move to that day.'],
       ['Red on the map', 'Pick a Target and red shows where people report that animal, out past your circle. Darker means it makes up more of all the frogs, or all the reptiles, reported there, so busy places don\u2019t win just for being busy. It is not a count of how many live there, and no red can mean nobody has looked. Threatened and rarely seen animals show as broad areas only. It does not change any score.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
-      ['Likely heard', 'A frog the phone recognised by its call. In tests on 319 NSW recordings its first guess was right about 4 times in 5. It can miss frogs, and some it can\u2019t recognise at all. It stays off your life list and out of the scores.'],
+      ['Likely heard', 'A frog the phone recognised by its call. In tests on 319 NSW recordings its first guess was right about 4 times in 5. It can miss frogs, and some it can\u2019t recognise at all. It stays off your life list and out of the scores until it is confirmed. Tap Add to keep the call, then send it to iNaturalist from the walk or its night review. Once someone there agrees, it counts as heard.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],
     ['how', 'How it works them out', () => [list([
