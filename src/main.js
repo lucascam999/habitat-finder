@@ -167,6 +167,8 @@ const ZONES = [
   ['wet-forest-gully', 'Wet forest / gully'],
   ['woodland-ridge', 'Woodland / ridge'],
   ['grassy-woodland', 'Grassy woodland / grassland'],
+  ['mallee-woodland', 'Mallee / dry inland woodland'],
+  ['saltbush-mulga', 'Saltbush / mulga'],
   ['heath-rock', 'Heath and rock'],
   ['wetland-creek', 'Wetland / creek']
 ];

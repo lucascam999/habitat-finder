@@ -24,7 +24,9 @@ export const ZONES = {
   'woodland-ridge': 'Woodland / ridge',
   'heath-rock': 'Heath and rock',
   'wetland-creek': 'Wetland / creek',
-  'grassy-woodland': 'Grassy woodland / grassland'
+  'grassy-woodland': 'Grassy woodland / grassland',
+  'mallee-woodland': 'Mallee / dry inland woodland',
+  'saltbush-mulga': 'Saltbush / mulga'
 };
 
 export const BASEMAPS = {

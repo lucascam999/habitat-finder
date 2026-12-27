@@ -29,10 +29,11 @@ test('each formation and map unit sits in one zone only', () => {
   }
 });
 
-test('the map zones are the 4 Sydney zones plus grassy woodland and grassland', () => {
-  // Lucas approved a fifth zone on 26 Dec 2026 for the tablelands and slopes.
+test('the map zones are the 4 Sydney zones plus the 3 inland ones', () => {
+  // Lucas approved a fifth zone on 26 Dec 2026 for the tablelands and slopes, and gave a
+  // standing yes to more. The two dry inland ones came with the Riverina and far west.
   assert.deepEqual(data['habitat-zones'].map((z) => z.id).sort(),
-    ['grassy-woodland', 'heath-rock', 'wet-forest-gully', 'wetland-creek', 'woodland-ridge']);
+    ['grassy-woodland', 'heath-rock', 'mallee-woodland', 'saltbush-mulga', 'wet-forest-gully', 'wetland-creek', 'woodland-ridge']);
 });
 
 test('species profiles cite evidence that exists', () => {

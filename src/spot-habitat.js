@@ -92,6 +92,8 @@ export function waterShare(checks = [], routes = [], need = () => null, groupOf 
 
 /** Mapped share of a walk below which its habitat mix is not judged (judgement call): the rest is houses, cleared land or unmapped. */
 export const MAPPED_MIN = 20;
+// Zones that are woodland too, so they suit a species researched as living in woodland.
+const DRY_WOODLAND = ['grassy-woodland', 'mallee-woodland'];
 /** Least share of a walk counted for a species off its own habitat or ground: patches too small for the maps (judgement call). */
 export const HABITAT_FLOOR = 0.25;
 
@@ -127,7 +129,7 @@ export function habitatShare(checks = [], routes = [], profiles = [], water = ()
       let share = 1;
       const z = zones.get(id);
       if (h && z?.size && !water(id)) {
-        const own = Object.entries(h.m).filter(([k]) => z.has(k) || (k === 'grassy-woodland' && z.has('woodland-ridge'))).reduce((a, [, v]) => a + v, 0);
+        const own = Object.entries(h.m).filter(([k]) => z.has(k) || (DRY_WOODLAND.includes(k) && z.has('woodland-ridge'))).reduce((a, [, v]) => a + v, 0);
         share *= own / h.mapped;
       }
       const need = ground.get(id);
@@ -387,9 +389,10 @@ export function problems(spot, check, { species, records, spots, profileZones, k
   // mapped creek within 300 m or sandstone under the route also counts.
   // Grassy woodland split off woodland-ridge on 26 Dec 2026 (SVTM Grassy
   // Woodlands): a zone researched as woodland where the map now says grassy
-  // woodland is still woodland.
+  // woodland is still woodland. The same goes for mallee and dry inland
+  // woodland (SVTM Semi-arid Woodlands), its own zone since 27 Dec 2026.
   const present = (h) => mapped(h) >= limits.habitatPct
-    || (h === 'woodland-ridge' && mapped('woodland-ridge') + mapped('grassy-woodland') >= limits.habitatPct)
+    || (h === 'woodland-ridge' && mapped('woodland-ridge') + mapped('grassy-woodland') + mapped('mallee-woodland') >= limits.habitatPct)
     || (h === 'wetland-creek' && best((o) => o.freshM + o.tidalM + o.headwaters.wide) > 0)
     || (h === 'heath-rock' && best((o) => o.sandstonePct) >= limits.sandstonePct);
   for (const z of spot.zones) {
