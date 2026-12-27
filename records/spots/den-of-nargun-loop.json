@@ -1,0 +1,226 @@
+{
+  "id": "den-of-nargun-loop",
+  "name": "Den of Nargun Loop",
+  "subareaId": "mitchell-river",
+  "location": {
+    "lat": -37.7,
+    "lng": 147.365,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Den of Nargun picnic area",
+    "lat": -37.704,
+    "lng": 147.3609,
+    "note": "Car park at the picnic area.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/mitchell-river-national-park/mitchell-river-national-park-visitor-guide.pdf",
+        "title": "Parks Victoria, Mitchell River visitor guide: how to get there",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 5
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mitchell-river-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Den of Nargun Loop",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/mitchell-river-national-park/mitchell-river-national-park-visitor-guide.pdf",
+      "title": "Parks Victoria: Mitchell River visitor guide: Den of Nargun Loop, from the picnic area",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.7&lng=147.365&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 89,
+    "last90Days": 3,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Rainforest gully",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dendys-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mccoys-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.6,
+    "ascentM": 121,
+    "surface": "Steep steps, uneven rock"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at creeks, soaks and pools. Never step into the swamp.",
+    "Check trunks and low shrubs by headlamp for tree frogs. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep, slippery steps and creek stones",
+    "Do not enter the cave: look from a distance",
+    "Very remote: carry water and tell someone your plans",
+    "Ticks and leeches: check yourself after",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/mitchell-river-national-park/mitchell-river-national-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Mitchell River visitor guide: Den of Nargun Loop, from the picnic area",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.7&lng=147.365&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Iguana Creek",
+  "state": "VIC"
+}

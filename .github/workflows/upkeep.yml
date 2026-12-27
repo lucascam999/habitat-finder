@@ -1,0 +1,62 @@
+name: Spot upkeep
+
+# Weekly: is every live spot still what we said it is? Lays every walk and
+# drive over the newest OpenStreetMap (tracks gone, shifted or closed) and asks
+# every source page whether it is still there (scripts/upkeep/). Writes what to
+# look at to the `upkeep` branch: no commit to main, no deploy, nothing shown in
+# the app, and no spot is ever taken out by it. No AI and no secrets.
+# Park closures are park-alerts.yml's job. Fails, and GitHub emails the owner,
+# only when the check itself could not run: the last good report stays.
+
+on:
+  schedule:
+    - cron: '23 2 * * 3'
+      timezone: 'Australia/Sydney'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upkeep
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PUB: ${{ github.workspace }}/../upkeep
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install pyarrow shapely
+      - name: Last week's report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Only a branch that isn't there yet starts empty: a failed read must stop here.
+          found="$(git ls-remote --heads "$url" upkeep)"
+          if [ -n "$found" ]; then
+            git clone -q --depth 1 --branch upkeep "$url" "$PUB"
+          else
+            git init -q -b upkeep "$PUB" && git -C "$PUB" remote add origin "$url"
+          fi
+          git -C "$PUB" config user.name "habitat-finder-upkeep"
+          git -C "$PUB" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Lay every walk over the newest map
+        run: python3 -I scripts/upkeep/tracks.py "$RUNNER_TEMP/tracks.json"
+      - name: Ask every source page
+        run: node scripts/upkeep/links.mjs "$RUNNER_TEMP/links.json" --state "$PUB/state.json"
+      - name: Write the report
+        run: |
+          node scripts/upkeep/report.mjs --tracks "$RUNNER_TEMP/tracks.json" --links "$RUNNER_TEMP/links.json" --dir "$PUB"
+          cat "$PUB/README.md" >> "$GITHUB_STEP_SUMMARY"
+          cd "$PUB" && git add -A
+          git diff --cached --quiet || { git commit -qm "Upkeep $(date -u +%Y-%m-%d)" && git push -q origin upkeep; }

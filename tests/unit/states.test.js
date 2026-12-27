@@ -63,3 +63,10 @@ test('pollution outside NSW: its own words, and no list is never read as none', 
   assert.match(qld.note, /no public map of contaminated or PFAS sites/);
   assert.match(view({ sources: [], smallHit: 0, unknown: true }, 'ACT').note, /unknown/);
 });
+
+test('a plain carpet python is a Diamond Python in East Gippsland and the inland one in the Mallee', async () => {
+  const { isInland } = await import('../../src/scoring/local.js');
+  assert.equal(isInland(-37.68, 148.55), false);
+  assert.equal(isInland(-36.65, 144.22), true);
+  assert.equal(isInland(-36.4, 148.4), true, 'north of 37.2 S the old line holds');
+});

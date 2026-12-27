@@ -11,7 +11,8 @@
 //
 // Cadence adapts to the number of spots so the whole feed stays inside
 // DAILY_BUDGET calls a day (the free limit is 10,000): every 3 hours while it
-// fits, less often as spots grow. Skips when the previous file is newer than that.
+// fits, less often as spots grow. When the previous file is newer than that, only
+// spots it lacks are asked for and added to it.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { batchUrl, gridKey, splitStorms, SOURCE } from '../src/scoring/forecast.js';
@@ -55,6 +56,14 @@ export function trimPast(om) {
   return from > 0 ? { ...om, hourly: Object.fromEntries(Object.entries(om.hourly).map(([k, v]) => [k, v.slice(from)])) } : om;
 }
 
+/** The last feed with newly added places joined in, on the last feed's own time; null when the hours differ (a new day began). */
+export function joinFeed(prev, extra) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (!same(prev.hourlyTime, extra.hourlyTime) || !same(prev.dailyTime, extra.dailyTime)) return null;
+  const places = { ...prev.places, ...extra.places };
+  return { ...prev, places: Object.fromEntries(Object.keys(places).sort().map((k) => [k, places[k]])) };
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
@@ -70,10 +79,20 @@ async function main() {
     try {
       const prev = JSON.parse(readFileSync(previous));
       const ageH = (Date.now() - Date.parse(prev.asOf)) / 3600000;
-      const same = keys.every((k) => prev.places?.[k]);
-      if (same && ageH < every - 0.25) { console.log(`fresh enough: ${ageH.toFixed(1)} h old, refresh every ${every} h`); return; }
+      const added = keys.filter((k) => !prev.places?.[k]);
+      if (ageH < every - 0.25) {
+        if (!added.length) { console.log(`fresh enough: ${ageH.toFixed(1)} h old, refresh every ${every} h`); return; }
+        const joined = joinFeed(prev, await fetchFeed(added, stormCells(added), prev.asOf, prev.everyH));
+        if (joined) { writeFileSync(out, JSON.stringify(joined)); console.log(`added ${added.length} new places to the last feed`); return; }
+      }
     } catch { /* fetch anew */ }
   }
+  writeFileSync(out, JSON.stringify(await fetchFeed(keys, cells, null, every)));
+  console.log(`${keys.length} places, about ${Math.round(keys.length * callsPerPlace() + cells.length)} calls, refresh every ${every} h`);
+}
+
+/** Ask Open-Meteo for these places and pack the answers. No time given: now. */
+async function fetchFeed(keys, cells, asOf, every) {
   const ask = async (url) => {
     let body = null;
     for (let attempt = 0; attempt < 4 && !body; attempt++) {
@@ -92,7 +111,7 @@ async function main() {
     if (list.length !== order.length) throw new Error('Open-Meteo answer does not match the request');
     order.forEach((k, j) => { byKey[k] = list[j]; });
     // About 120 calls a request, one every 30 s: well under 600 a minute.
-    await sleep(30000);
+    if (keys.length > CHUNK) await sleep(30000);
   }
   // The storm check (src/scoring/storms.js). Without it the main forecast stands alone, so a failure is not fatal.
   const answers = {};
@@ -104,9 +123,7 @@ async function main() {
   } catch (err) { console.error(`Storm check incomplete: ${err.message}`); }
   console.log(`storm check: ${Object.keys(answers).length} of ${cells.length} cells`);
   const slim = Object.fromEntries(Object.entries(byKey).map(([k, om]) => [k, trimPast(om)]));
-  const feed = packFeed(addStorms(slim, answers), new Date().toISOString(), every);
-  writeFileSync(out, JSON.stringify(feed));
-  console.log(`${keys.length} places, about ${Math.round(keys.length * callsPerPlace() + cells.length)} calls, refresh every ${every} h`);
+  return packFeed(addStorms(slim, answers), asOf ?? new Date().toISOString(), every);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((err) => { console.error(err.message); process.exit(1); });

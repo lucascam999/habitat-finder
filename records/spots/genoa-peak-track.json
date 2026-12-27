@@ -1,0 +1,196 @@
+{
+  "id": "genoa-peak-track",
+  "name": "Genoa Peak Track",
+  "subareaId": "mallacoota",
+  "location": {
+    "lat": -37.53,
+    "lng": 149.623,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Genoa Peak picnic area",
+    "lat": -37.5264,
+    "lng": 149.6158,
+    "note": "Car park at the end of the gravel road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/croajingolong-national-park/croajingolong-np-visitor-guide.pdf",
+        "title": "Parks Victoria, Croajingolong visitor guide: a gravel road leads to the Genoa Peak picnic area",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 7
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "croajingolong-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Genoa Peak Lookout Track",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/genoa-peak",
+      "title": "Parks Victoria: Genoa Peak: picnic area and walk to the top",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.53&lng=149.623&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 80,
+    "last90Days": 11,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Granite top",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "haswells-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "black-rock-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.5,
+    "ascentM": 288,
+    "surface": "Steep bush track, ladders near the top"
+  },
+  "howTo": [
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Check trunks and low shrubs by headlamp for tree frogs. Look only.",
+    "On sunny days look for skinks and snakes basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep granite and ladders near the top: turn back below them at night",
+    "Parks staff shoot deer here at times: check the park page the same day, and wear a light",
+    "Very remote: carry water and tell someone your plans",
+    "Ticks and leeches: check yourself after",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/genoa-peak",
+        "title": "Parks Victoria: Genoa Peak: picnic area and walk to the top",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.visitgippsland.com.au/products/genoa-peak-walk",
+        "title": "Visit Gippsland: Genoa Peak Walk, ends with rock hopping and ladders",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.53&lng=149.623&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Genoa",
+  "state": "VIC"
+}

@@ -15,7 +15,7 @@ beside houses when either is true:
 The real bush starts at the first point with 150 m of track ahead clear of both.
 Outside NSW the lots and housing land come from that state's maps (scripts/states).
 """
-import importlib.util, json, math, subprocess, sys, time, urllib.parse, urllib.request
+import importlib.util, json, math, runpy, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
@@ -25,8 +25,8 @@ from shapely.ops import nearest_points, unary_union
 from shapely.prepared import prep
 from shapely.strtree import STRtree
 
-RELEASE = '2026-12-16.0'
 ROOT = Path(__file__).resolve().parents[2]
+RELEASE = runpy.run_path(str(ROOT / 'scripts' / 'overture.py'))['latest']()
 LOTS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8'
 ZONES = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2'
 HOUSING = "SYM_CODE IN ('R1','R2','R3','R4','R5','C4','RU5')"

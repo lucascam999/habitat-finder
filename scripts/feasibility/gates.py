@@ -10,15 +10,15 @@ that avoids a gate. gatesOnDrive lists the gates left with no way round:
 not that none exists: read what the land manager says as well, then set
 parking.nightGate on the spot. tests/unit/night-gate.test.js compares the two.
 """
-import heapq, json, math, subprocess, sys
+import heapq, json, math, runpy, subprocess, sys
 from pathlib import Path
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
 from shapely import wkb
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
-RELEASE = '2026-12-16.0'
 ROOT = Path(__file__).resolve().parents[2]
+RELEASE = runpy.run_path(str(ROOT / 'scripts' / 'overture.py'))['latest']()
 BIG = {'motorway', 'trunk', 'primary', 'secondary'}
 NOT_ROADS = {'footway', 'path', 'steps', 'pedestrian', 'cycleway', 'bridleway'}
 PAD = 0.25  # degrees round the pins, so the main road is inside

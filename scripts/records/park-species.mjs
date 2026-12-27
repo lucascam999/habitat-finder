@@ -15,7 +15,8 @@ export const PLACE_ACCESS = {
   'Berowra Valley National Park and Berowra Valley Regional Park': ['berowra-valley-np'],
   "Marramarra NP, Muogamarra NR, Maroota and Wiseman's Ferry historic sites": ['marramarra-np'],
   'Marramarra National Park, Muogamarra Nature Reserve and Maroota Historic Site': ['marramarra-np'],
-  'Ku-ring-gai Chase National Park': ['kcnp', 'kcnp-west-head']
+  'Ku-ring-gai Chase National Park': ['kcnp', 'kcnp-west-head'],
+  'Heathlands in the East Gippsland parks': ['croajingolong-np', 'cape-conran-cp']
 };
 
 /** Council reserves: one access record covers many, so these are matched to the spot in that reserve. */

@@ -1,13 +1,21 @@
-// Explore tab (Lucas, 27 Dec 2026): a photo list of regions worth a trip, the
-// same regions as a season calendar, and a page for each region. The walks are
+// Explore tab (Lucas, 27 Dec 2026): trip plans by time, a photo list of
+// regions worth a trip, the same regions as a season calendar, and a page for
+// each trip and region. The walks are
 // the app's own checked spots, found by where they are.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { MONTHS, SEASONS, SORTS, bestMonths, noticesFor, placeOf, placesIn, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
+import { kmBetween } from './data.js';
 import { savedMark, targetMark } from './marks.js';
 import { credit, photoUrl } from './species-photos.js';
+import { roadInNote } from './road-in.js';
+import { goLevel } from './scoring/go.js';
+import { pct } from './scoring/view.js';
 import { matchesMode } from './spot-filter.js';
+import { loadTargets } from './targets.js';
+import { BASIS, datesLabel, nightLabel, openWalks, PICKS, tripsToShow, timeOfYear } from './trips-core.js';
 
 const PHOTOS = 'data/explore';
+const VIEWS = [['trips', 'Trips'], ['photos', 'Photos'], ['calendar', 'Calendar']];
 
 function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
@@ -27,6 +35,7 @@ const button = (attrs, onClick, ...kids) => {
  * @param {HTMLElement} root
  * @param {object} data  checked app data
  * @param {{ kmTo: (at: {lat: number, lng: number}) => number, month: () => number, closures: () => Map,
+ *   today: () => string, trips: () => Promise<object|null>,
  *   openSpot: (id: string) => void, openSpecies: (id: string) => void, scroller: HTMLElement, place?: object }} ctx
  */
 export function renderExplore(root, data, ctx) {
@@ -36,16 +45,23 @@ export function renderExplore(root, data, ctx) {
   const photosOf = new Map((data['species-photos'] || []).map((p) => [p.id, p.photos]));
   const kept = ctx.place || {};
   const state = {
-    view: kept.view === 'calendar' ? 'calendar' : 'photos',
+    view: VIEWS.some(([id]) => id === kept.view) ? kept.view : 'trips',
     place: placesIn(regions).includes(kept.place) ? kept.place : 'All',
     sort: SORTS.some(([id]) => id === kept.sort) ? kept.sort : 'season',
-    region: regions.some((r) => r.id === kept.region) ? kept.region : null
+    region: regions.some((r) => r.id === kept.region) ? kept.region : null,
+    time: typeof kept.time === 'string' ? kept.time : null, // the time picked on Trips
+    trip: typeof kept.trip === 'string' ? kept.trip : null // the time of the trip open, with its region
   };
+  let chipsAt = 0;
+  let plans; // undefined until asked for, null when they can't be had
+  let asked = null;
+  const more = new Set(); // times showing every trip
+  const page = () => (state.region ? `${state.region} ${state.trip ?? ''}` : null);
   // Where each page was scrolled to, so coming back lands on the same region or walk.
   const tops = new Map();
   let map = null;
   ctx.scroller.addEventListener('scroll', () => {
-    if (document.body.dataset.view === 'explore') tops.set(state.region, ctx.scroller.scrollTop);
+    if (document.body.dataset.view === 'explore') tops.set(page(), ctx.scroller.scrollTop);
   }, { passive: true });
 
   const open = (region) => found.get(region.id).filter((s) => ctx.closures().get(s.id)?.status !== 'closed');
@@ -92,7 +108,7 @@ export function renderExplore(root, data, ctx) {
   function drawList() {
     const pick = (key, value) => () => { state[key] = value; drawList(); };
     const views = el('div', { class: 'seg ex-views', role: 'group', 'aria-label': 'Show as' },
-      ...[['photos', 'Photos'], ['calendar', 'Calendar']].map(([id, label]) => button({ 'data-explore-view': id, 'aria-pressed': String(state.view === id) }, pick('view', id), label)));
+      ...VIEWS.map(([id, label]) => button({ 'data-explore-view': id, 'aria-pressed': String(state.view === id) }, pick('view', id), label)));
     const places = el('div', { class: 'ex-places', role: 'group', 'aria-label': 'State or country' },
       ...['All', ...placesIn(regions)].map((p) => button({ class: 'chip', 'data-place': p, 'aria-pressed': String(state.place === p) }, pick('place', p), p)));
     const sort = el('select', { 'aria-label': 'Sort regions', id: 'explore-sort' },
@@ -102,6 +118,10 @@ export function renderExplore(root, data, ctx) {
     const rows = sortRegions(regions
       .filter((r) => (state.place === 'All' || placeOf(r) === state.place) && open(r).length)
       .map((region) => ({ region, km: ctx.kmTo(region.centre) })), state.sort, ctx.month());
+    if (state.view === 'trips') {
+      root.replaceChildren(el('h2', {}, 'Explore'), el('p', { class: 'ex-lead' }, 'Trips worth planning, from this week to about two months ahead.'), views, ...tripCards());
+      return;
+    }
     const calendar = state.view === 'calendar';
     // With several states on, the calendar reads best a state at a time.
     const groups = calendar && state.place === 'All' ? placesIn(rows.map((r) => r.region)) : [null];
@@ -150,6 +170,124 @@ export function renderExplore(root, data, ctx) {
     });
   }
 
+  /** What a trip's nights look like, in the app's words: a forecast is judged like any night, a time of year by the region's own calendar. */
+  const verdict = (region, time, trip) => {
+    if (time.basis === 'usual') return timeOfYear(region.season, trip.nights[0]);
+    const go = goLevel(trip.pct);
+    return { word: go.word, go: go.level };
+  };
+  const tripDates = (time, trip) => (time.basis === 'usual' ? `Around ${datesLabel(trip.nights[0], trip.nights.at(-1), { weekday: false })}` : datesLabel(trip.nights[0], trip.nights.at(-1)));
+  const chance = (p) => `${pct(p)}%`;
+  /** The finds worth naming: the likeliest target, then what the region is known for. */
+  function headline(region, trip) {
+    const targets = new Set(loadTargets());
+    const known = new Set(region.notable);
+    const pick = (test) => trip.species.filter(([id, p]) => test(id) && pct(p) >= 1 && species.has(id));
+    const target = pick((id) => targets.has(id));
+    const other = pick((id) => known.has(id) && !targets.has(id));
+    return [...target.slice(0, other.length ? 1 : 2), ...other].slice(0, 2);
+  }
+  const byId = new Map(regions.map((r) => [r.id, r]));
+  const shownTimes = () => tripsToShow(plans, {
+    today: ctx.today(),
+    keep: (id) => byId.has(id) && open(byId.get(id)).length > 0,
+    kmApart: (a, b) => kmBetween(byId.get(a).centre, byId.get(b).centre)
+  });
+
+  /** Layout A (Lucas, 28 Dec 2026): pick a time along the top, then a few big cards for it. */
+  function tripCards() {
+    if (plans === undefined) {
+      // Asked for once, and only when Explore is opened.
+      if (document.body.dataset.view === 'explore') asked ??= ctx.trips().then((file) => { plans = file; if ((state.view === 'trips' && !state.region) || state.trip) draw(); });
+      return [el('div', { class: 'card empty muted', role: 'status' }, 'Getting the trip plans.')];
+    }
+    const times = plans ? shownTimes() : [];
+    if (!times.length) return [el('div', { class: 'card empty muted' }, plans ? 'No trips in the next two months.' : 'The trip plans could not be loaded. Try again with a signal.')];
+    const time = times.find((t) => t.id === state.time) ?? times[0];
+    const chips = el('div', { class: 'ex-times', role: 'group', 'aria-label': 'When' }, ...times.map((t) => button({ class: 'chip', 'data-time': t.id, 'aria-pressed': String(t === time) }, () => {
+      state.time = t.id;
+      drawList();
+      root.querySelector(`[data-time="${t.id}"]`)?.focus({ preventScroll: true });
+    }, t.label)));
+    chips.addEventListener('scroll', () => { chipsAt = chips.scrollLeft; }, { passive: true });
+    // Back where the row was, with the chosen time in sight.
+    requestAnimationFrame(() => {
+      chips.scrollLeft = chipsAt;
+      const on = chips.querySelector('[aria-pressed="true"]');
+      if (on && (on.offsetLeft < chips.scrollLeft || on.offsetLeft + on.offsetWidth > chips.scrollLeft + chips.clientWidth)) chips.scrollLeft = on.offsetLeft - 40;
+    });
+    const all = more.has(time.id);
+    const first = time.picks || PICKS;
+    return [chips,
+      el('p', { class: 'meta ex-basis' }, `${datesLabel(time.from, time.to, { weekday: false })}. ${BASIS[time.basis]}`),
+      el('div', { class: 'ex-list' }, ...time.trips.slice(0, all ? undefined : first).map((trip) => tripCard(time, trip))),
+      ...(time.trips.length > first ? [button({ class: 'link ex-more-trips', 'aria-expanded': String(all) }, () => { if (all) more.delete(time.id); else more.add(time.id); drawList(); root.querySelector('.ex-more-trips')?.focus({ preventScroll: true }); }, all ? 'Show fewer' : `Show ${time.trips.length - first} more places`)] : [])];
+  }
+  function tripCard(time, trip) {
+    const region = byId.get(trip.region);
+    const v = verdict(region, time, trip);
+    const finds = headline(region, trip);
+    const photo = region.photos[0];
+    return button({ class: 'ex-card ex-trip', 'data-trip': region.id }, () => show(region.id, { trip: time.id }),
+      el('span', { class: 'ex-pic' }, picture(photo), el('small', { class: 'ex-credit' }, `${photo.by}, ${photo.licence}`)),
+      el('span', { class: 'ex-body' },
+        el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${v.go}` }, v.word)),
+        el('span', { class: 'ex-nums' }, el('b', {}, tripDates(time, trip))),
+        el('span', { class: 'ex-sub' }, `${kmText(region)}, ${count(trip.nights.length, 'night')}`),
+        finds.length ? el('span', { class: 'ex-finds' }, ...finds.map(([id, p]) => el('span', {}, ...[targetMark(id)].filter(Boolean), `${species.get(id).commonName} ${chance(p)}`))) : null));
+  }
+
+  /** Why these nights: the weather behind the plan and the moon, in plain words. */
+  function whyThen(time, trip) {
+    const w = trip.weather;
+    const moon = w.moon < 0.15 ? 'Dark nights, with little or no moon.' : w.moon > 0.55 ? 'A bright moon, which some geckos and snakes avoid.' : 'Some moonlight.';
+    const lines = w.from === 'forecast'
+      ? [`Evenings near ${w.evening}\u00b0C, with ${w.rain72 >= 1 ? `${w.rain72} mm of rain` : 'no real rain'} in the three days before.`, w.gust > 40 ? `Gusts up to ${w.gust} km/h are forecast, so expect one night to be too windy.` : null]
+      : [`Evenings are usually near ${w.evening}\u00b0C. About ${Math.round(w.wet * 10) * 10}% of nights have had rain in the three days before.`, `Over the past ten years, ${Math.round((trip.suits ?? 0) * 20) * 5}% of nights around then suited the animals here.`];
+    return [...lines, moon].filter(Boolean).join(' ');
+  }
+
+  function drawTrip(region, time, trip) {
+    const spots = new Map(found.get(region.id).map((s) => [s.id, s]));
+    const isOpen = (id) => spots.has(id) && ctx.closures().get(id)?.status !== 'closed';
+    const { walks, days } = openWalks(trip, isOpen);
+    const all = [...walks, ...days].map((id) => spots.get(id));
+    const v = verdict(region, time, trip);
+    const { shut, notices } = noticesFor(found.get(region.id), ctx.closures());
+    const roads = all.map((s) => [s, roadInNote(s)]).filter(([, note]) => note);
+    const targets = new Set(loadTargets());
+    const rows = trip.species.filter(([id, p]) => species.has(id) && pct(p) >= 1);
+    const first = [...rows.filter(([id]) => targets.has(id)), ...rows.filter(([id]) => !targets.has(id))];
+    const speciesChance = ([id, p]) => { const row = speciesRow(id); row.append(el('b', { class: 'ex-chance' }, chance(p))); return row; };
+    const mapBox = el('div', { class: 'ex-map', role: 'application', 'aria-label': `Map of this trip's walks in ${region.name}` });
+    root.replaceChildren(
+      button({ class: 'link ex-back', 'data-explore-back': '' }, () => close(), '\u2039 All trips'),
+      el('h2', {}, region.name),
+      el('p', { class: 'ex-lead' }, `${tripDates(time, trip)}. ${kmText(region)}, near ${listOf(region.towns)}.`),
+      el('div', { class: 'ex-photos', tabindex: '0', role: 'group', 'aria-label': 'Photos' }, el('figure', {}, picture(region.photos[0]),
+        el('figcaption', {}, region.photos[0].caption, el('small', {}, link(region.photos[0].page, `${region.photos[0].by}, ${region.photos[0].licence}`))))),
+      el('h3', {}, 'Why then'),
+      el('p', { class: 'ex-why' }, el('b', { class: `ex-now go-${v.go}` }, `${v.word}.`), ` ${whyThen(time, trip)}`),
+      el('p', { class: 'meta' }, BASIS[time.basis]),
+      el('h3', {}, 'Night by night'),
+      el('div', { class: 'ex-spots' }, ...walks.map((id, i) => el('div', { class: 'ex-night' }, el('b', {}, time.basis === 'usual' ? `Night ${i + 1}` : nightLabel(trip.nights[i])), spotRow(spots.get(id))))),
+      ...(days.length ? [el('h3', {}, 'By day'), el('div', { class: 'ex-spots' }, ...days.map((id) => spotRow(spots.get(id))))] : []),
+      mapBox,
+      el('h3', {}, 'Chance over the trip'),
+      el('p', { class: 'meta' }, 'Estimates, for about 2 hours of looking on each walk.'),
+      el('div', { class: 'ex-species-list' }, ...first.slice(0, 8).map(speciesChance)),
+      ...(first.length > 8 ? [el('details', { class: 'ex-more' }, el('summary', {}, `${first.length - 8} more`), el('div', { class: 'ex-species-list' }, ...first.slice(8).map(speciesChance)))] : []),
+      el('h3', {}, 'Before you go'),
+      el('p', {}, region.stay),
+      ...(shut ? [el('p', { class: 'meta' }, `${count(shut, 'spot in this region is', 'spots in this region are')} closed and left out.`)] : []),
+      el('ul', { class: 'ex-notices' }, ...roads.map(([s, note]) => el('li', {}, el('b', {}, s.name), ` ${note.title}`)),
+        ...notices.map((a) => el('li', {}, el('b', {}, a.park), ' ', a.source?.url ? link(a.source.url, a.title) : a.title)),
+        el('li', {}, 'Check closures and the forecast again just before you leave.')),
+      button({ class: 'chip ex-about', 'data-about-region': '' }, () => show(region.id), `All walks in ${region.name}`),
+      el('p', { class: 'meta' }, 'Weather: ', link('https://open-meteo.com/', 'Open-Meteo'), `, plans made ${datesLabel(plans.date, plans.date, { weekday: false }).split(' to ')[1]}.`));
+    if (all.length) drawMap(mapBox, all);
+  }
+
   function drawRegion(region) {
     const now = ctx.month();
     const spots = open(region).sort((a, b) => a.name.localeCompare(b.name));
@@ -161,7 +299,7 @@ export function renderExplore(root, data, ctx) {
     const mapBox = el('div', { class: 'ex-map', role: 'application', 'aria-label': `Map of walks and cruises in ${region.name}` });
     const rest = region.speciesFound.filter((id) => !region.notable.includes(id));
     root.replaceChildren(
-      button({ class: 'link ex-back', 'data-explore-back': '' }, () => close(), '\u2039 All regions'),
+      button({ class: 'link ex-back', 'data-explore-back': '' }, () => close(), state.view === 'trips' ? '\u2039 All trips' : '\u2039 All regions'),
       el('h2', {}, region.name),
       el('p', { class: 'ex-lead' }, `${placeOf(region)}, ${kmText(region)}. Near ${listOf(region.towns)}.`),
       el('div', { class: 'ex-photos', tabindex: '0', role: 'group', 'aria-label': 'Photos' }, ...region.photos.map((p) => el('figure', {}, picture(p),
@@ -192,21 +330,31 @@ export function renderExplore(root, data, ctx) {
     map?.remove();
     map = null;
     const region = regions.find((r) => r.id === state.region);
+    if (region && state.trip) {
+      if (plans === undefined) { root.replaceChildren(...tripCards()); return; }
+      const time = plans?.times.find((t) => t.id === state.trip);
+      const trip = time?.trips.find((t) => t.region === region.id);
+      if (trip) { drawTrip(region, time, trip); return; }
+      state.trip = null; // that time has passed: the region itself is still worth opening
+    }
     if (region) drawRegion(region); else drawList();
   }
-  const land = () => { ctx.scroller.scrollTop = tops.get(state.region) || 0; };
+  const land = () => { ctx.scroller.scrollTop = tops.get(page()) || 0; };
 
   /** Open a region. The address gets it too, so the phone's back button returns to the list. */
-  function show(id, { push = true } = {}) {
+  function show(id, { push = true, trip = null } = {}) {
     if (!regions.some((r) => r.id === id)) return;
-    tops.delete(id);
     state.region = id;
-    if (push && location.hash !== `#region=${id}`) history.pushState(null, '', `#region=${id}`);
+    state.trip = trip;
+    tops.delete(page());
+    const at = `#region=${id}${trip ? `&trip=${trip}` : ''}`;
+    if (push && location.hash !== at) history.pushState(null, '', at);
     draw();
     land();
   }
   function close() {
     state.region = null;
+    state.trip = null;
     if (location.hash.startsWith('#region=')) history.replaceState(null, '', location.pathname + location.search);
     draw();
     land();
@@ -216,7 +364,7 @@ export function renderExplore(root, data, ctx) {
     show, close,
     isOpen: () => state.region !== null,
     /** The tab is on screen again: the start point, stars or closures may have changed. */
-    refresh() { const top = tops.get(state.region) || 0; draw(); tops.set(state.region, top); land(); },
+    refresh() { const top = tops.get(page()) || 0; draw(); tops.set(page(), top); land(); },
     place: () => ({ ...state })
   };
 }

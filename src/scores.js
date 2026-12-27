@@ -156,6 +156,7 @@ export function createScorer(data, opts = {}) {
     if (!s) return { reason: 'No forecast: the weather service did not answer' };
     if (!rec) return { reason: 'No sighting records for this spot yet' };
     const om = s.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    if (!om) return { reason: 'New here, so its forecast is still on the way' };
     const inputs = {};
     try {
       // The night groups share a search window, so its weather is read once.
@@ -168,9 +169,21 @@ export function createScorer(data, opts = {}) {
     } catch {
       return { reason: `No forecast for ${day}` };
     }
+    return { score: scoreOn(spot, day, inputs, rec) };
+  }
+  /** A spot's score on a date, from weather inputs and records already in hand. */
+  function scoreOn(spot, day, inputs, rec) {
     if (!listed.has(spot.id)) listed.set(spot.id, spotSpecies({ spot, profiles: profilesAt(spot), local: rec.local, herpTotal: rec.herpTotal, threatened, habitat: habitatFor(spot), speciesGroup, runoff: runoff.has(spot.id), lift }));
     const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs, rec.local), recent: recentAt(fresh, spot.id, day, (id) => speciesGroup.get(id)), lift });
-    return { score: { ...score, region: regionAt(spot)?.id ?? null } };
+    return { ...score, region: regionAt(spot)?.id ?? null };
+  }
+  /**
+   * The same, for the trip planner (scripts/trips), which brings its own
+   * weather: a region's forecast, or nights from past years. Null without records.
+   */
+  function scoreGiven(spot, day, inputs) {
+    const rec = recordsFromFile(fileRecords.get(spot.id));
+    return rec ? scoreOn(spot, day, inputs, rec) : null;
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [], profilesFor: (id) => regional.profilesFor((data['regional-profiles'] || []).find((r) => r.id === id) ?? null) });
 
@@ -411,6 +424,7 @@ export function createScorer(data, opts = {}) {
         .catch((err) => {
           console.warn('[habitat-finder] score failed', spot.id, err);
           unscored.set(spot.id, 'Scoring failed');
+          refresh();
           return null;
         })
         .finally(() => pending.delete(spot.id)));
@@ -549,5 +563,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

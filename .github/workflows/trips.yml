@@ -1,0 +1,55 @@
+name: Trip plans
+
+# Makes the trip plans on the Explore tab each morning: which regions, which
+# nights and which walks, from this week to about two months ahead
+# (scripts/trips/build.mjs). Rules only, no AI and no secrets. Weather from
+# Open-Meteo (free for non-commercial use, CC BY 4.0): about 150 calls a day, and
+# more only when a new region or month needs its past weather, capped at 4,000 a
+# run against the free 10,000 a day. The files live alone on the `trips` branch,
+# one commit, replaced each time, so nothing is added to main and nothing deploys.
+
+on:
+  schedule:
+    # About 5am Sydney, after the overnight forecast update.
+    - cron: '20 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trips
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Last plans and the past weather saved so far
+        run: |
+          mkdir "$RUNNER_TEMP/pub"
+          for f in trips.json past-nights.json; do
+            curl -sfL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/trips/$f" -o "$RUNNER_TEMP/pub/$f" || rm -f "$RUNNER_TEMP/pub/$f"
+          done
+      - name: Make the plans
+        run: node scripts/trips/build.mjs --out "$RUNNER_TEMP/pub/trips.json" --past "$RUNNER_TEMP/pub/past-nights.json"
+      # Even when the plans fail: past weather already fetched is kept, and the last plans stay.
+      - name: Publish to the trips branch
+        if: ${{ !cancelled() }}
+        run: |
+          cd "$RUNNER_TEMP/pub"
+          if [ ! -f past-nights.json ]; then echo "Nothing to publish."; exit 0; fi
+          printf 'Trip plans for Herp Finder, written by .github/workflows/trips.yml on main.\nWeather from Open-Meteo (https://open-meteo.com/), CC BY 4.0.\n' > README.md
+          git init -q -b trips
+          git config user.name "habitat-finder-trips"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Trip plans $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" trips
+        env:
+          GH_TOKEN: ${{ github.token }}

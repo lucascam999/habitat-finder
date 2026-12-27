@@ -20,6 +20,8 @@ export const GRID = 0.001;
 export const MAX_AGE_MIN = 30;
 /** An Open-Meteo forecast up to this old can carry a MET Norway refresh. */
 export const BACKUP_BASE_H = 48;
+/** With nothing newer to be had, a forecast up to this old is used and labelled with its time. */
+export const LAST_GOOD_H = 12;
 /** Where the forecast came from, shown in the app. */
 export const SOURCE = { name: 'Open-Meteo', url: 'https://open-meteo.com/' };
 const KEY = 'hf.forecast.v2';
@@ -141,15 +143,19 @@ export async function getSnapshot({ places, fetcher = fetch, storage = null, now
   const need = new Set(places.map((p) => gridKey(p.lat, p.lng)));
   const kept = await readStore(storage);
   const covers = (s) => s && [...need].every((k) => s.byKey?.[k]);
+  // A few places without a forecast (spots added since) never take the rest down with them.
+  const some = (s) => s && [...need].some((k) => s.byKey?.[k]);
+  const young = (s) => now() - Date.parse(s.asOf) < LAST_GOOD_H * 3600000;
   if (covers(kept) && now() - Date.parse(kept.asOf) < MAX_AGE_MIN * 60000) return { ...kept, stale: false };
   // The shared forecast first; only spots it lacks (new since its last run) are asked for directly.
   let shared = null;
+  let late = null; // the shared forecast when its next run is overdue
   if (sharedUrl) {
     try {
       const res = await fetcher(sharedUrl);
       if (res.ok) shared = unpackFeed(await res.json());
     } catch { /* ask Open-Meteo below */ }
-    if (shared && now() - Date.parse(shared.asOf) >= sharedMaxH(shared) * 3600000) shared = null;
+    if (shared && now() - Date.parse(shared.asOf) >= sharedMaxH(shared) * 3600000) { late = shared; shared = null; }
     // A kept copy at least as new as the feed gives the same numbers with no change.
     if (shared && covers(kept) && Date.parse(kept.asOf) >= Date.parse(shared.asOf)) return { ...kept, stale: false };
   }
@@ -160,18 +166,20 @@ export async function getSnapshot({ places, fetcher = fetch, storage = null, now
     const got = await fetchDirect(missing, fetcher, timezone);
     // Spots the feed lacks are fetched now; the feed's own time is kept as the older one.
     if (got) fresh = shared ? { ...shared, byKey: { ...shared.byKey, ...got } } : { asOf: new Date(now()).toISOString(), source: SOURCE.name, byKey: got };
+    // No answer for the new ones: everywhere else still has its forecast, and those few wait for the next run.
+    else if (some(shared)) fresh = shared;
   }
   if (fresh) { await keep(storage, fresh); return { ...fresh, stale: false }; }
   // Open-Meteo failed. Backup: MET Norway refreshes the hours ahead inside the
   // last good Open-Meteo forecast (it has no past weather of its own).
   const base = kept?.base ?? kept;
-  if (covers(base) && now() - Date.parse(base.asOf) < BACKUP_BASE_H * 3600000) {
-    const backup = await metnoSnapshot(base, need, fetcher, now, timezone);
+  if (some(base) && now() - Date.parse(base.asOf) < BACKUP_BASE_H * 3600000) {
+    const backup = await metnoSnapshot(base, [...need].filter((k) => base.byKey[k]), fetcher, now, timezone);
     if (backup) { await keep(storage, backup); return { ...backup, stale: false }; }
   }
-  // Refresh failed: the last good snapshot, if it covers these places and is from the last 12 hours.
-  if (covers(kept) && now() - Date.parse(kept.asOf) < 12 * 3600000) return { ...kept, stale: true };
-  return null;
+  // Refresh failed: the newest good snapshot from the last 12 hours, kept here or shared.
+  const last = [late, kept].filter((s) => some(s) && young(s)).sort((a, b) => Date.parse(b.asOf) - Date.parse(a.asOf))[0];
+  return last ? { ...last, stale: true } : null;
 }
 
 /** Open-Meteo directly, CHUNK places a request (side by side); null unless every part answers. */

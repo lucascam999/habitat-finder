@@ -5,6 +5,7 @@
 // app-only fields (times of finds, the weather snapshot), which the
 // calibration export strips so the file drops straight into data/.
 
+import { cleanConditions } from './after-walk.js';
 import { localTime } from './sydney-time.js';
 
 export const LOGS_KEY = 'hf.walkLogs.v1';
@@ -92,6 +93,8 @@ export function toSchemaRecord(log, { threatened = new Set(), micro = () => [] }
   const weather = log.weatherNote || weatherLine(log.weather);
   if (weather) out.weatherNote = weather;
   if (log.notes) out.notes = log.notes;
+  const conditions = cleanConditions(log.conditions);
+  if (conditions) out.conditions = conditions;
   return out;
 }
 

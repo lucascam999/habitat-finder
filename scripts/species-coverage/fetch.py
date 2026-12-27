@@ -41,6 +41,8 @@ BOXES = [
     (-278, -262, 1524, 1536),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland
     (-366, -360, 1460, 1470),  # Victoria: Warby Range, Chiltern and Beechworth
     (-372, -360, 1436, 1449),  # Victoria: the Goldfields, Terrick Terrick to Castlemaine
+    (-382, -372, 1482, 1502),  # Victoria: Cape Conran to Mallacoota
+    (-380, -374, 1470, 1476),  # Victoria: Mitchell River
 ]
 MIN_RECORDS = 2
 

@@ -8,14 +8,14 @@ Overpass API, so this is how OSM tracks get in. Output matches fetch-osm.mjs:
 scripts/routes/cache/osm/<spotId>.json, read by build.py for options with
 "source": "osm". Requires pyarrow and shapely.
 """
-import json, os, subprocess, sys
+import json, os, runpy, subprocess, sys
 from datetime import date
 import pyarrow.dataset as ds, pyarrow.compute as pc, pyarrow.fs as pfs
 from shapely import wkb
 
-RELEASE = '2026-12-16.0'
 PAD = 0.02
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RELEASE = runpy.run_path(os.path.join(ROOT, 'scripts', 'overture.py'))['latest']()
 SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
 subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = os.path.join(ROOT, 'scripts', 'routes', 'cache', 'osm')

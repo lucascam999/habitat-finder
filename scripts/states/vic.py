@@ -49,6 +49,7 @@ ZONE_FILE = Path(__file__).resolve().parents[2] / 'data' / 'habitat-zones.json'
 AGENT = {'User-Agent': 'herp-data/0.1'}
 IDS = 9 * 10 ** 12  # added to Vicmap ids so they never match a NSW creek id
 TIDE_SOUTH_OF = -37.4  # every Victorian inlet and tidal reach is south of this
+TIDE_REACH_M = 3000
 
 
 class NoMap(Exception):
@@ -164,7 +165,26 @@ def falls(box):
 def estuary(box):
     if box[1] > TIDE_SOUTH_OF:
         return []
-    raise NoMap('tidal water near the Victorian coast')
+    # Victoria's own estuary map can only be ordered by email, so this is put
+    # together from two maps: the vegetation map's sea, estuary water and salt
+    # plants, and the wide river water within TIDE_REACH_M of them. How far the
+    # salt runs up a river is a judgement call. It errs towards salty, so frogs
+    # are not promised beside salt water.
+    from shapely import affinity
+    from shapely.geometry import mapping, shape
+    from shapely.ops import unary_union
+    kx, ky = 88300, 111000  # metres in a degree at 37.5 S
+    metres = lambda g: affinity.scale(g, kx, ky, origin=(0, 0)).buffer(0)
+    pad = TIDE_REACH_M / kx
+    wide = (box[0] - pad, max(box[1] - pad, -39.3), box[2] + pad, min(box[3] + pad, TIDE_SOUTH_OF))
+    salt = [metres(shape(f['geometry'])) for f in vegetation(wide) if f['properties']['tidal']]
+    if not salt:
+        return []
+    near = unary_union(salt).buffer(TIDE_REACH_M)
+    rivers = [metres(shape(f['geometry'])).intersection(near) for f in shapes(f'{WATER}/1', wide, "feature_type_code='watercourse_area_river'", 'pfi')]
+    both = unary_union(salt + rivers)
+    return [{'type': 'Feature', 'geometry': mapping(affinity.scale(g, 1 / kx, 1 / ky, origin=(0, 0))), 'properties': {'TYPE': 'ESTUARY'}}
+            for g in getattr(both, 'geoms', [both]) if g.area > 0]
 
 
 def zone_code(code):
@@ -281,6 +301,10 @@ def formation(name):
     return None
 
 
+SEA = 'Sea, estuaries (includes seagrass)'  # NVIS subgroup
+TIDAL_EVC = r'mangrove|coastal saltmarsh|estuarine|seagrass'
+
+
 def vegetation(box):
     """Mapped native vegetation. """
     import pyarrow.compute as pc, pyarrow.parquet as pq
@@ -289,9 +313,10 @@ def vegetation(box):
     if not VEG.exists():
         raise NoMap(f'the Victorian vegetation file is missing: {VEG}. Get vic-evc.parquet from the habitat-data release and set VIC_VEG')
     w, s, e, n = box
-    rows = pq.read_table(VEG, columns=['g', 'evc', 'name'], filters=(pc.field('x0') < e) & (pc.field('x1') > w) & (pc.field('y0') < n) & (pc.field('y1') > s)).to_pylist()
+    rows = pq.read_table(VEG, columns=['g', 'evc', 'name', 'mvs'], filters=(pc.field('x0') < e) & (pc.field('x1') > w) & (pc.field('y0') < n) & (pc.field('y1') > s)).to_pylist()
     return [{'type': 'Feature', 'geometry': mapping(wkb.loads(r['g'])), 'properties': {
-        'name': r['name'], 'formation': formation(r['name'])}} for r in rows]
+        'name': r['name'], 'formation': formation(r['name']),
+        'tidal': r['mvs'] == SEA or bool(re.match(TIDAL_EVC, r['name'].strip(), re.I))}} for r in rows]
 
 
 def salt_marsh(box):
