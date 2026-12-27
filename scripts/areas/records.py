@@ -86,7 +86,7 @@ def flag(src, records, reserves, out):
         place = order.get(p['name'])
         # Places already high on the list need no flag.
         low = p['status'] in ('left out', 'put back') or (p['status'] == 'listed' and (place or 1e9) > half)
-        second_look = low and p.get('why') != 'no entry, or a cultural site' and len(inside or ()) >= MANY
+        second_look = low and p.get('why') != 'no entry' and len(inside or ()) >= MANY
         rows.append({'name': p['name'], 'kind': p['kind'], 'status': p['status'], 'whyLeftOut': p.get('why', ''), 'placeOnList': place or '', 'kmFromWahroonga': p['kmFrom'][0], 'kmFromMountWilson': p['kmFrom'][1],
                      'band': 'north' if p['at'][0] > -33.45 else 'south' if p['at'][0] < -33.95 else 'middle', 'bushTrackM': p['bushTrackM'],
                      'kindsRecordedInside': '' if inside is None else len(inside) or 'unknown', 'kindsRecordedNear': len(kinds) or 'unknown', 'reptileKinds': sum(g == 'R' for _, g in kinds), 'frogKinds': sum(g == 'A' for _, g in kinds), 'scarceKindsNear': '; '.join(scarce), 'secondLook': 'yes' if second_look else ''})

@@ -1,0 +1,180 @@
+{
+  "id": "grotto-point-track-dobroyd-head",
+  "name": "Grotto Point Track",
+  "subareaId": "dobroyd-head",
+  "location": {
+    "lat": -33.814,
+    "lng": 151.262,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Cutler Rd, Balgowlah Heights",
+    "lat": -33.81263,
+    "lng": 151.26385,
+    "note": "Street and lookout parking at the end of Cutler Rd. Check the signs. Houses nearby: keep noise and torches down.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "sydney-harbour-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Grotto Point Lighthouse",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site/visitor-info",
+      "title": "NPWS: Grotto Point Aboriginal engraving site (closest access is from the car park at the end of Cutler Road, about 100 m downhill)",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Sydney Harbour National Park",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.814&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 2,
+    "allTime": 585,
+    "last90Days": 53,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Coastal heath and sandstone",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.2,
+    "ascentM": 43,
+    "surface": "Steps, paved path and narrow bush track"
+  },
+  "howTo": [
+    "Take the steps down from Cutler Rd to the Spit to Manly track and turn right.",
+    "Follow it past the fenced engravings, then take the lighthouse track left along the headland.",
+    "Turn back before the lighthouse, where the headland narrows between cliffs.",
+    "Look only: no rock or log flipping, no handling."
+  ],
+  "hazards": [
+    "Park open sunrise to sunset",
+    "Unfenced cliffs on both sides of the headland past the turnaround",
+    "Steps and uneven rock"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/grotto-point-aboriginal-engraving-site/visitor-info",
+        "title": "NPWS: Grotto Point Aboriginal engraving site (closest access is from the car park at the end of Cutler Road, about 100 m downhill)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Sydney Harbour National Park",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.814&lng=151.262&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Balgowlah Heights"
+}

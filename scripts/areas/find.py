@@ -56,7 +56,6 @@ LAYERS = {
     'zoning': (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE IN ('RE1','C1','C2')", 'SYM_CODE'),
     'housing': (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE IN ('R1','R2','R3','R4','RU5')", 'SYM_CODE'),
     'corridor': (f'{SPATIAL}/NSW_Land_Parcel_Property_Theme/MapServer/5', '1=1', 'roadnamelabel'),
-    'cultural': (f'{ENV}/ePlanning/Planning_Portal_Principal_Planning/MapServer/16', "LAY_CLASS LIKE '%Aboriginal%'", 'H_NAME'),
     # WaterNSW Special and Controlled Areas, Schedule 1: entry is an offence (Water NSW Regulation 2020).
     'catchment': ('https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0', 'schedule=1', 'label'),
     'cliff': (f'{SPATIAL}/NSW_Physiography_Category/MapServer/3', 'classsubtype=1', 'classsubtype'),
@@ -194,7 +193,7 @@ class Area:
         crown = shapely.union_all(geo(got['crown']) + geo(got['reserve'])).difference(let)
         self.forests = [(g, f['properties']) for g, f in zip(geo(got['forest']), got['forest'])]
         polys = [g for g, _, ok in self.parks if ok] + [g for g, _ in self.forests] + [crown] + geo([f for f in got['zoning'] if f['properties']['SYM_CODE'] == 'RE1'])
-        shut = [g for g, _, ok in self.parks if not ok] + geo(got['cultural']) + geo(got['catchment']) + [self.m(wkb.loads(r['geometry'])) for r in osm['military']]
+        shut = [g for g, _, ok in self.parks if not ok] + geo(got['catchment']) + [self.m(wkb.loads(r['geometry'])) for r in osm['military']]
         # 6 m of give at the edge: track lines and land boundaries are both a few metres out.
         self.public = shapely.union_all(polys).buffer(6)
         # Conservation zoning is mostly council bushland, but the zone alone does not prove who owns it.
@@ -660,7 +659,7 @@ def coverage(area, spots):
                'habitatScore': round(10 * sum(float(t['len'][i]) * CFG['zoneWeight'][area.edges[i]['zone']] for i in k[bush]) / max(size(bush), 1) , 1),
                'live': sorted(set(inside(live))), 'spots': inside(mine)}
         whys = Counter(why for why, p in area.failed if shapely.dwithin(p, g, 6).mean() > 0.5)
-        if not ok or size(t['shut'][k]) > 0.6 * total: rec['why'] = 'no entry, or a cultural site'
+        if not ok or size(t['shut'][k]) > 0.6 * total: rec['why'] = 'no entry'
         elif size(t['refused'][k]) > 0.6 * total: rec['why'] = 'track names say no entry, canyon or climbing'
         elif size(bush) < 150: rec['why'] = 'no mapped bush along its tracks'
         elif size(bush) < 300: rec['why'] = 'under 300 m of track in bush'

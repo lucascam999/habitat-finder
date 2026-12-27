@@ -7,7 +7,7 @@
 // zones), and starts at a public road. iNaturalist records are counted as
 // support only. The best new ones go into data/candidates.json as
 // "unverified": a private shortlist, never shown in the app, until a person
-// or an AI sweep checks access, hours, parking and cultural sites.
+// or an AI sweep checks access, hours and parking.
 //
 // Each run scans the next ring out from home (config.json) and saves how far
 // it got in state.json, so weekly runs push outward over time.
@@ -226,7 +226,7 @@ for (const t of trails) {
       tenure.kind === 'public-bushland' ? 'On mapped public bushland' : tenure.kind === 'npws-open-at-night' ? `In ${tenure.park}, open at night per its access record` : `In ${tenure.park}. Hours: ${notes.join(' ')}`,
       `Starts within 120 m of a public road (${trailhead.road})`,
       `Habitat along the track: ${Object.entries(mix).map(([z, p]) => `${z} ${p}%`).join(', ')}`,
-      'Not checked by a person: access, parking, hours, hazards and cultural sites still to verify'
+      'Not checked by a person: access, parking, hours and hazards still to verify'
     ],
     origin: { url: 'https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs', title: 'Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist', checked: today },
     checked: today,

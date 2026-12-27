@@ -127,7 +127,7 @@ export function speciesByZone(spot, speciesById) {
   });
 }
 
-const STOP_KIND = { walk: 'Walk', crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', note: 'Note' };
+const STOP_KIND = { walk: 'Walk', crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', site: 'Aboriginal site', note: 'Note' };
 
 /**
  * Night targets worth looking for at a stop: the spot's targets in zones of
@@ -135,7 +135,7 @@ const STOP_KIND = { walk: 'Walk', crossing: 'Creek crossing', 'road-crossing': '
  * since frogs call from the water wherever the zone line falls.
  */
 export function stopTargets(spot, stop, speciesById, max = 4) {
-  if (stop.kind === 'note') return [];
+  if (stop.kind === 'note' || stop.kind === 'site') return [];
   const seen = new Map();
   for (const z of spot.zones) {
     for (const t of z.targets) {
@@ -164,7 +164,7 @@ export function markStop(root, n, scroll = false) {
   return hit;
 }
 
-const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'] };
+const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'], site: ['place to stop and look', 'places to stop and look'] };
 
 /** "2 creek crossings, 3 rock walls": what the route's stops add up to. Notes are left out. */
 export function stopSummary(stops) {
@@ -190,6 +190,14 @@ function walkStopExtra(st, ctx) {
   const btn = el('button', { type: 'button', class: 'sd-walk-link', 'data-walk-stop': walk.id }, 'Open this walk');
   btn.addEventListener('click', (e) => { e.stopPropagation(); ctx.onOpenSpot?.(walk.id); });
   return el('div', {}, gate ? el('div', { class: 'sd-walk-gate', 'data-walk-gate': gate.level }, `${gate.title}. ${walk.parking.insideGate ? 'Its parking is inside the gate.' : 'Its parking is outside any gate.'}`) : null, btn);
+}
+
+/** Where a stop is published. Opening it must not also jump to the map. */
+function siteLink(source) {
+  const a = el('a', { class: 'sd-look', href: source.url, target: '_blank', rel: 'noopener' }, 'About this place');
+  a.addEventListener('click', (e) => e.stopPropagation());
+  a.addEventListener('keydown', (e) => e.stopPropagation());
+  return a;
 }
 
 export function stopKindLabel(kind) {
@@ -244,7 +252,7 @@ export function sightingsCard(feed, speciesById, today, checked) {
     g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
     g.day.length ? el('div', { class: 'label sf-day-label' }, 'By day') : null,
     g.day.length ? el('div', { class: 'sf-list' }, ...g.day.map(row)) : null,
-    el('div', { class: 'meta' }, 'From iNaturalist. People log most finds near houses, roads and trails, and animals move on, so this shows what lives in the area, not where to look. It does not change the score.'),
+    el('div', { class: 'meta' }, 'From iNaturalist. People log most finds near houses, roads and trails, and animals move on, so this shows what lives in the area, not where to look. A frog or day reptile found within 300 m of the walk in the last month lifts its chance there a little; snakes and geckos showed no such lift.'),
     el('a', { href: feed.source.url, target: '_blank', rel: 'noopener' }, 'Open on iNaturalist'));
 }
 
@@ -554,6 +562,7 @@ export function renderSpotDetail(root, ctx) {
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
             look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
+            st.source ? siteLink(st.source) : null,
             st.walkId ? walkStopExtra(st, ctx) : null));
         if (!said.has(st.text)) said.set(st.text, st.n);
         const pick = () => { markStop(root, st.n); ctx.onStopTap?.(st.n); };

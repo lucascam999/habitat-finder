@@ -28,13 +28,13 @@ def main(src, out):
 
     def out_of_bounds(r):
         m = protected.measure([r['path']] + ([[(r['parking']['lat'], r['parking']['lng'])]] if (r.get('parking') or {}).get('lat') else []))
-        # Which test it was is never written down (see protected.py). 'near' is left for the full check to look at.
-        return m['noEntryM'] > 0 or m['aboriginalPlace'] == 'inside' or m['withheld'] != 'clear'
+        if m['aboriginalPlace'] == 'inside': r['check'] = [*(r.get('check') or []), "inside a declared Aboriginal Place: find the land manager's page that invites visitors onto this track"]
+        return m['noEntryM'] > 0
     shut = {r['id'] for r in d['spots'] if out_of_bounds(r)}
     names = {n for r in d['spots'] if r['id'] in shut and r['kind'] == 'place' for n in r['land']}
     d['spots'] = [r for r in d['spots'] if r['id'] not in shut]
     for p in d['places']:
-        if p['name'] in names and p['status'] == 'put back': p.update(status='left out', why='no entry, or a cultural site')
+        if p['name'] in names and p['status'] == 'put back': p.update(status='left out', why='no entry')
     walks = [r for r in d['spots'] if r['kind'] == 'walk']
     homes = houses.Homes(houses.box_of([r['path'] for r in walks]))
 
@@ -50,7 +50,7 @@ def main(src, out):
                 r['check'].insert(0, f"houses: {m['housesPct']}% of the track runs beside them and the bush starts {m['bushStartM']} m in. Look for a better entrance, or whether the bush is good all the way through")
     d['spots'].sort(key=lambda r: (-r['rank'], r['id']))
     Path(out).write_text(json.dumps(d, separators=(',', ':')))
-    print(len(shut), 'taken out as no entry or cultural,', len(walks), 'walks measured,', sum('besideHouses' in r for r in walks), 'marked')
+    print(len(shut), 'taken out as no entry,', len(walks), 'walks measured,', sum('besideHouses' in r for r in walks), 'marked')
 
 
 if __name__ == '__main__':
