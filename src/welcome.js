@@ -1,5 +1,6 @@
 // First open on a new phone: one question, where trips start from. Skipping
 // is fine, and Set home on Me changes it any time.
+import { placeLabel } from './geocode.js';
 import { welcomeDone } from './home.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -43,14 +44,14 @@ export function showWelcome(o) {
     timer = setTimeout(async () => {
       const typed = input.value;
       try {
-        const found = await o.search(typed);
+        const { places, note } = await o.search(typed);
         if (typed !== input.value) return;
-        results.replaceChildren(...found.map((p) => {
-          const b = el('button', { type: 'button' }, p.name);
+        results.replaceChildren(...places.map((p) => {
+          const b = el('button', { type: 'button' }, placeLabel(p));
           b.addEventListener('click', () => done(p));
           return el('li', {}, b);
         }));
-        status.textContent = !found.length && typed.trim().length > 2 ? 'No place found with that name.' : '';
+        status.textContent = note ?? '';
       } catch { status.textContent = 'Place search is not reachable right now. You can skip and set it later.'; }
     }, 350);
   });
