@@ -1,0 +1,217 @@
+// Make the packs a phone can download, one per state, from a built site.
+//
+//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>]
+//
+// Writes <site-dir>/packs: index.json (the list, asked for each time the app
+// opens) and one file per part, named by its contents. A deploy that changes one
+// spot therefore changes a few small parts, and a phone fetches only those.
+//
+// A state gets a pack once its first pass is done (`filled` in src/states.js).
+// Every pack comes with the app and the lists it starts with, which cover every
+// state. The state's own part is its habitat map, trails and photos. Detailed
+// habitat is kept around spots, not for the whole state: all of NSW is about
+// four times the size.
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
+import { DATASETS } from '../../src/data.js';
+import { PARK_SPECIES } from '../../src/found-here.js';
+import { optionBounds } from '../../src/route-lines.js';
+import { STATES } from '../../src/states.js';
+import { tilesFor } from '../../src/tiles.js';
+import { FORMAT, makePart, packGeo } from './format.mjs';
+
+const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement call
+const AREA_ZOOM = 9; // detailed tiles travel in squares this size, so a new spot changes one
+const ROUTE_GROUPS = 16;
+const PHOTO_GROUPS = 32;
+// App files and data a phone asks for, other than the checked lists in DATASETS.
+const APP = ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor'];
+export const EXTRA = [PARK_SPECIES, 'data/routes-light.json', 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json'];
+
+const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
+/** The same group for the same id every time, whatever else is added. */
+const groupOf = (id, n) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % n; };
+
+async function walk(dir) {
+  const out = [];
+  for (const e of (await readdir(dir, { withFileTypes: true })).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    const file = join(dir, e.name);
+    if (e.isDirectory()) out.push(...await walk(file)); else out.push(file);
+  }
+  return out;
+}
+
+/** [west, south, east, north] of a map tile. */
+function tileBox(key, zoom) {
+  const [x, y] = key.split('_').map(Number);
+  const n = 2 ** zoom;
+  const lat = (t) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * t) / n))) * 180) / Math.PI;
+  return [(x / n) * 360 - 180, lat(y + 1), ((x + 1) / n) * 360 - 180, lat(y)];
+}
+
+function insideRing(ring, x, y) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [[xi, yi], [xj, yj]] = [ring[i], ring[j]];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+/** Does a state's outline touch a box? Border corners inside it, or any of a grid of its points inside the state. */
+export function touches(shape, [w, s, e, n]) {
+  const polygons = shape.type === 'MultiPolygon' ? shape.coordinates : [shape.coordinates];
+  const inBox = ([x, y]) => x >= w && x <= e && y >= s && y <= n;
+  if (polygons.some((p) => p.some((r) => r.some(inBox)))) return true;
+  const steps = [0, 0.25, 0.5, 0.75, 1];
+  return steps.some((a) => steps.some((b) => polygons.some((p) => {
+    const [x, y] = [w + (e - w) * a, s + (n - s) * b];
+    return insideRing(p[0], x, y) && !p.slice(1).some((r) => insideRing(r, x, y));
+  })));
+}
+
+/** Tiles around a spot, its parking and each of its walks. */
+export function spotTiles(spot, route) {
+  const boxes = [spot.location, spot.parking].filter((p) => p?.lat != null).map((p) => [[p.lat, p.lng], [p.lat, p.lng]]);
+  for (const o of route?.options || []) { const b = optionBounds(o); if (b) boxes.push(b); }
+  return new Set(boxes.flatMap(([[s, w], [n, e]]) => tilesFor({ west: w - PAD, east: e + PAD, north: n + PAD, south: s - PAD })));
+}
+
+const areaOf = (key) => key.split('_').map((v) => v >> (12 - AREA_ZOOM)).join('_');
+
+/** Species of a state: anything recorded in it, and the lookalikes shown beside them. */
+export function stateSpecies(shape, ranges, lookalikes, step = 0.2) {
+  const out = new Set(ranges.filter((r) => r.squares.some(([lat, lng]) => touches(shape, [lng, lat, lng + step, lat + step]))).map((r) => r.id));
+  const pairs = lookalikes.map(({ a, b }) => [a.speciesId, b.speciesId]).filter((pair) => pair.some((id) => out.has(id)));
+  for (const id of pairs.flat()) out.add(id);
+  return out;
+}
+
+/**
+ * @param {{ site: string, version: string, photos?: string, states?: string[], out?: string }} o
+ * @returns {Promise<object>} The list that was written.
+ */
+export async function build({ site, version, photos, states, out = join(site, 'packs') }) {
+  await rm(out, { recursive: true, force: true });
+  await mkdir(out, { recursive: true });
+  const at = (path) => join(site, path);
+  const missing = [];
+  let plain = 0;
+
+  /** A site file as pack files are read: unzipped, tiles made small. */
+  async function load(path, geo = false) {
+    let body;
+    if (existsSync(at(path))) body = await readFile(at(path));
+    else if (existsSync(at(`${path}.gz`))) body = gunzipSync(await readFile(at(`${path}.gz`)));
+    else { missing.push(path); return null; }
+    if (geo) {
+      const small = packGeo(JSON.parse(body));
+      if (small) return { path, body: small, how: 'geo' };
+      plain++;
+    }
+    return { path, body, how: 'gz' };
+  }
+  async function part(id, files) {
+    const good = files.filter(Boolean);
+    if (!good.length) return null;
+    const { hash, bytes } = makePart(good);
+    await writeFile(join(out, `${hash}.bin`), bytes);
+    return { id, hash, size: bytes.length, files: good.map((f) => f.path) };
+  }
+  const slim = ({ hash, size }) => ({ hash, size });
+  const loadAll = (paths, geo) => Promise.all(paths.map((p) => load(p, geo)));
+
+  // The app and everything it starts with.
+  const app = [];
+  const code = [];
+  for (const p of APP) code.push(...(/\./.test(p) ? [p] : (await walk(at(p))).map((f) => relative(site, f))));
+  app.push(await part('app', await loadAll(code)));
+  const lists = [...DATASETS.filter((d) => d !== 'routes').map((d) => `data/${d}.json`), ...EXTRA];
+  for (const p of lists) app.push(await part(p, [await load(p)]));
+  const heat = existsSync(at('data/heat')) ? (await walk(at('data/heat'))).map((f) => relative(site, f)) : [];
+  app.push(await part('heat', await loadAll(heat)));
+  // One file per route on the live site, `records/routes/`: the app asks for them one by one.
+  const routeFiles = (await walk(at('records/routes'))).map((f) => relative(site, f)).filter((f) => !/\/_/.test(f));
+  for (let g = 0; g < ROUTE_GROUPS; g++) app.push(await part(`routes-${g}`, await loadAll(routeFiles.filter((f) => groupOf(f, ROUTE_GROUPS) === g))));
+
+  // Each state's own.
+  const { spots } = await json(at('data/spots.json'));
+  const routes = new Map((await json(at('data/routes-light.json'))).routes.map((r) => [r.id, r]));
+  const habitat = await json(at('data/habitat/index.json'));
+  const trails = await json(at('data/trails/index.json'));
+  const ranges = (await json(at('data/species-ranges.json'))).ranges;
+  const lookalikes = (await json(at('data/lookalikes.json'))).pairs;
+  const idPhotos = (await json(at('data/species-photos.json'))).photos;
+  const regions = (await json(at('data/explore-regions.json'))).regions;
+  const borders = (await json(new URL('../states/borders.json', import.meta.url))).states;
+  const packs = {};
+  for (const [code_, state] of Object.entries(STATES)) {
+    if (!(states ? states.includes(code_) : state.filled)) continue;
+    const mine = spots.filter((s) => (s.state ?? 'NSW') === code_);
+    const shape = borders[code_];
+    const inState = (keys, zoom) => (keys || []).filter((k) => touches(shape, tileBox(k, zoom)));
+    const parts = [];
+
+    // The whole state zoomed out, by the big squares.
+    const far = [...inState(habitat.bushlandTiles, habitat.bushlandZoom).map((k) => `data/habitat/bushland/${k}.json`)];
+    parts.push(await part('bushland', await loadAll(far, true)));
+    const wide = new Map();
+    for (const k of inState(habitat.overviewTiles, habitat.overviewZoom)) {
+      const square = k.split('_').map((v) => v >> (habitat.overviewZoom - 7)).join('_');
+      wide.set(square, [...(wide.get(square) || []), `data/habitat/overview/${k}.json`]);
+    }
+    for (const [square, files] of [...wide].sort()) parts.push(await part(`overview-${square}`, await loadAll(files, true)));
+
+    // Every detail around its spots.
+    const near = new Set(mine.flatMap((s) => [...spotTiles(s, routes.get(s.id))]));
+    const have = { zones: new Set(habitat.tiles), communities: new Set(habitat.tiles), private: new Set(habitat.privateTiles) };
+    const areas = new Map();
+    for (const k of [...near].sort()) {
+      const files = Object.keys(have).filter((kind) => have[kind].has(k)).map((kind) => `data/habitat/${kind}/${k}.json`);
+      if (files.length) areas.set(areaOf(k), [...(areas.get(areaOf(k)) || []), ...files]);
+    }
+    for (const [area, files] of areas) parts.push(await part(`habitat-${area}`, await loadAll(files, true)));
+    parts.push(await part('trails', await loadAll(inState(trails.tiles, 12).map((k) => `data/trails/${k}.json`))));
+
+    // Photos, if the small copies were made (scripts/packs/photos.py).
+    const pics = [];
+    if (photos) {
+      const read = async (path, dir, name) => {
+        for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {
+          const file = join(photos, dir, `${name}.${ext}`);
+          if (existsSync(file)) return { path, body: await readFile(file), how: 'raw' };
+        }
+        missing.push(path);
+        return null;
+      };
+      const wanted = stateSpecies(shape, ranges, lookalikes);
+      for (let g = 0; g < PHOTO_GROUPS; g++) {
+        const list = idPhotos.filter((s) => wanted.has(s.id) && groupOf(s.id, PHOTO_GROUPS) === g).flatMap((s) => s.photos);
+        pics.push(await part(`id-photos-${g}`, await Promise.all(list.map((p) => read(`photo/${p.photoId}`, 'id', p.photoId)))));
+      }
+      for (const r of regions.filter((x) => (x.state ?? 'NSW') === code_)) {
+        pics.push(await part(`explore-${r.id}`, await Promise.all(r.photos.map((p) => read(`data/explore/${p.file}`, 'explore', p.file.replace(/\.\w+$/, ''))))));
+      }
+    }
+    packs[code_] = { name: state.name, spots: mine.length, parts: parts.filter(Boolean).map(slim), photos: pics.filter(Boolean).map(slim) };
+  }
+
+  const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), packs };
+  await writeFile(join(out, 'index.json'), JSON.stringify(list));
+  if (plain) console.warn(`${plain} habitat tiles did not pack exactly, so they are only zipped`);
+  if (missing.length) console.warn(`${missing.length} files not found, left out: ${missing.slice(0, 5).join(', ')}`);
+  return list;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const [site, version] = process.argv.slice(2);
+  const p = process.argv.indexOf('--photos');
+  const list = await build({ site, version, photos: p > 0 ? process.argv[p + 1] : undefined });
+  const mb = (xs) => `${(xs.reduce((n, x) => n + x.size, 0) / 1e6).toFixed(1)} MB`;
+  console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts`);
+  for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts`);
+  // Nothing but photos may be missing: the live site without its habitat map is not worth downloading.
+  if (Object.values(list.packs).some((x) => !x.parts.length || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
+}

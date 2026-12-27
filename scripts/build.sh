@@ -6,7 +6,7 @@ node scripts/records/sync.mjs
 OUT="$1"
 rm -rf "$OUT"
 mkdir -p "$OUT"
-cp -r index.html sw.js manifest.webmanifest icons src schemas data vendor "$OUT/"
+cp -r index.html sw.js sw-pack.js manifest.webmanifest icons src schemas data vendor "$OUT/"
 # One route a file: the app fetches a spot's when it is opened (src/route-lines.js).
 mkdir -p "$OUT/records"
 cp -r records/routes "$OUT/records/"

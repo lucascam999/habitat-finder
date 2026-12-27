@@ -38,12 +38,17 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
   await expect(page.locator(`#tab-tonight [data-score-id="${meta.spotIds[0]}"], #tab-tonight [data-spot-id="${meta.spotIds[0]}"]`).first()).toBeAttached();
   await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'offline');
   await page.locator('#offline-btn').click();
-  await expect(page.locator('#offline-panel')).toContainText('No signal');
+  await expect(page.locator('#offline-page')).toContainText('Downloading a state needs signal');
   await context.setOffline(false);
   expect(errors).toEqual([]);
 });
 
-test('offline cloud: off by default, one tap downloads and turns it green, panel turns it off', async ({ page, context }) => {
+/** A live site with nothing to download, for tests of the topo map alone. */
+const noStates = (context) => context.route(/\/packs\/index\.json/, (r) => r.fulfill({ contentType: 'application/json', body: '{"format":1,"v":"","app":[],"packs":{}}' }));
+const nearSwitch = (page) => page.locator('#offline-page [data-switch="near"]');
+
+test('offline page: nothing saved by default, the topo map switch saves, and turns off again', async ({ page, context }) => {
+  await noStates(context);
   await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
   await context.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) =>
@@ -55,12 +60,18 @@ test('offline cloud: off by default, one tap downloads and turns it green, panel
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
   await btn.click();
+  await expect(nearSwitch(page)).toHaveAttribute('aria-checked', 'false');
+  await nearSwitch(page).click();
   await expect(btn).toHaveAttribute('data-state', 'ready', { timeout: 20000 });
+  await expect(nearSwitch(page)).toHaveAttribute('aria-checked', 'true');
   expect(await page.evaluate(() => localStorage.getItem('hf-offline-mode'))).toBe('always');
-  await btn.click();
-  await page.locator('[data-offline-off]').click();
+  await page.locator('#offline-page [data-mode="wifi"]').click();
+  expect(await page.evaluate(() => localStorage.getItem('hf-offline-mode'))).toBe('wifi');
+  await nearSwitch(page).click();
   await expect(btn).toHaveAttribute('data-state', 'off');
   expect(await page.evaluate(() => localStorage.getItem('hf-offline'))).toBeNull();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#offline-page')).toHaveCount(0);
 });
 
 test('offline cloud: a tap while it spins cancels, and a cancelled download never counts as saved', async ({ page, context }) => {
@@ -69,6 +80,7 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   let stall = true; // topo tiles hang, so the download is caught half way
   let asked = 0;
+  await noStates(context);
   const png = { contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } };
   await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com/, (route) => route.fulfill(png));
   await context.route(/maps\.six\.nsw\.gov\.au/, (route) => {
@@ -87,7 +99,10 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   const meta = () => page.evaluate(() => localStorage.getItem('hf-offline'));
 
   // First download, cancelled: back to off with nothing left on the phone.
+  const close = () => page.locator('#offline-page .help-x').click();
   await btn.click();
+  await nearSwitch(page).click();
+  await close();
   await expect(btn).toHaveAttribute('data-state', 'saving');
   await expect.poll(() => asked).toBeGreaterThan(10);
   await btn.click();
@@ -101,6 +116,8 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   // Tapped again: a full download works straight after a cancel.
   stall = false;
   await btn.click();
+  await nearSwitch(page).click();
+  await close();
   await expect(btn).toHaveAttribute('data-state', 'ready', { timeout: 20000 });
   const good = await copies();
   expect(good).toHaveLength(1);
@@ -113,6 +130,7 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   await context.route(/\/src\//, hold);
   await btn.click();
   await page.locator('[data-save-now]').click();
+  await close();
   await expect(btn).toHaveAttribute('data-state', 'saving');
   await expect.poll(() => held).toBeGreaterThan(0);
   await btn.click();
@@ -174,4 +192,19 @@ test('offline: every route line is in the saved copy, for any spot and for a wal
   await expect(page.locator('#map .hf-route')).toHaveCount(count);
   await context.setOffline(false);
   expect(errors).toEqual([]);
+});
+
+test('offline: with a signal too weak to answer, the saved app opens after one wait, not one for each file', async ({ page, context }) => {
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
+  await context.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/index.html?data=tests/fixtures/good');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
+  await page.evaluate(() => window.__hfOffline.saveNow());
+  await context.route(/127\.0\.0\.1:4173/, () => {}); // every request hangs
+  const from = Date.now();
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  expect(Date.now() - from).toBeLessThan(13000);
 });
