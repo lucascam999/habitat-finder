@@ -1,0 +1,177 @@
+{
+  "id": "orroral-valley-heritage-track",
+  "name": "Orroral Valley track",
+  "subareaId": "namadgi-north",
+  "location": {
+    "lat": -35.635,
+    "lng": 148.959,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Orroral tracking station",
+    "lat": -35.62896,
+    "lng": 148.9561,
+    "note": "Car park at the old tracking station site.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No closing time was found for this park car park, but no page says there is no gate either. Check the signs."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "namadgi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Orroral heritage track",
+    "source": {
+      "url": "https://www.namadginationalpark.com.au/trails/",
+      "title": "Namadgi guide: walking tracks and their status, from Parks ACT",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "ACT Parks and Conservation Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+      "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.635&lng=148.959&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 23,
+    "last90Days": 4,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Valley grass and river flats",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Creek edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dendys-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.8,
+    "ascentM": 35,
+    "surface": "Flat dirt track"
+  },
+  "howTo": [
+    "After rain, stand still by water and listen for calling frogs.",
+    "Look along the track edge by headlamp. Look only.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Snow, ice and cold nights from about May to October"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.namadginationalpark.com.au/trails/",
+        "title": "Namadgi guide: walking tracks and their status, from Parks ACT",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+        "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.635&lng=148.959&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Rendezvous Creek",
+  "state": "ACT"
+}
