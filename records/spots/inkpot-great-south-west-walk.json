@@ -1,0 +1,144 @@
+{
+  "id": "inkpot-great-south-west-walk",
+  "name": "The Inkpot Track",
+  "subareaId": "lower-glenelg",
+  "location": {
+    "lat": -38.052,
+    "lng": 141.293,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "The Inkpot",
+    "lat": -38.058157,
+    "lng": 141.296233,
+    "note": "Parking beside Inkpot Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/lower-glenelg-national-park/lower-glenelg-national-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Lower Glenelg visitor guide",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 11
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "lower-glenelg-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Great South West Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---fitzroy-camping-area-to-moleside-camping-area",
+      "title": "Parks Victoria: The Great South West Walk: Fitzroy to Moleside Camping Area",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-38.052&lng=141.293&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 3,
+    "last90Days": 1,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Eucalypt woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dark lake and damp flats",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 5.1,
+    "ascentM": 49,
+    "surface": "Dirt road, then bush track"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Lowland Copperheads, Tiger Snakes and White-lipped Snakes live here. Walk slowly and check the track edges, grass and damp ground.",
+    "Check logs, stumps and tree trunks from the track for Marbled Geckos. Look only.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The first 200 m is along a quiet dirt road",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---fitzroy-camping-area-to-moleside-camping-area",
+        "title": "Parks Victoria: The Great South West Walk: Fitzroy to Moleside Camping Area",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-38.052&lng=141.293&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Mount Richmond",
+  "state": "VIC"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "livingstone-island-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 26,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 5,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-three-lined-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "lowland-copperhead",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lowlands-earless-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-whites-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "striped-worm-lizard",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 7,
+      "last90": 1,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-38.054&lng=141.003&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
