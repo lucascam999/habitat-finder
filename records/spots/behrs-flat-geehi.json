@@ -1,0 +1,205 @@
+{
+  "id": "behrs-flat-geehi",
+  "name": "Behrs Flat, Geehi",
+  "subareaId": "geehi-swampy-plain",
+  "location": {
+    "lat": -36.382,
+    "lng": 148.177,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Geehi Flats",
+    "lat": -36.38464,
+    "lng": 148.18075,
+    "note": "Unsealed parking beside Alpine Way, near the river bridge.",
+    "nightGate": {
+      "status": "none",
+      "why": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kosciuszko-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Behrs Flat Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/geehi-huts-walking-track/visitor-info",
+      "title": "NPWS: Geehi huts walking track visitor info: starts at Geehi Flats",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.382&lng=148.177&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 16,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Swampy Plain River",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "River flats and tall forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.5,
+    "ascentM": 29,
+    "surface": "Unsealed vehicle trail"
+  },
+  "howTo": [
+    "Warmer than the high country: best on a warm, still night.",
+    "Listen for frogs at the creeks and boggy flats. Several call in the cold.",
+    "Check logs, tussock edges and rocks by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends, before the river crossing.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The first 140 m is along Alpine Way: walk well off the road and wear a light",
+    "The river can rise fast after storms: never cross it at night",
+    "4WDs and horses use this trail",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/geehi-huts-walking-track/visitor-info",
+        "title": "NPWS: Geehi huts walking track visitor info: starts at Geehi Flats",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.382&lng=148.177&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Geehi"
+}

@@ -30,6 +30,11 @@ BOXES = [
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
+    (-37.2, -35.8001, 147.8, 148.9999),  # Snowy Mountains (27 Dec)
+    (-35.8, -33.2001, 145.6, 147.7999),  # Riverina, Cocoparra to Weddin and The Rock (27 Dec)
+    (-31.8, -30.8001, 141.6, 142.9999),  # Mutawintji (27 Dec)
+    (-34.2, -33.2001, 142.4, 143.7999),  # Mungo (27 Dec)
+    (-31.0, -30.0001, 145.2, 146.3999),  # Gundabooka (27 Dec)
     (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
 ]
 CELL = 0.2

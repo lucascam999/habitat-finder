@@ -28,6 +28,13 @@ BOXES = [
     (-318, -298, 1484, 1506),  # Warrumbungles, Pilliga and Kaputar
     (-296, -290, 1508, 1516),  # New England tablelands, Torrington and Kwiambal
     (-290, -286, 1508, 1522),  # the same, up to the Queensland line
+    (-372, -354, 1480, 1490),  # Snowy Mountains
+    (-344, -338, 1458, 1466),  # Riverina, Cocoparra
+    (-342, -336, 1476, 1480),  # Weddin Mountains, west side
+    (-356, -350, 1468, 1476),  # The Rock and Livingstone
+    (-316, -310, 1418, 1428),  # Mutawintji
+    (-340, -334, 1426, 1436),  # Mungo
+    (-310, -302, 1454, 1462),  # Gundabooka
 ]
 MIN_RECORDS = 2
 

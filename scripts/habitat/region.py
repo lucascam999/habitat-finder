@@ -75,6 +75,12 @@ CROWN_SKIP = re.compile(r'WATER SUPPLY|CEMETER|RUBBISH|SANITARY|SEWER|RIFLE|DEPO
 CROWN_PRIVATE = ('R1', 'R2', 'R3', 'R4', 'R5', 'E', 'B', 'MU', 'IN', 'SP1', 'SP3')
 
 
+def formation(p):
+    """Vegetation formation that picks the zone. Alpine Complex lumps heath, grassland and bog together, so its class is used."""
+    form = (p.get('vegForm') or '').split(' (')[0]
+    return (p.get('vegClass') or form) if form == 'Alpine Complex' else form
+
+
 def tile_bounds(x, y, z=TILE_ZOOM):
     n = 2 ** z
     lon = lambda tx: tx / n * 360 - 180
@@ -301,9 +307,9 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     if not gap.is_empty or not private_gap.is_empty:
         # maxAllowableOffset (about 5 m, the SVTM raster cell) drops the 5 m raster staircase server side,
         # far under the 15 m keep-away, so downloads stay small.
-        for f in query(SVTM, fetch_box, "vegForm <> 'Not classified'", 'OBJECTID,PCTName,vegForm',
+        for f in query(SVTM, fetch_box, "vegForm <> 'Not classified'", 'OBJECTID,PCTName,vegForm,vegClass',
                        extra={'maxAllowableOffset': 0.00005, 'geometryPrecision': 6}):
-            form = (f['properties'].get('vegForm') or '').split(' (')[0]
+            form = formation(f['properties'])
             whole = m(f)
             g = polys(whole.intersection(gap)) if not gap.is_empty else shapely.Polygon()
             if not g.is_empty:

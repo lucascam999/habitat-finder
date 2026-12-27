@@ -25,7 +25,7 @@ async function scorerFor(weather) {
   return s;
 }
 const calm = { temperature_2m: 26, relative_humidity_2m: 85, precipitation: 0, wind_speed_10m: 4, wind_gusts_10m: 8, cloud_cover: 60, weather_code: 1 };
-const [warmDry, coldNight, wetCool, gusty] = await Promise.all([calm, { ...calm, temperature_2m: 12 }, { ...calm, temperature_2m: 18, precipitation: 0.4 }, { ...calm, wind_gusts_10m: 55 }].map(scorerFor));
+const [warmDry, coldNight, wetCool, gusty] = await Promise.all([calm, { ...calm, temperature_2m: 5 }, { ...calm, temperature_2m: 18, precipitation: 0.4 }, { ...calm, wind_gusts_10m: 55 }].map(scorerFor));
 
 const whyAt = (scorer, id, time, filter = {}, km = 5) => {
   const spot = data.spots.find((s) => s.id === id);
@@ -77,7 +77,7 @@ test('one weather line never says a group is both helped and held back while ano
 test('the weather reason follows the weather', () => {
   const temps = (s) => ids.map((id) => whyAt(s, id, 'night').reasons.find((r) => r.id === 'tempWindow')).filter(Boolean);
   assert.ok(temps(warmDry).length && temps(warmDry).every((r) => r.good && r.text.includes('26\u00b0C')));
-  assert.ok(temps(coldNight).length && temps(coldNight).every((r) => !r.good && r.text.includes('12\u00b0C')));
+  assert.ok(temps(coldNight).length && temps(coldNight).every((r) => !r.good && r.text.includes('5\u00b0C')));
   assert.ok(ids.some((id) => /29 mm of rain in the last 3 days suits frogs/.test(textOf(whyAt(wetCool, id, 'night')))));
 });
 
