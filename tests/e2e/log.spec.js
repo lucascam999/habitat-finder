@@ -174,3 +174,22 @@ test('past walk at another place: name, pin, saved and offered again', async ({ 
   await page.getByRole('button', { name: 'or add a past walk' }).click();
   await expect(page.locator('#tab-log select').first().locator('option[value="place:Test Creek crossing"]')).toHaveCount(1);
 });
+
+test('a walk and a star at a spot since taken out still open', async ({ page }) => {
+  await openLog(page);
+  await page.evaluate(() => {
+    localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: '2026-12-02-a-spot-taken-out', date: '2026-12-02', spotId: 'a-spot-taken-out', hours: 1, method: 'walk', found: [{ speciesId: 'striped-marsh-frog', how: 'heard' }], targets: [] }]));
+    localStorage.setItem('hf.savedSpots.v1', JSON.stringify(['a-spot-taken-out', 'darri-track']));
+  });
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="walks"]').click();
+  const row = page.locator('#tab-log [data-log-id="2026-12-02-a-spot-taken-out"]');
+  await expect(row).toBeVisible();
+  await expect(row).toContainText('Striped Marsh Frog');
+  await expect(row).toContainText('A Spot Taken Out (no longer listed)');
+  await expect(row).not.toContainText('Adding the weather');
+  await page.locator('[data-me-pane]').first().click();
+  await expect(page.locator('#tab-me')).toContainText('1 saved spot');
+});
