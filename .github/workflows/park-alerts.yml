@@ -2,7 +2,10 @@ name: Park closures
 
 # Every 2 hours: read each of our parks' alerts (access.npwsPark) from the
 # parks website and the alerts API its pages point at, keep them in
-# data/park-alerts.json, commit when they change, redeploy.
+# data/park-alerts.json, commit when they change, redeploy. Then the same for
+# Victoria, Queensland and the ACT (scripts/state-alerts.mjs, which also says what
+# each state does not publish), in data/state-alerts.json. No Claude involved.
+# A new access record on main starts a run, so its spots are covered right away.
 # The job FAILS (and GitHub emails the owner) when a park can't be read or the
 # newest data is more than 3 days old. A stale file is still committed first,
 # so the app shows its real date and warns.
@@ -11,6 +14,9 @@ on:
   schedule:
     - cron: '7 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['records/access/**']
 
 permissions:
   contents: write
@@ -33,6 +39,11 @@ jobs:
         id: read
         continue-on-error: true
         run: node scripts/park-alerts.mjs
+      - name: Read closures outside NSW
+        id: states
+        if: always()
+        continue-on-error: true
+        run: node scripts/state-alerts.mjs
       - name: Unit and data tests
         run: npm run test:unit
       - name: Commit if anything changed
@@ -41,8 +52,8 @@ jobs:
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "habitat-finder-alerts"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/park-alerts.json
-          git commit -m "Park closures: NPWS alerts update"
+          git add data/park-alerts.json data/state-alerts.json
+          git commit -m "Park closures: alerts update"
           git pull --rebase
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -52,7 +63,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Fail loudly when the alerts could not be read or are stale
-        if: steps.read.outcome == 'failure'
+        if: steps.read.outcome == 'failure' || steps.states.outcome == 'failure'
         run: |
-          echo "::error::Park alerts could not be read, or the newest data is more than 3 days old. See the 'Read the NPWS park alerts' step."
+          echo "::error::Park alerts could not be read, or the newest data is too old. See the two 'Read' steps."
           exit 1
