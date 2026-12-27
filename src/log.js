@@ -534,7 +534,7 @@ export function renderLog(root, data, ctx = {}) {
       photoStore.reassign('active', id).then((n) => { if (n) { logsChanged(); draw(); } }).catch(() => {});
       setActive(null);
       const n = Object.keys(walk.finds).length;
-      flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved with nothing found. That still helps your scores.');
+      flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved with nothing found.');
       openReview(id, { fresh: true });
       return;
     }
