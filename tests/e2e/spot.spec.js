@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { recordFailedRequests } from './request-errors.js';
 import { fakeForecastBody } from './fake-forecast.js';
 
@@ -422,4 +423,34 @@ test('spot detail: drag the bar for more map or more info', async ({ page }) => 
   // Arrow keys move it too.
   await bar.press('ArrowUp');
   await expect.poll(top).toBeLessThan(low);
+});
+
+// The fixture cruise spot moved to Victoria, to see what closures say there.
+async function openVictorian(page, states, alerts = []) {
+  const spots = JSON.parse(readFileSync('tests/fixtures/good/spots.json', 'utf8'));
+  const spot = spots.spots.find((s) => s.id === 'test-park-cruise');
+  spot.state = 'VIC';
+  const { access } = JSON.parse(readFileSync('tests/fixtures/good/access.json', 'utf8'));
+  const park = access.find((a) => a.id === spot.accessId).name;
+  const file = { schemaVersion: 1, states: states(park), alerts: alerts.map((a) => ({ id: 'vic-test', state: 'VIC', park, category: 'Closure', kind: 'area-closed', text: '', source: { url: 'https://example.org/notice', title: 'Test notice', checked: sydneyDay() }, ...a })) };
+  await page.route(/good\/spots\.json/, (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(spots) }));
+  await page.route(/state-alerts\.json/, (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(file) }));
+  await ready(page, '?data=tests/fixtures/good');
+  await page.evaluate(() => { location.hash = '#spot=test-park-cruise'; });
+}
+
+test('closures outside NSW: a place no source covers says so, with the official page', async ({ page }) => {
+  await openVictorian(page, () => ({}));
+  const note = page.locator('#tab-spot [data-closure="untracked"]');
+  await expect(note).toContainText('Closures not tracked here');
+  await expect(note.getByRole('link')).toHaveAttribute('href', 'https://www.parks.vic.gov.au/coc-listing');
+});
+
+test('closures outside NSW: a notice warns, with whose it is and what is not tracked', async ({ page }) => {
+  await openVictorian(page, (park) => ({ VIC: { checked: sydneyDay(), parks: [park] } }), [{ title: 'Made-up washout', spots: ['test-park-cruise'] }]);
+  const note = page.locator('#tab-spot [data-closure="alert"]');
+  await expect(note).toContainText('Parks Victoria alert');
+  await expect(note).toContainText('Made-up washout');
+  await expect(page.locator('#tab-spot [data-closure="untracked"]')).toHaveCount(0);
+  await expect(page.locator('#tab-spot [data-closure="gaps"]')).toContainText('Road closures and planned burns are not tracked');
 });

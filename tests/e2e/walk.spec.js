@@ -90,6 +90,8 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await page.locator('[data-wk-finish]').click();
   await expect(page.locator('[data-rv="score"] .rv-g')).not.toHaveCount(0);
   await expect(page.locator('[data-rv="score"]')).toContainText('when you set out');
+  // A walk just finished asks what it was like.
+  await expect(page.locator('[data-rv="conditions"] .aw-tile').first()).toBeVisible();
   await expect(page.locator('[data-rv="where"]')).toContainText('from mapped water');
   await expect(page.locator('.dock')).toBeVisible();
   const [log] = await logs(page);
@@ -226,6 +228,35 @@ test('iNaturalist sightings wait in the review, go on with a tap, and one left o
   await expect(card.locator('.rv-others > li')).toContainText('Made-up Moth');
 });
 
+test('after-walk checklist: optional taps that save at once, clear, and fold into a summary', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await seedOldLog(page);
+  await openLog(page);
+  const open = () => page.locator('[data-review$="-darri-track"]').first().click();
+  await open();
+  const card = page.locator('[data-rv="conditions"]');
+  await expect(card.locator('.aw-tile')).toHaveCount(0); // an older walk is not nagged
+  await card.locator('[data-aw-open]').click();
+  await expect(card.locator('.aw-tile')).toHaveCount(7);
+  await card.locator('[data-aw="frogs:overlapping"]').click();
+  await expect(card.locator('[data-aw="frogs:overlapping"]')).toHaveAttribute('aria-pressed', 'true');
+  await card.locator('[data-aw="wind:light"]').click();
+  await card.locator('[data-aw="ground:wet"]').click();
+  await card.locator('[data-aw="ground:wet"]').click(); // a second tap clears it
+  expect((await logs(page))[0].conditions).toEqual({ frogs: 'overlapping', wind: 'light' });
+  for (const b of await card.locator('.aw-tick').all()) expect(await b.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
+  await card.locator('[data-aw-done]').click();
+  await expect(card.locator('.aw-sum div')).toHaveText(['Frogs callingLots', 'Wind on the trackLight']);
+  await page.reload();
+  await ready(page);
+  await openLog(page);
+  await open();
+  await expect(card.locator('.aw-sum div')).toHaveCount(2);
+  const [log] = await logs(page);
+  expect(log.notes).toBe('old note');
+  expect(log.found).toHaveLength(2);
+});
+
 test('closing the drawer with changes asks first and leaves the walk alone', async ({ page }) => {
   await seedOldLog(page);
   await openLog(page);
@@ -288,7 +319,7 @@ test('a species page shows what his own walks add', async ({ page }) => {
   await page.goto('/#species=red-crowned-toadlet');
   const mine = page.locator('.in-sec', { hasText: 'From your walks' });
   await expect(mine).toContainText(/Found on 2 of 3 walks/);
-  await expect(mine).toContainText('up about');
+  await expect(mine).toContainText('do not change any scores');
 });
 
 test('a rough line snaps to the trail, keeps his own line, and a saved route can be snapped later', async ({ page }) => {

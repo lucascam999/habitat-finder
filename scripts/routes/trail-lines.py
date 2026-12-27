@@ -12,13 +12,13 @@ shapely.
 Each line is [kind, lat, lng, dlat, dlng, ...] in 1e-5 degrees, the first point
 whole and the rest as steps. Kinds: 0 path, 1 vehicle track, 2 street.
 """
-import json, math, os, subprocess, sys
+import json, math, os, runpy, subprocess, sys
 import pyarrow.dataset as ds, pyarrow.compute as pc, pyarrow.fs as pfs
 from shapely import wkb
 
-RELEASE = '2026-12-16.0'
 Z = 12
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RELEASE = runpy.run_path(os.path.join(ROOT, 'scripts', 'overture.py'))['latest']()
 SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
 subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = os.path.join(ROOT, 'data', 'trails')

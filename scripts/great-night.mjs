@@ -41,7 +41,7 @@ const { data } = checkAll(
 const origin = DEFAULT_FILTER.origin;
 const names = new Map(data.species.map((s) => [s.id, s.commonName]));
 const routeNames = new Map(data.routes.map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
-const closures = closuresFor(data.spots, data.access, data['park-alerts'], routeNames);
+const closures = closuresFor(data.spots, data.access, [...data['park-alerts'], ...data['state-alerts']], routeNames);
 
 // Only the walks in the repo teach these scores: the ones on Lucas's phone stay there.
 const { run: fetcher, state } = strictFetcher();

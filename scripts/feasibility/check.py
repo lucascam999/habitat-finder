@@ -27,16 +27,16 @@ so a new or edited spot cannot go live unchecked. "reviewed" entries (a reason
 for a measured problem that a source or an aerial photo has settled) are kept
 until the route or parking changes, then dropped so someone looks again.
 """
-import hashlib, importlib.util, json, math, os, subprocess, sys
+import hashlib, importlib.util, json, math, os, runpy, subprocess, sys
 from datetime import date
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
 from shapely import wkb, transform
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
-RELEASE = '2026-12-16.0'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+RELEASE = runpy.run_path(os.path.join(ROOT, 'scripts', 'overture.py'))['latest']()
 SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
 subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = os.path.join(ROOT, 'data', 'feasibility.json')
