@@ -2083,7 +2083,7 @@ const RENDERERS = {
       editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
       shareCard: () => (sharing ? (shareBox ||= shareCard(sharing, backup)).node : null),
       renderWalks: (box) => { logApi = renderLog(box, data, {
-        getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
+        getScorer: () => scorer, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, lines: routeLines,
         openLog: () => meApi?.showPane('walks'),
         onInat: () => { intelApi?.lifeNodes(); meApi?.refresh(); },

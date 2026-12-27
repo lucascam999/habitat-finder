@@ -16,7 +16,8 @@ const METHOD_WORDS = {
   listening: 'listen frog calls', 'road-cruise': 'road cruise drive driving car'
 };
 
-const norm = (t) => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/** Text as it is compared: lower case, no accents or punctuation. */
+export const searchText = (t) => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** One searchable text per spot. */
 export function buildSpotIndex(data) {
@@ -32,7 +33,7 @@ export function buildSpotIndex(data) {
       ...(spot.zones || []).flatMap((z) => [z.name, ZONE_WORDS[z.habitat] || z.habitat,
         ...(z.targets || []).map((t) => `${sp.get(t.speciesId)?.commonName || ''} ${t.group}`)])
     ];
-    return { spot, name: norm(spot.name), text: norm(parts.join(' ')) };
+    return { spot, name: searchText(spot.name), text: searchText(parts.join(' ')) };
   });
 }
 
@@ -41,7 +42,7 @@ export function buildSpotIndex(data) {
  * @returns {object[]} spots
  */
 export function searchSpots(index, query, limit = 30) {
-  const words = norm(query).split(' ').filter(Boolean);
+  const words = searchText(query).split(' ').filter(Boolean);
   if (!words.length) return [];
   const hits = [];
   for (const row of index) {

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { pickWhere } from './pick-where.js';
 
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 
@@ -51,7 +52,7 @@ test('log shows the walks already in the data', async ({ page }) => {
 
 test('live walk: tap species, survives a reload, finish saves it', async ({ page }) => {
   await openLog(page);
-  await page.locator('#tab-log select').selectOption('darri-track');
+  await pickWhere(page, 'darri-track');
   await startWalk(page);
   const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
   await tile.click();
@@ -82,6 +83,9 @@ test('past walk form validates, saves a blank night, and delete needs two taps',
   await expect(page.locator('#tab-log .lg-error')).toContainText('between 0.25 and 12');
   await page.getByLabel('Hours').fill('1.5');
   await page.getByRole('button', { name: 'Save walk' }).click();
+  await expect(page.locator('#tab-log .lg-error')).toContainText('Pick where the walk was');
+  await pickWhere(page, 'darri-track');
+  await page.getByRole('button', { name: 'Save walk' }).click();
   await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' });
   await expect(card).toContainText(/nothing found/i);
@@ -105,7 +109,7 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -33.700, longitude: 151.100, accuracy: 5 });
   await openLog(page);
-  await page.locator('#tab-log select').selectOption('darri-track');
+  await pickWhere(page, 'darri-track');
   await startWalk(page);
   await expect(page.locator('#lg-gps-state')).toContainText('1 point');
   await context.setGeolocation({ latitude: -33.709, longitude: 151.100, accuracy: 5 });
@@ -151,7 +155,7 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
 test('past walk at another place: name, pin, saved and offered again', async ({ page }) => {
   await openLog(page);
   await page.getByRole('button', { name: 'or add a past walk' }).click();
-  await page.locator('#tab-log select').first().selectOption('__other');
+  await pickWhere(page, '__other');
   await page.getByRole('button', { name: 'Save walk' }).click();
   await expect(page.locator('#tab-log .lg-error')).toContainText('name');
   await page.getByRole('textbox', { name: 'Place name' }).fill('Test Creek crossing');
@@ -172,7 +176,8 @@ test('past walk at another place: name, pin, saved and offered again', async ({ 
   expect(stored[0].spotId).toBe('place-test-creek-crossing');
   // The place is offered in the list next time.
   await page.getByRole('button', { name: 'or add a past walk' }).click();
-  await expect(page.locator('#tab-log select').first().locator('option[value="place:Test Creek crossing"]')).toHaveCount(1);
+  await page.locator('#tab-log .lg-where-arrow').click();
+  await expect(page.locator('#tab-log [data-where="place:Test Creek crossing"]')).toHaveCount(1);
 });
 
 test('a walk and a star at a spot since taken out still open', async ({ page }) => {
@@ -192,4 +197,57 @@ test('a walk and a star at a spot since taken out still open', async ({ page }) 
   await expect(row).not.toContainText('Adding the weather');
   await page.locator('[data-me-pane]').first().click();
   await expect(page.locator('#tab-me')).toContainText('1 saved spot');
+});
+
+const bar = (page) => page.getByRole('combobox', { name: 'Search trails' });
+const hint = (page) => page.locator('#tab-log .lg-where-hint');
+
+test('starting a walk: the nearest trail is filled in, and a pick is never overwritten', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -33.7193, longitude: 151.1501, accuracy: 8 });
+  await openLog(page);
+  await expect(bar(page)).toHaveValue(/^Darri Track/);
+  await expect(hint(page)).toContainText('Nearest trail');
+  // A past walk is often added from home: nothing is guessed.
+  await page.getByRole('button', { name: 'or add a past walk' }).click();
+  await expect(bar(page)).toHaveValue('');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(bar(page)).toHaveValue(/^Darri Track/);
+  // Search, pick, then leave and come back.
+  await bar(page).click();
+  await bar(page).fill('step track');
+  await page.locator('#tab-log [data-where="step-track-bradley-reserve"]').click();
+  const picked = await bar(page).inputValue();
+  expect(picked).not.toMatch(/^Darri/);
+  await page.locator('[data-me-pane="saved"]').click();
+  await page.locator('[data-me-pane="walks"]').click();
+  await expect(bar(page)).toHaveValue(picked);
+  await startWalk(page);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf.activeWalk.v1')).spotId)).toBe('step-track-bradley-reserve');
+});
+
+test('starting a walk far from any trail, or with location off: nothing filled in, the list still works', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -25.0, longitude: 131.0, accuracy: 8 });
+  await openLog(page);
+  await expect(hint(page)).toContainText('No trail within 2 km');
+  await expect(bar(page)).toHaveValue('');
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await expect(hint(page)).toContainText('Pick a trail first');
+  await expect(page.locator('.wk-panel')).toHaveCount(0);
+  // The list is A to Z, and half-typed words are not a pick.
+  const names = await page.locator('#tab-log [data-where] > span').allTextContents();
+  expect(names.length).toBeGreaterThan(500);
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  await bar(page).fill('zzzz');
+  await expect(page.locator('#tab-log .lg-where-list')).toContainText('No trails match');
+  await bar(page).press('Escape');
+  await expect(bar(page)).toHaveValue('');
+  await bar(page).fill('darri');
+  await bar(page).press('Enter');
+  await expect(bar(page)).toHaveValue(/^Darri Track/);
+  await context.clearPermissions();
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(hint(page)).toContainText(/Location is off|Could not get your location/);
 });

@@ -19,6 +19,25 @@
 .lg-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 textarea.lg-input { resize: vertical; min-height: 64px; }
 select.lg-input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+.lg-where { position: relative; scroll-margin-top: 90px; }
+.lg-where .lg-input { padding-right: 48px; text-overflow: ellipsis; }
+.lg-where-arrow { position: absolute; top: 0; right: 0; width: 46px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.lg-where-arrow::before { content: ""; position: absolute; left: 18px; top: 15px; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lg-where-arrow[aria-expanded="true"]::before { top: 19px; transform: rotate(-135deg); }
+.lg-where-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+.lg-where-list {
+  position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none;
+  max-height: 380px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px var(--shadow);
+}
+.lg-where-list [data-where] { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; }
+.lg-where-list small { color: var(--muted); text-align: right; flex: none; max-width: 45%; }
+.lg-where-list .lit { background: var(--panel-2); }
+.lg-where-list [aria-selected="true"] { background: var(--accent-soft); color: var(--on-accent-soft); }
+.lg-where-list [aria-selected="true"] small { color: inherit; }
+.lg-where-list .label, .lg-where-list .meta { padding: 8px 10px 4px; }
+.lg-where-hint { margin: 6px 2px 0; }
+.lg-where-hint:empty { display: none; }
 .lg-field { display: block; margin-bottom: 8px; }
 .lg-field .label { display: block; margin-bottom: 4px; }
 .lg-row3 { display: grid; grid-template-columns: 1.4fr 0.8fr 1.1fr; gap: 8px; }

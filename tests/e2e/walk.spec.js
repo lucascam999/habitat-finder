@@ -1,6 +1,7 @@
 // Live walk map, start and finish times, route drawer, night review, patterns.
 // All positions here are made up.
 import { test, expect } from '@playwright/test';
+import { pickWhere } from './pick-where.js';
 import { fakeForecastBody } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -51,7 +52,7 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -33.7193, longitude: 151.1501, accuracy: 6 });
   await openLog(page);
-  await page.locator('#tab-log select').selectOption('darri-track');
+  await pickWhere(page, 'darri-track');
   await page.getByRole('button', { name: 'Start walk' }).click();
   const panel = page.locator('.wk-panel');
   await expect(panel).toBeVisible();
@@ -242,7 +243,7 @@ test('closing the drawer with changes asks first and leaves the walk alone', asy
 test('past walk form takes a finish after midnight', async ({ page }) => {
   await openLog(page);
   await page.getByRole('button', { name: 'or add a past walk' }).click();
-  await page.locator('#tab-log select').first().selectOption('darri-track');
+  await pickWhere(page, 'darri-track');
   await page.getByLabel('Date').fill(yesterday());
   // Two days back, so the finish is in the past whatever time the test runs.
   const day = new Date(Date.parse(yesterday()) - 86400000).toISOString().slice(0, 10);
