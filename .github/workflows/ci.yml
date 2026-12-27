@@ -72,6 +72,7 @@ jobs:
       - name: Browser tests against the built, cache-stamped site
         run: |
           scripts/build.sh _site "${GITHUB_SHA::8}"
+          scripts/habitat/pack.sh _site/data/habitat
           SITE_DIR=_site npx playwright test --grep @site
         env:
           CI: true
@@ -117,6 +118,7 @@ jobs:
           if gh release download habitat-data -p habitat.tar.gz -D /tmp/habitat; then
             rm -rf _site/data/habitat && mkdir -p _site/data/habitat
             tar -xzf /tmp/habitat/habitat.tar.gz -C _site/data/habitat
+            scripts/habitat/pack.sh _site/data/habitat
             du -sh _site/data/habitat
           else
             echo "No habitat-data release yet: keeping the habitat data in the repo."

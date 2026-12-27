@@ -115,12 +115,14 @@ export function mountOffline(o) {
         await before;
         let zoneKeys = [];
         let zoneZoom = 12;
+        let zoneExt = 'json';
         try {
           const idx = await (await fetch(`${o.habitatDir}/index.json`, { signal: ctl.signal })).json();
           zoneKeys = idx.tiles || [];
           zoneZoom = idx.tileZoom || 12;
+          if (idx.gz) zoneExt = 'json.gz';
         } catch { /* save without habitat tiles */ }
-        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, habitatDir: o.habitatDir, files: o.files, signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl) setLabel(savingText()); } });
+        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneExt, habitatDir: o.habitatDir, files: o.files, signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl) setLabel(savingText()); } });
       } catch (err) {
         if (ctl.signal.aborted) return;
         lastError = err.message;
