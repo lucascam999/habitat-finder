@@ -27,6 +27,7 @@ test('a state list shows on its own line, and only tags an animal NSW does not h
   assert.equal(levelOf(lace), null);
   assert.ok(listings(lace).some((l) => l.name === 'Victoria' && l.level === 'Endangered'));
   assert.equal(levelOf({ status: { vic: { level: 'E' } } }), 'E');
+  assert.equal(levelOf({ status: { qld: { level: 'NT' } } }), 'NT', 'Queensland lists near threatened too');
 });
 
 test('every threatened species has a status, and only those are marked threatened', () => {
@@ -36,7 +37,7 @@ test('every threatened species has a status, and only those are marked threatene
 
 test('a status is only kept where a list gives one, with a source for each list', () => {
   for (const s of species.filter((x) => x.status)) {
-    assert.ok(levelOf(s) || s.status.vic, `${s.id} has a status but no tag and no state listing`);
+    assert.ok(levelOf(s) || s.status.vic || s.status.qld, `${s.id} has a status but no tag and no state listing`);
     for (const l of listings(s)) assert.ok(l.source.url && l.source.checked, `${s.id}: ${l.name}`);
   }
 });

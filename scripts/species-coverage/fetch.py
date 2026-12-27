@@ -38,6 +38,7 @@ BOXES = [
     (-350, -344, 1420, 1426),  # Victoria: Hattah-Kulkyne
     (-354, -348, 1414, 1420),  # Victoria: Murray-Sunset, Pink Lakes
     (-360, -352, 1418, 1424),  # Victoria: Wyperfeld
+    (-278, -262, 1524, 1536),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland
 ]
 MIN_RECORDS = 2
 

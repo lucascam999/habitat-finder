@@ -97,8 +97,9 @@ def feature(f, **props):
 
 
 def split_name(full):
-    """'Mount Nebo Road' as ('MOUNT NEBO', 'ROAD'), the way NSW keeps names."""
-    words = (full or '').strip().split()
+    """'Mount Nebo Road' as ('MOUNT NEBO', 'ROAD'), the way NSW keeps names. A branch in brackets is dropped."""
+    full = re.sub(r'\s*\(.*', '', full or '')
+    words = full.split()
     if len(words) < 2: return (full or '').upper() or None, None
     return ' '.join(words[:-1]).upper(), words[-1].upper()
 
@@ -168,8 +169,26 @@ def salt_marsh(box):
     return [feature(f, StateForm='Saline Wetlands') for f in query(ECOSYSTEMS, box, "dbvg1m IN ('35a','35b')", 'dbvg1m')]
 
 
+def pieces(f, most=2000):
+    """One feature cut in halves until each is small: the tidal land behind the Gold Coast is a single shape with over a million corners."""
+    g = shape(f['geometry'])
+    if shapely.get_num_coordinates(g) <= most: return [f]
+    todo, out = [g if g.is_valid else g.buffer(0)], []
+    while todo:
+        g = todo.pop()
+        if g.is_empty: continue
+        if shapely.get_num_coordinates(g) <= most:
+            out.append(g)
+            continue
+        w, s, e, n = g.bounds
+        halves = [(w, s, (w + e) / 2, n), ((w + e) / 2, s, e, n)] if e - w > n - s else [(w, s, e, (s + n) / 2), (w, (s + n) / 2, e, n)]
+        todo += [g.intersection(shapely.box(*h)) for h in halves]
+    return [{**f, 'geometry': shapely.geometry.mapping(g)} for g in out if g.area > 0]
+
+
 def estuary(box):
-    tidal = query(WETLANDS, box, "eco_wsys_h IN ('INT','INS')", 'eco_wsys_h')
+    # Corners rounded to about 5 m: this only settles which creeks are mostly tidal.
+    tidal = [p for f in query(WETLANDS, box, "eco_wsys_h IN ('INT','INS')", 'eco_wsys_h', maxAllowableOffset=0.00005) for p in pieces(f)]
     return [feature(f, TYPE='ESTUARY') for f in tidal] + [feature(f, TYPE='ESTUARY') for f in salt_marsh(box)]
 
 

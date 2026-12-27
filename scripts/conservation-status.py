@@ -6,8 +6,11 @@
 
 NSW and national: the NSW Government's BioNet species names service (one call).
 Victoria: the Flora and Fauna Guarantee Act threatened list, through the Atlas of
-Living Australia's copy, only for species on it. A species BioNet does not know
-is not a NSW animal, so it has no NSW line.
+Living Australia's copy, only for species on it. Queensland: the Nature
+Conservation Act list, the same way. A species BioNet does not know is not a NSW
+animal, so it has no NSW line, and nor has one in NOT_NSW, which BioNet names
+but does not keep up: their national status comes from the Atlas's copy of the
+EPBC Act list.
 World: the IUCN Red List, read through GBIF, which hosts a copy.
 BioNet does not name the Indo-Pacific House Gecko (introduced), so it is always reported.
 Where BioNet is behind or leaves an animal out, FIXES below holds the answer
@@ -29,21 +32,23 @@ BIONET = 'https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames'
 LEVEL = {'Not Listed': 'NL', 'Vulnerable': 'V', 'Endangered': 'E', 'Critically Endangered': 'CE'}
 RED = {'LEAST_CONCERN': 'LC', 'NEAR_THREATENED': 'NT', 'VULNERABLE': 'V', 'ENDANGERED': 'E', 'CRITICALLY_ENDANGERED': 'CE', 'DATA_DEFICIENT': 'DD'}
 LISTED = {'V', 'E', 'CE'}
-VIC = 'https://lists-ws.ala.org.au/ws/speciesListItems/dr655?max=3000&includeKVP=true'
-VIC_PAGE = 'https://lists.ala.org.au/speciesListItem/list/dr655'
-VIC_LEVEL = {'Vulnerable': 'V', 'Endangered': 'E', 'Critically Endangered': 'CE'}
+LISTS = {'vic': 'dr655', 'qld': 'dr652', 'national': 'dr656'}
+LIST_TITLE = {'vic': 'Victorian threatened list', 'qld': 'Queensland threatened list', 'national': 'National (EPBC Act) threatened list'}
+LIST_LEVEL = {'Near Threatened': 'NT', 'Vulnerable': 'V', 'Endangered': 'E', 'Critically Endangered': 'CE'}
 # Listed there under an older name, or as the subspecies the app has.
-VIC_NAME = {
+LIST_NAME = {'vic': {
     'inland-carpet-python': 'Morelia spilota metcalfei', 'diamond-python': 'Morelia spilota spilota',
     'southern-stuttering-frog': 'Mixophyes balbus', 'alpine-tree-frog': 'Litoria verreauxii alpina'
-}
+}}
 
 # BioNet keeps tree frogs in Litoria and a few others under older names.
 OLD_NAME = {
     'fletchers-frog': 'Lechriodus fletcheri', 'sudells-frog': 'Neobatrachus sudellae', 'whites-skink': 'Liopholis whitii',
     'giant-burrowing-frog': 'Heleioporus australiacus australiacus', 'southern-stuttering-frog': 'Mixophyes balbus',
-    'robust-velvet-gecko': 'Nebulifera robusta'
+    'robust-velvet-gecko': 'Nebulifera robusta', 'sphagnum-frog': 'Philoria sphagnicolus'
 }
+# Queensland animals BioNet has a name for, with no wild population in NSW.
+NOT_NSW = {'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle'}
 
 TURTLES = {'url': 'https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles', 'title': 'Australian Government: Marine turtles in Australia', 'checked': '2026-12-27'}
 FIXES = {
@@ -78,24 +83,33 @@ def bionet():
     return out
 
 
-def victoria():
-    """{name: level} from the Victorian list. Whole species only, and the subspecies named in VIC_NAME."""
+def state_list(key):
+    """{name: level} from one list. Whole species only, and the subspecies named in LIST_NAME."""
     out = {}
-    for item in get(VIC):
-        level = next((VIC_LEVEL.get(k['value']) for k in item['kvpValues'] if k['key'] == 'status'), None)
+    for item in get(f'https://lists-ws.ala.org.au/ws/speciesListItems/{LISTS[key]}?max=9000&includeKVP=true'):
+        level = next((LIST_LEVEL.get(k['value']) for k in item['kvpValues'] if k['key'] == 'status'), None)
         if level:
             out[item['name']] = level
     return out
 
 
-def vic_level(sp, listed):
-    name = VIC_NAME.get(sp['id'], sp['scientificName'])
+def list_level(sp, listed, names):
+    name = names.get(sp['id'], sp['scientificName'])
     if name in listed:
         return name, listed[name]
     genus, ep = name.split()[:2]
     other = 'Litoria' if sp['family'] == 'Pelodryadidae' else 'Parasuta' if genus == 'Suta' else None
     return next(((n, v) for n, v in listed.items() if other and len(n.split()) == 2 and n.split()[0] == other
                  and stem(n.split()[1]) == stem(ep)), (None, None))
+
+
+def on_list(sp, key, lists):
+    """This species' line for one state or national list, or nothing."""
+    name, level = list_level(sp, lists[key], LIST_NAME.get(key, {}))
+    if not level:
+        return {}
+    return {key: {'level': level, **({'listedAs': name} if name != sp['scientificName'] else {}),
+                  'source': {'url': f'https://lists.ala.org.au/speciesListItem/list/{LISTS[key]}', 'title': f'{LIST_TITLE[key]}, copy in the Atlas of Living Australia', 'checked': TODAY}}}
 
 
 def stem(word):
@@ -116,7 +130,7 @@ def bionet_row(sp, rows):
 
 def red_list(names):
     """(level, GBIF key) under the first name GBIF knows as a species."""
-    for name in names:
+    for name in filter(None, names):
         m = get('https://api.gbif.org/v1/species/match?' + urllib.parse.urlencode({'name': name}))
         if m.get('rank') not in ('SPECIES', 'SUBSPECIES'):
             continue
@@ -127,15 +141,22 @@ def red_list(names):
     return None
 
 
-def status_for(sp, rows, listed_vic):
-    row = bionet_row(sp, rows)
+def red_line(red):
+    return {'level': red[0], 'source': {'url': f'https://www.gbif.org/species/{red[1]}', 'title': 'IUCN Red List, through GBIF', 'checked': TODAY}}
+
+
+def status_for(sp, rows, lists):
+    row = None if sp['id'] in NOT_NSW else bionet_row(sp, rows)
     out = {}
-    name, level = vic_level(sp, listed_vic)
-    if level:
-        out['vic'] = {'level': level, **({'listedAs': name} if name != sp['scientificName'] else {}),
-                      'source': {'url': VIC_PAGE, 'title': 'Victorian threatened list, copy in the Atlas of Living Australia', 'checked': TODAY}}
+    out.update(on_list(sp, 'vic', lists))
+    out.update(on_list(sp, 'qld', lists))
+    level = bool(out)
     if not row:
-        return out or None, None if level else 'no BioNet name matched'
+        out.update(on_list(sp, 'national', lists))
+        red = out and red_list([sp['scientificName'], next(iter(out.values())).get('listedAs')])
+        if red:
+            out['redList'] = red_line(red)
+        return out or None, None if out else 'no BioNet name matched'
     renamed = {'listedAs': row['scientificName']} if row['scientificName'] != sp['scientificName'] else {}
     page = f"https://threatenedspecies.bionet.nsw.gov.au/profile?id={row['TSProfileID']}" if row['TSProfileID'] else BIONET
     for key, field in (('nsw', 'stateConservation'), ('national', 'countryConservation')):
@@ -143,7 +164,7 @@ def status_for(sp, rows, listed_vic):
     out.update(FIXES.get(sp['id'], {}))
     red = red_list([sp['scientificName'], row['scientificName']])
     if red:
-        out['redList'] = {'level': red[0], 'source': {'url': f'https://www.gbif.org/species/{red[1]}', 'title': 'IUCN Red List, through GBIF', 'checked': TODAY}}
+        out['redList'] = red_line(red)
     listed = {out['nsw']['level'], out['national']['level']} & LISTED
     return (out if listed or level or (red and red[0] in LISTED | {'NT'}) else None), None
 
@@ -155,10 +176,10 @@ def levels(status):
 def main():
     raw = json.loads(FILE.read_text())
     rows = bionet()
-    in_vic = victoria()
+    lists = {k: state_list(k) for k in LISTS}
     wild = [s for s in raw['species'] if not s.get('escapee')]
     with ThreadPoolExecutor(6) as pool:
-        found = list(pool.map(lambda s: status_for(s, rows, in_vic), wild))
+        found = list(pool.map(lambda s: status_for(s, rows, lists), wild))
     changed = 0
     for sp, (status, problem) in zip(wild, found):
         if problem:
@@ -167,7 +188,8 @@ def main():
         if levels(status) != levels(sp.get('status')):
             changed += 1
             print(f"{sp['id']}: {levels(sp.get('status')) or 'none'} -> {levels(status) or 'none'}")
-        at_home = status and ([status['nsw'], status['national']] if 'nsw' in status else [status['vic']])  # a state list counts when NSW has no such animal
+        # Another state's list counts when NSW has no such animal.
+        at_home = status and [v for k, v in status.items() if k in (('nsw', 'national') if 'nsw' in status else ('vic', 'qld', 'national'))]
         on_a_list = bool(at_home and {x['level'] for x in at_home} & LISTED)
         if on_a_list != sp['threatened']:
             print(f"{sp['id']}: threatened is {sp['threatened']} but the lists say {on_a_list}, check by hand")

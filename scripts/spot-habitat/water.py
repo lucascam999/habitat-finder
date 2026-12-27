@@ -23,6 +23,7 @@ from pathlib import Path
 from shapely import transform
 from shapely.geometry import LineString, shape
 from shapely.ops import unary_union
+from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('streams', ROOT / 'scripts' / 'streams' / 'build.py')
@@ -78,11 +79,11 @@ def water(route, cache):
     tidal = set(streams.tidal_lines(lines, box, cache, f'we_{tag}'))
     areas = {f['properties']['topoid']: f for f in streams.query(AREAS, box, 'classsubtype = 1', 'topoid', cache, f'wa_{tag}') if f['geometry']}
     est = [shape(f['geometry']).buffer(0) for f in streams.query(streams.ESTUARY, box, "TYPE='ESTUARY'", 'TYPE', cache, f'we_{tag}') if f['geometry']]
-    salt = unary_union(est) if est else None
+    salt = STRtree(est)
     fresh = [m(shape(f['geometry'])) for i, f in lines.items() if i not in tidal]
     for f in areas.values():
         g = shape(f['geometry']).buffer(0)
-        if salt is None or g.intersection(salt).area < 0.5 * g.area:
+        if g.intersection(unary_union([est[k] for k in salt.query(g)])).area < 0.5 * g.area:
             fresh.append(m(g))
     fresh += wetland(box, m)
     near = unary_union(fresh).buffer(NEAR) if fresh else None

@@ -37,7 +37,7 @@ spec = importlib.util.spec_from_file_location('ranges', ROOT / 'scripts' / 'spec
 ranges = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ranges)
 
-SOUTH, NORTH, WEST, EAST = -37.8, -27.8, 147.8, 153.8
+SOUTH, NORTH, WEST, EAST = -37.8, -25.8, 147.8, 153.8
 CELL = 0.04
 H, W = round((NORTH - SOUTH) / CELL), round((EAST - WEST) / CELL)
 BROAD = 5  # squares across a 0.2 degree pool
