@@ -209,7 +209,9 @@ def estuary(box):
 PARK_TYPES = "esttype IN ('NP','CP','RR','NS','NY','NA')"
 PUBLIC_TENURE = ('Reserve', 'State Land', 'National Park', 'State Forest', 'Forest Reserve', 'Timber Reserve')
 # Council bushland held as freehold reads as private in the land register. Each council's own park map: (box, layer, where).
-COUNCIL_PARKS = []
+COUNCIL_PARKS = [
+    ((152.66, -27.77, 153.47, -27.02), 'https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Park_Locations/FeatureServer/0', '1=1'),  # Brisbane City Council, Park locations, CC BY 4.0
+]
 
 
 def estate(box):
