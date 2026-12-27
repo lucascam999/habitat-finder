@@ -35,3 +35,6 @@ export function clockText(iso, tz = TZ) {
 }
 /** "9pm" for an hour of the day, counting past midnight (25 is 1am). */
 export const hourText = (h) => `${(h % 12) || 12}${h % 24 < 12 ? 'am' : 'pm'}`;
+
+/** A plain date for reading: "2026-12-20" as "20 Dec". */
+export const dayText = (date) => new Date(`${String(date).slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });

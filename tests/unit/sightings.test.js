@@ -107,7 +107,7 @@ test('new sightings: join the daily feed once each, and the newer file wins', ()
   assert.equal(readNew({ schemaVersion: 2 }), null);
   assert.deepEqual(checkedWords(fresh, '2026-12-21', new Date('2026-12-22T02:00:00Z')).stale, false);
   assert.deepEqual(checkedWords(fresh, '2026-12-21', new Date('2026-12-23T02:00:00Z')).stale, true);
-  assert.equal(checkedWords(null, '2026-12-20', new Date('2026-12-21T02:00:00Z')).text, 'Refreshed 2026-12-20.');
+  assert.equal(checkedWords(null, '2026-12-20', new Date('2026-12-21T02:00:00Z')).text, 'Refreshed 20 Dec.');
 });
 
 test('new sightings: one request covers every spot, and staleness is reported', () => {

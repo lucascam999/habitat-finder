@@ -8,6 +8,7 @@
 
 import { speciesLink, speciesLinks } from './species-link.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
+import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
 import { hasLines } from './route-lines.js';
 import { kmBetween } from './data.js';
@@ -441,7 +442,7 @@ export function staleAlertsNote(asOf, today, who = 'National Parks') {
   if (age === null || age <= ALERTS_STALE_DAYS) return null;
   return el('div', { class: 'closure-note alert', 'data-closure': 'stale' },
     el('div', { class: 'label' }, 'Park alerts out of date'),
-    el('div', { class: 'meta' }, `The newest ${who} alert data the app has is from ${asOf}, ${age} days ago. A closure since then would not show here: check the park's alerts page before you go.`));
+    el('div', { class: 'meta' }, `The newest ${who} alert data the app has is from ${dayText(asOf)}, ${age} days ago. A closure since then would not show here: check the park's alerts page before you go.`));
 }
 
 /**
@@ -471,7 +472,7 @@ export function closureNote(c, checked, withOthers = false) {
     el('b', {}, `${a.category}: ${a.title}. `),
     a.text ? `${a.text.length > 220 ? `${a.text.slice(0, 220).replace(/\s\S*$/, '')}...` : a.text} ` : '',
     el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, any.state ? 'Official notice' : 'NPWS alert'));
-  const when = checked ? ` ${who} alert data from ${checked}.` : '';
+  const when = checked ? ` ${who} alert data from ${dayText(checked)}.` : '';
   const fold = others.length ? el('details', { class: 'closure-others' },
     el('summary', {}, `${others.length} other ${who} alert${others.length === 1 ? '' : 's'} in this park`),
     el('ul', {}, ...others.map(item))) : null;

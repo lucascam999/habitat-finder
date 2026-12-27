@@ -1,3 +1,4 @@
+import { dayText } from '../../src/sydney-time.js';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { recordFailedRequests } from './request-errors.js';
@@ -159,7 +160,7 @@ test('park closures: an NPWS closed park drops its spot and shows why', async ({
   await openClosedSpot(page);
   const note = page.locator('#tab-spot .closure-note[data-closure="closed"]');
   await expect(note).toContainText('made-up test fire');
-  await expect(note).toContainText(`NPWS alert data from ${today}`);
+  await expect(note).toContainText(`NPWS alert data from ${dayText(today)}`);
   await expect(page.locator('#tab-spot [data-closure="stale"]')).toHaveCount(0);
 });
 
@@ -169,7 +170,7 @@ test('park closures: alert data more than 3 days old says so, with its own date'
   await openClosedSpot(page);
   const stale = page.locator('#tab-spot [data-closure="stale"]');
   await expect(stale).toContainText('Park alerts out of date');
-  await expect(stale).toContainText(`from ${old}, 10 days ago`);
+  await expect(stale).toContainText(`from ${dayText(old)}, 10 days ago`);
 });
 
 // A made-up cruise road for the fixture cruise spot (the fixture itself keeps
@@ -260,7 +261,7 @@ test('spot detail: live sightings feed, night species first, tap for records', a
   await page.locator('#tab-spot [data-open-all]').click();
   const card = page.locator('#tab-spot [data-sightings]');
   await expect(card).toBeVisible();
-  await expect(card).toContainText('4 records within 2 km in 90 days, 2 this week. Refreshed 2026-12-20.');
+  await expect(card).toContainText('4 records within 2 km in 90 days, 2 this week. Refreshed 20 Dec.');
   await expect(card.locator('.sf-row')).toHaveCount(3);
   await expect(card.locator('.sf-row').first()).toHaveAttribute('data-sighting', 'test-night-frog');
   await expect(card.locator('.sf-row.day')).toHaveCount(1);

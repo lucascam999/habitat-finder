@@ -15,7 +15,7 @@ const p = (text) => el('p', {}, text);
 const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
 
 /** [id, heading, content]. The first one starts open. */
-function sections({ spotCount, speciesCount }) {
+function sections({ spotCount, speciesCount, warnings }) {
   return [
     ['start', 'Quick start', () => [steps(
       'Set your home on Me. To start somewhere else, tap the place name at the top.',
@@ -70,12 +70,12 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. Not tracked in the ACT'),
       el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
       el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
-      p(`${spotCount} spots so far, in and around Sydney, the Blue Mountains and further out. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
+      p(`${spotCount} spots so far, in NSW, the ACT, Victoria and Queensland. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
     ['safe', 'Before you head out', () => [el('ul', { class: 'help-list' },
       el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Several here are deadly, and most of those are out by day.'),
       el('li', {}, 'Wear closed shoes and carry a torch, a spare light, water and a charged phone.'),
       el('li', {}, 'Tell someone where you are going, or go with a mate.'),
-      el('li', {}, 'Check ', link('https://www.bom.gov.au/nsw/warnings/', 'official weather warnings'), '. The scores do not read them.'),
+      el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.'))]],
     ['disclaimer', 'Estimates and your safety', () => [

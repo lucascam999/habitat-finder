@@ -97,7 +97,7 @@ export function spotView(full, speciesById, { top = 5, time = 'all', part = time
   else headline = 'Quiet here tonight';
 
   const expected = Math.round(night.reduce((a, g) => a + g.expected, 0) * 10) / 10;
-  const finds = expected < 0.5 ? 'a find is a long shot' : `about ${expected} species in ${score.hours} hours`;
+  const finds = expected < 0.5 ? `${pct(partChance(score, part))}% chance of a find` : `about ${expected} species in ${score.hours} hours`;
 
   // What holds it back: factors of the outing's groups costing 20% or more.
   const holding = [];
