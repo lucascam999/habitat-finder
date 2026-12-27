@@ -13,7 +13,7 @@ import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { mountSplit } from './split.js';
-import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, staysOpen, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
+import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, staysOpen, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -593,16 +593,17 @@ function drawTonight() {
   if (!root || !data) return;
   const species = new Map(data.species.map((s) => [s.id, s]));
   // Saved filter (Lucas, 22 Dec): every saved spot, wherever it is, instead
-  // of the map's top picks. Scores the ones not scored yet.
-  const savedIds = tonightSavedOnly ? loadSaved() : null;
-  const spots = savedIds ? data.spots.filter((s) => savedIds.includes(s.id) && !isClosed(s.id))
+  // of the map's top picks. Scores the ones not scored yet. One switch with the
+  // map's since 27 Dec, so both always show the same spots.
+  const savedIds = currentFilter.savedOnly ? loadSaved() : null;
+  const spots = savedIds ? candidates(data.spots, currentFilter).filter((s) => !isClosed(s.id))
     : picked.length || scorer ? picked.map((p) => p.spot) : data.spots;
   const kmById = savedIds
     ? new Map(spots.map((s) => [s.id, Math.round(kmBetween(currentFilter.origin || START, s.location) * 10) / 10]))
     : new Map(picked.map((p) => [p.spot.id, p.km]));
   if (savedIds && scorer) {
     const missing = spots.filter((s) => !scorer.rows.has(s.id) && !scorer.unscored.has(s.id));
-    if (missing.length) scorer.scoreAll(missing).then(() => { if (tonightSavedOnly) drawTonight(); }, () => {});
+    if (missing.length) scorer.scoreAll(missing).then(() => { if (currentFilter.savedOnly) drawTonight(); }, () => {});
   }
   const open = root.querySelector('details.q-item[open]')?.dataset.scoreId;
   const list = el('ul', { class: 'spot-list' });
@@ -698,15 +699,15 @@ function drawTonight() {
     ...(scored ? [nightVerdict(data), ...(times ? [times] : [])] : []),
     ...(fit ? [fit] : []),
     t.wrap,
-    toolFold('tonight', 'Filter and sort', [tonightSavedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
+    toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
       el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
     t.results,
     t.body);
   t.fill();
   t.body.replaceChildren(
-    el('h3', { class: 'q-section' }, savedIds ? 'Saved spots' : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
+    el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
     ...(rough ? [rough] : []),
-    spots.length ? list : emptyCard(savedIds ? 'No saved spots yet. Tap the \u2606 on any spot page to save it.' : 'No spots match the map filters.'),
+    spots.length ? list : emptyCard(savedIds ? noSavedText() : 'No spots match the map filters.'),
     ...(vetoLine ? [vetoLine] : []),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
@@ -749,14 +750,21 @@ function pressToggle(key, value) {
   if (btn) pressOne(tog, btn);
 }
 
-let tonightSavedOnly = (() => { try { return localStorage.getItem('hf-tonight-saved') === '1'; } catch { return false; } })();
+// Saved spots only (Lucas, 22 and 27 Dec 2026): one switch for Map and Today.
+function setSaved(on) {
+  useSaved(loadSaved());
+  document.getElementById('saved-only')?.setAttribute('aria-pressed', String(on));
+  mapCtl?.setFilter({ savedOnly: on }, { fit: true });
+}
+/** A star went on or off: the Saved filter follows at once. */
+function savedChanged() {
+  useSaved(loadSaved());
+  if (currentFilter.savedOnly) mapCtl?.setFilter({});
+}
+const noSavedText = () => (loadSaved().length ? 'None of your saved spots match the other filters.' : 'No saved spots yet. Tap the \u2606 on any spot page to save it.');
 function savedChip() {
-  const b = el('button', { type: 'button', class: 'chip unseen-chip saved-chip', 'data-saved-filter': '', 'aria-pressed': String(tonightSavedOnly), title: 'Show only your saved spots' }, el('span', { class: 'mk mk-saved', 'aria-hidden': 'true' }, '\u2605'), 'Saved');
-  b.addEventListener('click', () => {
-    tonightSavedOnly = !tonightSavedOnly;
-    try { localStorage.setItem('hf-tonight-saved', tonightSavedOnly ? '1' : '0'); } catch { /* private mode */ }
-    drawTonight();
-  });
+  const b = el('button', { type: 'button', class: 'chip unseen-chip saved-chip', 'data-saved-filter': '', 'aria-pressed': String(!!currentFilter.savedOnly), title: 'Show only your saved spots' }, el('span', { class: 'mk mk-saved', 'aria-hidden': 'true' }, '\u2605'), 'Saved');
+  b.addEventListener('click', () => setSaved(!currentFilter.savedOnly));
   return b;
 }
 
@@ -1074,7 +1082,7 @@ function openSpot(id, optionId, fit = true) {
     accessById: new Map(appData.access.map((a) => [a.id, a])),
     onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
     isSaved: loadSaved().includes(id),
-    onToggleSave: () => { toggleSaved(id); readyLines(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
+    onToggleSave: () => { toggleSaved(id); savedChanged(); readyLines(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
     confirmRow: confirmRow?.(id),
@@ -1193,7 +1201,7 @@ let toSave = { key: null, spots: [] };
 function offlineSpots() {
   const origin = currentFilter.origin || START;
   const key = JSON.stringify([origin.lat, origin.lng, picked.map((p) => p.spot.id)]);
-  if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.map((p) => p.spot), tonightData?.spots || [], origin, spotRoutes) : [] };
+  if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.slice(0, 20).map((p) => p.spot), tonightData?.spots || [], origin, spotRoutes) : [] };
   return toSave.spots;
 }
 let clearCruise = null;
@@ -1233,7 +1241,7 @@ function cruiseLoopCard(data) {
   }
   // A couple of the best roads on their own, each with its score (Lucas, 20 Dec).
   // Roads already in the list above are not said twice.
-  const listed = new Set(tonightSavedOnly ? [] : picked.map((p) => p.spot.id));
+  const listed = new Set(currentFilter.savedOnly ? [] : picked.map((p) => p.spot.id));
   const rows = roads.slice(0, 3).filter((r) => !listed.has(r.spot.id)).map((r) => {
     const km = Math.round(kmBetween(origin, r.spot.location) * 10) / 10;
     // A night drive, coloured on the same scale as the list above it.
@@ -1372,11 +1380,11 @@ const placesNamed = (name) => searchPlaces(name, { spots: appData?.spots });
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `Top ${f.top}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[whenOf(f)]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, `${f.savedOnly ? 'Saved' : `Top ${f.top}`}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[whenOf(f)]}, ${EFFORT_TEXT[f.effort]}`);
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', { class: 'target-head' },
-    el('div', { class: 'label' }, `${sp.commonName} ${f.time === 'day' ? 'today' : 'tonight'}: top ${f.top}, ${MODE_TEXT[f.mode]}, ${EFFORT_TEXT[f.effort]}`),
+    el('div', { class: 'label' }, `${sp.commonName} ${f.time === 'day' ? 'today' : 'tonight'}: ${f.savedOnly ? 'saved' : `top ${f.top}`}, ${MODE_TEXT[f.mode]}, ${EFFORT_TEXT[f.effort]}`),
     change);
 }
 
@@ -1451,7 +1459,7 @@ function fillTargets() {
   list.replaceChildren(
     ...section('Current target', pinned),
     ...section('Your targets', not(rows.targets)),
-    ...section(`In your spots (${currentFilter.radiusKm} km, ${MODE_TEXT[currentFilter.mode]}, ${EFFORT_TEXT[currentFilter.effort]})`, not(rows.all)),
+    ...section(`In your ${currentFilter.savedOnly ? 'saved spots (' : `spots (${currentFilter.radiusKm} km, `}${MODE_TEXT[currentFilter.mode]}, ${EFFORT_TEXT[currentFilter.effort]})`, not(rows.all)),
     ...section('Not in any verified spot yet', not(rows.none)));
   if (!list.children.length) list.append(el('li', { class: 'muted' }, 'No species match that search.'));
 }
@@ -1556,7 +1564,8 @@ function drawSummary(f) {
   const btn = document.getElementById('filter-btn');
   if (!btn) return;
   const bits = ['mode', 'time', 'group', 'effort'].map((k) => SUMMARY[k][k === 'time' ? whenOf(f) : f[k]]);
-  if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
+  if (f.savedOnly) bits.push('Saved');
+  else if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
   if (f.unseen) bits.push('Unseen');
   if (f.targetsOnly) bits.push('Targets');
@@ -1564,6 +1573,8 @@ function drawSummary(f) {
   btn.setAttribute('aria-label', `Filters: ${bits.join(', ')}`);
   btn.title = bits.join(' \u00b7 ');
   btn.classList.toggle('changed', bits.join() !== 'Walks and cruises,Day and night,All animals,Any difficulty');
+  // Saved shows them all, so there is no top 10 to choose.
+  document.getElementById('filter-panel')?.toggleAttribute('data-saved', !!f.savedOnly);
   const done = document.querySelector('[data-filter-done]');
   if (done) done.textContent = picked.length ? `Show ${picked.length} spot${picked.length === 1 ? '' : 's'}` : 'No spots match: close';
 }
@@ -1701,6 +1712,7 @@ function profileChanged(data) {
   homeBox?.draw();
   if (isHomeStart(currentFilter.origin) && kmBetween(currentFilter.origin, home()) > 0.01) mapCtl?.setFilter({ origin: home() });
   starred = loadTargets();
+  savedChanged();
   spotEdits?.reload();
   redrawEdits();
   fillTargets();
@@ -1754,7 +1766,7 @@ function showZone(info, data) {
       return;
     }
     if (!picked.length) {
-      box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.newOnly
+      box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.savedOnly ? noSavedText() : f.newOnly
         ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots, or try a bigger radius.`
         : `No spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : ''}. Try a bigger radius or another filter.`));
       return;
@@ -1911,8 +1923,10 @@ const RENDERERS = {
         });
         tog.append(btn);
       }
-      body.append(el('div', { class: 'label' }, title), tog);
+      body.append(el('div', { class: 'label', 'data-for': key }, title), tog);
     }
+    const savedOnly = el('button', { type: 'button', id: 'saved-only', class: 'chip', 'aria-pressed': String(!!currentFilter.savedOnly), title: 'Show all your saved spots, at any distance' }, el('span', { class: 'mk mk-saved', 'aria-hidden': 'true' }, '\u2605'), 'Saved spots');
+    savedOnly.addEventListener('click', () => setSaved(!currentFilter.savedOnly));
     const fresh = el('button', { type: 'button', id: 'new-only', class: 'chip', 'aria-pressed': String(!!currentFilter.newOnly), title: 'Hide spots you have already walked' }, 'New spots');
     fresh.addEventListener('click', () => {
       const on = fresh.getAttribute('aria-pressed') !== 'true';
@@ -1927,9 +1941,9 @@ const RENDERERS = {
     unseen.addEventListener('click', () => setUnseen(unseen.getAttribute('aria-pressed') !== 'true'));
     const targetsOnly = el('button', { type: 'button', id: 'targets-only', class: 'chip', 'aria-pressed': String(!!currentFilter.targetsOnly), title: 'Score only your starred target species' }, 'Target species');
     targetsOnly.addEventListener('click', () => setKeep('targetsOnly', targetsOnly.getAttribute('aria-pressed') !== 'true'));
-    // These three sit first, above How (Lucas, 26 Dec).
+    // These sit first, above How (Lucas, 26 Dec).
     body.prepend(el('div', { class: 'label' }, 'Only show'),
-      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, fresh, unseen, targetsOnly), unseenNote);
+      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly), unseenNote);
     const reset = el('button', { type: 'button', class: 'link', 'data-filter-reset': '' }, 'Reset');
     reset.addEventListener('click', () => {
       for (const [key] of TOGGLES) {
@@ -1937,6 +1951,7 @@ const RENDERERS = {
         pressOne(tog, tog.querySelector(`[data-value="${DEFAULT_FILTER[key]}"]`));
       }
       fresh.setAttribute('aria-pressed', 'false');
+      if (currentFilter.savedOnly) setSaved(false);
       if (currentFilter.unseen) setKeep('unseen', false);
       if (currentFilter.targetsOnly) setKeep('targetsOnly', false);
       mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, ...whenPatch(DEFAULT_FILTER.time), group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
@@ -2025,6 +2040,7 @@ const RENDERERS = {
       lifeNodes: () => intelApi?.lifeNodes() || [],
       openSpot: (id) => openSpot(id),
       openSpecies: (id, from) => { if (from !== 'life') { openSpecies(id); return; } intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
+      onSavedChange: () => { savedChanged(); drawTonight(); },
       // A new iNaturalist username swaps whose walks show (Lucas's repo walks are his phone only).
       onUserChange: () => {
         refreshWalked(data);
@@ -2155,6 +2171,7 @@ async function start() {
     scorer?.setPlace(currentFilter.origin || START);
     if (currentFilter.speciesId && !speciesById.has(currentFilter.speciesId)) currentFilter = { ...currentFilter, speciesId: null };
     if (currentFilter.unseen || currentFilter.targetsOnly) applyKeep(currentFilter);
+    useSaved(loadSaved());
     meApi?.refresh(); // Me renders before Intel and the scorer exist
     mapCtl = mountMap(document.getElementById('map'), {
       // NPWS-closed spots never reach the map, so they drop out of Today and Plan too.

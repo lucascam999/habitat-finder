@@ -31,7 +31,7 @@ function sections({ spotCount, speciesCount }) {
       ['Intel', `A guide to ${speciesCount} local species, with photos, lookalikes and how to find each one. Field tips at the top is a checklist for any trip.`]])]],
     ['find', 'How do I...', () => [list([
       ['Chase one animal?', 'Map, then Target. Everything re-ranks for it.'],
-      ['Show only frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
+      ['Show only saved spots, frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
       ['Stay out as late as I like?', 'Pick Late night. It shows only spots where no gate should lock your car in or out. If that could not be checked, the spot is left out. A park can still have a closing time, so read the spot page.'],
       ['Save a spot?', 'Open it and tap the star.'],
       ['See more of the map on a spot?', 'Drag the small bar under the map up or down.'],

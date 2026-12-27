@@ -78,11 +78,13 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#filter-btn')).toHaveText('Filter');
   await page.locator('#filter-btn').click();
   await expect(page.locator('#filter-panel')).toBeVisible();
-  // The three only-show switches come first, in one level row.
+  // The four only-show switches come first, two by two and all one size.
   await expect(page.locator('#filter-panel .label').first()).toHaveText('Only show');
   const tops = await page.locator('.only-chips .chip').evaluateAll((ns) => ns.map((n) => { const b = n.getBoundingClientRect(); return [b.top, b.height, b.width].map(Math.round).join(' '); }));
-  expect(tops).toHaveLength(3);
-  expect(new Set(tops).size).toBe(1);
+  expect(tops).toHaveLength(4);
+  expect(tops[0]).toBe(tops[1]);
+  expect(tops[2]).toBe(tops[3]);
+  expect(new Set(tops.map((t) => t.replace(/^\S+ /, ''))).size).toBe(1);
   // All is the first choice in every row that has one, and it is on.
   for (const key of ['mode', 'time', 'group', 'effort']) {
     const first = page.locator(`[data-toggle="${key}"] button`).first();
@@ -340,6 +342,40 @@ test('map: New spots only hides spots already walked on this phone', async ({ pa
   await expect(page.locator('#map-info')).toContainText('you have walked them all');
   await page.locator('#new-only').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
+});
+
+test('map: Saved spots shows only saved spots, past the radius, and Today follows', async ({ page }) => {
+  await page.addInitScript(() => { if (!localStorage.getItem('hf.savedSpots.v1')) localStorage.setItem('hf.savedSpots.v1', JSON.stringify(['test-gully-walk'])); });
+  await openMap(page, '?data=tests/fixtures/good');
+  const box = page.locator('#map');
+  await expect(box).toHaveAttribute('data-spot-count', '2');
+  // Too far from here for either spot.
+  await page.evaluate(() => window.__hfMap.setFilter({ radiusKm: 5, origin: { lat: -32.5, lng: 151, name: 'Nowhere' } }));
+  await expect(box).toHaveAttribute('data-spot-count', '0');
+  await page.locator('#filter-btn').click();
+  await page.locator('#saved-only').click();
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await expect(page.locator('[data-toggle="top"]')).toBeHidden();
+  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /, Saved$/);
+  await page.locator('[data-filter-done]').click();
+  // The map zooms out far enough to show it.
+  await expect(page.locator('[data-map-spot="test-gully-walk"]')).toBeInViewport();
+  await expect(page.locator('#map-info')).toContainText('Saved');
+  // Still on after a refresh, and Today has the same switch on.
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(box).toHaveAttribute('data-spot-count', '1');
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight h3.q-section').first()).toHaveText('Saved spots');
+  // Unstar it: gone from the map at once, which says how to save one.
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('.me-star').click();
+  await expect(box).toHaveAttribute('data-spot-count', '0');
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await expect(page.locator('#map-info')).toContainText('No saved spots yet');
+  await page.locator('#filter-btn').click();
+  await page.locator('[data-filter-reset]').click();
+  await expect(page.locator('#saved-only')).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('map: spot cards sit over the map, tap one to open the spot', async ({ page }) => {
