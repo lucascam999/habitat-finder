@@ -288,7 +288,7 @@ test('a species page shows what his own walks add', async ({ page }) => {
   await page.goto('/#species=red-crowned-toadlet');
   const mine = page.locator('.in-sec', { hasText: 'From your walks' });
   await expect(mine).toContainText(/Found on 2 of 3 walks/);
-  await expect(mine).toContainText('up about');
+  await expect(mine).toContainText('do not change any scores');
 });
 
 test('a rough line snaps to the trail, keeps his own line, and a saved route can be snapped later', async ({ page }) => {
