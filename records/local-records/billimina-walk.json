@@ -1,0 +1,29 @@
+{
+  "id": "billimina-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "jacky-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 5,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.248&lng=142.28&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

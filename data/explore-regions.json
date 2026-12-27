@@ -6938,18 +6938,18 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.92,
+        0.9,
         1,
-        0.99,
-        0.78,
-        0.58,
-        0.47,
-        0.37,
-        0.38,
+        1,
+        0.79,
+        0.56,
         0.44,
-        0.49,
-        0.61,
-        0.79
+        0.41,
+        0.46,
+        0.46,
+        0.46,
+        0.57,
+        0.75
       ]
     },
     {
@@ -7090,18 +7090,18 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.85,
-        0.95,
+        0.8,
+        0.93,
         1,
         0.87,
-        0.68,
-        0.56,
-        0.44,
-        0.42,
+        0.64,
+        0.51,
+        0.49,
+        0.52,
+        0.47,
+        0.41,
         0.45,
-        0.46,
-        0.53,
-        0.69
+        0.61
       ]
     },
     {
@@ -7245,18 +7245,18 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.73,
-        0.88,
+        0.7,
+        0.86,
         1,
         0.86,
-        0.64,
-        0.5,
-        0.4,
-        0.39,
+        0.61,
+        0.46,
+        0.44,
+        0.48,
+        0.45,
         0.43,
         0.47,
-        0.54,
-        0.63
+        0.57
       ]
     },
     {
@@ -7421,18 +7421,18 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.76,
+        0.75,
         0.88,
         1,
-        0.89,
+        0.88,
         0.65,
         0.53,
         0.53,
-        0.52,
-        0.5,
-        0.52,
-        0.59,
-        0.7
+        0.53,
+        0.48,
+        0.49,
+        0.56,
+        0.67
       ]
     },
     {
@@ -8152,6 +8152,7 @@
         "sand-monitor",
         "hooded-scaly-foot",
         "tiger-snake",
+        "southern-whites-skink",
         "cunninghams-skink",
         "tessellated-gecko",
         "red-bellied-black-snake",
@@ -8216,15 +8217,15 @@
         0.75,
         0.89,
         1,
-        0.91,
-        0.72,
-        0.59,
-        0.48,
-        0.42,
+        0.9,
+        0.7,
+        0.58,
+        0.49,
+        0.44,
         0.41,
-        0.42,
-        0.51,
-        0.64
+        0.41,
+        0.5,
+        0.63
       ]
     },
     {
@@ -8333,6 +8334,7 @@
         "haswells-froglet",
         "small-eyed-snake",
         "cunninghams-skink",
+        "southern-whites-skink",
         "lowland-copperhead",
         "copper-tailed-skink",
         "white-lipped-snake",
@@ -8385,13 +8387,13 @@
           7633,
           6379,
           3880,
-          6130,
+          6131,
           4796,
           4779,
           6982,
-          9223,
+          9224,
           12507,
-          10511
+          10513
         ]
       },
       "countsChecked": "2026-12-27",
@@ -8847,6 +8849,325 @@
         0.8,
         0.93,
         1
+      ]
+    },
+    {
+      "id": "grampians",
+      "name": "Grampians",
+      "country": "Australia",
+      "state": "VIC",
+      "centre": {
+        "lat": -37.2,
+        "lng": 142.42
+      },
+      "radiusKm": 50,
+      "summary": "Sandstone ranges rising out of flat farmland, with heath, stringybark forest and waterfalls. Good for rock skinks, dragons and autumn frogs.",
+      "towns": [
+        "Halls Gap",
+        "Dunkeld",
+        "Horsham",
+        "Stawell"
+      ],
+      "stay": "Stay in Halls Gap for the middle and north, or Dunkeld for the south. Most park roads are gravel. Mackenzie Falls and a few walks are closed for repairs.",
+      "notable": [
+        "black-rock-skink",
+        "southern-smooth-froglet",
+        "mountain-dragon",
+        "lace-monitor",
+        "southern-whites-skink"
+      ],
+      "photos": [
+        {
+          "file": "grampians-1.jpg",
+          "caption": "Grass trees below the ranges near Dunkeld",
+          "by": "Ben Zeeman",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/325143161",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "grampians-2.jpg",
+          "caption": "Snow gum on the Mount William Range",
+          "by": "Ben Zeeman",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/182267149",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "grampians-3.jpg",
+          "caption": "Grass trees at Mafeking",
+          "by": "Ben Zeeman",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/321949270",
+          "checked": "2026-12-27"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.parks.vic.gov.au/places-to-see/parks/grampians-national-park",
+          "title": "Parks Victoria: Grampians (Gariwerd) National Park",
+          "checked": "2026-12-27"
+        }
+      ],
+      "counts": {
+        "total": 50,
+        "frogs": 12,
+        "snakes": 7,
+        "turtles": 2,
+        "lizards": 29
+      },
+      "speciesFound": [
+        "shingleback",
+        "southern-water-skink",
+        "jacky-dragon",
+        "black-rock-skink",
+        "southern-whites-skink",
+        "pale-flecked-garden-skink",
+        "eastern-banjo-frog",
+        "common-eastern-froglet",
+        "southern-brown-tree-frog",
+        "marbled-gecko",
+        "eastern-bearded-dragon",
+        "lace-monitor",
+        "eastern-snake-necked-turtle",
+        "red-bellied-black-snake",
+        "eastern-brown-snake",
+        "bougainvilles-skink",
+        "tiger-snake",
+        "mountain-dragon",
+        "robust-ctenotus",
+        "ragged-snake-eyed-skink",
+        "spotted-marsh-frog",
+        "eastern-blue-tongue",
+        "growling-grass-frog",
+        "blotched-blue-tongue",
+        "little-whip-snake",
+        "trunk-climbing-skink",
+        "beeping-froglet",
+        "painted-burrowing-frog",
+        "white-lipped-snake",
+        "southern-grass-skink",
+        "sand-monitor",
+        "sudells-frog",
+        "eastern-three-lined-skink",
+        "striped-marsh-frog",
+        "lowland-copperhead",
+        "oriental-ctenotus",
+        "boulengers-skink",
+        "eastern-stone-gecko",
+        "brown-toadlet",
+        "striped-legless-lizard",
+        "southern-smooth-froglet",
+        "perons-tree-frog",
+        "common-scaly-foot",
+        "tussock-skink",
+        "shrubland-morethia",
+        "common-dwarf-skink",
+        "lowlands-earless-skink",
+        "mccoys-skink",
+        "proximus-blind-snake",
+        "eastern-short-necked-turtle"
+      ],
+      "monthly": {
+        "found": [
+          42,
+          30,
+          23,
+          55,
+          22,
+          21,
+          21,
+          78,
+          100,
+          149,
+          88,
+          53
+        ],
+        "all": [
+          3910,
+          2551,
+          2293,
+          3234,
+          3028,
+          2992,
+          3246,
+          4760,
+          18045,
+          23591,
+          15566,
+          7863
+        ]
+      },
+      "countsChecked": "2026-12-27",
+      "season": [
+        0.77,
+        0.9,
+        1,
+        0.98,
+        0.72,
+        0.54,
+        0.65,
+        0.77,
+        0.6,
+        0.45,
+        0.46,
+        0.58
+      ]
+    },
+    {
+      "id": "little-desert",
+      "name": "Little Desert and Arapiles",
+      "country": "Australia",
+      "state": "VIC",
+      "centre": {
+        "lat": -36.55,
+        "lng": 141.85
+      },
+      "radiusKm": 45,
+      "summary": "White sand, mallee, spinifex and heath between farms, with the cliffs of Mount Arapiles to the south. Warm nights suit burrowing frogs, geckos and desert reptiles.",
+      "towns": [
+        "Dimboola",
+        "Nhill",
+        "Natimuk"
+      ],
+      "stay": "Stay in Dimboola or Nhill, or camp by the Wimmera River. Most of the Eastern Block is closed after the 2025 fire. Stay off the soft sand tracks without a 4WD.",
+      "notable": [
+        "bardick",
+        "painted-burrowing-frog",
+        "common-scaly-foot",
+        "sand-monitor",
+        "shingleback"
+      ],
+      "photos": [
+        {
+          "file": "little-desert-1.jpg",
+          "caption": "Grass trees on white sand near Nurcoung",
+          "by": "Bec Schwinghammer",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/293317892",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "little-desert-2.jpg",
+          "caption": "Spinifex in the Little Desert",
+          "by": "debeliz",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/248651311",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "little-desert-3.jpg",
+          "caption": "Heath and grass trees near Nurcoung",
+          "by": "Henry Albert",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/408034353",
+          "checked": "2026-12-27"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.parks.vic.gov.au/places-to-see/parks/little-desert-national-park",
+          "title": "Parks Victoria: Little Desert National Park",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.parks.vic.gov.au/places-to-see/parks/mount-arapiles-tooan-state-park",
+          "title": "Parks Victoria: Mount Arapiles-Tooan State Park",
+          "checked": "2026-12-27"
+        }
+      ],
+      "counts": {
+        "total": 40,
+        "frogs": 8,
+        "snakes": 4,
+        "turtles": 1,
+        "lizards": 27
+      },
+      "speciesFound": [
+        "shingleback",
+        "lace-monitor",
+        "eastern-banjo-frog",
+        "marbled-gecko",
+        "eastern-bearded-dragon",
+        "painted-dragon",
+        "ragged-snake-eyed-skink",
+        "robust-ctenotus",
+        "eastern-brown-snake",
+        "common-scaly-foot",
+        "tree-skink",
+        "sand-monitor",
+        "eastern-snake-necked-turtle",
+        "dwyers-snake",
+        "painted-burrowing-frog",
+        "nobbi-dragon",
+        "bardick",
+        "shrubland-morethia",
+        "boulengers-skink",
+        "sudells-frog",
+        "mallee-tree-dragon",
+        "spotted-marsh-frog",
+        "heath-monitor",
+        "jacky-dragon",
+        "eastern-stone-gecko",
+        "olive-delma",
+        "western-blue-tongue",
+        "eastern-blue-tongue",
+        "common-eastern-froglet",
+        "pale-flecked-garden-skink",
+        "dark-flecked-garden-skink",
+        "perons-tree-frog",
+        "beeping-froglet",
+        "bougainvilles-skink",
+        "growling-grass-frog",
+        "oriental-ctenotus",
+        "common-dwarf-skink",
+        "black-rock-skink",
+        "prong-snouted-blind-snake"
+      ],
+      "monthly": {
+        "found": [
+          25,
+          8,
+          30,
+          14,
+          7,
+          5,
+          12,
+          58,
+          56,
+          50,
+          47,
+          25
+        ],
+        "all": [
+          716,
+          395,
+          990,
+          944,
+          690,
+          501,
+          681,
+          1778,
+          5086,
+          4958,
+          3249,
+          1373
+        ]
+      },
+      "countsChecked": "2026-12-27",
+      "season": [
+        0.87,
+        0.97,
+        1,
+        0.83,
+        0.59,
+        0.5,
+        0.61,
+        0.69,
+        0.52,
+        0.4,
+        0.5,
+        0.69
       ]
     },
     {

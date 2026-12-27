@@ -1,0 +1,177 @@
+{
+  "id": "harrops-track-cruise",
+  "name": "Harrops Track cruise",
+  "subareaId": "western-grampians",
+  "location": {
+    "lat": -37.252,
+    "lng": 142.264,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Harrops Track, north end",
+    "lat": -37.246463,
+    "lng": 142.248137,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this road."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/coc-uploads/grampians-gariwerd-national-park---road-report-24122026-_24122026011913503.pdf",
+        "title": "Parks Victoria, Grampians road report 24 December 2026: listed as a two wheel drive gravel road, open",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 6
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "grampians-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Harrops Track",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/coc-uploads/grampians-gariwerd-national-park---road-report-24122026-_24122026011913503.pdf",
+      "title": "Parks Victoria: Grampians road report 24 December 2026: Harrop Track, two wheel drive, open",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.252&lng=142.264&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 14,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Heath and rock",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "black-rock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 20.5,
+    "ascentM": 93,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Check the road is open the same day: storms can close it",
+    "Watch for kangaroos, wallabies and emus",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/coc-uploads/grampians-gariwerd-national-park---road-report-24122026-_24122026011913503.pdf",
+        "title": "Parks Victoria: Grampians road report 24 December 2026: Harrop Track, two wheel drive, open",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.252&lng=142.264&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public through road, with no gate listed. Storms or fire can close it.",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/coc-uploads/grampians-gariwerd-national-park---road-report-24122026-_24122026011913503.pdf",
+      "title": "Parks Victoria: Grampians road report 24 December 2026: Harrop Track, two wheel drive, open",
+      "checked": "2026-12-27"
+    }
+  },
+  "suburb": "Glenisla",
+  "state": "VIC"
+}

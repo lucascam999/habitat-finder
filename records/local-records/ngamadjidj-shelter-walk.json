@@ -1,0 +1,55 @@
+{
+  "id": "ngamadjidj-shelter-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 44,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 12,
+      "last90": 1
+    },
+    {
+      "id": "bougainvilles-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 9,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "ragged-snake-eyed-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "shingleback",
+      "allTime": 13,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "southern-whites-skink",
+      "allTime": 3,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.927&lng=142.385&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
