@@ -1,0 +1,196 @@
+{
+  "id": "248-trail-popran",
+  "name": "248 Trail, Popran",
+  "subareaId": "popran-mount-olive",
+  "location": {
+    "lat": -33.388,
+    "lng": 151.18,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ironbark picnic area",
+    "lat": -33.3846,
+    "lng": 151.1881,
+    "note": "Small dirt car park at the end of Ironbark Road. NPWS does not recommend the road for low cars.",
+    "nightGate": {
+      "status": "none",
+      "why": "The mapped gate shuts the trail at the car park. The road in is open."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "dirtKm": 2,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/popran-national-park/visitor-info",
+        "title": "NPWS: Popran National Park visitor info",
+        "checked": "2026-12-26"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "popran-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "248 Trail",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/248-trail/visitor-info",
+      "title": "NPWS: 248 trail visitor info (walking and cycling trail from Ironbark picnic area)",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.388&lng=151.18&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 37,
+    "last90Days": 1,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Sandstone plateau forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dusky-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.6,
+    "ascentM": 101,
+    "surface": "Dirt management trail"
+  },
+  "howTo": [
+    "Walk around the gate at the picnic area and follow the 248 trail west along the plateau.",
+    "Check the sandy edges, heath and any rock beside the trail.",
+    "Turn back where the map line ends.",
+    "Look only: no rock or log flipping, no handling.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Bikes and the odd management vehicle use the trail",
+    "Low cars may struggle on Ironbark Road",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/248-trail/visitor-info",
+        "title": "NPWS: 248 trail visitor info (walking and cycling trail from Ironbark picnic area)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.388&lng=151.18&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Glenworth Valley"
+}

@@ -1,0 +1,221 @@
+{
+  "id": "bass-point-coastal-walk",
+  "name": "Bass Point Coastal Walk",
+  "subareaId": "bass-point",
+  "location": {
+    "lat": -34.594,
+    "lng": 150.892,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bass Point Tourist Rd car park",
+    "lat": -34.594895,
+    "lng": 150.886658,
+    "note": "Gravel car park beside the reserve road. The road gate behind you shuts at 8pm.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The mapped gate on Bass Point Tourist Rd shuts from 8pm to 6am."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "bass-point-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bass Point Coastal Walk",
+    "source": {
+      "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/bass-point-indigenous-cultural-walk",
+      "title": "NSW Government: Bass Point cultural walk, a self-guided walk with signs along the trail",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Shellharbour City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/bass-point-reserve",
+      "title": "NSW Government: Bass Point Reserve (public reserve, free entry, closed on total fire ban days)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.594&lng=150.892&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 2,
+    "allTime": 27,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Coastal forest and scrub",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Littoral rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.8,
+    "ascentM": 51,
+    "surface": "Formed coastal track"
+  },
+  "howTo": [
+    "Follow the coastal walk east through the scrub and rainforest pockets.",
+    "Check sunny edges late in the day, then leaf litter and trunks beside the track.",
+    "Turn back where the map line ends and be out before the gate shuts.",
+    "Look only: no rock or log flipping, no handling."
+  ],
+  "hazards": [
+    "Road gate shuts at 8pm",
+    "Closed on total fire ban days",
+    "Rocky shoreline beside the track: watch the swell"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/bass-point-indigenous-cultural-walk",
+        "title": "NSW Government: Bass Point cultural walk, a self-guided walk with signs along the trail",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/bass-point-reserve",
+        "title": "NSW Government: Bass Point Reserve (public reserve, free entry, closed on total fire ban days)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.visitshellharbour.com.au/things-to-do/bass-point-reserve",
+        "title": "Visit Shellharbour (Shellharbour City Council): Bass Point Reserve, open 6:30am to 8pm",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.594&lng=150.892&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 2000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Shell Cove"
+}
