@@ -29,7 +29,7 @@ const ROUTE_GROUPS = 16;
 const PHOTO_GROUPS = 32;
 // App files and data a phone asks for, other than the checked lists in DATASETS.
 const APP = ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor'];
-const EXTRA = [PARK_SPECIES, 'data/routes-light.json', 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json'];
+export const EXTRA = [PARK_SPECIES, 'data/routes-light.json', 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json'];
 
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
 /** The same group for the same id every time, whatever else is added. */
