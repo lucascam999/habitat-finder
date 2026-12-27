@@ -70,6 +70,8 @@
 .ph-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .ph-track::-webkit-scrollbar { display: none; }
 .ph-open { position: relative; flex: 0 0 100%; padding: 0; border: 0; background: none; cursor: zoom-in; scroll-snap-align: center; scroll-snap-stop: always; }
+.ph-open.zoomed { aspect-ratio: 4 / 3; overflow: hidden; }
+.ph-open.zoomed img { position: absolute; max-width: none; aspect-ratio: auto; }
 .ph-open:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .ph-open.failed img { visibility: hidden; }
 .ph-open.failed::after { content: 'Photo needs signal'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 0.86rem; }
