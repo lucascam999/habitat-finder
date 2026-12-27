@@ -18,12 +18,13 @@
     },
     "roadIn": {
       "level": "unsealed",
+      "wet": "4wd",
       "normalCar": "not-confirmed",
       "dirtKm": 12,
       "source": {
-        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/culmaran-valley-track/visitor-info",
-        "title": "NPWS: Culmaran Valley track visitor info",
-        "checked": "2026-12-26"
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/cambridge-plateau-scenic-drive",
+        "title": "NPWS alert: 2WD in dry weather only north of the picnic area",
+        "checked": "2026-12-27"
       }
     }
   },
@@ -69,17 +70,17 @@
         {
           "speciesId": "cascade-tree-frog",
           "group": "frogs",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "great-barred-frog",
           "group": "frogs",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "tusked-frog",
           "group": "frogs",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "red-backed-toadlet",
@@ -87,27 +88,17 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "lesueurs-stony-creek-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
           "speciesId": "coastal-carpet-python",
           "group": "snakes",
-          "likelihood": "possible"
+          "likelihood": "likely"
         },
         {
           "speciesId": "stephens-banded-snake",
           "group": "snakes",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "water-dragon",
-          "group": "dusk",
-          "likelihood": "likely"
-        },
-        {
-          "speciesId": "lace-monitor",
           "group": "dusk",
           "likelihood": "likely"
         },
@@ -117,14 +108,19 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "blue-speckled-forest-skink",
           "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "angle-headed-dragon",
           "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "challenger-skink",
@@ -165,7 +161,7 @@
         {
           "speciesId": "three-toed-skink",
           "group": "dusk",
-          "likelihood": "possible"
+          "likelihood": "occasional"
         }
       ]
     }
