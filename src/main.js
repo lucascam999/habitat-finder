@@ -37,6 +37,7 @@ import { whyList } from './why-card.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor } from './closures.js';
 import { mountOffline } from './offline-ui.js';
+import { readPack } from './packs.js';
 import { cruiseRoads } from './cruise.js';
 import { createConfirm } from './confirm-ui.js';
 import { createRecce } from './recce-ui.js';
@@ -2185,7 +2186,9 @@ async function start() {
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
-  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish });
+  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish,
+    // A downloaded state answers with no signal too (sw-pack.js).
+    online: () => navigator.onLine !== false || Boolean(readPack()) });
   window.addEventListener('online', () => { if (openSpotId && linesFailed === openSpotId) { linesFailed = null; bringLines(openSpotId); } });
   walkMap = createWalkMap({
     getMap: () => mapCtl,

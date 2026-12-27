@@ -1,0 +1,124 @@
+// Downloaded states (Lucas, 27 Dec 2026): keep a whole state on the phone, so
+// the app opens from the phone, works with no signal, and only fetches what
+// changed. This file downloads, updates and removes them; sw-pack.js reads
+// them back; scripts/packs/ makes them when the site is built.
+//
+// packs/index.json on the live site names every part by its contents. A part the
+// phone holds under that name never needs downloading again, which is also
+// why a download that was cut off carries on where it stopped.
+
+export const PACK_CACHE = 'hf-pack-v1';
+export const PACK_KEY = 'hf-pack';
+export const NET_KEY = 'hf-pack-net';
+export const FORMAT = 1;
+const INSTALLED = 'https://pack.invalid/installed';
+const PART = 'https://pack.invalid/part/';
+const AT_ONCE = 5;
+// Judgement call: an update up to this size runs by itself on mobile data too.
+// A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
+export const SMALL_UPDATE = 8e6;
+
+/** What is on this phone: { at, v, packs: ['NSW'], photos, bytes }, or null. */
+export function readPack() {
+  try { const got = JSON.parse(localStorage.getItem(PACK_KEY)); return got?.packs?.length ? got : null; } catch { return null; }
+}
+
+/** The live list of states and their parts. */
+export async function fetchList(signal) {
+  const res = await fetch('packs/index.json', { cache: 'no-cache', signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const list = await res.json();
+  if (list.format !== FORMAT) throw new Error('made for a newer version of the app');
+  return list;
+}
+
+/**
+ * The parts a choice needs, and what of that is still to download. Pure.
+ * @param {object} list   From fetchList().
+ * @param {{ packs: string[], photos: boolean }} choice
+ * @param {Set<string>} [held]  Names of the parts already on the phone.
+ */
+export function plan(list, choice, held = new Set()) {
+  const own = choice.packs.map((k) => list.packs[k]).filter(Boolean);
+  const all = new Map();
+  for (const p of [...list.app, ...own.flatMap((x) => x.parts), ...(choice.photos ? own.flatMap((x) => x.photos) : [])]) all.set(p.hash, p.size);
+  const missing = [...all].filter(([hash]) => !held.has(hash));
+  const sum = (xs) => xs.reduce((n, [, size]) => n + size, 0);
+  return { all, missing, bytes: sum(missing), total: sum([...all]) };
+}
+
+/** Names of the parts on this phone, finished download or not. */
+export async function heldParts() {
+  if (typeof caches === 'undefined' || !(await caches.has(PACK_CACHE))) return new Set();
+  const keys = await (await caches.open(PACK_CACHE)).keys();
+  return new Set(keys.map((r) => r.url).filter((u) => u.startsWith(PART)).map((u) => u.slice(PART.length)));
+}
+
+/** The paths in a part, from the list at its front. */
+async function pathsIn(blob) {
+  const size = new DataView(await blob.slice(0, 4).arrayBuffer()).getUint32(0, true);
+  return JSON.parse(await blob.slice(4, 4 + size).text()).map(([path]) => path);
+}
+
+const tellWorker = () => navigator.serviceWorker?.controller?.postMessage('hf-pack-changed');
+
+/**
+ * Download what is missing, then switch to it in one step. Until that step the
+ * phone keeps using what it had. Rejects with an AbortError if o.signal aborts.
+ * @param {object} list
+ * @param {{ packs: string[], photos: boolean }} choice
+ * @param {{ signal?: AbortSignal, onProgress?: (share: number) => void }} [o]
+ */
+export async function download(list, choice, { signal, onProgress } = {}) {
+  const want = plan(list, choice, await heldParts());
+  const cache = await caches.open(PACK_CACHE);
+  const queue = [...want.missing];
+  let got = 0;
+  const worker = async () => {
+    while (queue.length) {
+      signal?.throwIfAborted();
+      const [hash, size] = queue.shift();
+      const res = await fetch(`packs/${hash}.bin`, { signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      if (blob.size !== size) throw new Error('a file arrived incomplete');
+      await cache.put(PART + hash, new Response(blob));
+      got += size;
+      onProgress?.(got / want.bytes);
+    }
+  };
+  // One failing stops the rest, but what is already arriving is kept for next time.
+  const ends = await Promise.allSettled(Array.from({ length: AT_ONCE }, () => worker().catch((err) => { queue.length = 0; throw err; })));
+  const failed = ends.find((x) => x.status === 'rejected');
+  if (failed) throw failed.reason;
+  signal?.throwIfAborted();
+
+  const where = {};
+  for (const hash of want.all.keys()) {
+    const hit = await cache.match(PART + hash);
+    if (!hit) throw new Error('a file went missing'); // the phone cleared it, or another tab did
+    for (const path of await pathsIn(await hit.blob())) where[path] = hash;
+  }
+  signal?.throwIfAborted();
+  await cache.put(INSTALLED, new Response(JSON.stringify({ format: FORMAT, v: list.v, where })));
+  const meta = { at: Date.now(), v: list.v, packs: choice.packs.filter((k) => list.packs[k]), photos: choice.photos, bytes: want.total };
+  try { localStorage.setItem(PACK_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
+  tellWorker();
+  for (const hash of await heldParts()) if (!want.all.has(hash)) await cache.delete(PART + hash);
+  return meta;
+}
+
+/** Delete every downloaded state, or the parts of a first download that was stopped. */
+export async function removePacks() {
+  try { localStorage.removeItem(PACK_KEY); } catch { /* private mode */ }
+  await caches.delete(PACK_CACHE);
+  tellWorker();
+}
+
+/** Tells whether a file of the app is already in a downloaded state. */
+export async function packHolds() {
+  if (!readPack() || !(await caches.has(PACK_CACHE))) return () => false;
+  const { where = {} } = await (await (await caches.open(PACK_CACHE)).match(INSTALLED))?.json() ?? {};
+  const here = new URL('./', location.href).href.split(/[?#]/)[0];
+  return (url) => url.startsWith(here) && Object.hasOwn(where, url.split(/[?#]/)[0].slice(here.length).replace(/\.json\.gz$/, '.json') || 'index.html');
+}

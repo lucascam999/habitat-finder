@@ -3,6 +3,11 @@
 // network fails (or stalls in the bush) does it fall back to what
 // src/offline.js saved for tonight. Nothing here caches on its own, except the
 // last forecast, so tonight's scores still work with no signal.
+//
+// With a state downloaded (sw-pack.js), the app and its data are read from the
+// phone and only what changed on the live site is fetched.
+
+importScripts('sw-pack.js');
 
 const SAVED = 'hf-offline-v1';
 // Put in last by src/offline.js: a copy without it was cancelled or cut off.
@@ -37,10 +42,12 @@ async function fromSaved(req, opts) {
 }
 
 async function sameOrigin(req) {
+  const own = await self.hfPack.respond(req).catch(() => null);
+  if (own) return own;
   try {
     return await withTimeout(fetch(req), STALL_MS);
   } catch (err) {
-    const hit = (await fromSaved(req)) || (req.mode === 'navigate' ? await fromSaved(new URL('./', self.registration.scope).href, { ignoreSearch: true }) || await fromSaved(new URL('index.html', self.registration.scope).href, { ignoreSearch: true }) : null);
+    const hit = (await self.hfPack.lastResort(req).catch(() => null)) || (await fromSaved(req)) || (req.mode === 'navigate' ? await fromSaved(new URL('./', self.registration.scope).href, { ignoreSearch: true }) || await fromSaved(new URL('index.html', self.registration.scope).href, { ignoreSearch: true }) : null);
     if (hit) return hit;
     throw err;
   }
@@ -77,12 +84,20 @@ async function forecast(req) {
   }
 }
 
+// Species photos: a downloaded state brings its own small copies.
+async function photo(req) {
+  return (await self.hfPack.respond(req).catch(() => null)) || fetch(req);
+}
+
+self.addEventListener('message', (e) => { if (e.data === 'hf-pack-changed') self.hfPack.changed(); });
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
+  else if (url.hostname === 'inaturalist-open-data.s3.amazonaws.com') e.respondWith(photo(req));
   else if (url.hostname === 'tile.openstreetmap.org') e.respondWith(osmTile(req));
   else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS)) e.respondWith(forecast(req));
 });

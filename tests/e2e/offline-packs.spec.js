@@ -1,0 +1,121 @@
+import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test, expect } from '@playwright/test';
+import { fakeForecastBody } from './fake-forecast.js';
+import { build } from '../../scripts/packs/build.mjs';
+
+// A downloaded state, with the app's real data and a real service worker.
+test.use({ serviceWorkers: 'allow' });
+test.describe.configure({ mode: 'serial' });
+
+const BLANK_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+let dir;
+let list;
+test.beforeAll(async () => {
+  test.setTimeout(90000);
+  dir = mkdtempSync(join(tmpdir(), 'hf-packs-'));
+  // The test server sends files with no version, so the pack has none either.
+  list = await build({ site: '.', version: '', out: dir });
+});
+test.afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+async function setUp(context, page, world = {}) {
+  const errors = [];
+  const cors = { 'access-control-allow-origin': '*' };
+  page.on('pageerror', (err) => errors.push(err.message));
+  page.on('console', (msg) => { if (msg.type() === 'error' && !(world.offline && /Failed to load resource/.test(msg.text()))) errors.push(msg.text()); });
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: cors }));
+  await context.route(/api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}', headers: cors }));
+  await context.route(/api\.open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()), headers: cors }));
+  await context.route(/\/packs\//, async (r) => {
+    const name = r.request().url().split('/packs/')[1].split('?')[0];
+    if (name !== 'index.json') await world.hold;
+    if (name === 'index.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(world.list || list) });
+    return existsSync(join(dir, name)) ? r.fulfill({ body: readFileSync(join(dir, name)) }) : r.fulfill({ status: 404 });
+  });
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  return errors;
+}
+const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
+
+test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
+  test.setTimeout(120000);
+  const world = {};
+  const errors = await setUp(context, page, world);
+  const btn = page.locator('#offline-btn');
+  await btn.click();
+  const sheet = page.locator('#offline-page');
+  await sheet.locator('[data-state-tap="WA"]').click();
+  await expect(sheet.locator('[data-pack="WA"]')).toContainText('No spots here yet');
+  await sheet.locator('[data-state-tap="VIC"]').click();
+  await expect(sheet.locator('[data-pack="VIC"]')).toContainText('Still being filled in');
+  await sheet.locator('[data-state-tap="NSW"]').click();
+  await sheet.locator('[data-pack-get="NSW"]').click();
+  await expect(sheet.locator('[data-state-tap="NSW"]')).toHaveAttribute('data-kind', 'saved', { timeout: 60000 });
+  await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date');
+  await expect(btn).toHaveAttribute('data-state', 'ready');
+  expect(await parts(page)).toBe(new Set([...list.app, ...list.packs.NSW.parts].map((p) => p.hash)).size + 1);
+
+  // Every file comes from the phone, and only the list and the first page are asked for.
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const fromPhone = await page.evaluate(async () => Promise.all(['data/spots.json', 'data/species-profiles.json', 'src/map.js', 'records/routes/' + (await (await fetch('data/spots.json')).json()).spots[0].id + '.json'].map(async (f) => (await fetch(f)).headers.get('x-from-pack'))));
+  expect(fromPhone).toEqual(['1', '1', '1', '1']);
+
+  world.offline = true;
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(btn).toHaveAttribute('data-state', 'offline');
+  // Any NSW spot, never opened before, with its line and its climb.
+  const id = await page.evaluate(async () => (await (await fetch('data/routes-light.json')).json()).routes.find((r) => r.options[0]?.mode === 'walk').id);
+  await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
+  await expect(page.locator('#map .hf-route').first()).toBeVisible();
+  await expect(page.locator('#tab-spot .profile polyline')).toHaveCount(1);
+  world.offline = false;
+  await context.setOffline(false);
+
+  await page.evaluate(() => history.replaceState(null, '', location.pathname)); // the button is not on a spot's page
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await btn.click();
+  await sheet.locator('[data-pack-remove]').click();
+  await sheet.locator('[data-pack-remove]').click();
+  await expect(sheet.locator('[data-pack-get="NSW"]')).toBeVisible();
+  expect(await parts(page)).toBe(0);
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('offline map: a cancelled download leaves nothing behind, and an update fetches only what changed', async ({ page, context }) => {
+  test.setTimeout(120000);
+  let free;
+  const world = { hold: new Promise((r) => { free = r; }) };
+  const errors = await setUp(context, page, world);
+  const btn = page.locator('#offline-btn');
+  const sheet = page.locator('#offline-page');
+  await btn.click();
+  await sheet.locator('[data-pack-get="NSW"]').click();
+  await expect(btn).toHaveAttribute('data-state', 'saving');
+  await sheet.locator('[data-pack-cancel]').click();
+  await expect(sheet.locator('[data-pack-get="NSW"]')).toBeVisible();
+  await expect(btn).toHaveAttribute('data-state', 'off');
+  expect(await parts(page)).toBe(0);
+
+  free();
+  await sheet.locator('[data-pack-get="NSW"]').click();
+  await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date', { timeout: 60000 });
+
+  // The live site drops a part: the phone follows without being asked.
+  const gone = list.packs.NSW.parts[0].hash;
+  world.list = { ...list, v: 'next', packs: { NSW: { ...list.packs.NSW, parts: list.packs.NSW.parts.slice(1) } } };
+  await page.evaluate(() => window.__hfOffline.checkPack());
+  expect(await page.evaluate(async (h) => Boolean(await (await caches.open('hf-pack-v1')).match(`https://pack.invalid/part/${h}`)), gone)).toBe(false);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-pack')).v)).toBe('next');
+  expect(errors).toEqual([]);
+});

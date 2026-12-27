@@ -1,14 +1,20 @@
-// Offline cloud button in the top pill (Lucas, 21 Dec): off and grey until
-// tapped. Tapping downloads tonight's spots (the cloud spins), then it turns
-// green with a tick and keeps itself up to date. Tapping while it spins cancels
-// the download (Lucas, 26 Dec). Tapping it when saved opens a small panel to
-// update now or turn it off. Saving lives in src/offline.js.
-import { MODES, readMeta, readMode, saveMode, needsSave, saveOffline, register, serviceWorkerOk, removeOffline, keepStored } from './offline.js';
+// Offline: the cloud button in the top pill and the page behind it. The page
+// is a map of Australia: tap a state to download it whole (src/packs.js). Under it
+// is a switch for the topo map around the spots near the start point
+// (src/offline.js). Lucas picked the map, layout C of
+// mockups/offline-packs/options.png, 28 Dec 2026. The cloud is grey until
+// something is saved, spins while downloading and has a tick once saved.
+// Tapping it while the topo map saves stops that (Lucas, 26 Dec 2026).
+import { forgetSave, keepStored, needsSave, netOk, readMeta, readMode, register, removeOffline, saveMode, saveOffline, serviceWorkerOk } from './offline.js';
+import { NET_KEY, SMALL_UPDATE, download, fetchList, heldParts, packHolds, plan, readPack, removePacks } from './packs.js';
+import { OUTLINES, OUTLINE_BOX } from './state-outlines.js';
+import { STATES } from './states.js';
 
 const CLOUD = '<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7 18.5z"/>';
 const TICK = '<path d="m9.2 13.6 2.1 2.1 3.9-4.2"/>';
 const SPIN = '<path class="spin" d="M12 9.5a3.5 3.5 0 1 1-3.3 2.3"/>';
 const OFF = '<path d="M4 4l16 16"/>';
+const CHECK_MS = 30 * 60 * 1000; // how often an open app looks for changes to a downloaded state
 const icon = (extra) => {
   const span = document.createElement('span');
   span.className = 'ic';
@@ -19,7 +25,7 @@ const icon = (extra) => {
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  for (const [k, v] of Object.entries(attrs)) if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v === true ? '' : v);
   for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
   return node;
 }
@@ -27,81 +33,258 @@ function el(tag, attrs = {}, ...children) {
 const timeOf = (ms) => new Date(ms).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).replace(' ', '').toLowerCase();
 const dayOf = (ms) => {
   const d = new Date(ms);
-  return d.toDateString() === new Date().toDateString() ? timeOf(ms) : `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${timeOf(ms)}`;
+  return d.toDateString() === new Date().toDateString() ? timeOf(ms) : `${d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })}, ${timeOf(ms)}`;
 };
+const mb = (bytes) => `${bytes < 1e6 ? 'under 1' : Math.round(bytes / 1e6)} MB`;
+const titled = (name) => name.replace(/^the /, '');
+const OTHERS = { WA: 'Western Australia', SA: 'South Australia', NT: 'Northern Territory', TAS: 'Tasmania' };
+const nameOf = (code) => titled(STATES[code]?.name ?? OTHERS[code] ?? code);
+// Where each state's label goes on the map.
+const LABELS = { WA: [66, 130], NT: [147, 78], SA: [152, 150], QLD: [214, 104], NSW: [231, 172], VIC: [224, 215], TAS: [238, 254] };
+const connection = () => ({ online: navigator.onLine, type: navigator.connection?.type });
+
+function readNet() {
+  try { const v = localStorage.getItem(NET_KEY); if (v) return v; } catch { /* private mode */ }
+  return readMode() === 'wifi' ? 'wifi' : 'always';
+}
 
 /**
  * @param {{ getSpots: () => object[], routesById: Map, habitatDir: string, files?: string[] }} o
- * @returns {{ spotsChanged: () => void, saveNow: () => Promise<void> }}
+ * @returns {{ spotsChanged: () => void, saveNow: () => Promise<void>, checkPack: () => Promise<void> }}
  */
 export function mountOffline(o) {
   const bar = document.querySelector('.topbar');
-  if (!bar || !serviceWorkerOk()) return { spotsChanged() {}, saveNow: async () => {} };
+  if (!bar || !serviceWorkerOk()) return { spotsChanged() {}, saveNow: async () => {}, checkPack: async () => {} };
   register();
+  // The topo map near the start point.
   let saving = null;
-  let last = null; // the latest download, which may still be clearing up after a cancel
-  let abort = null; // stops the download that is running
+  let last = null; // the latest save, which may still be clearing up after a cancel
+  let abort = null; // stops the save that is running
   let paused = false; // cancelled: no automatic save until asked, or the app is reopened
-  let drawn = '';
   let progress = 0;
   let lastError = '';
-  let timer = null;
+  // Downloaded states.
+  let job = null; // { ctl, code, share, quiet } while one downloads
+  let jobError = '';
+  let list = null; // the live list, once asked for
+  let listError = false;
+  let held = new Set();
+  let photos = readPack()?.photos ?? true;
+  let checkedAt = 0;
+  let chosen = readPack()?.packs[0] ?? 'NSW'; // the state picked on the map
+  let removing = null; // the state whose Remove was tapped once
 
-  const btn = el('button', { id: 'offline-btn', class: 'offline-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'offline-panel', title: 'Offline mode' });
+  let drawn = '';
+  let timer = null;
+  let page = null;
+
+  const btn = el('button', { id: 'offline-btn', class: 'offline-btn', type: 'button', 'aria-haspopup': 'dialog', title: 'Offline' });
   bar.append(btn);
-  const panel = el('div', { id: 'offline-panel', class: 'offline-panel card', hidden: '' });
-  document.body.append(panel);
 
   const ids = () => o.getSpots().map((s) => s.id);
-  const ready = (meta) => meta?.at && ids().every((id) => meta.spotIds?.includes(id));
-
-  const savingText = () => `Downloading ${Math.round(progress * 100)}%. Tap to cancel`;
+  const near = (meta) => Boolean(meta?.at) && ids().every((id) => meta.spotIds?.includes(id));
   function setLabel(text) { btn.setAttribute('aria-label', text); btn.title = text; }
 
-  function draw() {
+  function drawButton() {
     const meta = readMeta();
-    const online = navigator.onLine !== false;
+    const pack = readPack();
     const mode = readMode();
     let state = 'off';
-    let text = 'Offline saving off. Tap to save the spots around your start point';
-    if (saving) { state = 'saving'; text = savingText(); }
-    else if (!online && meta?.at) { state = 'offline'; text = 'No signal: using the saved copy'; }
-    else if (mode !== 'off' && ready(meta)) { state = 'ready'; text = 'Downloaded, offline ready'; }
+    let text = 'Offline: nothing saved yet';
+    if (job && !job.quiet) { state = 'saving'; text = `Downloading ${Math.round(job.share * 100)}%`; }
+    else if (saving) { state = 'saving'; text = `Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`; }
+    else if (navigator.onLine === false && (pack || meta?.at)) { state = 'offline'; text = 'No signal: using what is on your phone'; }
+    else if (pack || (mode !== 'off' && near(meta))) { state = 'ready'; text = 'Saved on your phone, ready offline'; }
     else if (mode !== 'off' && meta?.at) { state = 'old'; text = 'Saved earlier, updating when there is signal'; }
     else if (mode !== 'off') { state = 'on'; text = 'Offline saving on'; }
     btn.dataset.state = state;
     setLabel(text);
     if (drawn !== state) btn.replaceChildren(icon(state === 'saving' ? SPIN : state === 'off' ? OFF : state === 'on' ? '' : TICK));
     drawn = state;
-    if (panel.hidden) return;
-    const chips = el('div', { class: 'offline-modes' }, ...MODES.filter(([k]) => k !== 'off').map(([k, label]) => {
-      const b = el('button', { type: 'button', class: 'pill-btn', 'aria-pressed': String(mode === k), 'data-mode': k }, label);
-      b.addEventListener('click', () => { saveMode(k); paused = false; draw(); spotsChanged(); });
-      return b;
-    }));
-    const what = meta?.at
-      ? `${meta.spotIds.length} spot${meta.spotIds.length === 1 ? '' : 's'}, ${meta.spotIds.length === 1 ? 'its' : 'their'} routes, habitat and NSW topo map. Saved ${dayOf(meta.at)}${mode === 'off' ? '.' : ', updates itself when you have signal.'}`
-      : mode === 'off' ? 'Automatic saving is off.' : 'Saves tonight\'s best and the spots nearest your start point.';
-    const list = meta?.names?.length ? el('details', { class: 'meta offline-names' }, el('summary', {}, 'Which spots'), meta.names.join(', ')) : null;
-    const now = el('button', { type: 'button', class: 'pill-btn', 'data-save-now': '' }, saving ? 'Cancel download' : 'Update now');
-    now.addEventListener('click', () => (saving ? cancel() : saveNow()));
-    const off = el('button', { type: 'button', class: 'pill-btn', 'data-offline-off': '' }, 'Turn off and remove');
-    off.addEventListener('click', async () => { cancel(); await last; await removeOffline(); close(); draw(); });
-    panel.replaceChildren(...[
-      el('b', {}, state === 'ready' ? 'Offline ready' : state === 'offline' ? 'No signal: using the saved copy' : 'Offline mode'),
-      el('div', { class: 'meta' }, what),
-      list,
-      lastError ? el('div', { class: 'meta warn' }, `Last save failed: ${lastError}. The earlier copy is kept.`) : null,
-      el('div', { class: 'label' }, 'Update on'),
-      chips,
-      el('div', { class: 'meta' }, 'With no signal the map switches to the saved NSW topo map.'),
-      el('div', { class: 'offline-actions' }, now, off)].filter(Boolean));
   }
+
+  const button = (attrs, text, act) => { const b = el('button', { type: 'button', ...attrs }, text); b.addEventListener('click', act); return b; };
+  function toggle(name, label, on, act, disabled) {
+    const b = button({ role: 'switch', class: 'off-switch', 'aria-checked': String(on), 'aria-label': label, 'data-switch': name, disabled }, '', () => act(!on));
+    return b;
+  }
+  const row = (title, small, ...right) => el('div', { class: 'off-row' }, el('div', { class: 'off-what' }, el('b', {}, title), small && el('span', { class: 'meta' }, small)), ...right);
+
+  function bars(share) {
+    const pc = Math.round(share * 100);
+    return el('div', { class: 'off-bar', role: 'progressbar', 'aria-valuenow': String(pc), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': 'Download' }, el('i', { style: `width:${pc}%` }));
+  }
+
+  /** One state's card. */
+  function stateCard(code) {
+    const pack = readPack();
+    const have = Boolean(pack?.packs.includes(code));
+    const info = list?.packs[code];
+    const name = nameOf(code);
+    const size = (xs) => xs.reduce((n, x) => n + x.size, 0);
+    const mine = job && !job.quiet && job.code === code;
+    const busy = Boolean(job);
+    const choice = { packs: [...new Set([...(pack?.packs || []), code])], photos };
+    const need = list ? plan(list, choice, held) : null;
+    const parts = [row(name, info ? `${info.spots} spots, habitat map, trails and Intel` : 'Spots, habitat map, trails and Intel', info && el('b', { class: 'off-size' }, mb(size(list.app) + size(info.parts))))];
+    if (info?.photos.length) {
+      parts.push(row('Species photos', 'For ID with no signal', el('b', { class: 'off-size' }, mb(size(info.photos))),
+        toggle('photos', 'Species photos', photos, (on) => { photos = on; if (pack) startPack(pack.packs, code); else drawPage(); }, busy)));
+    }
+    if (mine) {
+      parts.push(bars(job.share), el('div', { class: 'meta', role: 'status' }, 'Keep the app open until it finishes.'),
+        button({ class: 'off-second', 'data-pack-cancel': '' }, 'Cancel download', cancelPack));
+    } else {
+      if (jobError) parts.push(el('p', { class: 'meta warn', role: 'status' }, `The download stopped: ${jobError}. ${held.size ? 'It carries on from where it was.' : ''}`));
+      if (!have && need) parts.push(button({ class: 'off-main', 'data-pack-get': code, disabled: busy }, `Download ${name}, ${mb(need.bytes)}`, () => startPack(choice.packs, code)));
+      if (have && need?.missing.length && !job) parts.push(button({ class: 'off-main', 'data-pack-get': code }, `Update, ${mb(need.bytes)}`, () => startPack(pack.packs, code)));
+      if (have) {
+        parts.push(el('div', { class: 'off-foot' },
+          el('span', { class: 'meta', role: 'status' }, need && !need.missing.length ? 'On your phone and up to date' : `On your phone since ${dayOf(pack.at)}`),
+          button({ class: 'off-link', 'data-pack-remove': code, disabled: busy }, removing === code ? 'Tap again to remove' : 'Remove', () => dropPack(code))));
+      }
+    }
+    return el('section', { class: 'card', 'data-pack': code }, ...parts);
+  }
+
+  /** Tap a state to see its download. The buttons are shapes, so each has a name and works from a keyboard. */
+  function stateMap() {
+    const pack = readPack();
+    const box = el('div', { class: 'off-map' });
+    const what = (code) => (pack?.packs.includes(code) ? 'saved' : list?.packs[code] ? 'ready' : STATES[code] ? 'soon' : 'none');
+    const words = { saved: 'on your phone', ready: 'ready to download', soon: 'still being filled in', none: 'no spots yet' };
+    // The picked state goes over its neighbours, and the ACT, inside NSW, over that.
+    const layer = (code) => (code === 'ACT' ? 2 : code === chosen ? 1 : 0);
+    const shapes = Object.entries(OUTLINES).sort(([a], [b]) => layer(a) - layer(b)).map(([code, d]) => `<g role="button" tabindex="0" data-state-tap="${code}" data-kind="${what(code)}" aria-pressed="${chosen === code}" aria-label="${nameOf(code)}, ${words[what(code)]}"><path d="${d}"/>${LABELS[code] ? `<text x="${LABELS[code][0]}" y="${LABELS[code][1]}">${code}</text>` : ''}</g>`);
+    box.innerHTML = `<svg viewBox="${OUTLINE_BOX}" role="group" aria-label="States">${shapes.join('')}</svg>`;
+    const pick = (e) => {
+      const code = e.target.closest('[data-state-tap]')?.dataset.stateTap;
+      if (!code) return;
+      e.preventDefault();
+      chosen = code;
+      removing = null;
+      drawPage();
+    };
+    box.addEventListener('click', pick);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pick(e); });
+    const kinds = new Set(Object.keys(OUTLINES).map(what));
+    const key = [['saved', 'On your phone'], ['ready', 'Ready'], ['soon', 'Being filled in']].filter(([k]) => kinds.has(k)).map(([k, label]) => el('span', {}, el('i', { 'data-kind': k }), label));
+    return el('div', {}, el('p', { class: 'meta off-hint' }, 'Tap a state to keep it on your phone.'), box, el('div', { class: 'meta off-key' }, ...key));
+  }
+
+  function nearCard() {
+    const meta = readMeta();
+    const mode = readMode();
+    const net = readNet();
+    const small = saving ? `Saving, ${Math.round(progress * 100)}%`
+      : mode !== 'off' && meta?.at ? `Background map around ${meta.spotIds.length} spots near your start point. Saved ${dayOf(meta.at)}.`
+        : 'Background map around the best spots near your start point';
+    const seg = el('div', { class: 'off-seg', role: 'group', 'aria-label': 'Update on' }, ...[['wifi', 'Wi-Fi only'], ['always', 'Any signal']].map(([k, label]) => button({ 'aria-pressed': String(net === k), 'data-mode': k }, label, () => {
+      try { localStorage.setItem(NET_KEY, k); } catch { /* private mode */ }
+      if (readMode() !== 'off') saveMode(k);
+      paused = false;
+      draw();
+      spotsChanged();
+    })));
+    return el('section', { class: 'card' },
+      row('Topo map near me', small, toggle('near', 'Topo map near me', mode !== 'off', setNear)),
+      lastError && el('p', { class: 'meta warn' }, `Last save failed: ${lastError}. The earlier copy is kept.`),
+      mode !== 'off' && (saving || meta?.at) && button({ class: 'off-second', 'data-save-now': '' }, saving ? 'Cancel' : 'Update now', () => (saving ? cancel() : saveNow())),
+      row('Update on', null, seg));
+  }
+
+  function drawPage() {
+    if (!page) return;
+    const pack = readPack();
+    const focus = document.activeElement?.closest?.('#offline-page') ? [...document.activeElement.attributes].find((a) => a.name.startsWith('data-')) : null;
+    let below;
+    if (list?.packs[chosen] || pack?.packs.includes(chosen)) below = stateCard(chosen);
+    else if (list) below = el('section', { class: 'card', 'data-pack': chosen }, row(nameOf(chosen), STATES[chosen] ? 'Still being filled in, so there is no download yet. Its spots work with signal for now.' : 'No spots here yet.'));
+    else below = el('p', { class: 'meta', role: 'status' }, listError ? 'Downloading a state needs signal.' : 'Looking for downloads...');
+    page.querySelector('.help-body').replaceChildren(stateMap(), below, nearCard());
+    if (focus) page.querySelector(`[${focus.name}="${focus.value}"]`)?.focus();
+  }
+  function draw() { drawButton(); drawPage(); }
+
+  // --- States ---------------------------------------------------------------
+
+  async function startPack(packs, code, quiet = false) {
+    if (job || !list) return;
+    const first = !readPack();
+    const mine = { ctl: new AbortController(), code, share: 0, quiet };
+    job = mine;
+    jobError = '';
+    removing = null;
+    keepStored();
+    draw();
+    try {
+      const { bytes } = plan(list, { packs, photos }, held);
+      const { quota, usage } = await navigator.storage?.estimate?.() ?? {};
+      if (quota && quota - usage < bytes * 1.1) throw new Error(`your phone needs ${mb(bytes)} free`);
+      await download(list, { packs, photos }, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
+      // The background map is what a downloaded state lacks, so it comes on with the first one.
+      if (first && readMode() === 'off') saveMode(readNet());
+    } catch (err) {
+      if (mine.ctl.signal.aborted) { if (!readPack()) await removePacks(); }
+      else {
+        console.info('[habitat-finder] state download', err.message);
+        if (!quiet) jobError = navigator.onLine === false || err.name === 'TypeError' ? 'no signal' : err.name === 'QuotaExceededError' ? 'your phone is full' : err.message;
+      }
+    }
+    held = await heldParts();
+    photos = readPack()?.photos ?? photos;
+    job = null;
+    draw();
+    spotsChanged();
+  }
+  function showShare(share) {
+    const pc = `${Math.round(share * 100)}%`;
+    setLabel(`Downloading ${pc}`);
+    const track = page?.querySelector('.off-bar');
+    if (!track) return;
+    track.setAttribute('aria-valuenow', pc.slice(0, -1));
+    track.firstChild.style.width = pc;
+  }
+  function cancelPack() { job?.ctl.abort(); }
+
+  async function dropPack(code) {
+    if (removing !== code) { removing = code; drawPage(); return; }
+    removing = null;
+    const left = readPack().packs.filter((k) => k !== code);
+    if (left.length && list) { await startPack(left, code); return; }
+    await removePacks();
+    held = new Set();
+    // The saved map leaned on the state's files, so save it whole.
+    forgetSave();
+    draw();
+    spotsChanged();
+  }
+
+  async function askList() {
+    try { list = await fetchList(); listError = false; } catch { listError = true; }
+    held = await heldParts();
+    drawPage();
+  }
+
+  /** Bring a downloaded state up to date: by itself when small or on Wi-Fi, else it waits for a tap. */
+  async function checkPack() {
+    const pack = readPack();
+    if (!pack || job || !netOk(readNet(), connection())) return;
+    checkedAt = Date.now();
+    await askList();
+    if (listError || job) return;
+    const need = plan(list, pack, held);
+    if (!need.missing.length && pack.v === list.v) return;
+    const wifi = ['wifi', 'ethernet'].includes(navigator.connection?.type);
+    if (need.bytes <= SMALL_UPDATE || wifi) await startPack(pack.packs, pack.packs[0], true);
+  }
+
+  // --- Topo map near the start point ----------------------------------------
 
   async function saveNow() {
     if (saving) return saving;
     const spots = o.getSpots();
-    if (readMode() === 'off') saveMode('always'); // saving switches it on
+    if (readMode() === 'off') saveMode(readNet()); // saving switches it on
     paused = false;
     keepStored();
     if (!spots.length) return;
@@ -122,7 +305,7 @@ export function mountOffline(o) {
           zoneZoom = idx.tileZoom || 12;
           if (idx.gz) zoneExt = 'json.gz';
         } catch { /* save without habitat tiles */ }
-        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneExt, habitatDir: o.habitatDir, files: o.files, signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl) setLabel(savingText()); } });
+        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneExt, habitatDir: o.habitatDir, files: o.files, have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
       } catch (err) {
         if (ctl.signal.aborted) return;
         lastError = err.message;
@@ -147,31 +330,51 @@ export function mountOffline(o) {
     draw();
   }
 
+  async function setNear(on) {
+    if (on) { saveNow(); return; }
+    cancel();
+    await last;
+    await removeOffline();
+    draw();
+  }
+
   function spotsChanged() {
     draw();
     clearTimeout(timer);
-    // Browser tests drive saving themselves (window.__hfOffline.saveNow).
+    // Browser tests drive saving themselves (window.__hfOffline).
     if (navigator.webdriver) return;
     // Wait for the ranking to settle (habitat first, then tonight's scores).
-    timer = setTimeout(() => {
-      const conn = { online: navigator.onLine, type: navigator.connection?.type };
-      if (!saving && !paused && needsSave(readMeta(), ids(), Date.now(), readMode(), conn)) saveNow();
+    timer = setTimeout(async () => {
+      if (Date.now() - checkedAt > CHECK_MS) await checkPack();
+      if (!saving && !job && !paused && needsSave(readMeta(), ids(), Date.now(), readMode(), connection())) saveNow();
     }, 5000);
   }
 
-  function close() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-  btn.addEventListener('click', () => {
-    // Off: one tap switches it on and downloads. Spinning: cancels. On: the panel.
-    if (saving) { cancel(); return; }
-    if (readMode() === 'off' && navigator.onLine !== false) { saveNow(); return; }
-    panel.hidden = !panel.hidden;
-    btn.setAttribute('aria-expanded', String(!panel.hidden));
-    draw();
-  });
-  document.addEventListener('pointerdown', (e) => { if (!panel.contains(e.target) && !btn.contains(e.target)) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  window.addEventListener('online', draw);
+  // --- The page -------------------------------------------------------------
+
+  function open() {
+    if (page) return;
+    const close = el('button', { type: 'button', class: 'help-x', 'aria-label': 'Close' }, '\u00d7');
+    page = el('div', { id: 'offline-page', class: 'help offline-page', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Offline' },
+      el('div', { class: 'help-top' }, el('h2', {}, 'Offline'), close), el('div', { class: 'help-body' }));
+    const shut = () => { page.remove(); page = null; removing = null; document.removeEventListener('keydown', onKey); btn.focus(); };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { shut(); return; }
+      if (e.key !== 'Tab') return;
+      const all = [...page.querySelectorAll('button:not([disabled])')];
+      const end = e.shiftKey ? all[0] : all.at(-1);
+      if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); }
+    };
+    close.addEventListener('click', shut);
+    document.addEventListener('keydown', onKey);
+    document.body.append(page);
+    drawPage();
+    close.focus();
+    if (!job) askList();
+  }
+  btn.addEventListener('click', () => { if (saving && !job) cancel(); else open(); });
+  window.addEventListener('online', () => { draw(); if (page && !job) askList(); });
   window.addEventListener('offline', draw);
   draw();
-  return { spotsChanged, saveNow };
+  return { spotsChanged, saveNow, checkPack };
 }
