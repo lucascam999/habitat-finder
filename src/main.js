@@ -9,6 +9,7 @@ import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
+import { markTried, newerVersion, versionIn } from './new-version.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
@@ -95,10 +96,18 @@ const REOPEN_KEY = 'hf-reopen';
 // Coming back after 3 hours starts afresh too: newer forecast, sightings and closures.
 const OPENED = Date.now();
 const STALE_MS = 3 * 3600 * 1000;
+// So does coming back once a newer version of the app is live.
+let newer = null;
+async function cameBack() {
+  if (newDay(document.body.dataset.view, true) || !navigator.onLine) return;
+  newer = await newerVersion(versionIn(import.meta.url));
+  if (newer && document.visibilityState === 'visible') newDay(document.body.dataset.view, true);
+}
 function newDay(view, back = false) {
-  const old = back && Date.now() - OPENED > STALE_MS && navigator.onLine && !walkMap?.isOpen() && !recce?.isOpen();
+  const old = (newer || (back && Date.now() - OPENED > STALE_MS)) && navigator.onLine && !walkMap?.isOpen() && !recce?.isOpen();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
   try { sessionStorage.setItem(REOPEN_KEY, view); } catch { /* private mode */ }
+  if (newer) markTried(newer);
   location.reload();
   return true;
 }
@@ -1381,8 +1390,15 @@ const placesNamed = (name) => searchPlaces(name, { spots: appData?.spots });
 // The key to the target's red heatmap (src/heat.js). Records show where people
 // looked, so it never says this is how many live there.
 let heatShown = null;
+let heatState = null;
+const HEAT_TEXT = { loading: 'Loading the red heatmap...', none: 'Too few records for a red heatmap.', failed: 'The red heatmap could not load.' };
 function heatKey() {
-  if (!heatShown) return el('div', { 'data-heat-key': '', hidden: '' });
+  if (!heatShown && !HEAT_TEXT[heatState]) return el('div', { 'data-heat-key': '', hidden: '' });
+  if (!heatShown) {
+    const again = heatState === 'failed' ? el('button', { type: 'button', class: 'link' }, 'Try again') : null;
+    again?.addEventListener('click', () => mapCtl?.retryHeat());
+    return el('div', { class: 'heat-key', 'data-heat-key': '', role: 'status' }, HEAT_TEXT[heatState], ...(again ? [again] : []));
+  }
   return el('div', { class: 'heat-key', 'data-heat-key': heatShown.id },
     el('span', {}, 'Reported less'), el('i', { 'aria-hidden': 'true' }), el('span', {}, 'more often'),
     ...(heatShown.broad ? [el('span', { class: 'broad' }, 'Broad areas only')] : []));
@@ -2124,7 +2140,7 @@ async function start() {
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view, true); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cameBack(); });
 
   let routesSchema = null;
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
@@ -2205,7 +2221,8 @@ async function start() {
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
       heatDir: dataDir() === 'data' ? 'data/heat' : null,
-      onHeat: (grid) => {
+      onHeat: (state, grid = null) => {
+        heatState = state;
         heatShown = grid;
         document.querySelector('[data-heat-key]')?.replaceWith(heatKey());
         document.querySelector('[data-heat-hint]')?.toggleAttribute('hidden', !grid);
