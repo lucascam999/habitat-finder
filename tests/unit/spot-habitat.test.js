@@ -8,7 +8,7 @@ import { readJson } from './helpers.js';
 import { kmBetween } from '../../src/data.js';
 import { profileZones } from '../../src/scoring/habitat-prior.js';
 import { parseLocal } from '../../src/scoring/local.js';
-import { problems, unsettled, noCleanHeadwater, waterView } from '../../src/spot-habitat.js';
+import { problems, unsettled, noCleanHeadwater, pollutionView, waterView } from '../../src/spot-habitat.js';
 
 const byId = (list) => new Map(list.map((x) => [x.id, x]));
 const { spots } = readJson('data/spots.json');
@@ -28,6 +28,11 @@ test('every spot had its water and habitat measured on the route as it is now', 
     assert.ok(checks.has(s.id), `${s.id} was never checked, ${run}`);
     assert.deepEqual(checks.get(s.id).options.map((o) => [o.id, o.sig]), routes.get(s.id).options.map((o) => [o.id, signature(o)]), `${s.id}: the route changed since its check, ${run}`);
   }
+});
+
+test('every spot was checked for known pollution beside it and upstream', () => {
+  const missing = spots.filter((s) => !checks.get(s.id)?.options.every((o) => o.pollution)).map((s) => s.id);
+  assert.deepEqual(missing, [], `run: python3 -I scripts/spot-habitat/pollution.py <cacheDir> ${missing.join(' ')}`);
 });
 
 test('no spot breaks a habitat limit without a written reason', () => {
@@ -91,6 +96,27 @@ test('water card: one clean side creek is enough for the clean-water frogs, and 
   assert.equal(waterView({ id: 's', options: [option({ builtPct: 2 })] }, 'a').kind, 'clean');
   assert.equal(waterView({ id: 's', options: [option({ freshM: 0, tidalM: 300, builtPct: null })] }, 'a').kind, 'tidal');
   assert.equal(waterView({ id: 's', options: [option({ freshM: 0, builtPct: null })] }, 'a').kind, 'none');
+});
+
+const source = (over = {}) => ({ kind: 'sewage', what: 'sewage treatment plant', place: 'Example Town', creek: 'Made Up Creek', km: 1.2, warn: true, licence: 1, ...over });
+
+test('pollution: a source upstream counts a small creek as not clean, only once it must be a clean one', () => {
+  const heads = (hit) => ({ options: [option({ headwaters: { near: 0, nearClean: 0, wide: 3, wideClean: 1 }, pollution: { sources: [], smallHit: hit } })] });
+  assert.equal(noCleanHeadwater(heads(0)), false);
+  assert.equal(noCleanHeadwater(heads(2)), false, 'both could be the creeks that already take runoff');
+  assert.equal(noCleanHeadwater(heads(3)), true);
+});
+
+test('pollution note: says what is listed, never that unlisted water is clean', () => {
+  const view = (sources, tests = []) => pollutionView({ id: 's', options: [option({ pollution: { sources, smallHit: 0 } })] }, 'a', tests);
+  assert.match(view([source()]).warning, /^Made Up Creek runs below a sewage treatment plant at Example Town, about 1\.2 km upstream\. Keep out of the water/);
+  assert.match(view([source({ kind: 'landfill', what: 'landfill', km: undefined, creek: undefined, besideM: 40 })]).warning, /^This walk passes a landfill at Example Town/);
+  const pfas = view([source({ kind: 'pfas', what: 'PFAS investigation', place: 'Example Lake', warn: false, url: 'https://example.org/' })]);
+  assert.equal(pfas.warning, null);
+  assert.match(pfas.items[0].text, /PFAS investigation site Example Lake/);
+  assert.deepEqual(view([]), { warning: null, items: [] });
+  assert.equal(pollutionView({ id: 's', options: [option()] }, 'a'), null, 'never checked is not the same as nothing listed');
+  assert.match(view([], [{ spots: ['s'], result: 'affected', creek: 'Made Up Creek', when: 'May 2026' }]).warning, /tested below natural quality \(May 2026\)/);
 });
 
 test('water share: frogs and water species are searched only within reach of fresh water (26 Dec)', async () => {
