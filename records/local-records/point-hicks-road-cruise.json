@@ -1,0 +1,25 @@
+{
+  "id": "point-hicks-road-cruise",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.729&lng=149.28&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

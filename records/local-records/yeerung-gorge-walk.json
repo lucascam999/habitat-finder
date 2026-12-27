@@ -1,0 +1,51 @@
+{
+  "id": "yeerung-gorge-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 26,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "green-and-golden-bell-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 11,
+      "last90": 0,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.763&lng=148.786&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
