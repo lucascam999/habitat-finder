@@ -621,7 +621,7 @@ def main():
                         if any(c['geom'].distance(mid) <= 30 for c in creeks): val = (val or 0.0) + 0.5
                         for name, pg in parks:
                             if pg.contains(mid):
-                                rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                                rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+| \(cape york peninsula aboriginal land\)', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
                                 if rec is None: val = None
                                 break
                 ev_cache[k] = val
@@ -713,7 +713,7 @@ def main():
                     inside = line.intersection(pg).length
                     if inside < 30: continue
                     crossed.append(name)
-                    rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                    rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+| \(cape york peninsula aboriginal land\)', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
                     if rec is None:
                         raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
                     # Walks may enter a park that closes at night (Lucas, 22 Dec): the app

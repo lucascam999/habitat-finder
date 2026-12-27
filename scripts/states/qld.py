@@ -136,9 +136,21 @@ def roads(box):
     return out
 
 
+def fine_covers(fine, coarse, box):
+    """True when at least 95% of the 10 m lines have a fine line within about 100 m."""
+    clip = lambda lines: [g for g in shapely.clip_by_rect([shape(f['geometry']) for f in lines], *box) if not g.is_empty]
+    near = shapely.STRtree(shapely.simplify(clip(fine), 0.0001))
+    points = [g.interpolate(i * 0.0005) for g in clip(coarse) for i in range(int(g.length / 0.0005) + 1)]
+    if not points: return True
+    return len(set(near.query(points, predicate='dwithin', distance=0.001)[0].tolist())) >= 0.95 * len(points)
+
+
 def contours(box):
+    # The fine lines stop part way across some areas (Barron Gorge). There the 10 m lines, which cover everything, are used.
     fine = query(f'{CONTOURS}/30', box, 'MOD(elevation_m,2)=0', 'elevation_m')
-    return [feature(f, elevation=f['properties']['elevation_m']) for f in fine or query(f'{CONTOURS}/10', box, fields='elevation_m')]
+    coarse = query(f'{CONTOURS}/10', box, fields='elevation_m')
+    lines = fine if fine and fine_covers(fine, coarse, box) else coarse
+    return [feature(f, elevation=f['properties']['elevation_m']) for f in lines]
 
 
 # ---- Water ----------------------------------------------------------------
