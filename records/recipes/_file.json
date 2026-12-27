@@ -22,6 +22,25 @@
     }
    ],
    "confirmedBy": "Checked on the ground, 23 Dec 2026: a decent, safe pull-off"
+  },
+  {
+   "name": "Bruce Rd parking area, outside the Glenbrook gate",
+   "lat": -33.776926,
+   "lng": 150.62201,
+   "accessId": "blue-mountains-np-glenbrook",
+   "note": "Gravel parking area beside Bruce Rd, before the park gate. Check the signs.",
+   "sources": [
+    {
+     "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+     "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+     "checked": "2026-12-27"
+    },
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "title": "OpenStreetMap: free gravel parking area on Bruce Rd before the gate",
+     "checked": "2026-12-27"
+    }
+   ]
   }
  ],
  "closedAtNight": [
@@ -60,6 +79,24 @@
     -34.2
    ],
    "note": "Dry Lakes Road between its two gates in Thirlmere Lakes National Park (both on OpenStreetMap; the southern one is tagged locked, private to cars). On the NSW aerial photo cars park outside the northern gate and only a sandy trail runs beyond it."
+  },
+  {
+   "road": "THE OAKS TRAIL",
+   "gate": [
+    150.620813,
+    -33.77794
+   ],
+   "beyond": [
+    150.6175,
+    -33.7805
+   ],
+   "bbox": [
+    150.61,
+    -33.79,
+    150.625,
+    -33.774
+   ],
+   "note": "The park road down to Glenbrook Causeway, behind the Bruce Rd gate. Shut to cars 7pm to 8.30am from October to April, 6pm to 8.30am otherwise (NPWS)."
   }
  ]
 }

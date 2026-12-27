@@ -58,9 +58,20 @@
             "creekside",
             "rock",
             "habitat",
-            "note"
+            "note",
+            "site"
           ],
-          "description": "crossing, waterfall and creekside come from NSW watercourses; rock from steep 2 m contours beside the track; note is hand-written."
+          "description": "crossing, waterfall and creekside come from NSW watercourses; rock from steep 2 m contours beside the track; note is hand-written; site is an Aboriginal site beside the track that National Parks or a council publishes for visitors, and needs its source."
+        },
+        "source": {
+          "type": "object",
+          "required": ["url", "title", "checked"],
+          "additionalProperties": false,
+          "properties": {
+            "url": { "type": "string", "pattern": "^https://" },
+            "title": { "type": "string", "minLength": 1 },
+            "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          }
         }
       }
     },

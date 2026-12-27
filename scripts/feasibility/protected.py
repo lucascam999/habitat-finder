@@ -12,11 +12,14 @@ the car or from outside a gate.
   is how many metres of the line are inside one, with at least 1 when any point is.
 - Aboriginal Place: places declared under the National Parks and Wildlife Act and
   the Aboriginal places and items on council heritage maps (NSW heritage map).
-  'inside', 'near' (under 250 m) or 'clear'. 250 m is a judgement call: near
-  means someone looks at the map and the photo, not that the walk is out.
-Some places have their location withheld. The state publishes only a point for
-those. A spot near one gets no result, so it cannot pass: hold it, and do not write
-down why in the repo. Never put a place's name or distance in a record or in the app.
+  'inside', 'near' (under 250 m) or 'clear'. A public track that leads to or past
+  a site is fine (Lucas, 27 Dec 2026). 'inside' needs a reviewed reason linking the
+  land manager's own page that invites visitors onto that track; 'near' is only noted.
+Some places have their location withheld. An official, open public track is
+judged like any other, wherever they are. When run by hand the script prints which
+spots need that extra care: keep to the official track, with no stops, side trips or
+off-track searching added. Unofficial tracks there stay out. That line is for the
+person running it: never copy it into the repo, a commit, a pull request or the app.
 A map cannot show every site, so also read what is written about the area.
 """
 import json, math, subprocess, sys, urllib.parse, urllib.request
@@ -89,13 +92,13 @@ def lines_of(spot, route, option):
 
 
 def measure_all(spots, routes):
-    """{spot id: {option id: {noEntryM, aboriginalPlace}}}. A spot near a place whose location is withheld gets no result, so it fails the test."""
-    p, out, held = Protected(), {}, []
+    """{spot id: {option id: {noEntryM, aboriginalPlace}}}. Prints, and never saves, the spots that must keep strictly to an official track."""
+    p, out, care = Protected(), {}, []
     for s in spots:
         route = routes.get(s['id'], {})
         out[s['id']] = {o['id']: p.measure(lines_of(s, route, o)) for o in route.get('options', [])}
-        if any([m.pop('withheld') != 'clear' for m in out[s['id']].values()]): held.append(out.pop(s['id']) and s['id'])
-    if held: print(f"HOLD, do not add, and do not say why in the repo (see protected.py): {', '.join(held)}")
+        if any([m.pop('withheld') != 'clear' for m in out[s['id']].values()]): care.append(s['id'])
+    if care: print(f"OFFICIAL OPEN TRACK ONLY, no added stops or side trips. Do not write this down anywhere (see protected.py): {', '.join(care)}")
     return out
 
 

@@ -22,11 +22,11 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
    on anything else drops the walk. Council bushland zoned C2 but not Crown is
    missed, because no public layer shows who owns it.
-3. **No entry**: WaterNSW Schedule 1 Special and Controlled Areas, Aboriginal
-   areas and mapped Aboriginal heritage places, nature reserves, military land,
-   the parks in `config.json`, and tracks whose names say canyon, climb, private,
-   closed or similar. Aboriginal sites that are not on public maps cannot be seen
-   here, so a full check still has to look.
+3. **No entry**: WaterNSW Schedule 1 Special and Controlled Areas, nature
+   reserves, military land, the parks in `config.json`, and tracks whose names say
+   canyon, climb, private, closed or similar. A public track that leads to an
+   Aboriginal site is not ruled out; `mark_houses.py` notes a walk that goes inside
+   a declared Aboriginal Place, so the full check can look.
 4. **Best walk per start**: up to 2.5 km each way, picked for the most good
    habitat. Sightings are not used: they follow people, not animals.
 5. **Houses**: a walk must not run beside houses and should start near wide
@@ -35,8 +35,7 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    search uses a quick form of `scripts/feasibility/houses.py` with tighter
    limits, because it reads about 7 points low. `mark_houses.py` then runs the exact
    measure on the finished list and marks what fails. Nothing is dropped for it. Anything in
-   a no-entry catchment or a protected Aboriginal place
-   (`scripts/feasibility/protected.py`) is taken out there. That map of catchments
+   a no-entry catchment (`scripts/feasibility/protected.py`) is taken out there. That map of catchments
    covers WaterNSW only: Hunter Water's closed areas have to be checked by hand.
 6. **Limits**: the same ones as `src/feasibility.js` (a unit test keeps them
    equal), plus height data for climb and steep ground 40 m to each side, and
@@ -65,7 +64,7 @@ C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
 A gap in the maps never costs a place anything: no mapped car park means "confirm
 which street", and a track on OpenStreetMap counts as a track. Named council
 reserves come from OpenStreetMap (`reserves.py`) and count as public land.
-Private land, no-entry areas, cultural places and cliffs still do. The rank in
+Private land, no-entry areas and cliffs still do. The rank in
 `shortlist.py` is a judgement call. The app never reads the list.
 
 The `places` part of the result is a coverage check: every named park, forest and

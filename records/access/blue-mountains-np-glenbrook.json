@@ -1,0 +1,36 @@
+{
+  "id": "blue-mountains-np-glenbrook",
+  "name": "Blue Mountains NP: Glenbrook gate",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Blue Mountains National Park",
+  "closure": "vehicle-gate",
+  "hours": {
+    "daylightSaving": {
+      "open": "08:30",
+      "close": "19:00"
+    },
+    "standard": {
+      "open": "08:30",
+      "close": "18:00"
+    }
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "After the gate locks, park outside it on Bruce Rd and walk in. Never leave a car inside after closing.",
+    "name": "Bruce Rd, outside the Glenbrook gate"
+  },
+  "notes": "NPWS gives gate hours for people driving in: 8.30am to 7pm from the first Sunday in October to the first Sunday in April, 8.30am to 6pm the rest of the year. The national park itself is always open. $8 per vehicle per day at the Bruce Road entrance.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/red-hands-cave/visitor-info",
+      "title": "NPWS: Glenbrook area gate hours, vehicle fee and parking",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+      "title": "NPWS: Blue Mountains National Park visitor info (always open, may close for weather or fire danger)",
+      "checked": "2026-12-27"
+    }
+  ]
+}
