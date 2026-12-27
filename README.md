@@ -33,6 +33,10 @@ Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is sw
 
 After adding or changing a spot, run `python3 -I scripts/feasibility/check.py <spotId>`. Fix what it finds. Only add a `reviewed` reason to `records/feasibility/<spotId>.json` when a source or an aerial photo settles it, and take the spot out if nothing does.
 
+## Spot upkeep
+
+`.github/workflows/upkeep.yml` rechecks every live spot each Wednesday morning, Sydney time, with no AI. `scripts/upkeep/tracks.py` lays each walk and drive over the newest OpenStreetMap release and compares it with the spot's last full check: nothing mapped there any more, a track that has shifted, one now closed to walkers or cars, a new main road, or a parking pin that is no longer by a road. `links.mjs` asks every source page, one a second per site, obeying robots.txt and leaving alone any site that refuses. A page must be gone two weeks running before it is listed. `report.mjs` writes the list to the `upkeep` branch. It never changes a spot. The limits are in `core.mjs` and are judgement calls. Overture deletes old map releases, so every script here asks for the newest one (`scripts/overture.py`).
+
 ## Edit spot details
 
 Called "recce" in the code. People add parking, roads, gates, notes and "Confirm spot" ticks from the app (`src/recce-ui.js`, `src/confirm-ui.js`). Edits save with their account and show to them at once. `src/spot-edits.js` sends each one to `/edits` in the database; Lucas approves or rejects it on Me, and approved ones go into one public record, `/public/spotEdits`, that every phone reads. They are never confirmed: they show apart from checked data and change no access rule, gate time, warning or score. The database rules hold a placeholder for the approver, so copy them with the `#setup` address > Copy database rules, never from the file.
