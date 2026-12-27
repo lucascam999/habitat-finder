@@ -15039,11 +15039,11 @@
         0.07,
         0.07,
         0.07,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
+        1,
+        1,
+        1,
+        1,
+        1
       ],
       "hour": [
         0.39,
@@ -20467,6 +20467,74 @@
         "nightsWithSpecies": 0
       },
       "basis": "0 Sydney records: season, hour and night curves borrowed from the snake group; floor 0.03",
+      "updated": "2026-12-27"
+    },
+    {
+      "id": "plains-brown-tree-frog",
+      "season": [
+        1,
+        1,
+        0.91,
+        0.76,
+        0.57,
+        0.39,
+        0.41,
+        0.62,
+        0.74,
+        0.75,
+        0.82,
+        0.94
+      ],
+      "hour": [
+        0.39,
+        0.28,
+        0.27,
+        0.23,
+        0.21,
+        0.23,
+        0.17,
+        0.09,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.08,
+        0.08,
+        0.07,
+        0.09,
+        0.15,
+        0.26,
+        0.54,
+        0.89,
+        1,
+        0.9,
+        0.66
+      ],
+      "afterSunset": [
+        0.09,
+        0.25,
+        0.64,
+        0.97,
+        1,
+        0.81,
+        0.58,
+        0.41,
+        0.28,
+        0.21,
+        0.23,
+        0.27
+      ],
+      "share": 0,
+      "p2": 0.15,
+      "records": {
+        "total": 0,
+        "timed": 0,
+        "evening": 0,
+        "herpNights": 0,
+        "nightsWithSpecies": 0
+      },
+      "basis": "0 Sydney records: season, hour and night curves borrowed from the frog group; floor 0.15",
       "updated": "2026-12-27"
     },
     {

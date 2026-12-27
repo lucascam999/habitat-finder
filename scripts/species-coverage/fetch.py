@@ -39,6 +39,7 @@ BOXES = [
     (-354, -348, 1414, 1420),  # Victoria: Murray-Sunset, Pink Lakes
     (-360, -352, 1418, 1424),  # Victoria: Wyperfeld
     (-278, -262, 1524, 1536),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland
+    (-366, -360, 1460, 1470),  # Victoria: Warby Range, Chiltern and Beechworth
 ]
 MIN_RECORDS = 2
 

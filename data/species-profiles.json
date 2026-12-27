@@ -61855,6 +61855,81 @@
       ]
     },
     {
+      "id": "plains-brown-tree-frog",
+      "summary": "Small brown tree frog of north-east Victoria, found at farm dams and creek pools. It looks almost the same as the Southern Brown Tree Frog; the call tells them apart.",
+      "when": {
+        "text": "Breeds at any time of year. Calls most in July and August, and also in May, June and September (FrogID).",
+        "peakMonths": [
+          7,
+          8
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group frog evidence applies: rain in the days before helps.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Woodland, parks and farmland in central and eastern Victoria near the New South Wales border. Breeds in permanent ponds, dams and creek pools (FrogID).",
+        "microhabitat": "Plants and ground beside still water.",
+        "zones": [
+          "wetland-creek",
+          "grassy-woodland",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen at dams and creek pools on cool, damp nights, then check the edges by headlamp. Record the call: it is the surest way to tell it from the Southern Brown Tree Frog."
+      },
+      "identification": {
+        "features": "Cream to brown back with one wide brown stripe down the middle, a dark stripe from the snout to past the arm, a white stripe from under the eye to the jaw, and a white belly (FrogID).",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Southern Brown Tree Frog",
+            "howToTell": "Looks the same. Tell them apart by call and place: the two meet only in a narrow strip near Seymour and Narbethong, and again in the north-east."
+          },
+          {
+            "name": "Verreaux's Tree Frog",
+            "howToTell": "Has black spots in the groin. This one has none."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed. Least Concern on the IUCN Red List.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was found in an OpenAlex search by its scientific name, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-paraewingi",
+          "title": "FrogID: Rawlinsonia paraewingi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1071/zo9710401",
+          "title": "Watson, Loftus-Hills & Littlejohn 1971, The Litoria ewingi complex in south-eastern Australia I, Australian Journal of Zoology (abstract)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1071/zo9720423",
+          "title": "Gartside 1972, the Litoria ewingi complex: the zone where the two species meet in Victoria, Australian Journal of Zoology (abstract)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1633167",
+          "title": "iNaturalist taxon: Rawlinsonia paraewingi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
       "id": "clouded-velvet-gecko",
       "summary": "Slim velvet gecko found only in south-east Queensland, first described from Brisbane in 2007.",
       "when": {

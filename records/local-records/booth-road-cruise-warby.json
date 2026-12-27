@@ -1,0 +1,41 @@
+{
+  "id": "booth-road-cruise-warby",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 23,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "boulengers-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 4,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 14,
+      "last90": 1,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.345&lng=146.204&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
