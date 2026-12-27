@@ -1,0 +1,231 @@
+{
+  "id": "old-coach-road-cruise-mt-pilot",
+  "name": "Old Coach Road, Mount Pilot",
+  "subareaId": "chiltern-mt-pilot",
+  "location": {
+    "lat": -36.259,
+    "lng": 146.667,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Old Coach Road, west end",
+    "lat": -36.26948,
+    "lng": 146.65339,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this road, and none is mapped on it."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/parks/chiltern-mt-pilot-national-park",
+        "title": "Parks Victoria, Chiltern-Mt Pilot National Park: well-formed vehicle tracks throughout the park",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "not-confirmed"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "chiltern-mt-pilot-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Old Coach Road",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/parks/chiltern-mt-pilot-national-park",
+      "title": "Parks Victoria: Chiltern-Mt Pilot National Park: well-formed vehicle tracks, car touring",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.259&lng=146.667&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 47,
+    "last90Days": 3,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "plains-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ragged-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry forest on granite",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dwyers-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 8.2,
+    "ascentM": 153,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Cruise slowly on a hot, still night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Can be impassable after heavy rain: turn back if it is soft",
+    "Watch for kangaroos and wallabies",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/parks/chiltern-mt-pilot-national-park",
+        "title": "Parks Victoria: Chiltern-Mt Pilot National Park: well-formed vehicle tracks, car touring",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.259&lng=146.667&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through the park, with no gate listed. It can close after rain or fire.",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/parks/chiltern-mt-pilot-national-park",
+      "title": "Parks Victoria: Chiltern-Mt Pilot National Park: well-formed vehicle tracks, car touring",
+      "checked": "2026-12-27"
+    }
+  },
+  "suburb": "Beechworth",
+  "state": "VIC"
+}

@@ -37,6 +37,7 @@ BOXES = [
     (-31.0, -30.0001, 145.2, 146.3999),  # Gundabooka (27 Dec)
     (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
     (-36.2, -34.2001, 141.0, 142.9999),  # Victorian Mallee: Hattah, Murray-Sunset and Wyperfeld (27 Dec)
+    (-36.8, -35.8001, 145.6, 147.1999),  # North-east Victoria: Warby Range, Chiltern and Beechworth (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2

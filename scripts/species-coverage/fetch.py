@@ -38,6 +38,7 @@ BOXES = [
     (-350, -344, 1420, 1426),  # Victoria: Hattah-Kulkyne
     (-354, -348, 1414, 1420),  # Victoria: Murray-Sunset, Pink Lakes
     (-360, -352, 1418, 1424),  # Victoria: Wyperfeld
+    (-366, -360, 1460, 1470),  # Victoria: Warby Range, Chiltern and Beechworth
 ]
 MIN_RECORDS = 2
 
