@@ -27,6 +27,7 @@ BOXES = [
     (-32.0, -30.0001, 151.6, 153.5999),  # North coast, Crowdy Bay to Dorrigo (27 Dec)
     (-30.0, -29.0001, 151.6, 153.5999),  # North coast, Gibraltar Range and the Clarence (27 Dec)
     (-29.0, -27.8001, 152.2, 153.5999),  # Border Ranges, for Explore (27 Dec)
+    (-27.8, -26.0001, 152.2, 153.5999),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland (28 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
