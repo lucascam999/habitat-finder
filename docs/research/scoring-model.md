@@ -486,3 +486,13 @@ Lucas asked whether the 3-day rain window suits every frog, starting with the Gi
 - Striped Marsh Frog, Eastern Dwarf Tree Frog, Peron's and Green Tree Frog: nothing.
 
 `rain240` is the 9 days before from the forecast's daily totals plus the day's own hours up to the window, so the shared forecast feed can keep leaving out older hours.
+
+## Night snakes tested against their studies (27 Dec 2026)
+
+The research thread gathered weather evidence for the 16 night snakes on the shared snake curve (species profiles, `weather.inputs`, PR 410). Each was checked against Sydney evening iNaturalist records, Sep to Apr 2016 to 2026 (`scripts/fit-species-ratios.py`, share of night snake records by condition). Only species with 20 or more timed night records, and where the records agreed with the study, got their own curve:
+
+- **Blind snakes:** more often after 1 to 15 mm of rain in 3 days (Blackish Blind Snake 1.1 to 1.6 against 0.73 dry, 46 records), as the related-species accounts say. New `blind-snakes` guild with a 3-day rain curve, shared by all four blind snakes.
+- **Marsh Snake:** needs warmer nights than snakes in general (0.25 to 0.64 below 22 C, 1.5 to 1.7 above; Ngabi study: above 20 C night minimum). Own temperature curve.
+- **Brown Tree Snake:** humidity mattered on Guam, but Sydney records show no humidity pattern (39 records), so not used.
+- **Broad-headed Snake:** few timed records (23), none below 18 C, as its body-temperature study suggests, which the group curve already gives. Cloud (negative in the study) needs a day-cloud test with more records. Kept on the group curve.
+- **Red-naped, Small-eyed and the rest:** under 20 timed records, so the study findings are kept in their profiles and they stay on the shared curve until there is enough to test.
