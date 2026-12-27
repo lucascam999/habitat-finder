@@ -50,7 +50,8 @@ OLD_NAME = {
 }
 # Queensland animals BioNet has a name for, with no wild population in NSW.
 NOT_NSW = {'baw-baw-frog', 'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle',
-           'ornamental-snake', 'fitzroy-river-turtle', 'brigalow-scaly-foot', 'rough-throated-leaf-tailed-gecko', 'bauhinia-dragon', 'chain-backed-dtella', 'short-necked-worm-skink'}
+           'ornamental-snake', 'fitzroy-river-turtle', 'brigalow-scaly-foot', 'rough-throated-leaf-tailed-gecko', 'bauhinia-dragon', 'chain-backed-dtella', 'short-necked-worm-skink',
+           'short-footed-ctenotus', 'gravelly-soil-ctenotus', 'nullum-ctenotus', 'greater-black-whipsnake', 'hosmers-spiny-tailed-skink', 'lowlands-bar-lipped-skink', 'chillagoe-fine-lined-slider', 'black-mountain-rock-skink', 'translucent-litter-skink', 'chillagoe-litter-skink', 'endeavour-river-litter-skink', 'black-mountain-gecko', 'ornate-soil-crevice-skink', 'northern-soil-crevice-skink', 'storrs-monitor', 'shrill-whistling-frog', 'black-mountain-boulder-frog'}
 # Nor do the far-north species, but for these few that reach inland NSW.
 NOT_NSW |= set(json.loads((pathlib.Path(__file__).resolve().parent / 'species-coverage' / 'names.json').read_text())['tropics']['species']) - {
     'zigzag-velvet-gecko', 'eastern-fat-tailed-gecko', 'eastern-firetail-skink', 'short-footed-frog'}
