@@ -169,6 +169,21 @@ test('a download cut off half way changes nothing, and carries on where it stopp
   assert.equal(await w.caches.has(packs.PACK_CACHE), false);
 });
 
+test('a new version of the site going live half way through does not stop a download', async (t) => {
+  const w = setup(t, first());
+  const old = await packs.fetchList();
+  w.live = site('2', { app: { 'index.html': 'page 2' }, notes: { 'data/notes.json': 'same' } }, { h: { 'data/habitat/zones/1_1.json': 'zone' } });
+  const used = await packs.downloadLatest(old, { packs: ['NSW'], photos: true }, {}, { wait: 0 });
+  assert.equal(used.v, '2');
+  assert.equal(packs.readPack().v, '2');
+  w.worker.changed();
+  assert.equal(await w.open(), 'page 2');
+  // A part that never turns up still ends in an error, not a loop.
+  w.live.files.delete(`packs/${w.live.list.app[0].hash}.bin`);
+  await packs.removePacks();
+  await assert.rejects(packs.downloadLatest(w.live.list, { packs: ['NSW'], photos: true }, {}, { tries: 2, wait: 0 }), /404/);
+});
+
 test('states, tiles and species are sorted into the right pack', () => {
   const square = { type: 'Polygon', coordinates: [[[150, -34], [152, -34], [152, -32], [150, -32], [150, -34]]] };
   assert.equal(touches(square, [150.5, -33.5, 150.6, -33.4]), true);

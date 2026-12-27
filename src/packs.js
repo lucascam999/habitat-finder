@@ -81,7 +81,7 @@ export async function download(list, choice, { signal, onProgress } = {}) {
       signal?.throwIfAborted();
       const [hash, size] = queue.shift();
       const res = await fetch(`packs/${hash}.bin`, { signal });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { gone: res.status === 404 });
       const blob = await res.blob();
       if (blob.size !== size) throw new Error('a file arrived incomplete');
       await cache.put(PART + hash, new Response(blob));
@@ -108,6 +108,24 @@ export async function download(list, choice, { signal, onProgress } = {}) {
   tellWorker();
   for (const hash of await heldParts()) if (!want.all.has(hash)) await cache.delete(PART + hash);
   return meta;
+}
+
+/**
+ * The same, but if a new version of the site goes live half way, which takes the
+ * old parts away, ask for the new list and carry on with what is still missing.
+ * @returns {Promise<object>} The list that was used in the end.
+ */
+export async function downloadLatest(list, choice, o = {}, { tries = 4, wait = 3000 } = {}) {
+  for (let now = list, left = tries; ; left--) {
+    try {
+      await download(now, choice, o);
+      return now;
+    } catch (err) {
+      if (!err.gone || left <= 1) throw err;
+      await new Promise((r) => { setTimeout(r, wait); });
+      now = await fetchList(o.signal);
+    }
+  }
 }
 
 /** Delete every downloaded state, or the parts of a first download that was stopped. */
