@@ -83,6 +83,9 @@ def dem(box, cache):
     f = Path(cache) / ('dem_%s.tif' % hashlib.sha1(repr(box).encode()).hexdigest()[:12])
     if f.exists():
         return f
+    state = streams.states.state_of((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+    if state != 'NSW':
+        return f if streams.states.adapter(state).dem(box, f) else None
     x0, y0 = TO.transform(box[0], box[1])
     x1, y1 = TO.transform(box[2], box[3])
     for cell in (5, 10, 20):

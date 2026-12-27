@@ -15,6 +15,8 @@ the car or from outside a gate.
   'inside', 'near' (under 250 m) or 'clear'. A public track that leads to or past
   a site is fine (Lucas, 27 Dec 2026). 'inside' needs a reviewed reason linking the
   land manager's own page that invites visitors onto that track; 'near' is only noted.
+Outside NSW both come from that state's maps: no_entry() and aboriginal_places() in
+scripts/states/<state>.py.
 Some places have their location withheld. An official, open public track is
 judged like any other, wherever they are. When run by hand the script prints which
 spots need that extra care: keep to the official track, with no stops, side trips or
@@ -22,7 +24,7 @@ off-track searching added. Unofficial tracks there stay out. That line is for th
 person running it: never copy it into the repo, a commit, a pull request or the app.
 A map cannot show every site, so also read what is written about the area.
 """
-import json, math, subprocess, sys, urllib.parse, urllib.request
+import copy, importlib.util, json, math, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 from shapely import transform
 from shapely.geometry import LineString, Point, Polygon
@@ -32,6 +34,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CATCHMENTS = 'https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0'
 HERITAGE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/HMS/Heritage/MapServer'
 NEAR_M = 250
+spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
 
 
 def features(url, where):
@@ -68,6 +73,14 @@ class Protected:
         r = max(math.sqrt((f['attributes'].get('Hectares') or 0) * 1e4 / math.pi), 1)
         return transform(Point(0, 0).buffer(r), lambda a: a / [111320 * math.cos(math.radians(y)), 110574] + [x, y])
 
+    def with_states(self, box):
+        """This, and what the other states in the box have."""
+        extra, places = states.joined('no_entry', box), states.joined('aboriginal_places', box)
+        if not extra and not places: return self
+        out = copy.copy(self)
+        out.no_entry, out.places = self.no_entry + extra, self.places + places
+        return out
+
     def measure(self, lines):
         """{noEntryM, aboriginalPlace}, plus withheld (never saved), for these [[lat, lng], ...] lines and points."""
         lat0 = lines[0][0][0]
@@ -93,9 +106,18 @@ def lines_of(spot, route, option):
 
 def measure_all(spots, routes):
     """{spot id: {option id: {noEntryM, aboriginalPlace}}}. Prints, and never saves, the spots that must keep strictly to an official track."""
-    p, out, care = Protected(), {}, []
-    for s in spots:
+    out, care = {}, []
+    pins = [(s['parking']['lat'], s['parking']['lng']) for s in spots]
+    # Boxes of one degree, so a run over several states never asks one for the whole country.
+    cell = lambda lat, lng: (math.floor(lng), math.floor(lat), math.floor(lng) + 1, math.floor(lat) + 1)
+    pad = lambda b: (b[0] - 0.2, b[1] - 0.2, b[2] + 0.2, b[3] + 0.2)
+    base = Protected()
+    near = {}
+    for s, pin in zip(spots, pins):
         route = routes.get(s['id'], {})
+        c = pad(cell(*pin))
+        if c not in near: near[c] = base.with_states(c)
+        p = near[c]
         out[s['id']] = {o['id']: p.measure(lines_of(s, route, o)) for o in route.get('options', [])}
         if any([m.pop('withheld') != 'clear' for m in out[s['id']].values()]): care.append(s['id'])
     if care: print(f"OFFICIAL OPEN TRACK ONLY, no added stops or side trips. Do not write this down anywhere (see protected.py): {', '.join(care)}")

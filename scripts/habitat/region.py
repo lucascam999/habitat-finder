@@ -1,4 +1,4 @@
-"""Build habitat tiles for any area of NSW, one web map tile at a time.
+"""Build habitat tiles for any area, one web map tile at a time.
 
 Usage:
   python3 -I scripts/habitat/region.py tiles <lat> <lng> <radius_km> [<lat> <lng> <radius_km> ...]
@@ -21,6 +21,9 @@ Same method as build.py (docs/map.md), per tile:
    within about 50 m, pieces of 2 ha or more).
 3. Clip to public land with true polygon intersection, sort into zones by the
    vegetation formation (data/habitat-zones.json), write one shape per community.
+Outside NSW, steps 1 and 2 come from ground() in scripts/states/<state>.py: public
+land, private land, house lots and vegetation already sorted into zones. A tile on
+a border uses both.
 4. Check every written shape against the private land fetched for that tile.
 
 Writes per tile, under <out-dir>:
@@ -30,7 +33,7 @@ Writes per tile, under <out-dir>:
   checks/x_y.json       {"tile", "shapes", "overlaps", "unmapped": {formation: m2}}
 combine.py then numbers the communities, links zone shapes across tiles and writes the overview.
 """
-import json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import importlib.util, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import numpy as np
 import shapely
 from shapely.geometry import shape, mapping, box
@@ -54,6 +57,9 @@ PRIVATE_SIMPLIFY_M = 20
 PRIVATE_MIN_M2 = 10000
 # Same rule as SWAMP_COMMUNITY in src/map.js.
 SWAMP = re.compile(r'upland swamp|heath swamps|cliff-face soak|seepage|button grass', re.I)
+spec = importlib.util.spec_from_file_location('states', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'states', 'states.py'))
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
 MARGIN_DEG = 0.003  # fetch a little past the tile so the 15 m keep-away sees lots next door
 
 BASE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
@@ -125,6 +131,8 @@ def get(url, tries=5):
 
 
 def query(url, bounds, where, fields, order='OBJECTID', page=1000, extra=None):
+    if 'NSW' not in states.states_in(bounds):
+        return []  # every layer here is an NSW one
     feats, offset = [], 0
     while True:
         q = {'where': where, 'outFields': fields, 'returnGeometry': 'true',
@@ -257,11 +265,16 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     # plan was made are still zoned rural (all of Gardens of Stone SCA is RU3).
     crown += npws + forests
     private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
+    metre = lambda g: polys(shapely.transform(g, to_m))
+    beyond = [states.adapter(s).ground(fetch_box) for s in states.states_in(fetch_box) if s != 'NSW']
+    crown += [metre(g) for b in beyond for g in b['public']]
+    private_zones += [('OTHER STATE', metre(g)) for b in beyond for g in b['private']]
     private = [g for _, g in private_zones]
     # House lots are needed for the habitat keep-away and to keep the private
     # bush shade off backyards, so fetch them for every tile.
     houses = [m(f) for f in query(PROPS, fetch_box, 'housenumber IS NOT NULL AND Shape__Area < 4000',
                                   'housenumber', order='RID', page=2000)]
+    houses += [metre(g) for b in beyond for g in b['lots']]
     if crown or any(code(f) == 'C2' for f in zoning):
         private += houses
     pub = union(public).intersection(tile) if public else shapely.Polygon()
@@ -316,6 +329,10 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
                 veg.append((g, by_form.get(form), (f['properties'].get('PCTName') or '').strip(), form))
             if by_form.get(form) and not private_gap.is_empty:
                 bush_off.append(whole.intersection(private_gap))
+    for g, z, name, form in ((metre(g), *rest) for b in beyond for g, *rest in b['veg']):
+        veg.append((g, z, name, form))
+        if z:
+            bush_off.append(g)
     private_bush = private_shade(bush_off, pub, tile, houses, private_zones)
     if pub.is_empty:
         return empty_tile(key, out, private_bush, to_deg)

@@ -15,6 +15,7 @@ the check at the end fails if that does not hold.
 Usage: python3 -I scripts/streams/build.py <cacheDir> data/streams.json
 Needs shapely.
 """
+import importlib.util
 import json
 import sys
 import time
@@ -33,12 +34,18 @@ HYDRO = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Water_Theme/
 ESTUARY = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Estuaries/Estuaries/MapServer/0'
 
 
+spec = importlib.util.spec_from_file_location('states', Path(__file__).resolve().parents[1] / 'states' / 'states.py')
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
+
+
 def query(layer, box, where, fields, cache, name):
     f = cache / f'{name}.json'
     if f.exists():
         return json.loads(f.read_text())
+    extra, nsw = states.other(layer, box, where)
     out = []
-    while True:
+    while nsw:
         q = urllib.parse.urlencode({'where': where, 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326, 'outFields': fields, 'returnGeometry': 'true', 'resultOffset': len(out), 'f': 'geojson'})
         for attempt in range(4):
             try:
@@ -54,6 +61,7 @@ def query(layer, box, where, fields, cache, name):
         out += d['features']
         if not (d.get('exceededTransferLimit') or d.get('properties', {}).get('exceededTransferLimit')) or not d['features']:
             break
+    out += extra
     f.write_text(json.dumps(out))
     return out
 
