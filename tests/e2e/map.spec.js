@@ -364,7 +364,7 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
 });
 
 test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
-  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: r.request().url().includes('Fartown') ? { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } : {} }));
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: /fartown/i.test(r.request().url()) ? { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } : {} }));
   await openMap(page, '?data=tests/fixtures/good');
   const place = page.locator('#place-btn');
   await place.click();
