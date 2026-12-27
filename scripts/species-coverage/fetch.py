@@ -51,6 +51,7 @@ BOXES = [
     (-382, -372, 1450, 1462),  # Victoria: Dandenongs, Warrandyte, Kinglake, Bunyip, Cathedral Range
     (-216, -200, 1480, 1494),  # Eungella, Mackay and the Whitsundays
     (-274, -264, 1512, 1522),  # Bunya Mountains
+    (-262, -258, 1528, 1534),  # Cooloola and Rainbow Beach (28 Dec)
     (-392, -382, 1430, 1444),  # Otways: Anglesea to Moonlight Head (28 Dec)
     (-392, -388, 1460, 1466),  # Victoria: Wilsons Promontory
     (-386, -382, 1464, 1468),  # Victoria: Tarra-Bulga
