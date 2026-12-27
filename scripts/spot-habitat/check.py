@@ -42,6 +42,7 @@ import rasterio
 from rasterio.features import rasterize
 from rasterio.merge import merge
 from scipy.ndimage import distance_transform_edt
+import shapely
 from shapely import STRtree, transform
 from shapely.geometry import LineString, shape
 from shapely.ops import unary_union
@@ -248,7 +249,8 @@ def measure(option, net, tree, rock, fires):
         if c['name']:
             was = named.get(c['name'], {})
             named[c['name']] = {'name': c['name'], 'fresh': was.get('fresh', False) or not c['tidal'], 'tidal': was.get('tidal', False) or c['tidal'], 'builtPct': round(c['built']), 'clearedPct': round(c['farm'])}
-    burnt = unary_union([g for y, g in fires if y // 100 >= date.today().year - FIRE_YEARS])
+    # Snapped to 10 cm: Queensland's fire shapes share edges that miss by a hair, which stops a plain union.
+    burnt = shapely.union_all([g.buffer(0) for y, g in fires if y // 100 >= date.today().year - FIRE_YEARS], grid_size=0.1)
     return {'id': option['id'], 'sig': signature(option),
             'freshM': round(sum(c['g'].intersection(line.buffer(NEAR)).length for c in fresh)),
             'tidalM': round(sum(c['g'].intersection(line.buffer(NEAR)).length for c in near if c['tidal'])),
