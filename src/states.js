@@ -50,6 +50,9 @@ export const STATES = {
 
 export const stateOf = (spot) => STATES[spot?.state ?? 'NSW'] ?? STATES.NSW;
 
+/** The BOM's warnings page for a state. NSW's covers the ACT too. */
+export const warningsUrl = (state) => `https://www.bom.gov.au/${{ VIC: 'vic', QLD: 'qld' }[state] ?? 'nsw'}/warnings/`;
+
 const offset = (timeZone, at) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(at).map((x) => [x.type, Number(x.value)]));
   return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);

@@ -12,7 +12,7 @@ import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { markTried, newerVersion, versionIn } from './new-version.js';
 import { ROCK_COLOURS } from './rock.js';
-import { localIso } from './sydney-time.js';
+import { dayText, localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { mountSplit } from './split.js';
 import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, staysOpen, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
@@ -22,6 +22,7 @@ import { home, saveHome, savedHome, setUpPhone } from './home.js';
 import { homeCard } from './home-ui.js';
 import { keepPlace, lastPlace, restoreScroll } from './reopen.js';
 import { mountHelp } from './help.js';
+import { walkGuard, watchBack } from './back.js';
 import { toolFold } from './fold.js';
 import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
 import { savedJson, spotsToSave } from './offline.js';
@@ -58,6 +59,7 @@ import { createSharing } from './sharing.js';
 import { shareCard, takeJoinLink } from './sharing-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
+import { warningsUrl } from './states.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
@@ -276,8 +278,13 @@ function asOfLine() {
   const st = scorer.status();
   const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
   const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
-  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ?? 'today'}.` : 'No forecast loaded.';
+  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ? dayText(st.recordsAsOf) : 'today'}.` : 'No forecast loaded.';
   return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text);
+}
+/** Official warnings for the state being searched: that of the spot nearest the start point. */
+function warningsPage() {
+  const near = (appData?.spots ?? []).reduce((a, s) => { const km = kmFrom(currentFilter.origin || START, s); return a && a.km <= km ? a : { km, state: s.state }; }, null);
+  return warningsUrl(near?.state);
 }
 /** An old or stand-in forecast says so at the top; otherwise its time sits under the list. */
 const staleForecast = () => { const st = scorer.status(); return Boolean(st.forecastStale || st.forecastNote); };
@@ -289,7 +296,7 @@ function warningsLine() {
   return el('div', { class: 'meta warnings-line' },
     likely.length ? el('b', { class: 'storm-note', 'data-storms': likely.join(',') }, ` Storms likely near some spots, ${span(likely)}. `)
       : possible.length ? el('span', { class: 'storm-note', 'data-storms-possible': possible.join(',') }, ` Storm possible near some spots, ${span(possible)} (1 of 3 forecasts). `) : '',
-    el('a', { href: 'https://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
+    el('a', { href: warningsPage(), target: '_blank', rel: 'noopener' }, 'Official BOM warnings'));
 }
 // A week's ratings ask how far every spot is a dozen times over: kept while the start point stays put.
 let farFrom = { at: '', km: new Map() };
@@ -334,6 +341,7 @@ function nightVerdict(data) {
   const verdicts = parts.map((p) => rate(p) ?? none);
   const all = betterRating(verdicts.filter((v) => v !== none)) ?? none;
   markTodayTab(all.go);
+  if (all === none) return el('div', { class: 'meta', 'data-night-verdict': 'na' }, 'No forecast for these spots yet, so today has no rating.');
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
   const chip = (kind) => { const v = (betterRating(parts.map((p) => rate(p, { kind }))) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, kind.label), el('b', {}, v.word)); };
   const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v); return w.charAt(0).toUpperCase() + w.slice(1); });
@@ -381,7 +389,7 @@ function roughBox(list) {
     el('b', {}, `Rough weather ${whenWord()}: not safe to go`),
     ...scorer.roughWeather(rows.map((r) => r.spot), day ? DAY_GROUP : 'snakes').map((x) => el('span', {}, x)),
     el('span', {}, 'That is why every spot here scores 0. Best first, if it eases. ',
-      el('a', { href: 'http://www.bom.gov.au/nsw/warnings/', target: '_blank', rel: 'noopener' }, 'Check official BOM warnings')));
+      el('a', { href: warningsPage(), target: '_blank', rel: 'noopener' }, 'Check official BOM warnings')));
 }
 
 /** "day" beside a number that is for the daytime, while day and night are both on. */
@@ -980,7 +988,7 @@ async function drawPlanner() {
     outs.append(el('div', { class: 'plan-out', 'data-spot-id': r.spot.id },
       el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
-      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.headline}: ${v.finds}.`),
+      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.finds.charAt(0).toUpperCase()}${v.finds.slice(1)}.`),
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
   }
   const metricName = chasing ? nameOf(planMetric) : [planTime === 'all' ? null : TIMES_ON.find(([id]) => id === planTime)[1], kind?.label].filter(Boolean).join(', ') || 'All';
@@ -2136,6 +2144,23 @@ function renderIssues(issues) {
   console.warn('[habitat-finder] data issues', issues);
 }
 
+/** What the phone's back button closes, topmost first (src/back.js). */
+function mountBack() {
+  const tap = (selector) => ({ open: () => Boolean(document.querySelector(selector)), close: () => document.querySelector(selector).click() });
+  const panel = (id, close) => ({ open: () => document.getElementById(id)?.hidden === false, close });
+  const guard = walkGuard(() => Boolean(readStore(localStorage, ACTIVE_KEY, null)), (ms) => {
+    mapNote('Your walk is still recording. Go back again to leave the app.', ms);
+    setTimeout(() => back.check(), ms + 50);
+  });
+  const back = watchBack([
+    tap('#help .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
+    panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
+    // A spot, species or region page goes back to where it was opened from.
+    { open: () => !location.hash && guard.open(), close: guard.close }
+  ]);
+}
+
 async function start() {
   setUpApp();
   watchTheme(() => mapCtl?.refreshTheme());
@@ -2323,7 +2348,8 @@ async function start() {
     watchBackup(backup);
     if (!backup.status().on && navigator.onLine !== false) spotEdits.refresh().catch((err) => console.info('[habitat-finder] spot edits', err.code || err.message));
   }
-  mountHelp({ spotCount: data.spots.length, speciesCount: data.species.filter((s) => !s.escapee).length });
+  mountBack();
+  mountHelp({ spotCount: data.spots.length, speciesCount: data.species.filter((s) => !s.escapee).length, warnings: warningsPage });
   if (askWelcome && dataDir() === 'data' && mapCtl) {
     showWelcome({
       search: placesNamed,

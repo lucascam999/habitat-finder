@@ -34,6 +34,8 @@ import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-co
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
 // night or day tag on each species instead of a separate tab.
+/** Spots listed on a species page before the fold. */
+const NEAREST = 8;
 const GROUPS = [['all', 'All'], ['frog', 'Frogs'], ['snake', 'Snakes'], ['lizard', 'Lizards'], ['turtle', 'Turtles']];
 const TAXON = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle' };
 const ACTIVITY = { nocturnal: 'nocturnal', crepuscular: 'dusk and dawn', diurnal: 'by day' };
@@ -756,11 +758,14 @@ export function renderIntel(root, data, ctx = {}) {
       ].filter(Boolean).join(' '))) : null;
     const spots = [...(spotsFor.get(id)?.values() || [])];
     if (ctx.kmTo) spots.sort((a, b) => ctx.kmTo(a) - ctx.kmTo(b)); // nearest to the start point first
-    const spotList = spots.length ? el('ul', { class: 'in-spots' }, ...spots.map((s) => {
+    const spotRows = spots.map((s) => {
       const b = el('button', { type: 'button', class: 'linkish' }, s.name);
       b.addEventListener('click', () => ctx.openSpot?.(s.id));
       return el('li', {}, b, ...(ctx.kmTo ? [el('span', { class: 'meta' }, ` ${ctx.kmTo(s)} km`)] : []));
-    })) : null;
+    });
+    // The nearest few: a common species is on hundreds, some of them states away.
+    const spotList = spots.length ? el('ul', { class: 'in-spots' }, ...spotRows.slice(0, NEAREST)) : null;
+    const spotRest = spots.length > NEAREST ? el('details', { class: 'in-rest' }, el('summary', {}, `${spots.length - NEAREST} more, further away`), el('ul', { class: 'in-spots' }, ...spotRows.slice(NEAREST))) : null;
     const look = (p.identification?.lookAlikes || []).length
       ? el('ul', { class: 'in-look' }, ...p.identification.lookAlikes.map((l) => el('li', {}, el('b', {}, l.name), ` ${l.howToTell}`)))
       : null;
@@ -790,7 +795,7 @@ export function renderIntel(root, data, ctx = {}) {
           section('How to find it', methods, tips.spot)
         ] : [section('How to find it', methods, para(p.how?.text))]),
         section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
-        section('Spots where it is a target', spotList),
+        section('Spots that suit it', spotList, spotRest),
         ...fromWalks(sp, p)]],
       ['identify', 'Identify', [
         section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`)),

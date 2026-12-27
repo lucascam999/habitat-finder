@@ -1,5 +1,6 @@
 // Species ID photos (Lucas, 24 Dec 2026): at least three per species, each a
-// different view, chosen by eye from openly licensed iNaturalist photos. The
+// different view, chosen by eye from openly licensed iNaturalist photos, then
+// (28 Dec) one or two more that each show a feature to identify it by. The
 // list, credits and licences live in data/species-photos.json. The images load
 // from iNaturalist's open data bucket, or from a downloaded state (sw-pack.js),
 // which carries small copies with the same credits.
@@ -43,7 +44,21 @@ function el(tag, attrs = {}, ...kids) {
 }
 const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
 export const credit = (p) => `Photo: ${p.by}, ${LICENCE[p.licence][0]}, via iNaturalist`;
-const altFor = (photo, sp) => `${sp.commonName}: ${VIEW[photo.view].toLowerCase()}`;
+const altFor = (photo, sp) => `${sp.commonName}: ${photo.shows || VIEW[photo.view].toLowerCase()}`;
+/** What the caption says: the ID feature to look for, or just which view it is. */
+export const captionFor = (photo) => (photo.shows ? `Look for: ${photo.shows}` : VIEW[photo.view]);
+
+/**
+ * Where to put a photo in the 4:3 frame so the feature fills it, in percent of
+ * the frame. Kept inside the photo, so no blank edge shows.
+ * @param {number[]} focus  across, down and width, in percent of the photo
+ */
+export function zoomTo([across, down, width], w, h) {
+  const cutH = Math.min((width / 100) * w * 0.75, h);
+  const cutW = cutH / 0.75;
+  const start = (at, size, cut) => Math.min(Math.max(0, (at / 100) * size - cut / 2), size - cut);
+  return { width: (w / cutW) * 100, left: (-start(across, w, cutW) / cutW) * 100, top: (-start(down, h, cutH) / cutH) * 100 };
+}
 
 const shownIndex = new Map(); // species id -> photo last picked, so a redraw keeps it
 
@@ -53,14 +68,20 @@ export function photoGallery(sp, photos) {
   const caption = el('span', { class: 'ph-credit' });
   const label = el('b', {});
   const track = el('div', { class: 'ph-track' }, ...photos.map((p, i) => {
-    const img = el('img', { src: photoUrl(p, 'medium'), alt: altFor(p, sp), decoding: 'async', loading: i === index ? 'eager' : 'lazy' });
+    const img = el('img', { src: photoUrl(p, p.focus ? 'large' : 'medium'), alt: altFor(p, sp), decoding: 'async', loading: i === index ? 'eager' : 'lazy' });
     const open = el('button', { type: 'button', class: 'ph-open', 'aria-label': `${altFor(p, sp)}. Open full screen` }, img);
+    if (p.focus) {
+      img.addEventListener('load', () => {
+        for (const [k, v] of Object.entries(zoomTo(p.focus, img.naturalWidth, img.naturalHeight))) img.style[k] = `${v}%`;
+        open.classList.add('zoomed');
+      });
+    }
     img.addEventListener('error', () => open.classList.add('failed'));
     open.addEventListener('click', () => openViewer(sp, photos, i, (n) => go(n, 'instant')));
     return open;
   }));
   const dots = el('div', { class: 'ph-dots', role: 'group', 'aria-label': 'Photo views' }, ...photos.map((p, i) => {
-    const b = el('button', { type: 'button', class: 'ph-dot', 'aria-label': `${VIEW[p.view]}, photo ${i + 1} of ${photos.length}` });
+    const b = el('button', { type: 'button', class: 'ph-dot', 'aria-label': `${captionFor(p)}, photo ${i + 1} of ${photos.length}` });
     b.addEventListener('click', () => go(i));
     return b;
   }));
@@ -69,7 +90,7 @@ export function photoGallery(sp, photos) {
     index = i;
     shownIndex.set(sp.id, i);
     const p = photos[i];
-    label.textContent = VIEW[p.view];
+    label.textContent = captionFor(p);
     caption.textContent = credit(p);
     [...dots.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
   }
@@ -89,7 +110,7 @@ function openViewer(sp, photos, start, onMove) {
   let index = start;
   const track = el('div', { class: 'pv-track', tabindex: '0', 'aria-label': 'Photos, swipe or use the arrow keys' }, ...photos.map((p) => el('figure', { class: 'pv-slide' },
     el('img', { src: photoUrl(p, 'large'), alt: altFor(p, sp), decoding: 'async' }),
-    el('figcaption', {}, el('b', {}, VIEW[p.view]), el('span', {}, `Photo: ${p.by}, `, link(LICENCE[p.licence][1], LICENCE[p.licence][0]), ', ', link(photoSource(p, sp), 'iNaturalist'))))));
+    el('figcaption', {}, el('b', {}, captionFor(p)), el('span', {}, `Photo: ${p.by}, `, link(LICENCE[p.licence][1], LICENCE[p.licence][0]), ', ', link(photoSource(p, sp), 'iNaturalist'))))));
   const count = el('span', { class: 'pv-count' });
   const close = el('button', { type: 'button', class: 'pv-close', 'aria-label': 'Close photos' }, '\u00d7');
   const box = el('dialog', { class: 'pv', 'aria-label': `${sp.commonName} photos` }, el('div', { class: 'pv-top' }, el('span', { class: 'pv-name' }, sp.commonName), count, close), track);

@@ -352,6 +352,22 @@ export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threate
       }
     }
   }
+  // Found beside the walk (public records within 300 m, separate visits) but
+  // missing from its list: it lives here whatever the zones say, so it is
+  // listed as possible, from the record (27 Dec, the check of chances against
+  // real finds found 35 such finds unlisted). Never threatened species: their
+  // records are hidden and never counted as visits.
+  if (speciesGroup) {
+    for (const [id, rec] of Object.entries(local)) {
+      if (!(rec?.visits > 0) || threatened.has(id)) continue;
+      const group = speciesGroup.get(id);
+      if (!group || (spot.openHoursOnly && group !== 'dusk')) continue;
+      const key = `${group}:${id}`;
+      const prev = targets.get(key);
+      if (!prev) targets.set(key, { speciesId: id, group, likelihood: 'possible', zone: 'Found beside the walk', habitat: null, recorded: true });
+      else if (prev.inferred) targets.set(key, { ...prev, inferred: false, recorded: true });
+    }
+  }
   // Prior for a target: the best habitat rate across the spot's habitats.
   const rateFor = (t) => {
     if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;

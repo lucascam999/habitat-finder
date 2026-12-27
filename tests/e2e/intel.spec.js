@@ -367,6 +367,27 @@ test('ID photos: swipe between views, full screen, back closes it', async ({ pag
   await page.goBack();
   await expect(page.locator('#tab-intel [data-species-id]').first()).toBeVisible();});
 
+test('ID photos: a feature photo says what to look for and zooms in on it', async ({ page }) => {
+  // A wide photo, so there is something to zoom into.
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="600"><rect width="1024" height="600" fill="green"/></svg>';
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: svg }));
+  await openIntel(page, '#species=giant-burrowing-frog');
+  await page.locator('#tab-intel').getByRole('button', { name: /^Look for: .+, photo 4 of/ }).click();
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Look for: .+Photo: .+, CC/);
+  const shot = page.locator('#tab-intel .ph-open').nth(3);
+  await expect(shot).toHaveClass(/zoomed/);
+  const [frame, img, first] = await Promise.all([shot.boundingBox(), shot.locator('img').boundingBox(), page.locator('#tab-intel .ph-open').first().boundingBox()]);
+  expect(img.width).toBeGreaterThan(frame.width * 1.05);
+  expect(Math.abs(frame.height - first.height)).toBeLessThan(2);
+  expect(img.y).toBeLessThanOrEqual(frame.y + 1);
+  expect(img.y + img.height).toBeGreaterThanOrEqual(frame.y + frame.height - 1);
+  // Full screen shows the whole photo.
+  await shot.click();
+  const viewer = page.getByRole('dialog', { name: 'Giant Burrowing Frog photos' });
+  await expect(viewer).toContainText('Look for:');
+  await expect(viewer.locator('.pv-slide').nth(3).locator('img')).toHaveCSS('object-fit', 'contain');
+});
+
 test('conditions chart: iNaturalist finds are plotted with the weather at their own time', async ({ page }) => {
   const asked = [];
   await page.route(/(archive-)?api\.open-meteo\.com/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()) }); });

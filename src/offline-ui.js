@@ -40,7 +40,7 @@ const titled = (name) => name.replace(/^the /, '');
 const OTHERS = { WA: 'Western Australia', SA: 'South Australia', NT: 'Northern Territory', TAS: 'Tasmania' };
 const nameOf = (code) => titled(STATES[code]?.name ?? OTHERS[code] ?? code);
 // Where each state's label goes on the map.
-const LABELS = { WA: [66, 130], NT: [147, 78], SA: [152, 150], QLD: [214, 104], NSW: [231, 172], VIC: [224, 215], TAS: [238, 254] };
+const LABELS = { WA: [66, 130], NT: [147, 78], SA: [152, 150], QLD: [214, 104], NSW: [231, 172], VIC: [216, 221], TAS: [238, 254] };
 const connection = () => ({ online: navigator.onLine, type: navigator.connection?.type });
 
 function readNet() {

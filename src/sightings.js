@@ -6,6 +6,8 @@
 // Records are area activity, never a place to go: the feed holds no
 // coordinates or place names, and obscured records stay obscured.
 
+import { dayText } from './sydney-time.js';
+
 const DAY = 86400000;
 /** Newer posts than the daily file, on their own branch (.github/workflows/new-sightings.yml). */
 export const NEW_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/sightings/new-sightings.json';
@@ -53,7 +55,7 @@ export function checkedWords(fresh, daily, now = new Date()) {
   }
   if (!daily) return null;
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(now);
-  return { text: `Refreshed ${daily}.`, stale: daysBetween(daily, today) >= 2 };
+  return { text: `Refreshed ${dayText(daily)}.`, stale: daysBetween(daily, today) >= 2 };
 }
 
 function daysBetween(from, to) {
