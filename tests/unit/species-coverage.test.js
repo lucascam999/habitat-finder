@@ -9,7 +9,7 @@ const species = readJson('data/species.json').species;
 const spots = readJson('data/spots.json').spots;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
 const squares = readJson('scripts/species-coverage/recorded.json').squares;
-const { alias, leftOut, north, middle, mallee, lowlands, tropics } = readJson('scripts/species-coverage/names.json');
+const { alias, leftOut, north, middle, mallee, lowlands, otways, tropics } = readJson('scripts/species-coverage/names.json');
 const HELP = 'see scripts/species-coverage/README.md';
 
 const byName = new Map(species.map((s) => [s.scientificName, s.id]));
@@ -43,7 +43,7 @@ test('names.json points at real species and gives reasons', () => {
   for (const [n, id] of Object.entries(alias)) assert.ok(ids.has(id), `${n}: ${id}`);
   for (const id of [...Object.values(north.alias), ...north.species, ...Object.values(middle.alias)]) assert.ok(ids.has(id), id);
   for (const id of [...tropics.species, ...tropics.notHere]) assert.ok(ids.has(id), id);
-  for (const id of [...Object.values(mallee.alias), ...mallee.notHere, ...Object.values(lowlands.alias)]) assert.ok(ids.has(id), id);
+  for (const id of [...Object.values(mallee.alias), ...mallee.notHere, ...Object.values(lowlands.alias), ...Object.values(otways.alias)]) assert.ok(ids.has(id), id);
   for (const id of middle.species) assert.ok(north.species.includes(id), id);
   for (const [n, why] of Object.entries(leftOut)) assert.ok(why.length > 15 && !byName.has(n), n);
 });
