@@ -43,21 +43,26 @@ SOUTH_NAMES = {'Morelia spilota', 'Litoria dentata', 'Mixophyes balbus'}
 ONLY_NORTH = set(json.loads((ROOT / 'scripts' / 'species-coverage' / 'names.json').read_text())['north']['species'])
 
 
-def cells(sp):
+def where(sp, boxes):
+    """The Atlas search for one species in the given boxes, under every name it is filed as there."""
     names = [sp['scientificName']] + ALSO.get(sp['id'], [])
     if sp.get('family') == 'Pelodryadidae':  # split from Litoria in 2025; the Atlas has not moved
         names.append('Litoria ' + sp['scientificName'].split()[1])
     if sp['id'] == 'coastal-carpet-python':
         names.append('Morelia spilota')
     parts = []
-    for south, north, west, east in BOXES:
-        in_north = south > -30
+    for south, north, west, east in boxes:
+        in_north = south >= -30
         use = [n for n in names if sp['id'] in ONLY_NORTH or not (in_north and n in SOUTH_NAMES)]
         if sp['id'] in ONLY_NORTH and not in_north:
             continue
         listed = ' OR '.join(f'"{n}"' for n in use)
         parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
-    params = [('q', ' OR '.join(parts)), ('fq', 'year:[1980 TO *]'),
+    return ' OR '.join(parts)
+
+
+def cells(sp):
+    params = [('q', where(sp, BOXES)), ('fq', 'year:[1980 TO *]'),
               ('pageSize', 0), ('facets', 'point-0.1'), ('flimit', 10000)]
     url = 'https://api.ala.org.au/occurrences/occurrences/search?' + urllib.parse.urlencode(params)
     for attempt in range(5):

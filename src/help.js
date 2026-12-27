@@ -52,6 +52,7 @@ function sections({ spotCount, speciesCount }) {
       ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after. It follows the bubbles above it.'],
       ['Lizards and Snakes', 'Every kind, day and night: Lizards is geckos after dark and skinks, dragons and monitors by day. Pick Day or Night to count only those. Turtles are under All.'],
       ['How close to ideal weather', 'The dashed lines cross at the forecast. The nearer a bubble, the better it suits that animal. The side of the chart changes with the animals: rain for frogs, sun for day reptiles, rain falling while you are out for night snakes, wind for geckos. On Plan, tap a day and the lines move to that day.'],
+      ['Red on the map', 'Pick a Target and red shows where people report that animal, out past your circle. Darker means it makes up more of all the frogs, or all the reptiles, reported there, so busy places don\u2019t win just for being busy. It is not a count of how many live there, and no red can mean nobody has looked. Threatened and rarely seen animals show as broad areas only. It does not change any score.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],

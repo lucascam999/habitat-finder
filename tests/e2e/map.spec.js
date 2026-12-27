@@ -246,6 +246,27 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await expect(page.locator('#map-info')).toContainText('Top 10: walks and cruises, day and night');
 });
 
+test('map: a target species shows its red heatmap, with a key, until it is cleared or a walk is opened', async ({ page }) => {
+  await openMap(page);
+  const box = page.locator('#map');
+  const image = box.locator('.leaflet-hf-heat-pane img');
+  await expect(image).toHaveCount(0);
+  await page.locator('#target-chip').click();
+  await page.locator('#target-panel').getByRole('searchbox').fill('common tree snake');
+  await page.locator('#target-panel [data-species="common-tree-snake"]').click();
+  await expect(box).toHaveAttribute('data-heat', 'common-tree-snake');
+  await expect(image).toHaveCount(1);
+  await expect(page.locator('.heat-key')).toContainText('Reported less');
+  await page.locator('.spot-card[data-card]').first().click();
+  await expect(box).toHaveAttribute('data-site', /./);
+  await expect(image).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await expect(image).toHaveCount(1);
+  await page.locator('[data-target-clear]').click();
+  await expect(image).toHaveCount(0);
+  await expect(page.locator('.heat-key')).toHaveCount(0);
+});
+
 test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {
   await page.addInitScript(() => {
     navigator.geolocation.getCurrentPosition = (ok, fail) => setTimeout(() => fail({ code: 1, message: 'User denied Geolocation' }), 50);

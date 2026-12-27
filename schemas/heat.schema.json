@@ -1,0 +1,20 @@
+{
+  "$id": "heat",
+  "title": "Species heatmap",
+  "description": "One file per species: how much of what people report in each square is this species, blurred. rows run south to north, each a string of base 36 digits (0 to z, 35 the most) from the west edge, trailing zeros left off. broad: threatened or rarely seen, pooled to about 20 km. Drawn on the map only, never used to score. Built by scripts/heatmap.py.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "records", "broad", "south", "west", "cell", "across", "source", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "records": { "type": "integer", "minimum": 0 },
+    "broad": { "type": "boolean" },
+    "south": { "type": "number" },
+    "west": { "type": "number" },
+    "cell": { "type": "number", "minimum": 0.04 },
+    "across": { "type": "integer", "minimum": 1 },
+    "source": { "$ref": "#/$defs/source" },
+    "rows": { "type": "array", "items": { "type": "string", "pattern": "^[0-9a-z]*$" } }
+  }
+}
