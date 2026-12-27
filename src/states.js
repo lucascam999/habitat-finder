@@ -14,7 +14,18 @@ const EPA_NSW = {
 export const STATES = {
   NSW: { name: 'NSW', timeZone: 'Australia/Sydney', pollution: EPA_NSW },
   ACT: { name: 'the ACT', timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'Source', none: 'No pollution source is listed here or just upstream, which does not prove the water is clean.', contaminated: 'listed contaminated site', sites: 'https://www.act.gov.au/', licences: 'https://www.act.gov.au/' } },
-  VIC: { name: 'Victoria', timeZone: 'Australia/Melbourne', pollution: { ...EPA_NSW, contaminated: 'EPA-listed contaminated site', sites: 'https://www.epa.vic.gov.au/', licences: 'https://www.epa.vic.gov.au/' } },
+  VIC: {
+    name: 'Victoria', timeZone: 'Australia/Melbourne',
+    pollution: {
+      link: 'EPA Victoria',
+      unknown: 'The EPA Victoria list of polluted sites has not been checked for this walk yet, so this is unknown.',
+      none: 'EPA Victoria lists no pollution source here or just upstream, which does not prove the water is clean.',
+      gaps: 'Drains, sewer overflows and spills are not on that list.',
+      contaminated: 'EPA-listed contaminated site',
+      sites: 'https://www.epa.vic.gov.au/contaminated-land-and-groundwater',
+      licences: 'https://www.epa.vic.gov.au/about-epa/public-registers/permissions'
+    }
+  },
   QLD: {
     name: 'Queensland', timeZone: 'Australia/Brisbane',
     pollution: {

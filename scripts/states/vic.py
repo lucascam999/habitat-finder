@@ -20,6 +20,7 @@ What Victoria does not publish, or not where a script may read it:
 """
 import json, os, re, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 
 import shapely
@@ -146,8 +147,10 @@ def creeks(box):
 
 
 # Lakes, swamps and river water. Land that only floods now and then, salt pans
-# and sewage ponds are left out: no frog water to count on.
-STILL = "feature_type_code IN ('wb_lake','wetland_swamp','reservoir','pondage','watercourse_area_river','watercourse_area_channel')"
+# and sewage ponds are left out: no frog water to count on. So are lakes Vicmap
+# doesn't mark as lasting (waterbody_state 2): in the Mallee those are the pink
+# salt lakes, and lake beds that stay dry for years.
+STILL = "(feature_type_code='wb_lake' AND waterbody_state='2') OR feature_type_code IN ('wetland_swamp','reservoir','pondage','watercourse_area_river','watercourse_area_channel')"
 
 
 def water_areas(box):
@@ -228,6 +231,7 @@ DUNE = re.compile(r'dune|aeolian|sand plain|sand sheet|beach|lunette', re.I)
 ROCKS = re.compile(r'sandstone|conglomerate|quartzite|siltstone|mudstone|shale|slate|claystone|limestone|marl|schist|gneiss|greenstone|granit\w*|granodiorite|monzogranite|tonalite|rhyolit\w*|dacit\w*|ignimbrite|basalt\w*|andesit\w*|gabbro|diorite|chert', re.I)
 
 
+@lru_cache(64)  # asked for once per NSW rock layer, so six times over
 def geology(box):
     """Rock and loose cover from the national 1:1 million map: coarse, so a small outcrop can be missing."""
     def props(p):
@@ -239,7 +243,7 @@ def geology(box):
         else:
             rock = first.group(0).lower() if first else p['lithology']
         return {'Unit_Name': name[:1].upper() + name[1:], 'Dominant_Lithology': rock, 'cover': cover}
-    return made(shapes(ROCK, box, '1=1', 'name,descr,lithology', 'objectid'), props)
+    return made(shapes(ROCK, box, '1=1', 'name,descr,lithology', 'objectid', 0.0001), props)
 
 
 # What an EVC counts as, by its name. First match wins, on the first name of a mosaic.
