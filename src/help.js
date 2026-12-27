@@ -67,7 +67,7 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
       el('li', {}, el('b', {}, 'Habitat and rock'), ' NSW Government vegetation and geology maps'),
-      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ' and councils'),
+      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. Not tracked in the ACT'),
       el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
       el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
       p(`${spotCount} spots so far, in and around Sydney, the Blue Mountains and further out. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
