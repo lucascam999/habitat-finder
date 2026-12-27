@@ -220,10 +220,12 @@ export function mountMap(el, options = {}) {
   // solid with a hairline in its own colour, which closes the cut, and the whole
   // habitat canvas is made see-through at once (setCanvasOpacity).
   const SEAM_PX = 0.8;
+  // Red over the greens turned to mud, so inside the ring it hardly showed
+  // (Lucas, 27 Dec 2026): the greens step well back while a heatmap is on.
+  const heatZones = () => (map.getZoom() < ZONE_MIN_ZOOM ? 0.25 : 0.7);
   function setCanvasOpacity() {
     const c = habitatRenderer?._container;
-    // The red heatmap needs the greens quieter, or the two turn to mud.
-    if (c) c.style.opacity = String(zoneFade ?? (heat && map.getZoom() < ZONE_MIN_ZOOM ? ink.zoneOpacity * 0.5 : ink.zoneOpacity));
+    if (c) c.style.opacity = String(zoneFade ?? (heat ? ink.zoneOpacity * heatZones() : ink.zoneOpacity));
   }
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
@@ -649,7 +651,7 @@ export function mountMap(el, options = {}) {
   function drawHeat(grid) {
     dropHeat();
     if (!grid?.rows?.length) return;
-    const px = heatPixels(grid, rgb(cssVar('--heat-low', '#f0603f')), rgb(cssVar('--heat-high', '#8f0d1b')));
+    const px = heatPixels(grid, rgb(cssVar('--heat-low', '#ff9a5c')), rgb(cssVar('--heat-mid', '#e0231c')), rgb(cssVar('--heat-high', '#8f0d1b')));
     const c = document.createElement('canvas');
     c.width = px.width;
     c.height = px.height;
