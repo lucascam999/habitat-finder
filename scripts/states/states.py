@@ -23,7 +23,8 @@ It may also have:
   business land, lots are house lots; the last two are cut out of it with a
   margin.
 - no_entry(box): shapes nobody may walk into; aboriginal_places(box): shapes of
-  declared places. Needs both, or no spot in that state can be checked.
+  declared places, or None when the state keeps its list private (saved as
+  "no-list"). Needs both, or no spot in that state can be checked.
 - pollution_sources(): [{kind, what, url, shape}] for the whole state, kinds as in
   scripts/spot-habitat/pollution.py, or None when the state publishes no such
   list (saved as unknown). `place` is optional: without it the locality is asked for.
@@ -168,5 +169,5 @@ def other(layer, box, where='1=1'):
 def joined(name, box, *args):
     """One list from every state but NSW in this box that has the function `name`, for lists of shapes."""
     out = []
-    for s in beyond(box): out += getattr(adapter(s), name)(tuple(box), *args)
+    for s in beyond(box): out += getattr(adapter(s), name)(tuple(box), *args) or []
     return out

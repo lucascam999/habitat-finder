@@ -27,7 +27,7 @@
               "housesPct": { "type": "number", "minimum": 0, "maximum": 100 },
               "bushStartM": { "type": "number", "minimum": 0 },
               "noEntryM": { "type": "number", "minimum": 0 },
-              "aboriginalPlace": { "enum": ["clear", "near", "inside"] }
+              "aboriginalPlace": { "enum": ["clear", "near", "inside", "no-list"], "description": "no-list: the state keeps its list private, so nothing was checked." }
             }
           }
         },

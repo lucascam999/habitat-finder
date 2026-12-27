@@ -1,0 +1,160 @@
+{
+  "id": "cypress-pine-lookout-track",
+  "name": "Cypress Pine Lookout track",
+  "subareaId": "namadgi-north",
+  "location": {
+    "lat": -35.532,
+    "lng": 149.054,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Namadgi Visitor Centre",
+    "lat": -35.5302,
+    "lng": 149.0657,
+    "note": "Car park at the visitor centre, by the start of the track.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "The visitor centre has opening hours, but the track does not. No hours were found for the car park gate, so check the signs."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "namadgi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Cypress Pine Lookout track",
+    "source": {
+      "url": "https://www.namadginationalpark.com.au/trails/mt-tennent/",
+      "title": "Namadgi guide: Cypress Pine Lookout, 4.5 km return from the visitor centre car park, open",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "ACT Parks and Conservation Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+      "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.532&lng=149.054&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 73,
+    "last90Days": 6,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Box woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry forest on granite",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.8,
+    "ascentM": 193,
+    "surface": "Dirt track, steady climb"
+  },
+  "howTo": [
+    "Check trunks, logs, leaf litter edges and the track itself by headlamp. Look only: never lift or flip anything.",
+    "Shine cracks and ledges in the granite for geckos and skinks from the track. Keep off the cliffs."
+  ],
+  "hazards": [
+    "Ticks, and snakes on the track after dark",
+    "Snow, ice and cold nights from about May to October"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.namadginationalpark.com.au/trails/mt-tennent/",
+        "title": "Namadgi guide: Cypress Pine Lookout, 4.5 km return from the visitor centre car park, open",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+        "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.532&lng=149.054&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Paddys River",
+  "state": "ACT"
+}

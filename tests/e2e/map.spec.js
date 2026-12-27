@@ -364,7 +364,7 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
 });
 
 test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
-  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: r.request().url().includes('Fartown') ? { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } : {} }));
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: /fartown/i.test(r.request().url()) ? { results: [{ name: 'Fartown', latitude: -33.5, longitude: 150.37 }] } : {} }));
   await openMap(page, '?data=tests/fixtures/good');
   const place = page.locator('#place-btn');
   await place.click();
@@ -490,6 +490,33 @@ test('map: search a place to start from', async ({ page }) => {
   await expect(page.locator('#start-panel')).toBeHidden();
   // The made-up spots are about 45 km away, so none are in range.
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');
+});
+
+test('map: the place search says what it covers instead of showing places overseas', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [
+    { name: 'Awayville', admin1: 'Ohio', country_code: 'US', latitude: 40, longitude: -82 },
+    { name: 'Awayville', admin1: 'Queensland', country_code: 'AU', latitude: -20, longitude: 146 }] } }));
+  await openMap(page, '?data=tests/fixtures/good');
+  await page.locator('#place-btn').click();
+  const input = page.locator('#start-panel input[type="search"]');
+  const results = page.locator('#start-panel .place-results li');
+  await input.fill('nsw');
+  await expect(results).toHaveText(['Type a town or suburb in NSW.']);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-nsw.png` });
+  await input.fill('Awayville');
+  await expect(results).toHaveText(['No spots near Awayville, Queensland yet.']);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-away.png` });
+});
+
+test('map: a far western NSW town can be picked, and says how far the nearest spot is', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Farwest', admin1: 'New South Wales', country_code: 'AU', latitude: -33.7, longitude: 149 }] } }));
+  await openMap(page, '?data=tests/fixtures/good');
+  await page.locator('#place-btn').click();
+  await page.locator('#start-panel input[type="search"]').fill('Farwest');
+  await page.locator('.place-results button', { hasText: 'nearest spot 194 km away' }).click();
+  await expect(page.locator('#place-btn')).toHaveText('Farwest, 30 km');
+  await expect(page.locator('#map-info')).toContainText('The nearest spot is 194 km away.');
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/far-west.png` });
 });
 
 test('map: real data switches from habitat ranking to tonight\'s scores @site', async ({ page }) => {
