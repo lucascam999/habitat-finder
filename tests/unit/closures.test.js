@@ -130,6 +130,7 @@ test('park pages: sitemap slug, alerts address and location id', async () => {
   assert.deepEqual([...parkPages(xml, new Set(['Example National Park', 'Nowhere Reserve']))], [['Example National Park', 'example-national-park'], ['Nowhere Reserve', null]]);
   assert.deepEqual(pageInfo('<div id="root" data-alerts-url="https://api.example.org/alerts/ABC-123" data-location-id="{DEF-456}"></div>'), { alertsUrl: 'https://api.example.org/alerts/ABC-123', locationId: 'def-456' });
   assert.deepEqual(pageInfo('<div></div>'), { alertsUrl: null, locationId: null });
+  assert.equal(parkPages('<loc>https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sherwood-national-park</loc>', new Set(['Sherwood Nature Reserve'])).get('Sherwood Nature Reserve'), 'sherwood-national-park');
 });
 
 test('robots rules for every crawler are respected', async () => {

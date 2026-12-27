@@ -26,7 +26,7 @@ export const FEED_URL = 'https://www.nationalparks.nsw.gov.au/api/rssfeed/get';
 export const ALERTS_PAGE = 'https://www.nationalparks.nsw.gov.au/alerts/alerts-list';
 export const SITE = 'https://www.nationalparks.nsw.gov.au';
 export const STALE_DAYS = 3;
-const UA = 'habitat-finder park alerts (GitHub Actions; https://github.com/lucascam999/habitat-finder)';
+const UA = 'park alerts reader (GitHub Actions)';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', hellip: '...' };
 
@@ -128,11 +128,14 @@ export function parseFeed(xml, parks, checked) {
 }
 
 
+/** Pages filed under another name than the park's own: the old address leads here (checked 27 Dec 2026). */
+const PAGE_NAMES = { 'Sherwood Nature Reserve': 'sherwood-national-park' };
+
 /** Park name to the slug of its page on the parks website, from the sitemap. */
 export function parkPages(sitemapXml, parks) {
   const n = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
   const slugs = new Map([...sitemapXml.matchAll(/<loc>https:\/\/www\.nationalparks\.nsw\.gov\.au\/visit-a-park\/parks\/([a-z0-9-]+)<\/loc>/g)].map((m) => [n(m[1]), m[1]]));
-  return new Map([...parks].map((p) => [p, slugs.get(n(p)) ?? null]));
+  return new Map([...parks].map((p) => [p, slugs.get(n(PAGE_NAMES[p] ?? p)) ?? null]));
 }
 
 /**
