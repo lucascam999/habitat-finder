@@ -282,12 +282,16 @@ const FILL_MINUTES = 25;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** One request, kept under Open-Meteo's 600 calls a minute. A refusal is tried again a few times, then given up. */
 async function ask(url, calls = 1) {
-  for (let tries = 0; tries < 4; tries++) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'herp-trip-plans' }, signal: AbortSignal.timeout(120000) }).catch(() => null);
+  for (let tries = 0; tries < 5; tries++) {
+    let lost = '';
+    const res = await fetch(url, { headers: { 'User-Agent': 'herp-trip-plans', Connection: 'close' }, signal: AbortSignal.timeout(120000) })
+      .catch((err) => { lost = err.cause?.code || err.name; return null; });
     if (res?.ok) { const body = await res.json(); await sleep(Math.min(60000, calls * 120)); return body; }
     const why = await res?.json().catch(() => null);
-    console.error(`HTTP ${res?.status ?? 'error'} ${why?.reason ?? ''}`);
+    console.error(`HTTP ${res?.status ?? 'error'} ${why?.reason ?? lost}`);
     if (/daily/i.test(why?.reason ?? '')) break;
+    // A dropped connection is not a refusal: the first is tried again straight away.
+    if (!res && tries === 0) { await sleep(3000); continue; }
     await sleep(65000);
   }
   throw new Error('Open-Meteo did not answer');

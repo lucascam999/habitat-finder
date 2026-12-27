@@ -1,7 +1,8 @@
 // Species ID photos (Lucas, 24 Dec 2026): at least three per species, each a
 // different view, chosen by eye from openly licensed iNaturalist photos. The
 // list, credits and licences live in data/species-photos.json. The images load
-// from iNaturalist's open data bucket for now; region packs can carry them later.
+// from iNaturalist's open data bucket, or from a downloaded state (sw-pack.js),
+// which carries small copies with the same credits.
 
 const BUCKET = 'https://inaturalist-open-data.s3.amazonaws.com/photos';
 

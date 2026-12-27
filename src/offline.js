@@ -78,20 +78,24 @@ export function offlinePlan(spots, routesById, zoneKeys = [], zoneZoom = 12) {
 const NEAR_KM = 20;
 /**
  * Which spots to save, the same rule for any start point: tonight's picks,
- * then the nearest others, stopping before the closest map zoom would not fit.
+ * then his starred spots wherever they are, then the nearest others, as many as
+ * fit with the closest map zoom.
  */
-export function spotsToSave(picks, all, origin, routesById) {
+export function spotsToSave(picks, all, origin, routesById, starred = []) {
   const out = [...picks];
   const tiles = new Set();
   const own = (s) => { const b = spotBox(s, routesById.get(s.id)); return TOPO_ZOOMS.flatMap((z) => tilesIn(b, z).map((t) => t.join('/'))); };
   for (const s of picks) for (const t of own(s)) tiles.add(t);
-  const near = all.filter((s) => !picks.includes(s)).map((s) => [kmBetween(origin, s.location), s]).filter(([km]) => km <= NEAR_KM).sort((a, b) => a[0] - b[0]);
-  for (const [, s] of near) {
+  const add = (s) => {
     const more = own(s).filter((t) => !tiles.has(t));
-    if (tiles.size + more.length > MAX_TILES) break;
+    if (tiles.size + more.length > MAX_TILES) return false;
     for (const t of more) tiles.add(t);
     out.push(s);
-  }
+    return true;
+  };
+  for (const s of starred) if (!out.includes(s)) add(s);
+  const near = all.filter((s) => !out.includes(s)).map((s) => [kmBetween(origin, s.location), s]).filter(([km]) => km <= NEAR_KM).sort((a, b) => a[0] - b[0]);
+  for (const [, s] of near) if (!add(s)) break;
   return out;
 }
 
@@ -131,10 +135,15 @@ async function clearCopies(keep = []) {
   for (const k of await copies()) if (!keep.includes(k)) await caches.delete(k);
 }
 
+/** Save again at the next chance, e.g. when files the copy relied on have gone. */
+export function forgetSave() {
+  try { localStorage.removeItem(META_KEY); } catch { /* private mode */ }
+}
+
 /** Turn offline saving off and delete the saved copy. */
 export async function removeOffline() {
   saveMode('off');
-  try { localStorage.removeItem(META_KEY); } catch { /* private mode */ }
+  forgetSave();
   try { await clearCopies(); } catch { /* no cache API */ }
 }
 
@@ -147,11 +156,16 @@ export function saveMode(v) {
   try { localStorage.setItem(MODE_KEY, v); } catch { /* private mode */ }
 }
 
+/** Is this connection one to update over by itself? Pure. */
+export function netOk(mode, conn = {}) {
+  if (conn.online === false) return false;
+  return !(mode === 'wifi' && conn.type && conn.type !== 'wifi' && conn.type !== 'ethernet');
+}
+
 /** Should an automatic save run now? Pure apart from its arguments. */
 export function needsSave(meta, spotIds, now, mode, conn = {}) {
   if (mode === 'off' || !spotIds.length) return false;
-  if (conn.online === false) return false;
-  if (mode === 'wifi' && conn.type && conn.type !== 'wifi' && conn.type !== 'ethernet') return false;
+  if (!netOk(mode, conn)) return false;
   if (!meta?.at) return true;
   const same = meta.spotIds?.length === spotIds.length && spotIds.every((id) => meta.spotIds.includes(id));
   return !same || now - meta.at > STALE_MS;
@@ -171,7 +185,8 @@ export function register() {
  * dropped only after the new one is complete, so a failed or cancelled save
  * leaves the earlier copy working. Rejects with an AbortError if o.signal aborts.
  * `files` are app files the page may not have loaded, but the copy is no good without.
- * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneExt?: string, habitatDir: string, files?: string[], signal?: AbortSignal, onProgress?: (done, total) => void }} o
+ * `have` says which files a downloaded state already holds, so they are not kept twice.
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneExt?: string, habitatDir: string, files?: string[], have?: (url: string) => boolean, signal?: AbortSignal, onProgress?: (done, total) => void }} o
  */
 export async function saveOffline(o) {
   const plan = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
@@ -187,7 +202,7 @@ export async function saveOffline(o) {
   const needed = (o.files || []).map((f) => new URL(f, here).href);
   for (const u of needed) app.add(u);
   for (const k of plan.zones) app.add(new URL(`${o.habitatDir}/zones/${k}.${o.zoneExt || 'json'}`, here).href);
-  const urls = [...app, ...plan.topo];
+  const urls = [...[...app].filter((u) => !o.have?.(u)), ...plan.topo];
   const { signal } = o;
   signal?.throwIfAborted();
   const oldName = await finishedCopy();
