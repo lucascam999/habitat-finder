@@ -1,0 +1,178 @@
+{
+  "id": "palm-creek-circuit-ravensbourne",
+  "name": "Palm Creek circuit, Ravensbourne",
+  "subareaId": "crows-nest-ravensbourne",
+  "location": {
+    "lat": -27.367,
+    "lng": 152.183,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Blackbean day-use area",
+    "lat": -27.3658,
+    "lng": 152.1798,
+    "note": "Car park at the Blackbean day-use area, 1.3 km past the park turn-off.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says Ravensbourne National Park is open 24 hours a day and lists no gate at this car park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "ravensbourne-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Rainforest Circuit and Palm Creek Circuit",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/ravensbourne/things-to-do",
+      "title": "Queensland Parks: Palm Creek circuit, 3.6 km return",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-27.367&lng=152.183&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 65,
+    "last90Days": 7,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "great-barred-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.4,
+    "ascentM": 115,
+    "surface": "Formed track, steps, steep parts"
+  },
+  "howTo": [
+    "After rain, listen at pools and small creek crossings before you look. Search from the track.",
+    "Scan big trunks and buttress roots for geckos. Hold the light to one side so the outline throws a shadow.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Stinging trees beside the track: never touch the big heart-shaped leaves, even dead ones",
+    "Slippery steps and steep drops, more so after rain",
+    "Leeches, and mites that cause scrub itch: use repellent and do not sit on the ground",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/ravensbourne/things-to-do",
+        "title": "Queensland Parks: Palm Creek circuit, 3.6 km return",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Darling_Downs.html",
+        "title": "Queensland Traffic, Darling Downs: no closure on the roads in",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-27.367&lng=152.183&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Ravensbourne"
+}
