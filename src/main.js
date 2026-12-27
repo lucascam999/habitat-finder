@@ -35,7 +35,7 @@ import { betterRating, dayRating, ratingWhy, SAFE_SHARE } from './scoring/day-ra
 import { whySpot } from './scoring/why.js';
 import { whyList } from './why-card.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
-import { closuresFor } from './closures.js';
+import { closuresFor, trackingOf } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { readPack } from './packs.js';
 import { cruiseRoads } from './cruise.js';
@@ -448,7 +448,7 @@ function overview(spot, view, site, km, species, score) {
     tiles.append(el('div', { class: `score-tile g-${g.id} go-${go.level}` }, el('span', {}, g.label, dayTag(g)), el('b', {}, `${g.pct}%`), goMeter(g.chance, go), el('span', {}, go.word)));
   }
   const why = whyFor(spot, score, site, km, species);
-  const note = closureNote(closures.get(spot.id), alertsChecked);
+  const note = closureNote(closures.get(spot.id), alertStates[spot.state]?.checked ?? alertsChecked);
   const parts = [...(note ? [note] : []), ...(why?.reasons.length ? [whyList(why)] : []), line, meta, tiles, el('div', { class: 'label' }, `Most likely ${whenWord()}`), view.allSpecies.length ? speciesChanceList(view.allSpecies, 6, night) : el('div', { class: 'meta' }, 'No potential species listed')];
   parts.push(siteWorking(site, km, species, view, night));
   parts.push(el('button', { type: 'button', class: 'q-open', 'data-spot-id': spot.id }, 'Open spot, routes and access'));
@@ -685,10 +685,10 @@ function drawTonight() {
   let cruise = null;
   // The loop is a night drive, so it stays off the page when only day is on.
   try { cruise = currentFilter.time === 'day' ? null : cruiseLoopCard(data); } catch (err) { console.warn('[habitat-finder] cruise loop', err.message); }
-  // Spots NPWS has closed: out of the ranking, listed with the reason.
+  // Spots in a closed park or on a closed track: out of the ranking, listed with the reason.
   const shut = data.spots.filter((s) => isClosed(s.id) && inRadius(s));
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
-    el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed by NPWS today`),
+    el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed today`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
   if (!scored) markTodayTab(null);
   const note = !scorer ? 'Live chances load on the real data only.' : !scored ? 'No scores today: the forecast could not be loaded. Spots below are ranked on habitat only.' : '';
@@ -807,7 +807,7 @@ function tonightSearchBox(data, root) {
       const sub = (data.subareas || []).find((x) => x.id === spot.subareaId)?.name;
       list.append(el('li', { class: 'row q-hit', 'data-spot-id': spot.id },
         el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
-        el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed by NPWS today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
+        el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
     }
     results.replaceChildren(
       el('div', { class: 'meta q-hits' }, hits.length ? `${hits.length} spot${hits.length === 1 ? '' : 's'} match "${q}"` : `No spots match "${q}". Try a suburb, park, habitat (creek, heath, swamp) or a species.`),
@@ -879,7 +879,7 @@ async function drawPlanner() {
   const wxAt = (spot, d, day) => (spot ? scorer.weatherAt(spot, d)?.[day ? 'dusk' : 'night'] ?? null : null);
   const wxOn = (d) => wxAt(closest, d, byDay);
   const shutN = data.spots.filter((s) => isClosed(s.id) && inRadius(s)).length;
-  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 days, ${spots.length} spot${spots.length === 1 ? '' : 's'} ${within}.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by NPWS left out (closures have no end date in the feed, so check the alert).` : ''}`)];
+  const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 days, ${spots.length} spot${spots.length === 1 ? '' : 's'} ${within}.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by the park left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
@@ -1069,6 +1069,7 @@ function openSpot(id, optionId, fit = true) {
     outside: outsideParking(spot, appData.spots, route),
     onShowAfterGate: () => mapCtl?.showAfterGate(),
     alertsChecked,
+    tracking: trackingOf(spot, appData.access.find((a) => a.id === spot.accessId), alertStates),
     sightings: (appData.sightings || []).find((f) => f.id === id) || null,
     sightingsChecked: checkedWords(newSightings, sightingsChecked),
     today: localDate(),
@@ -1200,9 +1201,10 @@ let homeBox = null;
 let keptIntel = null; // Intel's search and filters from before a refresh
 // Live scores (weather and local records). Test fixtures stay offline.
 let scorer = null;
-// Live NPWS closures by spot id (src/closures.js) and when the feed was read.
+// Live park closures by spot id (src/closures.js) and when the feeds were read.
 let closures = new Map();
 let alertsChecked = null;
+let alertStates = {};
 let sightingsChecked = null;
 // Posts newer than the daily file (null until read, or with no signal). They
 // join the daily feed before anything is scored, so a load has one answer.
@@ -2167,12 +2169,13 @@ async function start() {
     const result = await loadAll();
     data = result.data;
     alertsChecked = result.alertsChecked;
+    alertStates = result.alertStates;
     sightingsChecked = result.sightingsChecked;
     // Weak signal must not hold the app up: after 3 seconds it goes on with the daily file.
     newSightings = await Promise.race([asked, new Promise((r) => setTimeout(r, 3000, null))]);
     if (newSightings) data.sightings = (data.sightings || []).map((f) => withNew(f, newSightings, sightingsChecked, localDate()));
     const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
-    closures = closuresFor(data.spots, data.access, data['park-alerts'] || [], routeNames);
+    closures = closuresFor(data.spots, data.access, [...(data['park-alerts'] || []), ...(data['state-alerts'] || [])], routeNames);
     scorer?.recolour();
     useSpecies(data.species);
     refreshWalked(data);
@@ -2237,7 +2240,7 @@ async function start() {
     useSaved(loadSaved());
     meApi?.refresh(); // Me renders before Intel and the scorer exist
     mapCtl = mountMap(document.getElementById('map'), {
-      // NPWS-closed spots never reach the map, so they drop out of Today and Plan too.
+      // Closed spots never reach the map, so they drop out of Today and Plan too.
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
       heatDir: dataDir() === 'data' ? 'data/heat' : null,

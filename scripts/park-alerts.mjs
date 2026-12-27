@@ -20,8 +20,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { sync } from './records/sync.mjs';
 
-sync();
-
 export const FEED_URL = 'https://www.nationalparks.nsw.gov.au/api/rssfeed/get';
 export const ALERTS_PAGE = 'https://www.nationalparks.nsw.gov.au/alerts/alerts-list';
 export const SITE = 'https://www.nationalparks.nsw.gov.au';
@@ -72,7 +70,7 @@ const DROP_OTHER = /fire ban/i;
 const POLLUTION = /pollut|contaminat|water quality|sewage|asbestos|alga(e|l)|\bpfas\b/i;
 const keepOther = (category, title) => POLLUTION.test(title) || (KEEP_OTHER.test(category) && !DROP_OTHER.test(category));
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'alert';
+export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'alert';
 
 /**
  * Parse the feed. Returns alert records for the named parks only.
@@ -243,18 +241,18 @@ export function daysBetween(a, b) {
   return Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url, type = 'text') {
+export async function get(url, type = 'text', tries = 3) {
   let last;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, accept: type === 'json' ? 'application/json' : 'text/html,application/xml' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return type === 'json' ? await res.json() : await res.text();
     } catch (err) {
       last = err;
-      await sleep(3000 * (i + 1));
+      if (i < tries - 1) await sleep(3000 * (i + 1));
     }
   }
   throw new Error(`${url}: ${last?.message}`);
@@ -310,10 +308,17 @@ async function fromParkPages(parks, checked) {
   }
   const alerts = info.filter((i) => answers.has(i.alertsUrl))
     .flatMap((i) => parseApi(answers.get(i.alertsUrl), i.park, i.locationId, i.pageUrl, checked));
-  return { alerts, failed };
+  return { alerts, failed, read: info.filter((i) => answers.has(i.alertsUrl)).map((i) => i.park) };
+}
+
+/** What was read, plus the last known alerts of every park that was not, under the earlier date. */
+export function withLast({ alerts, read }, old) {
+  const got = new Set(read);
+  return { alerts: [...alerts, ...old.alerts.filter((a) => !got.has(a.park))], dataAsOf: old.dataAsOf ?? old.checked };
 }
 
 async function main() {
+  sync();
   const args = process.argv.slice(2);
   const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
   const outPath = opt('--out', 'data/park-alerts.json');
@@ -323,16 +328,25 @@ async function main() {
   const checked = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
   let alerts;
   let dataAsOf;
+  let partial = false;
   if (source === 'parks') {
     const got = await fromParkPages(parks, checked);
     for (const f of got.failed) console.error(`failed: ${f}`);
-    // A partial read would drop closures silently: keep the last file and fail.
-    if (got.failed.length) {
-      console.error(`${got.failed.length} of ${parks.size} parks could not be read: keeping the previous file.`);
-      process.exit(1);
-    }
     alerts = got.alerts;
     dataAsOf = checked;
+    // A park that could not be read keeps its last alerts, so no closure is
+    // dropped silently, and the data date stays put until every park reads again.
+    if (got.failed.length) {
+      let old = null;
+      try { old = JSON.parse(readFileSync(outPath, 'utf8')); } catch { /* first run */ }
+      if (!old || !got.read.length) {
+        console.error('Nothing could be read, or there is no earlier file to fall back on: nothing written.');
+        process.exit(1);
+      }
+      console.error(`${got.failed.length} of ${parks.size} parks could not be read: keeping their last alerts.`);
+      ({ alerts, dataAsOf } = withLast(got, old));
+      partial = true;
+    }
   } else {
     let xml = '';
     if (opt('--in')) xml = readFileSync(opt('--in'), 'utf8');
@@ -371,6 +385,7 @@ async function main() {
   console.log(`${alerts.length} alerts for ${parks.size} parks from ${source}, data as of ${dataAsOf}${unchanged ? ', unchanged' : ''}.`);
   // Fail loudly when the source has stopped updating: the app shows the real
   // date and a warning, and the failed job emails the repository owner.
+  if (partial) process.exit(1);
   const age = daysBetween(dataAsOf, checked);
   if (age > STALE_DAYS) {
     console.error(`STALE: the newest alert data is from ${dataAsOf}, ${age} days old.`);

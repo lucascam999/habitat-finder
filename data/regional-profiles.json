@@ -84597,6 +84597,4371 @@
         }
       ],
       "updated": "2026-12-27"
+    },
+    {
+      "id": "daguilar",
+      "label": "D'Aguilar Range",
+      "centre": {
+        "lat": -27.35,
+        "lng": 152.75
+      },
+      "radiusKm": 30,
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-28"
+        }
+      ],
+      "climatePoint": {
+        "lat": -27.36,
+        "lng": 152.75
+      },
+      "climate": {
+        "evening": [
+          22.3,
+          22.2,
+          21.3,
+          18.7,
+          16.2,
+          13.9,
+          13.6,
+          14.6,
+          16.5,
+          18.3,
+          19.9,
+          21.6
+        ],
+        "dailyMin": [
+          19.7,
+          19.7,
+          19.1,
+          16.1,
+          13.3,
+          10.7,
+          10.2,
+          10.9,
+          13,
+          15.4,
+          17.1,
+          18.8
+        ],
+        "elevationM": 202,
+        "point": {
+          "lat": -27.36,
+          "lng": 152.75
+        },
+        "years": "2016 to 2025"
+      },
+      "herpRecords": 26146,
+      "species": [
+        {
+          "id": "common-eastern-froglet",
+          "records": 15,
+          "share": 0.00107,
+          "season": [
+            0.92,
+            1,
+            0.95,
+            0.8,
+            0.72,
+            0.66,
+            0.74,
+            0.97,
+            0.99,
+            0.87,
+            0.9,
+            0.94
+          ],
+          "seasonWeight": 0.2
+        },
+        {
+          "id": "red-crowned-toadlet",
+          "records": 0,
+          "share": 0.00011
+        },
+        {
+          "id": "perons-tree-frog",
+          "records": 123,
+          "share": 0.00546,
+          "season": [
+            0.74,
+            0.52,
+            0.34,
+            0.26,
+            0.21,
+            0.21,
+            0.18,
+            0.24,
+            0.51,
+            0.89,
+            1,
+            0.87
+          ],
+          "seasonWeight": 0.67
+        },
+        {
+          "id": "tylers-tree-frog",
+          "records": 244,
+          "share": 0.00917,
+          "season": [
+            0.88,
+            0.48,
+            0.19,
+            0.14,
+            0.09,
+            0.06,
+            0.11,
+            0.25,
+            0.55,
+            0.89,
+            1,
+            1
+          ],
+          "seasonWeight": 0.8
+        },
+        {
+          "id": "striped-marsh-frog",
+          "records": 669,
+          "share": 0.0256,
+          "season": [
+            0.64,
+            0.69,
+            0.73,
+            0.63,
+            0.51,
+            0.42,
+            0.41,
+            0.5,
+            0.71,
+            0.99,
+            1,
+            0.78
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "eastern-banjo-frog",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "leaf-green-tree-frog",
+          "records": 0,
+          "share": 0.00023
+        },
+        {
+          "id": "eastern-dwarf-tree-frog",
+          "records": 755,
+          "share": 0.02915,
+          "season": [
+            0.62,
+            0.55,
+            0.47,
+            0.39,
+            0.31,
+            0.2,
+            0.22,
+            0.45,
+            0.79,
+            1,
+            0.85,
+            0.67
+          ],
+          "seasonWeight": 0.93
+        },
+        {
+          "id": "screaming-tree-frog",
+          "records": 0,
+          "share": 0.0001
+        },
+        {
+          "id": "lesueurs-stony-creek-frog",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "smooth-toadlet",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "great-barred-frog",
+          "records": 786,
+          "share": 0.0295,
+          "season": [
+            1,
+            0.98,
+            0.78,
+            0.5,
+            0.28,
+            0.14,
+            0.09,
+            0.13,
+            0.24,
+            0.48,
+            0.75,
+            0.91
+          ],
+          "seasonWeight": 0.93
+        },
+        {
+          "id": "giant-burrowing-frog",
+          "records": 0,
+          "share": 0.00008
+        },
+        {
+          "id": "green-and-golden-bell-frog",
+          "records": 0,
+          "share": 0.00004
+        },
+        {
+          "id": "bandy-bandy",
+          "records": 123,
+          "share": 0.00466,
+          "season": [
+            0.85,
+            0.98,
+            0.8,
+            0.43,
+            0.19,
+            0.07,
+            0.07,
+            0.18,
+            0.54,
+            0.96,
+            1,
+            0.83
+          ],
+          "seasonWeight": 0.67
+        },
+        {
+          "id": "golden-crowned-snake",
+          "records": 128,
+          "share": 0.00495,
+          "season": [
+            0.66,
+            0.99,
+            1,
+            0.63,
+            0.41,
+            0.31,
+            0.15,
+            0.13,
+            0.28,
+            0.47,
+            0.58,
+            0.56
+          ],
+          "seasonWeight": 0.68
+        },
+        {
+          "id": "diamond-python",
+          "records": 0,
+          "share": 0.00043
+        },
+        {
+          "id": "small-eyed-snake",
+          "records": 213,
+          "share": 0.00801,
+          "season": [
+            0.75,
+            0.95,
+            1,
+            0.74,
+            0.51,
+            0.43,
+            0.39,
+            0.36,
+            0.45,
+            0.62,
+            0.71,
+            0.71
+          ],
+          "seasonWeight": 0.78
+        },
+        {
+          "id": "brown-tree-snake",
+          "records": 285,
+          "share": 0.01073,
+          "season": [
+            0.96,
+            1,
+            0.81,
+            0.5,
+            0.27,
+            0.13,
+            0.1,
+            0.23,
+            0.51,
+            0.77,
+            0.86,
+            0.88
+          ],
+          "seasonWeight": 0.83
+        },
+        {
+          "id": "broad-headed-snake",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "broad-tailed-gecko",
+          "records": 0,
+          "share": 0.00052
+        },
+        {
+          "id": "lesueurs-velvet-gecko",
+          "records": 0,
+          "share": 0.00007
+        },
+        {
+          "id": "red-bellied-black-snake",
+          "records": 189,
+          "share": 0.00777,
+          "season": [
+            0.4,
+            0.43,
+            0.48,
+            0.5,
+            0.49,
+            0.47,
+            0.47,
+            0.74,
+            1,
+            0.8,
+            0.54,
+            0.43
+          ],
+          "seasonWeight": 0.76
+        },
+        {
+          "id": "eastern-brown-snake",
+          "records": 201,
+          "share": 0.00767,
+          "season": [
+            0.48,
+            0.58,
+            0.55,
+            0.42,
+            0.35,
+            0.33,
+            0.3,
+            0.47,
+            0.85,
+            1,
+            0.73,
+            0.46
+          ],
+          "seasonWeight": 0.77
+        },
+        {
+          "id": "tiger-snake",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "marsh-snake",
+          "records": 34,
+          "share": 0.00133,
+          "season": [
+            0.84,
+            0.97,
+            1,
+            0.88,
+            0.63,
+            0.31,
+            0.17,
+            0.33,
+            0.6,
+            0.66,
+            0.71,
+            0.8
+          ],
+          "seasonWeight": 0.36
+        },
+        {
+          "id": "common-tree-snake",
+          "records": 657,
+          "share": 0.02488,
+          "season": [
+            0.88,
+            1,
+            0.99,
+            0.78,
+            0.47,
+            0.31,
+            0.38,
+            0.69,
+            0.91,
+            0.78,
+            0.67,
+            0.73
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "lace-monitor",
+          "records": 954,
+          "share": 0.03669,
+          "season": [
+            0.84,
+            0.69,
+            0.59,
+            0.47,
+            0.24,
+            0.11,
+            0.24,
+            0.63,
+            0.97,
+            1,
+            0.92,
+            0.9
+          ],
+          "seasonWeight": 0.94
+        },
+        {
+          "id": "heath-monitor",
+          "records": 0,
+          "share": 0.00009
+        },
+        {
+          "id": "water-dragon",
+          "records": 4583,
+          "share": 0.17541,
+          "season": [
+            0.95,
+            0.92,
+            0.91,
+            0.79,
+            0.59,
+            0.46,
+            0.5,
+            0.72,
+            0.97,
+            1,
+            0.96,
+            0.97
+          ],
+          "seasonWeight": 0.99
+        },
+        {
+          "id": "eastern-water-skink",
+          "records": 752,
+          "share": 0.03007,
+          "season": [
+            0.91,
+            0.99,
+            1,
+            0.75,
+            0.37,
+            0.16,
+            0.22,
+            0.5,
+            0.78,
+            0.88,
+            0.83,
+            0.84
+          ],
+          "seasonWeight": 0.93
+        },
+        {
+          "id": "green-tree-frog",
+          "records": 814,
+          "share": 0.03065,
+          "season": [
+            0.83,
+            0.74,
+            0.65,
+            0.44,
+            0.25,
+            0.17,
+            0.14,
+            0.2,
+            0.43,
+            0.8,
+            1,
+            0.96
+          ],
+          "seasonWeight": 0.93
+        },
+        {
+          "id": "wallum-rocket-frog",
+          "records": 0,
+          "share": 0.00003
+        },
+        {
+          "id": "dainty-tree-frog",
+          "records": 581,
+          "share": 0.02182,
+          "season": [
+            0.71,
+            0.57,
+            0.51,
+            0.34,
+            0.24,
+            0.2,
+            0.17,
+            0.2,
+            0.33,
+            0.67,
+            1,
+            0.97
+          ],
+          "seasonWeight": 0.91
+        },
+        {
+          "id": "verreauxs-tree-frog",
+          "records": 0,
+          "share": 0.00004
+        },
+        {
+          "id": "broad-palmed-rocket-frog",
+          "records": 105,
+          "share": 0.00397,
+          "season": [
+            0.83,
+            0.56,
+            0.55,
+            0.58,
+            0.46,
+            0.32,
+            0.26,
+            0.37,
+            0.71,
+            0.98,
+            1,
+            0.98
+          ],
+          "seasonWeight": 0.64
+        },
+        {
+          "id": "spotted-marsh-frog",
+          "records": 12,
+          "share": 0.00047,
+          "season": [
+            1,
+            0.95,
+            0.91,
+            0.75,
+            0.5,
+            0.33,
+            0.42,
+            0.6,
+            0.64,
+            0.62,
+            0.7,
+            0.91
+          ],
+          "seasonWeight": 0.17
+        },
+        {
+          "id": "ornate-burrowing-frog",
+          "records": 284,
+          "share": 0.01067,
+          "season": [
+            0.67,
+            0.55,
+            0.46,
+            0.36,
+            0.22,
+            0.14,
+            0.13,
+            0.18,
+            0.37,
+            0.78,
+            1,
+            0.84
+          ],
+          "seasonWeight": 0.83
+        },
+        {
+          "id": "red-eyed-tree-frog",
+          "records": 396,
+          "share": 0.01487,
+          "season": [
+            0.8,
+            0.52,
+            0.27,
+            0.15,
+            0.09,
+            0.06,
+            0.05,
+            0.12,
+            0.31,
+            0.68,
+            1,
+            1
+          ],
+          "seasonWeight": 0.87
+        },
+        {
+          "id": "coastal-banjo-frog",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "eastern-stony-creek-frog",
+          "records": 732,
+          "share": 0.02749,
+          "season": [
+            0.54,
+            0.47,
+            0.42,
+            0.34,
+            0.23,
+            0.1,
+            0.08,
+            0.19,
+            0.5,
+            0.93,
+            1,
+            0.74
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "cane-toad",
+          "records": 1151,
+          "share": 0.0432,
+          "season": [
+            0.9,
+            0.87,
+            0.83,
+            0.73,
+            0.61,
+            0.49,
+            0.43,
+            0.44,
+            0.55,
+            0.79,
+            1,
+            1
+          ],
+          "seasonWeight": 0.95
+        },
+        {
+          "id": "eastern-blue-tongue",
+          "records": 481,
+          "share": 0.01895,
+          "season": [
+            0.7,
+            0.59,
+            0.53,
+            0.43,
+            0.32,
+            0.33,
+            0.61,
+            1,
+            1,
+            0.73,
+            0.68,
+            0.77
+          ],
+          "seasonWeight": 0.89
+        },
+        {
+          "id": "cunninghams-skink",
+          "records": 0,
+          "share": 0.00021
+        },
+        {
+          "id": "yellow-faced-whipsnake",
+          "records": 289,
+          "share": 0.01097,
+          "season": [
+            0.68,
+            0.74,
+            0.74,
+            0.77,
+            0.6,
+            0.48,
+            0.58,
+            0.74,
+            0.97,
+            1,
+            0.74,
+            0.59
+          ],
+          "seasonWeight": 0.83
+        },
+        {
+          "id": "southern-death-adder",
+          "records": 85,
+          "share": 0.00325,
+          "season": [
+            0.6,
+            0.59,
+            0.53,
+            0.42,
+            0.26,
+            0.15,
+            0.09,
+            0.13,
+            0.57,
+            1,
+            0.8,
+            0.56
+          ],
+          "seasonWeight": 0.59
+        },
+        {
+          "id": "blackish-blind-snake",
+          "records": 52,
+          "share": 0.00202,
+          "season": [
+            1,
+            0.94,
+            0.56,
+            0.26,
+            0.22,
+            0.29,
+            0.39,
+            0.51,
+            0.66,
+            0.81,
+            0.89,
+            0.92
+          ],
+          "seasonWeight": 0.46
+        },
+        {
+          "id": "thick-tailed-gecko",
+          "records": 5,
+          "share": 0.00023,
+          "season": [
+            0.99,
+            0.96,
+            0.84,
+            0.62,
+            0.43,
+            0.32,
+            0.22,
+            0.17,
+            0.33,
+            0.65,
+            0.9,
+            1
+          ],
+          "seasonWeight": 0.08
+        },
+        {
+          "id": "eastern-stone-gecko",
+          "records": 107,
+          "share": 0.00405,
+          "season": [
+            0.73,
+            0.42,
+            0.4,
+            0.46,
+            0.31,
+            0.18,
+            0.16,
+            0.28,
+            0.67,
+            0.99,
+            1,
+            0.95
+          ],
+          "seasonWeight": 0.64
+        },
+        {
+          "id": "marbled-gecko",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "common-scaly-foot",
+          "records": 33,
+          "share": 0.00132,
+          "season": [
+            0.57,
+            0.43,
+            0.41,
+            0.39,
+            0.26,
+            0.21,
+            0.28,
+            0.36,
+            0.51,
+            0.8,
+            1,
+            0.86
+          ],
+          "seasonWeight": 0.35
+        },
+        {
+          "id": "jacky-dragon",
+          "records": 0,
+          "share": 0.00042
+        },
+        {
+          "id": "eastern-snake-necked-turtle",
+          "records": 20,
+          "share": 0.00104,
+          "season": [
+            0.63,
+            0.65,
+            0.62,
+            0.44,
+            0.22,
+            0.11,
+            0.14,
+            0.34,
+            0.7,
+            1,
+            0.91,
+            0.69
+          ],
+          "seasonWeight": 0.25
+        },
+        {
+          "id": "dark-flecked-garden-skink",
+          "records": 494,
+          "share": 0.01913,
+          "season": [
+            0.8,
+            0.83,
+            0.98,
+            1,
+            0.86,
+            0.71,
+            0.61,
+            0.58,
+            0.61,
+            0.54,
+            0.6,
+            0.79
+          ],
+          "seasonWeight": 0.89
+        },
+        {
+          "id": "pale-flecked-garden-skink",
+          "records": 29,
+          "share": 0.00135,
+          "season": [
+            0.7,
+            0.78,
+            1,
+            0.97,
+            0.7,
+            0.46,
+            0.33,
+            0.49,
+            0.8,
+            0.96,
+            0.95,
+            0.82
+          ],
+          "seasonWeight": 0.33
+        },
+        {
+          "id": "weasel-skink",
+          "records": 0,
+          "share": 0.00022
+        },
+        {
+          "id": "copper-tailed-skink",
+          "records": 5,
+          "share": 0.00042,
+          "season": [
+            0.84,
+            1,
+            0.98,
+            0.7,
+            0.36,
+            0.24,
+            0.32,
+            0.42,
+            0.59,
+            0.73,
+            0.75,
+            0.73
+          ],
+          "seasonWeight": 0.08
+        },
+        {
+          "id": "burtons-legless-lizard",
+          "records": 131,
+          "share": 0.00495,
+          "season": [
+            0.76,
+            0.86,
+            0.78,
+            0.67,
+            0.61,
+            0.47,
+            0.39,
+            0.48,
+            0.8,
+            1,
+            0.91,
+            0.76
+          ],
+          "seasonWeight": 0.69
+        },
+        {
+          "id": "eastern-bearded-dragon",
+          "records": 436,
+          "share": 0.01648,
+          "season": [
+            0.6,
+            0.72,
+            0.69,
+            0.45,
+            0.24,
+            0.23,
+            0.47,
+            0.83,
+            1,
+            0.91,
+            0.71,
+            0.57
+          ],
+          "seasonWeight": 0.88
+        },
+        {
+          "id": "three-toed-skink",
+          "records": 2,
+          "share": 0.00016
+        },
+        {
+          "id": "eastern-short-necked-turtle",
+          "records": 924,
+          "share": 0.03496,
+          "season": [
+            0.54,
+            0.52,
+            0.56,
+            0.58,
+            0.57,
+            0.52,
+            0.6,
+            0.88,
+            1,
+            0.84,
+            0.69,
+            0.62
+          ],
+          "seasonWeight": 0.94
+        },
+        {
+          "id": "red-naped-snake",
+          "records": 29,
+          "share": 0.0011,
+          "season": [
+            0.82,
+            1,
+            0.87,
+            0.55,
+            0.51,
+            0.61,
+            0.49,
+            0.35,
+            0.52,
+            0.74,
+            0.75,
+            0.72
+          ],
+          "seasonWeight": 0.33
+        },
+        {
+          "id": "dwarf-crowned-snake",
+          "records": 64,
+          "share": 0.0024,
+          "season": [
+            0.96,
+            0.98,
+            0.86,
+            0.73,
+            0.64,
+            0.52,
+            0.41,
+            0.41,
+            0.68,
+            0.98,
+            1,
+            0.92
+          ],
+          "seasonWeight": 0.52
+        },
+        {
+          "id": "snake-eyed-skink",
+          "records": 580,
+          "share": 0.02248,
+          "season": [
+            0.84,
+            0.88,
+            0.95,
+            0.94,
+            0.83,
+            0.84,
+            0.9,
+            0.96,
+            1,
+            0.88,
+            0.81,
+            0.83
+          ],
+          "seasonWeight": 0.91
+        },
+        {
+          "id": "bar-sided-skink",
+          "records": 84,
+          "share": 0.00339,
+          "season": [
+            1,
+            0.86,
+            0.61,
+            0.36,
+            0.17,
+            0.1,
+            0.15,
+            0.24,
+            0.33,
+            0.48,
+            0.77,
+            0.98
+          ],
+          "seasonWeight": 0.58
+        },
+        {
+          "id": "gully-shadeskink",
+          "records": 13,
+          "share": 0.00066,
+          "season": [
+            1,
+            0.97,
+            0.84,
+            0.65,
+            0.43,
+            0.26,
+            0.14,
+            0.16,
+            0.27,
+            0.42,
+            0.61,
+            0.84
+          ],
+          "seasonWeight": 0.18
+        },
+        {
+          "id": "whites-skink",
+          "records": 0,
+          "share": 0.00009
+        },
+        {
+          "id": "red-throated-skink",
+          "records": 0,
+          "share": 0.00003
+        },
+        {
+          "id": "mountain-dragon",
+          "records": 0,
+          "share": 0.00005
+        },
+        {
+          "id": "sheoak-skink",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "robust-ctenotus",
+          "records": 147,
+          "share": 0.00553,
+          "season": [
+            0.96,
+            0.99,
+            0.85,
+            0.63,
+            0.56,
+            0.59,
+            0.52,
+            0.51,
+            0.79,
+            1,
+            0.92,
+            0.88
+          ],
+          "seasonWeight": 0.71
+        },
+        {
+          "id": "robust-velvet-gecko",
+          "records": 212,
+          "share": 0.00796,
+          "season": [
+            0.92,
+            0.84,
+            0.77,
+            0.59,
+            0.35,
+            0.2,
+            0.16,
+            0.24,
+            0.46,
+            0.77,
+            0.97,
+            1
+          ],
+          "seasonWeight": 0.78
+        },
+        {
+          "id": "asian-house-gecko",
+          "records": 697,
+          "share": 0.02619,
+          "season": [
+            1,
+            0.94,
+            0.88,
+            0.8,
+            0.76,
+            0.8,
+            0.76,
+            0.55,
+            0.44,
+            0.52,
+            0.69,
+            0.9
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "indo-pacific-house-gecko",
+          "records": 0,
+          "share": 0.00017
+        },
+        {
+          "id": "jervis-bay-tree-frog",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "tusked-frog",
+          "records": 371,
+          "share": 0.01393,
+          "season": [
+            0.35,
+            0.44,
+            0.47,
+            0.4,
+            0.36,
+            0.43,
+            0.62,
+            0.86,
+            1,
+            0.91,
+            0.63,
+            0.37
+          ],
+          "seasonWeight": 0.86
+        },
+        {
+          "id": "dusky-toadlet",
+          "records": 3,
+          "share": 0.00011
+        },
+        {
+          "id": "tylers-toadlet",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "blue-mountains-tree-frog",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "giant-barred-frog",
+          "records": 1,
+          "share": 0.00004
+        },
+        {
+          "id": "green-thighed-frog",
+          "records": 12,
+          "share": 0.00045,
+          "season": [
+            1,
+            0.91,
+            0.76,
+            0.63,
+            0.48,
+            0.33,
+            0.34,
+            0.52,
+            0.62,
+            0.63,
+            0.7,
+            0.89
+          ],
+          "seasonWeight": 0.17
+        },
+        {
+          "id": "stephens-banded-snake",
+          "records": 93,
+          "share": 0.00349,
+          "season": [
+            0.97,
+            0.9,
+            0.74,
+            0.45,
+            0.25,
+            0.16,
+            0.17,
+            0.26,
+            0.59,
+            0.95,
+            1,
+            1
+          ],
+          "seasonWeight": 0.61
+        },
+        {
+          "id": "sand-monitor",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "yellow-bellied-water-skink",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "angle-headed-dragon",
+          "records": 16,
+          "share": 0.0006,
+          "season": [
+            1,
+            0.97,
+            0.93,
+            0.67,
+            0.42,
+            0.29,
+            0.25,
+            0.38,
+            0.66,
+            0.84,
+            0.91,
+            1
+          ],
+          "seasonWeight": 0.21
+        },
+        {
+          "id": "land-mullet",
+          "records": 79,
+          "share": 0.00298,
+          "season": [
+            1,
+            0.76,
+            0.5,
+            0.32,
+            0.16,
+            0.1,
+            0.1,
+            0.15,
+            0.36,
+            0.56,
+            0.64,
+            0.86
+          ],
+          "seasonWeight": 0.57
+        },
+        {
+          "id": "pink-tongued-skink",
+          "records": 237,
+          "share": 0.0089,
+          "season": [
+            0.91,
+            0.71,
+            0.53,
+            0.31,
+            0.2,
+            0.21,
+            0.21,
+            0.36,
+            0.59,
+            0.71,
+            0.85,
+            1
+          ],
+          "seasonWeight": 0.8
+        },
+        {
+          "id": "mustard-bellied-snake",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "rough-scaled-snake",
+          "records": 115,
+          "share": 0.00432,
+          "season": [
+            0.99,
+            0.9,
+            0.61,
+            0.33,
+            0.21,
+            0.14,
+            0.14,
+            0.28,
+            0.57,
+            0.85,
+            0.99,
+            1
+          ],
+          "seasonWeight": 0.66
+        },
+        {
+          "id": "lively-rainbow-skink",
+          "records": 63,
+          "share": 0.00236,
+          "season": [
+            0.72,
+            0.82,
+            0.86,
+            0.74,
+            0.5,
+            0.38,
+            0.55,
+            0.86,
+            1,
+            0.84,
+            0.67,
+            0.66
+          ],
+          "seasonWeight": 0.51
+        },
+        {
+          "id": "tree-base-litter-skink",
+          "records": 17,
+          "share": 0.00064,
+          "season": [
+            1,
+            0.96,
+            0.74,
+            0.53,
+            0.35,
+            0.22,
+            0.3,
+            0.57,
+            0.79,
+            0.89,
+            0.92,
+            0.92
+          ],
+          "seasonWeight": 0.22
+        },
+        {
+          "id": "dubious-dtella",
+          "records": 69,
+          "share": 0.00259,
+          "season": [
+            0.79,
+            0.77,
+            0.81,
+            0.64,
+            0.38,
+            0.35,
+            0.45,
+            0.6,
+            0.86,
+            1,
+            0.9,
+            0.84
+          ],
+          "seasonWeight": 0.53
+        },
+        {
+          "id": "striped-rocket-frog",
+          "records": 16,
+          "share": 0.0006,
+          "season": [
+            1,
+            0.98,
+            0.87,
+            0.74,
+            0.58,
+            0.39,
+            0.39,
+            0.59,
+            0.8,
+            0.97,
+            0.99,
+            0.98
+          ],
+          "seasonWeight": 0.21
+        },
+        {
+          "id": "green-sea-turtle",
+          "records": 2,
+          "share": 0.0002
+        },
+        {
+          "id": "hawksbill-sea-turtle",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "yellow-bellied-sea-snake",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "elegant-sea-snake",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "pond-slider",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "saw-shelled-turtle",
+          "records": 524,
+          "share": 0.01969,
+          "season": [
+            0.74,
+            0.9,
+            1,
+            0.85,
+            0.65,
+            0.61,
+            0.63,
+            0.64,
+            0.74,
+            0.84,
+            0.8,
+            0.72
+          ],
+          "seasonWeight": 0.9
+        },
+        {
+          "id": "mary-river-turtle",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "broad-shelled-turtle",
+          "records": 51,
+          "share": 0.00191,
+          "season": [
+            0.99,
+            0.92,
+            0.94,
+            1,
+            0.94,
+            0.69,
+            0.52,
+            0.65,
+            0.78,
+            0.82,
+            0.89,
+            0.99
+          ],
+          "seasonWeight": 0.46
+        },
+        {
+          "id": "shingleback",
+          "records": 1,
+          "share": 0.00004
+        },
+        {
+          "id": "spotted-python",
+          "records": 19,
+          "share": 0.00071,
+          "season": [
+            0.88,
+            1,
+            0.88,
+            0.6,
+            0.41,
+            0.28,
+            0.23,
+            0.35,
+            0.64,
+            0.88,
+            0.87,
+            0.78
+          ],
+          "seasonWeight": 0.24
+        },
+        {
+          "id": "beeping-froglet",
+          "records": 19,
+          "share": 0.00071,
+          "season": [
+            0.97,
+            1,
+            0.85,
+            0.71,
+            0.64,
+            0.5,
+            0.57,
+            0.8,
+            0.84,
+            0.82,
+            0.87,
+            0.92
+          ],
+          "seasonWeight": 0.24
+        },
+        {
+          "id": "wrinkled-toadlet",
+          "records": 1,
+          "share": 0.00004
+        },
+        {
+          "id": "proximus-blind-snake",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "brown-snouted-blind-snake",
+          "records": 6,
+          "share": 0.00023,
+          "season": [
+            0.94,
+            1,
+            0.9,
+            0.65,
+            0.47,
+            0.35,
+            0.27,
+            0.3,
+            0.49,
+            0.64,
+            0.73,
+            0.84
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "boulengers-skink",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "nobbi-dragon",
+          "records": 45,
+          "share": 0.00169,
+          "season": [
+            0.99,
+            1,
+            0.83,
+            0.65,
+            0.44,
+            0.28,
+            0.39,
+            0.63,
+            0.78,
+            0.9,
+            0.9,
+            0.87
+          ],
+          "seasonWeight": 0.43
+        },
+        {
+          "id": "leaden-delma",
+          "records": 14,
+          "share": 0.00053,
+          "season": [
+            0.97,
+            0.87,
+            0.76,
+            0.56,
+            0.34,
+            0.24,
+            0.27,
+            0.45,
+            0.66,
+            0.79,
+            0.91,
+            1
+          ],
+          "seasonWeight": 0.19
+        },
+        {
+          "id": "ruddy-tree-frog",
+          "records": 132,
+          "share": 0.00495,
+          "season": [
+            1,
+            0.92,
+            0.69,
+            0.44,
+            0.25,
+            0.17,
+            0.21,
+            0.31,
+            0.47,
+            0.73,
+            0.82,
+            0.88
+          ],
+          "seasonWeight": 0.69
+        },
+        {
+          "id": "friendly-sunskink",
+          "records": 6,
+          "share": 0.00023,
+          "season": [
+            0.99,
+            1,
+            0.86,
+            0.63,
+            0.43,
+            0.31,
+            0.29,
+            0.44,
+            0.73,
+            0.92,
+            0.94,
+            0.92
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "eastern-shovel-nosed-snake",
+          "records": 3,
+          "share": 0.00011
+        },
+        {
+          "id": "blue-speckled-forest-skink",
+          "records": 112,
+          "share": 0.0042,
+          "season": [
+            1,
+            0.75,
+            0.51,
+            0.35,
+            0.17,
+            0.08,
+            0.09,
+            0.17,
+            0.42,
+            0.73,
+            0.87,
+            0.98
+          ],
+          "seasonWeight": 0.65
+        },
+        {
+          "id": "roses-shadeskink",
+          "records": 19,
+          "share": 0.00071,
+          "season": [
+            0.93,
+            1,
+            0.97,
+            0.71,
+            0.42,
+            0.27,
+            0.25,
+            0.44,
+            0.73,
+            0.83,
+            0.86,
+            0.89
+          ],
+          "seasonWeight": 0.24
+        },
+        {
+          "id": "pouched-frog",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "cascade-tree-frog",
+          "records": 91,
+          "share": 0.00342,
+          "season": [
+            0.61,
+            0.58,
+            0.48,
+            0.27,
+            0.21,
+            0.22,
+            0.56,
+            0.91,
+            1,
+            0.98,
+            0.9,
+            0.63
+          ],
+          "seasonWeight": 0.6
+        },
+        {
+          "id": "robust-bleating-tree-frog",
+          "records": 143,
+          "share": 0.00537,
+          "season": [
+            0.91,
+            0.85,
+            0.74,
+            0.57,
+            0.38,
+            0.21,
+            0.17,
+            0.26,
+            0.61,
+            0.88,
+            1,
+            0.92
+          ],
+          "seasonWeight": 0.7
+        },
+        {
+          "id": "slender-bleating-tree-frog",
+          "records": 141,
+          "share": 0.00529,
+          "season": [
+            0.91,
+            0.85,
+            0.74,
+            0.58,
+            0.39,
+            0.22,
+            0.17,
+            0.38,
+            0.62,
+            0.97,
+            1,
+            0.92
+          ],
+          "seasonWeight": 0.7
+        },
+        {
+          "id": "scarlet-sided-banjo-frog",
+          "records": 90,
+          "share": 0.00338,
+          "season": [
+            0.82,
+            0.7,
+            0.58,
+            0.45,
+            0.25,
+            0.13,
+            0.08,
+            0.18,
+            0.48,
+            0.75,
+            1,
+            0.94
+          ],
+          "seasonWeight": 0.6
+        },
+        {
+          "id": "copper-backed-toadlet",
+          "records": 19,
+          "share": 0.00071,
+          "season": [
+            0.75,
+            1,
+            0.92,
+            0.61,
+            0.27,
+            0.25,
+            0.23,
+            0.28,
+            0.66,
+            0.65,
+            0.59,
+            0.63
+          ],
+          "seasonWeight": 0.24
+        },
+        {
+          "id": "great-brown-broodfrog",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "coastal-carpet-python",
+          "records": 1708,
+          "share": 0.0641,
+          "season": [
+            0.75,
+            0.76,
+            0.71,
+            0.65,
+            0.59,
+            0.49,
+            0.52,
+            0.76,
+            1,
+            0.99,
+            0.84,
+            0.75
+          ],
+          "seasonWeight": 0.97
+        },
+        {
+          "id": "white-crowned-snake",
+          "records": 85,
+          "share": 0.00319,
+          "season": [
+            0.7,
+            0.93,
+            1,
+            0.89,
+            0.78,
+            0.63,
+            0.41,
+            0.29,
+            0.48,
+            0.74,
+            0.73,
+            0.62
+          ],
+          "seasonWeight": 0.59
+        },
+        {
+          "id": "keelback",
+          "records": 434,
+          "share": 0.01629,
+          "season": [
+            0.58,
+            0.57,
+            0.62,
+            0.76,
+            0.89,
+            0.79,
+            0.56,
+            0.54,
+            0.76,
+            1,
+            0.98,
+            0.73
+          ],
+          "seasonWeight": 0.88
+        },
+        {
+          "id": "border-ranges-leaf-tailed-gecko",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "major-skink",
+          "records": 62,
+          "share": 0.00233,
+          "season": [
+            1,
+            0.83,
+            0.56,
+            0.32,
+            0.18,
+            0.11,
+            0.13,
+            0.26,
+            0.51,
+            0.71,
+            0.85,
+            0.99
+          ],
+          "seasonWeight": 0.51
+        },
+        {
+          "id": "martins-skink",
+          "records": 187,
+          "share": 0.00702,
+          "season": [
+            0.91,
+            1,
+            0.98,
+            0.73,
+            0.39,
+            0.17,
+            0.16,
+            0.35,
+            0.62,
+            0.81,
+            0.82,
+            0.82
+          ],
+          "seasonWeight": 0.76
+        },
+        {
+          "id": "truncate-snake-skink",
+          "records": 4,
+          "share": 0.00015
+        },
+        {
+          "id": "scute-snouted-calyptotis",
+          "records": 87,
+          "share": 0.00327,
+          "season": [
+            0.76,
+            0.79,
+            0.79,
+            0.72,
+            0.65,
+            0.54,
+            0.49,
+            0.66,
+            0.93,
+            1,
+            0.85,
+            0.75
+          ],
+          "seasonWeight": 0.59
+        },
+        {
+          "id": "challenger-skink",
+          "records": 1,
+          "share": 0.00004
+        },
+        {
+          "id": "three-clawed-worm-skink",
+          "records": 120,
+          "share": 0.0045,
+          "season": [
+            0.92,
+            1,
+            0.94,
+            0.7,
+            0.54,
+            0.55,
+            0.49,
+            0.39,
+            0.45,
+            0.67,
+            0.79,
+            0.83
+          ],
+          "seasonWeight": 0.67
+        },
+        {
+          "id": "tommy-roundhead",
+          "records": 9,
+          "share": 0.00034,
+          "season": [
+            1,
+            0.99,
+            0.87,
+            0.62,
+            0.4,
+            0.33,
+            0.35,
+            0.57,
+            0.87,
+            0.98,
+            0.94,
+            0.94
+          ],
+          "seasonWeight": 0.13
+        },
+        {
+          "id": "robust-rainbow-skink",
+          "records": 19,
+          "share": 0.00071,
+          "season": [
+            0.95,
+            1,
+            0.87,
+            0.58,
+            0.45,
+            0.43,
+            0.35,
+            0.45,
+            0.67,
+            0.74,
+            0.78,
+            0.86
+          ],
+          "seasonWeight": 0.24
+        },
+        {
+          "id": "granite-leaf-tailed-gecko",
+          "records": 1,
+          "share": 0.00004
+        },
+        {
+          "id": "southern-spotted-velvet-gecko",
+          "records": 123,
+          "share": 0.00462,
+          "season": [
+            0.92,
+            0.71,
+            0.57,
+            0.43,
+            0.26,
+            0.14,
+            0.11,
+            0.18,
+            0.45,
+            0.69,
+            0.86,
+            1
+          ],
+          "seasonWeight": 0.67
+        },
+        {
+          "id": "robust-blind-snake",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "brown-backed-yellow-lined-ctenotus",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "clouded-velvet-gecko",
+          "records": 24,
+          "share": 0.00097,
+          "season": [
+            0.93,
+            0.69,
+            0.57,
+            0.58,
+            0.59,
+            0.56,
+            0.47,
+            0.46,
+            0.63,
+            0.77,
+            0.89,
+            1
+          ],
+          "seasonWeight": 0.29
+        },
+        {
+          "id": "elf-skink",
+          "records": 12,
+          "share": 0.00045,
+          "season": [
+            1,
+            0.98,
+            0.78,
+            0.53,
+            0.36,
+            0.36,
+            0.38,
+            0.51,
+            0.74,
+            0.81,
+            0.78,
+            0.85
+          ],
+          "seasonWeight": 0.17
+        },
+        {
+          "id": "yolk-bellied-snake-skink",
+          "records": 28,
+          "share": 0.00105,
+          "season": [
+            0.95,
+            1,
+            0.94,
+            0.72,
+            0.54,
+            0.55,
+            0.49,
+            0.52,
+            0.7,
+            0.86,
+            0.94,
+            0.9
+          ],
+          "seasonWeight": 0.32
+        },
+        {
+          "id": "cone-eared-calyptotis",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "diamond-shielded-sunskink",
+          "records": 2,
+          "share": 0.00008
+        },
+        {
+          "id": "plain-backed-sunskink",
+          "records": 11,
+          "share": 0.00041,
+          "season": [
+            0.97,
+            1,
+            0.93,
+            0.74,
+            0.5,
+            0.34,
+            0.32,
+            0.46,
+            0.68,
+            0.81,
+            0.86,
+            0.91
+          ],
+          "seasonWeight": 0.15
+        },
+        {
+          "id": "arcane-ctenotus",
+          "records": 13,
+          "share": 0.0005,
+          "season": [
+            1,
+            0.97,
+            0.8,
+            0.58,
+            0.44,
+            0.46,
+            0.54,
+            0.57,
+            0.73,
+            0.88,
+            0.89,
+            0.93
+          ],
+          "seasonWeight": 0.18
+        },
+        {
+          "id": "collared-delma",
+          "records": 6,
+          "share": 0.00023,
+          "season": [
+            0.99,
+            1,
+            0.87,
+            0.63,
+            0.38,
+            0.28,
+            0.35,
+            0.51,
+            0.75,
+            0.88,
+            0.89,
+            0.92
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "lesser-black-whipsnake",
+          "records": 0,
+          "share": 0.00012
+        },
+        {
+          "id": "carpentaria-snake",
+          "records": 5,
+          "share": 0.0002,
+          "season": [
+            0.83,
+            1,
+            0.92,
+            0.69,
+            0.52,
+            0.42,
+            0.37,
+            0.37,
+            0.44,
+            0.48,
+            0.51,
+            0.63
+          ],
+          "seasonWeight": 0.08
+        },
+        {
+          "id": "cooloola-tree-frog",
+          "records": 0,
+          "share": 0.00082
+        },
+        {
+          "id": "northern-laughing-tree-frog",
+          "records": 0,
+          "share": 0.00084
+        },
+        {
+          "id": "white-throated-snapping-turtle",
+          "records": 1,
+          "share": 0.00004
+        }
+      ],
+      "updated": "2026-12-27"
+    },
+    {
+      "id": "sunshine-coast-hinterland",
+      "label": "Sunshine Coast hinterland",
+      "centre": {
+        "lat": -26.75,
+        "lng": 152.85
+      },
+      "radiusKm": 35,
+      "sources": [
+        {
+          "url": "https://api.inaturalist.org/v1/docs/",
+          "title": "iNaturalist API: verifiable herp records within the region's circle",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather API (climate normals 2016 to 2025)",
+          "checked": "2026-12-28"
+        }
+      ],
+      "climatePoint": {
+        "lat": -26.75,
+        "lng": 152.82
+      },
+      "climate": {
+        "evening": [
+          20.2,
+          20.1,
+          19.4,
+          16.9,
+          14.5,
+          12.3,
+          11.9,
+          12.8,
+          14.6,
+          16.4,
+          18,
+          19.5
+        ],
+        "dailyMin": [
+          18.2,
+          18.2,
+          17.6,
+          14.7,
+          12,
+          9.5,
+          9,
+          9.6,
+          11.8,
+          14,
+          15.6,
+          17.3
+        ],
+        "elevationM": 472,
+        "point": {
+          "lat": -26.75,
+          "lng": 152.82
+        },
+        "years": "2016 to 2025"
+      },
+      "herpRecords": 15214,
+      "species": [
+        {
+          "id": "common-eastern-froglet",
+          "records": 21,
+          "share": 0.0022,
+          "season": [
+            0.79,
+            0.92,
+            0.96,
+            0.9,
+            0.91,
+            0.89,
+            0.9,
+            1,
+            0.92,
+            0.76,
+            0.73,
+            0.75
+          ],
+          "seasonWeight": 0.26
+        },
+        {
+          "id": "red-crowned-toadlet",
+          "records": 0,
+          "share": 0.00018
+        },
+        {
+          "id": "perons-tree-frog",
+          "records": 162,
+          "share": 0.01173,
+          "season": [
+            0.87,
+            0.72,
+            0.59,
+            0.56,
+            0.56,
+            0.55,
+            0.56,
+            0.57,
+            0.77,
+            1,
+            0.96,
+            0.91
+          ],
+          "seasonWeight": 0.73
+        },
+        {
+          "id": "tylers-tree-frog",
+          "records": 139,
+          "share": 0.00886,
+          "season": [
+            0.95,
+            0.57,
+            0.35,
+            0.32,
+            0.25,
+            0.18,
+            0.24,
+            0.44,
+            0.59,
+            0.64,
+            0.77,
+            1
+          ],
+          "seasonWeight": 0.7
+        },
+        {
+          "id": "striped-marsh-frog",
+          "records": 476,
+          "share": 0.03113,
+          "season": [
+            0.94,
+            0.79,
+            0.68,
+            0.56,
+            0.49,
+            0.4,
+            0.4,
+            0.47,
+            0.56,
+            0.73,
+            0.9,
+            1
+          ],
+          "seasonWeight": 0.89
+        },
+        {
+          "id": "eastern-banjo-frog",
+          "records": 1,
+          "share": 0.00008
+        },
+        {
+          "id": "leaf-green-tree-frog",
+          "records": 0,
+          "share": 0.00038
+        },
+        {
+          "id": "eastern-dwarf-tree-frog",
+          "records": 663,
+          "share": 0.04358,
+          "season": [
+            0.97,
+            0.81,
+            0.73,
+            0.76,
+            0.74,
+            0.57,
+            0.49,
+            0.63,
+            0.81,
+            0.93,
+            0.96,
+            1
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "screaming-tree-frog",
+          "records": 0,
+          "share": 0.00016
+        },
+        {
+          "id": "lesueurs-stony-creek-frog",
+          "records": 0,
+          "share": 0.00004
+        },
+        {
+          "id": "smooth-toadlet",
+          "records": 0,
+          "share": 0.00003
+        },
+        {
+          "id": "great-barred-frog",
+          "records": 835,
+          "share": 0.05314,
+          "season": [
+            1,
+            0.99,
+            0.91,
+            0.65,
+            0.4,
+            0.21,
+            0.12,
+            0.17,
+            0.33,
+            0.53,
+            0.75,
+            0.97
+          ],
+          "seasonWeight": 0.93
+        },
+        {
+          "id": "giant-burrowing-frog",
+          "records": 0,
+          "share": 0.00013
+        },
+        {
+          "id": "green-and-golden-bell-frog",
+          "records": 0,
+          "share": 0.00007
+        },
+        {
+          "id": "bandy-bandy",
+          "records": 115,
+          "share": 0.00739,
+          "season": [
+            0.88,
+            0.97,
+            0.74,
+            0.41,
+            0.27,
+            0.19,
+            0.15,
+            0.21,
+            0.5,
+            0.88,
+            1,
+            0.89
+          ],
+          "seasonWeight": 0.66
+        },
+        {
+          "id": "golden-crowned-snake",
+          "records": 46,
+          "share": 0.00318,
+          "season": [
+            0.8,
+            1,
+            0.86,
+            0.6,
+            0.45,
+            0.35,
+            0.29,
+            0.25,
+            0.25,
+            0.36,
+            0.53,
+            0.62
+          ],
+          "seasonWeight": 0.43
+        },
+        {
+          "id": "diamond-python",
+          "records": 0,
+          "share": 0.00073
+        },
+        {
+          "id": "small-eyed-snake",
+          "records": 126,
+          "share": 0.00804,
+          "season": [
+            0.68,
+            0.87,
+            0.8,
+            0.79,
+            1,
+            0.94,
+            0.63,
+            0.43,
+            0.42,
+            0.49,
+            0.54,
+            0.55
+          ],
+          "seasonWeight": 0.68
+        },
+        {
+          "id": "brown-tree-snake",
+          "records": 178,
+          "share": 0.01138,
+          "season": [
+            0.88,
+            1,
+            0.89,
+            0.74,
+            0.58,
+            0.33,
+            0.18,
+            0.39,
+            0.78,
+            0.95,
+            0.83,
+            0.74
+          ],
+          "seasonWeight": 0.75
+        },
+        {
+          "id": "broad-headed-snake",
+          "records": 0,
+          "share": 0.00003
+        },
+        {
+          "id": "broad-tailed-gecko",
+          "records": 0,
+          "share": 0.00088
+        },
+        {
+          "id": "lesueurs-velvet-gecko",
+          "records": 0,
+          "share": 0.00011
+        },
+        {
+          "id": "red-bellied-black-snake",
+          "records": 271,
+          "share": 0.01839,
+          "season": [
+            0.45,
+            0.5,
+            0.47,
+            0.36,
+            0.37,
+            0.45,
+            0.46,
+            0.66,
+            1,
+            0.98,
+            0.7,
+            0.49
+          ],
+          "seasonWeight": 0.82
+        },
+        {
+          "id": "eastern-brown-snake",
+          "records": 77,
+          "share": 0.00511,
+          "season": [
+            0.59,
+            0.76,
+            0.71,
+            0.55,
+            0.48,
+            0.42,
+            0.4,
+            0.57,
+            0.93,
+            1,
+            0.73,
+            0.54
+          ],
+          "seasonWeight": 0.56
+        },
+        {
+          "id": "tiger-snake",
+          "records": 11,
+          "share": 0.00073,
+          "season": [
+            0.96,
+            1,
+            0.76,
+            0.47,
+            0.27,
+            0.14,
+            0.16,
+            0.34,
+            0.53,
+            0.63,
+            0.7,
+            0.81
+          ],
+          "seasonWeight": 0.15
+        },
+        {
+          "id": "marsh-snake",
+          "records": 31,
+          "share": 0.00207,
+          "season": [
+            0.83,
+            1,
+            0.94,
+            0.82,
+            0.71,
+            0.38,
+            0.28,
+            0.5,
+            0.69,
+            0.79,
+            0.83,
+            0.78
+          ],
+          "seasonWeight": 0.34
+        },
+        {
+          "id": "common-tree-snake",
+          "records": 419,
+          "share": 0.02704,
+          "season": [
+            1,
+            0.91,
+            0.84,
+            0.69,
+            0.51,
+            0.39,
+            0.36,
+            0.45,
+            0.57,
+            0.58,
+            0.7,
+            0.96
+          ],
+          "seasonWeight": 0.87
+        },
+        {
+          "id": "lace-monitor",
+          "records": 882,
+          "share": 0.05764,
+          "season": [
+            0.68,
+            0.51,
+            0.45,
+            0.37,
+            0.19,
+            0.13,
+            0.29,
+            0.71,
+            1,
+            0.81,
+            0.63,
+            0.71
+          ],
+          "seasonWeight": 0.94
+        },
+        {
+          "id": "heath-monitor",
+          "records": 0,
+          "share": 0.00016
+        },
+        {
+          "id": "water-dragon",
+          "records": 1363,
+          "share": 0.09254,
+          "season": [
+            1,
+            0.94,
+            0.81,
+            0.65,
+            0.46,
+            0.34,
+            0.38,
+            0.56,
+            0.78,
+            0.92,
+            0.97,
+            0.99
+          ],
+          "seasonWeight": 0.96
+        },
+        {
+          "id": "eastern-water-skink",
+          "records": 164,
+          "share": 0.01357,
+          "season": [
+            0.9,
+            0.93,
+            0.75,
+            0.46,
+            0.24,
+            0.23,
+            0.34,
+            0.55,
+            0.86,
+            1,
+            0.88,
+            0.8
+          ],
+          "seasonWeight": 0.73
+        },
+        {
+          "id": "green-tree-frog",
+          "records": 561,
+          "share": 0.03587,
+          "season": [
+            0.88,
+            0.71,
+            0.59,
+            0.48,
+            0.34,
+            0.2,
+            0.11,
+            0.16,
+            0.37,
+            0.67,
+            0.91,
+            1
+          ],
+          "seasonWeight": 0.9
+        },
+        {
+          "id": "wallum-rocket-frog",
+          "records": 116,
+          "share": 0.00744,
+          "season": [
+            0.75,
+            0.61,
+            0.46,
+            0.27,
+            0.19,
+            0.1,
+            0.12,
+            0.2,
+            0.26,
+            0.44,
+            0.85,
+            1
+          ],
+          "seasonWeight": 0.66
+        },
+        {
+          "id": "dainty-tree-frog",
+          "records": 679,
+          "share": 0.04323,
+          "season": [
+            0.91,
+            0.8,
+            0.58,
+            0.35,
+            0.28,
+            0.24,
+            0.22,
+            0.21,
+            0.5,
+            0.93,
+            1,
+            0.96
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "verreauxs-tree-frog",
+          "records": 5,
+          "share": 0.00038,
+          "season": [
+            0.74,
+            0.88,
+            1,
+            0.88,
+            0.66,
+            0.56,
+            0.63,
+            0.7,
+            0.63,
+            0.52,
+            0.52,
+            0.63
+          ],
+          "seasonWeight": 0.08
+        },
+        {
+          "id": "broad-palmed-rocket-frog",
+          "records": 59,
+          "share": 0.0038,
+          "season": [
+            1,
+            0.92,
+            0.79,
+            0.68,
+            0.5,
+            0.32,
+            0.25,
+            0.3,
+            0.54,
+            0.75,
+            0.88,
+            1
+          ],
+          "seasonWeight": 0.5
+        },
+        {
+          "id": "spotted-marsh-frog",
+          "records": 6,
+          "share": 0.00041,
+          "season": [
+            1,
+            0.96,
+            0.84,
+            0.7,
+            0.47,
+            0.32,
+            0.42,
+            0.6,
+            0.71,
+            0.7,
+            0.69,
+            0.83
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "ornate-burrowing-frog",
+          "records": 48,
+          "share": 0.00308,
+          "season": [
+            0.93,
+            0.88,
+            0.74,
+            0.52,
+            0.28,
+            0.15,
+            0.17,
+            0.33,
+            0.54,
+            0.79,
+            1,
+            0.99
+          ],
+          "seasonWeight": 0.44
+        },
+        {
+          "id": "red-eyed-tree-frog",
+          "records": 160,
+          "share": 0.0102,
+          "season": [
+            1,
+            0.94,
+            0.52,
+            0.24,
+            0.19,
+            0.12,
+            0.1,
+            0.19,
+            0.42,
+            0.75,
+            0.94,
+            0.92
+          ],
+          "seasonWeight": 0.73
+        },
+        {
+          "id": "coastal-banjo-frog",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "eastern-stony-creek-frog",
+          "records": 499,
+          "share": 0.03178,
+          "season": [
+            0.79,
+            0.6,
+            0.49,
+            0.33,
+            0.24,
+            0.18,
+            0.13,
+            0.22,
+            0.42,
+            0.51,
+            0.76,
+            1
+          ],
+          "seasonWeight": 0.89
+        },
+        {
+          "id": "cane-toad",
+          "records": 691,
+          "share": 0.04398,
+          "season": [
+            0.91,
+            0.83,
+            0.73,
+            0.6,
+            0.48,
+            0.44,
+            0.42,
+            0.37,
+            0.51,
+            0.81,
+            1,
+            1
+          ],
+          "seasonWeight": 0.92
+        },
+        {
+          "id": "eastern-blue-tongue",
+          "records": 234,
+          "share": 0.01641,
+          "season": [
+            0.62,
+            0.49,
+            0.4,
+            0.3,
+            0.27,
+            0.46,
+            0.82,
+            1,
+            0.9,
+            0.74,
+            0.74,
+            0.76
+          ],
+          "seasonWeight": 0.8
+        },
+        {
+          "id": "cunninghams-skink",
+          "records": 1,
+          "share": 0.00041
+        },
+        {
+          "id": "yellow-faced-whipsnake",
+          "records": 145,
+          "share": 0.00943,
+          "season": [
+            0.62,
+            0.81,
+            0.94,
+            0.78,
+            0.51,
+            0.51,
+            0.71,
+            0.85,
+            1,
+            1,
+            0.77,
+            0.6
+          ],
+          "seasonWeight": 0.71
+        },
+        {
+          "id": "southern-death-adder",
+          "records": 2,
+          "share": 0.00022
+        },
+        {
+          "id": "blackish-blind-snake",
+          "records": 21,
+          "share": 0.00144,
+          "season": [
+            0.95,
+            0.71,
+            0.47,
+            0.3,
+            0.22,
+            0.24,
+            0.27,
+            0.38,
+            0.5,
+            0.68,
+            0.88,
+            1
+          ],
+          "seasonWeight": 0.26
+        },
+        {
+          "id": "thick-tailed-gecko",
+          "records": 0,
+          "share": 0.00007
+        },
+        {
+          "id": "eastern-stone-gecko",
+          "records": 0,
+          "share": 0.00006
+        },
+        {
+          "id": "marbled-gecko",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "common-scaly-foot",
+          "records": 24,
+          "share": 0.00167,
+          "season": [
+            0.7,
+            0.54,
+            0.51,
+            0.47,
+            0.33,
+            0.24,
+            0.25,
+            0.34,
+            0.51,
+            0.75,
+            1,
+            0.97
+          ],
+          "seasonWeight": 0.29
+        },
+        {
+          "id": "jacky-dragon",
+          "records": 0,
+          "share": 0.00071
+        },
+        {
+          "id": "eastern-snake-necked-turtle",
+          "records": 4,
+          "share": 0.00074
+        },
+        {
+          "id": "dark-flecked-garden-skink",
+          "records": 209,
+          "share": 0.0143,
+          "season": [
+            0.63,
+            0.7,
+            0.93,
+            1,
+            0.82,
+            0.62,
+            0.6,
+            0.59,
+            0.54,
+            0.57,
+            0.67,
+            0.7
+          ],
+          "seasonWeight": 0.78
+        },
+        {
+          "id": "pale-flecked-garden-skink",
+          "records": 17,
+          "share": 0.00153,
+          "season": [
+            0.8,
+            0.77,
+            0.91,
+            0.9,
+            0.61,
+            0.35,
+            0.33,
+            0.6,
+            0.86,
+            0.96,
+            1,
+            0.95
+          ],
+          "seasonWeight": 0.22
+        },
+        {
+          "id": "weasel-skink",
+          "records": 0,
+          "share": 0.00037
+        },
+        {
+          "id": "copper-tailed-skink",
+          "records": 0,
+          "share": 0.00039
+        },
+        {
+          "id": "burtons-legless-lizard",
+          "records": 80,
+          "share": 0.00514,
+          "season": [
+            0.8,
+            0.67,
+            0.69,
+            0.72,
+            0.75,
+            0.65,
+            0.43,
+            0.51,
+            0.86,
+            1,
+            0.99,
+            0.97
+          ],
+          "seasonWeight": 0.57
+        },
+        {
+          "id": "eastern-bearded-dragon",
+          "records": 143,
+          "share": 0.0093,
+          "season": [
+            0.67,
+            0.78,
+            0.67,
+            0.47,
+            0.34,
+            0.38,
+            0.6,
+            0.82,
+            0.96,
+            1,
+            0.83,
+            0.63
+          ],
+          "seasonWeight": 0.7
+        },
+        {
+          "id": "three-toed-skink",
+          "records": 0,
+          "share": 0.00015
+        },
+        {
+          "id": "eastern-short-necked-turtle",
+          "records": 160,
+          "share": 0.01066,
+          "season": [
+            0.82,
+            0.68,
+            0.64,
+            0.79,
+            0.93,
+            0.81,
+            0.6,
+            0.64,
+            0.9,
+            1,
+            0.96,
+            0.95
+          ],
+          "seasonWeight": 0.73
+        },
+        {
+          "id": "red-naped-snake",
+          "records": 0,
+          "share": 0.00003
+        },
+        {
+          "id": "dwarf-crowned-snake",
+          "records": 50,
+          "share": 0.00319,
+          "season": [
+            0.83,
+            1,
+            0.91,
+            0.69,
+            0.72,
+            0.7,
+            0.43,
+            0.32,
+            0.46,
+            0.7,
+            0.81,
+            0.75
+          ],
+          "seasonWeight": 0.45
+        },
+        {
+          "id": "snake-eyed-skink",
+          "records": 191,
+          "share": 0.01337,
+          "season": [
+            0.68,
+            0.65,
+            0.64,
+            0.71,
+            0.82,
+            0.97,
+            1,
+            0.73,
+            0.56,
+            0.6,
+            0.65,
+            0.69
+          ],
+          "seasonWeight": 0.76
+        },
+        {
+          "id": "bar-sided-skink",
+          "records": 87,
+          "share": 0.00594,
+          "season": [
+            1,
+            0.96,
+            0.68,
+            0.34,
+            0.13,
+            0.07,
+            0.11,
+            0.21,
+            0.35,
+            0.43,
+            0.56,
+            0.8
+          ],
+          "seasonWeight": 0.59
+        },
+        {
+          "id": "gully-shadeskink",
+          "records": 16,
+          "share": 0.0013,
+          "season": [
+            0.97,
+            1,
+            0.86,
+            0.7,
+            0.59,
+            0.35,
+            0.14,
+            0.13,
+            0.26,
+            0.45,
+            0.61,
+            0.8
+          ],
+          "seasonWeight": 0.21
+        },
+        {
+          "id": "whites-skink",
+          "records": 0,
+          "share": 0.00015
+        },
+        {
+          "id": "red-throated-skink",
+          "records": 0,
+          "share": 0.00005
+        },
+        {
+          "id": "mountain-dragon",
+          "records": 0,
+          "share": 0.00009
+        },
+        {
+          "id": "sheoak-skink",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "robust-ctenotus",
+          "records": 32,
+          "share": 0.00206,
+          "season": [
+            0.74,
+            0.79,
+            0.82,
+            0.77,
+            0.64,
+            0.63,
+            0.64,
+            0.67,
+            0.93,
+            1,
+            0.87,
+            0.77
+          ],
+          "seasonWeight": 0.35
+        },
+        {
+          "id": "robust-velvet-gecko",
+          "records": 126,
+          "share": 0.00802,
+          "season": [
+            0.85,
+            0.99,
+            1,
+            0.72,
+            0.47,
+            0.41,
+            0.42,
+            0.52,
+            0.75,
+            0.9,
+            0.77,
+            0.72
+          ],
+          "seasonWeight": 0.68
+        },
+        {
+          "id": "asian-house-gecko",
+          "records": 268,
+          "share": 0.01711,
+          "season": [
+            1,
+            0.91,
+            0.83,
+            0.86,
+            0.81,
+            0.83,
+            0.81,
+            0.58,
+            0.48,
+            0.57,
+            0.69,
+            0.85
+          ],
+          "seasonWeight": 0.82
+        },
+        {
+          "id": "indo-pacific-house-gecko",
+          "records": 0,
+          "share": 0.00029
+        },
+        {
+          "id": "jervis-bay-tree-frog",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "tusked-frog",
+          "records": 282,
+          "share": 0.01795,
+          "season": [
+            0.69,
+            0.7,
+            0.67,
+            0.63,
+            0.63,
+            0.61,
+            0.74,
+            0.96,
+            1,
+            0.9,
+            0.78,
+            0.7
+          ],
+          "seasonWeight": 0.82
+        },
+        {
+          "id": "dusky-toadlet",
+          "records": 8,
+          "share": 0.00051,
+          "season": [
+            1,
+            0.94,
+            0.81,
+            0.65,
+            0.49,
+            0.34,
+            0.35,
+            0.54,
+            0.64,
+            0.68,
+            0.83,
+            0.98
+          ],
+          "seasonWeight": 0.12
+        },
+        {
+          "id": "tylers-toadlet",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "wallum-froglet",
+          "records": 29,
+          "share": 0.00185,
+          "season": [
+            0.99,
+            0.96,
+            0.9,
+            0.88,
+            0.74,
+            0.48,
+            0.47,
+            0.63,
+            0.63,
+            0.64,
+            0.86,
+            1
+          ],
+          "seasonWeight": 0.33
+        },
+        {
+          "id": "blue-mountains-tree-frog",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "giant-barred-frog",
+          "records": 365,
+          "share": 0.02323,
+          "season": [
+            1,
+            0.93,
+            0.76,
+            0.43,
+            0.21,
+            0.1,
+            0.06,
+            0.12,
+            0.25,
+            0.41,
+            0.67,
+            0.95
+          ],
+          "seasonWeight": 0.86
+        },
+        {
+          "id": "green-thighed-frog",
+          "records": 34,
+          "share": 0.00216,
+          "season": [
+            0.93,
+            1,
+            0.95,
+            0.74,
+            0.54,
+            0.41,
+            0.34,
+            0.44,
+            0.59,
+            0.79,
+            0.94,
+            0.92
+          ],
+          "seasonWeight": 0.36
+        },
+        {
+          "id": "stephens-banded-snake",
+          "records": 14,
+          "share": 0.00089,
+          "season": [
+            0.97,
+            1,
+            0.82,
+            0.58,
+            0.52,
+            0.43,
+            0.32,
+            0.38,
+            0.61,
+            0.72,
+            0.73,
+            0.83
+          ],
+          "seasonWeight": 0.19
+        },
+        {
+          "id": "sand-monitor",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "yellow-bellied-water-skink",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "angle-headed-dragon",
+          "records": 94,
+          "share": 0.00598,
+          "season": [
+            0.92,
+            0.96,
+            0.96,
+            0.68,
+            0.33,
+            0.14,
+            0.1,
+            0.21,
+            0.44,
+            0.74,
+            0.96,
+            1
+          ],
+          "seasonWeight": 0.61
+        },
+        {
+          "id": "land-mullet",
+          "records": 3,
+          "share": 0.00022
+        },
+        {
+          "id": "pink-tongued-skink",
+          "records": 148,
+          "share": 0.00943,
+          "season": [
+            0.82,
+            0.67,
+            0.47,
+            0.3,
+            0.21,
+            0.15,
+            0.24,
+            0.67,
+            1,
+            0.81,
+            0.64,
+            0.77
+          ],
+          "seasonWeight": 0.71
+        },
+        {
+          "id": "mustard-bellied-snake",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "rough-scaled-snake",
+          "records": 54,
+          "share": 0.00344,
+          "season": [
+            0.95,
+            1,
+            0.86,
+            0.61,
+            0.44,
+            0.34,
+            0.32,
+            0.44,
+            0.66,
+            0.8,
+            0.79,
+            0.83
+          ],
+          "seasonWeight": 0.47
+        },
+        {
+          "id": "lively-rainbow-skink",
+          "records": 10,
+          "share": 0.00064,
+          "season": [
+            1,
+            0.99,
+            0.92,
+            0.7,
+            0.41,
+            0.28,
+            0.28,
+            0.51,
+            0.85,
+            0.96,
+            0.9,
+            0.92
+          ],
+          "seasonWeight": 0.14
+        },
+        {
+          "id": "tree-base-litter-skink",
+          "records": 0,
+          "share": 0.00001
+        },
+        {
+          "id": "three-toed-snake-skink",
+          "records": 9,
+          "share": 0.00057,
+          "season": [
+            1,
+            0.96,
+            0.87,
+            0.67,
+            0.44,
+            0.31,
+            0.28,
+            0.42,
+            0.66,
+            0.85,
+            0.96,
+            1
+          ],
+          "seasonWeight": 0.13
+        },
+        {
+          "id": "dubious-dtella",
+          "records": 8,
+          "share": 0.00051,
+          "season": [
+            1,
+            1,
+            0.88,
+            0.61,
+            0.33,
+            0.27,
+            0.38,
+            0.56,
+            0.74,
+            0.85,
+            0.91,
+            0.96
+          ],
+          "seasonWeight": 0.12
+        },
+        {
+          "id": "striped-rocket-frog",
+          "records": 78,
+          "share": 0.00496,
+          "season": [
+            0.73,
+            0.68,
+            0.56,
+            0.42,
+            0.3,
+            0.2,
+            0.19,
+            0.32,
+            0.54,
+            0.85,
+            1,
+            0.87
+          ],
+          "seasonWeight": 0.57
+        },
+        {
+          "id": "green-sea-turtle",
+          "records": 107,
+          "share": 0.00703,
+          "season": [
+            0.48,
+            0.48,
+            0.47,
+            0.47,
+            0.53,
+            0.59,
+            0.81,
+            1,
+            0.61,
+            0.26,
+            0.33,
+            0.43
+          ],
+          "seasonWeight": 0.64
+        },
+        {
+          "id": "hawksbill-sea-turtle",
+          "records": 15,
+          "share": 0.00097,
+          "season": [
+            1,
+            1,
+            0.93,
+            0.8,
+            0.57,
+            0.41,
+            0.55,
+            0.77,
+            0.77,
+            0.77,
+            0.83,
+            0.91
+          ],
+          "seasonWeight": 0.2
+        },
+        {
+          "id": "loggerhead-sea-turtle",
+          "records": 6,
+          "share": 0.00038,
+          "season": [
+            0.96,
+            1,
+            0.91,
+            0.61,
+            0.32,
+            0.21,
+            0.25,
+            0.42,
+            0.67,
+            0.85,
+            0.92,
+            0.93
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "yellow-bellied-sea-snake",
+          "records": 4,
+          "share": 0.00027
+        },
+        {
+          "id": "elegant-sea-snake",
+          "records": 20,
+          "share": 0.00128,
+          "season": [
+            0.96,
+            0.97,
+            0.93,
+            0.71,
+            0.44,
+            0.41,
+            0.58,
+            0.75,
+            0.93,
+            1,
+            0.97,
+            0.95
+          ],
+          "seasonWeight": 0.25
+        },
+        {
+          "id": "turtle-headed-sea-snake",
+          "records": 1,
+          "share": 0.00006
+        },
+        {
+          "id": "olive-headed-sea-snake",
+          "records": 14,
+          "share": 0.00089,
+          "season": [
+            1,
+            0.95,
+            0.78,
+            0.6,
+            0.48,
+            0.38,
+            0.32,
+            0.53,
+            0.84,
+            0.87,
+            0.82,
+            0.91
+          ],
+          "seasonWeight": 0.19
+        },
+        {
+          "id": "pond-slider",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "saw-shelled-turtle",
+          "records": 180,
+          "share": 0.0115,
+          "season": [
+            0.93,
+            0.92,
+            0.9,
+            0.77,
+            0.67,
+            0.55,
+            0.37,
+            0.38,
+            0.6,
+            0.82,
+            0.97,
+            1
+          ],
+          "seasonWeight": 0.75
+        },
+        {
+          "id": "mary-river-turtle",
+          "records": 11,
+          "share": 0.0007,
+          "season": [
+            0.93,
+            1,
+            0.9,
+            0.66,
+            0.45,
+            0.31,
+            0.29,
+            0.46,
+            0.77,
+            0.94,
+            0.93,
+            0.87
+          ],
+          "seasonWeight": 0.15
+        },
+        {
+          "id": "broad-shelled-turtle",
+          "records": 47,
+          "share": 0.00299,
+          "season": [
+            0.97,
+            1,
+            0.85,
+            0.67,
+            0.57,
+            0.47,
+            0.37,
+            0.35,
+            0.47,
+            0.73,
+            0.99,
+            0.99
+          ],
+          "seasonWeight": 0.44
+        },
+        {
+          "id": "shingleback",
+          "records": 0,
+          "share": 0
+        },
+        {
+          "id": "spotted-python",
+          "records": 5,
+          "share": 0.00032,
+          "season": [
+            0.98,
+            1,
+            0.91,
+            0.66,
+            0.35,
+            0.21,
+            0.25,
+            0.44,
+            0.68,
+            0.81,
+            0.85,
+            0.9
+          ],
+          "seasonWeight": 0.08
+        },
+        {
+          "id": "beeping-froglet",
+          "records": 2,
+          "share": 0.00013
+        },
+        {
+          "id": "proximus-blind-snake",
+          "records": 2,
+          "share": 0.00013
+        },
+        {
+          "id": "brown-snouted-blind-snake",
+          "records": 1,
+          "share": 0.00006
+        },
+        {
+          "id": "nobbi-dragon",
+          "records": 18,
+          "share": 0.00115,
+          "season": [
+            1,
+            0.93,
+            0.79,
+            0.57,
+            0.34,
+            0.25,
+            0.27,
+            0.52,
+            0.81,
+            0.87,
+            0.93,
+            0.99
+          ],
+          "seasonWeight": 0.23
+        },
+        {
+          "id": "leaden-delma",
+          "records": 6,
+          "share": 0.00038,
+          "season": [
+            1,
+            0.99,
+            0.9,
+            0.68,
+            0.38,
+            0.27,
+            0.36,
+            0.51,
+            0.73,
+            0.9,
+            0.94,
+            0.95
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "ruddy-tree-frog",
+          "records": 137,
+          "share": 0.00872,
+          "season": [
+            0.97,
+            1,
+            0.79,
+            0.56,
+            0.39,
+            0.25,
+            0.18,
+            0.25,
+            0.42,
+            0.6,
+            0.65,
+            0.75
+          ],
+          "seasonWeight": 0.7
+        },
+        {
+          "id": "blue-speckled-forest-skink",
+          "records": 176,
+          "share": 0.0112,
+          "season": [
+            1,
+            0.76,
+            0.45,
+            0.22,
+            0.11,
+            0.06,
+            0.07,
+            0.2,
+            0.39,
+            0.51,
+            0.66,
+            0.93
+          ],
+          "seasonWeight": 0.75
+        },
+        {
+          "id": "roses-shadeskink",
+          "records": 73,
+          "share": 0.00465,
+          "season": [
+            0.95,
+            1,
+            0.94,
+            0.73,
+            0.46,
+            0.31,
+            0.22,
+            0.24,
+            0.39,
+            0.58,
+            0.72,
+            0.82
+          ],
+          "seasonWeight": 0.55
+        },
+        {
+          "id": "excitable-delma",
+          "records": 1,
+          "share": 0.00006
+        },
+        {
+          "id": "fleays-barred-frog",
+          "records": 3,
+          "share": 0.00019
+        },
+        {
+          "id": "pouched-frog",
+          "records": 9,
+          "share": 0.00057,
+          "season": [
+            0.62,
+            0.61,
+            0.61,
+            0.61,
+            0.61,
+            0.26,
+            0.26,
+            0.3,
+            0.99,
+            1,
+            0.96,
+            0.92
+          ],
+          "seasonWeight": 0.13
+        },
+        {
+          "id": "cascade-tree-frog",
+          "records": 101,
+          "share": 0.00643,
+          "season": [
+            0.78,
+            0.48,
+            0.3,
+            0.16,
+            0.17,
+            0.15,
+            0.34,
+            0.59,
+            0.84,
+            1,
+            0.98,
+            0.88
+          ],
+          "seasonWeight": 0.63
+        },
+        {
+          "id": "robust-bleating-tree-frog",
+          "records": 132,
+          "share": 0.0084,
+          "season": [
+            1,
+            0.85,
+            0.63,
+            0.52,
+            0.48,
+            0.33,
+            0.21,
+            0.19,
+            0.31,
+            0.34,
+            0.56,
+            0.83
+          ],
+          "seasonWeight": 0.69
+        },
+        {
+          "id": "slender-bleating-tree-frog",
+          "records": 128,
+          "share": 0.00815,
+          "season": [
+            1,
+            0.85,
+            0.62,
+            0.51,
+            0.48,
+            0.33,
+            0.22,
+            0.32,
+            0.32,
+            0.44,
+            0.55,
+            0.82
+          ],
+          "seasonWeight": 0.68
+        },
+        {
+          "id": "scarlet-sided-banjo-frog",
+          "records": 54,
+          "share": 0.00344,
+          "season": [
+            1,
+            0.8,
+            0.51,
+            0.29,
+            0.13,
+            0.06,
+            0.03,
+            0.21,
+            0.6,
+            0.76,
+            0.95,
+            1
+          ],
+          "seasonWeight": 0.47
+        },
+        {
+          "id": "wallum-sedge-frog",
+          "records": 39,
+          "share": 0.00248,
+          "season": [
+            0.6,
+            0.5,
+            0.47,
+            0.45,
+            0.19,
+            0.03,
+            0.03,
+            0.2,
+            0.57,
+            0.92,
+            1,
+            0.76
+          ],
+          "seasonWeight": 0.39
+        },
+        {
+          "id": "copper-backed-toadlet",
+          "records": 24,
+          "share": 0.00153,
+          "season": [
+            0.83,
+            1,
+            0.93,
+            0.59,
+            0.23,
+            0.23,
+            0.25,
+            0.29,
+            0.66,
+            0.71,
+            0.76,
+            0.84
+          ],
+          "seasonWeight": 0.29
+        },
+        {
+          "id": "coastal-carpet-python",
+          "records": 881,
+          "share": 0.05606,
+          "season": [
+            0.95,
+            0.8,
+            0.72,
+            0.65,
+            0.59,
+            0.66,
+            0.74,
+            0.83,
+            0.93,
+            0.91,
+            0.92,
+            1
+          ],
+          "seasonWeight": 0.94
+        },
+        {
+          "id": "white-crowned-snake",
+          "records": 35,
+          "share": 0.00223,
+          "season": [
+            0.81,
+            0.91,
+            1,
+            0.87,
+            0.58,
+            0.39,
+            0.38,
+            0.5,
+            0.66,
+            0.73,
+            0.75,
+            0.77
+          ],
+          "seasonWeight": 0.37
+        },
+        {
+          "id": "keelback",
+          "records": 232,
+          "share": 0.01476,
+          "season": [
+            0.88,
+            0.84,
+            0.84,
+            0.59,
+            0.39,
+            0.37,
+            0.41,
+            0.55,
+            0.83,
+            0.96,
+            0.96,
+            1
+          ],
+          "seasonWeight": 0.79
+        },
+        {
+          "id": "major-skink",
+          "records": 32,
+          "share": 0.00204,
+          "season": [
+            1,
+            0.92,
+            0.66,
+            0.42,
+            0.23,
+            0.14,
+            0.21,
+            0.47,
+            0.77,
+            0.83,
+            0.76,
+            0.84
+          ],
+          "seasonWeight": 0.35
+        },
+        {
+          "id": "martins-skink",
+          "records": 32,
+          "share": 0.00204,
+          "season": [
+            1,
+            1,
+            0.86,
+            0.61,
+            0.37,
+            0.2,
+            0.21,
+            0.42,
+            0.64,
+            0.73,
+            0.78,
+            0.9
+          ],
+          "seasonWeight": 0.35
+        },
+        {
+          "id": "truncate-snake-skink",
+          "records": 10,
+          "share": 0.00064,
+          "season": [
+            0.96,
+            1,
+            0.91,
+            0.7,
+            0.42,
+            0.27,
+            0.35,
+            0.58,
+            0.76,
+            0.83,
+            0.85,
+            0.86
+          ],
+          "seasonWeight": 0.14
+        },
+        {
+          "id": "scute-snouted-calyptotis",
+          "records": 11,
+          "share": 0.0007,
+          "season": [
+            1,
+            0.92,
+            0.81,
+            0.65,
+            0.46,
+            0.32,
+            0.31,
+            0.48,
+            0.75,
+            0.94,
+            0.98,
+            0.99
+          ],
+          "seasonWeight": 0.15
+        },
+        {
+          "id": "challenger-skink",
+          "records": 1,
+          "share": 0.00006
+        },
+        {
+          "id": "three-clawed-worm-skink",
+          "records": 83,
+          "share": 0.00528,
+          "season": [
+            0.88,
+            1,
+            0.88,
+            0.67,
+            0.54,
+            0.44,
+            0.41,
+            0.52,
+            0.76,
+            0.81,
+            0.76,
+            0.76
+          ],
+          "seasonWeight": 0.58
+        },
+        {
+          "id": "tommy-roundhead",
+          "records": 4,
+          "share": 0.00025
+        },
+        {
+          "id": "robust-rainbow-skink",
+          "records": 1,
+          "share": 0.00006
+        },
+        {
+          "id": "southern-spotted-velvet-gecko",
+          "records": 154,
+          "share": 0.0098,
+          "season": [
+            1,
+            1,
+            0.82,
+            0.64,
+            0.45,
+            0.31,
+            0.32,
+            0.38,
+            0.59,
+            0.82,
+            0.92,
+            0.95
+          ],
+          "seasonWeight": 0.72
+        },
+        {
+          "id": "robust-blind-snake",
+          "records": 1,
+          "share": 0.00006
+        },
+        {
+          "id": "clouded-velvet-gecko",
+          "records": 11,
+          "share": 0.00081,
+          "season": [
+            1,
+            0.83,
+            0.78,
+            0.77,
+            0.67,
+            0.63,
+            0.54,
+            0.57,
+            0.73,
+            0.74,
+            0.8,
+            0.97
+          ],
+          "seasonWeight": 0.15
+        },
+        {
+          "id": "elf-skink",
+          "records": 18,
+          "share": 0.00115,
+          "season": [
+            1,
+            1,
+            0.93,
+            0.76,
+            0.51,
+            0.32,
+            0.33,
+            0.55,
+            0.8,
+            0.92,
+            0.93,
+            0.94
+          ],
+          "seasonWeight": 0.23
+        },
+        {
+          "id": "yolk-bellied-snake-skink",
+          "records": 2,
+          "share": 0.00013
+        },
+        {
+          "id": "cone-eared-calyptotis",
+          "records": 4,
+          "share": 0.00025
+        },
+        {
+          "id": "diamond-shielded-sunskink",
+          "records": 2,
+          "share": 0.00013
+        },
+        {
+          "id": "plain-backed-sunskink",
+          "records": 6,
+          "share": 0.00038,
+          "season": [
+            1,
+            0.98,
+            0.86,
+            0.65,
+            0.44,
+            0.3,
+            0.28,
+            0.45,
+            0.71,
+            0.87,
+            0.95,
+            0.98
+          ],
+          "seasonWeight": 0.09
+        },
+        {
+          "id": "arcane-ctenotus",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "lesser-black-whipsnake",
+          "records": 0,
+          "share": 0.00021
+        },
+        {
+          "id": "carpentaria-snake",
+          "records": 0,
+          "share": 0.00002
+        },
+        {
+          "id": "cooloola-tree-frog",
+          "records": 0,
+          "share": 0.00138
+        },
+        {
+          "id": "northern-laughing-tree-frog",
+          "records": 2,
+          "share": 0.00155
+        },
+        {
+          "id": "white-throated-snapping-turtle",
+          "records": 13,
+          "share": 0.00083,
+          "season": [
+            0.91,
+            1,
+            0.88,
+            0.61,
+            0.33,
+            0.18,
+            0.25,
+            0.46,
+            0.71,
+            0.87,
+            0.87,
+            0.81
+          ],
+          "seasonWeight": 0.18
+        }
+      ],
+      "updated": "2026-12-27"
     }
   ]
 }

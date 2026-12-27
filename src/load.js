@@ -53,6 +53,8 @@ export async function loadAll(dir = dataDir()) {
     data: result.data,
     issues: issues.concat(rest),
     routesSchema,
+    // Outside NSW: which parks each state's notices cover, and when they were read.
+    alertStates: files['state-alerts']?.states ?? {},
     alertsChecked: typeof alertsChecked === 'string' ? alertsChecked : null,
     sightingsChecked: typeof sightingsChecked === 'string' ? sightingsChecked : null
   };

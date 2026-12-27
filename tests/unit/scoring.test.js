@@ -578,7 +578,7 @@ test("Lucas's walks are a light input: a few walks move a rate well under two-fo
   const run = (calibration) => scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups(perfect), date: '2026-12-15', calibration }).groups.frogs.species[0];
   assert.equal(run(blanks).presence, run(null).presence, 'presence is never lowered by a walk');
   assert.equal(run(blanks).today, run(null).today, 'blank walks change nothing');
-  assert.ok(run(four).today > run(null).today, 'finds lift the find rate');
+  assert.equal(run(four).today, run(null).today, 'walks move no score for now (Lucas, 27 Dec)');
 });
 
 test('rough weather box: gust range, storm and rain hours, read for the hour they fall', async () => {
