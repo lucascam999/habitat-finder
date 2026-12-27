@@ -378,3 +378,55 @@ test('To assign: a sighting that fits two walks waits in one list until he picks
   await expect(page.locator('#tab-log h2').first()).toBeVisible();
   await expect(page.locator('[data-assign-card]')).toHaveCount(0);
 });
+
+test('Update on Me puts every new sighting on the walk it is from, with undo, and leaves off what I take off', async ({ page }) => {
+  const date = yesterday();
+  const earlier = new Date(Date.parse(date) - 3 * 86400000).toISOString().slice(0, 10);
+  await page.addInitScript(([k, d, e]) => {
+    localStorage.setItem('hf.inatUser.v1', 'made-up-tester');
+    const w = (day, spotId, found) => ({ id: `${day}-${spotId}`, date: day, spotId, hours: 2, method: 'walk', found, targets: [], modelVersion: 'pending', source: 'x' });
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([w(d, 'darri-track', [{ speciesId: 'broad-tailed-gecko', how: 'seen', count: 1 }]), w(e, 'step-track-bradley-reserve', []), w(e, 'murrua-fire-trail-ku-ring-gai', [])]));
+  }, [KEY, date, earlier]);
+  const list = (await (await page.request.get('/data/species.json')).json()).species;
+  const step = (await (await page.request.get('/data/routes.json')).json()).routes.find((r) => r.id === 'step-track-bradley-reserve').options[0].path[3];
+  const taxon = (id) => list.find((s) => s.id === id).inatTaxonId;
+  const obs = (id, sp, day = date, at = [-33.7192, 151.1502], extra = {}) => ({ id, observed_on: day, time_observed_at: `${day}T21:${10 + id}:00+11:00`, location: at.slice(0, 2).join(), positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'needs_id', taxon: { id: taxon(sp), rank: 'species', name: sp, preferred_common_name: sp, ancestor_ids: [26036, taxon(sp)] }, ...extra });
+  let results = [];
+  let down = false;
+  const urls = [];
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?/, (r) => { urls.push(r.request().url()); return down ? r.fulfill({ contentType: 'text/html', body: 'busy' }) : r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results }) }); });
+  await openLog(page);
+  await page.locator('[data-me-pane="saved"]').click(); // it is there whatever list is open
+  const card = page.locator('.me-inat');
+  const go = card.locator('[data-inat-update]');
+  await go.click();
+  await expect(card).toContainText('No new frogs or reptiles');
+  expect(urls.filter((u) => u.includes('d1=')).at(-1)).toContain('ttl=-1');
+  results = [obs(1, 'lesueurs-velvet-gecko'), obs(2, 'lesueurs-velvet-gecko'), obs(3, 'broad-tailed-gecko'), obs(4, 'eastern-water-skink', earlier, step), obs(5, 'lace-monitor', earlier, step, { obscured: true })];
+  await go.click();
+  await expect(card).toContainText('Added 3 sightings to 2 walks.');
+  await expect(card.locator('li')).toHaveText([/^Darri Track.*Velvet Gecko x2$/, /^STEP Track.*Water Skink$/]);
+  const mine = async () => Object.fromEntries((await logs(page)).map((l) => [l.spotId, l.found.map((f) => [f.speciesId, f.count, f.inat])]));
+  const before = { 'darri-track': [['broad-tailed-gecko', 1, undefined]], 'step-track-bradley-reserve': [], 'murrua-fire-trail-ku-ring-gai': [] };
+  const after = { ...before, 'darri-track': [...before['darri-track'], ['lesueurs-velvet-gecko', 2, [1, 2]]], 'step-track-bradley-reserve': [['eastern-water-skink', 1, [4]]] };
+  expect(await mine()).toEqual(after);
+  await card.locator('[data-inat-undo]').click();
+  expect(await mine()).toEqual(before);
+  await go.click();
+  await expect(card).toContainText('Added 3');
+  // The one that fits two walks waits in the Log.
+  await card.locator('[data-inat-assign]').click();
+  await expect(page.locator('[data-assign-card]')).toContainText('To assign (1)');
+  // Taken off by hand in Edit: the next update leaves it off.
+  await page.locator('[data-edit$="-darri-track"]').click();
+  await page.locator('[data-species="lesueurs-velvet-gecko"]').click();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.locator('.rv-head')).toBeVisible();
+  await expect(page.locator('.rv-inat')).toHaveCount(0);
+  await go.click();
+  await expect(card).toContainText('No new frogs or reptiles');
+  expect(await mine()).toEqual({ ...after, 'darri-track': before['darri-track'] });
+  down = true;
+  await go.click();
+  await expect(card).toContainText('Could not reach iNaturalist');
+});

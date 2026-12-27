@@ -143,7 +143,7 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
   const finds = [];
   try {
     for (let page = 1; page <= 5; page++) {
-      const res = await fetcher(`https://api.inaturalist.org/v1/observations?user_login=${encodeURIComponent(user)}&iconic_taxa=Reptilia,Amphibia&per_page=200&page=${page}&order_by=observed_on&order=asc&verifiable=any`);
+      const res = await fetcher(`https://api.inaturalist.org/v1/observations?user_login=${encodeURIComponent(user)}&iconic_taxa=Reptilia,Amphibia&per_page=200&page=${page}&order_by=observed_on&order=asc&verifiable=any${force ? '&ttl=-1' : ''}`);
       if (!res.ok) return cached;
       const body = await res.json();
       const results = body?.results || [];

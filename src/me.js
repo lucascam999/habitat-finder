@@ -269,7 +269,7 @@ export function renderMe(root, data, ctx = {}) {
     const fill = { saved: fillSaved, targets: fillTargets, life: fillLife }[pane];
     fill?.();
     for (const [id, p] of Object.entries(paneEls)) p.hidden = id !== pane;
-    root.replaceChildren(...[head(), ctx.homeCard?.(), ctx.accountCard?.(), ctx.shareCard?.(), ctx.editsCard?.(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
+    root.replaceChildren(...[head(), ctx.inatCard?.(), ctx.homeCard?.(), ctx.accountCard?.(), ctx.shareCard?.(), ctx.editsCard?.(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
   }
 
   draw();
