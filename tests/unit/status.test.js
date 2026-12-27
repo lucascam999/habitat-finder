@@ -22,14 +22,21 @@ test('near threatened comes from the Red List, for an animal on neither list', (
   assert.equal(levelOf(undefined), null);
 });
 
+test('a state list shows on its own line, and only tags an animal NSW does not have', () => {
+  const lace = { status: { nsw: { level: 'NL' }, national: { level: 'NL' }, vic: { level: 'E' } } };
+  assert.equal(levelOf(lace), null);
+  assert.ok(listings(lace).some((l) => l.name === 'Victoria' && l.level === 'Endangered'));
+  assert.equal(levelOf({ status: { vic: { level: 'E' } } }), 'E');
+});
+
 test('every threatened species has a status, and only those are marked threatened', () => {
   const wrong = species.filter((s) => !s.escapee && s.threatened !== ['V', 'E', 'CE'].includes(levelOf(s))).map((s) => s.id);
   assert.deepEqual(wrong, [], 'run python3 -I scripts/conservation-status.py');
 });
 
-test('a status is only kept where it gives a tag, with a source for each list', () => {
+test('a status is only kept where a list gives one, with a source for each list', () => {
   for (const s of species.filter((x) => x.status)) {
-    assert.ok(levelOf(s), `${s.id} has a status but no tag`);
+    assert.ok(levelOf(s) || s.status.vic, `${s.id} has a status but no tag and no state listing`);
     for (const l of listings(s)) assert.ok(l.source.url && l.source.checked, `${s.id}: ${l.name}`);
   }
 });

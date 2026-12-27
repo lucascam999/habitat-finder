@@ -26,14 +26,14 @@
         "taxon": { "enum": ["frog", "snake", "lizard", "turtle"], "description": "From the iNaturalist taxon ancestry (Anura, Serpentes, other Squamata, Testudines). Lets the map filter snakes or frogs at dusk too." },
         "activity": { "enum": ["nocturnal", "crepuscular", "diurnal"] },
         "family": { "type": "string", "pattern": "^[A-Z][a-z]+idae$", "description": "Family, from iNaturalist taxonomy (the inatTaxonId source)." },
-        "threatened": { "type": "boolean", "description": "On the NSW or national threatened list. Also keeps its places at area level." },
+        "threatened": { "type": "boolean", "description": "On the NSW or national threatened list, or on its own state's list when NSW does not have it. Also keeps its places at area level." },
         "status": {
           "type": "object",
           "description": "Conservation status on each list, for every species that is threatened or near threatened. Left out when it is on none. Made by scripts/conservation-status.py.",
-          "required": ["nsw", "national"],
           "additionalProperties": false,
           "properties": {
-            "nsw": { "$ref": "#/$defs/listing", "description": "Biodiversity Conservation Act 2016 (NSW)." },
+            "nsw": { "$ref": "#/$defs/listing", "description": "Biodiversity Conservation Act 2016 (NSW). Left out for an animal NSW does not have." },
+            "vic": { "$ref": "#/$defs/listing", "description": "Flora and Fauna Guarantee Act 1988 (Victoria). Only when it is on that list." },
             "national": { "$ref": "#/$defs/listing", "description": "Environment Protection and Biodiversity Conservation Act 1999." },
             "redList": { "$ref": "#/$defs/listing", "description": "IUCN Red List, worldwide. The only one of the three with near threatened, and it gives no legal protection." }
           }
