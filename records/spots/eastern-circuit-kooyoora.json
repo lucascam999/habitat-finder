@@ -1,0 +1,200 @@
+{
+  "id": "eastern-circuit-kooyoora",
+  "name": "Eastern Circuit, Kooyoora",
+  "subareaId": "kooyoora",
+  "location": {
+    "lat": -36.605,
+    "lng": 143.719,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Eastern Walking Circuit start",
+    "lat": -36.59895,
+    "lng": 143.7059,
+    "note": "Small pad where the track meets the road, room for a couple of cars.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this road, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/parks/kooyoora-state-park",
+        "title": "Parks Victoria: Kooyoora State Park",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 15
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kooyoora-sp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Eastern Walking Circuit",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/kooyoora-state-park/kooyoora-state-park-park-note.pdf",
+      "title": "Parks Victoria: Kooyoora State Park guide: Eastern Walking Track, 4.5 km loop off Back Road",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.605&lng=143.719&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 47,
+    "last90Days": 3,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Granite woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Granite boulders and slabs",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.7,
+    "ascentM": 107,
+    "surface": "Hilly bush track"
+  },
+  "howTo": [
+    "Check the cracks in the granite by headlamp for geckos. Look only: never lift loose rock.",
+    "Hot days and still, warm nights suit reptiles here. Walk slowly and check the track edges for snakes.",
+    "On warm days look for monitors on trunks and skinks on the rocks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Big boulders with drops and gaps: stay on the marked way",
+    "Granite is slippery when wet",
+    "Hot and dry in summer: carry plenty of water",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/kooyoora-state-park/kooyoora-state-park-park-note.pdf",
+        "title": "Parks Victoria: Kooyoora State Park guide: Eastern Walking Track, 4.5 km loop off Back Road",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.605&lng=143.719&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Brenanah",
+  "state": "VIC"
+}

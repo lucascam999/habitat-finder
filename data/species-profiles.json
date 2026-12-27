@@ -62922,6 +62922,201 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "growling-grass-frog",
+      "summary": "Large, threatened, warty green bell frog of still water with reeds. Its call is a deep growl. Listen only, never pinpointed.",
+      "when": {
+        "text": "Breeds in spring and summer. Calls from August to February, most from September to December, with no calling in May and June (FrogID). Active by day and night through the warm months, and it basks in the sun (SPRAT).",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Eggs are laid within days of flooding (SPRAT). In southern New South Wales radio-tracked frogs left permanent water for freshly flooded wetlands by January, then went back as those dried (Wassens et al. 2008).",
+        "basis": "species",
+        "rain": "Flooding of shallow, planted wetlands."
+      },
+      "where": {
+        "text": "Edges of still or slow water with reeds and other plants: lagoons, swamps, lakes, ponds and farm dams (SPRAT). Near Melbourne the ponds it used had more underwater plants and were mostly within 200 m of another used pond.",
+        "microhabitat": "Reeds, grassy banks, and floating plants.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen only, from public paths. Do not enter wetlands or handle frogs: chytrid fungus spreads on boots and hands."
+      },
+      "identification": {
+        "features": "Green to brown warty back with bronze or brown patches, often a pale stripe down the middle, a cream stripe along each side, and bright blue groin and backs of the thighs (FrogID).",
+        "size": "Up to 10 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Green and Golden Bell Frog",
+            "howToTell": "Smoother back (FrogID)."
+          }
+        ]
+      },
+      "diet": "Mainly land insects such as beetles, termites, cockroaches and moths. Also other frogs, lizards, small snakes and small fish. It sits and waits for food to come past (SPRAT).",
+      "conservation": "Vulnerable nationally and on the IUCN Red List. Listen only, area level only, never pinpointed.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Most stay at one pond, but they can travel far when new wetlands fill.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "More than 80% were caught again at the same pond; six moved 15 to 20 m to the next pond and one moved 130 m",
+            "metres": 130,
+            "studied": "Litoria raniformis",
+            "what": "Marked frogs, one breeding season",
+            "region": "Pakenham, Victoria",
+            "source": {
+              "url": "https://doi.org/10.7882/az.2008.017",
+              "title": "2008, Australian Zoologist: ecology of the Growling Grass Frog on the edge of Melbourne (abstract)",
+              "checked": "2026-12-28"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 1 km in 24 hours",
+            "metres": 1000,
+            "studied": "Litoria raniformis",
+            "what": "Personal communications quoted in the national profile",
+            "region": "South-east Australia",
+            "source": {
+              "url": "http://www.environment.gov.au/cgi-bin/sprat/public/publicspecies.pl?taxon_id=1828",
+              "title": "Australian Government species profile (SPRAT): Ranoidea raniformis",
+              "checked": "2026-12-28"
+            }
+          }
+        ],
+        "unknown": "No movement study from the Bendigo area was found."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-raniformis",
+          "title": "FrogID: Ranoidea raniformis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "http://www.environment.gov.au/cgi-bin/sprat/public/publicspecies.pl?taxon_id=1828",
+          "title": "Australian Government species profile (SPRAT): Ranoidea raniformis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.1071/wr07095",
+          "title": "Wassens et al. 2008, Wildlife Research: movement patterns of southern bell frogs in response to flooding (abstract)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.7882/az.2008.017",
+          "title": "2008, Australian Zoologist: ecology of the Growling Grass Frog on the edge of Melbourne (abstract)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/517107",
+          "title": "iNaturalist taxon: Ranoidea raniformis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "tessellated-gecko",
+      "summary": "Small ground gecko of cracking clay plains. By day it hides in soil cracks; at night it feeds out in the open.",
+      "when": {
+        "text": "Nocturnal (Michael & Lindenmayer 2011). Best months are not given in the sources read; warm months are a judgement call from related geckos.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "No threshold was found for this species. Group gecko evidence applies: warm, still nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Grassland and open woodland on deep cracking clay across inland Australia, as far south as the northern plains of Victoria (Michael & Lindenmayer 2011). By day it is under cover or in soil cracks (Ecolinc).",
+        "microhabitat": "Bare ground between grass tussocks.",
+        "zones": [
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Walk slowly by headlamp over open ground and dirt tracks on warm nights, watching for eyeshine on bare soil. Do not lift anything."
+      },
+      "identification": {
+        "features": "Grey, brown or reddish, often matching the soil, with varied patterns on the back (Ecolinc).",
+        "size": "Up to 8 cm (Ecolinc)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Stone Gecko",
+            "howToTell": "Has a zigzag or straight stripe down the back."
+          }
+        ]
+      },
+      "diet": "Insects, caught in the open at night (Ecolinc).",
+      "conservation": "Not listed. Least Concern on the IUCN Red List.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Estimate from related arid-zone diplodactylid geckos, which were mostly recaptured about 30 m from where they were last seen.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "Mean distance between captures 26 to 35 m across three species, over six years",
+            "metres": 35,
+            "studied": "Diplodactylus conspicillatus, D. stenodactylus and Rhynchoedura ornata",
+            "what": "Mark-recapture on a 1 ha plot (estimate for this species)",
+            "region": "Chenopod shrubland, northern South Australia",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO99009",
+              "title": "Read 1999, Australian Journal of Zoology 47: 307-316",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement study on this species was found."
+      },
+      "sources": [
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/node/4318",
+          "title": "Ecolinc, Grasslands: Tessellated Gecko",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.15560/7.5.578",
+          "title": "Michael & Lindenmayer 2011, Check List 7(5): Tessellated Gecko in the Murray catchment",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.2305/IUCN.UK.2018-1.RLTS.T102674060A102674072.en",
+          "title": "IUCN Red List: Diplodactylus tessellatus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO99009",
+          "title": "Read 1999, Australian Journal of Zoology 47: 307-316",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33193",
+          "title": "iNaturalist taxon: Diplodactylus tessellatus",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }

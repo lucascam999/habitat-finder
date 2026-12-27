@@ -37,12 +37,17 @@ def denied_on_foot(restrictions):
 
 def main(ids):
     spots = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data', 'spots.json')))['spots']}
+    recipes = os.path.join(ROOT, 'scripts', 'routes', 'recipes.json')  # a long walk or drive can leave the box around its parking
+    points = {}
+    for r in json.load(open(recipes))['routes'] if os.path.exists(recipes) else []:
+        points.setdefault(r['spotId'], []).extend(p for o in r['options'] for p in o.get('waypoints') or [])
     s3 = pfs.S3FileSystem(anonymous=True, region='us-west-2')
     data = ds.dataset(f'overturemaps-us-west-2/release/{RELEASE}/theme=transportation/type=segment/', filesystem=s3, format='parquet')
     os.makedirs(OUT, exist_ok=True)
     for sid in ids:
         s = spots[sid]
         lats = [s['location']['lat'], s['parking']['lat']]; lngs = [s['location']['lng'], s['parking']['lng']]
+        lngs += [p[0] for p in points.get(sid, [])]; lats += [p[1] for p in points.get(sid, [])]
         w, so, e, n = min(lngs) - PAD, min(lats) - PAD, max(lngs) + PAD, max(lats) + PAD
         f = ((pc.field('bbox', 'xmin') < e) & (pc.field('bbox', 'xmax') > w) & (pc.field('bbox', 'ymin') < n)
              & (pc.field('bbox', 'ymax') > so) & (pc.field('subtype') == 'road'))
