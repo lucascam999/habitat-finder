@@ -1,0 +1,144 @@
+{
+  "id": "lava-canal-walk-budj-bim",
+  "name": "Lava Canal Walk",
+  "subareaId": "budj-bim",
+  "location": {
+    "lat": -38.064,
+    "lng": 141.925,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lake Surprise car park",
+    "lat": -38.058625,
+    "lng": 141.922653,
+    "note": "Car park at the Lake Surprise visitor area.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "budj-bim-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Lava Canal Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/budj-bim-national-park/budj-bim-national-park-visitor-guide.pdf",
+      "title": "Parks Victoria: Budj Bim visitor guide: Lava Canal and Natural Bridge walks",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-38.064&lng=141.925&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 49,
+    "last90Days": 3,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Lava rock and woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.5,
+    "ascentM": 123,
+    "surface": "Rough track over lava rock"
+  },
+  "howTo": [
+    "Check the lava rock beside the track with your light for geckos and skinks. Look only.",
+    "Lowland Copperheads, Tiger Snakes and White-lipped Snakes live here. Walk slowly and check the track edges, grass and damp ground.",
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Loose, uneven lava rock: watch every step",
+    "Stay out of the caves at night",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/budj-bim-national-park/budj-bim-national-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Budj Bim visitor guide: Lava Canal and Natural Bridge walks",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-38.064&lng=141.925&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Macarthur",
+  "state": "VIC"
+}

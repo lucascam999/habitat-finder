@@ -1,0 +1,45 @@
+{
+  "id": "battersby-upstream-track",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lowland-copperhead",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "shingleback",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "swamp-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-38.049&lng=141.164&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,139 @@
+{
+  "id": "enchanted-forest-walk",
+  "name": "Enchanted Forest Walk",
+  "subareaId": "cape-nelson-richmond",
+  "location": {
+    "lat": -38.394,
+    "lng": 141.569,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Enchanted Forest car park",
+    "lat": -38.391249,
+    "lng": 141.568465,
+    "note": "Small car park beside Scenic Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "discovery-bay-cp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Enchanted Forest Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---mallee-camping-area-to-portland",
+      "title": "Parks Victoria: The Great South West Walk: the Enchanted Forest, near Portland",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-38.394&lng=141.569&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 15,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Coastal scrub",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2,
+    "ascentM": 94,
+    "surface": "Narrow track with steps"
+  },
+  "howTo": [
+    "Check logs, stumps and tree trunks from the track for Marbled Geckos. Look only.",
+    "Lowland Copperheads, Tiger Snakes and White-lipped Snakes live here. Walk slowly and check the track edges, grass and damp ground.",
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Unfenced cliffs on the sea side: stay on the track",
+    "Slippery when wet",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---mallee-camping-area-to-portland",
+        "title": "Parks Victoria: The Great South West Walk: the Enchanted Forest, near Portland",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-38.394&lng=141.569&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Portland West",
+  "state": "VIC"
+}

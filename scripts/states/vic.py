@@ -236,8 +236,13 @@ def land(box, kinds, offset_deg=None):
 RENAMED = {'LERDERDERG STATE PARK': 'WOMBAT-LERDERDERG NATIONAL PARK'}
 
 
+def park_name(name):
+    """The land map shortens Nature Conservation Reserve to N.C.R."""
+    return re.sub(r'\bN\.C\.R\.?', 'NATURE CONSERVATION RESERVE', RENAMED.get(name, name) or '')
+
+
 def estate(box):
-    return made(land(box, PARKS), lambda p: {'NAME': RENAMED.get(p['name'], p['name']), 'NAME_SHORT': RENAMED.get(p['name'], p['name']), 'TYPE': p['mmgt_ongrd']})
+    return made(land(box, PARKS), lambda p: {'NAME': park_name(p['name']), 'NAME_SHORT': park_name(p['name']), 'TYPE': p['mmgt_ongrd']})
 
 
 def lots(box):
@@ -290,6 +295,7 @@ EVC = [
     (r'^damp (sands|heathy)', 'Dry Sclerophyll Forests'),
     (r'wet heathland|heathland thicket', 'Heathlands'),
     (r'^water|bare rock|sand$|mudflat|unvegetated|private land|unknown', None),
+    (r'^coastal mallee scrub', 'Heathlands'),  # Cape Nelson's soap mallee: scrub on a wet coast, not dry inland mallee
     (r'mallee|semi-arid', 'Semi-arid Woodlands'),
     (r'chenopod|samphire|saltbush|gypsum|salt paperbark|salt lake|raak', 'Arid Shrublands'),
     (r'rocky outcrop|escarpment', 'Heathlands'),

@@ -1,0 +1,148 @@
+{
+  "id": "mallee-camp-cape-nelson",
+  "name": "Cape Nelson West Track",
+  "subareaId": "cape-nelson-richmond",
+  "location": {
+    "lat": -38.397,
+    "lng": 141.528,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Car park above the beach",
+    "lat": -38.402078,
+    "lng": 141.530628,
+    "note": "Small car park at the end of the road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/parks/discovery-bay-coastal-park",
+        "title": "Parks Victoria: Discovery Bay Coastal Park",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 2
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "discovery-bay-cp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Great South West Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---mallee-camping-area",
+      "title": "Parks Victoria: The Great South West Walk: Mallee Camping Area",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-38.397&lng=141.528&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 7,
+    "last90Days": 1,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Coastal scrub",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 47,
+    "surface": "Sandy track"
+  },
+  "howTo": [
+    "Lowland Copperheads, Tiger Snakes and White-lipped Snakes live here. Walk slowly and check the track edges, grass and damp ground.",
+    "On sunny days look for skinks, Jacky Dragons and blue-tongues basking beside the track.",
+    "Check logs, stumps and tree trunks from the track for Marbled Geckos. Look only.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Unfenced cliffs towards the sea: stay on the track",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---mallee-camping-area",
+        "title": "Parks Victoria: The Great South West Walk: Mallee Camping Area",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-38.397&lng=141.528&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Portland West",
+  "state": "VIC"
+}

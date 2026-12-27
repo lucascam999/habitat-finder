@@ -158,7 +158,7 @@ def fire(route, cache):
         out = {'parkPct': round(100 * line.intersection(park).length / L) if not park.is_empty else 0, 'fires': fires}
         if big:
             last = big[0]
-            out.update({'lastSeason': last, 'lastPct': season_pct[last],
+            out.update({'lastSeason': last, 'lastPct': min(100, season_pct[last]),
                         'lastType': max((f for f in fires if f['season'] == last), key=lambda f: f['pct'])['type']})
         for n in (10, 20, 30):
             out[f'seasons{n}'] = sum(1 for s in big if int(s[:4]) >= now - n)

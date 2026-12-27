@@ -51,11 +51,14 @@ BOXES = [
     (-382, -372, 1450, 1462),  # Victoria: Dandenongs, Warrandyte, Kinglake, Bunyip, Cathedral Range
     (-216, -200, 1480, 1494),  # Eungella, Mackay and the Whitsundays
     (-274, -264, 1512, 1522),  # Bunya Mountains
+    (-262, -258, 1528, 1534),  # Cooloola and Rainbow Beach (28 Dec)
     (-392, -382, 1430, 1444),  # Otways: Anglesea to Moonlight Head (28 Dec)
     (-392, -388, 1460, 1466),  # Victoria: Wilsons Promontory
     (-386, -382, 1464, 1468),  # Victoria: Tarra-Bulga
     (-372, -366, 1466, 1476),  # Victoria: Mount Buffalo, Bogong High Plains and Hotham
     (-380, -376, 1462, 1466),  # Victoria: Baw Baw
+    (-386, -382, 1448, 1456),  # Victoria: Mornington Peninsula and Western Port
+    (-386, -380, 1408, 1420),  # South-west Victoria: Nelson, Cape Nelson and Budj Bim
 ]
 MIN_RECORDS = 2
 

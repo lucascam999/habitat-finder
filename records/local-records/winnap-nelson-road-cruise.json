@@ -1,0 +1,24 @@
+{
+  "id": "winnap-nelson-road-cruise",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lowland-copperhead",
+      "allTime": 3,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-38.072&lng=141.231&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -34,6 +34,7 @@ BOXES = [
     (-19.6, -18.0001, 145.8, 147.1999),  # Townsville, Paluma and Magnetic Island (28 Dec)
     (-21.6, -20.0001, 148.0, 149.3999),  # Eungella, Mackay and the Whitsundays (28 Dec)
     (-27.4, -26.4001, 151.2, 152.1999),  # Bunya Mountains (28 Dec)
+    (-26.0, -25.6001, 152.8, 153.3999),  # Cooloola and Rainbow Beach (28 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
@@ -55,6 +56,8 @@ BOXES = [
     (-38.6, -38.2001, 146.4, 146.7999),  # Tarra-Bulga (28 Dec)
     (-37.2, -36.8001, 146.6, 147.7999),  # Victorian Alps: Bogong High Plains and Hotham (28 Dec)
     (-38.0, -37.6001, 146.2, 146.5999),  # Baw Baw (28 Dec)
+    (-38.6, -38.0001, 144.8, 145.5999),  # Mornington Peninsula and Western Port (28 Dec)
+    (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
