@@ -20,6 +20,7 @@ import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { biggestShifts } from './walk-species.js';
 import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
+import { walkRecorder } from './native.js';
 import { frogMatcher, placeCaptures, readFrogid, writeFrogid } from './frogid.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
@@ -106,7 +107,7 @@ export function renderLog(root, data, ctx = {}) {
   const getScorer = ctx.getScorer || (() => null);
   const spots = new Map(data.spots.map((s) => [s.id, s]));
   const species = new Map(data.species.map((s) => [s.id, s]));
-  const spotName = (id) => spots.get(id)?.name || id;
+  const spotName = (id) => spots.get(id)?.name || (active()?.spotId === id && active().title) || id;
   // Where a walk was: a spot, or a place Lucas named and pinned himself.
   // A spot taken out of the app since: its id read as words, and said so.
   const goneName = (id) => `${String(id || 'Unknown spot').replace(/-dusk$/, '').split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} (no longer listed)`;
@@ -136,7 +137,7 @@ export function renderLog(root, data, ctx = {}) {
 
   // Resumes by itself after a reload: the walk in progress is in storage.
   let onFix = () => {};
-  const tracker = createTracker({ geo, get: active, set: setActive, onUpdate: () => onFix() });
+  const tracker = createTracker({ geo, recorder: walkRecorder(), get: active, set: setActive, onUpdate: () => onFix() });
 
   function allLogs() {
     const local = localLogs().map((l) => ({ ...l, origin: l.editsRepo ? 'edited' : 'phone' }));
@@ -596,7 +597,7 @@ export function renderLog(root, data, ctx = {}) {
       walkMap() ? open : null,
       tracker.available ? el('div', { class: 'card tile lg-gps' },
         el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'GPS track'), el('span', { class: 'meta', id: 'lg-gps-state' }, gpsText())), gpsBtn),
-        walk.gps ? el('p', { class: 'meta' }, 'Keep this page open. Phones pause GPS when the screen locks.') : null) : null,
+        walk.gps ? el('p', { class: 'meta' }, tracker.background || 'Keep this page open. Phones pause GPS when the screen locks.') : null) : null,
       el('p', { class: 'meta lg-help' }, 'Tap a species when you find it: once for heard, twice for seen. Anything not tapped counts as a blank when you finish.'),
       ...parts.finds(),
       ...parts.extras(),
@@ -1166,7 +1167,7 @@ export function renderLog(root, data, ctx = {}) {
       photoStore.removePhotos('active').catch(() => {});
       const startedAt = nowTime();
       const before = scoreNow(spotId, 'start');
-      setActive({ spotId, date: nightDate(startedAt), startedAt, gps: tracker.available, ...(before ? { before } : {}), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
+      setActive({ spotId, title: spotName(spotId), date: nightDate(startedAt), startedAt, gps: tracker.available, ...(before ? { before } : {}), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
       flashMsg = null;
       // Scores still loading: save today's as soon as it is in.
       if (!before) getScorer()?.whenAll().then(() => { const w = active(); const b = w?.startedAt === startedAt && !w.before && scoreNow(spotId, 'start'); if (b) { w.before = b; setActive(w); } }, () => {});
@@ -1221,7 +1222,9 @@ export function renderLog(root, data, ctx = {}) {
     if (!top && !walk && view === 'home' && homePicker?.open && homePicker.node.isConnected) { drawLater = true; return; }
     drawLater = false;
     let parts;
-    if (walk && spots.has(walk.spotId)) parts = liveView(walk);
+    // Even if the list of spots did not load (no signal): a running walk must never look gone,
+    // or starting another would write over it.
+    if (walk) parts = liveView(walk);
     else {
       stopTimer();
       tracker.stop();
@@ -1249,7 +1252,7 @@ export function renderLog(root, data, ctx = {}) {
     /** The map is ready: a walk in progress goes straight back to it. */
     resume() {
       const w = active();
-      if (!w || !spots.has(w.spotId)) return false;
+      if (!w) return false;
       draw();
       return openLiveMap();
     },

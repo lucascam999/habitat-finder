@@ -1,0 +1,191 @@
+// Runs the real Android app in an emulator and records a walk with it, the hard
+// way: screen locked for over 5 minutes, app swiped away, app killed, no site.
+// Usage: node app/test/android.mjs <app-debug.apk> <picture folder>
+import { spawn, execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { setTimeout as wait } from 'node:timers/promises';
+import { _android as android } from 'playwright';
+
+const [apk, out] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const PKG = 'io.github.lucascam999.herpfinder';
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1e8 });
+const sh = (cmd) => adb('shell', cmd);
+const step = (s) => console.log(`\n== ${s}`);
+const picture = (name) => writeFileSync(`${out}/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 }));
+
+// A made-up line south, about 17 m a step. Every 20 s, so a walking pace.
+let lat = -33.7;
+const LNG = 151.1;
+const here = () => adb('emu', 'geo', 'fix', String(LNG), lat.toFixed(6), '100', '10');
+let gps = null;
+const holdGps = () => { gps ??= setInterval(() => { try { here(); } catch { /* emulator busy */ } }, 1000); };
+async function walkOn(steps) {
+  const from = lat;
+  for (let i = 0; i < steps; i++) { lat -= 0.00015; await wait(20000); }
+  return { from, to: lat };
+}
+
+let server = null;
+const serve = async () => {
+  server = spawn('node', ['scripts/serve.mjs', '4173'], { env: { ...process.env, SITE_DIR: '_site' }, stdio: 'inherit' });
+  await wait(2000);
+};
+const stopServing = async () => { server.kill(); server = null; await wait(500); };
+
+const [device] = await android.devices();
+device.setDefaultTimeout(90000);
+const launch = () => sh(`am start -W -n ${PKG}/.MainActivity`);
+async function openPage() {
+  const view = await device.webView({ pkg: PKG });
+  const page = await view.page();
+  page.on('pageerror', (e) => console.log('pageerror', e.message));
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
+  return page;
+}
+const ready = (page) => page.locator('body[data-ready="true"]').waitFor({ state: 'attached', timeout: 180000 });
+const active = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hf.activeWalk.v1')));
+const recording = () => /ServiceRecord/.test(sh(`dumpsys activity services ${PKG}/io.github.lucascam999.walkrecorder.WalkRecorderService`));
+/** Points on the stretch just walked, and no dropout marked anywhere in the track. */
+function check(walk, { from, to }, what) {
+  const on = walk.track.filter((p) => p[0] < from - 0.0001 && p[0] >= to - 1e-5);
+  const want = Math.round((from - to) / 0.00015);
+  console.log(what, `${on.length} of ${want} steps kept, ${walk.track.filter((p) => p[3]).length} gaps in the whole track of ${walk.track.length}`);
+  assert.ok(on.length >= want - 2, `${what}: lost points`);
+  assert.equal(walk.track.filter((p) => p[3]).length, 0, `${what}: gap marked`);
+}
+
+let failed = null;
+try {
+  adb('reverse', 'tcp:4173', 'tcp:4173');
+  sh('settings put system screen_off_timeout 1800000');
+  adb('install', '-r', apk);
+  sh(`pm grant ${PKG} android.permission.ACCESS_FINE_LOCATION`);
+  sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`);
+  sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
+  holdGps();
+
+  step('First ever open with no site: the app says so instead of a blank page');
+  launch();
+  await wait(12000);
+  picture('1-no-signal');
+  let page = await openPage();
+  assert.match(await page.locator('body').innerText(), /No signal/);
+
+  step('The site opens in the app');
+  await serve();
+  await page.locator('button').click();
+  await wait(5000);
+  page = await openPage();
+  await ready(page);
+  console.log('web view', await page.evaluate(() => navigator.userAgent));
+  console.log('insets', await page.evaluate(() => { const d = document.createElement('div'); d.style.paddingTop = 'env(safe-area-inset-top)'; document.body.append(d); const t = getComputedStyle(d).paddingTop; d.remove(); return t; }));
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.app), 'android');
+  assert.equal(await page.evaluate(() => typeof navigator.share), 'function');
+  await page.evaluate(() => { document.querySelector('[data-welcome-skip]')?.click(); });
+  await wait(3000);
+  picture('2-open');
+
+  step('Start a walk');
+  await page.evaluate(() => { document.querySelector('[data-tab="me"]').click(); document.querySelector('[data-me-pane="walks"]').click(); });
+  await page.evaluate(() => document.querySelector('#tab-log .lg-where-arrow').click());
+  const spot = await page.evaluate(() => { const b = document.querySelector('#tab-log [data-where]'); b.click(); return b.dataset.where; });
+  console.log('spot', spot);
+  await page.evaluate(() => [...document.querySelectorAll('#tab-log button')].find((b) => b.textContent === 'Start walk').click());
+  await page.locator('.wk-panel').waitFor();
+  await wait(8000);
+  assert.ok(recording(), 'recorder running');
+  await walkOn(2);
+  assert.ok((await active(page)).track.length >= 2, 'track while the app is open');
+  assert.match(await page.locator('.wk-panel').innerText(), /Keeps recording with the phone locked/);
+  picture('3-walk');
+
+  step('Phone locked for over 6 minutes');
+  sh('input keyevent 223');
+  const locked = await walkOn(19);
+  sh('input keyevent 224');
+  sh('wm dismiss-keyguard');
+  await wait(1000);
+  launch();
+  await wait(6000);
+  check(await active(page), locked, 'Locked:');
+  sh('cmd statusbar expand-notifications');
+  await wait(2000);
+  picture('4-notice');
+  sh('cmd statusbar collapse');
+
+  step('App swiped away');
+  sh('input keyevent 187');
+  await wait(3000);
+  const [w, h] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
+  sh(`input swipe ${w / 2} ${Math.round(h * 0.5)} ${w / 2} ${Math.round(h * 0.05)} 150`);
+  await wait(3000);
+  assert.ok(!new RegExp(`Task\\{[^}]*${PKG}`).test(sh('dumpsys activity recents').split('Visible recent tasks')[0]), 'the app is off the recent list');
+  assert.ok(recording(), 'still recording after a swipe away');
+  const swiped = await walkOn(5);
+  launch();
+  await wait(4000);
+  page = await openPage();
+  await ready(page);
+  await page.locator('.wk-panel').waitFor();
+  await wait(4000);
+  check(await active(page), swiped, 'Swiped away:');
+  picture('5-back-after-swipe');
+
+  step('App killed while in the background');
+  sh('input keyevent 3');
+  await wait(8000); // let the page finish saving
+  sh(`run-as ${PKG} sh -c 'kill -9 $(pidof ${PKG})'`);
+  await wait(15000);
+  assert.ok(recording(), 'Android started the recorder again');
+  const killed = await walkOn(5);
+
+  step('And opened with no site');
+  await stopServing();
+  launch();
+  await wait(12000);
+  picture('6-no-signal-mid-walk');
+  page = await openPage();
+  const text = await page.locator('body').innerText();
+  console.log(text.slice(0, 200));
+  assert.match(text, /walk is safe/);
+  await serve();
+  await page.locator('button').click();
+  await wait(5000);
+  page = await openPage();
+  await ready(page);
+  await page.locator('.wk-panel').waitFor();
+  await wait(4000);
+  check(await active(page), killed, 'Killed:');
+
+  step('Finish');
+  await page.locator('[data-wk-finish]').click();
+  await page.locator('[data-wk-finish]').click();
+  await wait(5000);
+  const logs = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1')));
+  assert.equal(logs.length, 1);
+  console.log('saved walk:', logs[0].track.length, 'points,', logs[0].km, 'km');
+  assert.equal(await active(page), null);
+  assert.ok(!recording(), 'recorder stopped');
+  assert.match(sh(`run-as ${PKG} ls no_backup`), /^(?![\s\S]*walk-fixes)/);
+  picture('7-review');
+
+  step('A file goes to the share sheet, and back leaves the app open');
+  await page.evaluate(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['test'], { type: 'text/plain' })); a.download = 'walk.txt'; document.body.append(a); a.click(); a.remove(); });
+  await wait(4000);
+  assert.match(sh('dumpsys activity activities | grep -i resumed'), /Chooser|Resolver|intentresolver/i);
+  picture('8-share');
+  sh('input keyevent 4');
+  await wait(1500);
+  console.log('\nAll good.');
+} catch (err) {
+  failed = err;
+  console.error(err);
+  try { picture('failed'); writeFileSync(`${out}/logcat.txt`, adb('logcat', '-d')); } catch { /* emulator gone */ }
+} finally {
+  clearInterval(gps);
+  server?.kill();
+  await device.close().catch(() => {});
+}
+process.exit(failed ? 1 : 0);

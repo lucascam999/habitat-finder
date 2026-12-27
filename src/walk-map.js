@@ -212,7 +212,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       const gaps = gapCount(walk.track);
       const status = !w.tracker.available ? 'No GPS on this device'
         : !walk.gps ? 'GPS paused'
-          : st.error || (fix ? `Tracking, good to ${Math.round(fix.accuracy)} m${gaps ? `, ${gaps} gap${gaps === 1 ? '' : 's'}` : ''}` : 'Waiting for GPS...');
+          : st.error || (fix ? `${w.tracker.background ? 'Recording' : 'Tracking'}, good to ${Math.round(fix.accuracy)} m${gaps ? `, ${gaps} gap${gaps === 1 ? '' : 's'}` : ''}` : 'Waiting for GPS...');
       f.head.replaceChildren(
         button('\u2039', { class: 'wk-back', 'aria-label': 'Back to the log' }, () => { close(); w.onList(); }),
         el('div', { class: 'wk-title' }, el('b', {}, f.title), el('small', { id: 'wk-gps', role: 'status' }, status)),
@@ -242,7 +242,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
         el('div', { class: 'wk-row' }, button('Photo or note', { class: 'btn' }, () => go('extras')),
           w.tracker.available ? button(walk.gps ? 'Pause GPS' : 'Start GPS', { class: 'btn', 'data-wk-gps': '' }, () => { w.onGps(); paint(); }) : null,
           finish),
-        el('p', { class: 'meta' }, walk.gps ? `${st.awake ? 'Screen kept on while this is open.' : 'Keep this page open and the screen on.'} GPS stops if you lock the phone or switch apps, and the gap is marked.` : 'Finds are only pinned to the map while GPS is on.'));
+        el('p', { class: 'meta' }, walk.gps ? w.tracker.background || `${st.awake ? 'Screen kept on while this is open.' : 'Keep this page open and the screen on.'} GPS stops if you lock the phone or switch apps, and the gap is marked.` : 'Finds are only pinned to the map while GPS is on.'));
     }
     function go(v) { view = v; drawView(); }
     function drawView() {

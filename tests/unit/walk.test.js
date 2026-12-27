@@ -52,6 +52,19 @@ test('a track marks GPS dropouts and jumps, but not standing still', () => {
   assert.equal((toGpx({ date: 'x', track: t }, 'n').match(/<trkseg>/g)).length, 3);
 });
 
+test('weak GPS keeps a rough point a minute, once it moved further than it could be wrong', () => {
+  const t = [];
+  const fix = (lat, accuracy) => ({ lat, lng: 151.1, accuracy });
+  addTrackFix(t, fix(-33.7, 80), at(0));
+  assert.deepEqual(t, [[-33.7, 151.1, at(0), 0, 80]]);
+  assert.equal(addTrackFix(t, fix(-33.7005, 80), at(70), at(65)), false); // 56 m, inside its own error
+  assert.equal(addTrackFix(t, fix(-33.701, 80), at(30), at(25)), false); // 111 m, but too soon
+  assert.equal(addTrackFix(t, fix(-33.701, 80), at(90), at(85)), true);
+  assert.equal(addTrackFix(t, fix(-33.702, 101), at(200), at(195)), false);
+  assert.equal(gapCount(t), 0);
+  assert.equal((toGpx({ date: 'x', track: t }, 'n').match(/<trkseg>/g)).length, 1);
+});
+
 test('GPS speed splits walking from driving, ignoring a short burst', () => {
   const t = [];
   let lat = -33.7;

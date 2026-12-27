@@ -476,3 +476,22 @@ test('Pending observations: Add all puts each walk\u2019s animals on it, with un
   await page.getByRole('button', { name: 'Back to the log' }).click();
   await expect(box).toHaveCount(0);
 });
+
+test('a running walk is never hidden when the list of spots cannot load', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -33.7193, longitude: 151.1501, accuracy: 6 });
+  await openLog(page);
+  await pickWhere(page, 'darri-track');
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  const title = await page.locator('.wk-title b').textContent();
+  await expect(page.locator('#wk-gps')).toContainText('good to 6 m');
+  // An empty list rather than a failed request: Chromium writes those in the console, which fails every test here.
+  await page.route(/data\/spots\.json/, (r) => r.fulfill({ contentType: 'application/json', body: '{"schemaVersion":1,"spots":[]}' }));
+  await page.reload();
+  await ready(page);
+  await expect(page.locator('.wk-panel')).toBeVisible();
+  await expect(page.locator('.wk-title b')).toHaveText(title);
+  await page.locator('[data-wk-finish]').click();
+  await page.locator('[data-wk-finish]').click();
+  await expect.poll(async () => (await logs(page)).length).toBe(1);
+});

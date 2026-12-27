@@ -1,3 +1,4 @@
+import { setUpApp } from './native.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
@@ -2129,6 +2130,7 @@ function renderIssues(issues) {
 }
 
 async function start() {
+  setUpApp();
   watchTheme(() => mapCtl?.refreshTheme());
   const line = document.getElementById('loading-line');
   if (line) trackLoading(line);

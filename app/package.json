@@ -1,0 +1,21 @@
+{
+  "name": "herp-finder-app",
+  "private": true,
+  "type": "module",
+  "description": "The Android and iPhone app around the live Herp Finder site. See README.md.",
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/share": "9.0.3",
+    "herp-walk-recorder": "file:walk-recorder"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

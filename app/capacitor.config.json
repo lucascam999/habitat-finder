@@ -1,0 +1,20 @@
+{
+  "appId": "io.github.lucascam999.herpfinder",
+  "appName": "Herp Finder",
+  "webDir": "web",
+  "appendUserAgent": "HerpFinderApp",
+  "backgroundColor": "#0e1411",
+  "server": {
+    "url": "https://lucascam999.github.io/habitat-finder/",
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
