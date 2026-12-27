@@ -267,6 +267,110 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "mallee-woodland",
+      "name": "Mallee and dry inland woodland",
+      "formations": [
+        "Semi-arid Woodlands"
+      ],
+      "mapUnits": [],
+      "potential": {
+        "frogs": {
+          "likelihood": "occasional",
+          "why": "Dry ground for most of the year. Surveys in the dry north-west found frogs after rain and floods, but mallee trapping in the Scotia country found only one frog species.",
+          "judgementCall": true,
+          "evidence": [
+            "farquhar-2025-mallee-reptiles",
+            "bushblitz-2010-nsw-qld"
+          ]
+        },
+        "snakes": {
+          "likelihood": "possible",
+          "why": "Night snakes such as shovel-nosed snakes and blind snakes live in the litter and sand, but trapping catches few: 5 front-fanged snakes among 480 reptiles near Balranald.",
+          "judgementCall": true,
+          "evidence": [
+            "farquhar-2025-mallee-reptiles",
+            "simpson-2023-mallee-reptiles"
+          ]
+        },
+        "geckos": {
+          "likelihood": "likely",
+          "why": "Seven kinds of gecko were trapped at one mallee property, with the Beaded Gecko and Jewelled Gecko the most caught.",
+          "judgementCall": true,
+          "evidence": [
+            "farquhar-2025-mallee-reptiles",
+            "sass-2006-nombinnie"
+          ]
+        },
+        "dusk": {
+          "likelihood": "likely",
+          "why": "Skinks and dragons make up most reptiles in mallee: 31 reptile species were found near Balranald, and 50 are known from Nombinnie.",
+          "judgementCall": true,
+          "evidence": [
+            "simpson-2023-mallee-reptiles",
+            "sass-2006-nombinnie"
+          ]
+        }
+      },
+      "notes": "Takes the SVTM formation Semi-arid Woodlands: mallee, cypress pine, bimble box, rocky hill and floodplain woodlands of the dry inland. A species researched as living in woodland counts as at home here (src/spot-habitat.js).",
+      "sources": [
+        {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3",
+          "title": "NSW State Vegetation Type Map, extant PCTs (vegetation formation per polygon)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "saltbush-mulga",
+      "name": "Saltbush and mulga country",
+      "formations": [
+        "Arid Shrublands"
+      ],
+      "mapUnits": [],
+      "potential": {
+        "frogs": {
+          "likelihood": "possible",
+          "why": "Quiet when dry. After rain and floods, surveys recorded 12 kinds of frog at Gundabooka and 11 at Toorale, both reserves with a mix of dry country and floodplain.",
+          "judgementCall": true,
+          "evidence": [
+            "bushblitz-2010-nsw-qld"
+          ]
+        },
+        "snakes": {
+          "likelihood": "possible",
+          "why": "Burrowing night snakes such as the Narrow-banded Snake use open shrubland, sheltering under timber and in soil cracks. They are seldom seen.",
+          "judgementCall": true,
+          "evidence": [
+            "bionet-narrow-banded-snake"
+          ]
+        },
+        "geckos": {
+          "likelihood": "possible",
+          "why": "Ground geckos hunt on open soil at night. The surveys read so far cover whole reserves rather than this habitat alone, so this is an estimate.",
+          "judgementCall": true,
+          "evidence": [
+            "bushblitz-2010-nsw-qld"
+          ]
+        },
+        "dusk": {
+          "likelihood": "likely",
+          "why": "Open, sunny ground suits dragons and skinks: 17 reptile species were recorded at Gundabooka and 19 at Toorale on short visits.",
+          "judgementCall": true,
+          "evidence": [
+            "bushblitz-2010-nsw-qld"
+          ]
+        }
+      },
+      "notes": "Takes the SVTM formation Arid Shrublands: mulga and other acacia shrublands, and saltbush and bluebush plains.",
+      "sources": [
+        {
+          "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3",
+          "title": "NSW State Vegetation Type Map, extant PCTs (vegetation formation per polygon)",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }

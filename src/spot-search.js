@@ -6,6 +6,8 @@ const ZONE_WORDS = {
   'wet-forest-gully': 'wet forest gully rainforest moist',
   'woodland-ridge': 'woodland ridge dry forest',
   'grassy-woodland': 'grassy woodland grassland box gum grass',
+  'mallee-woodland': 'mallee dry inland woodland cypress pine bimble box semi-arid',
+  'saltbush-mulga': 'saltbush bluebush mulga shrubland arid desert outback',
   'heath-rock': 'heath rock sandstone outcrop',
   'wetland-creek': 'wetland creek swamp stream water'
 };

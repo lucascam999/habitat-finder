@@ -34,7 +34,7 @@ export const WHY = Object.freeze({
 
 const NOUN = { frogs: 'frogs', snakes: 'snakes', geckos: 'geckos', [DAY_GROUP]: 'day reptiles' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const HABITAT = { 'wet-forest-gully': 'wet gully forest', 'woodland-ridge': 'woodland', 'heath-rock': 'rocky heath', 'wetland-creek': 'wetland', 'grassy-woodland': 'grassy woodland' };
+const HABITAT = { 'wet-forest-gully': 'wet gully forest', 'woodland-ridge': 'woodland', 'heath-rock': 'rocky heath', 'wetland-creek': 'wetland', 'grassy-woodland': 'grassy woodland', 'mallee-woodland': 'dry inland woodland', 'saltbush-mulga': 'saltbush and mulga' };
 // Plainly good weather is often just the absence of bad, so it ranks lower.
 const DEFAULT_GOOD = new Set(['rainDuring', 'windMax', 'cloudWindow', 'moonlight', 'meanMin10']);
 const SKIP = new Set(['dayPart']); // the best hours are already the ones scored

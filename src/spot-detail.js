@@ -27,6 +27,8 @@ const ZONE_LABEL = {
   'wet-forest-gully': 'Wet forest, gully',
   'woodland-ridge': 'Woodland, ridge',
   'grassy-woodland': 'Grassy woodland, grassland',
+  'mallee-woodland': 'Mallee, dry inland woodland',
+  'saltbush-mulga': 'Saltbush, mulga',
   'heath-rock': 'Heath and rock',
   'wetland-creek': 'Wetland, creek',
   none: 'Unmapped or cleared'
