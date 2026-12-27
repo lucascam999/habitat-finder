@@ -1716,6 +1716,8 @@ function startBackup(data) {
       if (document.body.dataset.view === 'me' && !document.activeElement?.closest?.('input, textarea')) meApi?.refresh();
     }
   });
+  // The frog listener (live for one evening, 27 Dec 2026) left a 57 MB download behind.
+  globalThis.caches?.delete('hf-frog-sound-v1').catch(() => {});
   backup.onSynced(() => sharing.sync());
   document.querySelector('[data-tab="me"]')?.setAttribute('data-asks', String(sharing.asks().length));
   backup.settle().catch((err) => console.warn('[habitat-finder] photos', err));
@@ -2089,6 +2091,7 @@ const RENDERERS = {
       openSpecies: (id, from) => { if (from !== 'life') { openSpecies(id); return; } intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
       onSavedChange: () => { savedChanged(); drawTonight(); },
       // A new iNaturalist username swaps whose walks show (Lucas's repo walks are his phone only).
+      onFrogid: () => intelApi?.lifeNodes(), // works the life list out again before Me shows its count
       onUserChange: () => {
         refreshWalked(data);
         meApi?.resetWalks();

@@ -173,14 +173,13 @@ export function setPick(id, pick, store = globalThis.localStorage) { return writ
 /**
  * A walk's own iNaturalist sightings, one line per kind of animal:
  * { others: shown, herps: frogs and reptiles not logged yet, more: the rest,
- * confirmed: logged ones iNaturalist agrees on,
- * toAdd: every reptile or frog sighting for addFromInat(), one row each,
+ * toAdd: every reptile or frog sighting for addFromInat(), one row each (`wait`: a sound nobody has agreed on),
  * unnamed: reptiles and frogs with no species in our list,
  * pending: could be from another walk, each with `walks` it could be }.
  * `walks` are all of his walks, as for walkOf(). Pending ones count nowhere.
  */
 export function walkSightings(log, cache, { loc, trails = [], walks = null, walkOf: chosen = {}, list = [], picks = {}, speciesByTaxon = new Map() } = {}) {
-  const out = { others: [], herps: [], more: [], confirmed: [], pending: [], toAdd: [], unnamed: [] };
+  const out = { others: [], herps: [], more: [], pending: [], toAdd: [], unnamed: [] };
   const night = (walks || [{ log, loc, trails }]).filter((w) => Math.abs(Date.parse(w.log.date) - Date.parse(log.date)) <= 86400000);
   const seen = new Set();
   const logged = new Map((log.found || []).map((f) => [f.speciesId, f]));
@@ -197,14 +196,14 @@ export function walkSightings(log, cache, { loc, trails = [], walks = null, walk
       const f = logged.get(ours);
       // One he tapped himself may be this same animal, so only finds that came from iNaturalist grow.
       if (!ours) out.unnamed.push({ id: o.id, name: t.common, exact: ['species', 'subspecies'].includes(t.rank) });
-      else if (!f || (f.inat && !f.inat.includes(o.id))) out.toAdd.push({ id: o.id, speciesId: ours, at: o.at, pt, ...(o.sound ? { sound: true, agreed: o.grade === 'research' } : {}) });
+      else if (!f || (f.inat && !f.inat.includes(o.id))) out.toAdd.push({ id: o.id, speciesId: ours, at: o.at, pt, ...(o.sound ? { sound: true, ...(o.grade === 'research' ? {} : { wait: true }) } : {}) });
     }
     if (!whose.pending && seen.has(key)) continue;
     const row = { id: o.id, name: t.common, at: o.at, sure: match === 'yes', hidden: o.hidden, photo: o.photo, url: `https://www.inaturalist.org/observations/${o.id}` };
     if (herp) {
       if (!ours || picks[o.id] === 'remove') continue;
       if (whose.pending) { out.pending.push({ ...row, walks: whose.pending }); continue; }
-      if (logged.has(ours)) { if (o.grade === 'research' && match === 'yes') out.confirmed.push({ ...row, speciesId: ours }); continue; }
+      if (logged.has(ours)) continue;
       seen.add(key);
       out.herps.push({ ...row, speciesId: ours });
       continue;
@@ -246,15 +245,15 @@ export function addFromInat(found, rows) {
     }
     const f = out.find((y) => y.speciesId === x.speciesId);
     if (!f) {
-      out.push({ speciesId: x.speciesId, ...(x.sound ? { how: 'heard', ...(x.agreed ? {} : { guess: true }) } : { how: 'seen', count: 1 }), at, inat: [x.id], ...(pts.length ? { pts } : {}), ...(tags ? { tags } : {}) });
+      out.push({ speciesId: x.speciesId, ...(x.sound ? { how: 'heard' } : { how: 'seen', count: 1 }), at, inat: [x.id], ...(pts.length ? { pts } : {}), ...(tags ? { tags } : {}) });
       continue;
     }
     f.inat = [...(f.inat || []), x.id];
     if (pts.length) f.pts = [...(f.pts || []), ...pts];
-    if (x.sound) { if (x.agreed) delete f.guess; continue; }
+    delete f.guess;
+    if (x.sound) continue;
     f.count = f.how === 'seen' ? (f.count || 1) + 1 : 1;
     f.how = 'seen';
-    delete f.guess;
   }
   return out;
 }

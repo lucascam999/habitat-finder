@@ -20,9 +20,9 @@ import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { biggestShifts } from './walk-species.js';
 import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
+import { frogMatcher, placeCaptures, readFrogid, writeFrogid } from './frogid.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
-import { createFrogPanel } from './frog-panel.js';
 import { conditionsChart } from './intel.js';
 import { recordCounts } from './forecast-fit.js';
 import { targetMark } from './marks.js';
@@ -32,11 +32,10 @@ import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
-import { UPLOAD_URL, callFile, callFor, canSend, reassignCalls, removeCall, removeCalls, saveCall, sendCall } from './call-store.js';
 import { cachedFindObs, getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { assign, assignCard, toAssign } from './inat-assign.js';
 import { placedFinds, spotsNearFinds } from './inat-finds.js';
-import { addFromInat, cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkSightings } from './inat-walks.js';
+import { addFromInat, cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkOf, walkSightings } from './inat-walks.js';
 import { backupOn, logsChanged } from './backup.js';
 import { home as startPoint } from './home.js';
 import { JOINED_KEY, readJoined } from './shared-core.js';
@@ -173,27 +172,6 @@ export function renderLog(root, data, ctx = {}) {
       }
     }).catch(() => {});
     return strip;
-  }
-
-  // To iNaturalist through the phone's own share sheet, or as a saved file
-  // where the browser cannot share sounds.
-  async function send(call) {
-    const file = callFile(call);
-    if (canSend(file) && await sendCall(call)) return;
-    download(file.name, file, file.type);
-  }
-  // A kept call on the night review: play it, send it.
-  function callBox(logId, id) {
-    const box = el('div', { class: 'lg-call', 'data-call': id });
-    callFor(logId, id).then((c) => {
-      if (!c) return;
-      const go = el('button', { type: 'button', class: 'btn', 'data-send-call': id }, 'Send to iNaturalist');
-      go.addEventListener('click', () => send(c));
-      box.append(el('audio', { controls: true, src: URL.createObjectURL(callFile(c)), 'aria-label': `Call: ${speciesName(id)}` }), go,
-        el('p', { class: 'meta' }, `Set the time there to ${clockText(c.at)}, ${new Date(c.at).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Australia/Sydney' })}, and the place. When someone there agrees on the frog, this changes to heard. No iNaturalist app? `,
-          el('a', { href: UPLOAD_URL, target: '_blank', rel: 'noopener' }, 'Upload on the website'), '.'));
-    }).catch(() => {});
-    return box;
   }
 
   function photoButton(onFiles, label = 'Add photos') {
@@ -501,10 +479,6 @@ export function renderLog(root, data, ctx = {}) {
     note.addEventListener('input', () => { walk.note = note.value; keep(); });
     return {
       keep,
-      // From the frog switch: a sound guess, until he or iNaturalist says otherwise.
-      addHeard: (id, call) => { if (call) saveCall('active', id, call).catch(() => {}); const pts = herePoint(); walk.finds[id] = { how: 'heard', guess: true, at: nowTime(), ...(pts ? { pts } : {}) }; changed(); },
-      removeHeard: (id) => { removeCall('active', id).catch(() => {}); delete walk.finds[id]; changed(); },
-      setListen: (on) => { walk.listen = on; keep(); },
       finds: () => [findsGrid(walk.spotId, walk.finds, changed, { stamp: true }), addSpeciesField(walk.finds, changed, { stamp: true })],
       extras: () => [
         el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
@@ -534,7 +508,6 @@ export function renderLog(root, data, ctx = {}) {
     });
     if (id) {
       photoStore.reassign('active', id).then((n) => { if (n) { logsChanged(); draw(); } }).catch(() => {});
-      reassignCalls('active', id).then(draw).catch(() => {});
       setActive(null);
       const n = Object.keys(walk.finds).length;
       flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved with nothing found. That still helps your scores.');
@@ -556,11 +529,6 @@ export function renderLog(root, data, ctx = {}) {
       elapsed: () => elapsed(walk.startedAt),
       found: () => foundFrom(active()?.finds || {}),
       finds: () => shared.finds(), extras: () => shared.extras(),
-      frogs: () => createFrogPanel({
-        data, spot: spots.get(walk.spotId), isOn: () => Boolean(walk.listen), setOn: (on) => shared.setListen(on),
-        found: () => walk.finds, onAdd: (id, call) => shared.addHeard(id, call), onRemove: (id) => shared.removeHeard(id),
-        onSend: (id) => callFor('active', id).then((c) => c && send(c)).catch(() => {})
-      }),
       onGps: () => { toggleGps(); const w = active(); if (w) Object.assign(walk, { gps: w.gps }); },
       onFinish: finishWalk,
       onList: () => { shared = null; draw({ top: true }); }
@@ -585,7 +553,7 @@ export function renderLog(root, data, ctx = {}) {
     finish.addEventListener('click', finishWalk);
     const cancel = el('button', { type: 'button', class: 'btn ghost' }, 'Discard walk');
     cancel.addEventListener('click', () => {
-      if (cancel.dataset.confirm) { tracker.stop(); photoStore.removePhotos('active').catch(() => {}); removeCalls('active').catch(() => {}); setActive(null); draw({ top: true }); return; }
+      if (cancel.dataset.confirm) { tracker.stop(); photoStore.removePhotos('active').catch(() => {}); setActive(null); draw({ top: true }); return; }
       cancel.dataset.confirm = '1';
       cancel.textContent = 'Tap again to discard';
       setTimeout(() => { if (cancel.isConnected) { delete cancel.dataset.confirm; cancel.textContent = 'Discard walk'; } }, 4000);
@@ -649,35 +617,39 @@ export function renderLog(root, data, ctx = {}) {
   const placeOf = (log) => ({ log, loc: spots.get(log.spotId)?.location || log.place || null, trails: trailsOf(log.spotId) });
   // Which walk or spot a sighting is from goes by the mapped lines, so nothing is said until they are here.
   let linesIn = true;
+  // FrogID's confirmed frogs go on the walk they were recorded on (src/frogid.js).
+  const waiting = () => Object.values(readFrogid(storage)).some((c) => !c.walk);
+  const frogOf = frogMatcher(data.species);
+  function placeFrogid() {
+    needLines();
+    if (!linesIn || !waiting()) return;
+    const mine = allLogs().filter((l) => l.origin !== 'joined').map(placeOf);
+    const walkFor = (c) => (c.lat === null || c.lng === null ? null : walkOf({ at: c.at, lat: c.lat, lng: c.lng, acc: c.acc, hidden: false }, mine)?.id ?? null);
+    const placed = placeCaptures(readFrogid(storage), walkFor, (id) => getLog(id).found, frogOf);
+    for (const [id, found] of placed.walks) if (!patchWalk(id, { found })) return;
+    try { writeFrogid(placed.saved, storage); } catch { /* full: tried again next time, and a frog already there is not added twice */ }
+  }
   let fetching = null;
   function needLines(log) {
     const lines = ctx.lines;
     if (!lines) return;
-    const cached = cachedWalkObs(storage)?.obs?.length || cachedFindObs(storage).length;
+    const cached = cachedWalkObs(storage)?.obs?.length || cachedFindObs(storage).length || waiting();
     const want = [...(log ? [log.spotId] : []), ...(cached ? [...allLogs().map((l) => l.spotId), ...spotsNearFinds(data.spots, lines.bounds, storage)] : [])].filter((id) => !lines.has(id));
     linesIn = !want.length;
     if (linesIn || fetching) return;
     fetching = lines.loadAll(want).then(() => {
       fetching = null;
-      confirmHeard();
+      placeFrogid();
       if (want.some(lines.has) && root.isConnected && latest.get(root) === mounted && !active() && (view === 'home' || view === 'review')) draw();
     });
   }
-  const NO_SIGHTINGS = { others: [], herps: [], more: [], confirmed: [], pending: [], toAdd: [], unnamed: [] };
+  const NO_SIGHTINGS = { others: [], herps: [], more: [], pending: [], toAdd: [], unnamed: [] };
   const sightingsFor = (log) => (linesIn ? walkSightings(log, cachedWalkObs(storage), { walks: allLogs().map(placeOf), walkOf: readWalkOf(storage), list: data['notable-animals'] || [], picks: readPicks(storage), speciesByTaxon: byTaxon }) : NO_SIGHTINGS);
-  // A frog heard by the phone and agreed on iNaturalist is a real find.
-  function confirmHeard() {
-    if (!linesIn) return;
-    const yes = new Map(localLogs().filter((l) => l.found?.some((f) => f.guess)).map((l) => [l.id, new Set(sightingsFor(getLog(l.id) || l).confirmed.map((x) => x.speciesId))]).filter(([, ids]) => ids.size));
-    const hit = (l, f) => f.guess && yes.get(l.id)?.has(f.speciesId);
-    if (![...yes.keys()].length || !localLogs().some((l) => l.found?.some((f) => hit(l, f)))) return;
-    saveLocal(localLogs().map((l) => (yes.has(l.id) ? { ...l, found: l.found.map((f) => { if (!hit(l, f)) return f; const { guess, ...sure } = f; return sure; }) } : l)));
-  }
   let asked = false;
   function loadSightings(force = false) {
     if (asked && !force) return;
     asked = true;
-    refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force }).then((c) => { confirmHeard(); if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
+    refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
   // "Update from iNaturalist" on the night review (Lucas, 28 Dec 2026): looks
   // now, and puts his reptiles and frogs from this walk on it by itself.
@@ -696,19 +668,21 @@ export function renderLog(root, data, ctx = {}) {
       const log = getLog(id);
       if (!log) { inatState = { id: null }; return; }
       if (!linesIn) { done('Could not load the tracks needed to match your sightings. Nothing was changed. Try again with a connection.'); return; }
-      confirmHeard();
       const now = getLog(id);
       const s = sightingsFor(now);
-      const found = addFromInat(now.found, s.toAdd);
-      if (s.toAdd.length && !patchWalk(id, { found })) { done('Could not save on this phone. Storage may be full or blocked.'); return; }
-      const n = s.toAdd.length;
-      const names = [...new Set(s.toAdd.map((x) => x.speciesId))].map((sp) => { const c = s.toAdd.filter((x) => x.speciesId === sp).length; return `${speciesName(sp)}${c > 1 ? ` x${c}` : ''}`; });
+      const add = s.toAdd.filter((x) => !x.wait);
+      const unsure = s.toAdd.filter((x) => x.wait);
+      const found = addFromInat(now.found, add);
+      if (add.length && !patchWalk(id, { found })) { done('Could not save on this phone. Storage may be full or blocked.'); return; }
+      const n = add.length;
+      const names = [...new Set(add.map((x) => x.speciesId))].map((sp) => { const c = add.filter((x) => x.speciesId === sp).length; return `${speciesName(sp)}${c > 1 ? ` x${c}` : ''}`; });
       const other = s.others.length + s.more.length;
       const noTime = cache.obs.filter((o) => !o.at && o.on === now.date).length;
       done([
         n ? `Added ${names.join(', ')}.` : 'No new frogs or reptiles for this walk. If you only just uploaded, give iNaturalist a little while and try again.',
         s.pending.length ? `${s.pending.length} could be from somewhere else: pick lower down.` : null,
         s.unnamed.length ? `Not added: ${s.unnamed.map((x) => `${x.name} (${x.exact ? 'not in the app\u2019s list' : 'no exact species yet'})`).join(', ')}.` : null,
+        unsure.length ? `Waiting: ${[...new Set(unsure.map((x) => speciesName(x.speciesId)))].join(', ')} (a sound only, and nobody on iNaturalist has agreed yet).` : null,
         noTime ? `${noTime} from that day ${noTime === 1 ? 'has' : 'have'} no time on iNaturalist, so the app can\u2019t tell which walk.` : null,
         other ? `${other} other animal${other === 1 ? ' is' : 's are'} lower down.` : null
       ].filter(Boolean).join(' '), n ? { before: now.found, after: JSON.stringify(getLog(id).found) } : {});
@@ -753,6 +727,11 @@ export function renderLog(root, data, ctx = {}) {
   // A new username mounts the Log again in the same place: the old one goes quiet.
   const mounted = {};
   latest.set(root, mounted);
+  globalThis.addEventListener?.('hf-frogid', () => {
+    if (!root.isConnected || latest.get(root) !== mounted) return;
+    placeFrogid();
+    if (view === 'home' && !active()) draw();
+  });
   globalThis.addEventListener?.('hf-finds', () => {
     if (!root.isConnected || latest.get(root) !== mounted) return;
     loadSightings(true);
@@ -828,7 +807,7 @@ export function renderLog(root, data, ctx = {}) {
           draw();
           refreshReview(log.id);
         },
-        sightings: log.joined ? null : sightingsFor(log), callBox: (id) => callBox(log.id, id),
+        sightings: log.joined ? null : sightingsFor(log),
         onPick: (obsId, pick) => { setPick(obsId, pick, storage); draw(); },
         otherWalks: allLogs().filter((l) => l.id !== log.id && l.date === log.date).map((l) => ({ id: l.id, name: whereName(l) })),
         walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
@@ -1047,7 +1026,6 @@ export function renderLog(root, data, ctx = {}) {
         }
         saveLocal(localLogs().filter((l) => l.id !== log.id));
         photoStore.removePhotos(log.id).catch(() => {});
-        removeCalls(log.id).catch(() => {});
         draw();
       });
       card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Saved' : 'Saved on this phone'), el('span', { class: 'lg-foot-btns' }, edit, del)));
@@ -1079,7 +1057,6 @@ export function renderLog(root, data, ctx = {}) {
     start.addEventListener('click', () => {
       lastSpotId = select.value;
       photoStore.removePhotos('active').catch(() => {});
-      removeCalls('active').catch(() => {});
       const startedAt = nowTime();
       const spotId = select.value;
       const before = scoreNow(spotId, 'start');
@@ -1154,6 +1131,7 @@ export function renderLog(root, data, ctx = {}) {
   }
 
   draw();
+  placeFrogid();
   return {
     redraw: draw,
     /** The map is ready: a walk in progress goes straight back to it. */

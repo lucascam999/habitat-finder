@@ -280,10 +280,11 @@ test('Update from iNaturalist: counts, calls, later uploads and renamed sighting
   const s = see(log, obs, { 7: 'remove' });
   assert.deepEqual(s.toAdd.map((x) => x.id), [2, 3, 4, 5]); // not the one he tapped himself, nor the one he took off
   assert.deepEqual(s.unnamed.map((x) => [x.id, x.exact]), [[6, false]]);
+  assert.deepEqual(s.toAdd.filter((x) => x.wait).map((x) => x.id), [4]); // a call nobody has agreed on waits for the button
   const found = addFromInat(log.found, s.toAdd);
   assert.deepEqual(found.map((f) => [f.speciesId, f.how, f.count, f.guess, f.pts?.length, f.inat]), [
     ['tapped', 'heard', undefined, undefined, undefined, undefined], ['gecko', 'seen', 2, undefined, 2, [2, 3]],
-    ['frog', 'heard', undefined, true, 1, [4]], ['snake', 'seen', 1, undefined, undefined, [5]]]); // a hidden place gives no pin
+    ['frog', 'heard', undefined, undefined, 1, [4]], ['snake', 'seen', 1, undefined, undefined, [5]]]); // a hidden place gives no pin
   assert.equal(log.found.length, 1);
   // Again with nothing new, then with one more upload and one renamed.
   assert.deepEqual(see({ ...log, found }, obs, { 7: 'remove' }).toAdd, []);
