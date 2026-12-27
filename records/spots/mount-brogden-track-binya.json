@@ -1,0 +1,138 @@
+{
+  "id": "mount-brogden-track-binya",
+  "name": "Mount Brogden track, Binya",
+  "subareaId": "cocoparra-range",
+  "location": {
+    "lat": -34.207,
+    "lng": 146.284,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Brogden picnic area",
+    "lat": -34.21575,
+    "lng": 146.2817,
+    "note": "Picnic area on Binya Forest Drive, named by NPWS as the start.",
+    "nightGate": {
+      "status": "none",
+      "why": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-brogden-walking-track/visitor-info",
+        "title": "NPWS: Mount Brogden walking track visitor info",
+        "checked": "2026-12-27"
+      },
+      "wet": "can-close",
+      "dirtKm": 3
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cocoparra-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Brogden Walking Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-brogden-walking-track/visitor-info",
+      "title": "NPWS: Mount Brogden walking track visitor info: 4.6 km return from Binya Forest Drive",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.207&lng=146.284&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 17,
+    "last90Days": 1,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Cypress, ironbark and rock",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "giant-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.4,
+    "ascentM": 189,
+    "surface": "Rough track with many steps"
+  },
+  "howTo": [
+    "Check trunks, bark edges, logs and rock faces by headlamp for geckos. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Lizards sun themselves on rocks and logs on warm mornings.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Rough, steep and hard to follow in the dark: carry a spare light",
+    "Very hot in summer: carry plenty of water",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-brogden-walking-track/visitor-info",
+        "title": "NPWS: Mount Brogden walking track visitor info: 4.6 km return from Binya Forest Drive",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.207&lng=146.284&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Binya"
+}

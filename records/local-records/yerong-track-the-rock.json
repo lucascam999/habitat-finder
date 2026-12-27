@@ -1,0 +1,60 @@
+{
+  "id": "yerong-track-the-rock",
+  "asOf": "2026-12-27",
+  "radiusKm": 3,
+  "herpTotal": 27,
+  "species": [
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "inland-carpet-python",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 6,
+      "last90": 0,
+      "visits": 5
+    },
+    {
+      "id": "ragged-snake-eyed-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "southern-rainbow-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-spiny-tailed-gecko",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tree-skink",
+      "allTime": 11,
+      "last90": 1,
+      "visits": 4
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.274&lng=147.077&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

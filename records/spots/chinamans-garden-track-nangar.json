@@ -1,34 +1,31 @@
 {
   "id": "chinamans-garden-track-nangar",
-  "name": "Terarra Creek track",
-  "formerNames": [
-    "Terarra Creek track, Nangar National Park"
-  ],
-  "suburb": "Eugowra",
-  "subareaId": "nangar",
+  "name": "Terarra Creek track, Nangar",
+  "subareaId": "nangar-goobang",
   "location": {
-    "lat": -33.417,
-    "lng": 148.504,
+    "lat": -33.41,
+    "lng": 148.506,
     "precision": "area"
   },
   "parking": {
-    "name": "Terarra Creek picnic area, Dripping Rock Road",
-    "lat": -33.41935,
-    "lng": 148.4985,
-    "note": "Clear ground at the campground entrance.",
+    "name": "Terarra Creek campground",
+    "lat": -33.4185,
+    "lng": 148.50243,
+    "note": "Gravel car park at the campground, named by NPWS.",
     "nightGate": {
-      "status": "none"
+      "status": "none",
+      "why": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here."
     },
     "roadIn": {
       "level": "unsealed",
-      "wet": "dry-only",
       "normalCar": "fine",
-      "dirtKm": 7,
       "source": {
-        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/chinamans-garden-walking-track/visitor-info",
-        "title": "NPWS: Chinamans Garden walking track visitor info",
-        "checked": "2026-12-26"
-      }
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/terarra-creek-camping-and-picnic-area/visitor-info",
+        "title": "NPWS: Terarra Creek campground visitor info",
+        "checked": "2026-12-27"
+      },
+      "wet": "can-close",
+      "dirtKm": 8
     }
   },
   "walkInKm": 0,
@@ -39,11 +36,11 @@
   "accessId": "nangar-np",
   "route": {
     "kind": "walking-track",
-    "name": "Chinaman's Garden Track",
+    "name": "Chinamans Garden Walking Track",
     "source": {
       "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/chinamans-garden-walking-track/visitor-info",
-      "title": "NPWS: walking track from Terarra Creek campground and picnic area, 2WD in dry weather only, Nangar always open",
-      "checked": "2026-12-26"
+      "title": "NPWS: Chinamans Garden walking track visitor info: starts at Terarra Creek campground",
+      "checked": "2026-12-27"
     }
   },
   "tenure": {
@@ -52,32 +49,32 @@
     "source": {
       "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
       "title": "NPWS Estate layer: route is on public park land",
-      "checked": "2026-12-26"
+      "checked": "2026-12-27"
     }
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-33.417&lng=148.504&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-33.41&lng=148.506&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-27"
     },
     "radiusKm": 3,
-    "allTime": 14,
+    "allTime": 13,
     "last90Days": 0,
     "checked": "2026-12-27"
   },
   "zones": [
     {
-      "name": "Dry forest beside the track",
-      "habitat": "grassy-woodland",
+      "name": "Dry forest and cypress",
+      "habitat": "woodland-ridge",
       "targets": [
         {
-          "speciesId": "broad-palmed-rocket-frog",
+          "speciesId": "perons-tree-frog",
           "group": "frogs",
-          "likelihood": "possible"
+          "likelihood": "likely"
         },
         {
-          "speciesId": "spotted-marsh-frog",
+          "speciesId": "brown-toadlet",
           "group": "frogs",
           "likelihood": "occasional"
         },
@@ -87,12 +84,17 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "robust-ctenotus",
+          "speciesId": "lace-monitor",
           "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
           "group": "dusk",
           "likelihood": "occasional"
         },
@@ -102,19 +104,19 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "whites-skink",
+          "speciesId": "boulengers-skink",
           "group": "dusk",
           "likelihood": "occasional"
         },
         {
-          "speciesId": "boulengers-skink",
+          "speciesId": "whites-skink",
           "group": "dusk",
           "likelihood": "occasional"
         }
       ]
     },
     {
-      "name": "Creek flat near the start",
+      "name": "Creek flat",
       "habitat": "wetland-creek",
       "targets": [
         {
@@ -123,66 +125,76 @@
           "likelihood": "likely"
         },
         {
-          "speciesId": "perons-tree-frog",
-          "group": "frogs",
-          "likelihood": "likely"
-        },
-        {
           "speciesId": "eastern-banjo-frog",
           "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-bellied-black-snake",
+          "group": "dusk",
           "likelihood": "occasional"
         }
       ]
     }
   ],
   "difficulty": {
-    "level": "moderate",
-    "distanceKm": 2.6,
-    "ascentM": 111,
-    "surface": "Dirt road, then bush track"
+    "level": "hard",
+    "distanceKm": 6.4,
+    "ascentM": 357,
+    "surface": "Rough track, gentle hills"
   },
   "howTo": [
-    "Look for eye shine from geckos on smooth-barked trunks.",
-    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Check trunks, bark edges, logs and rock faces by headlamp for geckos. Look only: never lift or flip anything.",
+    "After good rain, listen for burrowing frogs in the gullies and roadside pools.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Turn back where this map line ends.",
     "Few people search here at night, so low record counts mean few observers, not few animals."
   ],
   "hazards": [
-    "Creek crossings on the road in can flood",
-    "Little or no phone signal"
+    "Thinly marked: take a map",
+    "Very hot in summer: carry plenty of water",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
   ],
   "verified": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "sources": [
       {
         "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/chinamans-garden-walking-track/visitor-info",
-        "title": "NPWS: walking track from Terarra Creek campground and picnic area, 2WD in dry weather only, Nangar always open",
-        "checked": "2026-12-26"
-      },
-      {
-        "url": "https://www.environment.nsw.gov.au/sites/default/files/nangar-national-park-plan-of-management-040145.pdf",
-        "title": "NPWS plan of management: Nangar, suitable for self-reliant walking, Nanami Lane is a public council road",
-        "checked": "2026-12-26"
+        "title": "NPWS: Chinamans Garden walking track visitor info: starts at Terarra Creek campground",
+        "checked": "2026-12-27"
       },
       {
         "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
         "title": "NPWS Estate layer: route is on public park land",
-        "checked": "2026-12-26"
+        "checked": "2026-12-27"
       },
       {
         "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
         "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
-        "checked": "2026-12-26"
+        "checked": "2026-12-27"
       },
       {
         "url": "https://www.openstreetmap.org/copyright",
         "title": "OpenStreetMap: track, road, gate and parking mapped",
-        "checked": "2026-12-26"
+        "checked": "2026-12-27"
       },
       {
-        "url": "https://www.inaturalist.org/observations?lat=-33.417&lng=148.504&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "url": "https://www.inaturalist.org/observations?lat=-33.41&lng=148.506&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 3000 m",
-        "checked": "2026-12-26"
+        "checked": "2026-12-27"
       }
     ]
-  }
+  },
+  "suburb": "Eugowra"
 }
