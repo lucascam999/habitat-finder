@@ -2,6 +2,7 @@
 // played into a pretend microphone. The walk itself is made up.
 import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
+import { pickWhere } from './pick-where.js';
 import { fakeForecastBody } from './fake-forecast.js';
 
 const CALL = fileURLToPath(new URL('../audio/striped-marsh-frog.wav', import.meta.url));
@@ -32,7 +33,7 @@ async function startWalk(page) {
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('tab', { name: 'Me' }).click();
   await page.locator('[data-me-pane="walks"]').click();
-  await page.locator('#tab-log select').selectOption('darri-track');
+  await pickWhere(page, 'darri-track');
   await page.getByRole('button', { name: 'Start walk' }).click();
   await expect(page.locator('.wk-panel')).toBeVisible();
 }

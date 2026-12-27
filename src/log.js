@@ -41,6 +41,8 @@ import { backupOn, logsChanged } from './backup.js';
 import { home as startPoint } from './home.js';
 import { JOINED_KEY, readJoined } from './shared-core.js';
 import { joinedCard, peopleCard } from './sharing-ui.js';
+import { nearestTrail } from './nearest-trail.js';
+import { trailPicker, trailRows } from './trail-picker.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 
 const OTHER = '__other';
@@ -98,7 +100,7 @@ const latest = new WeakMap(); // the Log now showing in each place
  * @param {HTMLElement} root
  * @param {object} data   Loaded datasets.
  * @param {object} ctx  { getScorer(), storage, walkMap() -> createWalkMap() result, kmTo(spot),
- *   getTargets(), lines (route-lines.js), sharing (sharing.js) or null }
+ *   geolocation, getTargets(), lines (route-lines.js), sharing (sharing.js) or null }
  */
 export function renderLog(root, data, ctx = {}) {
   const storage = ctx.storage || window.localStorage;
@@ -121,7 +123,7 @@ export function renderLog(root, data, ctx = {}) {
   let view = 'home'; // home | past | review | patterns
   let reviewId = null;
   let busy = false;
-  let lastSpotId = null;
+  let chosenId = null; // the trail a person picked, never one filled in for them
   const geo = ctx.geolocation === undefined ? globalThis.navigator?.geolocation : ctx.geolocation;
 
   const localLogs = () => readStore(storage, LOGS_KEY, []).map((l) => (Array.isArray(l.found) ? l : { ...l, found: [] }));
@@ -262,19 +264,40 @@ export function renderLog(root, data, ctx = {}) {
     return el('div', { class: 'lg-add' }, input, opts);
   }
 
-  function spotPicker(selected, { places = false } = {}) {
-    const select = el('select', { class: 'lg-input', 'aria-label': 'Spot' });
-    const sorted = [...spots.values()].sort((a, b) => a.name.localeCompare(b.name));
-    const spotGroup = places ? el('optgroup', { label: 'Spots' }) : select;
-    for (const s of sorted) spotGroup.append(el('option', { value: s.id, selected: s.id === selected }, s.name));
-    if (places) {
-      select.append(spotGroup);
-      const mine = myPlaces();
-      if (mine.length) select.append(el('optgroup', { label: 'Your places' }, ...mine.map((pl) => el('option', { value: `place:${pl.name}`, selected: selected === `place:${pl.name}` }, pl.name))));
-      select.append(el('option', { value: OTHER, selected: selected === OTHER }, 'Other place: drop a pin'));
-    }
-    return select;
+  let trails = null;
+  function wherePicker(o) {
+    trails ||= trailRows(spots.values());
+    return trailPicker({ rows: trails, ...o });
   }
+
+  // The nearest trail to the phone, for a walk starting now. Asked for only
+  // while the bar is on screen, and again once the last answer is old.
+  const NEAR_KEEP_MS = 2 * 60000;
+  let near = null; // { at, state: 'finding' | 'found' | 'none' | 'off' | 'unknown', id, m }
+  let onNear = () => {};
+  function findNear() {
+    if (near && (near.state === 'finding' || Date.now() - near.at < NEAR_KEEP_MS)) return;
+    const done = (state, hit) => { near = { at: Date.now(), state, ...hit }; onNear(); };
+    if (!geo) { done('off'); return; }
+    done('finding');
+    geo.getCurrentPosition(async ({ coords }) => {
+      try {
+        const hit = await nearestTrail({ lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy }, data.spots, ctx.lines);
+        done(hit ? 'found' : 'none', hit);
+      } catch (err) {
+        console.warn('[habitat-finder] nearest trail skipped', err);
+        done('unknown');
+      }
+    }, (err) => done(err.code === 1 ? 'off' : 'unknown'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+  const farText = (m) => (m < 975 ? `${Math.round(m / 50) * 50} m` : `${(m / 1000).toFixed(1)} km`);
+  const nearText = () => ({
+    finding: 'Finding your nearest trail...',
+    found: near?.m < 50 ? 'Nearest trail: you are at it.' : `Nearest trail, ${farText(near?.m)} away.`,
+    none: 'No trail within 2 km of you. Type a name, or tap the arrow for the list.',
+    off: 'Location is off. Type a name, or tap the arrow for the list.',
+    unknown: 'Could not get your location. Type a name, or tap the arrow for the list.'
+  }[near?.state] || '');
 
   // Name a new place and drop a pin on a small map. Coordinates are kept to
   // 4 decimals (about 10 m) and export as spot leads for the data work.
@@ -835,11 +858,14 @@ export function renderLog(root, data, ctx = {}) {
   function pastForm(existing = null) {
     const state = { finds: {} };
     for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.guess ? { guess: true } : {}), ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts ? { pts: f.pts } : {}), ...(f.tags ? { tags: f.tags } : {}) };
-    const startSel = existing ? (existing.place ? `place:${existing.place.name}` : existing.spotId) : lastSpotId || data.spots[0]?.id;
-    const spotSel = spotPicker(startSel, { places: true });
-    if (existing?.place && !spotSel.querySelector(`option[value="place:${CSS.escape(existing.place.name)}"]`)) {
-      spotSel.prepend(el('option', { value: `place:${existing.place.name}`, selected: true }, existing.place.name));
-    }
+    // A past walk is often added from home, so the nearest trail is never filled in here.
+    const startSel = existing ? (existing.place ? `place:${existing.place.name}` : existing.spotId) : chosenId || '';
+    const mine = new Map([...(existing?.place ? [existing.place] : []), ...myPlaces()].map((pl) => [pl.name, pl]));
+    const spotSel = wherePicker({
+      value: startSel, name: existing ? whereName(existing) : '',
+      first: trailRows([...mine.values()].map((pl) => ({ id: `place:${pl.name}`, name: pl.name }))),
+      other: { id: OTHER, name: 'Other place: drop a pin' }
+    });
     let picker = null;
     const placeBox = el('div', { class: 'lg-placebox' });
     const showPlace = () => {
@@ -851,6 +877,7 @@ export function renderLog(root, data, ctx = {}) {
     // Where the walk was: { spotId } or { place }. Null with a message if not ready.
     const whereNow = () => {
       const v = spotSel.value;
+      if (!v) return { error: 'Pick where the walk was.' };
       if (v === OTHER) {
         if (!picker?.state.name) return { error: 'Give the place a name.' };
         if (picker.state.lat === null) return { error: 'Drop a pin on the map for the place.' };
@@ -858,7 +885,7 @@ export function renderLog(root, data, ctx = {}) {
       }
       if (v.startsWith('place:')) {
         const name = v.slice(6);
-        const pl = myPlaces().find((x) => x.name === name) || (existing?.place?.name === name ? existing.place : null);
+        const pl = mine.get(name);
         return pl ? { spotId: null, place: pl } : { error: 'That place could not be found.' };
       }
       return { spotId: v };
@@ -883,7 +910,8 @@ export function renderLog(root, data, ctx = {}) {
     const pastPhotos = photoButton((files) => { pending = pending.concat(files); pendingNote.textContent = `${pending.length} photo${pending.length === 1 ? '' : 's'} ready`; });
     const gridBox = el('div');
     const redraw = () => gridBox.replaceChildren(spots.has(spotSel.value) ? findsGrid(spotSel.value, state.finds, redraw) : findsGrid(null, state.finds, redraw), addSpeciesField(state.finds, redraw));
-    spotSel.addEventListener('change', () => { if (!existing) state.finds = {}; showPlace(); redraw(); });
+    let was = spotSel.value;
+    spotSel.onChange(() => { if (spotSel.value === was) return; if (!existing && was) state.finds = {}; was = spotSel.value; showPlace(); redraw(); });
     showPlace();
     redraw();
     const error = el('p', { class: 'lg-error', role: 'alert', hidden: true });
@@ -913,6 +941,7 @@ export function renderLog(root, data, ctx = {}) {
       const before = date.value === getScorer()?.date && at.spotId ? scoreNow(at.spotId, 'logged') : null;
       const id = saveWalk({ before, ...at, ...when, date: date.value, hours: h, method: method.value, finds: state.finds, otherFinds: other.value.trim(), notes: notes.value.trim() });
       if (id) {
+        chosenId = null;
         flash('Walk saved.');
         if (pending.length) photoStore.addPhotos(id, pending).then(() => { logsChanged(); draw(); }).catch(() => {});
         openReview(id);
@@ -926,7 +955,7 @@ export function renderLog(root, data, ctx = {}) {
     return [
       el('h2', {}, existing ? 'Edit walk' : 'Add a past walk'),
       existing ? el('p', { class: 'meta lg-help' }, 'Tap a species to switch between heard, seen and not found.') : null,
-      el('div', { class: 'card tile' }, field('Where', spotSel), placeBox, el('div', { class: 'lg-row2' }, field('Date', date), field('Method', method)),
+      el('div', { class: 'card tile' }, el('div', { class: 'lg-field' }, el('span', { class: 'label' }, 'Where'), spotSel.node), placeBox, el('div', { class: 'lg-row2' }, field('Date', date), field('Method', method)),
         el('div', { class: 'lg-row3' }, field('Start', start), field('Finish', end), field('Hours', hours)),
         el('p', { class: 'meta' }, 'Times are optional, but they give you the exact weather and a better review. Past midnight is fine: keep the date you set out.')),
       el('div', { class: 'label lg-sec' }, 'What did you find?'),
@@ -1005,10 +1034,32 @@ export function renderLog(root, data, ctx = {}) {
     }
   }
 
+  let homePicker = null;
+  let seen = null; // watches for the bar coming on screen
+  let drawLater = false;
+  // Back to the app at the next trail: look again.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && view === 'home' && !active() && !chosenId && homePicker?.node.offsetParent && !ctx.needsLogin?.()) findNear();
+  });
   function home() {
     retryWeather();
-    const select = spotPicker(lastSpotId || ctx.suggestSpot?.() || data.spots[0]?.id);
-    select.addEventListener('change', () => { lastSpotId = select.value; });
+    const where = wherePicker({ value: chosenId || '', onClose: () => { fillNear(); if (drawLater) setTimeout(() => { if (drawLater && view === 'home' && !active()) draw(); }, 400); } });
+    homePicker = where;
+    const hint = el('p', { class: 'meta lg-where-hint', role: 'status' });
+    // Fills in the nearest trail, unless a person has picked one or is looking.
+    const fillNear = () => {
+      if (chosenId) { hint.textContent = ''; return; }
+      hint.textContent = nearText();
+      if (!where.open) where.set(near?.state === 'found' ? near.id : '');
+    };
+    onNear = () => { if (homePicker === where) fillNear(); };
+    fillNear();
+    where.onChange(() => { chosenId = where.value; fillNear(); });
+    if (!ctx.needsLogin?.()) {
+      seen?.disconnect();
+      seen = new IntersectionObserver((rows) => { if (rows.some((r) => r.isIntersecting) && !chosenId) findNear(); });
+      seen.observe(where.node);
+    }
     const start = el('button', { type: 'button', class: 'btn pri' }, 'Start walk');
     const method = el('div', { class: 'seg lg-method', role: 'group', 'aria-label': 'Method' });
     for (const [v, label] of [['walk', 'Walk'], ['cruise', 'Road cruise']]) {
@@ -1017,11 +1068,13 @@ export function renderLog(root, data, ctx = {}) {
       method.append(b);
     }
     start.addEventListener('click', () => {
-      lastSpotId = select.value;
+      const spotId = where.value;
+      if (!spotId) { hint.textContent = 'Pick a trail first.'; where.show(); return; }
+      chosenId = null; // the next walk starts from wherever the phone is then
+      near = null;
       photoStore.removePhotos('active').catch(() => {});
       removeCalls('active').catch(() => {});
       const startedAt = nowTime();
-      const spotId = select.value;
       const before = scoreNow(spotId, 'start');
       setActive({ spotId, date: nightDate(startedAt), startedAt, gps: tracker.available, ...(before ? { before } : {}), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
       flashMsg = null;
@@ -1031,7 +1084,7 @@ export function renderLog(root, data, ctx = {}) {
       openLiveMap();
     });
     const past = el('button', { type: 'button', class: 'linkish' }, 'or add a past walk');
-    past.addEventListener('click', () => { lastSpotId = select.value; view = 'past'; flashMsg = null; draw({ top: true }); });
+    past.addEventListener('click', () => { view = 'past'; flashMsg = null; draw({ top: true }); });
 
     const patterns = el('button', { type: 'button', class: 'btn', 'data-patterns': '' }, 'Patterns across your walks');
     patterns.addEventListener('click', () => { view = 'patterns'; flashMsg = null; draw({ top: true }); fillPatterns(); });
@@ -1063,7 +1116,7 @@ export function renderLog(root, data, ctx = {}) {
       flashMsg ? el('p', { class: `lg-flash ${flashMsg.kind}`, role: 'status' }, flashMsg.text) : null,
       ctx.needsLogin?.() ? el('div', { class: 'card empty muted', 'data-needs-login': '' }, 'Log in at the top of this page to record a walk.') : el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
-        select, method, start, el('div', { class: 'lg-past-link' }, past)),
+        where.node, hint, method, start, el('div', { class: 'lg-past-link' }, past)),
       assignBox(),
       allLogs().length > 1 ? patterns : null,
       logs.length ? list : ctx.needsLogin?.() ? null : el('div', { class: 'card empty muted' }, 'No walks yet.'),
@@ -1073,6 +1126,9 @@ export function renderLog(root, data, ctx = {}) {
 
   function draw({ top = false } = {}) {
     const walk = active();
+    // Weather arriving for a card must not shut the list someone is looking through.
+    if (!top && !walk && view === 'home' && homePicker?.open && homePicker.node.isConnected) { drawLater = true; return; }
+    drawLater = false;
     let parts;
     if (walk && spots.has(walk.spotId)) parts = liveView(walk);
     else {
@@ -1106,7 +1162,7 @@ export function renderLog(root, data, ctx = {}) {
     /** Open the Log home with this spot picked (from the spot detail view). */
     pickSpot(id) {
       if (!spots.has(id)) return;
-      lastSpotId = id;
+      chosenId = id;
       if (!active()) view = 'home';
       flashMsg = null;
       draw({ top: true });

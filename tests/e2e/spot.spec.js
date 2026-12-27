@@ -132,7 +132,7 @@ test('spot detail: Log a walk opens Me > Walks with that spot picked', async ({ 
   await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
   await page.locator('#tab-spot [data-log-here]').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'me');
-  await expect(page.locator('#tab-log select').first()).toHaveValue('test-gully-walk');
+  await expect(page.getByRole('combobox', { name: 'Search trails' })).toHaveValue('Test Gully Walk');
 });
 
 const sydneyDay = (offset = 0) => new Date(Date.now() + offset * 86400000).toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
