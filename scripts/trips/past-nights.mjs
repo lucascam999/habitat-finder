@@ -32,11 +32,12 @@ export function missingMonths(store, regions, months, lastYear) {
 }
 
 /**
- * Fill what is missing, up to `budget` calls a run (the free limit is 10,000 a day, 5,000 an hour).
+ * Fill what is missing, up to `budget` calls a run (the free limit is 10,000 a day, 5,000 an hour)
+ * and no later than `until` (ms). A month is saved only once all its years are in.
  * @param {object} store  { regions: { id: { point, months: { "01": { lastYear, nights: { date: [night, day] } } } } } }
  * @param {{id, point, models: (date: string) => Map}[]} regions
  */
-export async function fillPast(store, regions, months, { get, today, budget = 4000, log = console.log }) {
+export async function fillPast(store, regions, months, { get, today, budget = 4000, until = Infinity, log = console.log }) {
   // The archive runs about a week behind, so a year counts once its month is well over.
   const lastYear = (month) => { const y = Number(today.slice(0, 4)); return addDays(monthEnd(y, month), 10) < today ? y : y - 1; };
   let spent = 0;
@@ -49,6 +50,7 @@ export async function fillPast(store, regions, months, { get, today, budget = 40
     if (!batch.length) { log(`past weather: ${need.length} regions of month ${month} left for the next run`); continue; }
     const got = new Map(batch.map((r) => [r.id, {}]));
     for (let y = top - YEARS + 1; y <= top; y++) {
+      if (Date.now() > until) { log(`past weather: out of time at month ${month}, the rest waits for the next run`); return store; }
       const first = `${y}-${monthKey(month)}-01`;
       const p = new URLSearchParams({
         latitude: batch.map((r) => r.point.lat.toFixed(3)).join(','), longitude: batch.map((r) => r.point.lng.toFixed(3)).join(','),

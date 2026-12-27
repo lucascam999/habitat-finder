@@ -276,11 +276,14 @@ export function loadData() {
   return checkAll(Object.fromEntries(DATASETS.map((n) => [n, read(`data/${n}`)])), Object.fromEntries(DATASETS.map((n) => [n, buildSchema(read(`schemas/${n}.schema`), common)]))).data;
 }
 
+/** Past weather stops filling after this long, well inside the job's 45 minutes, so what it has is always saved. */
+const FILL_MINUTES = 25;
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** One request, kept under Open-Meteo's 600 calls a minute. A refusal is tried again a few times, then given up. */
 async function ask(url, calls = 1) {
   for (let tries = 0; tries < 4; tries++) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'herp-trip-plans' } }).catch(() => null);
+    const res = await fetch(url, { headers: { 'User-Agent': 'herp-trip-plans' }, signal: AbortSignal.timeout(120000) }).catch(() => null);
     if (res?.ok) { const body = await res.json(); await sleep(Math.min(60000, calls * 120)); return body; }
     const why = await res?.json().catch(() => null);
     console.error(`HTTP ${res?.status ?? 'error'} ${why?.reason ?? ''}`);
@@ -324,7 +327,7 @@ async function main() {
   const store = pastFile && existsSync(pastFile) ? JSON.parse(readFileSync(pastFile)) : { schemaVersion: 1, source: 'Open-Meteo archive (ERA5), CC BY 4.0', regions: {} };
   const months = [...new Set([-EITHER_SIDE, ...Array.from({ length: 12 }, (_, i) => i * 7), 84].map((d) => Number(addDays(today, d).slice(5, 7))))];
   try {
-    await fillPast(store, regions, months, { get: ask, today, budget: Number(opt('--budget', 4000)) });
+    await fillPast(store, regions, months, { get: ask, today, budget: Number(opt('--budget', 4000)), until: Date.now() + FILL_MINUTES * 60000 });
   } catch (err) {
     console.error(`Past weather incomplete, using what is saved: ${err.message}`);
   }

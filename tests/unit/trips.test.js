@@ -111,6 +111,9 @@ test('past weather: only what is missing is asked for, within the budget, and ke
   assert.equal(asked.length, 10, 'nothing asked twice');
   await fillPast(store, regions, [1, 2], { get, today: '2027-01-06', budget: 5, log });
   assert.equal(asked.length, 10, 'over the budget waits');
+  await fillPast(store, regions, [1, 2], { get, today: '2027-01-06', until: 0, log });
+  assert.equal(asked.length, 10, 'out of time waits');
+  assert.deepEqual(Object.keys(store.regions.one.months), ['01'], 'what was saved is kept');
   assert.equal(missingMonths(store, [{ ...regions[0], point: { lat: -34, lng: 150 } }], [1], () => 2026).length, 1, 'a moved weather point is asked again');
   assert.deepEqual(Object.keys(dropMonths(store, [2]).regions.one.months), []);
 });
