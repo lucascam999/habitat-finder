@@ -1,0 +1,281 @@
+{
+  "id": "brooklyn-dam-trail",
+  "name": "Brooklyn Dam Trail",
+  "suburb": "Brooklyn",
+  "subareaId": "cowan-jerusalem-bay",
+  "location": {
+    "lat": -33.552,
+    "lng": 151.215,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Car park at the Brooklyn Dam Trail, Brooklyn Road",
+    "lat": -33.54811,
+    "lng": 151.22451,
+    "note": "Small car park at the start of the trail off Brooklyn Road. Leave the trail gate clear.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "Small car park at the trail start off Brooklyn Road; no hours or gate are published for it."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "kcnp",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Brooklyn Dam Trail",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/lifestyle/events/bushwalks/brooklyn-dam-bushwalk",
+      "title": "Hornsby Shire Council: Brooklyn Dam bushwalk, sandstone woodland, part of the Great North Walk and Brooklyn Dam (built 1884), hilly and rough in places",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.552&lng=151.215&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 92,
+    "last90Days": 5,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland on the ridge",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Gully forest below the dam",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Brooklyn Dam and its creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5.0,
+    "ascentM": 196,
+    "surface": "Fire trail and bush track"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep climb from the road",
+    "Deep water at the dam",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.hornsby.nsw.gov.au/lifestyle/events/bushwalks/brooklyn-dam-bushwalk",
+        "title": "Hornsby Shire Council: Brooklyn Dam bushwalk, sandstone woodland, part of the Great North Walk and Brooklyn Dam (built 1884), hilly and rough in places",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park",
+        "title": "NPWS: Great North Walk in Ku-ring-gai Chase National Park, ends with the climb to Brooklyn; park always open, may close for poor weather or fire danger",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.552&lng=151.215&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}

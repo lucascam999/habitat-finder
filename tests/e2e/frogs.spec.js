@@ -45,6 +45,9 @@ const walk = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hf.a
 test('frog switch: hears a Striped Marsh Frog, adds it, lets go of the microphone and carries on @site', async ({ page }) => {
   await page.addInitScript(() => {
     window.__mics = [];
+    window.__sent = [];
+    navigator.canShare = () => true;
+    navigator.share = async ({ files }) => { window.__sent.push([files[0].name, files[0].type, files[0].size]); };
     const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
     navigator.mediaDevices.getUserMedia = async (c) => { const s = await real(c); window.__mics.push({ c, track: s.getAudioTracks()[0] }); return s; };
   });
@@ -57,16 +60,22 @@ test('frog switch: hears a Striped Marsh Frog, adds it, lets go of the microphon
   await expect(frog).toContainText('Likely', { timeout: 60000 });
   await expect(frog).toContainText('calling now');
   await expect(frog).toContainText('Floating at the edge');
-  await expect(page.locator('.fl')).toContainText('Nothing is recorded');
+  await expect(page.locator('.fl')).toContainText('Only calls you add are kept');
   expect(await page.evaluate(() => window.__mics[0].c.audio.echoCancellation)).toBe(false);
 
-  await frog.getByRole('button').click();
-  await expect(frog.getByRole('button')).toHaveText('Added');
+  await frog.locator('[data-fl-add]').click();
+  await expect(frog.locator('[data-fl-add]')).toHaveText('Added');
   expect((await walk(page)).finds['striped-marsh-frog']).toMatchObject({ how: 'heard', guess: true });
   await expect(page.locator('#map .hf-find')).toHaveCount(1);
   await page.locator('[data-wk-find]').click();
   await expect(page.locator('.wk-panel [data-species="striped-marsh-frog"]')).toContainText('likely heard');
   await page.locator('[data-wk-done]').click();
+
+  await frog.getByRole('button', { name: 'Send to iNaturalist' }).click();
+  await expect.poll(() => page.evaluate(() => window.__sent.length)).toBe(1);
+  const [name, type, size] = (await page.evaluate(() => window.__sent))[0];
+  expect([name, type]).toEqual(['striped-marsh-frog.wav', 'audio/wav']);
+  expect(size).toBeGreaterThan(3 * 32000 * 2);
 
   // Off to FrogID and back.
   await hide(page, true);
@@ -81,6 +90,18 @@ test('frog switch: hears a Striped Marsh Frog, adds it, lets go of the microphon
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
   await expect(frog).toHaveCount(0);
   expect(await page.evaluate(() => window.__mics.every((m) => m.track.readyState === 'ended'))).toBe(true);
+
+  // The call is on the night review, to play or send later.
+  await page.locator('[data-wk-finish]').click();
+  await expect(page.locator('.wk-panel')).toBeVisible();
+  await page.locator('[data-wk-finish]').click();
+  const find = page.locator('.rv-find[data-find="striped-marsh-frog"]');
+  await expect(find).toContainText('likely heard');
+  await find.locator('summary').click();
+  await expect(find.locator('audio')).toBeVisible();
+  await page.waitForTimeout(300);
+  await find.getByRole('button', { name: 'Send to iNaturalist' }).click();
+  await expect.poll(() => page.evaluate(() => window.__sent.length)).toBe(2);
 });
 
 test('frog switch: still on after Android closes the page, and needs no second download', async ({ page }) => {
@@ -108,4 +129,22 @@ test('frog switch: a blocked microphone and a lost download say so plainly', asy
   await page.unroute(/vendor\/frog-sound\/frogs\.onnx/);
   await toggle.click();
   await expect(page.locator('.fl')).toContainText('The microphone is blocked', { timeout: 60000 });
+});
+
+test('a likely heard frog becomes heard once iNaturalist agrees', async ({ page }) => {
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?.*d1=/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [
+    { id: 1, observed_on: '2026-12-01', time_observed_at: '2026-12-01T21:30:00+11:00', location: '-33.7193,151.1501', positional_accuracy: 10, quality_grade: 'research', sounds: [{ id: 1 }], photos: [], taxon: { id: 22039, rank: 'species', name: 'Limnodynastes peronii', ancestor_ids: [20978, 22039] } }
+  ] }) }));
+  await page.addInitScript(() => {
+    if (localStorage.getItem('hf.walkLogs.v1')) return;
+    localStorage.setItem('hf.inatUser.v1', 'made-up-tester');
+    localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: '2026-12-01-darri-track', date: '2026-12-01', spotId: 'darri-track', hours: 2, method: 'walk', startedAt: '2026-12-01T10:00:00Z', endedAt: '2026-12-01T12:00:00Z', targets: [], track: [[-33.7193, 151.1501, '2026-12-01T10:05:00Z'], [-33.7203, 151.1511, '2026-12-01T10:40:00Z']],
+      found: [{ speciesId: 'striped-marsh-frog', how: 'heard', guess: true }, { speciesId: 'common-eastern-froglet', how: 'heard', guess: true }] }]));
+  });
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="walks"]').click();
+  const found = () => page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1'))[0].found.map((f) => [f.speciesId, Boolean(f.guess)]));
+  await expect.poll(found).toEqual([['striped-marsh-frog', false], ['common-eastern-froglet', true]]);
 });

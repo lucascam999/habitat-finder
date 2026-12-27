@@ -96,10 +96,10 @@ export function lifeList(logs, inatRows = []) {
     const cur = out.get(key);
     if (cur) {
       cur.inat = r.count;
-      cur.seen = true;
+      if (!r.heard) cur.seen = true;
       if (r.first < cur.first) { cur.first = r.first; cur.firstFrom = 'inat'; }
     } else {
-      out.set(key, { first: r.first, seen: true, walks: 0, inat: r.count, firstFrom: 'inat', extra: !r.id, taxonId: r.taxonId, name: r.name, commonName: r.commonName });
+      out.set(key, { first: r.first, seen: !r.heard, walks: 0, inat: r.count, firstFrom: 'inat', extra: !r.id, taxonId: r.taxonId, name: r.name, commonName: r.commonName });
     }
   }
   return out;

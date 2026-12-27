@@ -5,6 +5,7 @@
 // Habitat, rock and stream sizes come from the app's own files. Creeks, roads,
 // height contours and past fires are asked of NSW Government map services for a
 // rounded box around the walk, never for an exact find. Results are kept with the log on the phone.
+import { fetchTile } from './habitat-tile.js';
 import { containsPoint, loadRock, rockAt } from './rock.js';
 import { terrain } from './terrain.js';
 import { tilesFor } from './tiles.js';
@@ -21,9 +22,9 @@ const MAX_SAMPLES = 300;
 const FINE_SPAN = 0.021; // boxes up to about 2 km use the 2 m contours, longer walks the 10 m ones
 
 const files = new Map();
-function getJson(url) {
+function getJson(url, gz = false) {
   if (!files.has(url)) {
-    const p = fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url}: HTTP ${r.status}`))));
+    const p = fetchTile(url, gz);
     p.catch(() => files.delete(url));
     files.set(url, p);
   }
@@ -138,12 +139,12 @@ async function habitatReader(points, dir) {
   const have = new Set(index.tiles);
   const keyOf = ([lat, lng]) => tilesFor({ west: lng, east: lng, north: lat, south: lat })[0];
   const keys = [...new Set(points.map(keyOf))].filter((k) => have.has(k));
-  const tiles = new Map(await Promise.all(keys.map(async (k) => [k, await getJson(`${dir}/zones/${k}.json`)])));
+  const tiles = new Map(await Promise.all(keys.map(async (k) => [k, await getJson(`${dir}/zones/${k}.json`, index.gz)])));
   const zone = (p) => tiles.get(keyOf(p))?.features.find((f) => containsPoint(f.geometry, p[1], p[0]))?.properties.z ?? null;
   const community = async (p) => {
     const k = keyOf(p);
     if (!tiles.has(k)) return null;
-    const fc = await getJson(`${dir}/communities/${k}.json`).catch(() => null);
+    const fc = await getJson(`${dir}/communities/${k}.json`, index.gz).catch(() => null);
     const f = fc?.features.find((x) => containsPoint(x.geometry, p[1], p[0]));
     return f ? index.communities[f.properties.c] ?? null : null;
   };
