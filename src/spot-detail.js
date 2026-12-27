@@ -426,7 +426,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
 }
 
 // How many days old NPWS alert data may be before the app says it can't
-// vouch for it. The job reads the parks website every few hours.
+// vouch for it. The jobs read the parks websites every few hours.
 export const ALERTS_STALE_DAYS = 3;
 
 /** Days from the date of the newest NPWS alert data to today (both YYYY-MM-DD). */
@@ -436,30 +436,50 @@ export function alertsAgeDays(asOf, today) {
 }
 
 /** Warning when the alert data is too old to trust, for any spot in an NPWS park. */
-export function staleAlertsNote(asOf, today) {
+export function staleAlertsNote(asOf, today, who = 'National Parks') {
   const age = alertsAgeDays(asOf, today);
   if (age === null || age <= ALERTS_STALE_DAYS) return null;
   return el('div', { class: 'closure-note alert', 'data-closure': 'stale' },
     el('div', { class: 'label' }, 'Park alerts out of date'),
-    el('div', { class: 'meta' }, `The newest National Parks alert data the app has is from ${asOf}, ${age} days ago. A closure since then would not show here: check the park's alerts page before you go.`));
+    el('div', { class: 'meta' }, `The newest ${who} alert data the app has is from ${asOf}, ${age} days ago. A closure since then would not show here: check the park's alerts page before you go.`));
+}
+
+/**
+ * For a spot outside NSW: that its closures are not tracked, with the official
+ * page, or what the state's notices leave out. Null when there is nothing to say.
+ */
+export function untrackedNote(spot, tracking) {
+  if (!tracking) return null;
+  const c = stateOf(spot).closures;
+  const a = ([label, url]) => el('a', { href: url, target: '_blank', rel: 'noopener' }, label);
+  if (!tracking.tracked) {
+    return el('div', { class: 'closure-note alert', role: 'note', 'data-closure': 'untracked' },
+      el('div', { class: 'label' }, 'Closures not tracked here'),
+      el('div', { class: 'meta' }, 'This place could be shut without the app knowing. Check before you go', ...(c.page ? [': ', a(c.page)] : []), '.'));
+  }
+  if (!c.gaps) return null;
+  return el('div', { class: 'closure-note other', 'data-closure': 'gaps' },
+    el('div', { class: 'meta' }, `${c.gaps.text} `, ...c.gaps.links.flatMap((l, i) => [...(i ? [' and '] : []), a(l)]), '.'));
 }
 
 export function closureNote(c, checked, withOthers = false) {
   const others = withOthers ? c?.others || [] : [];
   if (!c?.status && !others.length) return null;
+  const any = c.alerts?.[0] ?? others[0];
+  const { who } = stateOf(any).closures;
   const item = (a) => el('li', {},
     el('b', {}, `${a.category}: ${a.title}. `),
     a.text ? `${a.text.length > 220 ? `${a.text.slice(0, 220).replace(/\s\S*$/, '')}...` : a.text} ` : '',
-    el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, 'NPWS alert'));
-  const when = checked ? ` NPWS alert data from ${checked}.` : '';
+    el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, any.state ? 'Official notice' : 'NPWS alert'));
+  const when = checked ? ` ${who} alert data from ${checked}.` : '';
   const fold = others.length ? el('details', { class: 'closure-others' },
-    el('summary', {}, `${others.length} other NPWS alert${others.length === 1 ? '' : 's'} in this park`),
+    el('summary', {}, `${others.length} other ${who} alert${others.length === 1 ? '' : 's'} in this park`),
     el('ul', {}, ...others.map(item))) : null;
   if (!c.status) return el('div', { class: 'closure-note other', 'data-closure': 'other' }, fold, el('div', { class: 'meta' }, `None of them names this spot's track or road.${when}`));
   return el('div', { class: `closure-note ${c.status}`, 'data-closure': c.status },
-    el('div', { class: 'label' }, c.status === 'closed' ? 'Closed by NPWS' : 'NPWS park alert'),
+    el('div', { class: 'label' }, c.status === 'closed' ? `Closed by ${who}` : `${who} alert`),
     el('ul', {}, ...c.alerts.map(item)),
-    el('div', { class: 'meta' }, `${c.status === 'closed' ? 'Left out of Today, Plan and the map until NPWS lifts it.' : 'This spot stays in: the alert names it but does not close its track.'}${when}`),
+    el('div', { class: 'meta' }, `${c.status === 'closed' ? 'Left out of Today, Plan and the map until it reopens.' : any.state ? 'This affects or names this spot, so read it before you go.' : 'This spot stays in: the alert names it but does not close its track.'}${when}`),
     fold);
 }
 
@@ -505,10 +525,14 @@ export function renderSpotDetail(root, ctx) {
   if (pollution?.warning && spot.route.kind !== 'public-road') parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-pollution': '' },
     el('div', { class: 'gate-title' }, 'Water may be polluted'),
     el('div', {}, pollution.warning)));
-  const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
-  const stale = access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
+  const closed = closureNote(ctx.closure, ctx.tracking ? ctx.tracking.checked : ctx.alertsChecked, true);
+  const tracking = ctx.tracking ?? null;
+  const stale = tracking?.tracked ? staleAlertsNote(tracking.checked, ctx.today, stateOf(spot).closures.who)
+    : access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
   if (stale) parts.push(stale);
   if (closed) parts.push(closed);
+  const untracked = untrackedNote(spot, tracking);
+  if (untracked) parts.push(untracked);
   // The night for the colours is the spot's own, as on every list.
   const scores = ctx.scores ? spotScores({ ...ctx.scores, chanceList: (items, first) => speciesChanceList(items, first, ctx.night), photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }) : null;
   if (scores) parts.push(scores);
