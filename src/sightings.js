@@ -1,11 +1,60 @@
 // Live sightings feed (layout B "by species", recommended option built 20 Dec 2026,
 // mockups/sightings-feed). Data comes from data/sightings.json, refreshed
-// daily by scripts/sightings-feed.mjs. Pure functions, tested in Node.
+// daily by scripts/sightings-feed.mjs, plus what was posted since then, checked
+// every 2 hours by scripts/new-sightings.mjs. Pure functions, tested in Node.
 //
 // Records are area activity, never a place to go: the feed holds no
 // coordinates or place names, and obscured records stay obscured.
 
 const DAY = 86400000;
+/** Newer posts than the daily file, on their own branch (.github/workflows/new-sightings.yml). */
+export const NEW_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/sightings/new-sightings.json';
+/** Hours without a check before the page says newer finds may be missing. */
+export const STALE_HOURS = 12;
+
+/** The new sightings file if it is one we can use, else null. */
+export function readNew(file) {
+  if (!file || file.schemaVersion !== 1 || Number.isNaN(Date.parse(file.checkedAt)) || typeof file.base !== 'string' || typeof file.spots !== 'object') return null;
+  const fine = (r) => r && typeof r.name === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.observed) && /^https:\/\/www\.inaturalist\.org\/observations\/\d+$/.test(r.url);
+  return { ...file, spots: Object.fromEntries(Object.entries(file.spots).filter(([, l]) => Array.isArray(l)).map(([id, l]) => [id, l.filter(fine)])) };
+}
+
+/**
+ * One spot's daily feed with the newer posts joined in.
+ * @param {object|null} feed  One record of data/sightings.json.
+ * @param {object|null} fresh  readNew() result.
+ * @param {string|null} daily  The daily file's date. When it is newer than the
+ *   one the check compared with, what it says about a record already listed wins.
+ * @param {string} today  Local YYYY-MM-DD.
+ */
+export function withNew(feed, fresh, daily, today) {
+  const more = fresh?.spots[feed?.id];
+  if (!more?.length) return feed;
+  const records = new Map(feed.records.map((r) => [r.url, r]));
+  let added = 0;
+  for (const r of more) {
+    if (!records.has(r.url)) added++;
+    else if (daily && daily > fresh.base) continue;
+    records.set(r.url, r);
+  }
+  const all = [...records.values()];
+  return { ...feed, records: all, last90Days: feed.last90Days + added, last7Days: all.filter((r) => daysBetween(r.observed, today) <= 7).length };
+}
+
+/**
+ * When sightings were last checked, in words, and whether that is too long ago.
+ * @returns {{text: string, stale: boolean}|null}
+ */
+export function checkedWords(fresh, daily, now = new Date()) {
+  const at = fresh ? new Date(fresh.checkedAt) : null;
+  if (at) {
+    const text = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(at);
+    return { text: `Checked ${text}.`, stale: now - at > STALE_HOURS * 3600000 };
+  }
+  if (!daily) return null;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(now);
+  return { text: `Refreshed ${daily}.`, stale: daysBetween(daily, today) >= 2 };
+}
 
 function daysBetween(from, to) {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);

@@ -9,7 +9,8 @@
 //
 // Run: node scripts/sightings-feed.mjs [YYYY-MM-DD]
 
-import { taxonMap } from '../src/scoring/local.js';
+import { createHash } from 'node:crypto';
+import { VISIT_M, nearWalk, taxonMap } from '../src/scoring/local.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { sync } from './records/sync.mjs';
 
@@ -56,12 +57,35 @@ export function toRecord(o, byTaxon) {
   return rec;
 }
 
+/**
+ * Whether a record counts as beside the spot's walks, for the scores: a public
+ * position good to 300 m, within 300 m of a walk (as visits in local-records).
+ * Never for an obscured record or a threatened species.
+ * @param {{route?: object, threatened?: Set<string>}} [o]
+ */
+export function besideWalk(obs, rec, spot, { route = null, threatened = new Set() } = {}) {
+  if (rec.obscured || threatened.has(rec.speciesId) || !obs.location || (obs.positional_accuracy ?? 0) > VISIT_M) return false;
+  const [lat, lng] = obs.location.split(',').map(Number);
+  return nearWalk(lat, lng, spot, route);
+}
+
+/**
+ * The record with what the scores need when it is beside a walk: `nearWalk`, and
+ * an opaque `observer` key so one keen person's run of nights isn't read as many
+ * finds. Neither is ever added to an obscured record or a threatened species.
+ */
+export function forScores(obs, rec, spot, near) {
+  if (!besideWalk(obs, rec, spot, near)) return rec;
+  const who = obs.user?.id;
+  return { ...rec, nearWalk: true, ...(who ? { observer: createHash('sha256').update(`observer ${who}`).digest('hex').slice(0, 10) } : {}) };
+}
+
 /** Build one spot's feed record from the API response. */
-export function feedFor(spot, resp, byTaxon, today) {
+export function feedFor(spot, resp, byTaxon, today, near = {}) {
   const radiusKm = spot.sightings?.radiusKm ?? 2;
   const records = (resp.results ?? [])
     .filter((o) => o.taxon && /^\d{4}-\d{2}-\d{2}$/.test(o.observed_on || ''))
-    .map((o) => toRecord(o, byTaxon))
+    .map((o) => forScores(o, toRecord(o, byTaxon), spot, near))
     .slice(0, KEEP);
   const week = daysBack(today, 7);
   const { lat, lng } = spot.location;
@@ -92,7 +116,10 @@ async function main() {
   const today = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
   const read = (f) => JSON.parse(readFileSync(new URL(f, ROOT), 'utf8'));
   const spots = read('data/spots.json').spots;
-  const byTaxon = taxonMap(read('data/species.json').species);
+  const species = read('data/species.json').species;
+  const byTaxon = taxonMap(species);
+  const threatened = new Set(species.filter((s) => s.threatened).map((s) => s.id));
+  const routes = new Map(read('data/routes.json').routes.map((r) => [r.id, r]));
   const since = daysBack(today, 90);
   const out = [];
   for (const spot of spots) {
@@ -101,7 +128,7 @@ async function main() {
       taxon_id: HERPS, quality_grade: 'research,needs_id', captive: 'false', verifiable: 'true',
       d1: since, order_by: 'observed_on', order: 'desc', per_page: String(KEEP)
     });
-    const feed = feedFor(spot, await get(`${API}?${params}`), byTaxon, today);
+    const feed = feedFor(spot, await get(`${API}?${params}`), byTaxon, today, { route: routes.get(spot.id), threatened });
     out.push(feed);
     console.log(`${spot.id}: ${feed.last90Days} in 90 days, ${feed.last7Days} this week`);
     await new Promise((r) => setTimeout(r, 1100)); // stay well under iNaturalist's rate limit
