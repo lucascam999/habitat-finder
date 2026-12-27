@@ -7,16 +7,40 @@ const spots = [{ location: { lat: -33.6, lng: 151.2 } }];
 const world = [place('Testville', 'Tennessee', 'US', 35, -89), place('Testville', 'Victoria', 'AU', -37.8, 144.9), place('Testville', 'New South Wales', 'AU', -33.7, 151.1), place('Testville Park', 'New South Wales', 'AU', -33.6, 151.2), place('Farville', 'Ohio', 'US', 40, -82)];
 const answer = async (url) => {
   const q = new URL(url).searchParams;
-  return { ok: true, json: async () => ({ results: world.filter((r) => r.name.startsWith(q.get('name')) && (!q.get('countryCode') || r.country_code === q.get('countryCode'))) }) };
+  return { ok: true, json: async () => ({ results: world.filter((r) => r.name.toLowerCase().startsWith(q.get('name').toLowerCase()) && (!q.get('countryCode') || r.country_code === q.get('countryCode'))) }) };
 };
 
-test('a suburb name gives the one nearest our spots first, never one overseas', async () => {
-  const found = await searchPlaces('Testville', { spots, fetcher: answer });
-  assert.deepEqual(found.map((p) => p.name), ['Testville, New South Wales', 'Testville, Victoria', 'Testville Park, New South Wales']);
+test('a suburb name gives the one nearest our spots first, never one overseas or out of reach', async () => {
+  const { places: found } = await searchPlaces('Testville', { spots, fetcher: answer });
+  assert.deepEqual(found.map((p) => p.name), ['Testville, New South Wales', 'Testville Park, New South Wales']);
 });
 
-test('a place only found overseas still comes up, with its country', async () => {
-  assert.deepEqual((await searchPlaces('Farville', { spots, fetcher: answer })).map((p) => p.name), ['Farville, Ohio, US']);
+const search = (text, own = spots) => searchPlaces(text, { spots: own, fetcher: answer });
+
+test('a place only found overseas never comes up', async () => {
+  assert.deepEqual(await search('Farville'), { places: [], note: 'No place with that name in the areas covered so far.' });
+});
+
+test('a town with no spot in reach says so, until a spot opens near it', async () => {
+  world.push(place('Awayville', 'Queensland', 'AU', -20, 146));
+  assert.deepEqual(await search('Awayville'), { places: [], note: 'No spots near Awayville, Queensland yet.' });
+  const grown = await search('Awayville', [...spots, { state: 'QLD', location: { lat: -20.1, lng: 146.1 } }]);
+  assert.deepEqual([grown.places.map((p) => p.name), grown.note], [['Awayville, Queensland'], null]);
+});
+
+test('a state name asks for a town, or says there are no spots there yet', async () => {
+  for (const text of ['nsw', 'NSW', 'N.S.W.', 'new south wales', 'New South Wales, Australia', 'new south wa']) {
+    assert.deepEqual(await search(text), { places: [], note: 'Type a town or suburb in NSW.' }, text);
+  }
+  assert.equal((await search('Victoria')).note, 'No spots in Victoria yet.');
+  assert.equal((await search('western australia')).note, 'No spots in Western Australia yet.');
+  assert.equal((await search('Victoria', [{ state: 'VIC', location: spots[0].location }])).note, 'Type a town or suburb in Victoria.');
+});
+
+test('a state on the end of a name narrows it, unless it is part of the name', async () => {
+  assert.deepEqual((await search('Testville, NSW')).places.map((p) => p.name), ['Testville, New South Wales', 'Testville Park, New South Wales']);
+  world.push(place('Mount Victoria', 'New South Wales', 'AU', -33.59, 150.9));
+  assert.deepEqual((await search('Mount Victoria')).places.map((p) => p.name), ['Mount Victoria, New South Wales']);
 });
 
 test('a search that fails says so', async () => {

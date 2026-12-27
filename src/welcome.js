@@ -43,14 +43,14 @@ export function showWelcome(o) {
     timer = setTimeout(async () => {
       const typed = input.value;
       try {
-        const found = await o.search(typed);
+        const { places, note } = await o.search(typed);
         if (typed !== input.value) return;
-        results.replaceChildren(...found.map((p) => {
+        results.replaceChildren(...places.map((p) => {
           const b = el('button', { type: 'button' }, p.name);
           b.addEventListener('click', () => done(p));
           return el('li', {}, b);
         }));
-        status.textContent = !found.length && typed.trim().length > 2 ? 'No place found with that name.' : '';
+        status.textContent = note ?? '';
       } catch { status.textContent = 'Place search is not reachable right now. You can skip and set it later.'; }
     }, 350);
   });

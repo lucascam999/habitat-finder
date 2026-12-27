@@ -492,6 +492,22 @@ test('map: search a place to start from', async ({ page }) => {
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');
 });
 
+test('map: the place search says what it covers instead of showing places overseas', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [
+    { name: 'Awayville', admin1: 'Ohio', country_code: 'US', latitude: 40, longitude: -82 },
+    { name: 'Awayville', admin1: 'Queensland', country_code: 'AU', latitude: -20, longitude: 146 }] } }));
+  await openMap(page, '?data=tests/fixtures/good');
+  await page.locator('#place-btn').click();
+  const input = page.locator('#start-panel input[type="search"]');
+  const results = page.locator('#start-panel .place-results li');
+  await input.fill('nsw');
+  await expect(results).toHaveText(['Type a town or suburb in NSW.']);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-nsw.png` });
+  await input.fill('Awayville');
+  await expect(results).toHaveText(['No spots near Awayville, Queensland yet.']);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-away.png` });
+});
+
 test('map: real data switches from habitat ranking to tonight\'s scores @site', async ({ page }) => {
   await openMap(page);
   const box = page.locator('#map');

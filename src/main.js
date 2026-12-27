@@ -1378,8 +1378,9 @@ function startPanel(data) {
     timer = setTimeout(async () => {
       try {
         const typed = input.value;
-        const found = await placesNamed(typed);
-        if (typed === input.value) results.replaceChildren(...mine, ...found.map(row));
+        const { places, note } = await placesNamed(typed);
+        if (typed !== input.value) return;
+        results.replaceChildren(...mine, ...places.map(row), ...(note && !mine.length ? [el('li', { class: 'muted', role: 'status' }, note)] : []));
       } catch (err) {
         results.replaceChildren(...mine, el('li', { class: 'muted' }, 'Place search is not reachable right now.'));
         console.warn('[habitat-finder] place search', err);
@@ -1388,7 +1389,7 @@ function startPanel(data) {
   });
 }
 
-/** Place search, closest to our spots first. */
+/** Place search: only places with a spot in reach, closest to our spots first. */
 const placesNamed = (name) => searchPlaces(name, { spots: appData?.spots });
 
 // The key to the target's red heatmap (src/heat.js). Records show where people
