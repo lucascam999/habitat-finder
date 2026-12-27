@@ -13,7 +13,7 @@ export const OPEN_METEO_HOURLY = [
   'temperature_2m', 'relative_humidity_2m', 'precipitation', 'wind_speed_10m',
   'wind_gusts_10m', 'cloud_cover', 'weather_code'
 ];
-export const OPEN_METEO_DAILY = ['temperature_2m_min', 'sunset'];
+export const OPEN_METEO_DAILY = ['temperature_2m_min', 'sunset', 'precipitation_sum'];
 
 /** Build the Open-Meteo forecast URL for a place. */
 export function forecastUrl(lat, lng, timezone = 'Australia/Sydney') {
@@ -183,6 +183,19 @@ export function nightInputs(om, date, window, place) {
     return mm;
   };
 
+  // Rain in the last 10 days, for toadlets and froglets (scoring-model.json):
+  // the 9 days before from daily totals, so it does not need past hours the
+  // shared feed leaves out, plus this day's hours up to the window start.
+  const rain10 = () => {
+    const sums = om.daily.precipitation_sum;
+    if (!Array.isArray(sums) || dayIdx < 9) return rainBack(240);
+    const midnight = idx(`${date}T00:00`);
+    let mm = 0;
+    for (let d = dayIdx - 9; d < dayIdx; d++) mm += sums[d] ?? 0;
+    if (midnight >= 0) for (let i = midnight + 1; i <= s; i++) mm += om.hourly.precipitation[i] ?? 0;
+    return mm;
+  };
+
   // 10-day mean of daily minimum temperature, ending on the scored date.
   const meanMin10 = once(om, `min ${date}`, () => {
     const mins = om.daily.temperature_2m_min.slice(Math.max(0, dayIdx - 9), dayIdx + 1).filter((v) => v !== null);
@@ -229,6 +242,7 @@ export function nightInputs(om, date, window, place) {
     thunder: hours.some((i) => stormLevel(om, i) === 2) ? 1 : 0,
     rain24: round1(rainBack(24)),
     rain72: round1(rainBack(72)),
+    rain240: round1(rain10()),
     meanMin10,
     dayMax,
     cloudDay,

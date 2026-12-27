@@ -31,7 +31,7 @@ export function fakeForecastBody(url) {
         cloud_cover: time.map((_, i) => 100 * r(i + 6)),
         weather_code: time.map(() => 1)
       },
-      daily: { time: days, temperature_2m_min: days.map((_, i) => 13 + 5 * r(i + 7)), sunset: days.map((d) => `${d}T${utc ? '09' : '20'}:05`) }
+      daily: { time: days, temperature_2m_min: days.map((_, i) => 13 + 5 * r(i + 7)), sunset: days.map((d) => `${d}T${utc ? '09' : '20'}:05`), precipitation_sum: days.map((_, d) => Math.round(10 * time.reduce((a, _t, i) => a + (Math.floor(i / 24) === d && r(i + 2) > 0.85 ? 2 * r(i + 3) : 0), 0)) / 10) }
     };
   };
   const list = lats.map((a, i) => one(`${a},${lngs[i]}`));
