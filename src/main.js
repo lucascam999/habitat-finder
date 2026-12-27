@@ -1370,14 +1370,24 @@ function startPanel(data) {
 /** Place search, closest to our spots first. */
 const placesNamed = (name) => searchPlaces(name, { spots: appData?.spots });
 
+// The key to the target's red heatmap (src/heat.js). Records show where people
+// looked, so it never says this is how many live there.
+let heatShown = null;
+function heatKey() {
+  if (!heatShown) return el('div', { 'data-heat-key': '', hidden: '' });
+  return el('div', { class: 'heat-key', 'data-heat-key': heatShown.id },
+    el('span', {}, 'Reported less'), el('i', { 'aria-hidden': 'true' }), el('span', {}, 'more often'),
+    ...(heatShown.broad ? [el('span', { class: 'broad' }, 'Broad areas only')] : []));
+}
+
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
   if (!sp) return el('div', { class: 'label' }, `Top ${f.top}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[whenOf(f)]}, ${EFFORT_TEXT[f.effort]}`);
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
-  return el('div', { class: 'target-head' },
+  return el('div', {}, el('div', { class: 'target-head' },
     el('div', { class: 'label' }, `${sp.commonName} ${f.time === 'day' ? 'today' : 'tonight'}: top ${f.top}, ${MODE_TEXT[f.mode]}, ${EFFORT_TEXT[f.effort]}`),
-    change);
+    change), heatKey());
 }
 
 // Target chip: one chip beside the toggles opens a searchable species list, his targets on top.
@@ -2160,6 +2170,8 @@ async function start() {
       // NPWS-closed spots never reach the map, so they drop out of Today and Plan too.
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
+      heatDir: dataDir() === 'data' ? 'data/heat' : null,
+      onHeat: (grid) => { heatShown = grid; document.querySelector('[data-heat-key]')?.replaceWith(heatKey()); },
       view: back.map,
       scorer,
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },

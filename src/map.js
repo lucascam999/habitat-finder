@@ -6,6 +6,7 @@ import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter.js';
 import { TILE_ZOOM, tilesFor } from './tiles.js';
 import { optionBounds } from './route-lines.js';
+import { heatBounds, heatOpacity, heatPixels } from './heat.js';
 
 export { tilesFor };
 
@@ -124,6 +125,8 @@ export function mountMap(el, options = {}) {
     spots = [],
     habitatDir = 'data/habitat',
     geologyUrl = 'data/geology/rock.json',
+    heatDir = null, // data/heat, for the target species' red heatmap
+    onHeat = () => {},
     onZoneTap = () => {},
     onSpotTap = () => {},
     onPicked = () => {},
@@ -176,6 +179,7 @@ export function mountMap(el, options = {}) {
   // and again by refreshTheme() when the theme changes.
   let ink = {};
   const zoneColour = {};
+  let heat = null; // the target species' heatmap, once drawn
   let zoneFade = null; // set while a walk is on the map, so the trails show through
   function readTheme() {
     for (const k of Object.keys(ZONES)) zoneColour[k] = cssVar(`--zone-${k}`, '#3d6b4c');
@@ -218,7 +222,8 @@ export function mountMap(el, options = {}) {
   const SEAM_PX = 0.8;
   function setCanvasOpacity() {
     const c = habitatRenderer?._container;
-    if (c) c.style.opacity = String(zoneFade ?? ink.zoneOpacity);
+    // The red heatmap needs the greens quieter, or the two turn to mud.
+    if (c) c.style.opacity = String(zoneFade ?? (heat && map.getZoom() < ZONE_MIN_ZOOM ? ink.zoneOpacity * 0.5 : ink.zoneOpacity));
   }
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
@@ -619,6 +624,51 @@ export function mountMap(el, options = {}) {
   }
   map.on('moveend zoomend', () => drawExtras());
 
+  // Where the target species is reported, in red, past the radius ring too
+  // (Lucas, 27 Dec 2026). Under the pins, over the habitat, and never tappable.
+  const heatPane = map.createPane('hf-heat');
+  heatPane.style.zIndex = 450;
+  heatPane.style.pointerEvents = 'none';
+  let heatFor = null;
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  function dropHeat() {
+    heat?.layer.remove();
+    heat = null;
+    delete el.dataset.heat;
+    setCanvasOpacity();
+  }
+  function drawHeat(grid) {
+    dropHeat();
+    if (!grid?.rows?.length) return;
+    const px = heatPixels(grid, rgb(cssVar('--heat-low', '#f0603f')), rgb(cssVar('--heat-high', '#8f0d1b')));
+    const c = document.createElement('canvas');
+    c.width = px.width;
+    c.height = px.height;
+    c.getContext('2d').putImageData(new ImageData(px.data, px.width, px.height), 0, 0);
+    heat = { grid, layer: L.imageOverlay(c.toDataURL(), heatBounds(grid), { pane: 'hf-heat', opacity: heatOpacity(map.getZoom()), alt: '' }) };
+    if (!siteOn) heat.layer.addTo(map);
+    el.dataset.heat = grid.id;
+    setCanvasOpacity();
+  }
+  async function updateHeat() {
+    const id = (heatDir && filter.speciesId) || null;
+    if (id === heatFor) return;
+    heatFor = id;
+    dropHeat();
+    onHeat(null);
+    if (!id) return;
+    try {
+      const grid = await fetchJson(`${heatDir}/${id}.json`);
+      if (heatFor !== id) return;
+      drawHeat(grid);
+      onHeat(heat && grid);
+    } catch (err) {
+      if (heatFor === id) heatFor = null; // try again next time
+      onIssue(`heatmap for ${id} failed: ${err.message}`);
+    }
+  }
+  map.on('zoomend', () => { heat?.layer.setOpacity(heatOpacity(map.getZoom())); setCanvasOpacity(); });
+
   function setFilter(patch, { fit = false } = {}) {
     const before = filter.origin;
     if (patch.radiusKm) dragKm = null; // the real distance takes over from the preview
@@ -626,6 +676,7 @@ export function mountMap(el, options = {}) {
     if (patch.origin) options.scorer?.setPlace?.(filter.origin);
     placeRing();
     drawSpots();
+    updateHeat();
     if ((patch.origin && patch.origin !== before) || (fit && !siteOn)) {
       map.fitBounds(radiusBounds(filter), FIT);
     }
@@ -640,6 +691,7 @@ export function mountMap(el, options = {}) {
   // tappable element (and tests can find it).
   const siteRenderer = L.svg({ padding: 0.5 });
   let siteOn = false;
+  updateHeat();
   const stopPins = new Map();
   // How much of the screen the map gets above the info (src/split.js), and what
   // it was last framed on: once someone moves the map themselves, it stays put.
@@ -740,6 +792,7 @@ export function mountMap(el, options = {}) {
       bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
     }
     if (!siteOn) {
+      heat?.layer.remove(); // a walk is looked at on its own ground
       markers.remove(); extras.remove(); ring.remove(); originDot.remove(); handle.remove();
       site.addTo(map);
       siteOn = true;
@@ -757,6 +810,7 @@ export function mountMap(el, options = {}) {
     site.remove();
     markers.addTo(map); extras.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
+    heat?.layer.addTo(map);
     framed = null;
     delete el.dataset.site;
     delete el.dataset.siteRoute;
@@ -781,6 +835,7 @@ export function mountMap(el, options = {}) {
     privateFill = privatePattern();
     restyleZones();
     rockLayer.setStyle({ color: cssVar('--rock-line', '#0e1411') });
+    if (heat) drawHeat(heat.grid);
     ring.setStyle({ color: ink.accent });
     originDot.setStyle({ color: ink.text, fillColor: ink.accent });
     el.dataset.theme = document.documentElement.dataset.theme || '';
