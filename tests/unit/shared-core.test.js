@@ -4,7 +4,7 @@ import { codeFrom, fromShared, joinUrl, names, toShared } from '../../src/shared
 import { coveredKm } from '../../src/walk-core.js';
 import { clearPersonal, looseKeys } from '../../src/account-data.js';
 
-const log = { id: '2030-01-02-x', date: '2030-01-02', spotId: 'test-spot', hours: 2, method: 'walk', notes: 'secret note', lessons: 'secret lesson', before: { km: 12.3, ten: 5 }, after: { ten: 6 }, where: { mix: {} }, startedAt: '2030-01-02T09:00:00Z', endedAt: '2030-01-02T11:00:00Z', found: [{ speciesId: 'test-frog', how: 'heard', count: 2, pts: [[-33, 151, null, 'placed']], tags: { ground: ['wet'] } }], drawn: [{ mode: 'walk', path: [[-33, 151], [-33.1, 151]], rough: [[1, 1]] }] };
+const log = { id: '2030-01-02-x', date: '2030-01-02', spotId: 'test-spot', hours: 2, method: 'walk', notes: 'secret note', lessons: 'secret lesson', conditions: { frogs: 'chorus' }, before: { km: 12.3, ten: 5 }, after: { ten: 6 }, where: { mix: {} }, startedAt: '2030-01-02T09:00:00Z', endedAt: '2030-01-02T11:00:00Z', found: [{ speciesId: 'test-frog', how: 'heard', count: 2, pts: [[-33, 151, null, 'placed']], tags: { ground: ['wet'] } }], drawn: [{ mode: 'walk', path: [[-33, 151], [-33.1, 151]], rough: [[1, 1]] }] };
 const copy = toShared(log, { by: 'Alex', title: 'Test Track', people: ['Sam'], photos: ['p1'] });
 
 test('a shared copy leaves out notes, lessons and saved scores', () => {
