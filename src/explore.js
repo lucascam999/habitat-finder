@@ -14,6 +14,8 @@ import { matchesMode } from './spot-filter.js';
 import { loadTargets } from './targets.js';
 import { BASIS, datesLabel, nightLabel, openWalks, PICKS, tripsToShow, timeOfYear } from './trips-core.js';
 
+/** Walks, or cruises, listed on a region page before the fold. */
+const SHOWN = 8;
 const PHOTOS = 'data/explore';
 const VIEWS = [['trips', 'Trips'], ['photos', 'Photos'], ['calendar', 'Calendar']];
 
@@ -288,9 +290,19 @@ export function renderExplore(root, data, ctx) {
     if (all.length) drawMap(mapBox, all);
   }
 
+  /** Some regions have dozens: the first few, and the rest behind one tap. The map above shows them all. */
+  function firstFew(list, what) {
+    const top = list.length > SHOWN + 2 ? SHOWN : list.length;
+    const rest = list.slice(top);
+    return [el('div', { class: 'ex-spots' }, ...list.slice(0, top).map(spotRow)),
+      ...(rest.length ? [el('details', { class: 'ex-more' }, el('summary', {}, `${rest.length} more ${what}`), el('div', { class: 'ex-spots' }, ...rest.map(spotRow)))] : [])];
+  }
+
   function drawRegion(region) {
     const now = ctx.month();
-    const spots = open(region).sort((a, b) => a.name.localeCompare(b.name));
+    // Those that suit the most of the animals worth looking for come first.
+    const suits = new Map(open(region).map((s) => [s, new Set(s.zones.flatMap((z) => z.targets).map((t) => t.speciesId).filter((id) => region.notable.includes(id))).size]));
+    const spots = [...suits.keys()].sort((a, b) => suits.get(b) - suits.get(a) || a.name.localeCompare(b.name));
     const walks = spots.filter((s) => matchesMode(s, 'walk'));
     const drives = spots.filter((s) => !matchesMode(s, 'walk'));
     const { shut, notices } = noticesFor(found.get(region.id), ctx.closures());
@@ -318,7 +330,8 @@ export function renderExplore(root, data, ctx) {
         el('ul', { class: 'ex-notices' }, ...notices.map((a) => el('li', {}, el('b', {}, a.park), ' ', a.source?.url ? link(a.source.url, a.title) : a.title)))] : []),
       el('h3', {}, 'Walks and cruises'), mapBox,
       el('div', { class: 'ex-key ex-dots', 'aria-hidden': 'true' }, el('span', {}, el('i'), 'Walk'), ...(drives.length ? [el('span', {}, el('i', { class: 'drive' }), 'Night cruise')] : [])),
-      el('div', { class: 'ex-spots' }, ...walks.map(spotRow), ...drives.map(spotRow)),
+      ...(walks.length > SHOWN + 2 ? [el('p', { class: 'meta' }, 'The ones that suit most of those animals are first.')] : []),
+      ...firstFew(walks, 'walks'), ...firstFew(drives, 'night cruises'),
       el('h3', {}, 'Where to stay'), el('p', {}, region.stay),
       el('details', { class: 'ex-more' }, el('summary', {}, 'Sources'),
         el('ul', { class: 'ex-notices' }, ...region.sources.map((s) => el('li', {}, link(s.url, s.title), ` (checked ${s.checked})`)),

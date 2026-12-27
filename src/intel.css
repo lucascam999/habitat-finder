@@ -112,6 +112,8 @@
 .in-tags .sw { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 .in-look, .in-spots, .in-sources { margin: 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.5; }
 .in-look li, .in-spots li { margin-bottom: 4px; }
+.in-rest { margin-top: 6px; }
+.in-rest summary { min-height: 40px; display: flex; align-items: center; color: var(--accent); font-size: 0.84rem; cursor: pointer; }
 .in-spots .linkish { color: var(--accent); text-decoration: underline; min-height: 32px; }
 .in-sources li { margin-bottom: 5px; }
 .in-sources a { color: var(--accent); }

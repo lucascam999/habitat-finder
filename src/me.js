@@ -229,7 +229,7 @@ export function renderMe(root, data, ctx = {}) {
         ? el('div', { class: 'me-score' },
           el('span', { class: `go-${siteGo(site).level}` }, el('b', {}, site.ten.toFixed(1)), el('small', {}, ` /10 ${site.part === 'day' ? 'by day' : 'tonight'}, ${siteGo(site).word.toLowerCase()}`)),
           el('span', { class: 'meta go-text' }, 'any find ', el('b', { class: `go-${siteGo(site).level}` }, `${view.pct}%`), ` \u00b7 best ${view.part} ${view.bestPct}%`))
-        : el('div', { class: 'me-score meta' }, scorer ? 'Working out today\u2019s score...' : 'Scores load on the live data.');
+        : el('div', { class: 'me-score meta' }, scorer?.unscored.has(spot.id) ? `Not scored today. ${scorer.unscored.get(spot.id)}.` : scorer ? 'Working out today\u2019s score...' : 'Scores load on the live data.');
       const bar = site ? el('div', { class: `me-bar go-${siteGo(site).level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(site.ten * 10)}%` })) : null;
       const open = el('button', { type: 'button', class: 'me-open', 'data-saved-spot': spot.id, 'aria-label': `${spot.name}${site ? `, ${site.ten.toFixed(1)} out of 10 ${site.part === 'day' ? 'by day' : 'tonight'}` : ''}. Open spot.` },
         el('b', {}, spot.name),
@@ -258,7 +258,7 @@ export function renderMe(root, data, ctx = {}) {
     });
     box.replaceChildren(
       ids.length ? el('ul', { class: 'in-list' }, ...rows) : el('div', { class: 'card empty muted' }, 'No targets yet. Tap the target symbol beside a species in Intel or the map\u2019s Target list.'),
-      el('p', { class: 'meta me-note' }, 'Spots where your targets are likely score higher.'));
+      el('p', { class: 'meta me-note' }, 'Every list marks them. Targets only, under the filters on Map and Today, shows just the spots that suit them.'));
   }
 
   function fillLife() {
