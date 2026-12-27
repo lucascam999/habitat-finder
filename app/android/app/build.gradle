@@ -1,0 +1,49 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+
+android {
+    namespace = "io.github.lucascam999.herpfinder"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.lucascam999.herpfinder"
+        minSdkVersion rootProject.ext.minSdkVersion
+        // Android only installs an update with a higher number: the build's run number on GitHub.
+        versionCode((findProperty("appVersion") ?: "1") as Integer)
+        versionName "1.0.${findProperty("appVersion") ?: "0"}"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // The signing key is only ever in GitHub's secrets (app/README.md), never in this repo.
+    signingConfigs {
+        if (System.getenv("HF_KEYSTORE")) {
+            release {
+                storeFile file(System.getenv("HF_KEYSTORE"))
+                storePassword System.getenv("HF_KEYSTORE_PASSWORD")
+                keyAlias "herpfinder"
+                keyPassword System.getenv("HF_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.findByName("release")
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

@@ -37,23 +37,37 @@ const GAP_MS = 60000;
 const GAP_M = 40;
 /** Faster than this (216 km/h) is a GPS jump, not a car. */
 const JUMP_MS = 60;
+/** Good enough to draw a track and pin a find on. */
+export const GOOD_M = 50;
+/**
+ * Under trees or in a gully a phone can sit between 50 and 100 m for a long
+ * time (Lucas, 27 Dec 2026: two walks kept 6 and 5 points). A rough point beats
+ * none, so one a minute is kept, and only when it moved further than it could be
+ * wrong by. Both limits are judgement calls.
+ */
+export const ROUGH_M = 100;
+const ROUGH_EVERY_MS = 60000;
 
 /**
  * Add a GPS fix. Points are [lat, lng, iso] with a trailing 1 when the phone
- * lost GPS before this point (screen locked, app closed) or jumped. `lastFix` is the
+ * lost GPS before this point (screen locked, app closed) or jumped. A rough
+ * point (ROUGH_M) also ends with how many metres it is good to. `lastFix` is the
  * time of the last fix of any kind, kept or not, so standing still is no gap.
  */
 export function addTrackFix(track, fix, when, lastFix = null, minMetres = 10) {
-  if (!(fix.accuracy <= 50)) return false;
+  if (!(fix.accuracy <= ROUGH_M)) return false;
+  const rough = fix.accuracy > GOOD_M;
   const p = [Math.round(fix.lat * 1e6) / 1e6, Math.round(fix.lng * 1e6) / 1e6, when];
   const last = track[track.length - 1];
   if (last) {
     const m = metresBetween(last, p);
-    if (m < minMetres) return false;
+    if (m < (rough ? Math.max(minMetres, fix.accuracy) : minMetres)) return false;
+    if (rough && Date.parse(when) - Date.parse(last[2]) < ROUGH_EVERY_MS) return false;
     const quiet = Date.parse(when) - Math.max(Date.parse(last[2]) || 0, Date.parse(lastFix) || 0);
     const secs = Math.max(0.5, (Date.parse(when) - Date.parse(last[2])) / 1000);
     if ((quiet > GAP_MS && m > GAP_M) || m / secs > JUMP_MS) p.push(1);
   }
+  if (rough) { p[3] ??= 0; p.push(Math.round(fix.accuracy)); }
   track.push(p);
   return true;
 }

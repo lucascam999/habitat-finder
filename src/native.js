@@ -1,0 +1,140 @@
+// What the Android and iPhone app (app/README.md) does that a web page cannot.
+// The app shows this same live site, so everything here must do nothing in a
+// browser. The app puts window.Capacitor in the page before anything else runs.
+
+const cap = () => globalThis.Capacitor;
+export const inApp = () => cap()?.isNativePlatform?.() === true;
+const has = (plugin) => Boolean(cap()?.PluginHeaders?.some((p) => p.name === plugin));
+const call = (plugin, method, options = {}) => cap().nativePromise(plugin, method, options);
+
+// ---- Recording a walk ------------------------------------------------------
+
+/**
+ * The phone's own walk recorder (app/walk-recorder), or null in a browser. It
+ * writes every fix to a file on the phone, so nothing is lost while the app is
+ * locked, in the background or (Android) closed. This side reads that file.
+ */
+export function walkRecorder() {
+  if (!inApp() || !has('WalkRecorder')) return null;
+  const android = cap().getPlatform() === 'android';
+  let on = null; // { since, onFixes, onError }
+  let reading = Promise.resolve();
+  let stopped = false;
+  const live = () => document.visibilityState === 'visible';
+
+  function read() {
+    const run = on;
+    if (!run) return;
+    reading = reading.then(async () => {
+      let more = true;
+      while (more && on === run) {
+        const r = await call('WalkRecorder', 'read', { since: run.since });
+        if (on !== run) return;
+        const fixes = r.fixes.map(([time, lat, lng, accuracy, speed, heading]) => ({ time, lat, lng, accuracy, speed, heading: heading < 0 ? NaN : heading }));
+        if (fixes.length) { run.since = fixes.at(-1).time; run.onFixes(fixes); }
+        more = r.more;
+      }
+    }).catch((err) => console.warn('[habitat-finder] recorder', err?.message));
+  }
+  cap().addListener('WalkRecorder', 'fix', () => { if (live()) read(); });
+  document.addEventListener('visibilitychange', () => { if (live()) read(); });
+
+  return {
+    note: android ? 'Keeps recording with the phone locked, with no signal, or if you close the app. Tap Finish to stop it.'
+      : 'Keeps recording with the phone locked, with no signal, or in another app. Swiping Herp Finder away stops it.',
+    start({ since, title, onFixes, onError }) {
+      const run = { since, onFixes, onError };
+      on = run;
+      stopped = false;
+      call('WalkRecorder', 'start', { title: title ? `Recording ${title}` : 'Recording your walk', text: 'Tap to open. Finish the walk to stop.' })
+        .then((r) => { if (on === run && r?.off) onError('off'); read(); }, (err) => { if (on === run) onError(err?.code === 'DENIED' ? 'denied' : 'failed'); });
+    },
+    stop() {
+      on = null;
+      if (stopped) return;
+      stopped = true;
+      call('WalkRecorder', 'stop').catch((err) => console.warn('[habitat-finder] recorder', err?.message));
+    }
+  };
+}
+
+// ---- Sharing and saving files ----------------------------------------------
+
+const toBase64 = (blob) => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(r.result.split(',')[1]);
+  r.onerror = () => reject(r.error);
+  r.readAsDataURL(blob);
+});
+
+/** The phone's share sheet, which also offers Save to Files or Drive. */
+async function share({ files = [], title, text, url }) {
+  const paths = [];
+  for (const f of files) paths.push((await call('Filesystem', 'writeFile', { path: f.name, data: await toBase64(f), directory: 'CACHE' })).uri);
+  try {
+    await call('Share', 'share', { title, text, url, ...(paths.length ? { files: paths } : {}) });
+  } catch (err) {
+    if (/cancel/i.test(err?.message)) throw new DOMException('Closed', 'AbortError');
+    throw err;
+  }
+}
+
+/** A photo made on this phone, over the whole screen. The app has no second tab to open it in. */
+function showPhoto(href) {
+  const box = document.createElement('dialog');
+  box.className = 'app-photo';
+  const img = document.createElement('img');
+  img.src = href;
+  img.alt = 'Walk photo. Tap to close.';
+  box.append(img);
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('close', () => box.remove());
+  document.body.append(box);
+  box.showModal();
+}
+
+// ---- Once, when the page starts --------------------------------------------
+
+let closeTop = () => false;
+/** What the back button closes first (src/back.js). */
+export const onAppBack = (close) => { closeTop = close; };
+
+export function setUpApp() {
+  if (!inApp()) return;
+  document.documentElement.dataset.app = cap().getPlatform();
+
+  if (!navigator.share && has('Share') && has('Filesystem')) {
+    navigator.canShare = () => true;
+    navigator.share = share;
+  }
+  // The app cannot download a file or open a second tab, so files the site makes go to the share sheet.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href^="blob:"]');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    if (!a.hasAttribute('download')) { showPhoto(a.href); return; }
+    const name = a.getAttribute('download') || 'herp-finder';
+    fetch(a.href).then((r) => r.blob()).then((b) => share({ files: [new File([b], name, { type: b.type })], title: name }))
+      .catch((err) => { if (err?.name !== 'AbortError') console.warn('[habitat-finder] could not share the file', err?.message); });
+  });
+
+  // Android's back button: close what is on top, then back through the app, then out
+  // to the home screen without closing it. Only spot, species and region pages have
+  // a step to go back to; before those there may be the app's own No signal page.
+  if (cap().getPlatform() === 'android' && has('App')) {
+    cap().addListener('App', 'backButton', ({ canGoBack }) => {
+      const photo = document.querySelector('.app-photo');
+      if (photo) photo.close();
+      else if (closeTop()) return;
+      else if (canGoBack && location.hash) history.back();
+      else call('App', 'minimizeApp').catch(() => {});
+    });
+  }
+
+  // The clock and battery at the top must be readable on the app's own light or dark.
+  if (has('SystemBars')) {
+    const bars = () => call('SystemBars', 'setStyle', { style: document.documentElement.dataset.theme === 'light' ? 'LIGHT' : 'DARK' }).catch(() => {});
+    new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    bars();
+  }
+}

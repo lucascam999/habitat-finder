@@ -1,0 +1,116 @@
+name: Android and iPhone app
+
+# Builds the app around the live site (app/README.md), and records a walk with it
+# in an emulator and a simulator. Only when the app or the code it leans on
+# changes: a new version of the site reaches the app by itself.
+on:
+  pull_request:
+    paths: &paths
+      - 'app/**'
+      - 'src/native.js'
+      - 'src/gps.js'
+      - 'sw.js'
+      - '.github/workflows/app.yml'
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_VERSION: ${{ github.run_number }}
+      ANDROID_AVD_HOME: /tmp/avd
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci && npm ci --prefix app
+      - name: Build the app to install
+        env:
+          KEY: ${{ secrets.APP_KEYSTORE }}
+          HF_KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+        run: |
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          export HF_KEYSTORE="$RUNNER_TEMP/app.jks"
+          if [ -n "$KEY" ]; then
+            echo "$KEY" | base64 -d > "$HF_KEYSTORE"
+          else
+            echo "::notice::No signing key saved, so this build has a one-off key: an earlier app must be removed before installing it."
+            export HF_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+            keytool -genkeypair -keystore "$HF_KEYSTORE" -storepass:env HF_KEYSTORE_PASSWORD -alias herpfinder -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Herp Finder test build' 2> /dev/null
+          fi
+          (cd app && npx cap sync android)
+          (cd app/android && ./gradlew --no-daemon assembleRelease -PappVersion="$APP_VERSION")
+          rm -f "$RUNNER_TEMP/app.jks"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-app
+          path: app/android/app/build/outputs/apk/release/*.apk
+          retention-days: 30
+      - name: Build the copy to test
+        run: |
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          app/test/prepare.sh
+          (cd app && npx cap sync android)
+          (cd app/android && ./gradlew --no-daemon assembleDebug)
+      - name: Start an Android phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          BIN=$ANDROID_HOME/cmdline-tools/latest/bin
+          IMAGE='system-images;android-35;google_apis;x86_64'
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$BIN/sdkmanager" emulator "$IMAGE" < /dev/null | tr '\r' '\n' | tail -3
+          echo no | "$BIN/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emulator.log 2>&1 &
+          timeout 400 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { cat /tmp/emulator.log; exit 1; }
+      - name: Record a walk with the phone locked, the app closed and no site
+        run: node app/test/android.mjs app/android/app/build/outputs/apk/debug/app-debug.apk shots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-pictures
+          path: shots
+          retention-days: 14
+
+  iphone:
+    # The newest Macs were all taken: a job waited 15 minutes, then was dropped.
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci && npm ci --prefix app
+      - name: Build the iPhone app, unsigned
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          (cd app && npx cap sync ios)
+          xcodebuild build -project app/ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/phone CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Build the copy to test
+        run: |
+          app/test/prepare.sh
+          (cd app && npx cap sync ios)
+          /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true' app/ios/App/App/Info.plist
+          xcodebuild build -project app/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/sim -quiet
+      - name: Record a walk with another app in front
+        run: app/test/iphone.sh /tmp/sim/Build/Products/Debug-iphonesimulator/App.app shots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone-pictures
+          path: shots
+          retention-days: 14

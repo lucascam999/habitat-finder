@@ -268,3 +268,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .fh-more .sd-zones { margin: 8px 0 0 10px; }
 .fh-go { color: var(--text); font-size: 0.88rem; text-align: left; }
 .fh-inat { display: inline-block; margin-top: 8px; font-size: 0.86rem; }
+
+/* A photo opened inside the Android or iPhone app (src/native.js). */
+.app-photo { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); }
+.app-photo img { width: 100%; height: 100%; object-fit: contain; }

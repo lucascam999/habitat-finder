@@ -9,6 +9,7 @@
 // (OSMF tile usage policy), so they never are.
 
 import { kmBetween } from './data.js';
+import { inApp } from './native.js';
 import { optionBounds } from './route-lines.js';
 
 export const SAVED = 'hf-offline-v1';
@@ -177,7 +178,7 @@ export function serviceWorkerOk() {
 
 export function register() {
   if (!serviceWorkerOk()) return;
-  navigator.serviceWorker.register('sw.js').catch((err) => console.info('[habitat-finder] offline: no service worker', err.message));
+  navigator.serviceWorker.register(inApp() ? 'sw.js?app' : 'sw.js').catch((err) => console.info('[habitat-finder] offline: no service worker', err.message));
 }
 
 /**
