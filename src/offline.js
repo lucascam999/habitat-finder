@@ -171,7 +171,7 @@ export function register() {
  * dropped only after the new one is complete, so a failed or cancelled save
  * leaves the earlier copy working. Rejects with an AbortError if o.signal aborts.
  * `files` are app files the page may not have loaded, but the copy is no good without.
- * @param {{ spots: object[], routesById: Map, zoneKeys: string[], habitatDir: string, files?: string[], signal?: AbortSignal, onProgress?: (done, total) => void }} o
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneExt?: string, habitatDir: string, files?: string[], signal?: AbortSignal, onProgress?: (done, total) => void }} o
  */
 export async function saveOffline(o) {
   const plan = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
@@ -186,7 +186,7 @@ export async function saveOffline(o) {
   }
   const needed = (o.files || []).map((f) => new URL(f, here).href);
   for (const u of needed) app.add(u);
-  for (const k of plan.zones) app.add(new URL(`${o.habitatDir}/zones/${k}.json`, here).href);
+  for (const k of plan.zones) app.add(new URL(`${o.habitatDir}/zones/${k}.${o.zoneExt || 'json'}`, here).href);
   const urls = [...app, ...plan.topo];
   const { signal } = o;
   signal?.throwIfAborted();

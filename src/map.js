@@ -93,6 +93,21 @@ async function fetchJson(url) {
   return res.json();
 }
 
+/**
+ * One habitat tile. The live site keeps its tiles gzipped (index.gz, written by
+ * scripts/habitat/pack.sh) so the whole state fits in what GitHub Pages allows.
+ * The two first bytes say if it still needs unpacking: a server may do it itself.
+ */
+async function fetchTile(url, gz) {
+  if (!gz) return fetchJson(url);
+  const res = await fetch(`${url}.gz`);
+  if (!res.ok) throw new Error(`${url}.gz: HTTP ${res.status}`);
+  const buf = await res.arrayBuffer();
+  const [a, b] = new Uint8Array(buf, 0, 2);
+  const body = a === 0x1f && b === 0x8b ? new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')) : buf;
+  return new Response(body).json();
+}
+
 // The overview is the map's biggest file: start it with the app, not after the data.
 const early = new Map();
 export function prefetchHabitat(dir = 'data/habitat') {
@@ -276,7 +291,7 @@ export function mountMap(el, options = {}) {
   // only when a zone is tapped.
   const communityTiles = new Map();
   async function communityAt(tile, latlng) {
-    if (!communityTiles.has(tile)) communityTiles.set(tile, fetchJson(`${habitatDir}/communities/${tile}.json`).catch(() => null));
+    if (!communityTiles.has(tile)) communityTiles.set(tile, fetchTile(`${habitatDir}/communities/${tile}.json`, index?.gz).catch(() => null));
     const fc = await communityTiles.get(tile);
     const f = fc?.features.find((ft) => containsPoint(ft.geometry, latlng.lng, latlng.lat));
     return f ? index?.communities?.[f.properties.c] ?? null : null;
@@ -347,7 +362,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       privLoaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await fetchJson(`${habitatDir}/private/${k}.json`), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
+        const layer = L.geoJSON(await fetchTile(`${habitatDir}/private/${k}.json`, index?.gz), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
         if (privLoaded.get(k) !== 'loading') return;
         privLoaded.set(k, layer);
         zones.addLayer(layer);
@@ -388,7 +403,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       bushLoaded.add(k);
       try {
-        bushTiles.addLayer(L.geoJSON(await fetchJson(`${habitatDir}/bushland/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        bushTiles.addLayer(L.geoJSON(await fetchTile(`${habitatDir}/bushland/${k}.json`, index?.gz), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
       } catch (err) {
         bushLoaded.delete(k);
         onIssue(`bushland tile ${k} failed: ${err.message}`);
@@ -405,7 +420,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       overviewLoaded.add(k);
       try {
-        overview.addLayer(L.geoJSON(await fetchJson(`${habitatDir}/overview/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        overview.addLayer(L.geoJSON(await fetchTile(`${habitatDir}/overview/${k}.json`, index?.gz), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
       } catch (err) {
         overviewLoaded.delete(k);
         onIssue(`overview tile ${k} failed: ${err.message}`);
@@ -419,7 +434,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await fetchJson(`${habitatDir}/zones/${k}.json`), {
+        const layer = L.geoJSON(await fetchTile(`${habitatDir}/zones/${k}.json`, index?.gz), {
           renderer: habitatRenderer,
           style: (f) => (selectedGroup !== null && f.properties.g === selectedGroup ? selectedStyle(f) : zoneStyle(f)),
           onEachFeature: (f, l) => {
