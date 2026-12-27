@@ -14307,6 +14307,33 @@
     {
      "title": "Follow small rainforest creeks",
      "text": "It lives beside clear, gravelly streams, not ponds.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10537",
+       "title": "NSW BioNet profile: Fleay's Barred Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Leaf litter beside the creek",
+     "text": "It sits in litter and gravel near small streams. Some are hundreds of metres from water.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10537",
+       "title": "NSW BioNet profile: Fleay's Barred Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Stay out of the creek",
+     "text": "Eggs sit in shallow gravel in the stream bed, so watch from the track.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
@@ -14319,23 +14346,12 @@
     {
      "title": "Go a few days after heavy rain",
      "text": "Rain over 40 mm in the past week best explained catches in a 7-year study.",
+     "about": "plan",
      "basis": "study",
      "sources": [
       {
        "url": "https://doi.org/10.1371/journal.pone.0058559",
        "title": "Newell, Goldingay & Brooks 2013, Population recovery following decline in Mixophyes fleayi, PLoS ONE 8",
-       "checked": "2026-12-26"
-      }
-     ]
-    },
-    {
-     "title": "Stay out of the creek",
-     "text": "Eggs sit in shallow gravel in the stream bed, so watch from the track.",
-     "basis": "guide",
-     "sources": [
-      {
-       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10537",
-       "title": "NSW BioNet profile: Fleay's Barred Frog",
        "checked": "2026-12-26"
       }
      ]
@@ -14369,8 +14385,9 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Listen just after dusk",
-     "text": "Calling is strongest from about 8:30pm to 11pm, and again before dawn.",
+     "title": "Deep damp litter in cool forest",
+     "text": "It lives in the leaf litter, mostly above 800 m, and does not breed in open water.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -14381,8 +14398,25 @@
      ]
     },
     {
-     "title": "Pick the first big spring rain",
-     "text": "More than 50 mm in three days sets it off. Later rain may not.",
+     "title": "Litter beside a call",
+     "text": "After rain, stop where you hear one and scan the ground from the track.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Listen just after dusk",
+     "text": "Calling is strongest from about 8:30pm to 11pm, and again before dawn.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
@@ -14395,11 +14429,25 @@
     {
      "title": "Keep to the track",
      "text": "It lives in the leaf litter and is only 2 cm long, so it is easy to step on.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
        "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10070",
        "title": "NSW BioNet profile: Pouched Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Pick the first big spring rain",
+     "text": "More than 50 mm in three days sets it off. Later rain may not.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
        "checked": "2026-12-26"
       }
      ]
@@ -14425,7 +14473,21 @@
     {
      "title": "Stand at a creek crossing",
      "text": "It lives beside flowing water, so check ferns and wet rocks near it.",
+     "about": "look",
      "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-pearsoniana",
+       "title": "FrogID: Cascade Tree Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Low plants beside running water",
+     "text": "Shine along creekside plants and wet rocks within a few metres of the flow.",
+     "about": "look",
+     "basis": "estimate",
      "sources": [
       {
        "url": "https://www.frogid.net.au/frogs/litoria-pearsoniana",
@@ -14437,6 +14499,7 @@
     {
      "title": "Try August to November",
      "text": "That is when it calls most.",
+     "about": "plan",
      "basis": "guide",
      "sources": [
       {
@@ -14475,20 +14538,22 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Listen in the early morning",
-     "text": "A study found it calls by day, most in the early morning.",
-     "basis": "study",
+     "title": "Listen beside track drains",
+     "text": "It also uses wet spots made by roads and walking tracks.",
+     "about": "look",
+     "basis": "guide",
      "sources": [
       {
-       "url": "https://doi.org/10.25904/1912/2775",
-       "title": "Familiar-Lopez 2016, Philoria loveridgei in the face of climate change, Griffith University thesis (abstract)",
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
        "checked": "2026-12-26"
       }
      ]
     },
     {
-     "title": "Listen beside track drains",
-     "text": "It also uses wet spots made by roads and walking tracks.",
+     "title": "Seeps and soaks by the track",
+     "text": "Soft mud, moss and litter where water oozes out of the slope. It stays in its burrow, so listen there.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -14501,11 +14566,25 @@
     {
      "title": "Stay on the track",
      "text": "Its burrows are in soft mud at soaks, and trampling wrecks them.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
        "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
        "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Listen in the early morning",
+     "text": "A study found it calls by day, most in the early morning.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://doi.org/10.25904/1912/2775",
+       "title": "Familiar-Lopez 2016, Philoria loveridgei in the face of climate change, Griffith University thesis (abstract)",
        "checked": "2026-12-26"
       }
      ]
@@ -14529,13 +14608,27 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Listen at soaks in spring",
-     "text": "Calling peaks in October.",
+     "title": "Seeps and soaks by the track",
+     "text": "Soft mud, moss and litter where water oozes out of the slope. It stays in its burrow, so listen there.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
-       "url": "https://www.frogid.net.au/frogs/philoria-richmondensis",
-       "title": "FrogID: Richmond Range Mountain Frog",
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Edges of streams that always run",
+     "text": "It also uses wet eucalypt forest where rock holds the water in.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10972",
+       "title": "NSW BioNet profile: Richmond Mountain Frog",
        "checked": "2026-12-26"
       }
      ]
@@ -14543,11 +14636,25 @@
     {
      "title": "Stay on the track",
      "text": "Its burrows are in soft mud at soaks, and trampling wrecks them.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
        "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
        "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Listen at soaks in spring",
+     "text": "Calling peaks in October.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/philoria-richmondensis",
+       "title": "FrogID: Richmond Range Mountain Frog",
        "checked": "2026-12-26"
       }
      ]
@@ -14571,13 +14678,27 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Listen from September to January",
-     "text": "That is its peak calling season.",
+     "title": "Seeps and soaks by the track",
+     "text": "Soft mud, moss and litter where water oozes out of the slope. It stays in its burrow, so listen there.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
-       "url": "https://www.frogid.net.au/frogs/philoria-knowlesi",
-       "title": "FrogID: Mount Ballow Mountain Frog",
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Small headwater trickles",
+     "text": "Stop where a tiny stream starts beside or under the track and wait a few quiet minutes.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
        "checked": "2026-12-26"
       }
      ]
@@ -14585,11 +14706,25 @@
     {
      "title": "Stay on the track",
      "text": "Its burrows are in soft mud at soaks, and trampling wrecks them.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
        "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
        "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Listen from September to January",
+     "text": "That is its peak calling season.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/philoria-knowlesi",
+       "title": "FrogID: Mount Ballow Mountain Frog",
        "checked": "2026-12-26"
       }
      ]
@@ -14613,8 +14748,48 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Seeps and soaks by the track",
+     "text": "Soft mud, moss and litter where water oozes out of the slope. It stays in its burrow, so listen there.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Soaks above 800 m",
+     "text": "It lives mostly in high rainforest with constant water, so start near the top of the walk.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10618",
+       "title": "NSW BioNet profile: Mountain Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Stay on the track",
+     "text": "Its burrows are in soft mud at soaks, and trampling wrecks them.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
      "title": "Go by day",
      "text": "It calls more in daylight, mostly near sunrise and sunset.",
+     "about": "plan",
      "basis": "study",
      "sources": [
       {
@@ -14627,23 +14802,12 @@
     {
      "title": "Wait for spring rain",
      "text": "Calling builds as the soil warms and rain arrives.",
+     "about": "plan",
      "basis": "study",
      "sources": [
       {
        "url": "https://doi.org/10.3390/d15080931",
        "title": "Bolitho et al. 2023, Bioacoustic monitoring of Philoria kundagungan, Diversity 15: 931",
-       "checked": "2026-12-26"
-      }
-     ]
-    },
-    {
-     "title": "Stay on the track",
-     "text": "Its burrows are in soft mud at soaks, and trampling wrecks them.",
-     "basis": "guide",
-     "sources": [
-      {
-       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
-       "title": "NSW survey guide for threatened frogs (2020)",
        "checked": "2026-12-26"
       }
      ]
@@ -14667,8 +14831,38 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Low plants around ponds",
+     "text": "Look low in the plants and flooded grass at the edge, close to the call.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://doi.org/10.11646/zootaxa.5071.1.1",
+       "title": "Rowley et al. 2021, Two new frog species from the Litoria rubella species group, Zootaxa 5071 (abstract)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Creeks and ponds after rain",
+     "text": "It uses permanent and short-lived water, so check both.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-dentata",
+       "title": "FrogID: Robust Bleating Tree Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
      "title": "Follow the bleating",
      "text": "The call is very loud, so walk towards it and search the pond edge.",
+     "about": "spot",
      "basis": "study",
      "sources": [
       {
@@ -14681,6 +14875,7 @@
     {
      "title": "Go in summer after rain",
      "text": "It breeds in temporary water and calls most from late spring to February.",
+     "about": "plan",
      "basis": "guide",
      "sources": [
       {
@@ -14709,8 +14904,38 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Low plants around ponds",
+     "text": "Look low in the plants and flooded grass at the edge, close to the call.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://doi.org/10.11646/zootaxa.5071.1.1",
+       "title": "Rowley et al. 2021, Two new frog species from the Litoria rubella species group, Zootaxa 5071 (abstract)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Freshly filled ditches",
+     "text": "It breeds in shallow water that comes and goes, so rain opens up new places.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-balatus",
+       "title": "FrogID: Slender Bleating Tree Frog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
      "title": "Follow the bleating",
      "text": "The call is very loud, so walk towards it and search the pond edge.",
+     "about": "spot",
      "basis": "study",
      "sources": [
       {
@@ -14723,6 +14948,7 @@
     {
      "title": "Go in summer after rain",
      "text": "It breeds in temporary water and calls most from late spring to February.",
+     "about": "plan",
      "basis": "guide",
      "sources": [
       {
@@ -14753,6 +14979,7 @@
     {
      "title": "Listen near dams after rain",
      "text": "It breeds from spring to late summer once rain comes.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -14765,6 +14992,10 @@
     {
      "title": "Drive wet roads slowly",
      "text": "It breeds in roadside ditches, so it is often near the road.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
      "basis": "estimate",
      "sources": [
       {
@@ -14795,6 +15026,7 @@
     {
      "title": "Check upright sedges",
      "text": "Three in four frogs in one study sat on upright perches.",
+     "about": "look",
      "basis": "study",
      "sources": [
       {
@@ -14805,8 +15037,22 @@
      ]
     },
     {
+     "title": "Edges of coastal swamps",
+     "text": "Shine across the sedges from dry ground. It lives in sandy swamps near the coast, not in the mountains.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+       "title": "NSW survey guide for threatened frogs (2020)",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
      "title": "Pick a still, humid night",
      "text": "Surveys work best above 15 C with little wind.",
+     "about": "plan",
      "basis": "guide",
      "sources": [
       {
@@ -14837,7 +15083,21 @@
     {
      "title": "Walk damp drainage lines",
      "text": "It nests under litter beside small creeks and swamps.",
+     "about": "look",
      "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/pseudophryne-raveni",
+       "title": "FrogID: Copper-backed Toadlet",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Litter near small creeks and swamps",
+     "text": "Stop at each call and search the ground beside the track. It lives in open coastal forest.",
+     "about": "look",
+     "basis": "estimate",
      "sources": [
       {
        "url": "https://www.frogid.net.au/frogs/pseudophryne-raveni",
@@ -14849,6 +15109,7 @@
     {
      "title": "Time it by month",
      "text": "Calling peaks in February and March.",
+     "about": "plan",
      "basis": "guide",
      "sources": [
       {
@@ -14879,7 +15140,21 @@
     {
      "title": "Walk damp drainage lines",
      "text": "It nests under litter beside small creeks and swamps.",
+     "about": "look",
      "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/pseudophryne-major",
+       "title": "FrogID: Great Brown Broodfrog",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Open country near swamps",
+     "text": "Try woodland, heath and farmland edges. Stop at each call and search the ground.",
+     "about": "look",
+     "basis": "estimate",
      "sources": [
       {
        "url": "https://www.frogid.net.au/frogs/pseudophryne-major",
@@ -14891,6 +15166,7 @@
     {
      "title": "Time it by month",
      "text": "Calling peaks in April to June, when most other frogs are quiet.",
+     "about": "plan",
      "basis": "guide",
      "sources": [
       {
@@ -14921,6 +15197,10 @@
     {
      "title": "Go on wet summer nights",
      "text": "It breeds in flooded ditches and calls most in January and February.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
      "basis": "guide",
      "sources": [
       {
@@ -14933,6 +15213,7 @@
     {
      "title": "Look in dry country",
      "text": "It lives in dry woodland and paddocks, not rainforest.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -14963,6 +15244,7 @@
     {
      "title": "Look up as well as down",
      "text": "It climbs, so check branches along the track.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -14975,6 +15257,10 @@
     {
      "title": "Drive forest roads after dark",
      "text": "It is usually most active at night.",
+     "about": "look",
+     "if": [
+      "warm"
+     ],
      "basis": "guide",
      "sources": [
       {
@@ -15015,7 +15301,21 @@
     {
      "title": "Choose deep leaf litter",
      "text": "More litter means more of the small lizards it eats.",
+     "about": "look",
      "basis": "guide",
+     "sources": [
+      {
+       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10117",
+       "title": "NSW BioNet profile: White-crowned Snake",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Track edges in open forest",
+     "text": "It lives mostly in dry eucalypt forest with deep, mixed litter. Watch where litter meets the track.",
+     "about": "look",
+     "basis": "estimate",
      "sources": [
       {
        "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10117",
@@ -15027,6 +15327,7 @@
     {
      "title": "Give it room",
      "text": "It lifts its head and makes striking moves when upset, but seldom tries to bite. It is mildly venomous.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
@@ -15062,7 +15363,21 @@
     {
      "title": "Scan the water's edge",
      "text": "It is semi-aquatic, so look where creeks and swamps meet grass.",
+     "about": "look",
      "basis": "guide",
+     "sources": [
+      {
+       "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Tropidonophis/mairii",
+       "title": "Australian Reptile Online Database: Keelback",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Grass beside creeks and swamps",
+     "text": "It eats frogs and tadpoles, so slow down wherever frogs gather.",
+     "about": "look",
+     "basis": "estimate",
      "sources": [
       {
        "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Tropidonophis/mairii",
@@ -15074,6 +15389,7 @@
     {
      "title": "Keep well back",
      "text": "The dangerous Rough-scaled Snake looks almost the same.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
@@ -15104,7 +15420,21 @@
     {
      "title": "Check big fig trunks",
      "text": "It is often on strangler figs and the buttress roots of large trees.",
+     "about": "look",
      "basis": "study",
+     "sources": [
+      {
+       "url": "https://doi.org/10.3853/j.0067-1975.60.2008.1492",
+       "title": "Couper et al. 2008, A reassessment of Saltuarius swaini, Records of the Australian Museum 60",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Trunks up to head height",
+     "text": "Search big rainforest trunks and buttress roots from the ground up.",
+     "about": "look",
+     "basis": "estimate",
      "sources": [
       {
        "url": "https://doi.org/10.3853/j.0067-1975.60.2008.1492",
@@ -15116,6 +15446,7 @@
     {
      "title": "Look for a shape, not a shine",
      "text": "Its skin matches bark and lichen, so search slowly from the side.",
+     "about": "spot",
      "basis": "estimate",
      "sources": [
       {
@@ -15146,6 +15477,7 @@
     {
      "title": "Stop short of sunny logs",
      "text": "It basks beside cover and bolts when disturbed, so scan ahead.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -15156,8 +15488,25 @@
      ]
     },
     {
+     "title": "Sunny gaps in the forest",
+     "text": "It basks beside logs and rocks. Look for patches of sun in rainforest and vine scrub.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Bellatorias/frerei",
+       "title": "Australian Reptile Online Database: Major Skink",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
      "title": "Wait and look for more",
      "text": "Five or six of a family may bask together.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
@@ -15188,6 +15537,7 @@
     {
      "title": "Look on logs and stumps",
      "text": "It climbs, and rests on logs, stumps and rock.",
+     "about": "look",
      "basis": "study",
      "sources": [
       {
@@ -15200,6 +15550,7 @@
     {
      "title": "Choose open forest",
      "text": "It is rarely if ever in dense rainforest.",
+     "about": "look",
      "basis": "study",
      "sources": [
       {
@@ -15284,6 +15635,7 @@
     {
      "title": "Scan sunny track edges",
      "text": "It basks in litter at the edges of cleared tracks.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -15296,6 +15648,10 @@
     {
      "title": "Go high, on a warm day",
      "text": "It lives in cool high rainforest and hides when it is cold.",
+     "about": "look",
+     "if": [
+      "warm"
+     ],
      "basis": "guide",
      "sources": [
       {
@@ -15326,6 +15682,10 @@
     {
      "title": "Check logs on warm afternoons",
      "text": "It perches on rocks and logs on the forest floor.",
+     "about": "look",
+     "if": [
+      "warm"
+     ],
      "basis": "guide",
      "sources": [
       {
@@ -15338,6 +15698,7 @@
     {
      "title": "Go high",
      "text": "It lives in the high forest; lower down you will see Murray's Skink.",
+     "about": "look",
      "basis": "study",
      "sources": [
       {
@@ -15368,6 +15729,20 @@
     {
      "title": "Watch the edges of rainforest creeks",
      "text": "It lives on the forest floor and stream edges.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/download/biostor-260252/biostor-260252.pdf",
+       "title": "Sadlier, Colgan & Shea 1993, Saproscincus challengeri and related species, Memoirs of the Queensland Museum 34",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Gullies below 500 m",
+     "text": "It lives mostly in closed gully forest from sea level up to 500 m.",
+     "about": "look",
      "basis": "study",
      "sources": [
       {
@@ -15380,6 +15755,7 @@
     {
      "title": "Go by day",
      "text": "It moves about on the surface in daylight.",
+     "about": "plan",
      "basis": "study",
      "sources": [
       {
@@ -15437,6 +15813,20 @@
     {
      "title": "Check low branches",
      "text": "It perches on shrubs and drops onto insects.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/tommy-roundhead",
+       "title": "Toohey Forest Environmental Education Centre: Tommy Roundhead",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Sunny shrubs in dry forest",
+     "text": "Try woodland, paperbark swamp and coastal dunes.",
+     "about": "look",
      "basis": "guide",
      "sources": [
       {
@@ -15449,6 +15839,7 @@
     {
      "title": "Look for a raised head",
      "text": "It holds its head up when disturbed, and otherwise blends in.",
+     "about": "spot",
      "basis": "guide",
      "sources": [
       {
@@ -15479,6 +15870,23 @@
     {
      "title": "Try sunny open forest",
      "text": "Its close relatives live in dry open forest with grass and litter.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://mapress.com/zootaxa/2012/f/zt03546p028.pdf",
+       "title": "Hoskin & Couper 2012, Two new Carlia species from north-east Australia, Zootaxa 3546",
+       "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Sunny litter and grass",
+     "text": "Watch the edge of the track where sun falls on leaves and grass.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
      "basis": "estimate",
      "sources": [
       {
@@ -15491,6 +15899,7 @@
     {
      "title": "Move slowly",
      "text": "Small skinks dash into litter, so scan a few metres ahead.",
+     "about": "spot",
      "basis": "estimate",
      "sources": [
       {
