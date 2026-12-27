@@ -188,7 +188,7 @@ Record share measures how often people meet and photograph a species, not true a
 
 ### Why this spot (Lucas, 26 Dec 2026)
 
-Each spot page opens with two or three reasons for its score and up to three notable species. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
+Each spot page gives two or three reasons for its score and, under All animals, up to three notable species. Since 27 Dec 2026 they sit under the grid of scores described below. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
 
 - **Habitat**: what is mapped along the spot's own main route and measured beside it (habitat share, creek crossings, rock walls, sandstone), how many kinds of the leading group are likely or possible there, and where its best-night potential sits among the region's spots. Better than 60% of them is a plus, below 40% a minus.
 - **Weather that helps**: for the group adding most to the score, the factor furthest above its own worst value. **Weather that hurts**: each group's lowest multiplier (0.7 or less), sized by the points out of 10 that group loses to season and weather, and shown from 0.3 points. A factor only one species uses counts as no effect for the rest of its group.
@@ -197,6 +197,12 @@ Each spot page opens with two or three reasons for its score and up to three not
 - **Notable species**: snakes (not blind snakes), monitors, dragons, native geckos that are not house geckos, blue-tongues and other very large skinks, frogs with a novelty of 0.5 or more, and starred targets. They need a 3% chance or better today and must be under 10% of all records (that leaves out the Water Dragon). Best chance first, with a place kept for a second group. When none qualifies, the card says so.
 
 All these cut-offs are judgement calls about what is worth saying. None of them changes a score.
+
+### Scores on a spot page (Lucas, 27 Dec 2026)
+
+A grid of All animals, Frogs, Lizards and Snakes by day and after dark (`src/spot-scores.js`). A tap on a box shows its best day or night, its reasons, its most likely species, and the weather beside the ideal. Best day is the same trip in perfect weather and season.
+
+The ideal (`src/scoring/ideal.js`) is read off the curve the score itself used, for the spot's own region: the range where the curve is within a tenth of its best, the same cut-off as the night review (a judgement call). Where some of the animals have their own curves, the table shows the set carrying the most chance at that spot. All animals after dark have no one ideal, so each kind gets its overall share of perfect weather.
 
 **To evolve**: once Lucas's walk logs hold enough nights, check the snake bonus and scale against which trips he rates as good.
 

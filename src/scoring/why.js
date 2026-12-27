@@ -15,6 +15,7 @@ import { DAY_SCALE, PARTS, SCALE, TRIP, novelty, worthOf } from './site.js';
 import { DAY_GROUP, PART_GROUPS, partChance, partOfGroup, partVetoes } from './day.js';
 import { goFor, siteGo } from './go.js';
 import { pct } from './view.js';
+import { levelOf } from '../status.js';
 
 /** Judgement calls: what counts as worth saying. */
 export const WHY = Object.freeze({
@@ -207,7 +208,7 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   const kinds = picks.filter((p) => p.group === lead && p.s.likelihood !== 'occasional').length;
   const holds = kind === 'species'
     ? { likely: `likely home for ${whom}`, possible: `possible home for ${whom}`, occasional: `an occasional home for ${whom}` }[picks[0].s.likelihood]
-    : kinds > 1 ? `good for ${kinds} kinds of ${{ frogs: 'frog', snakes: 'snake', geckos: 'gecko', [DAY_GROUP]: kind === 'group' ? 'snake' : 'day reptile' }[lead]}` : null;
+    : kinds > 1 ? `good for ${kinds} kinds of ${{ frogs: 'frog', snakes: 'snake', geckos: 'gecko', [DAY_GROUP]: kind === 'group' ? kindOf(filter.group).taxon : 'day reptile' }[lead]}` : null;
   const spotPct = go.placePct ?? null;
   const tens = spotPct === null ? null : Math.floor(spotPct / 10 + 1e-9);
   if (spotPct !== null) {
@@ -282,7 +283,7 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   // first. On a night over a safety limit, their chance on a good one.
   const key = vetoes.length ? 'bestDay' : 'today';
   const cool = kind === 'species' ? [] : picks.filter((p) => Math.round(p.s[key] * 100) >= WHY.minPct && (isNotable(p.sp, p.profile) || targets.includes(p.s.speciesId))).sort((a, b) => b.s[key] - a.s[key]);
-  const notable = variety(cool, WHY.notable).map((p) => ({ id: p.s.speciesId, name: p.sp.commonName, pct: pct(p.s[key]), threatened: Boolean(p.sp.threatened) }));
+  const notable = variety(cool, WHY.notable).map((p) => ({ id: p.s.speciesId, name: p.sp.commonName, pct: pct(p.s[key]), threatened: Boolean(p.sp.threatened), level: levelOf(p.sp) }));
 
   // Nothing notable is likely enough: say so, with the best of them.
   const best = kind === 'species' || notable.length ? null : picks.filter((p) => isNotable(p.sp, p.profile)).sort((a, b) => b.s[key] - a.s[key])[0];
