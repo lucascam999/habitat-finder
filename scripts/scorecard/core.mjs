@@ -4,7 +4,7 @@
 // iNaturalist only holds what people chose to post. Nobody posts "looked and
 // found nothing", so these records can test the ORDER of the app's chances
 // (which species, which nights, which places) but never the percentage itself.
-// Only walks with known effort test that (walks.mjs, private).
+// That needs walks with known effort by a great many people, which don't exist yet.
 import { NIGHT_GROUPS, anyOf } from '../../src/scoring/model.js';
 import { DAY_GROUP } from '../../src/scoring/day.js';
 import { withoutVeto } from '../../src/planner.js';
@@ -327,30 +327,4 @@ export function words(card, { name = (id) => id, title = 'Scorecard', intro = ''
   part('Found where the app does not list them', card.unlisted.map((s) => `- ${name(s.id)}: ${s.found}, at ${s.spots.join(', ')}`));
   lines.push('', `${card.species.filter((s) => s.verdict === 'too few').length} other species have too few finds to judge.`, '');
   return lines.join('\n');
-}
-
-/** Fewest walks before logged walks say anything about the percentages. Judgement call. */
-export const MIN_WALKS = 10;
-
-/**
- * Logged walks against the percentages, per group: finds the app expected for
- * the hours and weather, against finds logged. Private: only for a session
- * allowed to read the walks (scripts/backup/patterns.mjs).
- *
- * A blank is never held against anything (Lucas, 28 Dec 2026): a call nobody
- * could name, a FrogID answer still to come or an animal walked past all look
- * the same as nothing there. So this can say a percentage is too low, when far
- * more turns up than expected, and never that one is too high: that would take
- * many walks by many different people.
- * @param {{ group: string, expected: number, found: number }[][]} walks  one list per walk
- */
-export function walkCheck(walks) {
-  const groups = [...new Set(walks.flat().map((x) => x.group))];
-  return groups.map((group) => {
-    const mine = walks.map((w) => w.find((x) => x.group === group)).filter(Boolean);
-    const sum = (rows, k) => rows.reduce((a, x) => a + x[k], 0);
-    const ratio = (rows) => (sum(rows, 'expected') > 0 ? sum(rows, 'found') / sum(rows, 'expected') : null);
-    const r = range(mine, ratio);
-    return { group, walks: mine.length, found: sum(mine, 'found'), expected: round(sum(mine, 'expected'), 2), range: r, verdict: mine.length < MIN_WALKS || !r ? 'too few' : r[0] > 1 ? 'harsh' : 'can\'t say' };
-  });
 }

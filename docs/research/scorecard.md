@@ -15,8 +15,7 @@ The scripts are in `scripts/scorecard/`, run by `.github/workflows/scorecard.yml
 ## What each source can and can't show
 
 - **iNaturalist** holds what people chose to post. Nobody posts "looked and found nothing". So it can test the order of the chances, but **never the percentage**. A species can look too low only because people like posting it (snakes), or too high because it is usually heard and not photographed (froglets).
-- **Logged walks** have known hours, so they can test the percentage. They are private: `scripts/backup/patterns.mjs` checks them in a private session, never on GitHub.
-- **Blanks are never held against a site or a score** (Lucas, 28 Dec 2026). Nothing found can mean a call nobody could name, a FrogID answer still to come, or an animal walked past. So walks can show a percentage is too low, never that it is too high. That would take many walks by many different people.
+- **Logged walks are not used here.** They have known hours, so in principle they could test the percentage, but there are only a handful, by one person. Nothing found can mean a call nobody could name, a FrogID answer still to come, or an animal walked past. Lucas, 28 Dec 2026: judging a score on what was not found would take hundreds of people's walks over many years. Until then the percentages are untested, and the app calls them estimates.
 
 ## The three questions
 
