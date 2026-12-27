@@ -87,12 +87,8 @@ jobs:
           retention-days: 14
 
   iphone:
-    # GitHub drops a job no Mac has taken after 15 minutes, so ask for three kinds.
-    strategy:
-      fail-fast: false
-      matrix:
-        mac: [macos-15, macos-26, macos-26-intel]
-    runs-on: ${{ matrix.mac }}
+    # The Intel Macs get a turn soonest. GitHub drops a job no Mac has taken after 15 minutes.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -117,6 +113,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: iphone-pictures-${{ matrix.mac }}
+          name: iphone-pictures
           path: shots
           retention-days: 14

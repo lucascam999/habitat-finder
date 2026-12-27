@@ -16,11 +16,11 @@ import json, sys
 all = [d for r, ds in sorted(json.load(sys.stdin)["devices"].items()) if "iOS" in r for d in ds if d["name"].startswith("iPhone")]
 print(all[-1]["udid"])')
 xcrun simctl boot "$SIM"
-xcrun simctl bootstatus "$SIM" -b
+xcrun simctl bootstatus "$SIM" -b > /dev/null
 xcrun simctl install "$SIM" "$APP"
 xcrun simctl privacy "$SIM" grant location "$PKG"
 # A made-up line south at a walking pace.
-xcrun simctl location "$SIM" start --speed=1.2 --interval=3 -33.70,151.10 -33.72,151.10
+xcrun simctl location "$SIM" start --speed=1.2 --interval=3 - <<< $'-33.70,151.10\n-33.72,151.10' # a latitude starting with - reads as an option
 xcrun simctl launch "$SIM" "$PKG"
 said 90 "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 xcrun simctl io "$SIM" screenshot "$OUT/iphone-1-walk.png"
