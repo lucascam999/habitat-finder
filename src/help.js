@@ -36,7 +36,7 @@ function sections({ spotCount, speciesCount }) {
       ['Save a spot?', 'Open it and tap the star.'],
       ['See more of the map on a spot?', 'Drag the small bar under the map up or down.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
-      ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
+      ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk. When you finish, tick what it was like out there, or skip it.'],
       ['Add someone to a walk?', 'Me, then Log. Tap Review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
