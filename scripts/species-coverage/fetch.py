@@ -49,6 +49,7 @@ BOXES = [
     (-196, -186, 1460, 1472),  # Townsville, Paluma and Magnetic Island
     (-380, -372, 1440, 1448),  # Victoria: Brisbane Ranges, Werribee Gorge, Lerderderg
     (-382, -372, 1450, 1462),  # Victoria: Dandenongs, Warrandyte, Kinglake, Bunyip, Cathedral Range
+    (-216, -200, 1480, 1494),  # Eungella, Mackay and the Whitsundays
 ]
 MIN_RECORDS = 2
 

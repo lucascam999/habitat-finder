@@ -73399,6 +73399,704 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "eungella-day-frog",
+      "summary": "Small stream frog that waves its hands. Found only in the Clarke Range, and endangered.",
+      "when": {
+        "text": "Calls from September to February (FrogID).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Breeds from spring to autumn, in creeks (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Rocky rainforest creeks in the Clarke Range near Eungella, including Finch Hatton Gorge (FrogID).",
+        "microhabitat": "Rocks in and beside fast creeks.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "By day, stand still at a creek crossing and listen for a soft rattle over the water. Watch from the track and never move a rock."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "FrogID: sticks its eggs under rocks in creeks."
+      },
+      "identification": {
+        "features": "Light brown to green-brown with a darker X on the back and brown bars on the legs (FrogID).",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eungella Tinker Frog",
+            "howToTell": "Has a lyre-shaped mark on the back, not an X. (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in national law. Frog disease (chytrid fungus) hit it hard in 1985 (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/taudactylus-eungellensis",
+          "title": "FrogID: Eungella Day Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25290",
+          "title": "iNaturalist taxon: Taudactylus eungellensis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eungella-tinker-frog",
+      "summary": "Tiny rainforest frog with a tinkling call. Also called Liem's Frog.",
+      "when": {
+        "text": "Calls all year, with a peak from December to May (FrogID).",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds at any time of year (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Small creeks and seepages in rainforest of the Clarke Range near Eungella (FrogID).",
+        "microhabitat": "Rocks and litter at the edge of small creeks and seepages.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Stop at small creeks and wet seepages, stand still and listen for a while. It hides well, so expect to hear it, not see it."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "FrogID: sticks its eggs under rocks in creek pools."
+      },
+      "identification": {
+        "features": "Reddish to yellow-brown with a darker lyre-shaped mark on the back and brown bars on the legs (FrogID).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eungella Day Frog",
+            "howToTell": "Has an X on the back. (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not on the national list. Declined because of frog disease (chytrid fungus) (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/taudactylus-liemi",
+          "title": "FrogID: Eungella Tinker Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25291",
+          "title": "iNaturalist taxon: Taudactylus liemi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-gastric-brooding-frog",
+      "summary": "Extinct frog that raised its young in its stomach. Last seen near Eungella in the 1980s.",
+      "when": {
+        "text": "Calls in October and November (FrogID).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Bred in spring (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "It lived in rocky rainforest streams of the Clarke Range (FrogID).",
+        "microhabitat": "In the water of rocky streams.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Not one to look for: it has not been seen since 1986 and is listed as extinct. If you ever think you have found one, take a photo from where you stand and report it to the Queensland Museum."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "FrogID: lived almost entirely in rocky streams."
+      },
+      "identification": {
+        "features": "Large and brown with darker patches, a very short snout, fully webbed feet and yellow on the lower belly (FrogID).",
+        "size": "Up to 8.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eungella Day Frog",
+            "howToTell": "Much smaller, with bars on the legs. (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Extinct: not seen since 1986 (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/rheobatrachus-vitellinus",
+          "title": "FrogID: Northern Gastric Brooding Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/26672",
+          "title": "iNaturalist taxon: Rheobatrachus vitellinus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eungella-leaf-tailed-gecko",
+      "summary": "Large, spiny leaf-tailed gecko found only in the Clarke Range around Eungella.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest of the Clarke Range (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Trunks, hollows, dead trees and logs in rainforest.",
+        "zones": [
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, hold the light to one side and scan slowly. It rests flat and still, often with its head pointing down."
+      },
+      "identification": {
+        "features": "Big and very spiny, grey-brown and blotched like bark, with a flat, leaf-shaped tail. The belly is peppered with brown (Reptile Database).",
+        "size": "To 10.3 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Mount Ossa Leaf-tailed Gecko",
+            "howToTell": "Lives on lower hills to the east, with a plain belly."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/eungella-broad-tailed-gecko/",
+          "title": "Central Queensland Coast Landcare Network: Eungella Broad-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Phyllurus&species=nepthys",
+          "title": "Reptile Database: Phyllurus nepthys",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/mount-blackwood-broad-tailed-gecko/",
+          "title": "Central Queensland Coast Landcare Network: Mount Blackwood Broad-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33929",
+          "title": "iNaturalist taxon: Phyllurus nepthys",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mount-ossa-leaf-tailed-gecko",
+      "summary": "Leaf-tailed gecko of a few rainforest hills between Mackay and the Whitsundays.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Small patches of rainforest near Mirani, on Mount Dryander, in the Conway Range and on Whitsunday Island (Reptile Database).",
+        "microhabitat": "Rocks and trees in rainforest.",
+        "zones": [
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, hold the light to one side and scan slowly. It rests flat and still, often with its head pointing down."
+      },
+      "identification": {
+        "features": "Flat and bark-coloured with a leaf-shaped tail and medium-sized spines along the sides (Reptile Database).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Eungella Leaf-tailed Gecko",
+            "howToTell": "Bigger and spinier, with a peppered belly."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Phyllurus&species=ossa",
+          "title": "Reptile Database: Phyllurus ossa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/mount-blackwood-broad-tailed-gecko/",
+          "title": "Central Queensland Coast Landcare Network: Mount Blackwood Broad-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33930",
+          "title": "iNaturalist taxon: Phyllurus ossa",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mount-blackwood-leaf-tailed-gecko",
+      "summary": "Small leaf-tailed gecko found on only two mountains near Mackay.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sheltered rocky outcrops in rainforest on Mount Blackwood and Mount Jukes (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Shaded rock and trees in rainforest.",
+        "zones": [
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, hold the light to one side and scan slowly. It rests flat and still, often with its head pointing down."
+      },
+      "identification": {
+        "features": "The smallest and least spiny of its group, with a leaf-shaped tail banded in white (Reptile Database).",
+        "size": "To 7.6 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Mount Ossa Leaf-tailed Gecko",
+            "howToTell": "Spinier along the sides, and on other hills."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. It lives on two small peaks only.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/mount-blackwood-broad-tailed-gecko/",
+          "title": "Central Queensland Coast Landcare Network: Mount Blackwood Broad-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Phyllurus&species=isis",
+          "title": "Reptile Database: Phyllurus isis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33931",
+          "title": "iNaturalist taxon: Phyllurus isis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "lemon-barred-forest-skink",
+      "summary": "Large, shy skink that sits on rocks along rainforest creeks.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only from Eungella to the Proserpine area (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Rocks along creeks and wet places in rainforest.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "By day, stop before each creek crossing and check the shaded rocks. Unlike most skinks it keeps out of direct sun."
+      },
+      "identification": {
+        "features": "Large and solid, brown with pale yellow bars along the sides (read from the photos here).",
+        "size": "To 11.5 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Water Skink",
+            "howToTell": "Has a clean yellow stripe along each side."
+          }
+        ]
+      },
+      "diet": "Insects and other small animals (Central Queensland Coast Landcare Network).",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/lemon-barred-forest-skink/",
+          "title": "Central Queensland Coast Landcare Network: Lemon-barred Forest Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Concinnia&species=amplus",
+          "title": "Reptile Database: Concinnia amplus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539497",
+          "title": "iNaturalist taxon: Concinnia ampla",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "orange-speckled-forest-skink",
+      "summary": "Mountain skink with bright orange sides. Found only in high rainforest at Eungella.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest above 900 m on the Clarke Range (Reef Catchments, Central Queensland Coast Landcare Network).",
+        "microhabitat": "Big rotting logs and rock piles where sun gets in.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "By day, look well ahead at big logs in sunny gaps. It sits quietly and slips into cover when you come close."
+      },
+      "identification": {
+        "features": "Brown and glossy with orange sides, scattered white spots and a black patch above the front legs (Reef Catchments).",
+        "size": "To 9.2 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Lemon-barred Forest Skink",
+            "howToTell": "Bigger, with yellow bars and no orange."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. Clearing and a warming climate are its main threats (Reef Catchments).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reefcatchments.com.au/species_ecosystems/orange-speckled-forest-skink/",
+          "title": "Reef Catchments: Orange-speckled Forest-skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/orange-speckled-forest-skink/",
+          "title": "Central Queensland Coast Landcare Network: Orange-speckled Forest Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Tumbunascincus&species=luteilateralis",
+          "title": "Reptile Database: Tumbunascincus luteilateralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/540273",
+          "title": "iNaturalist taxon: Tumbunascincus luteilateralis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "hannahs-shadeskink",
+      "summary": "Tiny, secretive skink of shady places between Mount Dryander and Sarina.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest and shady creek lines from Mount Dryander to Sarina (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Shady, damp leaf litter.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside sunny leaf litter and wait. Small skinks come back out within a minute or two."
+      },
+      "identification": {
+        "features": "Very small and brown, with a long tail and longish toes (read from the photos here).",
+        "size": "To 3.8 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Eungella Shadeskink",
+            "howToTell": "Nearly twice as long, and only above 700 m."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/hannahs-shadeskink/",
+          "title": "Central Queensland Coast Landcare Network: Hannah's Shadeskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=hannahae",
+          "title": "Reptile Database: Saproscincus hannahae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/hannahae",
+          "title": "Australian Reptile Online Database: Hannah's Shadeskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37719",
+          "title": "iNaturalist taxon: Saproscincus hannahae",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eungella-shadeskink",
+      "summary": "Mountain skink of high rainforest at Eungella, usually near streams.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest above 700 m in the Clarke Range, normally near streams (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Shaded ground, logs and rocks near mountain streams.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "By day, look over shaded litter, rocks and logs beside small streams. Look only."
+      },
+      "identification": {
+        "features": "Almost twice the length of Hannah's Shadeskink. No open photo of it could be found, so its markings are not described here.",
+        "size": "To 6.7 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Hannah's Shadeskink",
+            "howToTell": "Tiny, and found lower down as well."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. Few records exist because it lives only on high ground.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/eungella-shadeskink/",
+          "title": "Central Queensland Coast Landcare Network: Eungella Shadeskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=eungellensis",
+          "title": "Reptile Database: Saproscincus eungellensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/eungellensis",
+          "title": "Australian Reptile Online Database: Eungella Shadeskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/112043",
+          "title": "iNaturalist taxon: Saproscincus eungellensis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "broad-templed-calyptotis",
+      "summary": "Tiny burrowing skink with short legs, from rainforest of central Queensland.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest of the Clarke Range, first found near Cathu at 685 m (Reptile Database). Also photographed in Bulburin National Park (Australian Reptile Online Database).",
+        "microhabitat": "Under logs and in deep, damp litter.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "It stays under cover. After rain, look along the edge of deep litter and the shaded side of logs. Never lift a log or litter to look."
+      },
+      "identification": {
+        "features": "Tiny, smooth and long-bodied with very short legs and no ear opening, only a shallow dent (Australian Reptile Online Database).",
+        "size": "About 3.5 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Cone-eared Calyptotis",
+            "howToTell": "Very alike. Scales on the head are the sure way to tell."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Calyptotis/temporalis",
+          "title": "Australian Reptile Online Database: Broad-templed Calyptotis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Calyptotis&species=temporalis",
+          "title": "Reptile Database: Calyptotis temporalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37278",
+          "title": "iNaturalist taxon: Calyptotis temporalis",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }
