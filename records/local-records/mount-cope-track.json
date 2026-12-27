@@ -1,0 +1,52 @@
+{
+  "id": "mount-cope-track",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 28,
+  "species": [
+    {
+      "id": "alpine-bog-skink",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "alpine-water-skink",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 6,
+      "last90": 2,
+      "visits": 1
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 6,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.927&lng=147.283&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

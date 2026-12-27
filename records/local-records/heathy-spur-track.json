@@ -1,0 +1,60 @@
+{
+  "id": "heathy-spur-track",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 56,
+  "species": [
+    {
+      "id": "alpine-bog-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "alpine-water-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 10,
+      "last90": 1
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 26,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.869&lng=147.302&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -49,7 +49,7 @@ OLD_NAME = {
     'robust-velvet-gecko': 'Nebulifera robusta', 'sphagnum-frog': 'Philoria sphagnicolus'
 }
 # Queensland animals BioNet has a name for, with no wild population in NSW.
-NOT_NSW = {'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle'}
+NOT_NSW = {'baw-baw-frog', 'collared-delma', 'cooloola-tree-frog', 'great-sandy-blind-snake', 'white-throated-snapping-turtle'}
 # Nor do the far-north species, but for these few that reach inland NSW.
 NOT_NSW |= set(json.loads((pathlib.Path(__file__).resolve().parent / 'species-coverage' / 'names.json').read_text())['tropics']['species']) - {
     'zigzag-velvet-gecko', 'eastern-fat-tailed-gecko', 'eastern-firetail-skink', 'short-footed-frog'}

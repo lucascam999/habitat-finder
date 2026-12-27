@@ -74439,6 +74439,225 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "alpine-bog-skink",
+      "summary": "Small, dark, shiny skink of bogs and wet heath in the Victorian high country. Found nowhere else for certain.",
+      "when": {
+        "text": "Active in the snow-free months. It breeds from December to March, and most young are born in February.",
+        "peakMonths": [
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Basks when it is cool and sunny. In warm weather it stays inside the ground cover. No temperature figure was given.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Alpine bog, wet heath and creek edges above about 1,100 m. Less often in alpine grassland, dry heath and snow gum woodland. Ten or so separate groups are known, from Lake Mountain and Baw Baw to the Bogong High Plains.",
+        "microhabitat": "Grass tussocks, low rocks just above the plants, the base of snow gums, and the leaves of low heath under 1 m.",
+        "zones": [
+          "heath-rock",
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a cool, sunny day scan tussocks and low heath from the track. Stay on the track: bogs are easily damaged."
+      },
+      "identification": {
+        "features": "Metallic brown to green-brown, with a dark stripe down the spine, pale back stripes and a broad dark band along the side. Breeding males can have a green sheen and a pink to red line between the legs.",
+        "size": "Head and body to about 6 cm",
+        "lookAlikes": [
+          {
+            "name": "Tussock Skink",
+            "howToTell": "Usually paler and less shiny, and lives in drier grass. The two cross where they meet, so some cannot be told apart by eye."
+          },
+          {
+            "name": "Southern Grass Skink",
+            "howToTell": "Usually paler and less shiny, and lives in less open places. They also cross."
+          }
+        ]
+      },
+      "diet": "Small invertebrates.",
+      "conservation": "Proposed for the national list as Endangered. Threats are a warming climate that dries the bogs, more frequent fire, deer, horses and pigs in the bogs, and ski resort works.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "No tracking study was found. The national listing advice estimates it spreads only tens of metres, so it is treated as staying put.",
+        "unknown": "No home-range figure was found in the sources read, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Has 2 to 5 live young, usually in February.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/consultation-document-pseudemoia-cryodroma.pdf",
+              "title": "Australian Government: consultation on listing Pseudemoia cryodroma (Alpine Bog Skink)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "lifespan",
+            "text": "Probably breeds at about one year old and lives about five years.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/consultation-document-pseudemoia-cryodroma.pdf",
+              "title": "Australian Government: consultation on listing Pseudemoia cryodroma (Alpine Bog Skink)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "fire-and-clearing",
+            "text": "Can go unseen at a burnt site for up to 12 years.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/consultation-document-pseudemoia-cryodroma.pdf",
+              "title": "Australian Government: consultation on listing Pseudemoia cryodroma (Alpine Bog Skink)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "range-and-climate",
+            "text": "By 2050 the lowest place it can live may rise to 1,200 to 1,400 m.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/consultation-document-pseudemoia-cryodroma.pdf",
+              "title": "Australian Government: consultation on listing Pseudemoia cryodroma (Alpine Bog Skink)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.agriculture.gov.au/sites/default/files/documents/consultation-document-pseudemoia-cryodroma.pdf",
+          "title": "Australian Government: consultation on listing Pseudemoia cryodroma (Alpine Bog Skink)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37748",
+          "title": "iNaturalist taxon: Pseudemoia cryodroma",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "baw-baw-frog",
+      "summary": "One of the rarest frogs in Australia. Lives only on and around the Baw Baw plateau. Critically endangered.",
+      "when": {
+        "text": "Males call from September to March, most in October and November (National Recovery Plan).",
+        "peakMonths": [
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Calling starts as spring warms up. Wetter, cooler springs give longer seasons. Adults move more when it is wet, and heat and dry air keep them still (National Recovery Plan).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Only the Baw Baw plateau and its upper slopes in Victoria: wet heath, wet gullies and cool rainforest (National Recovery Plan).",
+        "microhabitat": "Seepages and drainage lines. Outside breeding it shelters under plants, logs, rocks and in the soil.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Do not go looking for it. It has almost died out, and feet can carry chytrid fungus into its gullies. Stay on tracks and clean your boots. If you hear one from a track, log it at area level only."
+      },
+      "identification": {
+        "features": "Dark brown to grey-brown with cream or yellow flecks or a big yellow patch, and a dark gland behind each eye (National Recovery Plan, FrogID).",
+        "size": "Up to 5.5 cm (FrogID)",
+        "lookAlikes": []
+      },
+      "diet": "Mostly insects, also worms, spiders and crustaceans (National Recovery Plan).",
+      "conservation": "Critically endangered. FrogID says numbers have dropped 98% since 1985, mostly from chytrid fungus. A captive breeding program is running.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Stays put while breeding, then moves to drier ground beside the breeding site. The longest straight move recorded is 82 m (National Recovery Plan).",
+        "figures": [
+          {
+            "measure": "max-move",
+            "value": "Up to 82 m in a straight line",
+            "metres": 82,
+            "studied": "Philoria frosti",
+            "what": "Work cited in the National Recovery Plan",
+            "region": "Baw Baw plateau, Victoria",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/philoria-frosti-recovery-plan.pdf",
+              "title": "National Recovery Plan for the Baw Baw Frog Philoria frosti",
+              "checked": "2026-12-28"
+            }
+          }
+        ],
+        "unknown": "Movement of young frogs is mostly unknown."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays 50 to 185 eggs in a foam nest, in plants or up to a metre or more underground. The tadpoles never feed and live on yolk.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/philoria-frosti-recovery-plan.pdf",
+              "title": "National Recovery Plan for the Baw Baw Frog Philoria frosti",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "lifespan",
+            "text": "Males breed at about 3.5 years and females at 4.5 to 5.5. The oldest known was about 15.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/philoria-frosti-recovery-plan.pdf",
+              "title": "National Recovery Plan for the Baw Baw Frog Philoria frosti",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "density",
+            "text": "From about 10,000 to 15,000 males before 1984 to fewer than 3,000 in 2008.",
+            "source": {
+              "url": "https://www.agriculture.gov.au/sites/default/files/documents/philoria-frosti-recovery-plan.pdf",
+              "title": "National Recovery Plan for the Baw Baw Frog Philoria frosti",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.agriculture.gov.au/sites/default/files/documents/philoria-frosti-recovery-plan.pdf",
+          "title": "National Recovery Plan for the Baw Baw Frog Philoria frosti",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-frosti",
+          "title": "FrogID: Baw Baw Frog",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22059",
+          "title": "iNaturalist taxon: Philoria frosti",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }
