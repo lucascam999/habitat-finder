@@ -7245,18 +7245,18 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.73,
+        0.72,
         0.86,
         1,
         0.88,
         0.6,
         0.43,
-        0.46,
-        0.56,
-        0.6,
+        0.45,
+        0.55,
+        0.59,
         0.65,
-        0.69,
-        0.69
+        0.68,
+        0.68
       ]
     },
     {
@@ -7426,10 +7426,10 @@
         1,
         0.87,
         0.63,
-        0.53,
-        0.55,
-        0.56,
         0.52,
+        0.55,
+        0.55,
+        0.51,
         0.52,
         0.58,
         0.67
@@ -9007,7 +9007,7 @@
         0.73,
         0.54,
         0.69,
-        0.85,
+        0.84,
         0.67,
         0.51,
         0.53,
@@ -9156,17 +9156,17 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.93,
+        0.92,
         0.98,
         1,
         0.84,
         0.57,
-        0.49,
-        0.67,
-        0.81,
-        0.65,
+        0.48,
+        0.66,
+        0.8,
+        0.64,
         0.54,
-        0.65,
+        0.64,
         0.8
       ]
     },
@@ -9820,7 +9820,7 @@
         0.98,
         0.89,
         0.83,
-        0.74,
+        0.75,
         0.6,
         0.55,
         0.64,
@@ -10437,6 +10437,165 @@
         0.85,
         1,
         0.99
+      ]
+    },
+    {
+      "id": "otways",
+      "name": "The Otways",
+      "country": "Australia",
+      "state": "VIC",
+      "centre": {
+        "lat": -38.6,
+        "lng": 143.62
+      },
+      "radiusKm": 48,
+      "summary": "Rainforest gullies and tall mountain ash above a wild coast, with dry ironbark forest near Aireys Inlet. Home of the Otway Smooth Frog, found nowhere else.",
+      "towns": [
+        "Apollo Bay",
+        "Forrest",
+        "Aireys Inlet"
+      ],
+      "stay": "Stay in Apollo Bay for the rainforest and Cape Otway, or Aireys Inlet for the dry side. Autumn is the time for the Otway Smooth Frog.",
+      "notable": [
+        "otway-smooth-frog",
+        "southern-forest-coolskink",
+        "mccoys-skink",
+        "lowland-copperhead",
+        "mountain-dragon",
+        "jacky-dragon"
+      ],
+      "photos": [
+        {
+          "file": "otways-1.jpg",
+          "caption": "Myrtle beech at Triplet Falls",
+          "by": "Reiner Richter",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/9015944",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "otways-2.jpg",
+          "caption": "Grass trees on the Great Ocean Walk",
+          "by": "lamontrose",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/259147456",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "otways-3.jpg",
+          "caption": "Tree ferns near Elliot Ridge",
+          "by": "dataecologist",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/17536853",
+          "checked": "2026-12-27"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.parks.vic.gov.au/places-to-see/parks/great-otway-national-park",
+          "title": "Parks Victoria: Great Otway National Park",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/geocrinia-sparsiflora/",
+          "title": "FrogID: Otway Smooth Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://walk91.com.au/blog/great-ocean-walk-great-ocean-road-open-travel-safety-update/",
+          "title": "Walk91, Apollo Bay: road and walk conditions",
+          "checked": "2026-12-27"
+        }
+      ],
+      "counts": {
+        "total": 37,
+        "frogs": 9,
+        "snakes": 5,
+        "turtles": 2,
+        "lizards": 21
+      },
+      "speciesFound": [
+        "southern-water-skink",
+        "tiger-snake",
+        "southern-brown-tree-frog",
+        "otway-smooth-frog",
+        "blotched-blue-tongue",
+        "lowland-copperhead",
+        "pale-flecked-garden-skink",
+        "southern-grass-skink",
+        "striped-marsh-frog",
+        "mccoys-skink",
+        "eastern-blue-tongue",
+        "white-lipped-snake",
+        "common-eastern-froglet",
+        "trunk-climbing-skink",
+        "eastern-banjo-frog",
+        "jacky-dragon",
+        "southern-whites-skink",
+        "spotted-marsh-frog",
+        "eastern-brown-snake",
+        "weasel-skink",
+        "eastern-three-lined-skink",
+        "marbled-gecko",
+        "southern-smooth-froglet",
+        "southern-forest-coolskink",
+        "robust-ctenotus",
+        "little-whip-snake",
+        "eastern-snake-necked-turtle",
+        "growling-grass-frog",
+        "mountain-dragon",
+        "bougainvilles-skink",
+        "southern-toadlet",
+        "tussock-skink",
+        "dark-flecked-garden-skink",
+        "black-rock-skink",
+        "swamp-skink",
+        "eastern-short-necked-turtle"
+      ],
+      "monthly": {
+        "found": [
+          79,
+          74,
+          102,
+          95,
+          55,
+          23,
+          24,
+          24,
+          47,
+          80,
+          86,
+          63
+        ],
+        "all": [
+          6364,
+          5364,
+          5628,
+          5873,
+          6055,
+          4661,
+          3423,
+          4261,
+          5259,
+          10223,
+          7060,
+          6290
+        ]
+      },
+      "countsChecked": "2026-12-27",
+      "season": [
+        0.75,
+        0.88,
+        1,
+        0.9,
+        0.6,
+        0.41,
+        0.41,
+        0.45,
+        0.5,
+        0.57,
+        0.65,
+        0.69
       ]
     }
   ]

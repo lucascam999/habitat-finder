@@ -1,0 +1,189 @@
+{
+  "id": "lake-elizabeth-loop",
+  "name": "Lake Elizabeth Loop",
+  "subareaId": "otways-ranges",
+  "location": {
+    "lat": -38.552,
+    "lng": 143.763,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lake Elizabeth car park",
+    "lat": -38.550433,
+    "lng": 143.745112,
+    "note": "Day visitor car park at the start of the walk.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/parks/great-otway-national-park",
+        "title": "Parks Victoria: Great Otway National Park",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 7
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "great-otway-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Lake Elizabeth Loop",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/lake-elizabeth-loop-walk",
+      "title": "Parks Victoria: Lake Elizabeth Loop Walk: a drowned valley with fern-draped banks",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-38.552&lng=143.763&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 55,
+    "last90Days": 2,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Tall wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "southern-forest-coolskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mccoys-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "River edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "otway-smooth-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowland-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Lake edge",
+      "habitat": "wetland-creek",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.3,
+    "ascentM": 223,
+    "surface": "Bush track, muddy after rain"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Check the tops and ends of fallen logs from the track by headlamp. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Keep back from the lake and river edge",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/lake-elizabeth-loop-walk",
+        "title": "Parks Victoria: Lake Elizabeth Loop Walk: a drowned valley with fern-draped banks",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-38.552&lng=143.763&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Barwon Downs",
+  "state": "VIC"
+}

@@ -49,6 +49,7 @@ BOXES = [
     (-38.1, -37.2001, 147.1, 148.2999), (-38.1, -37.2001, 148.3, 149.1999),
     (-38.1, -37.2001, 149.2, 150.0999),  # East Gippsland: Mitchell River to Mallacoota (28 Dec)
     (-38.0, -37.2001, 144.0, 146.1999),  # Ranges around Melbourne: Brisbane Ranges to Bunyip and Cathedral Range (28 Dec)
+    (-39.0, -38.2001, 143.0, 144.3999),  # Otways: Anglesea to Moonlight Head (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
@@ -88,6 +89,8 @@ MALLEE = NAMES['mallee']
 LOWLANDS = NAMES['lowlands']['alias']
 # White's Skink's old name still means the southern animal a little further east, to Cape Conran.
 CONRAN = {'Liopholis whitii': 'southern-whites-skink'}
+# The Otways, where one old name means a frog split off in 2023 (names.json, otways).
+OTWAYS = NAMES['otways']['alias']
 
 
 def where(sp, boxes):
@@ -116,6 +119,9 @@ def where(sp, boxes):
         lowland = LOWLANDS if in_lowlands else CONRAN if north <= -37.2 and east < 149.2 else {}
         if sp['id'] in LOWLANDS.values() and sp['id'] not in lowland.values():
             continue
+        in_otways = north <= -38.2 and west >= 143 and east < 144.4
+        if in_otways and sp['id'] == 'eastern-smooth-froglet':
+            continue
         in_middle = not in_north and south >= -32 and west >= 151.6
         other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
         inland = south < TROPICS_SOUTH and east < (147 if north <= -37.2 else 149.5 if south < -32 else 151.6)
@@ -130,6 +136,8 @@ def where(sp, boxes):
             use = [n for n in use if MALLEE['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in MALLEE['alias'].items() if i == sp['id']]
         if lowland:
             use = [n for n in use if lowland.get(n, sp['id']) == sp['id']]
+        if in_otways:
+            use += [n for n, i in OTWAYS.items() if i == sp['id']]
         listed = ' OR '.join(f'"{n}"' for n in use)
         parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
     return ' OR '.join(parts)
