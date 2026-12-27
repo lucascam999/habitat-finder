@@ -98,13 +98,15 @@ const OPENED = Date.now();
 const STALE_MS = 3 * 3600 * 1000;
 // So does coming back once a newer version of the app is live.
 let newer = null;
+/** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
+const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
 async function cameBack() {
   if (newDay(document.body.dataset.view, true) || !navigator.onLine) return;
   newer = await newerVersion(versionIn(import.meta.url));
   if (newer && document.visibilityState === 'visible') newDay(document.body.dataset.view, true);
 }
 function newDay(view, back = false) {
-  const old = (newer || (back && Date.now() - OPENED > STALE_MS)) && navigator.onLine && !walkMap?.isOpen() && !recce?.isOpen();
+  const old = back && (newer || Date.now() - OPENED > STALE_MS) && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
   try { sessionStorage.setItem(REOPEN_KEY, view); } catch { /* private mode */ }
   if (newer) markTried(newer);

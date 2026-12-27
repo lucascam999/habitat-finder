@@ -324,6 +324,12 @@ test('an app left open gets the new version when you come back to it, once', asy
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => window.stillHere)).toBe(true);
   live = 'bbb';
+  // Never while something is open that a reload would lose.
+  await page.locator('#target-chip').click();
+  await comeBack();
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.stillHere)).toBe(true);
+  await page.keyboard.press('Escape');
   await comeBack();
   await expect.poll(() => page.evaluate(() => window.stillHere === undefined).catch(() => false)).toBe(true);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
