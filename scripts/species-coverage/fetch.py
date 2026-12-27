@@ -39,6 +39,7 @@ BOXES = [
     (-354, -348, 1414, 1420),  # Victoria: Murray-Sunset, Pink Lakes
     (-360, -352, 1418, 1424),  # Victoria: Wyperfeld
     (-278, -262, 1524, 1536),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland
+    (-180, -160, 1450, 1462),  # Wet Tropics: Cairns, the Tablelands and the Daintree
     (-366, -360, 1460, 1470),  # Victoria: Warby Range, Chiltern and Beechworth
     (-372, -360, 1436, 1449),  # Victoria: the Goldfields, Terrick Terrick to Castlemaine
     (-382, -372, 1482, 1502),  # Victoria: Cape Conran to Mallacoota

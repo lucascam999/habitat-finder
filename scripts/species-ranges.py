@@ -2,7 +2,8 @@
 """Rebuild data/species-ranges.json: the 0.2 degree squares (about 20 km) each
 species has been recorded in, so Intel can list what lives near a start point.
 
-  python3 -I scripts/species-ranges.py
+  python3 -I scripts/species-ranges.py               every species
+  python3 -I scripts/species-ranges.py <id> <id>     only these, the rest kept
 
 Counts come from the Atlas of Living Australia (museum, survey and citizen
 science records) since 1980. A square needs MIN_RECORDS, which drops most
@@ -13,6 +14,7 @@ import concurrent.futures
 import json
 import math
 import pathlib
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -28,6 +30,7 @@ BOXES = [
     (-30.0, -29.0001, 151.6, 153.5999),  # North coast, Gibraltar Range and the Clarence (27 Dec)
     (-29.0, -27.8001, 152.2, 153.5999),  # Border Ranges, for Explore (27 Dec)
     (-27.8, -26.0001, 152.2, 153.5999),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland (28 Dec)
+    (-18.0, -16.0001, 145.0, 146.1999),  # Wet Tropics: Atherton Tablelands, Cairns and the Daintree (28 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
@@ -70,6 +73,10 @@ ONLY_NORTH = set(NAMES['north']['species'])
 # Some of them also live on the coast and ranges down to about Taree (names.json, middle).
 MIDDLE = set(NAMES['middle']['species'])
 MIDDLE_NAMES = set(NAMES['middle']['alias'])
+# Far-north species: stray names of them further south are not a range (names.json, tropics).
+TROPICS = set(NAMES['tropics']['species'])
+TROPICS_SOUTH = NAMES['tropics']['south']
+CARPET_NORTH = NAMES['tropics']['carpet']['north']
 # South of the Murray in the Mallee (names.json, mallee).
 MALLEE = NAMES['mallee']
 # Lowland Victoria, where one old name means a different animal (names.json, lowlands).
@@ -81,10 +88,19 @@ def where(sp, boxes):
     names = [sp['scientificName']] + ALSO.get(sp['id'], [])
     if sp.get('family') == 'Pelodryadidae':  # split from Litoria in 2025; the Atlas has not moved
         names.append('Litoria ' + sp['scientificName'].split()[1])
-    if sp['id'] in ('coastal-carpet-python', 'inland-carpet-python'):
+    if sp['id'] in TROPICS:
+        names += [n for n, i in NAMES['alias'].items() if i == sp['id']]
+    if sp['id'] in ('coastal-carpet-python', 'inland-carpet-python', 'jungle-carpet-python'):
         names.append('Morelia spilota')
     parts = []
     for south, north, west, east in boxes:
+        south = max(south, sp.get('nativeNorthOf', south))  # south of it they are strays
+        if south >= north:
+            continue
+        if sp['id'] in (TROPICS if south < TROPICS_SOUTH else NAMES['tropics']['notHere']):
+            continue
+        if south < CARPET_NORTH if sp['id'] == 'jungle-carpet-python' else south >= CARPET_NORTH and sp['id'] == 'coastal-carpet-python':
+            continue
         in_north = south >= -30
         in_mallee = north < -34.2 and east < 143.5
         if in_mallee and sp['id'] in MALLEE['notHere']:
@@ -94,12 +110,12 @@ def where(sp, boxes):
             continue
         in_middle = not in_north and south >= -32 and west >= 151.6
         other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
-        inland = east < (147 if north <= -37.2 else 149.5 if south < -32 else 151.6)
+        inland = south < TROPICS_SOUTH and east < (147 if north <= -37.2 else 149.5 if south < -32 else 151.6)
         if inland:
             south_only = other - set(INLAND) if sp['id'] not in ONLY_NORTH else set()
             use = [n for n in names if INLAND.get(n, sp['id']) == sp['id'] and n not in south_only]
         else:
-            use = [n for n in names if (sp['id'] in ONLY_NORTH or n not in other) and INLAND.get(n) != sp['id']]
+            use = [n for n in names if (sp['id'] in ONLY_NORTH or sp['id'] == 'jungle-carpet-python' or n not in other) and INLAND.get(n) != sp['id']]
         if sp['id'] in ONLY_NORTH and not (in_north or (in_middle and sp['id'] in MIDDLE)):
             continue
         if in_mallee:
@@ -124,7 +140,8 @@ def cells(sp):
         except OSError as err:
             if attempt == 4:
                 raise SystemExit(f'{sp["id"]}: {err}')
-            time.sleep(5 * (attempt + 1))
+            # 429 is the Atlas asking us to slow down: give it a proper rest.
+            time.sleep((60 if getattr(err, 'code', 0) == 429 else 5) * (attempt + 1))
     counts = {}
     for facet in found.get('facetResults') or []:
         for f in facet['fieldResult']:
@@ -140,8 +157,10 @@ def cells(sp):
 
 def main():
     species = [s for s in json.loads((ROOT / 'data' / 'species.json').read_text())['species'] if not s.get('escapee')]
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(cells, species))
+    want = set(sys.argv[1:])
+    kept = {r['id']: r for r in json.loads(OUT.read_text())['ranges']} if want else {}
+    with concurrent.futures.ThreadPoolExecutor(2) as pool:
+        rows = [r for r in pool.map(lambda s: cells(s) if not want or s['id'] in want else kept.get(s['id']), species) if r]
     lines = ',\n'.join('    ' + json.dumps(r) for r in rows)
     OUT.write_text('{\n  "schemaVersion": 1,\n  "ranges": [\n' + lines + '\n  ]\n}\n')
     print(f'{len(rows)} species, {sum(len(r["squares"]) for r in rows)} squares; none for {[r["id"] for r in rows if not r["squares"]]}')

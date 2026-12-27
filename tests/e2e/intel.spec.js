@@ -194,7 +194,7 @@ test('targets toggle from the overview, life list and filters', async ({ page })
 test('escaped pets are not listed', async ({ page }) => {
   await openIntel(page);
   await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"]')).toHaveCount(1);
-  for (const id of ['spotted-python', 'red-cornsnake', 'california-kingsnake']) {
+  for (const id of ['childrens-python', 'red-cornsnake', 'california-kingsnake']) {
     await expect(page.locator(`#tab-intel [data-species-id="${id}"]`)).toHaveCount(0);
   }
 });

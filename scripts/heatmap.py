@@ -37,15 +37,16 @@ spec = importlib.util.spec_from_file_location('ranges', ROOT / 'scripts' / 'spec
 ranges = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ranges)
 
-SOUTH, NORTH, WEST, EAST = -37.8, -25.8, 147.8, 153.8
+SOUTH, NORTH, WEST, EAST = -37.8, -15.8, 145.0, 153.8
 CELL = 0.04
 H, W = round((NORTH - SOUTH) / CELL), round((EAST - WEST) / CELL)
 BROAD = 5  # squares across a 0.2 degree pool
-# Split where some names start to mean another animal (species-ranges.py): about Taree on the coast, 30 S, west of the ranges, and in lowland Victoria.
+# Split where some names start to mean another animal (species-ranges.py): about Taree on the coast, 30 S, west of the ranges, in lowland Victoria, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
 BOXES = [(SOUTH, -37.2001, WEST, 148.2999), (SOUTH, -37.2001, 148.3, EAST - 0.0001),
          (-37.2, -32.0001, 149.5, EAST - 0.0001), (-37.2, -32.0001, WEST, 149.4999),
          (-32.0, -30.0001, WEST, 151.5999), (-32.0, -30.0001, 151.6, EAST - 0.0001),
-         (-30.0, NORTH - 0.0001, WEST, 151.5999), (-30.0, NORTH - 0.0001, 151.6, EAST - 0.0001)]
+         (-30.0, -23.0001, WEST, 151.5999), (-30.0, -23.0001, 151.6, EAST - 0.0001),
+         (-23.0, -18.5001, WEST, EAST - 0.0001), (-18.5, NORTH - 0.0001, WEST, EAST - 0.0001)]
 # Judgement calls: they set how smooth the picture is, never a score.
 THIN = 30
 BLUR = 1.3  # squares, about 5 km
@@ -63,10 +64,10 @@ def fetch(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'species-heatmap'}), timeout=120) as res:
                 return res.read()
-        except OSError:
+        except OSError as err:
             if attempt == 4:
                 raise
-            time.sleep(5 * (attempt + 1))
+            time.sleep((60 if getattr(err, 'code', 0) == 429 else 5) * (attempt + 1))  # 429: the Atlas asks us to slow down
 
 
 def grid(q):
@@ -132,6 +133,16 @@ def levels(v):
     return [''.join(LEVELS[x] for x in row).rstrip('0') for row in n]
 
 
+def trim(rows):
+    """Only the part of the grid with something in it: first row, first column, rows."""
+    full = [i for i, r in enumerate(rows) if r]
+    if not full:
+        return 0, 0, 0, []
+    rows = rows[full[0]:full[-1] + 1]
+    left = min(len(r) - len(r.lstrip('0')) for r in rows if r)
+    return full[0], left, max(map(len, rows)) - left, [r[left:] for r in rows]
+
+
 def build(sp, effort, mask):
     raw = grid(ranges.where(sp, BOXES))
     records = int(raw.sum())
@@ -151,10 +162,11 @@ def build(sp, effort, mask):
     share = np.clip(share - mean * 0.15, 0, None) * np.clip(e / (ENOUGH / 8), 0, 1)
     share *= np.clip(a / ONE, 0, 1)  # fades out at the edges
     title = f'Atlas of Living Australia: {records} records of {sp["scientificName"]} since 1980, against all {"frogs" if sp["taxon"] == "frog" else "reptiles"} reported in the same place'
+    up, right, across, rows = trim(levels(share if 'sea-' in sp['id'] else share * mask) if a.any() else [])
     row = {'schemaVersion': 1, 'id': sp['id'], 'records': records, 'broad': broad,
-           'south': SOUTH, 'west': WEST, 'cell': CELL, 'across': W,
+           'south': round(SOUTH + up * CELL, 2), 'west': round(WEST + right * CELL, 2), 'cell': CELL, 'across': across or W,
            'source': {'url': 'https://www.ala.org.au', 'title': title, 'checked': datetime.date.today().isoformat()},
-           'rows': levels(share if 'sea-' in sp['id'] else share * mask) if a.any() else []}
+           'rows': rows}
     (OUT / f'{sp["id"]}.json').write_text(json.dumps(row, indent=0) + '\n')
     return sp['id'], records, broad
 
@@ -168,7 +180,7 @@ def main():
     effort = {'frog': grid(f'class:Amphibia AND ({box})'), 'reptile': grid(f'class:Reptilia AND ({box})')}
     print({k: int(v.sum()) for k, v in effort.items()})
     mask = land()
-    with concurrent.futures.ThreadPoolExecutor(4) as jobs:
+    with concurrent.futures.ThreadPoolExecutor(2) as jobs:
         for done in jobs.map(lambda s: build(s, effort, mask), todo):
             print(*done, flush=True)
 

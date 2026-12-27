@@ -3654,37 +3654,78 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
+      "status": {
+        "nsw": {
+          "level": "V",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10172",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10172",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2461852",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 37190,
-      "notes": "Stray or stowaway: it lives further north, and the few records here come from one square in western Sydney. Hidden from Intel as it does not live here (judgement call).",
+      "notes": "Activity class: diurnal, by default for a burrowing skink. 16 of 63 timed iNaturalist records are between 7pm and 5am, so it is met at any hour (28 Dec 2026). One Sydney record is a stray.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37190",
           "title": "iNaturalist taxon: Coeranoscincus reticulatus",
-          "checked": "2026-12-19"
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile.aspx?id=10172",
+          "title": "NSW BioNet profile: Three-toed Snake-tooth Skink",
+          "checked": "2026-12-28"
         }
       ],
-      "escapee": true
+      "nativeNorthOf": -31.3
     },
     {
       "id": "dubious-dtella",
       "commonName": "Dubious Dtella",
       "scientificName": "Gehyra dubia",
-      "group": "dusk",
+      "group": "geckos",
       "taxon": "lizard",
       "family": "Gekkonidae",
-      "activity": "diurnal",
+      "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 101296,
-      "notes": "Stray or stowaway: it lives further north, and the records here come from one square in built-up Sydney. Hidden from Intel as it does not live here (judgement call).",
+      "notes": "Activity class: nocturnal. 140 of 192 timed iNaturalist records are between 7pm and 5am (28 Dec 2026). The few around Sydney came as stowaways.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/101296",
           "title": "iNaturalist taxon: Gehyra dubia",
-          "checked": "2026-12-19"
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.reptilesofaustralia.com/lizards/geckos/gehyradubia.html",
+          "title": "The Reptiles of Australia: Gehyra dubia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dubious_dtella",
+          "title": "Wikipedia: Dubious dtella",
+          "checked": "2026-12-28"
         }
       ],
-      "escapee": true
+      "nativeNorthOf": -31.5
     },
     {
       "id": "striped-rocket-frog",
@@ -4146,21 +4187,31 @@
       "family": "Chelidae",
       "activity": "diurnal",
       "threatened": false,
-      "escapee": true,
       "inatTaxonId": 106415,
-      "notes": "Escaped, released or translocated animal. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Activity class: diurnal. Only 27 of 197 timed iNaturalist records are between 7pm and 5am (28 Dec 2026). Native from the Richmond River north; Sydney animals are released or translocated (NSW Environment).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/106415",
           "title": "iNaturalist taxon: Myuchelys latisternum",
-          "checked": "2026-12-19"
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://iucn-tftsg.org/cbftt/myuchelys-latisternum-073/",
+          "title": "IUCN Tortoise and Freshwater Turtle Specialist Group: Myuchelys latisternum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/saw-shelled-turtle/",
+          "title": "Central Queensland Coast Landcare Network: Saw-shelled Turtle",
+          "checked": "2026-12-28"
         },
         {
           "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/reptiles/freshwater-turtles",
           "title": "NSW Environment: Freshwater turtles",
-          "checked": "2026-12-19"
+          "checked": "2026-12-28"
         }
-      ]
+      ],
+      "nativeNorthOf": -29.5
     },
     {
       "id": "mary-river-turtle",
@@ -4230,21 +4281,31 @@
       "id": "spotted-python",
       "commonName": "Spotted Python",
       "scientificName": "Antaresia maculosa",
-      "group": "dusk",
+      "group": "snakes",
       "taxon": "snake",
       "family": "Pythonidae",
-      "activity": "crepuscular",
+      "activity": "nocturnal",
       "threatened": false,
-      "escapee": true,
       "inatTaxonId": 32142,
-      "notes": "Escaped, released or translocated animal. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Activity class: nocturnal (Australian Reptile Park). 116 of 195 timed iNaturalist records are between 7pm and 5am (28 Dec 2026). The few around Sydney are escaped pets.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/32142",
           "title": "iNaturalist taxon: Antaresia maculosa",
-          "checked": "2026-12-19"
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.reptilepark.com.au/about/meet-our-animals/spotted-python",
+          "title": "Australian Reptile Park: spotted python",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Spotted_python",
+          "title": "Wikipedia: Spotted python (Julander et al. 2013; Barker and Barker 1994)",
+          "checked": "2026-12-28"
         }
-      ]
+      ],
+      "nativeNorthOf": -30.5
     },
     {
       "id": "childrens-python",
@@ -7050,7 +7111,8 @@
       "inatTaxonId": 32174,
       "inatRollupId": 50238,
       "inatRollupLat": {
-        "above": -30
+        "above": -30,
+        "below": -18.5
       },
       "notes": "Activity class: nocturnal. Toohey Forest centre: usually most active at night but can be met by day. 20% of 197 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am, as people are out by day.",
       "sources": [
@@ -7073,6 +7135,44 @@
           "url": "https://doi.org/10.1071/WR00106",
           "title": "Fearn et al. 2001, Pythons in the pergola, Wildlife Research 28 (abstract)",
           "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "jungle-carpet-python",
+      "commonName": "Jungle Carpet Python",
+      "scientificName": "Morelia spilota cheynei",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Pythonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 32172,
+      "inatRollupId": 50238,
+      "inatRollupLat": {
+        "above": -18.5
+      },
+      "notes": "Activity class: nocturnal. About half of 200 timed iNaturalist records are between 7pm and 5am, though people are out mostly by day (28 Dec 2026). Plain Carpet Python records north of 18.5 S count as this one: iNaturalist has 440 records named as this subspecies between 15 and 18.5 S against 79 of the coastal one, and 8 against 355 around Townsville (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/32172",
+          "title": "iNaturalist taxon: Morelia spilota cheynei",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/jungle-carpet-python",
+          "title": "Toohey Forest Environmental Education Centre: jungle carpet python",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Morelia/spilota",
+          "title": "Australian Reptile Online Database: Carpet Python",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO26034",
+          "title": "Natusch et al. 2026, Notes on the natural history of the carpet python, Australian Journal of Zoology 74",
+          "checked": "2026-12-28"
         }
       ]
     },
@@ -11790,6 +11890,4385 @@
           "url": "https://grasslands.ecolinc.vic.edu.au/fieldguide/fauna/lowland-copperhead",
           "title": "Ecolinc, Grasslands: Lowland Copperhead",
           "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "orange-thighed-tree-frog",
+      "commonName": "Orange-thighed Tree Frog",
+      "scientificName": "Chlorohyla xanthomera",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632450,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632450",
+          "title": "iNaturalist taxon: Chlorohyla xanthomera",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-xanthomera",
+          "title": "FrogID: Orange-thighed Tree Frog (Chlorohyla xanthomera)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "green-eyed-tree-frog",
+      "commonName": "Green-eyed Tree Frog",
+      "scientificName": "Spicicalyx serrata",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633208,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633208",
+          "title": "iNaturalist taxon: Spicicalyx serrata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-serrata",
+          "title": "FrogID: Green-eyed Tree Frog (Spicicalyx serrata)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-stony-creek-frog",
+      "commonName": "Northern Stony Creek Frog",
+      "scientificName": "Rhyaconastes jungguy",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633176,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633176",
+          "title": "iNaturalist taxon: Rhyaconastes jungguy",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-jungguy",
+          "title": "FrogID: Northern Stony Creek Frog (Rhyaconastes jungguy)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-ornate-nursery-frog",
+      "commonName": "Northern Ornate Nursery Frog",
+      "scientificName": "Cophixalus ornatus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 24771,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24771",
+          "title": "iNaturalist taxon: Cophixalus ornatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-ornatus",
+          "title": "FrogID: Northern Ornate Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "common-mist-frog",
+      "commonName": "Common Mist Frog",
+      "scientificName": "Mosleyia rheocola",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "status": {
+        "redList": {
+          "level": "NT",
+          "source": {
+            "url": "https://www.gbif.org/species/10704345",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 1632703,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632703",
+          "title": "iNaturalist taxon: Mosleyia rheocola",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-rheocola",
+          "title": "FrogID: Common Mist Frog (Mosleyia rheocola)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mottled-barred-frog",
+      "commonName": "Mottled Barred Frog",
+      "scientificName": "Mixophyes coggeri",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 66138,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/66138",
+          "title": "iNaturalist taxon: Mixophyes coggeri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/mixophyes-coggeri",
+          "title": "FrogID: Mottled Barred Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "montane-toadlet",
+      "commonName": "Montane Toadlet",
+      "scientificName": "Uperoleia altissima",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25276,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25276",
+          "title": "iNaturalist taxon: Uperoleia altissima",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-altissima",
+          "title": "FrogID: Montane Toadlet",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "bumpy-rocket-frog",
+      "commonName": "Bumpy Rocket Frog",
+      "scientificName": "Litoria inermis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 23643,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/23643",
+          "title": "iNaturalist taxon: Litoria inermis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-inermis",
+          "title": "FrogID: Bumpy Rocket Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "rain-whistling-frog",
+      "commonName": "Rain Whistling Frog",
+      "scientificName": "Austrochaperina pluvialis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25024,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25024",
+          "title": "iNaturalist taxon: Austrochaperina pluvialis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/austrochaperina-pluvialis",
+          "title": "FrogID: Rain Whistling Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "wood-frog",
+      "commonName": "Wood Frog",
+      "scientificName": "Hylarana daemeli",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Ranidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 65570,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/65570",
+          "title": "iNaturalist taxon: Hylarana daemeli",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/papurana-daemeli",
+          "title": "FrogID: Wood frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "southern-ornate-nursery-frog",
+      "commonName": "Southern Ornate Nursery Frog",
+      "scientificName": "Cophixalus australis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 134841,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/134841",
+          "title": "iNaturalist taxon: Cophixalus australis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-australis",
+          "title": "FrogID: Southern Ornate Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "marbled-frog",
+      "commonName": "Marbled Frog",
+      "scientificName": "Limnodynastes convexiusculus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Limnodynastidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 22040,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22040",
+          "title": "iNaturalist taxon: Limnodynastes convexiusculus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-convexiusculus",
+          "title": "FrogID: Marbled Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "waterfall-frog",
+      "commonName": "Waterfall Frog",
+      "scientificName": "Mosleyia nannotis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632701,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632701",
+          "title": "iNaturalist taxon: Mosleyia nannotis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-nannotis",
+          "title": "FrogID: Waterfall Frog (Mosleyia nannotis)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "robust-whistling-frog",
+      "commonName": "Robust Whistling Frog",
+      "scientificName": "Austrochaperina robusta",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25033,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25033",
+          "title": "iNaturalist taxon: Austrochaperina robusta",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/austrochaperina-robusta",
+          "title": "FrogID: Robust Whistling Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "frys-whistling-frog",
+      "commonName": "Fry's Whistling Frog",
+      "scientificName": "Austrochaperina fryi",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25037,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25037",
+          "title": "iNaturalist taxon: Austrochaperina fryi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/austrochaperina-fryi",
+          "title": "FrogID: Fry's Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "australian-lace-lid",
+      "commonName": "Australian Lace-lid",
+      "scientificName": "Eremnoculus dayi",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "listedAs": "Litoria dayi",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "listedAs": "Litoria dayi",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "V",
+          "source": {
+            "url": "https://www.gbif.org/species/10765937",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 1632594,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632594",
+          "title": "iNaturalist taxon: Eremnoculus dayi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-dayi",
+          "title": "FrogID: Australian Lace-Lid (Eremnoculus dayi)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-barred-frog",
+      "commonName": "Northern Barred Frog",
+      "scientificName": "Mixophyes schevilli",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 22063,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/22063",
+          "title": "iNaturalist taxon: Mixophyes schevilli",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/mixophyes-schevilli",
+          "title": "FrogID: Northern Barred Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-sedge-frog",
+      "commonName": "Northern Sedge Frog",
+      "scientificName": "Carichyla bicolor",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632436,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632436",
+          "title": "iNaturalist taxon: Carichyla bicolor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-bicolor",
+          "title": "FrogID: Northern Sedge Frog (Carichyla bicolor)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "tapping-nursery-frog",
+      "commonName": "Tapping Nursery Frog",
+      "scientificName": "Cophixalus aenigma",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/2421830",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 24757,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24757",
+          "title": "iNaturalist taxon: Cophixalus aenigma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-aenigma",
+          "title": "FrogID: Tapping Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "tawny-rocket-frog",
+      "commonName": "Tawny Rocket Frog",
+      "scientificName": "Litoria nigrofrenata",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 23568,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/23568",
+          "title": "iNaturalist taxon: Litoria nigrofrenata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-nigrofrenata",
+          "title": "FrogID: Tawny Rocket Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "carbine-barred-frog",
+      "commonName": "Carbine Barred Frog",
+      "scientificName": "Mixophyes carbinensis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 66137,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/66137",
+          "title": "iNaturalist taxon: Mixophyes carbinensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/mixophyes-carbinensis",
+          "title": "FrogID: Carbine Barred Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "creaking-nursery-frog",
+      "commonName": "Creaking Nursery Frog",
+      "scientificName": "Cophixalus infacetus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 24759,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24759",
+          "title": "iNaturalist taxon: Cophixalus infacetus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-infacetus",
+          "title": "FrogID: Creaking Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "stonemason-toadlet",
+      "commonName": "Stonemason Toadlet",
+      "scientificName": "Uperoleia lithomoda",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25267,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25267",
+          "title": "iNaturalist taxon: Uperoleia lithomoda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-lithomoda",
+          "title": "FrogID: Stonemason Toadlet",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "mimic-toadlet",
+      "commonName": "Mimic Toadlet",
+      "scientificName": "Uperoleia mimula",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25277,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25277",
+          "title": "iNaturalist taxon: Uperoleia mimula",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-mimula",
+          "title": "FrogID: Mimic Toadlet",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "sharp-snouted-day-frog",
+      "commonName": "Sharp-snouted Day Frog",
+      "scientificName": "Taudactylus acutirostris",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 25294,
+      "notes": "Activity class: diurnal, as its name says (judgement call). It has not been seen since 1997.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25294",
+          "title": "iNaturalist taxon: Taudactylus acutirostris",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/taudactylus-acutirostris",
+          "title": "FrogID: Sharp-snouted Day Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "javelin-frog",
+      "commonName": "Javelin Frog",
+      "scientificName": "Mahonabatrachus microbelos",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632692,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632692",
+          "title": "iNaturalist taxon: Mahonabatrachus microbelos",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-microbelos",
+          "title": "FrogID: Javelin Frog (Mahonabatrachus microbelos)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "remote-froglet",
+      "commonName": "Remote Froglet",
+      "scientificName": "Crinia remota",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25226,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25226",
+          "title": "iNaturalist taxon: Crinia remota",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/crinia-remota",
+          "title": "FrogID: Remote Froglet",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "buzzing-nursery-frog",
+      "commonName": "Buzzing Nursery Frog",
+      "scientificName": "Cophixalus bombiens",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 24787,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24787",
+          "title": "iNaturalist taxon: Cophixalus bombiens",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-bombiens",
+          "title": "FrogID: Buzzing Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "kuranda-tree-frog",
+      "commonName": "Kuranda Tree Frog",
+      "scientificName": "Spicicalyx myola",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "listedAs": "Litoria myola",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "listedAs": "Litoria myola",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/10696935",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 1633207,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633207",
+          "title": "iNaturalist taxon: Spicicalyx myola",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-myola",
+          "title": "FrogID: Kuranda Tree Frog (Spicicalyx myola)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bellenden-ker-nursery-frog",
+      "commonName": "Bellenden Ker Nursery Frog",
+      "scientificName": "Cophixalus neglectus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/2421813",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 24767,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24767",
+          "title": "iNaturalist taxon: Cophixalus neglectus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-neglectus",
+          "title": "FrogID: Bellenden Ker Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "hosmers-nursery-frog",
+      "commonName": "Hosmer's Nursery Frog",
+      "scientificName": "Cophixalus hosmeri",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/2421824",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 24761,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24761",
+          "title": "iNaturalist taxon: Cophixalus hosmeri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-hosmeri",
+          "title": "FrogID: Hosmer's Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "littlejohns-toadlet",
+      "commonName": "Littlejohn's Toadlet",
+      "scientificName": "Uperoleia littlejohni",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25284,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25284",
+          "title": "iNaturalist taxon: Uperoleia littlejohni",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-littlejohni",
+          "title": "FrogID: Littlejohn's Toadlet",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "beautiful-nursery-frog",
+      "commonName": "Beautiful Nursery Frog",
+      "scientificName": "Cophixalus concinnus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/2421808",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 24764,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24764",
+          "title": "iNaturalist taxon: Cophixalus concinnus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-concinnus",
+          "title": "FrogID: Beautiful Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "magnificent-brood-frog",
+      "commonName": "Magnificent Brood Frog",
+      "scientificName": "Pseudophryne covacevichae",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/2424569",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 25252,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25252",
+          "title": "iNaturalist taxon: Pseudophryne covacevichae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-covacevichae",
+          "title": "FrogID: Magnificent Brood Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "pallid-rocket-frog",
+      "commonName": "Pallid Rocket Frog",
+      "scientificName": "Litoria pallida",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 23552,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/23552",
+          "title": "iNaturalist taxon: Litoria pallida",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-pallida",
+          "title": "FrogID: Pallid Rocket Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-tinker-frog",
+      "commonName": "Northern Tinker Frog",
+      "scientificName": "Taudactylus rheophilus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/2424609",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 25289,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25289",
+          "title": "iNaturalist taxon: Taudactylus rheophilus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/taudactylus-rheophilus",
+          "title": "FrogID: Northern Tinker Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "mountain-top-nursery-frog",
+      "commonName": "Mountain-top Nursery Frog",
+      "scientificName": "Cophixalus monticola",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/2421827",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 24773,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24773",
+          "title": "iNaturalist taxon: Cophixalus monticola",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-monticola",
+          "title": "FrogID: Mountain-Top Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "mountain-mist-frog",
+      "commonName": "Mountain Mist Frog",
+      "scientificName": "Mosleyia nyakalensis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "listedAs": "Litoria nyakalensis",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "listedAs": "Litoria nyakalensis",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 1632702,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632702",
+          "title": "iNaturalist taxon: Mosleyia nyakalensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-nyakalensis",
+          "title": "FrogID: Mountain Mist Frog (Mosleyia nyakalensis)",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "armoured-mist-frog",
+      "commonName": "Armoured Mist Frog",
+      "scientificName": "Mosleyia lorica",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "listedAs": "Litoria lorica",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "listedAs": "Litoria lorica",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/10852025",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 1632700,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632700",
+          "title": "iNaturalist taxon: Mosleyia lorica",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-lorica",
+          "title": "FrogID: Armoured Mist Frog (Mosleyia lorica)",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "northern-tapping-nursery-frog",
+      "commonName": "Northern Tapping Nursery Frog",
+      "scientificName": "Cophixalus exiguus",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Microhylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2421795",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 24788,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/24788",
+          "title": "iNaturalist taxon: Cophixalus exiguus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-exiguus",
+          "title": "FrogID: Northern Tapping Nursery Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "white-lipped-tree-frog",
+      "commonName": "White-lipped Tree Frog",
+      "scientificName": "Sandyrana infrafrenata",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1633186,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1633186",
+          "title": "iNaturalist taxon: Sandyrana infrafrenata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-infrafrenata",
+          "title": "FrogID: White-lipped Tree Frog (Sandyrana infrafrenata)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "short-footed-frog",
+      "commonName": "Short-footed Frog",
+      "scientificName": "Cyclorana brevipes",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632565,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632565",
+          "title": "iNaturalist taxon: Cyclorana brevipes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cyclorana-brevipes",
+          "title": "FrogID: Short-footed Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "boyds-forest-dragon",
+      "commonName": "Boyd's Forest Dragon",
+      "scientificName": "Lophosaurus boydii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 539911,
+      "notes": "Activity class: diurnal, active from dawn to dusk (via Wikipedia). At night it sleeps on branches and trunks.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539911",
+          "title": "iNaturalist taxon: Lophosaurus boydii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Boyd%27s_forest_dragon",
+          "title": "Wikipedia: Boyd's forest dragon",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lophosaurus&species=boydii",
+          "title": "Reptile Database: Lophosaurus boydii",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "closed-litter-rainbow-skink",
+      "commonName": "Closed-litter Rainbow Skink",
+      "scientificName": "Carlia longipes",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 96809,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/96809",
+          "title": "iNaturalist taxon: Carlia longipes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=longipes",
+          "title": "Reptile Database: Carlia longipes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/longipes",
+          "title": "Australian Reptile Online Database: Closed-litter Rainbow Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "australian-scrub-python",
+      "commonName": "Australian Scrub Python",
+      "scientificName": "Simalia kinghorni",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Pythonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 540202,
+      "notes": "Activity class: nocturnal, as for pythons as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/540202",
+          "title": "iNaturalist taxon: Simalia kinghorni",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Simalia_kinghorni",
+          "title": "Wikipedia: Australian scrub python",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Simalia/kinghorni",
+          "title": "Australian Reptile Online Database: Australian Scrub Python",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-leaf-tailed-gecko",
+      "commonName": "Northern Leaf-tailed Gecko",
+      "scientificName": "Saltuarius cornutus",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Carphodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 111970,
+      "notes": "Activity class: nocturnal (Gourret 2016).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/111970",
+          "title": "iNaturalist taxon: Saltuarius cornutus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://researchonline.jcu.edu.au/51779/",
+          "title": "Gourret 2016: The ecology of an arboreal rainforest gecko, Saltuarius cornutus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Northern_leaf-tailed_gecko",
+          "title": "Wikipedia: Northern leaf-tailed gecko",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "pale-lipped-shadeskink",
+      "commonName": "Pale-lipped Shadeskink",
+      "scientificName": "Saproscincus basiliscus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37722,
+      "notes": "Activity class: diurnal, as for other shadeskinks (judgement call). At night it is often found asleep on leaves (read from the photos here).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37722",
+          "title": "iNaturalist taxon: Saproscincus basiliscus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=basiliscus",
+          "title": "Reptile Database: Saproscincus basiliscus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/basiliscus",
+          "title": "Australian Reptile Online Database: Pale-lipped Shadeskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-red-throated-rainbow-skink",
+      "commonName": "Northern Red-throated Rainbow Skink",
+      "scientificName": "Carlia crypta",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 738072,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/738072",
+          "title": "iNaturalist taxon: Carlia crypta",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
+          "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://researchonline.jcu.edu.au/36084/1/36084%20Hoskin%202014.pdf",
+          "title": "Hoskin 2014: A new skink from the rainforest uplands of Cape Melville",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=crypta",
+          "title": "Reptile Database: Carlia crypta",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "irwins-snapping-turtle",
+      "commonName": "Irwin's Snapping Turtle",
+      "scientificName": "Elseya irwini",
+      "group": "dusk",
+      "taxon": "turtle",
+      "family": "Chelidae",
+      "activity": "crepuscular",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 39652,
+      "notes": "Activity class: watched from the bank by day and at dusk (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39652",
+          "title": "iNaturalist taxon: Elseya irwini",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Elseya&species=irwini",
+          "title": "Reptile Database: Elseya irwini",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "prickly-forest-skink",
+      "commonName": "Prickly Forest Skink",
+      "scientificName": "Gnypetoscincus queenslandiae",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 1250056,
+      "notes": "Activity class: treated as a day reptile, but it rarely leaves its log and is seldom seen without searching (via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1250056",
+          "title": "iNaturalist taxon: Gnypetoscincus queenslandiae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Gnypetoscincus",
+          "title": "Wikipedia: Prickly forest skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Gnypetoscincus/queenslandiae",
+          "title": "Australian Reptile Online Database: Prickly Forest Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "chameleon-gecko",
+      "commonName": "Chameleon Gecko",
+      "scientificName": "Carphodactylus laevis",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Carphodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 33486,
+      "notes": "Activity class: nocturnal (via Wikipedia, citing the Reptile Database).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/33486",
+          "title": "iNaturalist taxon: Carphodactylus laevis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carphodactylus&species=laevis",
+          "title": "Reptile Database: Carphodactylus laevis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Carphodactylus",
+          "title": "Wikipedia: Chameleon gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "yellow-blotched-forest-skink",
+      "commonName": "Yellow-blotched Forest Skink",
+      "scientificName": "Concinnia tigrina",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 539503,
+      "notes": "Activity class: diurnal, as for its relatives the bar-sided skinks (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539503",
+          "title": "iNaturalist taxon: Concinnia tigrina",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Concinnia&species=tigrinus",
+          "title": "Reptile Database: Concinnia tigrinus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-throated-rainbow-skink",
+      "commonName": "Black-throated Rainbow Skink",
+      "scientificName": "Carlia rostralis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37256,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37256",
+          "title": "iNaturalist taxon: Carlia rostralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=rostralis",
+          "title": "Reptile Database: Carlia rostralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/rostralis",
+          "title": "Australian Reptile Online Database: Black-throated Rainbow Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "southern-cape-york-nactus",
+      "commonName": "Southern Cape York Nactus",
+      "scientificName": "Nactus cheverti",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Gekkonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 34218,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/34218",
+          "title": "iNaturalist taxon: Nactus cheverti",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Nactus&species=cheverti",
+          "title": "Reptile Database: Nactus cheverti",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Nactus/cheverti",
+          "title": "Australian Reptile Online Database: Southern Cape York Nactus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-rainforest-sunskink",
+      "commonName": "Northern Rainforest Sunskink",
+      "scientificName": "Lampropholis coggeri",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38296,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38296",
+          "title": "iNaturalist taxon: Lampropholis coggeri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
+          "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "wedge-snouted-shadeskink",
+      "commonName": "Wedge-snouted Shadeskink",
+      "scientificName": "Saproscincus czechurai",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37718,
+      "notes": "Activity class: diurnal, as for other shadeskinks (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37718",
+          "title": "iNaturalist taxon: Saproscincus czechurai",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=czechurai",
+          "title": "Reptile Database: Saproscincus czechurai",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/czechurai",
+          "title": "Australian Reptile Online Database: Wedge-snouted Shadeskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "water-python",
+      "commonName": "Water Python",
+      "scientificName": "Liasis fuscus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Pythonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 32191,
+      "notes": "Activity class: mostly nocturnal (via Wikipedia, citing Tierney 2000).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/32191",
+          "title": "iNaturalist taxon: Liasis fuscus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Liasis_fuscus",
+          "title": "Wikipedia: Water python",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Liasis/fuscus",
+          "title": "Australian Reptile Online Database: Water Python",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "lined-rainbow-skink",
+      "commonName": "Lined Rainbow Skink",
+      "scientificName": "Carlia jarnoldae",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37267,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37267",
+          "title": "iNaturalist taxon: Carlia jarnoldae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=jarnoldae",
+          "title": "Reptile Database: Carlia jarnoldae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/jarnoldae",
+          "title": "Australian Reptile Online Database: Lined Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "coastal-snake-eyed-skink",
+      "commonName": "Coastal Snake-eyed Skink",
+      "scientificName": "Cryptoblepharus litoralis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37168,
+      "notes": "Activity class: diurnal, as for snake-eyed skinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37168",
+          "title": "iNaturalist taxon: Cryptoblepharus litoralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=litoralis",
+          "title": "Reptile Database: Cryptoblepharus litoralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Cryptoblepharus/litoralis",
+          "title": "Australian Reptile Online Database: Coastal Snake-eyed Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-dwarf-crowned-snake",
+      "commonName": "Northern Dwarf Crowned Snake",
+      "scientificName": "Cacophis churchilli",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 35048,
+      "notes": "Activity class: nocturnal, as for crowned snakes as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35048",
+          "title": "iNaturalist taxon: Cacophis churchilli",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cacophis&species=churchilli",
+          "title": "Reptile Database: Cacophis churchilli",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Cacophis/churchilli",
+          "title": "Australian Reptile Online Database: Northern Dwarf Crowned Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brown-tailed-bar-lipped-skink",
+      "commonName": "Brown-tailed Bar-lipped Skink",
+      "scientificName": "Glaphyromorphus fuscicaudis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38395,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38395",
+          "title": "iNaturalist taxon: Glaphyromorphus fuscicaudis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Glaphyromorphus&species=fuscicaudis",
+          "title": "Reptile Database: Glaphyromorphus fuscicaudis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/fuscicaudis",
+          "title": "Australian Reptile Online Database: Brown-tailed Bar-lipped Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "freshwater-crocodile",
+      "commonName": "Freshwater Crocodile",
+      "scientificName": "Crocodylus johnstoni",
+      "group": "dusk",
+      "taxon": "crocodile",
+      "family": "Crocodylidae",
+      "activity": "crepuscular",
+      "threatened": false,
+      "inatTaxonId": 26079,
+      "notes": "Activity class: watched from a distance by day and at dusk (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/26079",
+          "title": "iNaturalist taxon: Crocodylus johnstoni",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Freshwater_crocodile",
+          "title": "Wikipedia: Freshwater crocodile",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Crocodylus&species=johnstoni",
+          "title": "Reptile Database: Crocodylus johnstoni",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "four-fingered-shadeskink",
+      "commonName": "Four-fingered Shadeskink",
+      "scientificName": "Saproscincus tetradactylus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37714,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37714",
+          "title": "iNaturalist taxon: Saproscincus tetradactylus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=tetradactylus",
+          "title": "Reptile Database: Saproscincus tetradactylus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/tetradactylus",
+          "title": "Australian Reptile Online Database: Four-fingered Shadeskink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "red-tailed-litter-skink",
+      "commonName": "Red-tailed Litter Skink",
+      "scientificName": "Lygisaurus malleolus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 104902,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/104902",
+          "title": "iNaturalist taxon: Lygisaurus malleolus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=malleolus",
+          "title": "Reptile Database: Lygisaurus malleolus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/malleolus",
+          "title": "Australian Reptile Online Database: Red-tailed Litter Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brown-bicarinate-rainbow-skink",
+      "commonName": "Brown Bicarinate Rainbow Skink",
+      "scientificName": "Carlia storri",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37252,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37252",
+          "title": "iNaturalist taxon: Carlia storri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=storri",
+          "title": "Reptile Database: Carlia storri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/storri",
+          "title": "Australian Reptile Online Database: Brown Bicarinate Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-tailed-bar-lipped-skink",
+      "commonName": "Black-tailed Bar-lipped Skink",
+      "scientificName": "Glaphyromorphus nigricaudis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38392,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38392",
+          "title": "iNaturalist taxon: Glaphyromorphus nigricaudis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/nigricaudis",
+          "title": "Australian Reptile Online Database: Black-tailed Bar-lipped Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Glaphyromorphus&species=nigricaudis",
+          "title": "Reptile Database: Glaphyromorphus nigricaudis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/nigricaudis",
+          "title": "Australian Reptile Online Database: Black-tailed Bar-lipped Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "metallic-snake-eyed-skink",
+      "commonName": "Metallic Snake-eyed Skink",
+      "scientificName": "Cryptoblepharus metallicus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 98713,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/98713",
+          "title": "iNaturalist taxon: Cryptoblepharus metallicus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=metallicus",
+          "title": "Reptile Database: Cryptoblepharus metallicus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Cryptoblepharus/metallicus",
+          "title": "Australian Reptile Online Database: Metallic Snake-eyed Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "banded-tree-monitor",
+      "commonName": "Banded Tree Monitor",
+      "scientificName": "Varanus scalaris",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Varanidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 114892,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/114892",
+          "title": "iNaturalist taxon: Varanus scalaris",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=scalaris",
+          "title": "Reptile Database: Varanus scalaris",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Varanidae/Varanus/scalaris",
+          "title": "Australian Reptile Online Database: Banded Tree Monitor",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "slaty-grey-snake",
+      "commonName": "Slaty-grey Snake",
+      "scientificName": "Lielaphis australis",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Colubridae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1725119,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1725119",
+          "title": "iNaturalist taxon: Lielaphis australis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Stegonotus&species=australis",
+          "title": "Reptile Database: Stegonotus australis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "rainforest-edge-litter-skink",
+      "commonName": "Rainforest Edge Litter Skink",
+      "scientificName": "Lygisaurus laevis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38247,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38247",
+          "title": "iNaturalist taxon: Lygisaurus laevis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=laevis",
+          "title": "Reptile Database: Lygisaurus laevis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/laevis",
+          "title": "Australian Reptile Online Database: Rainforest Edge Litter Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "southern-rainforest-sunskink",
+      "commonName": "Southern Rainforest Sunskink",
+      "scientificName": "Lampropholis similis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 738111,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/738111",
+          "title": "iNaturalist taxon: Lampropholis similis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
+          "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lampropholis&species=similis",
+          "title": "Reptile Database: Lampropholis similis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lampropholis/similis",
+          "title": "Australian Reptile Online Database: Southern Rainforest Sunskink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "adams-snake-eyed-skink",
+      "commonName": "Adams' Snake-eyed Skink",
+      "scientificName": "Cryptoblepharus adamsi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 98702,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/98702",
+          "title": "iNaturalist taxon: Cryptoblepharus adamsi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Cryptoblepharus/adamsi",
+          "title": "Australian Reptile Online Database: Adams' Snake-eyed Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=adamsi",
+          "title": "Reptile Database: Cryptoblepharus adamsi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Cryptoblepharus/adamsi",
+          "title": "Australian Reptile Online Database: Adams' Snake-eyed Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "north-eastern-blind-snake",
+      "commonName": "North-eastern Blind Snake",
+      "scientificName": "Anilios torresianus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Typhlopidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 539299,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539299",
+          "title": "iNaturalist taxon: Anilios torresianus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Typhlopidae/Anilios/torresianus",
+          "title": "Australian Reptile Online Database: North-eastern Blind Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Anilios&species=torresianus",
+          "title": "Reptile Database: Anilios torresianus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Typhlopidae/Anilios/torresianus",
+          "title": "Australian Reptile Online Database: North-eastern Blind Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "limbless-snake-tooth-skink",
+      "commonName": "Limbless Snake-tooth Skink",
+      "scientificName": "Coeranoscincus frontalis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37189,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37189",
+          "title": "iNaturalist taxon: Coeranoscincus frontalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Coeranoscincus/frontalis",
+          "title": "Australian Reptile Online Database: Limbless Snake-tooth Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Coeranoscincus&species=frontalis",
+          "title": "Reptile Database: Coeranoscincus frontalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Coeranoscincus/frontalis",
+          "title": "Australian Reptile Online Database: Limbless Snake-tooth Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "zigzag-velvet-gecko",
+      "commonName": "Zigzag Velvet Gecko",
+      "scientificName": "Amalosia rhombifer",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "nsw": {
+          "level": "E",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10871",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "NL",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10871",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2445695",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 107386,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/107386",
+          "title": "iNaturalist taxon: Amalosia rhombifer",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Amalosia&species=rhombifer",
+          "title": "Reptile Database: Amalosia rhombifer",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "slender-mulch-skink",
+      "commonName": "Slender Mulch Skink",
+      "scientificName": "Glaphyromorphus cracens",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38403,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38403",
+          "title": "iNaturalist taxon: Glaphyromorphus cracens",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Glaphyromorphus&species=cracens",
+          "title": "Reptile Database: Glaphyromorphus cracens",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/cracens",
+          "title": "Australian Reptile Online Database: Slender Mulch Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "large-disced-litter-skink",
+      "commonName": "Large-disced Litter Skink",
+      "scientificName": "Lygisaurus aeratus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38248,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38248",
+          "title": "iNaturalist taxon: Lygisaurus aeratus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=aeratus",
+          "title": "Reptile Database: Lygisaurus aeratus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/aeratus",
+          "title": "Australian Reptile Online Database: Large-disced Litter Skink",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "northern-death-adder",
+      "commonName": "Northern Death Adder",
+      "scientificName": "Acanthophis praelongus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 35057,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35057",
+          "title": "iNaturalist taxon: Acanthophis praelongus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Acanthophis/praelongus",
+          "title": "Australian Reptile Online Database: Northern Death Adder",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Acanthophis&species=praelongus",
+          "title": "Reptile Database: Acanthophis praelongus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Acanthophis/praelongus",
+          "title": "Australian Reptile Online Database: Northern Death Adder",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bellenden-ker-sunskink",
+      "commonName": "Bellenden Ker Sunskink",
+      "scientificName": "Lampropholis bellendenkerensis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/9711828",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 738109,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/738109",
+          "title": "iNaturalist taxon: Lampropholis bellendenkerensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
+          "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lampropholis&species=bellendenkerensis",
+          "title": "Reptile Database: Lampropholis bellendenkerensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lampropholis/bellendenkerensis",
+          "title": "Australian Reptile Online Database: Bellenden Ker Sunskink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "outcrop-rock-skink",
+      "commonName": "Outcrop Rock Skink",
+      "scientificName": "Liburnascincus mundivensis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37264,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37264",
+          "title": "iNaturalist taxon: Liburnascincus mundivensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Liburnascincus&species=mundivensis",
+          "title": "Reptile Database: Liburnascincus mundivensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Liburnascincus/mundivensis",
+          "title": "Australian Reptile Online Database: Outcrop Rock Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-velvet-gecko",
+      "commonName": "Northern Velvet Gecko",
+      "scientificName": "Oedura castelnaui",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 107378,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/107378",
+          "title": "iNaturalist taxon: Oedura castelnaui",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Oedura&species=castelnaui",
+          "title": "Reptile Database: Oedura castelnaui",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "atherton-tableland-mulch-skink",
+      "commonName": "Atherton Tableland Mulch Skink",
+      "scientificName": "Glaphyromorphus mjobergi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38393,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38393",
+          "title": "iNaturalist taxon: Glaphyromorphus mjobergi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Glaphyromorphus&species=mjobergi",
+          "title": "Reptile Database: Glaphyromorphus mjobergi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/mjobergi",
+          "title": "Australian Reptile Online Database: Atherton Tableland Mulch Skink",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "queensland-zigzag-gecko",
+      "commonName": "Queensland Zigzag Gecko",
+      "scientificName": "Amalosia queenslandia",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1545918,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1545918",
+          "title": "iNaturalist taxon: Amalosia queenslandia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Amalosia&species=queenslandia",
+          "title": "Reptile Database: Amalosia queenslandia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bartle-frere-coolskink",
+      "commonName": "Bartle Frere Coolskink",
+      "scientificName": "Techmarscincus jigurru",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "V",
+          "source": {
+            "url": "https://www.gbif.org/species/4820997",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 318764,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/318764",
+          "title": "iNaturalist taxon: Techmarscincus jigurru",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Techmarscincus/jigurru",
+          "title": "Australian Reptile Online Database: Bartle Frere Coolskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Techmarscincus&species=jigurru",
+          "title": "Reptile Database: Techmarscincus jigurru",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Techmarscincus/jigurru",
+          "title": "Australian Reptile Online Database: Bartle Frere Coolskink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-spotted-velvet-gecko",
+      "commonName": "Northern Spotted Velvet Gecko",
+      "scientificName": "Oedura coggeri",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 34186,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/34186",
+          "title": "iNaturalist taxon: Oedura coggeri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Oedura&species=coggeri",
+          "title": "Reptile Database: Oedura coggeri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "grey-bellied-sunskink",
+      "commonName": "Grey-bellied Sunskink",
+      "scientificName": "Lampropholis robertsi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/5225260",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 38289,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38289",
+          "title": "iNaturalist taxon: Lampropholis robertsi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
+          "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lampropholis&species=robertsi",
+          "title": "Reptile Database: Lampropholis robertsi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lampropholis/robertsi",
+          "title": "Australian Reptile Online Database: Grey-bellied Sunskink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-headed-python",
+      "commonName": "Black-headed Python",
+      "scientificName": "Aspidites melanocephalus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Pythonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 32127,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/32127",
+          "title": "iNaturalist taxon: Aspidites melanocephalus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Aspidites/melanocephalus",
+          "title": "Australian Reptile Online Database: Black-headed Python",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Black-headed_python",
+          "title": "Wikipedia: Black-headed python",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Aspidites&species=melanocephalus",
+          "title": "Reptile Database: Aspidites melanocephalus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Aspidites/melanocephalus",
+          "title": "Australian Reptile Online Database: Black-headed Python",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "collared-whipsnake",
+      "commonName": "Collared Whipsnake",
+      "scientificName": "Demansia torquata",
+      "group": "dusk",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 35031,
+      "notes": "Activity class: diurnal, as for whipsnakes as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35031",
+          "title": "iNaturalist taxon: Demansia torquata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Demansia/torquata",
+          "title": "Australian Reptile Online Database: Collared Whipsnake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Demansia&species=torquata",
+          "title": "Reptile Database: Demansia torquata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Demansia/torquata",
+          "title": "Australian Reptile Online Database: Collared Whipsnake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "macleays-water-snake",
+      "commonName": "Macleay's Water Snake",
+      "scientificName": "Pseudoferania polylepis",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Homalopsidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 146390,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/146390",
+          "title": "iNaturalist taxon: Pseudoferania polylepis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Homalopsidae/Pseudoferania/polylepis",
+          "title": "Australian Reptile Online Database: Macleay's Water Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoferania&species=polylepis",
+          "title": "Reptile Database: Pseudoferania polylepis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Homalopsidae/Pseudoferania/polylepis",
+          "title": "Australian Reptile Online Database: Macleay's Water Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "lewis-shadeskink",
+      "commonName": "Lewis' Shadeskink",
+      "scientificName": "Saproscincus lewisi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37720,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37720",
+          "title": "iNaturalist taxon: Saproscincus lewisi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=lewisi",
+          "title": "Reptile Database: Saproscincus lewisi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/lewisi",
+          "title": "Australian Reptile Online Database: Lewis' Shadeskink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-yellow-faced-turtle",
+      "commonName": "Northern Yellow-faced Turtle",
+      "scientificName": "Emydura tanybaraga",
+      "group": "dusk",
+      "taxon": "turtle",
+      "family": "Chelidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 39635,
+      "notes": "Activity class: watched from the bank by day and at dusk (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39635",
+          "title": "iNaturalist taxon: Emydura tanybaraga",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Emydura&species=tanybaraga",
+          "title": "Reptile Database: Emydura tanybaraga",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "orange-flanked-rainbow-skink",
+      "commonName": "Orange-flanked Rainbow Skink",
+      "scientificName": "Carlia rubigo",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 200189,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/200189",
+          "title": "iNaturalist taxon: Carlia rubigo",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=rubigo",
+          "title": "Reptile Database: Carlia rubigo",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/rubigo",
+          "title": "Australian Reptile Online Database: Orange-flanked Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-throated-dragon",
+      "commonName": "Black-throated Dragon",
+      "scientificName": "Diporiphora jugularis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 965952,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/965952",
+          "title": "iNaturalist taxon: Diporiphora jugularis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=jugularis",
+          "title": "Reptile Database: Diporiphora jugularis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "upland-zigzag-gecko",
+      "commonName": "Upland Zigzag Gecko",
+      "scientificName": "Amalosia nebula",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1545919,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1545919",
+          "title": "iNaturalist taxon: Amalosia nebula",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Amalosia&species=nebula",
+          "title": "Reptile Database: Amalosia nebula",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "blue-throated-rainbow-skink",
+      "commonName": "Blue-throated Rainbow Skink",
+      "scientificName": "Carlia rhomboidalis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37262,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37262",
+          "title": "iNaturalist taxon: Carlia rhomboidalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=rhomboidalis",
+          "title": "Reptile Database: Carlia rhomboidalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/rhomboidalis",
+          "title": "Australian Reptile Online Database: Blue-throated Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "little-file-snake",
+      "commonName": "Little File Snake",
+      "scientificName": "Acrochordus granulatus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Acrochordidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 26182,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/26182",
+          "title": "iNaturalist taxon: Acrochordus granulatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Acrochordidae/Acrochordus/granulatus",
+          "title": "Australian Reptile Online Database: Little File Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Acrochordus&species=granulatus",
+          "title": "Reptile Database: Acrochordus granulatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Acrochordidae/Acrochordus/granulatus",
+          "title": "Australian Reptile Online Database: Little File Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "thornton-peak-calyptotis",
+      "commonName": "Thornton Peak Calyptotis",
+      "scientificName": "Calorodius thorntonensis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 1403161,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1403161",
+          "title": "iNaturalist taxon: Calorodius thorntonensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Calorodius&species=thorntonensis",
+          "title": "Reptile Database: Calorodius thorntonensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "bartle-frere-bar-sided-skink",
+      "commonName": "Bartle Frere Bar-sided Skink",
+      "scientificName": "Concinnia frerei",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "V",
+          "source": {
+            "url": "https://www.gbif.org/species/9350794",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 539499,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539499",
+          "title": "iNaturalist taxon: Concinnia frerei",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://archive.org/download/biostor-260255/biostor-260255.pdf",
+          "title": "Covacevich and McDonald 1993: Distribution and conservation of frogs and reptiles of Queensland rainforests",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Concinnia&species=frerei",
+          "title": "Reptile Database: Concinnia frerei",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "chillagoe-ring-tailed-gecko",
+      "commonName": "Chillagoe Ring-tailed Gecko",
+      "scientificName": "Cyrtodactylus mcdonaldi",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Gekkonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 146068,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/146068",
+          "title": "iNaturalist taxon: Cyrtodactylus mcdonaldi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Cyrtodactylus/mcdonaldi",
+          "title": "Australian Reptile Online Database: Chillagoe Ring-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cyrtodactylus&species=mcdonaldi",
+          "title": "Reptile Database: Cyrtodactylus mcdonaldi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Cyrtodactylus/mcdonaldi",
+          "title": "Australian Reptile Online Database: Chillagoe Ring-tailed Gecko",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "atherton-delma",
+      "commonName": "Atherton Delma",
+      "scientificName": "Delma mitella",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Pygopodidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "NT",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2472799",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 36934,
+      "notes": "Activity class: crepuscular is not shown by a source, so it is treated as a day reptile (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/36934",
+          "title": "iNaturalist taxon: Delma mitella",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Delma/mitella",
+          "title": "Australian Reptile Online Database: Atherton Delma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
+          "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Delma&species=mitella",
+          "title": "Reptile Database: Delma mitella",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Delma/mitella",
+          "title": "Australian Reptile Online Database: Atherton Delma",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "atherton-ctenotus",
+      "commonName": "Atherton Ctenotus",
+      "scientificName": "Ctenotus monticola",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2462344",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 37082,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37082",
+          "title": "iNaturalist taxon: Ctenotus monticola",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=monticola",
+          "title": "Reptile Database: Ctenotus monticola",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/monticola",
+          "title": "Australian Reptile Online Database: Atherton Ctenotus",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "black-striped-snake",
+      "commonName": "Black-striped Snake",
+      "scientificName": "Cryptophis nigrostriatus",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 318662,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/318662",
+          "title": "iNaturalist taxon: Cryptophis nigrostriatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Cryptophis/nigrostriatus",
+          "title": "Australian Reptile Online Database: Black-striped Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cryptophis&species=nigrostriatus",
+          "title": "Reptile Database: Cryptophis nigrostriatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Cryptophis/nigrostriatus",
+          "title": "Australian Reptile Online Database: Black-striped Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-tree-snake",
+      "commonName": "Northern Tree Snake",
+      "scientificName": "Dendrelaphis calligaster",
+      "group": "dusk",
+      "taxon": "snake",
+      "family": "Colubridae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 539607,
+      "notes": "Activity class: diurnal (via Wikipedia). At night it sleeps on leaves and twigs.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539607",
+          "title": "iNaturalist taxon: Dendrelaphis calligaster",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Dendrelaphis/calligastra",
+          "title": "Australian Reptile Online Database: Northern Tree Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dendrelaphis_calligaster",
+          "title": "Wikipedia: Northern tree snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=calligastra",
+          "title": "Reptile Database: Dendrelaphis calligastra",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Dendrelaphis/calligastra",
+          "title": "Australian Reptile Online Database: Northern Tree Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-two-lined-dragon",
+      "commonName": "Northern Two-lined Dragon",
+      "scientificName": "Diporiphora bilineata",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 31106,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/31106",
+          "title": "iNaturalist taxon: Diporiphora bilineata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=bilineata",
+          "title": "Reptile Database: Diporiphora bilineata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Diporiphora/bilineata",
+          "title": "Australian Reptile Online Database: Northern Two-lined Dragon",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "cape-york-mulch-skink",
+      "commonName": "Cape York Mulch Skink",
+      "scientificName": "Glaphyromorphus crassicaudus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38391,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38391",
+          "title": "iNaturalist taxon: Glaphyromorphus crassicaudus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Glaphyromorphus&species=crassicaudus",
+          "title": "Reptile Database: Glaphyromorphus crassicaudus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/crassicaudus",
+          "title": "Australian Reptile Online Database: Cape York Mulch Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "congoo-gecko",
+      "commonName": "Congoo Gecko",
+      "scientificName": "Strophurus congoo",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 558947,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/558947",
+          "title": "iNaturalist taxon: Strophurus congoo",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=congoo",
+          "title": "Reptile Database: Strophurus congoo",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "girdled-slider",
+      "commonName": "Girdled Slider",
+      "scientificName": "Lerista zonulata",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38158,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38158",
+          "title": "iNaturalist taxon: Lerista zonulata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=zonulata",
+          "title": "Reptile Database: Lerista zonulata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lerista/zonulata",
+          "title": "Australian Reptile Online Database: Girdled Slider",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brown-headed-snake",
+      "commonName": "Brown-headed Snake",
+      "scientificName": "Furina tristis",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 35248,
+      "notes": "Activity class: nocturnal, as for its close relatives (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35248",
+          "title": "iNaturalist taxon: Furina tristis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Furina/tristis",
+          "title": "Australian Reptile Online Database: Brown-headed Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Furina&species=tristis",
+          "title": "Reptile Database: Furina tristis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Furina/tristis",
+          "title": "Australian Reptile Online Database: Brown-headed Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northeastern-orange-tailed-slider",
+      "commonName": "Northeastern Orange-tailed Slider",
+      "scientificName": "Lerista orientalis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38192,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38192",
+          "title": "iNaturalist taxon: Lerista orientalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=orientalis",
+          "title": "Reptile Database: Lerista orientalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lerista/orientalis",
+          "title": "Australian Reptile Online Database: Northeastern Orange-tailed Slider",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "elegant-rainbow-skink",
+      "commonName": "Elegant Rainbow Skink",
+      "scientificName": "Carlia decora",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 528891,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/528891",
+          "title": "iNaturalist taxon: Carlia decora",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=decora",
+          "title": "Reptile Database: Carlia decora",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/decora",
+          "title": "Australian Reptile Online Database: Elegant Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "arafura-file-snake",
+      "commonName": "Arafura File Snake",
+      "scientificName": "Acrochordus arafurae",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Acrochordidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 26184,
+      "notes": "Activity class: mainly nocturnal (Australian Reptile Online Database).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/26184",
+          "title": "iNaturalist taxon: Acrochordus arafurae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Acrochordidae/Acrochordus/arafurae",
+          "title": "Australian Reptile Online Database: Arafura File Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Acrochordus&species=arafurae",
+          "title": "Reptile Database: Acrochordus arafurae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Acrochordidae/Acrochordus/arafurae",
+          "title": "Australian Reptile Online Database: Arafura File Snake",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "yakka-skink",
+      "commonName": "Yakka Skink",
+      "scientificName": "Egernia rugosa",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2463101",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 38607,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38607",
+          "title": "iNaturalist taxon: Egernia rugosa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Yakka_skink",
+          "title": "Wikipedia: Yakka skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=rugosa",
+          "title": "Reptile Database: Egernia rugosa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Egernia/rugosa",
+          "title": "Australian Reptile Online Database: Yakka Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "fine-spotted-mulch-skink",
+      "commonName": "Fine-spotted Mulch Skink",
+      "scientificName": "Glaphyromorphus punctulatus",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38389,
+      "notes": "Activity class: treated as a day reptile, a judgement call: it stays under cover and may move at any hour.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38389",
+          "title": "iNaturalist taxon: Glaphyromorphus punctulatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Glaphyromorphus&species=punctulatus",
+          "title": "Reptile Database: Glaphyromorphus punctulatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/punctulatus",
+          "title": "Australian Reptile Online Database: Fine-spotted Mulch Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "cape-york-scaly-foot",
+      "commonName": "Cape York Scaly-foot",
+      "scientificName": "Pygopus robertsi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Pygopodidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 111390,
+      "notes": "Activity class: treated like the Common Scaly-foot, active by day and at dusk (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/111390",
+          "title": "iNaturalist taxon: Pygopus robertsi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Pygopus/robertsi",
+          "title": "Australian Reptile Online Database: Cape York Scaly-foot",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pygopus&species=robertsi",
+          "title": "Reptile Database: Pygopus robertsi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Pygopus/robertsi",
+          "title": "Australian Reptile Online Database: Cape York Scaly-foot",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "fine-browed-dwarf-skink",
+      "commonName": "Fine-browed Dwarf Skink",
+      "scientificName": "Pygmaeascincus koshlandae",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 540156,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/540156",
+          "title": "iNaturalist taxon: Pygmaeascincus koshlandae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Pygmaeascincus/koshlandae",
+          "title": "Australian Reptile Online Database: Fine-browed Dwarf Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pygmaeascincus&species=koshlandae",
+          "title": "Reptile Database: Pygmaeascincus koshlandae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Pygmaeascincus/koshlandae",
+          "title": "Australian Reptile Online Database: Fine-browed Dwarf Skink",
+          "checked": "2026-12-27"
+        }
+      ],
+      "noOpenPhotos": true
+    },
+    {
+      "id": "einasleigh-earless-dragon",
+      "commonName": "Einasleigh Earless Dragon",
+      "scientificName": "Tympanocryptis einasleighensis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 1630544,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1630544",
+          "title": "iNaturalist taxon: Tympanocryptis einasleighensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=einasleighensis",
+          "title": "Reptile Database: Tympanocryptis einasleighensis",
+          "checked": "2026-12-27"
+        }
+      ],
+      "fewOpenPhotos": true
+    },
+    {
+      "id": "northern-snake-necked-turtle",
+      "commonName": "Northern Snake-necked Turtle",
+      "scientificName": "Chelodina rugosa",
+      "group": "dusk",
+      "taxon": "turtle",
+      "family": "Chelidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 39593,
+      "notes": "Activity class: watched from the bank by day and at dusk (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39593",
+          "title": "iNaturalist taxon: Chelodina rugosa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Chelodina&species=rugosa",
+          "title": "Reptile Database: Chelodina rugosa",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "tuberculated-ring-tailed-gecko",
+      "commonName": "Tuberculated Ring-tailed Gecko",
+      "scientificName": "Cyrtodactylus tuberculatus",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Gekkonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 33347,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/33347",
+          "title": "iNaturalist taxon: Cyrtodactylus tuberculatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cyrtodactylus&species=tuberculatus",
+          "title": "Reptile Database: Cyrtodactylus tuberculatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Cyrtodactylus/tuberculatus",
+          "title": "Australian Reptile Online Database: Tuberculated Ring-tailed Gecko",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "rusty-monitor",
+      "commonName": "Rusty Monitor",
+      "scientificName": "Varanus semiremex",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Varanidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 39474,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39474",
+          "title": "iNaturalist taxon: Varanus semiremex",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Rusty_monitor",
+          "title": "Wikipedia: Rusty monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=semiremex",
+          "title": "Reptile Database: Varanus semiremex",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Varanidae/Varanus/semiremex",
+          "title": "Australian Reptile Online Database: Rusty Monitor",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "saltwater-crocodile",
+      "commonName": "Saltwater Crocodile",
+      "scientificName": "Crocodylus porosus",
+      "group": "dusk",
+      "taxon": "crocodile",
+      "family": "Crocodylidae",
+      "activity": "crepuscular",
+      "threatened": true,
+      "status": {
+        "qld": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
+            "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2441333",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 26068,
+      "notes": "Activity class: hunts mostly at night and basks by day (via Wikipedia). It is shown here for safety, never as something to look for.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/26068",
+          "title": "iNaturalist taxon: Crocodylus porosus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+          "title": "Queensland Government: Be Crocwise top tips",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+          "title": "Wikipedia: Saltwater crocodile",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "frilled-lizard",
+      "commonName": "Frilled Lizard",
+      "scientificName": "Chlamydosaurus kingii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Agamidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 31215,
+      "notes": "Activity class: diurnal (via Wikipedia, citing Shine and Lambeck 1989).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/31215",
+          "title": "iNaturalist taxon: Chlamydosaurus kingii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Frilled_lizard",
+          "title": "Wikipedia: Frilled lizard",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Chlamydosaurus&species=kingii",
+          "title": "Reptile Database: Chlamydosaurus kingii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Chlamydosaurus/kingii",
+          "title": "Australian Reptile Online Database: Frilled Lizard",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "coastal-taipan",
+      "commonName": "Coastal Taipan",
+      "scientificName": "Oxyuranus scutellatus",
+      "group": "dusk",
+      "taxon": "snake",
+      "family": "Elapidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 35170,
+      "notes": "Activity class: diurnal, most active in the early to mid morning, and at night in hot weather (via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/35170",
+          "title": "iNaturalist taxon: Oxyuranus scutellatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Coastal_taipan",
+          "title": "Wikipedia: Coastal taipan",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Oxyuranus/scutellatus",
+          "title": "Australian Reptile Online Database: Coastal Taipan",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Oxyuranus&species=scutellatus",
+          "title": "Reptile Database: Oxyuranus scutellatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Oxyuranus/scutellatus",
+          "title": "Australian Reptile Online Database: Coastal Taipan",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eastern-fat-tailed-gecko",
+      "commonName": "Eastern Fat-tailed Gecko",
+      "scientificName": "Diplodactylus platyurus",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": true,
+      "status": {
+        "nsw": {
+          "level": "E",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10229",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "NL",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10229",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/5959781",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 539623,
+      "notes": "Activity class: nocturnal, as for geckos as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539623",
+          "title": "iNaturalist taxon: Diplodactylus platyurus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=platyurus",
+          "title": "Reptile Database: Diplodactylus platyurus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eastern-firetail-skink",
+      "commonName": "Eastern Firetail Skink",
+      "scientificName": "Morethia taeniopleura",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37923,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37923",
+          "title": "iNaturalist taxon: Morethia taeniopleura",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Morethia/taeniopleura",
+          "title": "Australian Reptile Online Database: Eastern Firetail Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Morethia&species=taeniopleura",
+          "title": "Reptile Database: Morethia taeniopleura",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Morethia/taeniopleura",
+          "title": "Australian Reptile Online Database: Eastern Firetail Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "open-litter-rainbow-skink",
+      "commonName": "Open-litter Rainbow Skink",
+      "scientificName": "Carlia pectoralis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37259,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37259",
+          "title": "iNaturalist taxon: Carlia pectoralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/pectoralis",
+          "title": "Australian Reptile Online Database: Open-litter Rainbow Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=pectoralis",
+          "title": "Reptile Database: Carlia pectoralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/pectoralis",
+          "title": "Australian Reptile Online Database: Open-litter Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-bar-sided-skink",
+      "commonName": "Northern Bar-sided Skink",
+      "scientificName": "Concinnia brachysoma",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 539498,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/539498",
+          "title": "iNaturalist taxon: Concinnia brachysoma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Concinnia&species=brachysoma",
+          "title": "Reptile Database: Concinnia brachysoma",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "shaded-litter-rainbow-skink",
+      "commonName": "Shaded-litter Rainbow Skink",
+      "scientificName": "Carlia munda",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37263,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37263",
+          "title": "iNaturalist taxon: Carlia munda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/munda",
+          "title": "Australian Reptile Online Database: Shaded-litter Rainbow Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=munda",
+          "title": "Reptile Database: Carlia munda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/munda",
+          "title": "Australian Reptile Online Database: Shaded-litter Rainbow Skink",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "yellow-spotted-monitor",
+      "commonName": "Yellow-spotted Monitor",
+      "scientificName": "Varanus panoptes",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Varanidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 39409,
+      "notes": "Activity class: diurnal (via Wikipedia).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/39409",
+          "title": "iNaturalist taxon: Varanus panoptes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Varanus_panoptes",
+          "title": "Wikipedia: Yellow-spotted monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Varanidae/Varanus/panoptes",
+          "title": "Australian Reptile Online Database: Yellow-spotted Monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=panoptes",
+          "title": "Reptile Database: Varanus panoptes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Varanidae/Varanus/panoptes",
+          "title": "Australian Reptile Online Database: Yellow-spotted Monitor",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "southern-red-throated-rainbow-skink",
+      "commonName": "Southern Red-throated Rainbow Skink",
+      "scientificName": "Carlia rubrigularis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37257,
+      "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37257",
+          "title": "iNaturalist taxon: Carlia rubrigularis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/rubrigularis",
+          "title": "Australian Reptile Online Database: Southern Red-throated Rainbow Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
+          "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://researchonline.jcu.edu.au/36084/1/36084%20Hoskin%202014.pdf",
+          "title": "Hoskin 2014: A new skink from the rainforest uplands of Cape Melville",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=rubrigularis",
+          "title": "Reptile Database: Carlia rubrigularis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/rubrigularis",
+          "title": "Australian Reptile Online Database: Southern Red-throated Rainbow Skink",
+          "checked": "2026-12-27"
         }
       ]
     }
