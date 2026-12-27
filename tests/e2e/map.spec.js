@@ -500,8 +500,8 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   await first.locator(':scope > summary').click();
   await first.locator('.q-open').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
-  await expect(page.locator('#tab-spot .sd-likely .sc-row').first()).toContainText('%');
-  await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10');
+  await expect(page.locator('#tab-spot .ss-under .sc-row').first()).toContainText('%');
+  await expect(page.locator('#tab-spot .ss-box').first()).toContainText('/10');
 });
 
 test('today: Day, Night and All each score their own animals, and the map follows @site', async ({ page }) => {
@@ -762,7 +762,7 @@ test('the Today icon stays plain with no forecast', async ({ page }) => {
 
 test('audit: a spot opened straight from a link gets its score @site', async ({ page }) => {
   await page.goto('/index.html#spot=darri-track');
-  await expect(page.locator('#tab-spot .sd-score')).toContainText('out of 10', { timeout: 15000 });
+  await expect(page.locator('#tab-spot .ss-box').first()).toContainText('/10', { timeout: 15000 });
   await page.waitForLoadState('networkidle');
 });
 
@@ -917,7 +917,7 @@ test('cruise: a walk that parks on the road is a numbered stop that opens the wa
 test('a spot page redrawn right after a tap keeps the sections that tap opened @site', async ({ page }) => {
   // A score arriving redraws the page, sometimes before the browser has reported what was just opened.
   await page.goto('/index.html#spot=bobbin-head-roads-night-cruise');
-  await expect(page.locator('#tab-spot .sd-score')).toHaveCount(1, { timeout: 15000 });
+  await expect(page.locator('#tab-spot [data-spot-scores]')).toHaveCount(1, { timeout: 15000 });
   const [open, all] = await page.evaluate(() => {
     document.querySelector('#tab-spot [data-open-all]').click();
     document.querySelector('#tab-spot .sd-save').click(); // saving redraws the page
@@ -944,26 +944,52 @@ test('the kept forecast stays out of the space walks are saved in, however many 
   expect(kept.store).toBeGreaterThan(1000);
 });
 
-test('why this spot: reasons and notable species head the spot page, and a species opens in Intel @site', async ({ page }) => {
-  await page.goto('/index.html#spot=darri-track');
-  const why = page.locator('#tab-spot .why');
-  await expect(why).toBeVisible({ timeout: 15000 });
-  await expect(why.locator('h3')).toContainText(/^Why /);
-  const n = await why.locator('[data-reason]').count();
-  expect(n).toBeGreaterThan(0);
-  expect(n).toBeLessThanOrEqual(3);
-  // Over the gust limit it says so once, and shows chances for a good night instead (never empty, in any season).
+test('spot scores: a grid of day and night by animal, each box with its reasons, species and ideal weather @site', async ({ page }) => {
+  await atHour(page, 9);
+  await page.goto('/index.html#spot=narrabeen-lagoon-trail-deep-creek');
+  const card = page.locator('#tab-spot [data-spot-scores]');
+  const under = card.locator('.ss-under');
+  await expect(card).toBeVisible({ timeout: 15000 });
+  // It opens on what the filter shows: all animals, on the better outing.
+  await expect(card.locator('.ss-box[aria-pressed="true"]')).toHaveAttribute('data-box', /-all$/);
+  await expect(under.locator('h3')).toContainText('All animals');
+  await expect(under.locator('.ss-best')).toHaveText(/^Best (day|night) \d+\.\d\/10$/);
+  await expect(card.locator('[aria-label="No frogs by day"]')).toBeVisible();
+  // Day snakes: only day snakes, each a real chance, and the weather beside the ideal.
+  await card.locator('[data-box="day-snakes"]').click();
+  await expect(under.locator('h3')).toHaveText('Snakes by day');
+  await expect(under.locator('.ss-best')).toHaveText(/^Best day \d+%$/);
+  await expect(under.locator('[data-notable="red-bellied-black-snake"]')).toBeVisible();
+  await expect(under.locator('[data-ideal="tempWindow"]')).toContainText('\u00b0C');
+  await card.locator('[data-box="night-frogs"]').click();
+  await expect(under.locator('h3')).toHaveText('Frogs after dark');
+  await expect(under.locator('.ss-best')).toHaveText(/^Best night \d+%$/);
+  await expect(under.locator('[data-notable="red-bellied-black-snake"]')).toHaveCount(0);
+  await expect(card.locator('.ss-box[aria-pressed="true"]')).toHaveCount(1);
+  // A redraw of the same spot keeps the box; closing and opening it again starts fresh.
+  await page.locator('#tab-spot .sd-save').click();
+  await expect(card.locator('[data-box="night-frogs"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(under.locator('h3')).toHaveText('Frogs after dark');
+  await page.waitForLoadState('networkidle');
+});
+
+test('spot scores: a night over the gust limit says so once and shows a safe night instead, and a species opens in Intel @site', async ({ page }) => {
+  await atHour(page, 9);
+  // Over the limit it shows chances for a good night instead (never empty, in any season).
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
     const body = JSON.parse(fakeForecastBody(route.request().url()));
     for (const om of [body].flat()) om.hourly.wind_gusts_10m = om.hourly.time.map(() => 60);
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
   });
-  await page.evaluate(async () => (await import('/src/forecast-store.js')).forecastStore.setItem('hf.forecast.v2', 'null'));
-  await page.reload();
-  await expect(why.locator('h3')).toContainText('Why not', { timeout: 15000 });
-  await expect(why.locator('[data-reason="veto"]')).toContainText('Gusts up to 60 km/h');
-  await expect(page.locator('#tab-spot [data-veto]')).toHaveCount(0);
-  const first = why.locator('[data-notable]').first();
+  await page.goto('/index.html#spot=darri-track');
+  const card = page.locator('#tab-spot [data-spot-scores]');
+  await expect(card).toBeVisible({ timeout: 15000 });
+  await card.locator('[data-box="night-snakes"]').click();
+  await expect(card.locator('[data-box="night-snakes"]')).toContainText('0%');
+  await expect(card.locator('[data-reason="veto"]')).toHaveCount(1);
+  await expect(card.locator('[data-reason="veto"]')).toContainText('Gusts up to 60 km/h');
+  await expect(card.locator('.ss-under')).toContainText('Most likely on a safe night');
+  const first = card.locator('[data-notable]').first();
   const id = await first.getAttribute('data-notable');
   await first.click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');

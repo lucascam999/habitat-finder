@@ -1,6 +1,7 @@
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
+import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
 import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
 import { kmBetween } from './data.js';
@@ -25,7 +26,7 @@ import { savedJson, spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
-import { FILTER_KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
+import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
@@ -91,8 +92,12 @@ function setSheet(state) {
 // Coming back to the map, Today or Plan on a new day loads that day. Never
 // from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
-function newDay(view) {
-  if (!scorer || scorer.date === localDate() || !['map', 'tonight', 'plan'].includes(view)) return false;
+// Coming back after 3 hours starts afresh too: newer forecast, sightings and closures.
+const OPENED = Date.now();
+const STALE_MS = 3 * 3600 * 1000;
+function newDay(view, back = false) {
+  const old = back && Date.now() - OPENED > STALE_MS && navigator.onLine && !walkMap?.isOpen() && !recce?.isOpen();
+  if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
   try { sessionStorage.setItem(REOPEN_KEY, view); } catch { /* private mode */ }
   location.reload();
   return true;
@@ -391,6 +396,9 @@ function gateLine(spot) {
   return el('span', { class: 'q-gate', 'data-inside-gate': '' }, `Parking is inside the gate. After it locks${out ? `, walk in ${out.walked ? '' : 'at least '}${out.km} km each way` : ', park outside and walk in'}.`);
 }
 
+/** "today", "yesterday" or "5 days ago". */
+const agoWords = (d) => (d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`);
+
 /** The full working behind a score: every part and why it has its colour. Folded away in an opened spot. */
 function siteWorking(site, km, species, view, night) {
   const pc = (x) => `${Math.round(x * 100)}%`;
@@ -406,6 +414,7 @@ function siteWorking(site, km, species, view, night) {
     `Colour: ${go.word.toLowerCase()}. ${go.why}. The lower of the two sets the colour, so the same score is always the same colour, and green needs a good day or night and a good spot.`,
     ...groupsShown(view).map((g) => { const x = goFor(g.chance, { group: g.group, table: g.table, spotBest: g.best }, night); return `${g.label} ${g.pct}%: ${x.word.toLowerCase()}. ${x.why}.`; }),
     `Chance of any ${view.part} find ${view.pct}%, best ${view.part} here ${view.bestPct}%.`,
+    ...(site.fresh?.length ? [['Seen beside this walk lately, so a little more likely: ', ...speciesLinks(site.fresh.slice(0, 4).map((x) => ({ id: x.speciesId, name: nameOf(x.speciesId), after: ` (${agoWords(x.recent.daysAgo)})` }))), '.']] : []),
     ...(view.holding.length ? [`Holding it back: ${view.holding.map((h) => h.text).join('; ')}.`] : [])
   ];
   return el('details', { class: 'q-site', 'data-working': '' }, el('summary', {}, 'How this score is worked out'), el('ul', {}, ...lines.map((x) => el('li', {}, ...[x].flat()))));
@@ -995,6 +1004,27 @@ function showSpotOnMap(spot, optionId, fit) {
   mapCtl?.showSite(spot, spotRoutes.get(spot.id) || null, optionId, ROUTE_COLOURS, (opt) => openSpot(spot.id, opt, false), fit, (n) => markStop(document.getElementById('tab-spot'), n, true));
 }
 
+// The box open on a spot page, kept while that spot stays open (a new score or route redraws it).
+let spotBox = null;
+/** What the score grid on a spot page reads (src/spot-scores.js): day and night apart, whatever the filter shows. */
+function scoresFor(spot, full, site, species) {
+  const score = scoreShown(spot, full);
+  const km = kmTo(spot);
+  const parts = spot.openHoursOnly ? ['day'] : ['day', 'night'];
+  // Coloured on the scale of the list it was opened from; an outing the list leaves out is on its own.
+  const outingsFor = (part) => (partsNow().includes(part) ? partsNow() : [part]);
+  const sites = Object.fromEntries(parts.map((part) => [part, site?.part === part ? site : { ...scorer.site(spot.id, km, part), outings: outingsFor(part) }]));
+  const target = currentFilter.speciesId ? speciesById.get(currentFilter.speciesId) : null;
+  const kindId = target ? KINDS.find((k) => k.taxon === target.taxon)?.id : currentFilter.group;
+  if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
+  return {
+    score, sites, taxonOf, start: spotBox,
+    onPick: (box) => { spotBox = { id: spot.id, ...box }; },
+    speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
+    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { group: kind, parts: [part] } })
+  };
+}
+
 function openSpot(id, optionId, fit = true) {
   const spot = appData?.spots.find((s) => s.id === id);
   if (!spot) return;
@@ -1006,7 +1036,6 @@ function openSpot(id, optionId, fit = true) {
   const species = new Map(appData.species.map((s) => [s.id, s]));
   const row = scorer?.rows.get(id);
   const site = row ? siteAt(id, kmTo(spot)) : null;
-  const view = row ? viewOf(spot, row.score, site, species) : null;
   openSpotId = id;
   const waiting = !routeLines.has(id);
   if (linesFailed !== id || !waiting) linesFailed = null;
@@ -1019,7 +1048,7 @@ function openSpot(id, optionId, fit = true) {
     onShowAfterGate: () => mapCtl?.showAfterGate(),
     alertsChecked,
     sightings: (appData.sightings || []).find((f) => f.id === id) || null,
-    sightingsChecked,
+    sightingsChecked: checkedWords(newSightings, sightingsChecked),
     today: localDate(),
     speciesById: species,
     rockTypes: appData['rock-types'] || [],
@@ -1028,11 +1057,8 @@ function openSpot(id, optionId, fit = true) {
     localRecord: (appData['local-records'] || []).find((r) => r.id === id) || null,
     parkSpecies: dataDir() === 'data' ? loadParkSpecies : null,
     suited: row ? Object.values(row.score.groups).flatMap((g) => g.species) : null,
-    scoreView: view,
     night: row?.score.night,
-    site,
-    // Worked out from the score on screen each time, for whatever the filter shows.
-    why: row ? whyFor(spot, row.score, site, kmTo(spot), species) : null,
+    scores: row ? scoresFor(spot, row.score, site, species) : null,
     photosOf: (sid) => (appData['species-photos'] || []).find((p) => p.id === sid)?.photos || [],
     onOpenSpecies: openSpecies,
     selected,
@@ -1106,6 +1132,7 @@ function showSharePreview({ text, blob }) {
 function leaveSpot() {
   openSpotId = null;
   linesFailed = null;
+  spotBox = null;
   document.getElementById('zone-toast')?.remove();
   recce?.clear();
   mapCtl?.clearSite();
@@ -1155,6 +1182,10 @@ let scorer = null;
 let closures = new Map();
 let alertsChecked = null;
 let sightingsChecked = null;
+// Posts newer than the daily file (null until read, or with no signal). They
+// join the daily feed before anything is scored, so a load has one answer.
+let newSightings = null;
+const askNew = () => (location.hostname.endsWith('github.io') && dataDir() === 'data' ? fetchJson(NEW_URL).then(readNew, () => null) : Promise.resolve(null));
 let offlineApi = null;
 // What offline mode saves: today's picks and the spots nearest the start
 // point, wherever that is, as many as fit. Worked out again only when either changes.
@@ -2050,15 +2081,19 @@ async function start() {
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view, true); });
 
   let routesSchema = null;
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
+    const asked = askNew(); // side by side with the data
     const result = await loadAll();
     data = result.data;
     alertsChecked = result.alertsChecked;
     sightingsChecked = result.sightingsChecked;
+    // Weak signal must not hold the app up: after 3 seconds it goes on with the daily file.
+    newSightings = await Promise.race([asked, new Promise((r) => setTimeout(r, 3000, null))]);
+    if (newSightings) data.sightings = (data.sightings || []).map((f) => withNew(f, newSightings, sightingsChecked, localDate()));
     const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
     closures = closuresFor(data.spots, data.access, data['park-alerts'] || [], routeNames);
     scorer?.recolour();
@@ -2147,8 +2182,9 @@ async function start() {
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
         drawTonight();
+        if (ranking === 'tonight') intelApi?.weatherIn();
         // A spot opened from a link before scoring finished gets its score now.
-        if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
+        if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
         if (ranking === 'tonight') { readyPlan(data); readyLines(); }

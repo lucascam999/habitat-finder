@@ -45,8 +45,8 @@ jobs:
           git config user.name "habitat-finder-sightings"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Sightings feed: daily iNaturalist refresh"
-          git pull --rebase
-          git push
+          # Others push while this runs: try a few times rather than lose an hour's reading.
+          for i in 1 2 3; do git pull --rebase && git push && break; if [ "$i" = 3 ]; then exit 1; fi; sleep 10; done
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Redeploy (pushes from this job do not trigger other workflows)
         if: steps.commit.outputs.changed == 'true'

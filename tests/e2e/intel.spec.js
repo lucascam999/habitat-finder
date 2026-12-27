@@ -113,20 +113,36 @@ test('species page: four tabs, tips first, and a new species starts on Find it',
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
   await expect(page.locator('.in-tabs button')).toHaveText(['Find it', 'Identify', 'About', 'Season']);
-  const how = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'How to find it' }) });
+  const how = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'Where to look tonight' }) });
   await expect(how).toBeVisible();
-  expect(await how.locator('.ft-tips li').count()).toBeGreaterThan(2);
+  expect(await how.locator('.ft-tips li').count()).toBeGreaterThan(1);
   await pane(page, 'About');
   await expect(how).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Good to know' })).toBeVisible();
   await pane(page, 'Season');
   await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
+  // Time of year lives here, not under where to look.
+  await expect(page.getByRole('heading', { name: 'Planning a trip' })).toBeVisible();
   // Making it a target redraws the page but keeps the tab.
   await page.getByRole('button', { name: /target/i }).first().click();
   await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
   await page.getByRole('button', { name: 'Back to all species' }).click();
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
   await expect(how).toBeVisible();
+});
+
+test('where to look follows the forecast, even when it lands after the page opens', async ({ page }) => {
+  // A made-up forecast after days of rain.
+  await page.route(/api\.open-meteo\.com\/v1\/forecast/, (r) => {
+    const body = JSON.parse(fakeForecastBody(r.request().url()));
+    for (const p of [body].flat()) p.hourly.precipitation = p.hourly.time.map(() => 1);
+    return r.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await openIntel(page, '#species=golden-crowned-snake');
+  const look = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'Where to look tonight' }) });
+  await expect(look).toContainText(/Near .+ tonight: about \d+ .C, \d+ mm of rain in the last 3 days/);
+  await expect(look.locator('.ft-if').first()).toHaveText('After rain or when it is warm');
+  await expect(look.locator('.ft-tips li').first()).toContainText('Look out in the open');
 });
 
 test('a species link opens straight to its overview', async ({ page }) => {
@@ -413,4 +429,32 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   await expect(page.locator('#tab-intel h2')).toHaveText('Golden-crowned Snake');
   await page.goBack();
   await expect(rows.first()).toBeVisible();
+});
+
+test('conservation status: solid tags, a filter by level, and which list says so', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  await page.locator('[data-filter="spots"]').click(); // everywhere, not only near the start point
+  const rows = page.locator('#tab-intel .in-list [data-species-id]');
+  const tags = () => rows.locator('.st-tag').allTextContents();
+  await page.locator('[data-filter="threatened"]').click();
+  const all = await tags();
+  expect(all.length).toBe(await rows.count());
+  expect([...new Set(all)].sort()).toEqual(['CE', 'E', 'V']);
+  // Picking one level narrows it, and a second level adds to it.
+  await page.locator('[data-filter="status-E"]').click();
+  await expect(page.locator('[data-filter="threatened"]')).toHaveAttribute('aria-pressed', 'false');
+  expect(new Set(await tags())).toEqual(new Set(['E']));
+  await page.locator('[data-filter="status-NT"]').click();
+  expect(new Set(await tags())).toEqual(new Set(['E', 'NT']));
+  const tag = page.locator('[data-species-id="broad-headed-snake"] .st-tag');
+  await expect(tag).toHaveText('E');
+  expect(await tag.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe('rgb(204, 42, 38)');
+  await page.locator('[data-species-id="green-and-golden-bell-frog"]').click();
+  await expect(page.locator('.in-name .st-tag')).toHaveText('E');
+  await pane(page, 'About');
+  const lists = page.locator('.st-lists');
+  await expect(lists).toContainText('NSWEndangered as Litoria aurea');
+  await expect(lists).toContainText('AustraliaVulnerable');
+  await expect(lists.locator('a').first()).toHaveAttribute('href', /threatenedspecies\.bionet/);
 });

@@ -1,6 +1,7 @@
 // Field tips in Intel (layout C, checklist and tabs, Lucas's pick). General tips
 // per kind of animal have their own checklist page; each species page gets its
-// own steps under Find it and a few good facts under About.
+// own under Find it (exactly where to look today or tonight, picked by the
+// forecast), its planning tips under Season and a few good facts under About.
 // Data: data/field-tips.json. Every tip links its source, and says whether it
 // comes from a study, an expert guide, a real find or is our estimate.
 
@@ -24,13 +25,66 @@ function sourceLine(first, sources) {
   return el('small', {}, ...sources.flatMap((s, i) => (i ? [' · ', link(s, ['2nd source', '3rd source'][i - 1] || `${i + 1}th source`)] : [link(s, first)])));
 }
 
-const tipList = (tips) => el('ol', { class: 'ft-tips' }, ...tips.map((t) => el('li', {},
-  el('div', {}, el('b', {}, t.title), el('p', {}, t.text), sourceLine(BASIS[t.basis], t.sources)))));
+const tipList = (tips) => (tips.length ? el('ol', { class: 'ft-tips' }, ...tips.map((t) => el('li', {},
+  el('div', {}, t.if ? el('span', { class: 'ft-if' }, ifText(t.if)) : null, el('b', {}, t.title), el('p', {}, t.text), sourceLine(BASIS[t.basis], t.sources))))) : null);
 
-/** The steps for one species, or null when none are written yet. Tips are null for species nobody should go looking for. */
-export function speciesTips(id, records = []) {
+/** What each condition on a tip is called on screen. */
+export const IF_TEXT = { wet: 'after rain', dry: 'when it is dry', warm: 'when it is warm', cool: 'when it is cool', hot: 'when it is hot', sunny: 'when it is sunny', cloudy: 'when it is cloudy' };
+const ifText = (list) => { const s = list.map((c, i) => (i && list[i - 1] !== 'wet' ? IF_TEXT[c].replace('when it is ', '') : IF_TEXT[c])).join(' or '); return s[0].toUpperCase() + s.slice(1); };
+
+/**
+ * Which conditions fit the forecast. `w` is the scorer's weather for the
+ * species' group; `day` for animals out by day. The limits are our own plain
+ * reading of wet, warm and so on, not from a study: they only pick which
+ * tips come first and never touch a score.
+ */
+export function conditionsNow(w, day = false) {
+  const on = new Set();
+  if (!w) return on;
+  const put = (name, value, test) => { if (Number.isFinite(value) && test(value)) on.add(name); };
+  put('wet', w.rain72, (mm) => mm >= 10);
+  put('dry', w.rain72, (mm) => mm < 2);
+  put('hot', w.dayMax, (c) => c >= 30);
+  put('warm', day ? w.dayMax : w.tempWindow, (c) => c >= (day ? 25 : 20));
+  put('cool', day ? w.dayMax : w.tempWindow, (c) => c < (day ? 22 : 15));
+  if (day) {
+    put('sunny', w.cloudDay, (pc) => pc < 40);
+    put('cloudy', w.cloudDay, (pc) => pc >= 70);
+  }
+  return on;
+}
+
+/** Split a species' tips: where to look now (tips for this weather first), how to spot it, and what to plan for. */
+export function sortTips(tips, on) {
+  const look = tips.filter((t) => t.about === 'look');
+  const fits = (t) => t.if.some((c) => on.has(c));
+  return {
+    look: [...look.filter((t) => t.if && fits(t)), ...look.filter((t) => !t.if)],
+    spot: tips.filter((t) => t.about === 'spot'),
+    plan: [...tips.filter((t) => t.about === 'plan'), ...look.filter((t) => t.if && !fits(t))]
+  };
+}
+
+/** "Near Hornsby tonight: 19 °C, 12 mm of rain in the last 3 days." Null without a forecast. */
+export function weatherLine(w, day, place) {
+  const temp = day ? w?.dayMax : w?.tempWindow;
+  if (!Number.isFinite(temp)) return null;
+  const sky = !day || !Number.isFinite(w.cloudDay) ? null : w.cloudDay < 40 ? 'mostly sunny' : w.cloudDay >= 70 ? 'cloudy' : 'some cloud';
+  const mm = Number.isFinite(w.rain72) ? Math.round(w.rain72) : null;
+  const rain = mm === null ? null : mm ? `${mm} mm of rain in the last 3 days` : 'no rain in the last 3 days';
+  return `${place ? `Near ${place} ` : ''}${day ? 'today' : 'tonight'}: ${[`${day ? 'up to' : 'about'} ${Math.round(temp)} °C`, sky, rain].filter(Boolean).join(', ')}.`.replace(/^t/, 'T');
+}
+
+/**
+ * The tips for one species, or null when none are written yet: where to look
+ * in this weather, how to spot it, what to plan for, and facts. Tips are null
+ * for species nobody should go looking for.
+ */
+export function speciesTips(id, records = [], { weather = null, day = false, place = '' } = {}) {
   const r = records.find((x) => x.kind === 'species' && x.id === id);
-  return r ? { tips: r.tips.length ? tipList(r.tips) : null, facts: r.facts?.length ? el('ul', { class: 'ft-facts' }, ...r.facts.map((f) => el('li', {}, `${f.text} `, sourceLine('Source', f.sources)))) : null } : null;
+  if (!r) return null;
+  const t = sortTips(r.tips, conditionsNow(weather, day));
+  return { look: tipList(t.look), spot: tipList(t.spot), plan: tipList(t.plan), weather: weatherLine(weather, day, place), facts: r.facts?.length ? el('ul', { class: 'ft-facts' }, ...r.facts.map((f) => el('li', {}, `${f.text} `, sourceLine('Source', f.sources)))) : null };
 }
 
 export const TICKS_KEY = 'hf.tipTicks.v1';

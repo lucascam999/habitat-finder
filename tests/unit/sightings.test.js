@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toRecord, feedFor, matchSpecies, daysBack } from '../../scripts/sightings-feed.mjs';
-import { feedBySpecies, speciesLine, ago, clock } from '../../src/sightings.js';
+import { toRecord, feedFor, matchSpecies, daysBack, besideWalk, forScores } from '../../scripts/sightings-feed.mjs';
+import { areaUrl, newBySpot } from '../../scripts/new-sightings.mjs';
+import { troubles } from '../../scripts/sightings-health.mjs';
+import { feedBySpecies, speciesLine, ago, clock, readNew, withNew, checkedWords } from '../../src/sightings.js';
 import { checkAll } from '../../src/data.js';
 import { loadSchemas, loadFiles, readJson } from './helpers.js';
 
@@ -54,4 +56,66 @@ test('sightings feed: the real file passes its schema and names real spots', () 
   assert.deepEqual(issues.filter((i) => i.dataset === 'sightings'), []);
   const ids = new Set(data.spots.map((s) => s.id));
   for (const f of data.sightings) assert.ok(ids.has(f.id), f.id);
+});
+
+// ---- New sightings between daily refreshes ---------------------------------
+const spotAt = (id, lat, lng, radiusKm = 2) => ({ id, location: { lat, lng }, sightings: { radiusKm } });
+const obs = (id, o = {}) => ({ ...OBS[0], id, created_at: '2026-12-21T21:00:00+11:00', location: '-33.7,151.1', positional_accuracy: 10, user: { id: 77, login: 'someone' }, ...o });
+const link = (id) => `https://www.inaturalist.org/observations/${id}`;
+
+test('new sightings: only what the daily file lacks, sorted to the spots in range', () => {
+  const listed = forScores(obs(1), toRecord(obs(1), byTaxon), spotAt('a', -33.7, 151.1));
+  const spots = [spotAt('a', -33.7, 151.1), spotAt('b', -33.71, 151.1), spotAt('far', -34.5, 150)];
+  const daily = { checked: '2026-12-21', spots: spots.map((s) => ({ id: s.id, records: s.id === 'a' ? [listed] : [] })) };
+  const out = newBySpot([
+    obs(1), // listed at a, unchanged
+    obs(2),
+    obs(3, { created_at: '2026-11-01T10:00:00+11:00' }), // old post, left out of the daily list on purpose
+    obs(4, { location: null }) // private position
+  ], spots, daily, byTaxon);
+  assert.deepEqual(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.map((r) => r.url)])), { a: [link(2)], b: [link(1), link(2)] });
+  assert.equal(out.a[0].nearWalk, true);
+  assert.match(out.a[0].observer, /^[0-9a-f]{10}$/);
+  assert.equal(out.b[1].observer, undefined);
+  assert.equal(out.b[1].nearWalk, undefined); // 1.1 km off
+  assert.doesNotMatch(JSON.stringify(out), /-33\.7|Example St|positional|someone/);
+  const upgraded = newBySpot([obs(1, { quality_grade: 'needs_id' })], spots, daily, byTaxon);
+  assert.equal(upgraded.a[0].grade, 'needs_id');
+});
+
+test('new sightings: obscured, threatened and vague records are never tied to a walk', () => {
+  const spot = spotAt('a', -33.7, 151.1);
+  const tied = (o, near) => besideWalk(o, toRecord(o, byTaxon), spot, near);
+  assert.equal(tied(obs(1)), true);
+  assert.equal(tied(obs(1, { obscured: true })), false);
+  assert.equal(tied(obs(1), { threatened: new Set(['test-night-frog']) }), false);
+  assert.equal(tied(obs(1, { positional_accuracy: 900 })), false);
+});
+
+test('new sightings: join the daily feed once each, and the newer file wins', () => {
+  const feed = feedFor(spotAt('a', -33.7, 151.1), { total_results: 1, results: [obs(1, { quality_grade: 'needs_id' })] }, byTaxon, '2026-12-21');
+  const file = { schemaVersion: 1, checkedAt: '2026-12-22T00:00:00Z', base: '2026-12-21', spots: { a: [toRecord(obs(1), byTaxon), toRecord(obs(2), byTaxon), { name: 'x', observed: '2026-12-22', url: 'javascript:alert(1)' }] } };
+  const fresh = readNew(file);
+  const joined = withNew(feed, fresh, '2026-12-21', '2026-12-22');
+  assert.equal(joined.records.length, 2);
+  assert.equal(joined.last90Days, 2);
+  assert.equal(joined.last7Days, 2);
+  assert.equal(joined.records[0].grade, 'research');
+  assert.equal(withNew(feed, fresh, '2026-12-22', '2026-12-22').records[0].grade, 'needs_id');
+  assert.equal(feed.records.length, 1);
+  assert.equal(withNew(null, fresh, '2026-12-21', '2026-12-22'), null);
+  assert.equal(readNew({ schemaVersion: 2 }), null);
+  assert.deepEqual(checkedWords(fresh, '2026-12-21', new Date('2026-12-22T02:00:00Z')).stale, false);
+  assert.deepEqual(checkedWords(fresh, '2026-12-21', new Date('2026-12-23T02:00:00Z')).stale, true);
+  assert.equal(checkedWords(null, '2026-12-20', new Date('2026-12-21T02:00:00Z')).text, 'Refreshed 2026-12-20.');
+});
+
+test('new sightings: one request covers every spot, and staleness is reported', () => {
+  const url = new URL(areaUrl(readJson('data/spots.json').spots, '2026-12-26', '2026-12-27'));
+  assert.equal(url.searchParams.get('updated_since'), '2026-12-26T00:00:00+11:00');
+  assert.equal(url.searchParams.get('captive'), 'false');
+  const now = Date.parse('2026-12-27T00:00:00Z');
+  assert.deepEqual(troubles({ checkedAt: '2026-12-26T20:00:00Z', daily: '2026-12-26', now }), []);
+  assert.equal(troubles({ checkedAt: '2026-12-26T10:00:00Z', daily: '2026-12-25', now }).length, 2);
+  assert.match(troubles({ checkedAt: null, daily: '2026-12-27', now })[0], /never worked/);
 });

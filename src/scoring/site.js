@@ -135,7 +135,7 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
       const w = worthOf(speciesById.get(s.speciesId), profiles.get(s.speciesId));
       tonightI += w * s.today;
       placeI += w * s.bestDay;
-      parts.push({ speciesId: s.speciesId, group: g.id, worth: w, today: s.today, adds: w * s.today });
+      parts.push({ speciesId: s.speciesId, group: g.id, worth: w, today: s.today, adds: w * s.today, ...(s.recent ? { recent: s.recent } : {}) });
     }
   }
   parts.sort((a, b) => b.adds - a.adds);
@@ -157,9 +157,14 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
     parts: { tonight, place, trip },
     interest: { tonight: tonightI, place: placeI },
     top: parts.slice(0, 3),
+    // Species someone found beside the walk lately, which lifts their chance a little (recent.js).
+    fresh: parts.filter((x) => x.recent).sort((a, b) => a.recent.daysAgo - b.recent.daysAgo),
     hours: Math.round(hours * 10) / 10,
     drive: Math.round(drive * 10) / 10,
     vetoed,
     gateWalk: gateWalk ? { km: gateWalk, hours: Math.round(walk * 10) / 10, level } : null
   };
 }
+
+/** The score out of 10 this same trip would get in perfect weather and season. */
+export const bestTen = (site) => Math.floor(site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip) * 100 + 1e-9) / 10;

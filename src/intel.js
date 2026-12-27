@@ -22,6 +22,7 @@ import {
 import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
 import { targetIcon, targetMark } from './marks.js';
+import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
 import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
@@ -64,8 +65,12 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // and "as many other relevant filters" (19 Dec 2026).
 const FILTERS = [
   ['active', 'Peaking now'], ['targets', 'My targets'], ['life', 'On my life list'],
-  ['notseen', 'Not seen'], ['spots', 'Near start point'], ['threatened', 'Threatened']
+  ['notseen', 'Not seen'], ['spots', 'Near start point']
 ];
+// Conservation status, on a row of its own that is also the key to the tags.
+// Any of the levels picked will do; "threatened" is the first three together.
+const THREATENED = ['V', 'E', 'CE'];
+const STATUS_FILTERS = [['threatened', 'All threatened'], ...[...THREATENED, ...LEVELS.filter((l) => !THREATENED.includes(l))].map((l) => [`status-${l}`, LEVEL_NAME[l], l])];
 
 /**
  * Life list from walk logs and iNaturalist: every species found (heard or
@@ -413,7 +418,8 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
     if (nearOnly() && !near.has(sp.id)) return false;
-    if (f.has('threatened') && !sp.threatened) return false;
+    const picked = STATUS_FILTERS.flatMap(([id, , level]) => (f.has(id) ? level ?? THREATENED : []));
+    if (picked.length && !picked.includes(levelOf(sp))) return false;
     if (!state.q) return true;
     const q = state.q.toLowerCase();
     return sp.commonName.toLowerCase().includes(q) || sp.scientificName.toLowerCase().includes(q);
@@ -451,14 +457,14 @@ export function renderIntel(root, data, ctx = {}) {
     const when = sp.group === 'dusk' ? 'dusk' : 'night';
     const notTarget = (p?.how?.methods || []).includes('not-a-field-target');
     if (notTarget) tags.push('not a target');
-    const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, sp.threatened ? 'threatened' : null].filter(Boolean);
+    const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, LEVEL_NAME[levelOf(sp)]?.toLowerCase()].filter(Boolean);
     const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${status.length ? `, ${status.join(', ')}` : ''}. Open overview.` },
       thumb(sp, photosFor.get(sp.id)?.[0]),
       el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' },
           el('span', { class: 'name' }, targetMark(sp.id, [...targets]), sp.commonName),
           life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
-          sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
+          statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp.scientificName),
         el('span', { class: 'in-row-tags' },
           el('span', { class: `in-when ${when}` }, when === 'dusk' ? (sp.activity === 'crepuscular' ? 'Dusk' : 'Day') : 'Night'),
@@ -489,7 +495,7 @@ export function renderIntel(root, data, ctx = {}) {
       const b = el('button', { type: 'button', class: 'in-row pk-row', 'data-peak-id': r.sp.id },
         thumb(r.sp, photosFor.get(r.sp.id)?.[0]),
         el('span', { class: 'in-row-body' },
-          el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName),
+          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName), statusTag(r.sp)),
           targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (by day)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
           monthStrip(r, nowMonth)));
       b.addEventListener('click', () => open(r.sp.id));
@@ -561,19 +567,22 @@ export function renderIntel(root, data, ctx = {}) {
     sortSel.addEventListener('change', () => { state.sort = sortSel.value; note(); sayFold(); fillList(); });
     const sort = el('label', { class: 'q-sortbar in-sortbar' }, el('span', {}, 'Sort by'), sortSel);
     const filters = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Filters' });
-    for (const [id, label] of FILTERS) {
-      const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, label);
+    const statuses = el('div', { class: 'in-groups in-filters in-status', role: 'group', 'aria-label': 'Conservation status' });
+    for (const [id, label, level] of [...FILTERS, ...STATUS_FILTERS]) {
+      const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, level ? levelTag(level, { silent: true }) : null, label);
       b.addEventListener('click', () => {
         if (state.filters.has(id)) state.filters.delete(id); else state.filters.add(id);
         if (id === 'life') state.filters.delete('notseen');
         if (id === 'notseen') state.filters.delete('life');
-        filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter))));
+        if (id === 'threatened') THREATENED.forEach((l) => state.filters.delete(`status-${l}`));
+        if (THREATENED.includes(level)) state.filters.delete('threatened');
+        for (const x of [...filters.children, ...statuses.children]) x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter)));
         sayFold();
         fillList();
       });
-      filters.append(b);
+      (id === 'threatened' || level ? statuses : filters).append(b);
     }
-    const fold = toolFold('intel', 'Filter and sort', 0, filters, sort, sortNote);
+    const fold = toolFold('intel', 'Filter and sort', 0, filters, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
     function sayFold() { fold.say([...state.filters].filter((k) => k !== 'spots').length + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
     const seenCount = [...life.values()].filter((l) => l.seen).length;
@@ -631,6 +640,13 @@ export function renderIntel(root, data, ctx = {}) {
     const content = body.filter(Boolean);
     if (!content.length) return null;
     return el('section', { class: 'card tile in-sec' }, el('h3', { class: 'label' }, title), ...content);
+  }
+  /** Which list says what, each with its own link and the day it was checked. */
+  function statusLines(sp) {
+    if (!sp.status) return null;
+    const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+    return el('dl', { class: 'rv-dl st-lists' }, ...listings(sp).flatMap((l) => [el('dt', {}, l.name), el('dd', {}, el('b', {}, l.level), l.listedAs ? ` as ${l.listedAs}` : '',
+      el('span', { class: 'meta' }, el('a', { href: l.source.url, target: '_blank', rel: 'noopener' }, l.source.title), `, checked ${day(l.source.checked)}`))]));
   }
   const para = (text) => (text ? el('p', {}, text) : null);
 
@@ -728,7 +744,12 @@ export function renderIntel(root, data, ctx = {}) {
     const look = (p.identification?.lookAlikes || []).length
       ? el('ul', { class: 'in-look' }, ...p.identification.lookAlikes.map((l) => el('li', {}, el('b', {}, l.name), ` ${l.howToTell}`)))
       : null;
-    const tips = speciesTips(id, data['field-tips']);
+    const byDay = sp.group === 'dusk';
+    const weather = ctx.getTonight?.(sp.group) ?? null;
+    state.sawWeather = Boolean(weather);
+    const tips = speciesTips(id, data['field-tips'], { weather, day: byDay, place: ctx.getStart?.()?.label });
+    // Some day-group lizards are also out around dark.
+    const whenNow = sp.activity === 'nocturnal' ? 'tonight' : sp.activity === 'diurnal' ? 'today' : 'today or tonight';
     const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
@@ -744,7 +765,10 @@ export function renderIntel(root, data, ctx = {}) {
     // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
     const panes = [
       ['find', 'Find it', [
-        section('How to find it', methods, tips?.tips || para(p.how?.text)),
+        ...(tips?.look ? [
+          section(`Where to look ${whenNow}`, tips.weather && el('p', { class: 'meta' }, tips.weather), tips.look),
+          section('How to find it', methods, tips.spot)
+        ] : [section('How to find it', methods, para(p.how?.text))]),
         section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
         section('Spots where it is a target', spotList),
         ...fromWalks(sp, p)]],
@@ -758,7 +782,7 @@ export function renderIntel(root, data, ctx = {}) {
         section('Diet', para(p.diet)),
         section('Life history', ...lifeHistory(p)),
         p.fire ? section('Fire', para(FIRE_TEXT[p.fire.prefers] + (p.fire.yearsBest ? ` Best about ${p.fire.yearsBest[0]} to ${p.fire.yearsBest[1]} years after a fire.` : '') + (p.fire.avoidsSevere ? ' Severe fire hits it harder.' : '')), el('p', { class: 'meta' }, p.fire.why), p.fire.basis === 'related-species' ? el('p', { class: 'meta' }, 'Based on a related species.') : null) : null,
-        section('Conservation', para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
+        section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
         section('Notes', para(p.notes || sp.notes)),
         section('Sources', sources),
         inat]],
@@ -766,6 +790,7 @@ export function renderIntel(root, data, ctx = {}) {
         months,
         section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
         modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
+        section('Planning a trip', tips?.plan),
         section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null)]]
     ].map(([key, label, body]) => [key, label, body.filter(Boolean)]).filter(([, , body]) => body.length);
     const bar = el('div', { class: 'seg in-tabs', role: 'group', 'aria-label': `About ${sp.commonName}` });
@@ -786,8 +811,8 @@ export function renderIntel(root, data, ctx = {}) {
       back,
       hero, noPhotos,
       el('div', { class: 'in-title' },
-        el('h2', { tabindex: '-1' }, sp.commonName),
-        el('div', { class: 'meta' }, el('i', {}, sp.scientificName), sp.threatened ? ' · Threatened' : '')),
+        el('div', { class: 'in-name' }, el('h2', { tabindex: '-1' }, sp.commonName), statusTag(sp)),
+        el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')),
       el('div', { class: 'in-actions' }, targetBtn),
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
@@ -839,7 +864,7 @@ export function renderIntel(root, data, ctx = {}) {
       const body = el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, [...targets]), name),
           el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard'),
-          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null),
+          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null, statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),
         el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),
         el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. Not in the local species list.' : '')));
@@ -917,6 +942,14 @@ export function renderIntel(root, data, ctx = {}) {
     isOpen: () => !!state.open,
     place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters] }),
     refresh: () => draw(),
+    // The forecast can land after a species page is open: redraw once, where they were reading.
+    weatherIn: () => {
+      if (document.body.dataset.view !== 'intel' || !state.open || state.sawWeather || !ctx.getTonight?.(byId.get(state.open)?.group)) return;
+      const sheet = root.closest('.sheet');
+      const at = sheet?.scrollTop || 0;
+      draw();
+      if (sheet) sheet.scrollTop = at;
+    },
     // A new username: fetch that person's iNat list now, then redraw.
     userChanged: () => { draw(); return syncInat(true); },
     getLife: () => life,
