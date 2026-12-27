@@ -42,7 +42,7 @@ function sections({ spotCount, speciesCount }) {
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
       ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved. Tap it while it spins to stop.'],
-      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed.']])]],
+      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then open the walk\u2019s Night review and tap Update from iNaturalist. Your frogs and reptiles from that walk go on it.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
       ['Scores on a spot page', 'Day beside night, for all animals and for frogs, lizards and snakes. Tap a box to see why, the most likely species, and the weather beside what those animals like best.'],

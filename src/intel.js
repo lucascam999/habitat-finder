@@ -392,6 +392,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillFinds();
   });
   syncInat();
+  globalThis.addEventListener?.('hf-inat-update', () => syncInat(true)); // the button on a walk's night review
   // The app is often left open for days: look for new sightings on coming back to it.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncInat(); });
   inatRows.last = inatRows();

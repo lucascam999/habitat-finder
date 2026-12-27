@@ -377,3 +377,44 @@ test('To assign: a sighting that fits two walks waits in one list until he picks
   await expect(page.locator('#tab-log h2').first()).toBeVisible();
   await expect(page.locator('[data-assign-card]')).toHaveCount(0);
 });
+
+test('Update from iNaturalist puts my new sightings on the walk, with undo, and leaves off what I take off', async ({ page }) => {
+  await seedOldLog(page);
+  const date = yesterday();
+  const list = (await (await page.request.get('/data/species.json')).json()).species;
+  const taxon = (id) => list.find((s) => s.id === id).inatTaxonId;
+  const obs = (id, sp, extra = {}) => ({ id, observed_on: date, time_observed_at: `${date}T21:${10 + id}:00+11:00`, location: '-33.7192,151.1502', positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'needs_id', taxon: { id: taxon(sp), rank: 'species', name: sp, preferred_common_name: sp, ancestor_ids: [26036, taxon(sp)] }, ...extra });
+  let results = [];
+  let down = false;
+  const urls = [];
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?.*d1=/, (r) => { urls.push(r.request().url()); return down ? r.fulfill({ contentType: 'text/html', body: 'busy' }) : r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results }) }); });
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'made-up-tester'));
+  await openLog(page);
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  const go = page.locator('[data-inat-update]');
+  const said = page.locator('.rv-inat [role="status"]');
+  await go.click();
+  await expect(said).toContainText('No new frogs or reptiles');
+  expect(urls.at(-1)).toContain('ttl=-1');
+  results = [obs(1, 'lesueurs-velvet-gecko'), obs(2, 'lesueurs-velvet-gecko'), obs(3, 'broad-tailed-gecko')];
+  await go.click();
+  await expect(said).toContainText(/Added .*Velvet Gecko x2\./);
+  const mine = async () => (await logs(page))[0].found.map((f) => [f.speciesId, f.count, f.inat]);
+  const before = [['broad-tailed-gecko', 1, undefined], ['red-crowned-toadlet', undefined, undefined]];
+  expect(await mine()).toEqual([...before, ['lesueurs-velvet-gecko', 2, [1, 2]]]);
+  await page.locator('[data-inat-undo]').click();
+  expect(await mine()).toEqual(before);
+  await go.click();
+  await expect(said).toContainText('Added');
+  // Taken off by hand in Edit: the next update leaves it off.
+  await page.getByRole('button', { name: /Edit walk|Edit$/ }).first().click();
+  await page.locator('[data-species="lesueurs-velvet-gecko"]').click();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  expect(await mine()).toEqual(before);
+  await go.click();
+  await expect(said).toContainText('No new frogs or reptiles');
+  expect(await mine()).toEqual(before);
+  down = true;
+  await go.click();
+  await expect(said).toContainText('Could not reach iNaturalist');
+});
