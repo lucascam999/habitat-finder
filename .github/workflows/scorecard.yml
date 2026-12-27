@@ -1,0 +1,71 @@
+name: Scorecard
+
+# Do the app's chances come true? Every afternoon this saves what the app says
+# for tonight and tomorrow, before anyone goes out. On Mondays it compares
+# saved days with the finds posted since (scripts/scorecard/). Everything goes
+# on the `scorecard` branch: no commit to main, no deploy, nothing shown in the
+# app, and no score changes by itself. No AI, no secrets and nobody's walks.
+#
+# Set for 3:07pm Sydney because GitHub starts this repo's scheduled jobs 30 to
+# 50 minutes late, and a save that starts after 7pm leaves tonight out.
+
+on:
+  schedule:
+    - cron: '7 15 * * *'
+      timezone: 'Australia/Sydney'
+  workflow_dispatch:
+    inputs:
+      judge:
+        description: 'Compare saved days with finds now'
+        type: boolean
+        default: false
+      look_back:
+        description: 'Score the last 80 days again with the app as it is now'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scorecard
+  cancel-in-progress: false
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PUB: ${{ github.workspace }}/../scorecard
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: What was saved before
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Only a branch that isn't there yet starts empty: a failed read must stop here.
+          if [ -n "$(git ls-remote --heads "$url" scorecard)" ]; then
+            git clone -q --depth 1 --branch scorecard "$url" "$PUB"
+          else
+            git init -q -b scorecard "$PUB" && git -C "$PUB" remote add origin "$url"
+          fi
+          git -C "$PUB" config user.name "habitat-finder-scorecard"
+          git -C "$PUB" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Save today's chances
+        run: |
+          node scripts/scorecard/save.mjs --dir "$PUB/predictions"
+          cd "$PUB" && git add -A
+          git diff --cached --quiet || { git commit -qm "Chances saved $(date -u +%Y-%m-%dT%H:%MZ)" && git push -q origin scorecard; }
+      - name: Compare with what was found
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ inputs.judge }}" = true ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Australia/Sydney date +%u)" = 1 ]; }; then
+            node scripts/scorecard/judge.mjs --dir "$PUB"
+          fi
+          if [ "${{ inputs.look_back }}" = true ]; then node scripts/scorecard/look-back.mjs --dir "$PUB"; fi
+          cd "$PUB" && git add -A
+          git diff --cached --quiet || { git commit -qm "Scorecard $(date -u +%Y-%m-%dT%H:%MZ)" && git push -q origin scorecard; }

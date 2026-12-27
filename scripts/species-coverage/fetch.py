@@ -40,6 +40,7 @@ BOXES = [
     (-360, -352, 1418, 1424),  # Victoria: Wyperfeld
     (-278, -262, 1524, 1536),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland
     (-366, -360, 1460, 1470),  # Victoria: Warby Range, Chiltern and Beechworth
+    (-372, -360, 1436, 1449),  # Victoria: the Goldfields, Terrick Terrick to Castlemaine
 ]
 MIN_RECORDS = 2
 
