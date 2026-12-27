@@ -1307,6 +1307,101 @@
               "affects": "activity"
             }
           ]
+        },
+        {
+          "id": "blind-snakes",
+          "label": "Blind snakes",
+          "species": [
+            "blackish-blind-snake",
+            "proximus-blind-snake",
+            "brown-snouted-blind-snake",
+            "prong-snouted-blind-snake"
+          ],
+          "why": "Blind snakes are usually seen after rain (SWIFFT and Cogger 2014 for related blind snakes, in the species profiles). Sydney evening records, Sep to Apr 2016 to 2026, agreed: the Blackish Blind Snake's share of night snake records was 0.73 after a dry 3 days and 1.1 to 1.6 after 1 to 15 mm. Other blind snakes have too few records and share it as close relatives (judgement call). No temperature or humidity difference showed, so those stay on the snake curves.",
+          "evidence": [
+            "inat-sydney-target-fit"
+          ],
+          "factors": [
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.73
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney records: share of night snake records 0.73 on dry nights against about 1.35 after 1 to 15 mm, shrunk halfway towards no effect (square root) and scaled so wet is 1. Fewer finds after more than 15 mm (few records, and fewer people out in heavy rain), so the curve stays at full, as for the Giant Burrowing Frog.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "marsh-snake",
+          "label": "Marsh Snake",
+          "species": [
+            "marsh-snake"
+          ],
+          "why": "Mostly a day snake that comes out on hot nights (species profile). In its relative the Ngabi, detection rose once the night minimum passed 20 C (Michael et al. 2023). Sydney evening records, Sep to Apr 2016 to 2026 (23 timed night records), agreed: its share of night snake records was 0.25 to 0.64 below 22 C and 1.5 to 1.7 from 22 C, so it needs warmer nights than snakes as a whole. 7-day rain did not matter in the Ngabi and showed no clear pattern here.",
+          "evidence": [
+            "inat-sydney-target-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Temperature 8 to 11pm",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  14,
+                  0.03
+                ],
+                [
+                  16,
+                  0.05
+                ],
+                [
+                  18,
+                  0.08
+                ],
+                [
+                  21,
+                  0.26
+                ],
+                [
+                  23,
+                  0.66
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  30,
+                  1
+                ],
+                [
+                  33,
+                  0.8
+                ]
+              ],
+              "judgementCall": true,
+              "why": "The snake group curve times the Marsh Snake's share of night snake records by evening temperature, shrunk halfway towards no effect (square root) because it has only 23 timed night records, and scaled so the best is 1. An estimate.",
+              "evidence": [
+                "inat-sydney-target-fit"
+              ]
+            }
+          ]
         }
       ],
       "cruise": {
