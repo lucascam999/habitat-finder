@@ -217,9 +217,10 @@ export const anyOf = (ps) => 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
  * @param {boolean} [args.runoff]       Every small creek nearby takes street runoff (spot-habitat.js runoffSpots()).
  * @param {(speciesId: string) => number} [args.searched] Share of the walk worth searching for a species (feasibility.js searchedShare()).
  * @param {Map<string, string>} [args.speciesGroup]  Species id to group, for species added from habitat.
+ * @param {(speciesId: string) => ({factor: number, daysAgo: number}|null)} [args.recent] Fresh finds beside the walk (recent.js recentAt()).
  * @param {object[]} [args.listed]       spotSpecies() for this spot, when it is already worked out.
  */
-export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null, lift = null, listed = spotSpecies({ spot, profiles, local, herpTotal, threatened, habitat, speciesGroup, runoff, lift }) }) {
+export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {}, herpTotal = 0, hours = DEFAULT_HOURS, calibration = null, threatened = new Set(), habitat = null, speciesGroup = null, mix = null, runoff = false, searched = null, recent = null, lift = null, listed = spotSpecies({ spot, profiles, local, herpTotal, threatened, habitat, speciesGroup, runoff, lift }) }) {
   const groups = {};
   for (const { t, pres } of listed) {
     const gm = groupModels.get(t.group);
@@ -244,7 +245,9 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     const drive = cruiseRate(gm, t.speciesId, spot);
     // Time spent beside houses finds bush animals no faster than not searching.
     const share = searched ? searched(t.speciesId) : 1;
-    const base = 1 - Math.pow(1 - prof.p2, drive * share);
+    // Someone found it beside this walk lately: searching finds it a little faster.
+    const fresh = recent ? recent(t.speciesId) : null;
+    const base = 1 - Math.pow(1 - prof.p2, drive * share * (fresh?.factor ?? 1));
     const p2 = 1 - Math.pow(1 - base, k);
     const vetoed = cond?.vetoes.length > 0;
     const weather = cond ? cond.activity * cond.detection : 1;
@@ -263,6 +266,7 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
       // Shown as "from your walks": the find rate they set, and the chance without them.
       walkRate: round2(k),
       walkEvidence: calibration?.evidence?.[t.speciesId] ?? null,
+      ...(fresh ? { recent: { daysAgo: fresh.daysAgo, factor: round2(fresh.factor) } } : {}),
       without: findChance(pres.psi, base, exposure, hours),
       season: round2(season),
       weather: round2(weather),
