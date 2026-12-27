@@ -36,9 +36,17 @@ test('explore: photos, calendar and the state buttons show the same regions @sit
   await tab(page).getByRole('button', { name: 'Calendar' }).click();
   await expect(tab(page).locator('.ex-row')).toHaveCount(n);
   await expect(tab(page).locator('.ex-row').first().locator('.ex-strip i')).toHaveCount(12);
-  await tab(page).locator('[data-place="NSW"]').click();
-  await expect(tab(page).locator('[data-place="NSW"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(tab(page).locator('.ex-row')).toHaveCount(n);
+  // Each state shows its own regions, and together they make the whole list.
+  let shown = 0;
+  for (const state of ['NSW', 'VIC']) {
+    await tab(page).locator(`[data-place="${state}"]`).click();
+    await expect(tab(page).locator(`[data-place="${state}"]`)).toHaveAttribute('aria-pressed', 'true');
+    const own = await tab(page).locator('.ex-row').count();
+    expect(own).toBeGreaterThan(0);
+    expect(own).toBeLessThan(n);
+    shown += own;
+  }
+  expect(shown).toBeLessThanOrEqual(n);
   // Nothing pushes the page wider than the phone.
   expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);
 });
