@@ -497,7 +497,7 @@ export function renderSpotDetail(root, ctx) {
   if (road) parts.push(el('div', { class: `gate-warn note${road.strong ? '' : ' plain'}`, role: 'note', 'data-road-in': spot.parking.roadIn.level },
     el('div', { class: 'gate-title' }, road.title),
     el('div', {}, `${road.text} `, el('a', { href: road.source.url, target: '_blank', rel: 'noopener' }, 'Source'))));
-  const clock = ctx.night ? clockNote(spot, ctx.night) : null;
+  const clock = ctx.today ? clockNote(spot, ctx.today) : null;
   if (clock) parts.push(el('div', { class: 'gate-warn note plain', role: 'note', 'data-clock': '' }, el('div', {}, clock)));
   const habitatCheck = (ctx.habitatChecks || []).find((c) => c.id === spot.id);
   const pollution = pollutionView(habitatCheck, o?.id, ctx.waterTests, stateOf(spot));
