@@ -127,7 +127,7 @@ async function main() {
       taxon_id: HERPS, quality_grade: 'research,needs_id', captive: 'false', verifiable: 'true',
       d1: since, order_by: 'observed_on', order: 'desc', per_page: String(KEEP)
     });
-    const feed = feedFor(spot, await get(`${API}?${params}`), taxonMap(species, spot.location.lat), today, { route: routes.get(spot.id), threatened });
+    const feed = feedFor(spot, await get(`${API}?${params}`), taxonMap(species, spot.location.lat, spot.location.lng), today, { route: routes.get(spot.id), threatened });
     out.push(feed);
     console.log(`${spot.id}: ${feed.last90Days} in 90 days, ${feed.last7Days} this week`);
     await new Promise((r) => setTimeout(r, 1100)); // stay well under iNaturalist's rate limit

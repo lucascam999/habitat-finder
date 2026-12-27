@@ -30,16 +30,19 @@ export function since90(date) {
  * the Diamond Python subspecies and the rest only to species (24 Dec 2026).
  * Two of ours can share a parent (Diamond and Coastal Carpet Python), so the
  * parent goes to the one whose `inatRollupLat` covers the place. Without a
- * `lat` it reads as Sydney.
+ * place it reads as Sydney.
+ * West of the ranges the parent means the Inland Carpet Python (`inland`). The
+ * line is a judgement call from where iNaturalist has each subspecies (27 Dec 2026).
  */
-export const taxonMap = (species, lat = -33.7) => {
-  const here = ({ above = -90, below = 90 } = {}) => lat > above && lat <= below;
+export const isInland = (lat, lng) => lng < (lat < -32 ? 149.5 : 151.6);
+export const taxonMap = (species, lat = -33.7, lng = 153.5) => {
+  const here = ({ above = -90, below = 90, inland = false } = {}) => lat > above && lat <= below && inland === isInland(lat, lng);
   return new Map(species.filter((s) => s.inatTaxonId).flatMap((s) => [[s.inatTaxonId, s.id], ...(s.inatRollupId && here(s.inatRollupLat) ? [[s.inatRollupId, s.id]] : [])]));
 };
 
-function countsBySpecies(resp, species, lat) {
+function countsBySpecies(resp, species, lat, lng) {
   const out = {};
-  const byTaxon = taxonMap(species, lat);
+  const byTaxon = taxonMap(species, lat, lng);
   for (const r of resp?.results ?? []) {
     const ours = new Set([r.taxon.id, ...(r.taxon.ancestor_ids ?? [])].map((id) => byTaxon.get(id)).filter(Boolean));
     for (const id of ours) out[id] = (out[id] ?? 0) + r.count;
@@ -49,11 +52,11 @@ function countsBySpecies(resp, species, lat) {
 
 /**
  * Parse the three responses into { local, herpTotal } for scoreSpot().
- * `lat` is the spot's latitude (see taxonMap). A missing response (fetch failed) gives empty evidence, never an error.
+ * `lat` and `lng` are the spot's (see taxonMap). A missing response (fetch failed) gives empty evidence, never an error.
  */
-export function parseLocal({ allTime, recent, total }, species, lat) {
-  const a = countsBySpecies(allTime, species, lat);
-  const r = countsBySpecies(recent, species, lat);
+export function parseLocal({ allTime, recent, total }, species, lat, lng) {
+  const a = countsBySpecies(allTime, species, lat, lng);
+  const r = countsBySpecies(recent, species, lat, lng);
   const local = {};
   for (const id of new Set([...Object.keys(a), ...Object.keys(r)])) {
     local[id] = { allTime: a[id] ?? 0, last90: r[id] ?? 0 };

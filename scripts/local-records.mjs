@@ -65,7 +65,7 @@ for (const spot of spots) {
     if (prev) out.push(prev);
     continue;
   }
-  const { local, herpTotal } = parseLocal({ allTime, recent, total }, species, spot.location.lat);
+  const { local, herpTotal } = parseLocal({ allTime, recent, total }, species, spot.location.lat, spot.location.lng);
   const visits = countVisits(rows, species, spot, routes.get(spot.id));
   out.push({
     id: spot.id,

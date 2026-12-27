@@ -21,11 +21,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'species-ranges.json'
 # South, north, west, east. A box for each part of the country the app has walks in.
 BOXES = [
-    (-35.8, -32.0001, 147.8, 152.9999),  # 200 km of Sydney and Mount Wilson (26 Dec)
+    (-35.8, -32.0001, 149.5, 152.9999),  # 200 km of Sydney and Mount Wilson (26 Dec)
+    (-35.8, -32.0001, 147.8, 149.4999),  # its inland side
     (-32.0, -31.2001, 147.8, 151.5999),  # the same circle, inland
     (-32.0, -30.0001, 151.6, 153.5999),  # North coast, Crowdy Bay to Dorrigo (27 Dec)
     (-30.0, -29.0001, 151.6, 153.5999),  # North coast, Gibraltar Range and the Clarence (27 Dec)
     (-29.0, -27.8001, 152.2, 153.5999),  # Border Ranges, for Explore (27 Dec)
+    (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
 ]
 CELL = 0.2
@@ -41,7 +43,11 @@ ALSO = {
     'scarlet-sided-banjo-frog': ['Limnodynastes terraereginae'],
     'sphagnum-frog': ['Philoria sphagnicolus'],
     'glandular-frog': ['Litoria subglandulosa'],
+    'eastern-tree-dtella': ['Gehyra variegata'],
+    'water-holding-frog': ['Cyclorana platycephalus'],
 }
+# West of the ranges a plain carpet python is the inland one (isInland in src/scoring/local.js).
+INLAND = {'Morelia spilota': 'inland-carpet-python'}
 # Names that mean another animal in the north: up there these belong to the species in ONLY_NORTH.
 SOUTH_NAMES = {'Morelia spilota', 'Litoria dentata', 'Mixophyes balbus', 'Philoria sphagnicolus'}
 # Northern species: the few names filed near Sydney are strays, pets or mix-ups (scripts/species-coverage/names.json).
@@ -57,14 +63,18 @@ def where(sp, boxes):
     names = [sp['scientificName']] + ALSO.get(sp['id'], [])
     if sp.get('family') == 'Pelodryadidae':  # split from Litoria in 2025; the Atlas has not moved
         names.append('Litoria ' + sp['scientificName'].split()[1])
-    if sp['id'] == 'coastal-carpet-python':
+    if sp['id'] in ('coastal-carpet-python', 'inland-carpet-python'):
         names.append('Morelia spilota')
     parts = []
     for south, north, west, east in boxes:
         in_north = south >= -30
         in_middle = not in_north and south >= -32 and west >= 151.6
         other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
-        use = [n for n in names if sp['id'] in ONLY_NORTH or n not in other]
+        inland = east < (149.5 if south < -32 else 151.6)
+        if inland:
+            use = [n for n in names if INLAND.get(n, sp['id']) == sp['id']]
+        else:
+            use = [n for n in names if (sp['id'] in ONLY_NORTH or n not in other) and INLAND.get(n) != sp['id']]
         if sp['id'] in ONLY_NORTH and not (in_north or (in_middle and sp['id'] in MIDDLE)):
             continue
         listed = ' OR '.join(f'"{n}"' for n in use)
