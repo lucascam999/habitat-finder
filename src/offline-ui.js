@@ -6,7 +6,7 @@
 // something is saved, spins while downloading and has a tick once saved.
 // Tapping it while the topo map saves stops that (Lucas, 26 Dec 2026).
 import { forgetSave, keepStored, needsSave, netOk, readMeta, readMode, register, removeOffline, saveMode, saveOffline, serviceWorkerOk } from './offline.js';
-import { NET_KEY, SMALL_UPDATE, download, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
+import { NET_KEY, SMALL_UPDATE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
 import { OUTLINES, OUTLINE_BOX } from './state-outlines.js';
 import { STATES } from './states.js';
 
@@ -221,7 +221,7 @@ export function mountOffline(o) {
       const { bytes } = plan(list, { packs, photos }, held);
       const { quota, usage } = await navigator.storage?.estimate?.() ?? {};
       if (quota && quota - usage < bytes * 1.1) throw new Error(`your phone needs ${mb(bytes)} free`);
-      await download(list, { packs, photos }, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
+      list = await downloadLatest(list, { packs, photos }, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
       // The background map is what a downloaded state lacks, so it comes on with the first one.
       if (first && readMode() === 'off') saveMode(readNet());
     } catch (err) {
