@@ -26,7 +26,6 @@ import { daysBetween, get, plain, robotsAllow, sleep, slug } from './park-alerts
 import { norm } from '../src/closures.js';
 
 export const VIC_LIST = 'https://www.parks.vic.gov.au/coc-listing';
-const VIC_SITEMAP = 'https://www.parks.vic.gov.au/sitemap.xml';
 export const QLD_LIST = 'https://parks.qld.gov.au/park-alerts';
 const QLD_ROADS = 'https://data.qldtraffic.qld.gov.au/htmlreports/district-';
 const QLD_DISTRICTS = ['South_Coast', 'Metropolitan', 'North_Coast', 'Darling_Downs', 'Wide_Bay-Burnett', 'Fitzroy', 'Mackay-Whitsunday', 'Northern', 'Far_North', 'Central_West', 'North_West', 'South_West'];
@@ -102,19 +101,25 @@ export function vicAlerts(html, names, checked) {
   });
 }
 
-/** The names among ours that Parks Victoria has a page for, so a misspelt one is never taken as "no alerts". */
-export function vicParks(sitemap, names) {
+/**
+ * Our Victorian parks the notices can reach: the name matches the park page the
+ * access record cites, or a park on the notices page. A misspelt name matches
+ * neither, so it shows as not tracked, never as "no alerts".
+ */
+export function vicParks(access, noticed = []) {
   const flat = (s) => parkKey(s).replace(/ /g, '');
-  const pages = new Set([...sitemap.matchAll(/\/places-to-see\/parks\/([a-z0-9-]+)<\/loc>/g)].map((m) => flat(m[1])));
-  return names.filter((n) => pages.has(flat(n)));
+  const known = new Set(noticed.map(flat));
+  const page = (a) => a.sources.some((s) => flat(s.url.match(/^https:\/\/www\.parks\.vic\.gov\.au\/places-to-see\/parks\/([a-z0-9-]+)/)?.[1] ?? '-') === flat(a.name));
+  return [...new Set(access.filter((a) => /Parks Victoria/i.test(a.landManager) && (known.has(flat(a.name)) || page(a))).map((a) => a.name))];
 }
 
 async function readVic({ access, checked }) {
-  await obeyRobots('https://www.parks.vic.gov.au', ['/coc-listing', '/sitemap.xml']);
-  const names = [...new Set(access.filter((a) => /Parks Victoria/i.test(a.landManager)).map((a) => a.name))];
+  await obeyRobots('https://www.parks.vic.gov.au', ['/coc-listing']);
   const html = await get(VIC_LIST);
-  if (new Set(parseVic(html).map((n) => n.park)).size < 10) throw new Error('the changed conditions page lists fewer than 10 parks: its layout may have changed');
-  return { parks: vicParks(await get(VIC_SITEMAP), names), alerts: vicAlerts(html, names, checked) };
+  const noticed = [...new Set(parseVic(html).map((n) => n.park))];
+  if (noticed.length < 10) throw new Error('the changed conditions page lists fewer than 10 parks: its layout may have changed');
+  const parks = vicParks(access, noticed);
+  return { parks, alerts: vicAlerts(html, parks, checked) };
 }
 
 // ---- Queensland ----

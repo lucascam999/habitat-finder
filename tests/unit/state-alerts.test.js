@@ -35,9 +35,11 @@ test('Victoria: only a title that shuts the whole park closes it', () => {
   assert.equal(kind('Lookout Walk Reopening'), 'other');
 });
 
-test('Victoria: a park without a page of its own is not counted as covered', () => {
-  const map = '<loc>http://www.parks.vic.gov.au/places-to-see/parks/example---gully-national-park</loc>';
-  assert.deepEqual(vicParks(map, ['Example-Gully (Test) National Park', 'Exmaple Gully National Park']), ['Example-Gully (Test) National Park']);
+test('Victoria: a name that matches no park page or notice is not counted as covered', () => {
+  const park = (name, slug, landManager = 'Parks Victoria') => ({ name, landManager, sources: [{ url: `https://www.parks.vic.gov.au/places-to-see/parks/${slug}` }] });
+  const page = 'example---gully-national-park';
+  assert.deepEqual(vicParks([park('Example-Gully (Test) National Park', page), park('Exmaple Gully National Park', page), park('Noticed Park', 'x'), park('Example Gully National Park', page, 'Test Council')], ['Noticed Park']),
+    ['Example-Gully (Test) National Park', 'Noticed Park']);
 });
 
 test('Queensland: the dates an alert applies', () => {
