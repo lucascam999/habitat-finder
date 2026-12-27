@@ -32,6 +32,7 @@ BOXES = [
     (-27.8, -26.0001, 152.2, 153.5999),  # South-east Queensland: Tamborine, D'Aguilar and the Sunshine Coast hinterland (28 Dec)
     (-18.0, -16.0001, 145.0, 146.1999),  # Wet Tropics: Atherton Tablelands, Cairns and the Daintree (28 Dec)
     (-19.6, -18.0001, 145.8, 147.1999),  # Townsville, Paluma and Magnetic Island (28 Dec)
+    (-21.6, -20.0001, 148.0, 149.3999),  # Eungella, Mackay and the Whitsundays (28 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
