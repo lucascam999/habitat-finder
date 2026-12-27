@@ -129,9 +129,18 @@ export function learnFromWalks(logs, { baseP2, skip = null } = {}) {
   return { ...cal, habitat, evidence, walks: byWalk.filter((w) => w.trials.length).length };
 }
 
-/** Find rate multiplier for a species over a spot's habitat mix ({zone: percent}). */
+/**
+ * Whether walk logs move any score (Lucas, 27 Dec 2026): not for now. One
+ * person's walks are far too few to score on what was not found, and a find
+ * counts as one ordinary record once it is on iNaturalist, like anyone's.
+ * learnFromWalks() still runs for the "From your walks" summary and the
+ * internal check of chances against finds.
+ */
+export const WALKS_MOVE_SCORES = false;
+
+/** Find rate multiplier for a species over a spot's habitat mix ({zone: percent}). Always 1 while WALKS_MOVE_SCORES is off. */
 export function walkRate(learnt, group, speciesId, mix = null) {
-  if (!learnt) return 1;
+  if (!learnt || !WALKS_MOVE_SCORES) return 1;
   const k = (learnt.groups?.[group] ?? 1) * (learnt.species?.[speciesId] ?? 1);
   const w = learnt.habitat?.species?.[speciesId] ?? learnt.habitat?.groups?.[group];
   const all = Object.entries(mix || {});
