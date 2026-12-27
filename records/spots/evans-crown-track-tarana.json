@@ -1,0 +1,187 @@
+{
+  "id": "evans-crown-track-tarana",
+  "name": "Evans Crown Track, Tarana",
+  "subareaId": "evans-crown",
+  "location": {
+    "lat": -33.539,
+    "lng": 149.929,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Evans Crown car park, Honeysuckle Falls Rd",
+    "lat": -33.53763,
+    "lng": 149.93248,
+    "note": "Car park with an information board at the start of the track.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 2,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-27"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "rock-wall"
+  ],
+  "accessId": "evans-crown-nr",
+  "route": {
+    "kind": "walking-track",
+    "name": "Evans Crown walking track",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/evans-crown-nature-reserve-plan-of-management-090140.pdf",
+      "title": "NPWS: Evans Crown Nature Reserve plan of management (a formed walking track runs from the car park to the top of the ridge)",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: Evans Crown Nature Reserve",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.539&lng=149.929&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 15,
+    "last90Days": 3,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Grassy forest on the slope",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Granite tors and dry forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.6,
+    "ascentM": 97,
+    "surface": "Steep bush track up to the tors"
+  },
+  "howTo": [
+    "Start at the information board and follow the walking track uphill through the forest.",
+    "Check granite cracks, boulder edges and loose bark from the track as you go.",
+    "Turn back at the top of the ridge, where the formed track ends. Past it are only unmarked footpads.",
+    "Look only: no rock or log flipping, no handling.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep track and big granite boulders with drops around the tors",
+    "Cold nights, even in summer",
+    "Little phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/evans-crown-nature-reserve-plan-of-management-090140.pdf",
+        "title": "NPWS: Evans Crown Nature Reserve plan of management (a formed walking track runs from the car park to the top of the ridge)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/evans-crown-nature-reserve",
+        "title": "NSW Government: Evans Crown Nature Reserve (Honeysuckle Falls Rd, information board at the start of the walking track)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: Evans Crown Nature Reserve",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.539&lng=149.929&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Tarana"
+}

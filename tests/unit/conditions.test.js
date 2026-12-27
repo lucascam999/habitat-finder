@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './helpers.js';
-import { speciesConditions, matrix, strip, shade, rainAxis, WIND, TEMP } from '../../src/scoring/conditions.js';
+import { speciesConditions, matrix, strip, shade, rainAxis, stripAxes, WIND, TEMP } from '../../src/scoring/conditions.js';
 import { curve } from '../../src/scoring/model.js';
 
 const model = JSON.parse(readFileSync(join(ROOT, 'data/scoring-model.json'), 'utf8'));
@@ -50,4 +50,11 @@ test('the value at any point matches the squares, and holds at the edges', () =>
   const m = matrix(speciesConditions(G.frogs, 'red-crowned-toadlet'));
   assert.ok(Math.abs(m.at(m.temps[5], m.rains[3]) - m.cells[3][5]) < 1e-9);
   assert.equal(m.at(TEMP.min - 10, 0), m.at(TEMP.min, 0));
+});
+
+test('a species whose own curve is off the matrix still gets a strip for it (Diamond Python day heat, 27 Dec)', async () => {
+  const snakes = G.snakes;
+  const inputs = (id) => stripAxes(speciesConditions(snakes, id)).map((a) => a.input);
+  assert.ok(inputs('diamond-python').includes('dayMax'));
+  assert.ok(!inputs('eastern-small-eyed-snake').includes('dayMax'), 'group curve only');
 });

@@ -474,3 +474,15 @@ The day-heat finding (night snake records rise after a hot day, on equally warm 
 - **The other night snakes together:** 1.7 times (0.92 to 3.1, 449 records) with no gain on left-out years, and no single species clear. Their curves are unchanged. The ideal weather chart no longer uses the pooled curve either.
 - **Rain while out:** Diamond Python records did not drop while rain fell (1.08 times, 0.66 to 1.78), so its guild sets rain while out flat. The other night snakes keep the group curve (0.57 times without the python).
 - **Night bands refitted** (`scripts/fit-night-bands.mjs`). Diamond Python's colours now include the day's heat. The small skinks' colours include their new 3-day rain curve, and bands were added for species profiled since the last fit.
+
+## Rain over the last 10 days (27 Dec 2026)
+
+Lucas asked whether the 3-day rain window suits every frog, starting with the Giant Burrowing Frog, whose sources speak of a longer one (moves within 10 days of more than 20 mm, Penman et al. 2008; survey within a week of heavy rain, NSW survey guide). Tested on Sydney iNaturalist evening records, Oct to Mar 2016 to 2026, per all-taxa evening effort, with rain in the last day and 3 days, temperature and month already counted (Poisson regression), and held out (fit 2016 to 2021, scored 2022 to 2026):
+
+- Frogs as a group, night snakes, geckos: rain 3 to 10 days before adds nothing (coefficients 0.01, -0.01, -0.01).
+- Giant Burrowing Frog (150 finds): found as often after a dry 10 days as after a wet one (rate 1.0 under 5 mm, 1.2 after 20 to 50 mm, not significant; a 10-day term made the held-out fit worse). Its curve stays on rain in the last 24 hours (Penman et al. 2006) and warm nights. The 10-day finding in Penman et al. 2008 is about movement in tracked frogs, which the records here do not show as more finds.
+- Red-crowned Toadlet (89 finds): none at all on nights with under 5 mm in the 10 days before, 0.4 of its usual rate after 5 to 20 mm, 1.4 after 20 to 50 mm, 1.7 after more. New `rain240` curve on the toadlets guild (shared with other toadlets as a judgement call).
+- Common Eastern Froglet (396 finds): rain 3 to 10 days before still raised finds (log term +0.30 ± 0.08), most after 50 mm in 10 days; held out better. New `rain240` curve on its guild.
+- Striped Marsh Frog, Eastern Dwarf Tree Frog, Peron's and Green Tree Frog: nothing.
+
+`rain240` is the 9 days before from the forecast's daily totals plus the day's own hours up to the window, so the shared forecast feed can keep leaving out older hours.

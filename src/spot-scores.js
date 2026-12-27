@@ -13,7 +13,7 @@ import { whyList, speciesPics } from './why-card.js';
 
 const PARTS = ['day', 'night'];
 const WORD = { day: 'by day', night: 'after dark' };
-const WEATHER = new Set(['tempWindow', 'dayMax', 'rain72', 'rain24', 'rainDuring', 'rhWindow', 'windMax', 'cloudWindow', 'cloudDay', 'meanMin10', 'moonlight']);
+const WEATHER = new Set(['tempWindow', 'dayMax', 'rain72', 'rain24', 'rain240', 'rainDuring', 'rhWindow', 'windMax', 'cloudWindow', 'cloudDay', 'meanMin10', 'moonlight']);
 const FIRST = 3;
 
 /**

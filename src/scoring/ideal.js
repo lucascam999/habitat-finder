@@ -5,7 +5,7 @@ import { PART_GROUPS } from './day.js';
 
 const GOOD = 0.9; // within a tenth of the best counts as ideal, as in the night review (walk-fit.js)
 const SKIP = new Set(['dayPart']); // the best hours are already the ones scored
-const ORDER = ['tempWindow', 'dayMax', 'rain72', 'rain24', 'rainDuring', 'rhWindow', 'windMax', 'cloudWindow', 'cloudDay', 'meanMin10', 'moonlight'];
+const ORDER = ['tempWindow', 'dayMax', 'rain72', 'rain24', 'rain240', 'rainDuring', 'rhWindow', 'windMax', 'cloudWindow', 'cloudDay', 'meanMin10', 'moonlight'];
 /** Only worth a line when it is holding the animal back. */
 const QUIET = new Set(['meanMin10', 'moonlight']);
 
@@ -18,8 +18,8 @@ export function idealRange(points) {
   return [first === 0 ? null : cross(points[first - 1], points[first]), last === points.length - 1 ? null : cross(points[last], points[last + 1])];
 }
 
-const LABEL = { tempWindow: 'Temperature', dayMax: 'Hottest today', rain72: 'Rain, last 3 days', rain24: 'Rain, last day', rainDuring: 'Rain while out', rhWindow: 'Humidity', windMax: 'Wind', cloudWindow: 'Cloud', cloudDay: 'Cloud today', meanMin10: 'Nights lately', moonlight: 'Moonlight' };
-const unitOf = (input) => ({ tempWindow: '\u00b0C', dayMax: '\u00b0C', meanMin10: '\u00b0C', rain72: ' mm', rain24: ' mm', windMax: ' km/h' }[input] ?? '%');
+const LABEL = { tempWindow: 'Temperature', dayMax: 'Hottest today', rain72: 'Rain, last 3 days', rain24: 'Rain, last day', rain240: 'Rain, last 10 days', rainDuring: 'Rain while out', rhWindow: 'Humidity', windMax: 'Wind', cloudWindow: 'Cloud', cloudDay: 'Cloud today', meanMin10: 'Nights lately', moonlight: 'Moonlight' };
+const unitOf = (input) => ({ tempWindow: '\u00b0C', dayMax: '\u00b0C', meanMin10: '\u00b0C', rain72: ' mm', rain24: ' mm', rain240: ' mm', windMax: ' km/h' }[input] ?? '%');
 const shownOf = (input, v) => Math.round(input === 'moonlight' ? v * 100 : v);
 
 /** One condition in words, or null when it is not worth a line. */

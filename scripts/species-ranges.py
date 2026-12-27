@@ -23,6 +23,7 @@ OUT = ROOT / 'data' / 'species-ranges.json'
 BOXES = [
     (-35.8, -31.2001, 147.8, 152.9999),  # 200 km of Sydney and Mount Wilson (26 Dec)
     (-29.0, -27.8001, 152.2, 153.5999),  # Border Ranges, for Explore (27 Dec)
+    (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2

@@ -433,6 +433,36 @@
                 "bionet-red-crowned-toadlet",
                 "inat-sydney-guild-fit"
               ]
+            },
+            {
+              "key": "rain240",
+              "label": "Rain in the last 10 days",
+              "input": "rain240",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.3
+                ],
+                [
+                  5,
+                  0.5
+                ],
+                [
+                  20,
+                  0.9
+                ],
+                [
+                  50,
+                  1
+                ]
+              ],
+              "judgementCall": true,
+              "why": "Sydney records Oct to Mar 2016 to 2026, Red-crowned Toadlet per all-taxa evening effort: none on any of the nights with under 5 mm in the 10 days before, 0.4 of the usual rate after 5 to 20 mm, 1.4 after 20 to 50 mm and 1.7 after more. It held with 3-day rain counted (none of 15 finds on nights dry for 3 days came after a dry 10 days) and improved a fit on 2016 to 2021 tested on 2022 to 2026. Shrunk halfway towards no effect and floored at 0.3 because zero finds cannot be sized (judgement call). Other toadlets share it as close relatives that also breed in soaks after rain (judgement call).",
+              "evidence": [
+                "bionet-red-crowned-toadlet",
+                "inat-sydney-guild-fit"
+              ]
             }
           ]
         },
@@ -522,6 +552,31 @@
               "why": "Same as the ground frogs guild (froglets and marsh frogs): Sydney fit: guild share of night frog records by 3-day rain, multiplied by the frog group's own rain curve and scaled so the wettest bin is 1.",
               "evidence": [
                 "lemckert-penman-mahony-2013",
+                "inat-sydney-guild-fit"
+              ]
+            },
+            {
+              "key": "rain240",
+              "label": "Rain in the last 10 days",
+              "input": "rain240",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.6
+                ],
+                [
+                  20,
+                  0.66
+                ],
+                [
+                  50,
+                  1
+                ]
+              ],
+              "judgementCall": false,
+              "why": "Sydney records Oct to Mar 2016 to 2026 (396 froglet finds per all-taxa evening effort), with rain in the last day and 3 days counted: rain 3 to 10 days before still raised finds, most after 50 mm in 10 days (2.9 times the rate after under 5 mm). It improved a fit on 2016 to 2021 tested on 2022 to 2026. Shrunk halfway towards no effect and scaled so 50 mm or more is 1.",
+              "evidence": [
                 "inat-sydney-guild-fit"
               ]
             }
