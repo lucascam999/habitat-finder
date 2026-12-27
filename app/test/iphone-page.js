@@ -8,6 +8,8 @@ addEventListener('unhandledrejection', (e) => say({ error: String(e.reason?.mess
 (async () => {
   while (document.body?.dataset.ready !== 'true') await wait(500);
   await say({ ready: true, app: document.documentElement.dataset.app, plugins: window.Capacitor?.PluginHeaders?.map((p) => p.name), share: typeof navigator.share, worker: 'serviceWorker' in navigator, workerOn: Boolean(await Promise.race([navigator.serviceWorker?.ready, wait(8000)])) });
+  const here = await new Promise((r) => navigator.geolocation.getCurrentPosition((p) => r(p.coords.latitude), (e) => r(`no: ${e.code}`), { timeout: 30000 }));
+  await say({ here });
   document.querySelector('[data-welcome-skip]')?.click();
   if (!localStorage.getItem('hf.activeWalk.v1')) {
     document.querySelector('[data-tab="me"]').click();
