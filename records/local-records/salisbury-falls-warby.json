@@ -1,0 +1,47 @@
+{
+  "id": "salisbury-falls-warby",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "boulengers-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 4,
+      "last90": 1
+    },
+    {
+      "id": "marbled-gecko",
+      "allTime": 2,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "robust-ctenotus",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "spotted-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.365&lng=146.227&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
