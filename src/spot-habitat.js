@@ -296,13 +296,17 @@ export const LIMITS = {
 
 /**
  * True when every small creek within 300 m of every route option drains built-up
- * or cleared land. The clean-water frogs breed in small creeks and soaks, so
- * the state of the big creek does not decide it. False when no small creek is
- * mapped: nothing is known, so nothing changes.
+ * or cleared land, or runs below a pollution source the EPA lists (27 Dec). The
+ * clean-water frogs breed in small creeks and soaks, so the state of the big
+ * creek does not decide it. False when no small creek is mapped: nothing is
+ * known, so nothing changes. The two counts can overlap (a creek below a tip
+ * that also takes street runoff), so a creek is only taken off the clean ones
+ * once the sources reach more creeks than were already not clean.
  */
 export function noCleanHeadwater(check) {
-  const h = (check?.options ?? []).map((o) => o.headwaters);
-  return h.some((x) => x.wide > 0) && h.every((x) => x.wideClean === 0);
+  const h = (check?.options ?? []).map((o) => ({ ...o.headwaters, hit: o.pollution?.smallHit ?? 0 }));
+  const clean = (x) => x.wideClean - Math.max(0, x.hit - (x.wide - x.wideClean));
+  return h.some((x) => x.wide > 0) && h.every((x) => clean(x) <= 0);
 }
 
 /** Ids of the spots where clean-water frogs are held back. */
@@ -336,6 +340,32 @@ export function waterView(check, optionId, tests = []) {
     ? 'Every small creek near here drains streets or cleared land, so Red-crowned Toadlets and Giant Burrowing Frogs are held to occasional at most. Common frogs cope with this water and are not marked down.'
     : runoff ? 'At least one small side creek still drains clean bush. That is where Red-crowned Toadlets and Giant Burrowing Frogs could be, not the main creek.' : null;
   return { kind, headline, creeks, frogs, tests: tests.filter((t) => t.spots.includes(check.id)) };
+}
+
+const SITES_URL = 'https://www.epa.nsw.gov.au/Your-environment/Contaminated-land/notified-and-regulated-contaminated-land/list-of-notified-sites';
+const LICENCES_URL = 'https://apps.epa.nsw.gov.au/prpoeoapp/';
+const an = (s) => (/^[aeiou]/i.test(s) ? `an ${s}` : `a ${s}`);
+
+/**
+ * Known pollution for one route option: what the EPA lists beside the walk or
+ * upstream of its creek (scripts/spot-habitat/pollution.py), and published
+ * tests that found the creek affected. A listing is not a reading of the
+ * water, and no listing is not a clean result, so the wording says neither.
+ * PFAS sites are listed without a warning: at the ones near our walks the EPA
+ * says the levels found need no care beyond its advice on eating fish.
+ * @returns {{warning: string|null, items: {text: string, url: string, warn: boolean}[]}|null} null when it was never checked
+ */
+export function pollutionView(check, optionId, tests = []) {
+  const o = check?.options.find((x) => x.id === optionId) ?? check?.options[0];
+  if (!o?.pollution) return null;
+  const items = o.pollution.sources.map((s) => {
+    const what = s.kind === 'pfas' ? `the PFAS investigation site ${s.place}` : `${an(s.kind === 'contaminated' ? `EPA-regulated contaminated site (${s.what})` : s.what)} at ${s.place}`;
+    const text = s.besideM != null ? `This walk passes ${what}` : `${s.creek ?? 'A creek here'} runs below ${what}, about ${Math.max(s.km, 0.1)} km upstream`;
+    return { text, warn: s.warn, url: s.url ?? (s.kind === 'contaminated' ? SITES_URL : LICENCES_URL) };
+  });
+  const bad = tests.filter((t) => t.result === 'affected' && t.spots.includes(check.id));
+  const lines = [...items.filter((x) => x.warn).map((x) => x.text), ...bad.map((t) => `${t.creek} tested below natural quality (${t.when})`)];
+  return { warning: lines.length ? `${lines.join('. ')}. Keep out of the water and wash your hands after.` : null, items };
 }
 
 /**
