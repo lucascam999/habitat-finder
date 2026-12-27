@@ -6,6 +6,7 @@ import { clockText, coveredKm, forecastMisses, gapCount, groupRows, hourText, le
 import { TAPS, microOf, tagText, tap } from './microhabitat.js';
 import { LAND, heightText, pinError } from './terrain.js';
 import { distText } from './walk-place.js';
+import { heardAs } from './log-core.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -74,7 +75,7 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
     time = el('label', { class: 'rv-at' }, el('span', { class: 'meta' }, 'Roughly what time?'), input);
   }
   const box = el('details', { class: 'rv-find', 'data-find': m.speciesId, open },
-    el('summary', {}, el('b', {}, name(m.speciesId)), ` ${m.how}${m.count > 1 ? ` x${m.count}` : ''}${m.at ? ` ${clockText(m.at)}` : ''}${m.via === 'placed' ? ', placed by hand' : ''}`,
+    el('summary', {}, el('b', {}, name(m.speciesId)), ` ${heardAs(m)}${m.count > 1 ? ` x${m.count}` : ''}${m.at ? ` ${clockText(m.at)}` : ''}${m.via === 'placed' ? ', placed by hand' : ''}`,
       el('div', { class: 'meta' }, [line, tagText(m.tags)].filter(Boolean).join('. '))),
     dl(rows), time, ...(readOnly ? [] : [el('div', { class: 'label rv-gap' }, 'What you saw (tap any that fit)'), tapChips(m.tags, onTags)]),
     otherWalks.length ? el('div', { class: 'rv-which' }, ...otherWalks.map((w) => button(`Move to ${w.name}`, { class: 'chip', 'data-move-find': w.id }, () => onMove(w.id)))) : null);
@@ -148,7 +149,7 @@ export function reviewNodes(o) {
       missed.length ? el('p', {}, el('b', {}, 'Likely but not found: '), ...speciesLinks(missed.slice(0, 5).map((m) => ({ id: m.id, name: name(m.id), after: ` (${pct(m.chance)})` })))) : null,
       Object.keys(score.species || {}).length ? fold('Every species, with its chance', el('ul', { class: 'rv-species' }, ...Object.entries(score.species).sort((a, b) => b[1].chance - a[1].chance).map(([id, x]) => {
         const f = log.found.find((y) => y.speciesId === id);
-        return el('li', { class: f ? 'hit' : '' }, el('span', {}, speciesLink(id, name(id))), el('span', {}, f ? f.how : ''), el('span', {}, pct(x.chance)));
+        return el('li', { class: f ? 'hit' : '' }, el('span', {}, speciesLink(id, name(id))), el('span', {}, f ? heardAs(f) : ''), el('span', {}, pct(x.chance)));
       }))) : null,
       fold('How this was worked out', el('p', { class: 'meta' }, src.join(' ')))));
   } else {

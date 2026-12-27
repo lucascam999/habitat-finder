@@ -15,6 +15,9 @@ export function nextHow(how) {
   return { undefined: 'heard', heard: 'seen', seen: undefined }[how];
 }
 
+/** How a find reads on screen. `guess` is one the phone made from a call (src/frog-panel.js). */
+export const heardAs = (f) => (f.guess ? 'likely heard' : f.how);
+
 /** Unique target species for a spot, with their best likelihood, in group order. */
 export function spotTargets(spot) {
   const ORDER = { frogs: 0, snakes: 1, geckos: 2, dusk: 3 };
@@ -77,7 +80,7 @@ export function toSchemaRecord(log, { threatened = new Set(), micro = () => [] }
     spotId: log.spotId,
     hours: log.hours,
     method: log.method,
-    found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.count ? { count: f.count } : {}), ...place(f), ...(micro(log, f.speciesId).length ? { micro: micro(log, f.speciesId) } : {}) })),
+    found: log.found.map((f) => ({ speciesId: f.speciesId, how: f.how, ...(f.guess ? { guess: true } : {}), ...(f.count ? { count: f.count } : {}), ...place(f), ...(micro(log, f.speciesId).length ? { micro: micro(log, f.speciesId) } : {}) })),
     targets: log.targets || [],
     modelVersion: log.modelVersion || 'none',
     source: log.source || 'Logged in the Herp Finder app'
@@ -105,7 +108,7 @@ export function logsToCsv(logs, { spotName = (id) => id, speciesName = (id) => i
   const head = ['date', 'spot', 'method', 'hours', 'seen', 'heard', 'blanks', 'other animals', 'weather', 'notes', 'source'];
   const rows = [...logs].sort((a, b) => a.date.localeCompare(b.date)).map((log) => {
     const found = new Set(log.found.map((f) => f.speciesId));
-    const fmt = (how) => log.found.filter((f) => f.how === how).map((f) => `${speciesName(f.speciesId)}${f.count > 1 ? ` x${f.count}` : ''}`).join('; ');
+    const fmt = (how) => log.found.filter((f) => f.how === how).map((f) => `${speciesName(f.speciesId)}${f.guess ? ' (likely)' : ''}${f.count > 1 ? ` x${f.count}` : ''}`).join('; ');
     const blanks = targetsFor(log).filter((id) => !found.has(id)).map(speciesName).join('; ');
     return [log.date, log.place?.name || spotName(log.spotId), log.method, log.hours, fmt('seen'), fmt('heard'), blanks, log.otherFinds, log.weatherNote || weatherLine(log.weather), log.notes, log.source];
   });

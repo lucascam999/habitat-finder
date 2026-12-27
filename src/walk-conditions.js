@@ -84,6 +84,7 @@ export function walkRows(logs, weather, { speciesId, dusk = false, rainInput, va
     const wx = weather.get(log.id)?.[dusk ? 'dusk' : 'night'];
     if (!wx || !Number.isFinite(wx.tempWindow) || !Number.isFinite(wx[rainInput])) continue;
     const find = (log.found || []).find((f) => f.speciesId === speciesId);
+    if (find?.guess) continue; // only a sound guess: neither found nor missed
     const v = valueAt(wx.tempWindow, wx[rainInput]);
     rows.push({ id: log.id, date: log.date, log, wx, v, fit: fitOf(v), how: find?.how ?? null, lives: Boolean(find) || listedAt(log), timed: isTimed(log) });
   }

@@ -37,6 +37,7 @@ function sections({ spotCount, speciesCount }) {
       ['See more of the map on a spot?', 'Drag the small bar under the map up or down.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
+      ['Work out which frog is calling?', 'On a live walk, switch on Listen for frogs. It suggests what is calling now and where to look, and Add puts it on the walk as likely heard. Switch it on once at home first: it downloads 57 MB, then works with no signal.'],
       ['Add someone to a walk?', 'Me, then Log. Open Night review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
@@ -54,6 +55,7 @@ function sections({ spotCount, speciesCount }) {
       ['How close to ideal weather', 'The dashed lines cross at the forecast. The nearer a bubble, the better it suits that animal. The side of the chart changes with the animals: rain for frogs, sun for day reptiles, rain falling while you are out for night snakes, wind for geckos. On Plan, tap a day and the lines move to that day.'],
       ['Red on the map', 'Pick a Target and red shows where people report that animal, out past your circle. Darker means it makes up more of all the frogs, or all the reptiles, reported there, so busy places don\u2019t win just for being busy. It is not a count of how many live there, and no red can mean nobody has looked. Threatened and rarely seen animals show as broad areas only. It does not change any score.'],
       ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
+      ['Likely heard', 'A frog the phone recognised by its call. In tests on 319 NSW recordings its first guess was right about 4 times in 5. It can miss frogs, and some it can\u2019t recognise at all. It stays off your life list and out of the scores.'],
       ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
       p('These are estimates, never a guarantee.')]],
     ['how', 'How it works them out', () => [list([
@@ -67,6 +69,7 @@ function sections({ spotCount, speciesCount }) {
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
       el('li', {}, el('b', {}, 'Habitat and rock'), ' NSW Government vegetation and geology maps'),
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ' and councils'),
+      el('li', {}, el('b', {}, 'Frog calls'), ' powered by ', link('https://doi.org/10.5281/zenodo.24362980', 'BirdNET'), ', cut down to Australian frogs'),
       el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
       el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
       p(`${spotCount} spots so far, in and around Sydney, the Blue Mountains and further out. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],

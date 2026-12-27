@@ -9,7 +9,7 @@
 import { speciesLink } from './species-link.js';
 import { taxonMap } from './scoring/local.js';
 import {
-  ACTIVE_KEY, LOGS_KEY, hoursBetween, logId, logsToCsv, nextHow, readStore,
+  ACTIVE_KEY, LOGS_KEY, heardAs, hoursBetween, logId, logsToCsv, nextHow, readStore,
   spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import {
@@ -22,6 +22,7 @@ import { microExport, microOf } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
+import { createFrogPanel } from './frog-panel.js';
 import { conditionsChart } from './intel.js';
 import { recordCounts } from './forecast-fit.js';
 import { targetMark } from './marks.js';
@@ -48,7 +49,6 @@ import { LOGGED_WINDOW } from './scoring/day.js';
 import * as calib from './scoring/calibrate.js';
 
 const trackLabel = (t) => `${trackKm(t)} km, ${t.length} point${t.length === 1 ? '' : 's'}`;
-const HOW_LABEL = { heard: 'heard', seen: 'seen' };
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -197,10 +197,10 @@ export function renderLog(root, data, ctx = {}) {
       const f = finds[id];
       const tile = el('button', {
         type: 'button', class: `lg-sp ${f ? `on ${f.how}` : ''}`, 'data-species': id, 'aria-pressed': String(!!f),
-        'aria-label': `${speciesName(id)}: ${f ? HOW_LABEL[f.how] : 'not found'}. Tap to change.`
+        'aria-label': `${speciesName(id)}: ${f ? heardAs(f) : 'not found'}. Tap to change.`
       },
       el('span', { class: 'lg-sp-name' }, speciesName(id)),
-      el('span', { class: 'lg-sp-state' }, f ? `${HOW_LABEL[f.how]}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : 'tap: heard, seen'));
+      el('span', { class: 'lg-sp-state' }, f ? `${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : 'tap: heard, seen'));
       tile.addEventListener('click', () => {
         const how = nextHow(f?.how);
         const pts = f?.pts || (stamp ? herePoint() : null);
@@ -418,7 +418,7 @@ export function renderLog(root, data, ctx = {}) {
     return id;
   }
 
-  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts?.length ? { pts: f.pts } : {}), ...(f.tags && Object.keys(f.tags).length ? { tags: f.tags } : {}) }));
+  const foundFrom = (finds) => Object.entries(finds).map(([speciesId, f]) => ({ speciesId, how: f.how, ...(f.guess ? { guess: true } : {}), ...(f.count > 1 ? { count: f.count } : f.how === 'seen' ? { count: 1 } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts?.length ? { pts: f.pts } : {}), ...(f.tags && Object.keys(f.tags).length ? { tags: f.tags } : {}) }));
 
   // Save changes to an earlier walk. Walks from the repo are copied onto this
   // phone with the change (editsRepo), so they export for calibration.
@@ -476,6 +476,10 @@ export function renderLog(root, data, ctx = {}) {
     note.addEventListener('input', () => { walk.note = note.value; keep(); });
     return {
       keep,
+      // From the frog switch: a sound guess, until he or FrogID says otherwise.
+      addHeard: (id) => { const pts = herePoint(); walk.finds[id] = { how: 'heard', guess: true, at: nowTime(), ...(pts ? { pts } : {}) }; changed(); },
+      removeHeard: (id) => { delete walk.finds[id]; changed(); },
+      setListen: (on) => { walk.listen = on; keep(); },
       finds: () => [findsGrid(walk.spotId, walk.finds, changed, { stamp: true }), addSpeciesField(walk.finds, changed, { stamp: true })],
       extras: () => [
         el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
@@ -526,6 +530,10 @@ export function renderLog(root, data, ctx = {}) {
       elapsed: () => elapsed(walk.startedAt),
       found: () => foundFrom(active()?.finds || {}),
       finds: () => shared.finds(), extras: () => shared.extras(),
+      frogs: () => createFrogPanel({
+        data, spot: spots.get(walk.spotId), isOn: () => Boolean(walk.listen), setOn: (on) => shared.setListen(on),
+        found: () => walk.finds, onAdd: (id) => shared.addHeard(id), onRemove: (id) => shared.removeHeard(id)
+      }),
       onGps: () => { toggleGps(); const w = active(); if (w) Object.assign(walk, { gps: w.gps }); },
       onFinish: finishWalk,
       onList: () => { shared = null; draw({ top: true }); }
@@ -739,7 +747,7 @@ export function renderLog(root, data, ctx = {}) {
           const f = log.found.find((x) => x.speciesId === speciesId);
           if (!to || !f) return;
           const had = to.found.find((x) => x.speciesId === speciesId);
-          const joined = had ? { ...f, ...had, how: had.how === 'seen' || f.how === 'seen' ? 'seen' : had.how, ...(had.count || f.count ? { count: (had.count || 1) + (f.count || 1) } : {}), ...(had.pts || f.pts ? { pts: [...(had.pts || []), ...(f.pts || [])] } : {}) } : f;
+          const joined = had ? { ...f, ...had, how: had.how === 'seen' || f.how === 'seen' ? 'seen' : had.how, guess: had.guess && f.guess ? true : undefined, ...(had.count || f.count ? { count: (had.count || 1) + (f.count || 1) } : {}), ...(had.pts || f.pts ? { pts: [...(had.pts || []), ...(f.pts || [])] } : {}) } : f;
           if (!patchWalk(walkId, { found: [...to.found.filter((x) => x.speciesId !== speciesId), joined] })) return;
           patchWalk(log.id, { found: log.found.filter((x) => x.speciesId !== speciesId) });
           flash(`${speciesName(speciesId)} moved to ${whereName(to)}.`);
@@ -793,7 +801,7 @@ export function renderLog(root, data, ctx = {}) {
 
   function pastForm(existing = null) {
     const state = { finds: {} };
-    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts ? { pts: f.pts } : {}), ...(f.tags ? { tags: f.tags } : {}) };
+    for (const f of existing?.found || []) state.finds[f.speciesId] = { how: f.how, ...(f.guess ? { guess: true } : {}), ...(f.count ? { count: f.count } : {}), ...(f.at ? { at: f.at } : {}), ...(f.pts ? { pts: f.pts } : {}), ...(f.tags ? { tags: f.tags } : {}) };
     const startSel = existing ? (existing.place ? `place:${existing.place.name}` : existing.spotId) : lastSpotId || data.spots[0]?.id;
     const spotSel = spotPicker(startSel, { places: true });
     if (existing?.place && !spotSel.querySelector(`option[value="place:${CSS.escape(existing.place.name)}"]`)) {
@@ -899,7 +907,7 @@ export function renderLog(root, data, ctx = {}) {
 
   function walkCard(log) {
     const chips = el('div', { class: 'lg-chips' });
-    for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${f.how}${f.count > 1 ? ` x${f.count}` : ''}`)));
+    for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}`)));
     const weather = log.weatherNote || weatherLine(log.weather);
     // Compact card (Lucas, 21 Dec): a count on the card, species behind a tap.
     const seen = log.found.filter((f) => f.how === 'seen').length;

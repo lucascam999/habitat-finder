@@ -59,7 +59,9 @@ export function trialsFromLogs(logs) {
   const out = [];
   for (const log of logs) {
     const found = new Set(log.found.map((f) => f.speciesId));
+    const guessed = new Set(log.found.filter((f) => f.guess).map((f) => f.speciesId));
     for (const t of log.targets) {
+      if (guessed.has(t.speciesId)) continue; // a sound guess is neither a find nor a blank
       out.push({ ...t, hours: log.hours, found: found.has(t.speciesId) });
     }
   }

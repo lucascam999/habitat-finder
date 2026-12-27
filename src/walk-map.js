@@ -172,7 +172,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
   // ---- Live walk ----
 
   /**
-   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], onGps(), onFinish(), onList() }
+   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], frogs() -> createFrogPanel(), onGps(), onFinish(), onList() }
    */
   function openLive(w) {
     const f = open('live', { spot: w.spot, title: w.title, label: 'Live walk' });
@@ -184,7 +184,11 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     const dot = L.layerGroup().addTo(map);
     const onDrag = () => { follow = false; paint(); };
     map.on('dragstart', onDrag);
-    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); });
+    const frogs = w.frogs?.();
+    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); frogs?.close(); });
+    // The frog list sits between two parts that are redrawn on every GPS fix, and is left alone itself.
+    const above = el('div', { class: 'wk-part' });
+    const below = el('div', { class: 'wk-part' });
     const stops = () => (f.option?.path ? f.option.stops || [] : []).filter((s) => s.kind !== 'note');
 
     function paint() {
@@ -221,12 +225,15 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       const far = near && (near.m >= 1000 ? `${(near.m / 1000).toFixed(1)} km` : `${Math.round(near.m / 10) * 10} m`);
       const stat = (v, label) => el('div', {}, el('b', {}, v), el('span', {}, label));
       const n = w.found().length;
-      panel.replaceChildren(
+      if (above.parentNode !== panel) panel.replaceChildren(above, ...(frogs ? [frogs.el] : []), below);
+      frogs?.draw();
+      above.replaceChildren(
         el('div', { class: 'wk-side' },
           fix && !follow ? button('Follow me', { class: 'chip' }, () => { follow = true; paint(); }) : null,
           button('Whole route', { class: 'chip' }, () => { const b = L.latLngBounds(optionBounds(f.option) || []); for (const p of walk.track || []) b.extend([p[0], p[1]]); if (b.isValid()) { follow = false; f.fit(b); paint(); } })),
         el('div', { class: 'wk-stats' }, stat(String(km.walk), 'km walked'), km.drive ? stat(String(km.drive), 'km driven') : null, stat(String(n), 'species'),
-          stops().length ? stat(near ? far : todo.length ? '?' : 'All', near ? `to stop ${near.s.n}` : todo.length ? 'to next stop' : 'stops done') : null),
+          stops().length ? stat(near ? far : todo.length ? '?' : 'All', near ? `to stop ${near.s.n}` : todo.length ? 'to next stop' : 'stops done') : null));
+      below.replaceChildren(
         button('Log a find', { class: 'btn pri', 'data-wk-find': '' }, () => go('finds')),
         el('div', { class: 'wk-row' }, button('Photo or note', { class: 'btn' }, () => go('extras')),
           w.tracker.available ? button(walk.gps ? 'Pause GPS' : 'Start GPS', { class: 'btn', 'data-wk-gps': '' }, () => { w.onGps(); paint(); }) : null,

@@ -59,7 +59,7 @@ export function microOf(log, loc) {
       const at = place?.at || (pins.length > 1 ? null : f.at) || null;
       const hour = at ? Math.floor(minutesInto(log.date, at) / 60) : null;
       return {
-        speciesId: f.speciesId, how: f.how, count: f.count ?? 1, tags: f.tags || {}, via: place?.via ?? null, at, place,
+        speciesId: f.speciesId, how: f.how, ...(f.guess ? { guess: true } : {}), count: f.count ?? 1, tags: f.tags || {}, via: place?.via ?? null, at, place,
         sunset: at && loc ? sinceSunset(at, loc.lat, loc.lng) : null,
         moon: at && loc ? { up: moonAltitude(new Date(at), loc.lat, loc.lng) > 0, lit: Math.round(moonIllumination(new Date(at)) * 100) } : null,
         wx: hour === null ? null : log.hourly?.find((r) => r.hour === hour) ?? null
