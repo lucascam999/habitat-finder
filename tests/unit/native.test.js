@@ -4,7 +4,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createTracker } from '../../src/gps.js';
-import { inApp, onAppBack, phoneLocation, setUpApp, walkRecorder } from '../../src/native.js';
+import { appOpenedFile, inApp, onAppBack, phoneLocation, setUpApp, walkRecorder } from '../../src/native.js';
 
 const T0 = Date.parse('2026-12-27T10:00:00Z');
 const settle = () => new Promise((r) => setTimeout(r, 5));
@@ -133,4 +133,15 @@ test('an iPhone is asked where it is through the app, not the page', async () =>
   assert.equal((await ask()).code, 1);
   answer = () => new Promise(() => {});
   assert.equal((await ask({ timeout: 5 })).code, 3);
+});
+
+test('a file opened with the app is read once, and its iPhone copy removed', async () => {
+  const did = [];
+  const got = [];
+  Capacitor.PluginHeaders = [{ name: 'App' }, { name: 'Filesystem' }];
+  Capacitor.nativePromise = async (_, method, { path }) => { did.push([method, path]); if (path.endsWith('gone')) throw new Error('gone'); return { data: btoa('id,user') }; };
+  appOpenedFile(async (f) => got.push(await f.text()));
+  for (const url of ['https://example.org/', 'content://mail/1', 'file:///Inbox/a.zip', 'content://mail/gone']) { phone.fix({ url }); await settle(); }
+  assert.deepEqual(got, ['id,user', 'id,user', '']);
+  assert.deepEqual(did, [['readFile', 'content://mail/1'], ['readFile', 'file:///Inbox/a.zip'], ['deleteFile', 'file:///Inbox/a.zip'], ['readFile', 'content://mail/gone']]);
 });

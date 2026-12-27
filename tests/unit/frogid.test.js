@@ -96,3 +96,22 @@ test('a sound on iNaturalist counts as heard, only once someone there agrees', (
   assert.equal(lifeList([], inatLifeRows([obs({ sound: true, agreed: true })], by)).get('a').seen, false);
   assert.equal(lifeList([], inatLifeRows([obs({ sound: true, agreed: true }), obs({})], by)).get('a').seen, true);
 });
+
+test('when FrogID changes its answer the walk follows, and a frog he took off stays off', () => {
+  const match = (n) => ({ A: 'a', B: 'b', C: 'c' })[n] || null;
+  const cap = (names, changed) => ({ user: '7', captures: [{ id: '1', at: '2026-01-02T10:30:00.000Z', lat: 1, lng: 1, acc: 5, changed, names }] });
+  const first = placeCaptures(mergeFrogid({}, cap(['A', 'B'], '1')), () => 'w', () => [], match);
+  assert.deepEqual([...first.on], [['w', 2]]);
+  const kept = first.walks.get('w').filter((f) => f.speciesId !== 'b'); // he took b off
+  const second = placeCaptures(mergeFrogid(first.saved, cap(['B', 'C'], '2')), () => null, () => kept, match);
+  assert.deepEqual(second.walks.get('w').map((f) => f.speciesId), ['c']);
+  assert.equal(second.saved['1'].was, undefined);
+  assert.equal(placeCaptures(second.saved, () => 'w', () => kept, match).walks.size, 0);
+  // Taken back altogether, and the walk since deleted.
+  const gone = mergeFrogid(second.saved, cap([], '3'));
+  assert.deepEqual(placeCaptures(gone, () => null, () => second.walks.get('w'), match).walks.get('w'), []);
+  assert.deepEqual(placeCaptures(gone, () => null, () => undefined, match).saved, {});
+  // His own find of the same frog is never taken off.
+  const seen = [{ speciesId: 'c', how: 'seen' }];
+  assert.equal(placeCaptures(gone, () => null, () => seen, match).walks.size, 0);
+});

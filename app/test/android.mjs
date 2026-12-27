@@ -170,11 +170,44 @@ try {
   assert.match(sh(`run-as ${PKG} ls no_backup`), /^(?![\s\S]*walk-fixes)/);
   picture('7-review');
 
+  step('A FrogID file shared to the app goes on the walk, and one opened with it while closed is read too');
+  for (const [action, type] of [['SEND', 'application/zip'], ['VIEW', 'text/csv']]) {
+    const listed = sh(`cmd package query-activities --brief -a android.intent.action.${action} -c android.intent.category.DEFAULT ${action === 'VIEW' ? '-d content://made.up/1 ' : ''}-t ${type}`);
+    assert.ok(listed.includes(PKG), `offered for ${action} ${type}`);
+  }
+  const mid = logs[0].track[Math.floor(logs[0].track.length / 2)];
+  // Made-up captures from the middle of the walk.
+  const frogs = (names) => ['id,user_id,date_last_modified,lat,lng,location_accuracy,capture_time_in_zone,status,validated_type,validated_frog_names',
+    ...names.map((n, i) => `${i + 1},7,2027-01-0${names.length} 09:00:00 +0000,${mid[0]},${mid[1]},10,${mid[2].slice(0, 19).replace('T', ' ')} +0000,published_frogs,frogs,"['${n}']"`)].join('\n');
+  const put = (name, text) => {
+    writeFileSync(`${out}/${name}.csv`, text);
+    if (name === 'one') execFileSync('zip', ['-qj', `${out}/one.zip`, `${out}/one.csv`]);
+    const from = name === 'one' ? 'one.zip' : `${name}.csv`;
+    adb('push', `${out}/${from}`, `/data/local/tmp/${from}`);
+    sh(`chmod 644 /data/local/tmp/${from}`);
+    sh(`run-as ${PKG} sh -c 'cp /data/local/tmp/${from} cache/${from}'`);
+    return `content://${PKG}.fileprovider/my_cache_images/${from}`;
+  };
+  const kinds = () => page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1'))[0].found.map((f) => f.speciesId));
+  sh(`am start -W -a android.intent.action.SEND -t application/zip --eu android.intent.extra.STREAM ${put('one', frogs(['Crinia signifera']))} -n ${PKG}/.MainActivity`);
+  await page.locator('.me-frogid').getByText('1 frog added').waitFor();
+  assert.deepEqual(await kinds(), ['common-eastern-froglet']);
+  picture('8-frogid-shared');
+  const two = put('two', frogs(['Crinia signifera', 'Limnodynastes peronii']));
+  sh(`am force-stop ${PKG}`);
+  sh(`am start -W -a android.intent.action.VIEW -t text/csv -d ${two} -n ${PKG}/.MainActivity`);
+  await wait(4000);
+  page = await openPage();
+  await page.locator('.me-frogid').getByText('confirmed 2 kinds').waitFor();
+  await page.locator('.me-frogid').getByText('1 frog added').waitFor();
+  assert.deepEqual(await kinds(), ['common-eastern-froglet', 'striped-marsh-frog']);
+  picture('9-frogid-opened');
+
   step('A file goes to the share sheet, and back leaves the app open');
   await page.evaluate(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['test'], { type: 'text/plain' })); a.download = 'walk.txt'; document.body.append(a); a.click(); a.remove(); });
   await wait(4000);
   assert.match(sh('dumpsys activity activities | grep -i resumed'), /Chooser|Resolver|intentresolver/i);
-  picture('8-share');
+  picture('10-share');
   sh('input keyevent 4');
   await wait(1500);
 

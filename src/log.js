@@ -646,16 +646,17 @@ export function renderLog(root, data, ctx = {}) {
   // Which walk or spot a sighting is from goes by the mapped lines, so nothing is said until they are here.
   let linesIn = true;
   // FrogID's confirmed frogs go on the walk they were recorded on (src/frogid.js).
-  const waiting = () => Object.values(readFrogid(storage)).some((c) => !c.walk);
+  const waiting = () => Object.values(readFrogid(storage)).some((c) => !c.walk || c.was);
   const frogOf = frogMatcher(data.species);
   function placeFrogid() {
     needLines();
     if (!linesIn || !waiting()) return;
     const mine = allLogs().filter((l) => l.origin !== 'joined').map(placeOf);
     const walkFor = (c) => (c.lat === null || c.lng === null ? null : walkOf({ at: c.at, lat: c.lat, lng: c.lng, acc: c.acc, hidden: false }, mine)?.id ?? null);
-    const placed = placeCaptures(readFrogid(storage), walkFor, (id) => getLog(id).found, frogOf);
+    const placed = placeCaptures(readFrogid(storage), walkFor, (id) => getLog(id)?.found, frogOf);
     for (const [id, found] of placed.walks) if (!patchWalk(id, { found })) return;
     try { writeFrogid(placed.saved, storage); } catch { /* full: tried again next time, and a frog already there is not added twice */ }
+    if (placed.on.size) ctx.onFrogsPlaced?.([...placed.on].map(([id, n]) => ({ name: whereName(getLog(id)), when: longDate(getLog(id).date), added: n })));
   }
   let fetching = null;
   function needLines(log) {
@@ -766,7 +767,7 @@ export function renderLog(root, data, ctx = {}) {
         ...s.waiting.map((x) => ({ ...x, meta: meta(x), ids: [x.id] }))] };
     }).filter((w) => w.rows.length);
   }
-  const herpIds = (s, speciesId) => s.toAdd.filter((y) => y.speciesId === speciesId).map((y) => y.id);
+  const herpIds = (s, speciesId) => s.toAdd.filter((y) => y.speciesId === speciesId && !y.wait).map((y) => y.id);
   // Put sightings on a walk because he said so: reptiles and frogs become
   // finds, other animals show on it. Returns what is needed to undo it.
   function putOn(id, ids) {

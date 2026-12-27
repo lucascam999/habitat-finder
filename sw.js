@@ -121,12 +121,21 @@ async function photo(req) {
   return (await self.hfPack.respond(req).catch(() => null)) || fetch(req);
 }
 
+// A file shared to the website on an Android home screen (share_target in
+// manifest.webmanifest). Kept on the phone until src/open-file.js picks it up.
+async function keepShared(req) {
+  const file = (await req.formData()).get('file');
+  if (file instanceof Blob) await (await caches.open('hf-opened-v1')).put('https://saved.invalid/opened', new Response(file));
+  return Response.redirect(new URL('./#opened', self.registration.scope).href, 303);
+}
+
 self.addEventListener('message', (e) => { if (e.data === 'hf-pack-changed') self.hfPack.changed(); });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (req.method === 'POST' && url.href === new URL('open-file', self.registration.scope).href) { e.respondWith(keepShared(req)); return; }
+  if (req.method !== 'GET') return;
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
   else if (url.hostname === 'inaturalist-open-data.s3.amazonaws.com') e.respondWith(photo(req));

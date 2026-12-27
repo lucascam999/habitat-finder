@@ -296,6 +296,9 @@ test('Update from iNaturalist: counts, calls, later uploads and renamed sighting
   assert.deepEqual(s.toAdd.map((x) => x.id), [2, 3, 4, 5]); // not the one he tapped himself, nor the one he took off
   assert.deepEqual(s.unnamed.map((x) => [x.id, x.exact]), [[6, false]]);
   assert.deepEqual(s.toAdd.filter((x) => x.wait).map((x) => x.id), [4]); // a call nobody has agreed on waits for the button
+  // Nor is it up for "Add" in the Log until someone agrees.
+  const agreed = obs.map((x) => (x.id === 4 ? { ...x, grade: 'research' } : x));
+  assert.deepEqual([see(log, obs), see(log, agreed)].map((r) => r.herps.some((x) => x.speciesId === 'frog')), [false, true]);
   const found = addFromInat(log.found, s.toAdd);
   assert.deepEqual(found.map((f) => [f.speciesId, f.how, f.count, f.guess, f.pts?.length, f.inat]), [
     ['tapped', 'heard', undefined, undefined, undefined, undefined], ['gecko', 'seen', 2, undefined, 2, [2, 3]],

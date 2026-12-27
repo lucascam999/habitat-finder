@@ -3,7 +3,7 @@
 // old Log tab), Targets and Life list. Personalise (the iNaturalist
 // username) sits behind Settings and is saved on this phone only.
 
-import { frogidText, mergeFrogid, parseFrogid, readFrogid, writeFrogid } from './frogid.js';
+import { loadFrogid, readFrogid } from './frogid.js';
 import { THEME_CHOICES, themeChoice, setThemeChoice } from './theme.js';
 import { siteGo } from './scoring/go.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -48,7 +48,8 @@ export function renderMe(root, data, ctx = {}) {
   let pane = (() => { try { const v = sessionStorage.getItem(PANE_KEY); return PANES.some(([k]) => k === v) ? v : 'saved'; } catch { return 'saved'; } })();
   let editOpen = false;
   let note = '';
-  let frogNote = '';
+  let frogSaid = ''; // about the file just loaded
+  let frogPlaced = ''; // and the walks it reached
 
   // The Walks pane keeps one Log instance so a live walk survives switching panes.
   const walksEl = el('div', { class: 'me-pane', 'data-pane': 'walks', id: 'tab-log' });
@@ -118,35 +119,37 @@ export function renderMe(root, data, ctx = {}) {
     return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), ...parts, ctx.olderWalks?.()));
   }
 
+  // A FrogID file, picked here or opened from another app (src/open-file.js).
+  async function openFrogid(file) {
+    frogSaid = await loadFrogid(file, store);
+    frogPlaced = '';
+    ctx.onFrogid?.();
+    globalThis.dispatchEvent(new Event('hf-frogid')); // the Log puts them on walks, then calls frogsPlaced()
+    draw();
+  }
+  function frogsPlaced(walks) {
+    const added = walks.reduce((n, w) => n + w.added, 0);
+    const names = walks.slice(0, 3).map((w) => `${w.name}, ${w.when}`).join('; ');
+    frogPlaced = `On ${walks.length === 1 ? 'a walk' : `${walks.length} walks`}: ${names}${walks.length > 3 ? ' and more' : ''}. ${added ? `${added} frog${added === 1 ? '' : 's'} added or updated.` : 'Every frog was already there.'}`;
+    ctx.onFrogid?.();
+    draw();
+  }
+
   // Frogs FrogID has confirmed, from the file it emails (Lucas, 27 Dec 2026).
   function frogidBox() {
     const status = el('p', { class: 'meta', role: 'status' });
     const input = el('input', { type: 'file', accept: '.zip,.csv', class: 'lg-file', 'aria-label': 'Load a FrogID file' });
-    const show = (text) => { status.textContent = text; };
     const have = Object.values(readFrogid(store));
-    if (frogNote) show(frogNote);
-    else if (have.length) show(`${have.length} confirmed recording${have.length === 1 ? '' : 's'} loaded.`);
+    status.textContent = [frogSaid || (have.length ? `${have.length} confirmed recording${have.length === 1 ? '' : 's'} loaded.` : ''), frogPlaced].filter(Boolean).join(' ');
     status.hidden = !status.textContent;
-    frogNote = '';
     input.addEventListener('change', async () => {
       const file = input.files?.[0];
       if (!file) return;
-      try {
-        const got = parseFrogid(await frogidText(file));
-        writeFrogid(mergeFrogid(readFrogid(store), got), store);
-        const sure = got.captures.filter((c) => c.names.length);
-        const kinds = new Set(sure.flatMap((c) => c.names)).size;
-        frogNote = sure.length ? `Loaded. FrogID has confirmed ${kinds} kind${kinds === 1 ? '' : 's'} of frog in ${sure.length} of your ${got.total} recordings.` : `Nothing confirmed yet in ${got.total} recording${got.total === 1 ? '' : 's'}. Load a newer file later.`;
-      } catch (err) {
-        frogNote = err.name === 'QuotaExceededError' ? 'This phone is out of room, so it was not saved.' : 'That is not a FrogID captures file. Pick the zip FrogID emailed you, or the CSV inside it.';
-      }
-      globalThis.dispatchEvent(new Event('hf-frogid')); // the Log puts them on walks
-      ctx.onFrogid?.();
-      draw();
+      await openFrogid(file);
     });
     return el('div', { class: 'me-frogid' }, el('div', { class: 'label' }, 'FrogID'),
       el('label', { class: 'btn lg-photo-btn' }, input, el('span', { 'aria-hidden': 'true' }, have.length ? 'Load a newer file' : 'Load FrogID file')), status,
-      el('p', { class: 'meta' }, 'Ask FrogID to email you your captures, then pick that file here. Confirmed frogs go on your life list, and on the walk they were recorded on. Nothing is sent to FrogID.'));
+      el('p', { class: 'meta' }, 'Ask FrogID to email you your captures, then open or share that file with Herp Finder, or pick it here. Confirmed frogs go on your life list, and on the walk they were recorded on. Nothing is sent to FrogID.'));
   }
 
   // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).
@@ -275,6 +278,9 @@ export function renderMe(root, data, ctx = {}) {
   draw();
   return {
     refresh: () => draw(),
+    frogsPlaced,
+    /** A file opened with the app: shown where it can also be picked. */
+    openFile: async (file) => { editOpen = true; await openFrogid(file); root.querySelector('.me-frogid')?.scrollIntoView({ block: 'center' }); },
     showPane: (id) => { if (PANES.some(([k]) => k === id)) { pane = id; draw(); } },
     resetWalks: () => { ctx.renderWalks?.(walksEl); }
   };

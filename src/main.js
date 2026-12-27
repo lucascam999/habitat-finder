@@ -1,4 +1,5 @@
 import { inApp, onAppBack, setUpApp } from './native.js';
+import { onOpenedFile } from './open-file.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
@@ -2104,6 +2105,7 @@ const RENDERERS = {
         getScorer: () => scorer, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, lines: routeLines,
         openLog: () => meApi?.showPane('walks'),
+        onFrogsPlaced: (walks) => meApi?.frogsPlaced(walks),
         onInat: () => { intelApi?.lifeNodes(); meApi?.refresh(); },
         get sharing() { return backup?.status().on ? sharing : null; },
         // Walks belong to an account (Lucas, 25 Dec). Looking around needs none.
@@ -2346,6 +2348,7 @@ async function start() {
     try { meApi?.showPane('walks'); logApi?.resume(); } catch (err) { console.warn('[habitat-finder] could not reopen the walk', err); walkMap?.close(); }
   }
   document.body.dataset.ready = 'true';
+  onOpenedFile((file) => { showTab('me'); meApi?.openFile(file); });
   if (backup) {
     watchBackup(backup);
     if (!backup.status().on && navigator.onLine !== false) spotEdits.refresh().catch((err) => console.info('[habitat-finder] spot edits', err.code || err.message));
