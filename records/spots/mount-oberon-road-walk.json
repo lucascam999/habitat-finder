@@ -1,0 +1,170 @@
+{
+  "id": "mount-oberon-road-walk",
+  "name": "Mount Oberon Walk",
+  "subareaId": "wilsons-prom-south",
+  "location": {
+    "lat": -39.043,
+    "lng": 146.347,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Telegraph Saddle car park",
+    "lat": -39.032746,
+    "lng": 146.355331,
+    "note": "Car park at the top of the road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "Cars are kept off this road by day when the shuttle bus runs, in summer holidays and on busy weekends. Nothing says whether the road is shut at night."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "wilsons-promontory-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Oberon Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/mount-oberon-walk",
+      "title": "Parks Victoria: Mount Oberon Walk: uphill through tall eucalypts",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-39.043&lng=146.347&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 338,
+    "last90Days": 12,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Tall forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mccoys-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Fern gully",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5.7,
+    "ascentM": 324,
+    "surface": "Wide gravel road, steady climb"
+  },
+  "howTo": [
+    "Check the tops and ends of fallen logs from the track by headlamp. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Unfenced cliffs at the summit: turn back at the steps at night",
+    "Cars cannot drive up while the shuttle bus runs by day in busy seasons",
+    "The park asks people to avoid driving between dusk and dawn: go very slowly for animals",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/mount-oberon-walk",
+        "title": "Parks Victoria: Mount Oberon Walk: uphill through tall eucalypts",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-39.043&lng=146.347&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Wilsons Promontory",
+  "state": "VIC"
+}

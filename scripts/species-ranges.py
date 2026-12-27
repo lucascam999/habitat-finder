@@ -51,6 +51,8 @@ BOXES = [
     (-38.1, -37.2001, 149.2, 150.0999),  # East Gippsland: Mitchell River to Mallacoota (28 Dec)
     (-38.0, -37.2001, 144.0, 146.1999),  # Ranges around Melbourne: Brisbane Ranges to Bunyip and Cathedral Range (28 Dec)
     (-39.0, -38.2001, 143.0, 144.3999),  # Otways: Anglesea to Moonlight Head (28 Dec)
+    (-39.2, -38.8001, 146.2, 146.5999),  # Wilsons Promontory (28 Dec)
+    (-38.6, -38.2001, 146.4, 146.7999),  # Tarra-Bulga (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
