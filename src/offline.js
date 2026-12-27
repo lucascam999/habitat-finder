@@ -78,20 +78,24 @@ export function offlinePlan(spots, routesById, zoneKeys = [], zoneZoom = 12) {
 const NEAR_KM = 20;
 /**
  * Which spots to save, the same rule for any start point: tonight's picks,
- * then the nearest others, stopping before the closest map zoom would not fit.
+ * then his starred spots wherever they are, then the nearest others, as many as
+ * fit with the closest map zoom.
  */
-export function spotsToSave(picks, all, origin, routesById) {
+export function spotsToSave(picks, all, origin, routesById, starred = []) {
   const out = [...picks];
   const tiles = new Set();
   const own = (s) => { const b = spotBox(s, routesById.get(s.id)); return TOPO_ZOOMS.flatMap((z) => tilesIn(b, z).map((t) => t.join('/'))); };
   for (const s of picks) for (const t of own(s)) tiles.add(t);
-  const near = all.filter((s) => !picks.includes(s)).map((s) => [kmBetween(origin, s.location), s]).filter(([km]) => km <= NEAR_KM).sort((a, b) => a[0] - b[0]);
-  for (const [, s] of near) {
+  const add = (s) => {
     const more = own(s).filter((t) => !tiles.has(t));
-    if (tiles.size + more.length > MAX_TILES) break;
+    if (tiles.size + more.length > MAX_TILES) return false;
     for (const t of more) tiles.add(t);
     out.push(s);
-  }
+    return true;
+  };
+  for (const s of starred) if (!out.includes(s)) add(s);
+  const near = all.filter((s) => !out.includes(s)).map((s) => [kmBetween(origin, s.location), s]).filter(([km]) => km <= NEAR_KM).sort((a, b) => a[0] - b[0]);
+  for (const [, s] of near) if (!add(s)) break;
   return out;
 }
 

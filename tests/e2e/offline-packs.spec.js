@@ -86,7 +86,8 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await sheet.locator('[data-pack-remove]').click();
   await sheet.locator('[data-pack-remove]').click();
   await expect(sheet.locator('[data-pack-get="NSW"]')).toBeVisible();
-  expect(await parts(page)).toBe(0);
+  // The app itself stays, so it still opens with no signal.
+  expect(await parts(page)).toBe(list.app.length + 1);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(errors).toEqual([]);
@@ -117,5 +118,24 @@ test('offline map: a cancelled download leaves nothing behind, and an update fet
   await page.evaluate(() => window.__hfOffline.checkPack());
   expect(await page.evaluate(async (h) => Boolean(await (await caches.open('hf-pack-v1')).match(`https://pack.invalid/part/${h}`)), gone)).toBe(false);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-pack')).v)).toBe('next');
+  expect(errors).toEqual([]);
+});
+
+test('nothing downloaded: the app still opens with no signal, on any spot page', async ({ page, context }) => {
+  test.setTimeout(90000);
+  const world = {};
+  const errors = await setUp(context, page, world);
+  // A phone does this by itself a few seconds after opening.
+  await page.evaluate(() => window.__hfOffline.checkPack());
+  expect(await parts(page)).toBe(list.app.length + 1);
+  await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'off');
+  world.offline = true;
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const id = await page.evaluate(async () => (await (await fetch('data/routes-light.json')).json()).routes.findLast((r) => r.options[0]?.mode === 'walk').id);
+  await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
+  await expect(page.locator('#map .hf-route').first()).toBeVisible();
+  await context.setOffline(false);
   expect(errors).toEqual([]);
 });

@@ -193,3 +193,18 @@ test('offline: every route line is in the saved copy, for any spot and for a wal
   await context.setOffline(false);
   expect(errors).toEqual([]);
 });
+
+test('offline: with a signal too weak to answer, the saved app opens after one wait, not one for each file', async ({ page, context }) => {
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
+  await context.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/index.html?data=tests/fixtures/good');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.locator('#map')).toHaveAttribute('data-map-ready', 'true');
+  await page.evaluate(() => window.__hfOffline.saveNow());
+  await context.route(/127\.0\.0\.1:4173/, () => {}); // every request hangs
+  const from = Date.now();
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  expect(Date.now() - from).toBeLessThan(13000);
+});

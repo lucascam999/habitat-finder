@@ -20,6 +20,10 @@ const SHARED_FORECAST = 'https://raw.githubusercontent.com/lucascam999/habitat-f
 const NEW_SIGHTINGS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/sightings/';
 // Weak signal can hang a request for a minute: give up and use the saved copy.
 const STALL_MS = 7000;
+// After one request hangs, read the saved copy first for a while. Files are asked
+// for in turn (page, script, its imports, data), so waiting for each would add up.
+const WEAK_MS = 30000;
+let weakUntil = 0;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -44,13 +48,25 @@ async function fromSaved(req, opts) {
 async function sameOrigin(req) {
   const own = await self.hfPack.respond(req).catch(() => null);
   if (own) return own;
+  if (Date.now() < weakUntil) {
+    const hit = await savedAnswer(req);
+    if (hit) return hit;
+  }
   try {
     return await withTimeout(fetch(req), STALL_MS);
   } catch (err) {
-    const hit = (await self.hfPack.lastResort(req).catch(() => null)) || (await fromSaved(req)) || (req.mode === 'navigate' ? await fromSaved(new URL('./', self.registration.scope).href, { ignoreSearch: true }) || await fromSaved(new URL('index.html', self.registration.scope).href, { ignoreSearch: true }) : null);
+    if (err.message === 'stalled') weakUntil = Date.now() + WEAK_MS;
+    const hit = await savedAnswer(req);
     if (hit) return hit;
     throw err;
   }
+}
+
+/** What the phone has for one of the app's own files, or null. */
+async function savedAnswer(req) {
+  const page = async (path) => fromSaved(new URL(path, self.registration.scope).href, { ignoreSearch: true });
+  return (await self.hfPack.lastResort(req).catch(() => null)) || (await fromSaved(req))
+    || (req.mode === 'navigate' ? (await page('./')) || (await page('index.html')) : null) || null;
 }
 
 // Saved NSW topo tiles first (they change rarely), then the network.

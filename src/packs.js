@@ -18,10 +18,12 @@ const AT_ONCE = 5;
 // A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
 export const SMALL_UPDATE = 8e6;
 
-/** What is on this phone: { at, v, packs: ['NSW'], photos, bytes }, or null. */
-export function readPack() {
-  try { const got = JSON.parse(localStorage.getItem(PACK_KEY)); return got?.packs?.length ? got : null; } catch { return null; }
+/** What is on this phone: { at, v, packs: ['NSW'], photos, bytes }, or null. With no state picked it is the app alone. */
+export function readKept() {
+  try { const got = JSON.parse(localStorage.getItem(PACK_KEY)); return Array.isArray(got?.packs) ? got : null; } catch { return null; }
 }
+/** The same, only when a state was downloaded. */
+export const readPack = () => { const got = readKept(); return got?.packs.length ? got : null; };
 
 /** The live list of states and their parts. */
 export async function fetchList(signal) {
@@ -117,7 +119,7 @@ export async function removePacks() {
 
 /** Tells whether a file of the app is already in a downloaded state. */
 export async function packHolds() {
-  if (!readPack() || !(await caches.has(PACK_CACHE))) return () => false;
+  if (!readKept() || !(await caches.has(PACK_CACHE))) return () => false;
   const { where = {} } = await (await (await caches.open(PACK_CACHE)).match(INSTALLED))?.json() ?? {};
   const here = new URL('./', location.href).href.split(/[?#]/)[0];
   return (url) => url.startsWith(here) && Object.hasOwn(where, url.split(/[?#]/)[0].slice(here.length).replace(/\.json\.gz$/, '.json') || 'index.html');

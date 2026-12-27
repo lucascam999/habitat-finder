@@ -6,7 +6,7 @@
 // something is saved, spins while downloading and has a tick once saved.
 // Tapping it while the topo map saves stops that (Lucas, 26 Dec 2026).
 import { forgetSave, keepStored, needsSave, netOk, readMeta, readMode, register, removeOffline, saveMode, saveOffline, serviceWorkerOk } from './offline.js';
-import { NET_KEY, SMALL_UPDATE, download, fetchList, heldParts, packHolds, plan, readPack, removePacks } from './packs.js';
+import { NET_KEY, SMALL_UPDATE, download, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
 import { OUTLINES, OUTLINE_BOX } from './state-outlines.js';
 import { STATES } from './states.js';
 
@@ -93,7 +93,7 @@ export function mountOffline(o) {
     let text = 'Offline: nothing saved yet';
     if (job && !job.quiet) { state = 'saving'; text = `Downloading ${Math.round(job.share * 100)}%`; }
     else if (saving) { state = 'saving'; text = `Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`; }
-    else if (navigator.onLine === false && (pack || meta?.at)) { state = 'offline'; text = 'No signal: using what is on your phone'; }
+    else if (navigator.onLine === false && (readKept() || meta?.at)) { state = 'offline'; text = 'No signal: using what is on your phone'; }
     else if (pack || (mode !== 'off' && near(meta))) { state = 'ready'; text = 'Saved on your phone, ready offline'; }
     else if (mode !== 'off' && meta?.at) { state = 'old'; text = 'Saved earlier, updating when there is signal'; }
     else if (mode !== 'off') { state = 'on'; text = 'Offline saving on'; }
@@ -177,8 +177,8 @@ export function mountOffline(o) {
     const mode = readMode();
     const net = readNet();
     const small = saving ? `Saving, ${Math.round(progress * 100)}%`
-      : mode !== 'off' && meta?.at ? `Background map around ${meta.spotIds.length} spots near your start point. Saved ${dayOf(meta.at)}.`
-        : 'Background map around the best spots near your start point';
+      : mode !== 'off' && meta?.at ? `Background map around ${meta.spotIds.length} spots: near your start point, and your starred ones. Saved ${dayOf(meta.at)}.`
+        : 'Background map around the best spots near your start point, and your starred spots';
     const seg = el('div', { class: 'off-seg', role: 'group', 'aria-label': 'Update on' }, ...[['wifi', 'Wi-Fi only'], ['always', 'Any signal']].map(([k, label]) => button({ 'aria-pressed': String(net === k), 'data-mode': k }, label, () => {
       try { localStorage.setItem(NET_KEY, k); } catch { /* private mode */ }
       if (readMode() !== 'off') saveMode(k);
@@ -210,7 +210,7 @@ export function mountOffline(o) {
 
   async function startPack(packs, code, quiet = false) {
     if (job || !list) return;
-    const first = !readPack();
+    const first = packs.length > 0 && !readPack();
     const mine = { ctl: new AbortController(), code, share: 0, quiet };
     job = mine;
     jobError = '';
@@ -225,7 +225,7 @@ export function mountOffline(o) {
       // The background map is what a downloaded state lacks, so it comes on with the first one.
       if (first && readMode() === 'off') saveMode(readNet());
     } catch (err) {
-      if (mine.ctl.signal.aborted) { if (!readPack()) await removePacks(); }
+      if (mine.ctl.signal.aborted) { if (!readKept()) await removePacks(); }
       else {
         console.info('[habitat-finder] state download', err.message);
         if (!quiet) jobError = navigator.onLine === false || err.name === 'TypeError' ? 'no signal' : err.name === 'QuotaExceededError' ? 'your phone is full' : err.message;
@@ -251,11 +251,11 @@ export function mountOffline(o) {
     if (removing !== code) { removing = code; drawPage(); return; }
     removing = null;
     const left = readPack().packs.filter((k) => k !== code);
-    if (left.length && list) { await startPack(left, code); return; }
+    // The saved map leaned on the state's files, so save it whole.
+    if (!left.length) forgetSave();
+    if (list) { await startPack(left, code, true); return; }
     await removePacks();
     held = new Set();
-    // The saved map leaned on the state's files, so save it whole.
-    forgetSave();
     draw();
     spotsChanged();
   }
@@ -266,10 +266,15 @@ export function mountOffline(o) {
     drawPage();
   }
 
-  /** Bring a downloaded state up to date: by itself when small or on Wi-Fi, else it waits for a tap. */
+  /**
+   * Bring what the phone keeps up to date: by itself when small or on Wi-Fi,
+   * else it waits for a tap. With no state downloaded that is the app and its
+   * lists, about what one opening used to fetch, so it always opens with no signal
+   * (Lucas could not open a spot in the bush, 27 Dec 2026).
+   */
   async function checkPack() {
-    const pack = readPack();
-    if (!pack || job || !netOk(readNet(), connection())) return;
+    const pack = readKept() ?? { packs: [], photos };
+    if (job || !netOk(readNet(), connection())) return;
     checkedAt = Date.now();
     await askList();
     if (listError || job) return;
