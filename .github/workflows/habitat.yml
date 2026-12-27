@@ -52,8 +52,13 @@ jobs:
           comm -23 all-built.txt redo.txt > built.txt
           echo "$(wc -l < built.txt) tiles already built"
       - id: plan
+        env:
+          AREAS: ${{ inputs.areas }}
         run: |
-          python -I scripts/habitat/region.py tiles ${{ inputs.areas }} > wanted.txt
+          # Through a variable: a line break at the end of the input once cut this command in two,
+          # so nothing was wanted, nothing was built and the run still passed (27 Dec 2026).
+          python -I scripts/habitat/region.py tiles $AREAS > wanted.txt
+          [ -s wanted.txt ] || { echo "No tiles wanted: check the areas input"; exit 1; }
           comm -23 wanted.txt built.txt > tiles.txt
           echo "$(wc -l < wanted.txt) tiles wanted, $(wc -l < tiles.txt) to build"
           # About 40 tiles a shard (at most 64), dealt round robin so each gets a mix of busy and empty ones.
@@ -119,7 +124,9 @@ jobs:
           for d in shards/*/; do [ -d "$d" ] && cp -r "$d". store/; done
           echo "$(ls store/checks | wc -l) tiles in the store"
       - name: Join tiles, check, write the overview
-        run: mkdir -p all && mv store all/store && python -I scripts/habitat/combine.py all habitat ${{ inputs.areas }}
+        env:
+          AREAS: ${{ inputs.areas }}
+        run: mkdir -p all && mv store all/store && python -I scripts/habitat/combine.py all habitat $AREAS
       - name: Publish as release assets
         env:
           GH_TOKEN: ${{ github.token }}
