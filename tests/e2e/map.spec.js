@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
 import { atHour, fakeForecastBody, routeFakeForecast } from './fake-forecast.js';
@@ -311,28 +310,90 @@ test('map: a heatmap that cannot load says so, and Try again brings it', async (
   testInfo.errors_.splice(0, testInfo.errors_.length, ...testInfo.errors_.filter((e) => !/503|data\/heat/.test(e)));
 });
 
-test('an app left open gets the new version when you come back to it, once', async ({ page }) => {
-  // The page as version aaa; then bbb goes live.
-  let live = 'aaa';
-  const stamped = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-  await page.route(/\/index\.html/, (route) => route.fulfill({ contentType: 'text/html', body: stamped.replace('src/main.js"', `src/main.js?v=${live}"`) }));
+test('switching apps and back refreshes nothing, an hour away does', async ({ page }) => {
+  test.setTimeout(60000); // waits for opening to finish fetching, and loads the app twice
+  let last = Date.now();
+  page.on('request', () => { last = Date.now(); });
   await openMap(page);
-  const comeBack = () => page.evaluate(() => { window.stillHere = true; document.dispatchEvent(new Event('visibilitychange')); });
-  await comeBack();
-  await page.waitForTimeout(500);
-  expect(await page.evaluate(() => window.stillHere)).toBe(true);
-  live = 'bbb';
+  // Opening goes on fetching for a while: the top walks' lines are asked for 3 s after their cards are drawn.
+  await expect(page.locator('.spot-card[data-card]').first()).toBeVisible();
+  last = Date.now();
+  await expect.poll(() => Date.now() - last, { timeout: 30000 }).toBeGreaterThan(4000);
+  await page.evaluate(() => {
+    window.stillHere = true;
+    let seen = 'visible';
+    let extra = 0;
+    const real = Date.now.bind(Date);
+    Date.now = () => real() + extra;
+    Object.defineProperty(document, 'visibilityState', { get: () => seen });
+    const say = (v) => { seen = v; document.dispatchEvent(new Event('visibilitychange')); };
+    window.away = (minutes) => { say('hidden'); extra += minutes * 60000; say('visible'); };
+  });
+  const here = () => page.evaluate(() => window.stillHere === true).catch(() => false);
+  const asked = [];
+  page.on('request', (r) => asked.push(r.url()));
+  for (const minutes of [0, 5, 59]) await page.evaluate((m) => window.away(m), minutes);
+  await page.waitForTimeout(1500);
+  expect(await here()).toBe(true);
+  expect(asked).toEqual([]);
   // Never while something is open that a reload would lose.
   await page.locator('#target-chip').click();
-  await comeBack();
+  await page.evaluate(() => window.away(61));
   await page.waitForTimeout(500);
-  expect(await page.evaluate(() => window.stillHere)).toBe(true);
+  expect(await here()).toBe(true);
   await page.keyboard.press('Escape');
-  await comeBack();
-  await expect.poll(() => page.evaluate(() => window.stillHere === undefined).catch(() => false)).toBe(true);
+  await page.evaluate(() => window.away(61));
+  await expect.poll(here).toBe(false);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await expect(page.locator('script[type=module]')).toHaveAttribute('src', 'src/main.js?v=bbb');
   await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+});
+
+test('pulling down refreshes, a short, sideways or scrolled pull does not', async ({ page }) => {
+  await openMap(page);
+  await page.evaluate(() => { window.stillHere = true; });
+  const here = () => page.evaluate(() => window.stillHere === true).catch(() => false);
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const drag = async (x, y, dx, dy) => {
+    await touch('touchStart', x, y);
+    for (let i = 1; i <= 10; i++) await touch('touchMove', x + (dx * i) / 10, y + (dy * i) / 10);
+  };
+  const pull = page.locator('.pull');
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible();
+  await drag(200, 300, 0, 80);
+  await expect(pull).toHaveText('Pull down to refresh');
+  await touch('touchEnd');
+  await expect(pull).toBeHidden();
+  await drag(200, 300, 150, 60);
+  await expect(pull).toBeHidden();
+  await touch('touchEnd');
+  await page.evaluate(() => { document.getElementById('sheet').scrollTop = 200; });
+  await drag(200, 300, 0, 250);
+  await expect(pull).toBeHidden();
+  await touch('touchEnd');
+  expect(await here()).toBe(true);
+  await page.evaluate(() => { document.getElementById('sheet').scrollTop = 0; });
+  await page.waitForTimeout(500); // the fling settles
+  await drag(200, 300, 0, 250);
+  await expect(pull).toHaveText('Let go to refresh');
+  await touch('touchEnd');
+  await expect.poll(here).toBe(false);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'tonight');
+  // Over the map a drag moves the map, so there it is the title bar.
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await page.evaluate(() => { window.stillHere = true; });
+  await drag(200, 400, 0, 200);
+  await touch('touchEnd');
+  await expect(pull).toBeHidden();
+  const bar = await page.locator('.topbar h1').boundingBox();
+  await drag(bar.x + 20, bar.y + 10, 0, 250);
+  await expect(pull).toHaveText('Let go to refresh');
+  if (process.env.PULL_SHOT) await page.screenshot({ path: process.env.PULL_SHOT });
+  await touch('touchEnd');
+  await expect.poll(here).toBe(false);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
 });
 
 test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {
