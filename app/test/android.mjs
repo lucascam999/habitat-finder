@@ -34,10 +34,13 @@ const serve = async () => {
 };
 const stopServing = async () => { server.kill(); server = null; await wait(500); };
 
-const [device] = await android.devices();
-device.setDefaultTimeout(90000);
+let device = null;
 const launch = () => sh(`am start -W -n ${PKG}/.MainActivity`);
 async function openPage() {
+  // A fresh connection each time: the old one holds on to the web view it saw first, gone once the app is swiped away.
+  await device?.close();
+  [device] = await android.devices();
+  device.setDefaultTimeout(90000);
   const view = await device.webView({ pkg: PKG });
   const page = await view.page();
   page.on('pageerror', (e) => console.log('pageerror', e.message));
@@ -198,6 +201,6 @@ try {
 } finally {
   clearInterval(gps);
   server?.kill();
-  await device.close().catch(() => {});
+  await device?.close().catch(() => {});
 }
 process.exit(failed ? 1 : 0);
