@@ -1,0 +1,189 @@
+{
+  "id": "james-barrett-drive-wyperfeld",
+  "name": "James Barrett Nature Drive",
+  "subareaId": "wyperfeld",
+  "location": {
+    "lat": -35.598,
+    "lng": 142.064,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Wyperfeld visitor centre",
+    "lat": -35.58652,
+    "lng": 142.05082,
+    "note": "Car park at the visitor centre, by the Wonga camping area.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has overnight campgrounds on this road and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://hindmarshshire.prelive.opencities.com/files/sharedassets/public/tourism-forms/park-note-wyperfeld-national-park.pdf",
+        "title": "Parks Victoria: Wyperfeld visitor guide: James Barrett Nature Drive is suitable for 2WD",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "fine",
+      "wet": "dry-only",
+      "dirtKm": 11
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "wyperfeld-np",
+  "route": {
+    "kind": "public-road",
+    "name": "James Barrett Nature Drive",
+    "source": {
+      "url": "https://hindmarshshire.prelive.opencities.com/files/sharedassets/public/tourism-forms/park-note-wyperfeld-national-park.pdf",
+      "title": "Parks Victoria: Wyperfeld visitor guide: James Barrett Nature Drive is suitable for 2WD",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.598&lng=142.064&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 49,
+    "last90Days": 8,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee and spinifex on sand",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "dark-spined-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shrubland-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "unbanded-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 14.8,
+    "ascentM": 32,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Cruise slowly on a hot, still night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Sandy in parts: turn back if it is soft",
+    "Watch for kangaroos and emus",
+    "Summer heat can be extreme: carry plenty of water and keep to the night",
+    "Remote: tell someone your plan",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://hindmarshshire.prelive.opencities.com/files/sharedassets/public/tourism-forms/park-note-wyperfeld-national-park.pdf",
+        "title": "Parks Victoria: Wyperfeld visitor guide: James Barrett Nature Drive is suitable for 2WD",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.598&lng=142.064&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Parks Victoria runs this as a scenic drive, with no gate listed. It can close after rain or fire.",
+    "source": {
+      "url": "https://hindmarshshire.prelive.opencities.com/files/sharedassets/public/tourism-forms/park-note-wyperfeld-national-park.pdf",
+      "title": "Parks Victoria: Wyperfeld visitor guide: James Barrett Nature Drive is suitable for 2WD",
+      "checked": "2026-12-27"
+    }
+  },
+  "suburb": "Yaapeet",
+  "state": "VIC"
+}

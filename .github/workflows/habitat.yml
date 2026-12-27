@@ -81,8 +81,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install 'shapely==2.*' numpy
+      - run: python -m pip install 'shapely==2.*' numpy pyarrow
+      - name: Fetch the Victorian vegetation file (made by vic-vegetation.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download habitat-data -p vic-evc.parquet -D /tmp
       - name: Build tiles
+        env:
+          VIC_VEG: /tmp/vic-evc.parquet
         run: python -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }}
       - name: Name the shard
         id: name
