@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { getSnapshot, unpackFeed, gridKey, CHUNK, sharedMaxH, packKept, unpackKept, prefetchShared, fetchEarly } from '../../src/scoring/forecast.js';
 import { fakeForecastBody } from '../e2e/fake-forecast.js';
 import { nightInputs } from '../../src/scoring/weather.js';
-import { packFeed, trimPast, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
+import { packFeed, joinFeed, trimPast, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
 
 const NOW = Date.parse('2026-12-26T05:00:00Z');
 const om = (k) => ({ timezone: 'Australia/Sydney', utc_offset_seconds: 39600, elevation: 100, hourly: { time: ['2026-12-26T00:00', '2026-12-26T01:00'], temperature_2m: [k.length, 20], relative_humidity_2m: [80, 80], precipitation: [0, 0], wind_speed_10m: [5, 5], wind_gusts_10m: [10, 10], cloud_cover: [50, 50], weather_code: [1, 1] }, daily: { time: ['2026-12-26'], temperature_2m_min: [15], sunset: ['2026-12-26T20:05'] } });
@@ -58,6 +58,38 @@ test('spots added since the feed ran are fetched alone; an old feed is not used'
   const calls2 = [];
   await getSnapshot({ places: ps.slice(0, 3), fetcher: async (url) => (url.startsWith('https://feed/') ? ok(old) : openMeteo(calls2)(url)), storage: mem(), now: () => NOW, sharedUrl: 'https://feed/f.json' });
   assert.equal(calls2.length, 1, 'too old: asked directly');
+});
+
+test('new spots nobody can forecast yet never take the others down', async () => {
+  const ps = places(5);
+  const feed = packFeed(Object.fromEntries(keysOf(ps.slice(0, 3)).map((k) => [k, om(k)])), new Date(NOW - 3600000).toISOString());
+  const refused = async (url) => (url.startsWith('https://feed/') ? ok(feed) : { ok: false, status: 429 });
+  const snap = await getSnapshot({ places: ps, fetcher: refused, storage: mem(), now: () => NOW, sharedUrl: 'https://feed/f.json' });
+  assert.equal(snap.stale, false);
+  assert.deepEqual(Object.keys(snap.byKey).sort(), keysOf(ps.slice(0, 3)).sort());
+  // No signal at all, with a kept copy from before the new spots.
+  const store = mem();
+  await getSnapshot({ places: ps.slice(0, 3), fetcher: refused, storage: store, now: () => NOW, sharedUrl: 'https://feed/f.json' });
+  const off = await getSnapshot({ places: ps, fetcher: async () => { throw new Error('offline'); }, storage: store, now: () => NOW + 5 * 3600000, sharedUrl: 'https://feed/f.json' });
+  assert.equal(off.stale, true);
+  assert.equal(Object.keys(off.byKey).length, 3);
+});
+
+test('an overdue shared forecast is still better than none, and says it is old', async () => {
+  const ps = places(3);
+  const at = (h) => packFeed(Object.fromEntries(keysOf(ps).map((k) => [k, om(k)])), new Date(NOW - h * 3600000).toISOString());
+  const get = (feed) => getSnapshot({ places: ps, fetcher: async (url) => (url.startsWith('https://feed/') ? ok(feed) : { ok: false, status: 429 }), storage: mem(), now: () => NOW, sharedUrl: 'https://feed/f.json' });
+  assert.equal((await get(at(10))).stale, true);
+  assert.equal(await get(at(13)), null);
+});
+
+test('new places join the last feed on its own time, unless a new day began', () => {
+  const a = packFeed({ 'b,1': om('b,1') }, '2026-12-26T04:00:00.000Z', 4);
+  const b = packFeed({ 'a,1': om('a,1') }, '2026-12-26T05:00:00.000Z', 4);
+  const both = joinFeed(a, b);
+  assert.deepEqual(Object.keys(both.places), ['a,1', 'b,1']);
+  assert.equal(both.asOf, a.asOf);
+  assert.equal(joinFeed(a, { ...b, hourlyTime: ['2026-12-27T00:00'] }), null);
 });
 
 test('without the feed, a phone asks in pieces of 100 places, never all at once', async () => {
