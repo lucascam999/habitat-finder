@@ -133,6 +133,8 @@ for p in sorted(glob.glob(os.path.join(RAW, 'svtm', '*.json'))):
             continue
         seen.add(oid)
         form = (f['properties'].get('vegForm') or '').split(' (')[0]
+        if form == 'Alpine Complex':  # heath, grassland and bog in one formation: the class picks the zone
+            form = f['properties'].get('vegClass') or form
         z = by_form.get(form)
         if not z:
             continue

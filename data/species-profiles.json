@@ -58788,6 +58788,463 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "southern-corroboree-frog",
+      "summary": "Tiny black and bright yellow frog of the high Snowies. Critically endangered.",
+      "when": {
+        "text": "Calls from December to March, with a peak in January (FrogID).",
+        "peakMonths": [
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Breeds only in summer (FrogID). No weather threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Sphagnum moss bogs and nearby woodland, now in one small group in a remote part of Kosciuszko National Park (FrogID).",
+        "microhabitat": "Nests in moss burrows beside bogs.",
+        "zones": [
+          "wetland-creek",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Only one small wild group is left and its bogs must not be walked on, so leave it be."
+      },
+      "identification": {
+        "features": "Black with bright yellow stripes over the back and legs, and a black belly marbled white or yellow (FrogID).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Northern Corroboree Frog",
+            "howToTell": "Narrower, greener yellow stripes, and it lives further north."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Critically Endangered in NSW (NSW BioNet) and nationally (FrogID). Chytrid fungus is the main cause, and there is a captive breeding program.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "An estimate from the related Brown Toadlet, whose males come back to the same nest patch. Locations are area level only.",
+        "unknown": "No movement study was read beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-corroboree",
+          "title": "FrogID: Southern Corroboree Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Southern_corroboree_frog",
+          "title": "Wikipedia: Southern corroboree frog (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/66981",
+          "title": "iNaturalist taxon: Pseudophryne corroboree",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "spotted-tree-frog",
+      "summary": "Rare frog of rocky mountain streams, put back into one NSW stream after it died out there. Critically endangered.",
+      "when": {
+        "text": "Breeds and calls from October to December (FrogID, NSW BioNet).",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No weather threshold was found. Group frog evidence applies.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Among boulders on fast, rocky mountain streams with natural bush beside them. One re-established group in southern NSW, and scattered places in north-east Victoria (NSW BioNet).",
+        "microhabitat": "Large boulders in the stream; shingle banks for young ones.",
+        "zones": [
+          "wetland-creek",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Only one group is known in NSW, so do not go looking for it. If you see one from a track, log it at area level only."
+      },
+      "identification": {
+        "features": "Grey to olive green, sometimes with dark blotches, warty above, with orange in the groin and behind the legs. Harsh call: warrrk, cruk, cruk (NSW BioNet).",
+        "size": "Up to 6 cm (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Leaf-green River Tree Frog",
+            "howToTell": "Smoother skin and different side colours (FrogID)."
+          }
+        ]
+      },
+      "diet": "Mostly insects (NSW BioNet).",
+      "conservation": "Critically Endangered in NSW and nationally (NSW BioNet). Threats are chytrid fungus and trout, which eat its eggs and tadpoles.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10492",
+          "title": "NSW BioNet profile: Spotted Tree Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-spenceri",
+          "title": "FrogID: Spotted Tree Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632591",
+          "title": "iNaturalist taxon: Dryopsophus spenceri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "guthega-skink",
+      "summary": "Dark, spotted burrowing skink found only above 1,600 m. Endangered.",
+      "when": {
+        "text": "Mates in late spring or early summer, and young are born in February and March (NSW BioNet).",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky snow gum woodland, tussock grassland and heath on granite, from 1,600 m to 2,170 m in the Kosciuszko area and on the Bogong High Plains (NSW BioNet).",
+        "microhabitat": "Shared burrow systems under boulders and thick plants.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny summer morning, stand still on the track and watch the ground beside boulders for a dark skink at a burrow mouth. Stay on the track: burrows collapse easily."
+      },
+      "identification": {
+        "features": "Blackish-brown with grey-brown stripes and many rows of sharp pale spots, and a blackish band on the upper side with two or three rows of pale dots (NSW BioNet).",
+        "size": "Up to 11 cm snout to vent (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "White's Skink",
+            "howToTell": "Has a longer tail, and pale dots with dark outlines. It lives lower down as well."
+          },
+          {
+            "name": "Mountain Skink",
+            "howToTell": "Lacks the long stripes."
+          }
+        ]
+      },
+      "diet": "Mostly insects and other small animals, and some plants (NSW BioNet).",
+      "conservation": "Endangered in NSW and nationally (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Stays in one small area (NSW BioNet), so records mark places where it really lives. Locations are shown at area level only.",
+        "unknown": "No movement study was read beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20251",
+          "title": "NSW BioNet profile: Guthega Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Liopholis&species=guthega",
+          "title": "Reptile Database: Liopholis guthega",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38629",
+          "title": "iNaturalist taxon: Liopholis guthega",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "alpine-she-oak-skink",
+      "summary": "Slender relative of the blue-tongues that hides in alpine grass. Endangered.",
+      "when": {
+        "text": "Pregnant females have been found in summer (NSW BioNet).",
+        "peakMonths": [
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open tussock grass and low heath with few or no trees. In NSW it is known only from Kosciuszko, between Smiggin Holes and Kiandra (NSW BioNet).",
+        "microhabitat": "Inside grass tussocks, and under litter, rocks and logs.",
+        "zones": [
+          "heath-rock",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a mild, sunny morning, scan the tops and sunny sides of grass tussocks beside the track. It spends most of its time hidden, so expect to miss it. Look only: never part the tussocks."
+      },
+      "identification": {
+        "features": "Olive-green to reddish-brown with smooth scales whose dark edges make thin lines along the body, short legs and a tapered tail (NSW BioNet).",
+        "size": "Up to 13 cm snout to vent, about 35 cm in all (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Blue-tongue",
+            "howToTell": "Much bigger and heavier, with bold bands."
+          }
+        ]
+      },
+      "diet": "Snails, insects and other small animals, now and then a small lizard or snake (NSW BioNet).",
+      "conservation": "Endangered in NSW and nationally (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "The furthest one was seen from its first spot was about 45 m (NSW BioNet), so records mark places where it really lives. Locations are shown at area level only.",
+        "unknown": "No movement study was read beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20164",
+          "title": "NSW BioNet profile: Alpine She-oak Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Alpine_she-oak_skink",
+          "title": "Wikipedia: Alpine she-oak skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37012",
+          "title": "iNaturalist taxon: Cyclodomorphus praealtus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mountain-skink",
+      "summary": "Sturdy burrowing skink of rocky mountain woodland. Endangered.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky open woodland and heath from 620 m to 1,800 m in the high country of NSW, the ACT and Victoria (NSW BioNet).",
+        "microhabitat": "Shared burrows under rocks, beside slabs, boulders and big logs.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, stand still and watch the gaps under boulders and big logs beside the track. It basks right at the door of its burrow. Look only: never lift rock."
+      },
+      "identification": {
+        "features": "Grey-brown, either plain-backed with a reddish-brown belly or with blotches along the sides (NSW BioNet).",
+        "size": "Up to 11.1 cm snout to vent (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "White's Skink",
+            "howToTell": "Has pale dots with dark outlines."
+          },
+          {
+            "name": "Guthega Skink",
+            "howToTell": "Has long pale stripes and lives only above 1,600 m."
+          }
+        ]
+      },
+      "diet": "Mostly insects and other small animals, and some small fruit (NSW BioNet).",
+      "conservation": "Endangered in NSW and nationally (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Stays in one small area (NSW BioNet), so records mark places where it really lives. Locations are shown at area level only.",
+        "unknown": "No movement study was read beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20438",
+          "title": "NSW BioNet profile: Mountain Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Liopholis&species=montana",
+          "title": "Reptile Database: Liopholis montana",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/104712",
+          "title": "iNaturalist taxon: Liopholis montana",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "glossy-grass-skink",
+      "summary": "Very shiny little striped skink of wet grass and swamp edges.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rushes, grasses and low, thick plants in damp places beside swamps and creeks (Ecolinc), in south-east Australia and Tasmania (Reptile Database).",
+        "microhabitat": "Low in thick wet grass and on rotting logs.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a mild, sunny day, scan the tops of rushes, tussocks and old logs at the edge of a wet flat from the track. Stay out of the wet ground itself."
+      },
+      "identification": {
+        "features": "Glossy brown with a dark line down the back and a straight-edged white stripe, bordered by black, along each side. No flecks (Ecolinc, Reptile Database).",
+        "size": "Up to 6 cm head and body (Ecolinc)",
+        "lookAlikes": [
+          {
+            "name": "Tussock Skink",
+            "howToTell": "Usually has 5 scales above the eye, not 6, and flecks between the stripes. A clear close photo is needed."
+          }
+        ]
+      },
+      "diet": "Small insects and other small animals (Ecolinc).",
+      "conservation": "Not listed in NSW or nationally; IUCN Data Deficient (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/node/4234",
+          "title": "Ecolinc Victorian grasslands: Glossy Grass Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pseudemoia&species=rawlinsoni",
+          "title": "Reptile Database: Pseudemoia rawlinsoni",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Pseudemoia_rawlinsoni",
+          "title": "Wikipedia: Pseudemoia rawlinsoni (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37746",
+          "title": "iNaturalist taxon: Pseudemoia rawlinsoni",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "monaro-grassland-earless-dragon",
+      "summary": "Tiny striped dragon of the bare Monaro plains near Cooma. Endangered.",
+      "when": {
+        "text": "Eggs are laid from late spring to late summer. Young hatch in late summer and autumn (NSW BioNet).",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Natural grassland and native pasture on the basalt plains between Cooma and Nimmitabel (NSW BioNet).",
+        "microhabitat": "Grass tussocks, half-buried rocks and spider holes.",
+        "zones": [
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "It lives on treeless plains that are mostly private farms, well away from the walks, so it is not one to go looking for."
+      },
+      "identification": {
+        "features": "Three thin white lines from the neck to the tail over patchy brown or reddish bands, and no ear openings (NSW BioNet).",
+        "size": "About 7 cm head and body, 16 cm in all (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Mountain Dragon",
+            "howToTell": "Has visible ear openings and lives in woodland and heath, not open grassland."
+          }
+        ]
+      },
+      "diet": "Ants, spiders and other small animals (NSW BioNet).",
+      "conservation": "Endangered in NSW and nationally (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20380",
+          "title": "NSW BioNet profile: Monaro Grassland Earless Dragon",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/965994",
+          "title": "iNaturalist taxon: Tympanocryptis osbornei",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }
