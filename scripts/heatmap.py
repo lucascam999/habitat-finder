@@ -83,7 +83,7 @@ def grid(q):
 
 
 def blur(a, sigma):
-    r = int(np.ceil(sigma * 3))
+    r = int(np.ceil(sigma * 5))  # far enough that the cut-off never shows as an edge
     k = np.exp(-np.arange(-r, r + 1) ** 2 / (2 * sigma ** 2))
     k /= k.sum()
     for axis in (0, 1):

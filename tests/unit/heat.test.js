@@ -28,12 +28,13 @@ test('squares stay about 4 km, and threatened or rarely seen species are broad a
 });
 
 test('a broad heatmap has no sharp peak: neighbours are always close', () => {
-  for (const f of files.filter((x) => x.broad && x.rows.length)) {
+  for (const f of files.filter((x) => x.broad && x.rows.length && !x.id.includes('sea-'))) {
     const at = (y, x) => parseInt(f.rows[y]?.[x] || '0', 36);
     let step = 0;
-    // Along each row, away from the coast (where a square next door is sea).
-    f.rows.forEach((r, y) => { for (let x = 1; x < r.length - 3; x++) if (at(y, x) && at(y, x + 1) && at(y, x - 1)) step = Math.max(step, Math.abs(2 * at(y, x) - at(y, x - 1) - at(y, x + 1))); });
-    assert.ok(step <= 12, `${f.id}: jumps by ${step} of 35`);
+    // Well inland only: on the coast and lakes a square next door can be water, cut to nothing.
+    const [y0, x1] = [Math.round((-36.4 - f.south) / f.cell), Math.round((150.2 - f.west) / f.cell)];
+    for (let y = y0; y < f.rows.length; y++) for (let x = 1; x < x1; x++) step = Math.max(step, Math.abs(2 * at(y, x) - at(y, x - 1) - at(y, x + 1)));
+    assert.ok(step <= 5, `${f.id}: jumps by ${step} of 35`);
   }
 });
 
