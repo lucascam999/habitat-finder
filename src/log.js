@@ -18,7 +18,7 @@ import {
 } from './walk-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { biggestShifts } from './walk-species.js';
-import { microExport, microOf } from './microhabitat.js';
+import { microExport, microOf, sinceSunset } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { frogMatcher, placeCaptures, readFrogid, writeFrogid } from './frogid.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
@@ -121,6 +121,7 @@ export function renderLog(root, data, ctx = {}) {
   let timer = null;
   let view = 'home'; // home | past | review | patterns
   let reviewId = null;
+  let asking = false; // the after-walk checklist is open
   let busy = false;
   let chosenId = null; // the trail a person picked, never one filled in for them
   const geo = ctx.geolocation === undefined ? globalThis.navigator?.geolocation : ctx.geolocation;
@@ -534,7 +535,7 @@ export function renderLog(root, data, ctx = {}) {
       setActive(null);
       const n = Object.keys(walk.finds).length;
       flash(n ? `Walk saved with ${n} find${n === 1 ? '' : 's'}.` : 'Walk saved with nothing found. That still helps your scores.');
-      openReview(id);
+      openReview(id, { fresh: true });
       return;
     }
     if (walk.gps) tracker.start();
@@ -607,7 +608,9 @@ export function renderLog(root, data, ctx = {}) {
 
   // ---- Night review and patterns ----
 
-  function openReview(id) {
+  /** @param {{ fresh?: boolean }} o  fresh: the walk was just finished or logged, so ask what it was like. */
+  function openReview(id, { fresh = false } = {}) {
+    asking = fresh;
     walkMap()?.close();
     view = 'review';
     reviewId = id;
@@ -841,6 +844,8 @@ export function renderLog(root, data, ctx = {}) {
     }
     return peopleBox.node;
   }
+  // Both ends before sunset. sinceSunset() is null or below 0 while the sun is up.
+  const byDay = (log, loc) => Boolean(loc && log.startedAt && log.endedAt && [log.startedAt, log.endedAt].every((t) => (sinceSunset(t, loc.lat, loc.lng) ?? -1) < 0));
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
   function reviewView(log) {
@@ -883,6 +888,8 @@ export function renderLog(root, data, ctx = {}) {
           });
         },
         joined: log.joined || null,
+        day: byDay(log, spot?.location || log.place),
+        asking: { open: asking, onOpen: (yes) => { asking = yes; }, onChange: (conditions) => patchWalk(log.id, { conditions }) },
         people: ctx.sharing ? peopleNode(log) : null,
         loc: spot?.location || log.place || null, openFinds,
         onAt: (id, time) => {
@@ -1041,7 +1048,7 @@ export function renderLog(root, data, ctx = {}) {
         chosenId = null;
         flash('Walk saved.');
         if (pending.length) photoStore.addPhotos(id, pending).then(() => { logsChanged(); draw(); }).catch(() => {});
-        openReview(id);
+        openReview(id, { fresh: true });
         return;
       }
       draw({ top: true });
