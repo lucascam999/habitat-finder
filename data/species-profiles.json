@@ -72304,6 +72304,1101 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "northern-spadefoot",
+      "summary": "Round, slow burrowing frog that comes up after heavy wet season rain.",
+      "when": {
+        "text": "Calls from December to March (FrogID).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Breeds in the summer wet season after heavy rain (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dry grassland on clay soils across northern Australia, from Western Australia to the Gulf and Cape York. Records reach the plains near Townsville (Atlas of Living Australia) (FrogID).",
+        "microhabitat": "Flooded grass and roadside ditches.",
+        "zones": [
+          "grassy-woodland",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "road-cruise"
+        ],
+        "text": "After heavy summer rain, listen beside flooded grass and scan quiet roads across the plains."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "FrogID: lays its eggs in temporary ponds and flooded ditches."
+      },
+      "identification": {
+        "features": "Olive-grey or brown and round, with four dark brown patches in a cross on the back and sometimes small pale orange spots (FrogID).",
+        "size": "Up to 5.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Ornate Burrowing Frog",
+            "howToTell": "Has blotches and small bumps, not a cross. (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed nationally; IUCN Least Concern (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/notaden-melanoscaphus",
+          "title": "FrogID: Northern Spadefoot",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22081",
+          "title": "iNaturalist taxon: Notaden melanoscaphus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "rock-zigzag-gecko",
+      "summary": "Rock-loving zigzag gecko of the Townsville hills. It was named in 2023.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky country in north-east Queensland (Reptile Database, and where it is recorded). Many records are from Magnetic Island (Atlas of Living Australia).",
+        "microhabitat": "Boulders and rock faces.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, scan granite boulders and rock faces beside the track with a headlamp."
+      },
+      "identification": {
+        "features": "Grey-brown with a paler band down the middle and dark zigzag edges. A pale dot sits at the point of each zigzag, so the dark edge looks broken (Reptile Database).",
+        "size": "To about 6.5 cm snout to vent (Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Queensland Zigzag Gecko",
+            "howToTell": "Has an even, unbroken zigzag and a longer tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Amalosia&species=saxicola",
+          "title": "Reptile Database: Amalosia saxicola",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1545916",
+          "title": "iNaturalist taxon: Amalosia saxicola",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "faint-striped-blind-snake",
+      "summary": "Small, worm-like snake that lives under the ground.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the night snake group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group night snake evidence applies: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Woodland and dry country in north-east Queensland (via Wikipedia).",
+        "microhabitat": "Soil, litter and the ground after rain.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "It is rarely above ground. On a warm, wet night, look for a thin shiny shape crossing the track. Never lift logs, bark or rocks."
+      },
+      "identification": {
+        "features": "Thin and smooth, with tiny dark eye spots, a blunt tail and faint fine stripes along the body (read from its name and its relatives, a judgement call).",
+        "size": "About 18 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Claw-snouted Blind Snake",
+            "howToTell": "Bigger, with a hooked snout seen from the side."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Anilios_broomi",
+          "title": "Wikipedia: Faint-striped blind snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Anilios&species=broomi",
+          "title": "Reptile Database: Anilios broomi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Typhlopidae/Anilios/broomi",
+          "title": "Australian Reptile Online Database: Faint-striped Blind Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539269",
+          "title": "iNaturalist taxon: Anilios broomi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "claw-snouted-blind-snake",
+      "summary": "Blind snake with a hooked snout for digging.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the night snake group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group night snake evidence applies: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Tropical woodland across northern Australia (Central Queensland Coast Landcare Network, Australian Reptile Online Database).",
+        "microhabitat": "Soil, litter and the ground after rain.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "It is rarely above ground. On a warm, wet night, look for a thin shiny shape crossing the track. Never lift logs, bark or rocks."
+      },
+      "identification": {
+        "features": "Long, smooth and worm-like. From the side the snout is hooked, and from above it has three slight lobes (Central Queensland Coast Landcare Network).",
+        "size": "About 40 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Faint-striped Blind Snake",
+            "howToTell": "Smaller, with a rounded snout."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/claw-snouted-blind-snake/",
+          "title": "Central Queensland Coast Landcare Network: Claw-snouted Blind Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Anilios&species=unguirostris",
+          "title": "Reptile Database: Anilios unguirostris",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Typhlopidae/Anilios/unguirostris",
+          "title": "Australian Reptile Online Database: Claw-snouted Blind Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539302",
+          "title": "iNaturalist taxon: Anilios unguirostris",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "hinchinbrook-ctenotus",
+      "summary": "Big, bold striped skink of Hinchinbrook Island and the nearby coast and ranges.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "North-east Queensland, on Hinchinbrook Island and the mainland nearby (Reptile Database). Records reach the Paluma area (Atlas of Living Australia).",
+        "microhabitat": "Open, sunny ground beside cover.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a hot, sunny day, watch open ground between low plants. It dashes, stops, then dashes again."
+      },
+      "identification": {
+        "features": "Large, with clean stripes along the back and pale blotches on a black band high on each side (Reptile Database).",
+        "size": "About 9 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Black-backed Yellow-lined Ctenotus",
+            "howToTell": "Black all over with ten white stripes and no blotches."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=terrareginae",
+          "title": "Reptile Database: Ctenotus terrareginae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/terrareginae",
+          "title": "Australian Reptile Online Database: Hinchinbrook Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37042",
+          "title": "iNaturalist taxon: Ctenotus terrareginae",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-backed-yellow-lined-ctenotus",
+      "summary": "Fast black skink with ten pale stripes.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "North Queensland (Reptile Database). Recorded on Magnetic Island (Atlas of Living Australia).",
+        "microhabitat": "Open, sunny ground beside grass.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a hot, sunny day, watch open ground between grass clumps. It dashes, stops, then dashes again."
+      },
+      "identification": {
+        "features": "Black back and sides with ten white to yellow stripes (Reptile Database).",
+        "size": "About 9 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Hinchinbrook Ctenotus",
+            "howToTell": "Has pale blotches along the side."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=eutaenius",
+          "title": "Reptile Database: Ctenotus eutaenius",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/eutaenius",
+          "title": "Australian Reptile Online Database: Black-backed Yellow-lined Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37109",
+          "title": "iNaturalist taxon: Ctenotus eutaenius",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "striped-tailed-delma",
+      "summary": "Legless lizard with a very long, striped tail. Found only around Mackay and Townsville.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open forest with thick grass, from islands off Mackay to Magnetic Island and the foot of the Paluma Range (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Thick grass.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "By day, walk slowly and watch grassy track edges well ahead. It is very wary."
+      },
+      "identification": {
+        "features": "Grey to reddish-brown and legless, with brown and cream bars on the lips and neck, and dark stripes along the tail (Reptile Database, James Cook University).",
+        "size": "Up to 11.5 cm snout to vent, with a tail up to 40 cm (Central Queensland Coast Landcare Network, James Cook University)",
+        "lookAlikes": [
+          {
+            "name": "Excitable Delma",
+            "howToTell": "Has bold dark bands across the head."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. James Cook University calls it relatively rare near Townsville.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/stripe-tailed-delma/",
+          "title": "Central Queensland Coast Landcare Network: Stripe-tailed Delma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.jcu.edu.au/discover-nature-at-jcu/animals/reptiles-and-amphibians-by-scientific-name/delma-labialis",
+          "title": "James Cook University: Striped-tailed Delma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Delma&species=labialis",
+          "title": "Reptile Database: Delma labialis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Delma/labialis",
+          "title": "Australian Reptile Online Database: Striped-tailed Delma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/36933",
+          "title": "iNaturalist taxon: Delma labialis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "orange-naped-snake",
+      "summary": "Small, slim night snake with an orange patch behind a dark head.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the night snake group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group night snake evidence applies: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern and central Australia. In the Mackay region it seems to like drier woodland (Central Queensland Coast Landcare Network).",
+        "microhabitat": "The ground and quiet roads at night.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "On a warm night, walk or drive slowly and look for a slim, shiny snake on open ground. Keep back: it is venomous, though thought harmless to people."
+      },
+      "identification": {
+        "features": "Orange-brown to reddish-brown with a dark edge to each scale, a dark head, a broad orange to yellow band, then another dark patch (James Cook University).",
+        "size": "To about 65 or 70 cm (Central Queensland Coast Landcare Network, James Cook University)",
+        "lookAlikes": [
+          {
+            "name": "Yellow-naped Snake",
+            "howToTell": "Darker, with a yellow or faded band and no clear dark patch after it."
+          }
+        ]
+      },
+      "diet": "Mostly skinks (James Cook University).",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.jcu.edu.au/discover-nature-at-jcu/animals/reptiles-and-amphibians-by-scientific-name/furina-ornata",
+          "title": "James Cook University: Orange-naped Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/orange-naped-snake/",
+          "title": "Central Queensland Coast Landcare Network: Orange-naped Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Furina&species=ornata",
+          "title": "Reptile Database: Furina ornata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Furina/ornata",
+          "title": "Australian Reptile Online Database: Orange-naped Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35247",
+          "title": "iNaturalist taxon: Furina ornata",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "yellow-naped-snake",
+      "summary": "Small, dark night snake with a yellow collar when young.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the night snake group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group night snake evidence applies: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forest and rocky country in north-east Queensland (via Wikipedia).",
+        "microhabitat": "The ground, near logs and leaf litter.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "On a warm night, scan open ground near logs and litter from the track. Keep back: it is venomous, though not thought dangerous."
+      },
+      "identification": {
+        "features": "Dark grey-brown to black, with a darker head, pale-edged scales and a broad yellow band behind the head that fades with age (James Cook University).",
+        "size": "To about 50 cm (James Cook University)",
+        "lookAlikes": [
+          {
+            "name": "Orange-naped Snake",
+            "howToTell": "Orange-brown, with a second dark patch after the orange band."
+          }
+        ]
+      },
+      "diet": "Skinks (via Wikipedia).",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.jcu.edu.au/discover-nature-at-jcu/animals/reptiles-and-amphibians-by-scientific-name/furina-barnardi",
+          "title": "James Cook University: Yellow-naped Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Yellow-naped_snake",
+          "title": "Wikipedia: Yellow-naped snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Furina&species=barnardi",
+          "title": "Reptile Database: Furina barnardi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Furina/barnardi",
+          "title": "Australian Reptile Online Database: Yellow-naped Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35251",
+          "title": "iNaturalist taxon: Furina barnardi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "sun-loving-litter-skink",
+      "summary": "Tiny skink of leaf litter. Breeding males turn red on the throat and tail.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open forest and creekside forest from Mackay to the Townsville region (Central Queensland Coast Landcare Network).",
+        "microhabitat": "Leaf litter.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside sunny leaf litter and wait. Small skinks come back out within a minute or two."
+      },
+      "identification": {
+        "features": "Very small and brown. Breeding males have a reddish throat and tail (Central Queensland Coast Landcare Network).",
+        "size": "To 3.4 cm snout to vent (Central Queensland Coast Landcare Network)",
+        "lookAlikes": [
+          {
+            "name": "Red-tailed Litter Skink",
+            "howToTell": "Lives further north and is very hard to tell apart."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/sun-loving-litter-skink/",
+          "title": "Central Queensland Coast Landcare Network: Sun-loving Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lygisaurus_zuma",
+          "title": "Wikipedia: Lygisaurus zuma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=zuma",
+          "title": "Reptile Database: Lygisaurus zuma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/zuma",
+          "title": "Australian Reptile Online Database: Sun-loving Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38243",
+          "title": "iNaturalist taxon: Lygisaurus zuma",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "spiny-knob-tailed-gecko",
+      "summary": "Big-headed, prickly ground gecko with a tiny knob on its tail.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry woodland and rocky outcrops in Queensland (via Wikipedia).",
+        "microhabitat": "Open ground between rocks.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "After dark on a warm night, scan bare, stony ground beside the track and quiet dirt roads for a big-headed gecko standing tall."
+      },
+      "identification": {
+        "features": "Large head, big eyes, thin legs, a rough skin covered in small spines, and a very short tail that ends in a small knob (read from the photos here).",
+        "size": "About 11.5 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Fat-tailed Gecko",
+            "howToTell": "Has a fat, leaf-shaped tail and smooth skin."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Nephrurus_asper",
+          "title": "Wikipedia: Spiny knob-tailed gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Nephrurus/asper",
+          "title": "Australian Reptile Online Database: Spiny Knob-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Nephrurus&species=asper",
+          "title": "Reptile Database: Nephrurus asper",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Carphodactylidae/Nephrurus/asper",
+          "title": "Australian Reptile Online Database: Spiny Knob-tailed Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/34198",
+          "title": "iNaturalist taxon: Nephrurus asper",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "stout-bar-sided-skink",
+      "summary": "Solid, bar-sided skink of rocks and trees in dry rainforest.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "From about Townsville south to Injune, in dry rainforest thickets in gullies (Australian Reptile Online Database, citing Greer 1992).",
+        "microhabitat": "Rock faces, trunks and cracks.",
+        "zones": [
+          "heath-rock",
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, look at rocks and trunks where patchy sun gets in. It slips into a crack if you come close."
+      },
+      "identification": {
+        "features": "Brown with dark, ragged bars along the sides and a solid build (read from the photos here).",
+        "size": "About 8 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Northern Bar-sided Skink",
+            "howToTell": "Slimmer. Counting the rows of scales is the sure way to tell."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Eulamprus/sokosoma",
+          "title": "Australian Reptile Online Database: Stout Bar-sided Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Concinnia&species=sokosoma",
+          "title": "Reptile Database: Concinnia sokosoma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Concinnia/sokosoma",
+          "title": "Australian Reptile Online Database: Stout Bar-sided Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539502",
+          "title": "iNaturalist taxon: Concinnia sokosoma",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "saxicoline-sunskink",
+      "summary": "Rock-living sunskink found only in the hills around Townsville.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Boulder country around Townsville, with most records on Magnetic Island and Mount Elliot (Atlas of Living Australia).",
+        "microhabitat": "Granite boulders.",
+        "zones": [
+          "heath-rock",
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside shaded granite boulders and watch their faces. It runs over rock, where other sunskinks stay in the litter."
+      },
+      "identification": {
+        "features": "Slim, with long legs and toes for a sunskink, a coppery head and pale and dark flecks on the body (read from the photos here).",
+        "size": "About 5 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Dark-flecked Garden Sunskink",
+            "howToTell": "Has shorter legs and lives in leaf litter."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lampropholis_mirabilis",
+          "title": "Wikipedia: Lampropholis mirabilis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lampropholis&species=mirabilis",
+          "title": "Reptile Database: Lampropholis mirabilis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lampropholis/mirabilis",
+          "title": "Australian Reptile Online Database: Saxicoline Sunskink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38290",
+          "title": "iNaturalist taxon: Lampropholis mirabilis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "horners-dragon",
+      "summary": "Fast, long-legged dragon with a bold white lip.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Tropical northern Australia (Australian Reptile Online Database). Common around Townsville (Atlas of Living Australia).",
+        "microhabitat": "Low branches, trunks and open ground near trees.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, look for one propped up on a low branch, a log or the ground in open woodland."
+      },
+      "identification": {
+        "features": "Large and robust, with a long head, a broad white stripe along both lips and a pale stripe from the eye to the ear. A white spot sits on the ear (Reptile Database, Australian Reptile Online Database).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Gilbert's Dragon",
+            "howToTell": "Has no clear white spot on the ear."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lophognathus&species=horneri",
+          "title": "Reptile Database: Lophognathus horneri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Lophognathus/horneri",
+          "title": "Australian Reptile Online Database: Horner's Dragon",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Lophognathus/horneri",
+          "title": "Australian Reptile Online Database: Horner's Dragon",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/889747",
+          "title": "iNaturalist taxon: Lophognathus horneri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "speckled-worm-skink",
+      "summary": "Legless burrowing skink that looks like a big worm.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forest and shrubland in Queensland, from Cairns to around Glenden (via Wikipedia, Central Queensland Coast Landcare Network).",
+        "microhabitat": "Loose soil and deep litter.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "It lives under the ground. After warm rain, watch for a thick, worm-like lizard crossing the track. Never lift logs, bark or rocks."
+      },
+      "identification": {
+        "features": "Long and legless with fine dark flecks, a blunt head and no ear holes. It has eyelids that move, unlike a snake (via Wikipedia, and read from the photos here).",
+        "size": "About 10.8 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Claw-snouted Blind Snake",
+            "howToTell": "Has no eyelids, only a small dark eye spot."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Praeteropus_gowi",
+          "title": "Wikipedia: Speckled worm-skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/speckled-worm-skink/",
+          "title": "Central Queensland Coast Landcare Network: Speckled Legless-skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Praeteropus&species=gowi",
+          "title": "Reptile Database: Praeteropus gowi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Praeteropus/gowi",
+          "title": "Australian Reptile Online Database: Speckled Worm-skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1304681",
+          "title": "iNaturalist taxon: Praeteropus gowi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "magnetic-island-dwarf-skink",
+      "summary": "Tiny skink known only from Magnetic Island.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Lowlands of Magnetic Island, in dry-season paperbark swamps and places with thick leaf litter (Australian Reptile Online Database, citing Vanderduys 2006).",
+        "microhabitat": "Thick leaf litter.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside sunny leaf litter and wait. Small skinks come back out within a minute or two."
+      },
+      "identification": {
+        "features": "Tiny and drab brown, with darker sides and a pale throat (Australian Reptile Online Database, Reptile Database).",
+        "size": "About 2.2 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Dark-flecked Garden Sunskink",
+            "howToTell": "Much bigger, with a copper head."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pygmaeascincus&species=sadlieri",
+          "title": "Reptile Database: Pygmaeascincus sadlieri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Pygmaeascincus/sadlieri",
+          "title": "Australian Reptile Online Database: Magnetic Island Dwarf Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/540157",
+          "title": "iNaturalist taxon: Pygmaeascincus sadlieri",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }
