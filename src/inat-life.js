@@ -85,6 +85,7 @@ export function inatLifeRows(observations, speciesByTaxon) {
   for (const o of observations || []) {
     const t = o?.taxon;
     if (!t || !o.observed_on || !['species', 'subspecies', 'variety', 'hybrid'].includes(t.rank)) continue;
+    if (o.sound && !o.agreed) continue; // a call counts once someone on iNaturalist agrees
     let ourId = speciesByTaxon.get(t.id) || null;
     let taxonId = t.id;
     if (!ourId) {
@@ -93,8 +94,8 @@ export function inatLifeRows(observations, speciesByTaxon) {
     if (!ourId && t.rank !== 'species' && t.min_species_taxon_id) taxonId = t.min_species_taxon_id;
     const key = ourId || `inat-${taxonId}`;
     const cur = rows.get(key);
-    if (!cur) rows.set(key, { id: ourId, taxonId, name: t.name, commonName: t.preferred_common_name || t.name, first: o.observed_on, count: 1 });
-    else { cur.count += 1; if (o.observed_on < cur.first) cur.first = o.observed_on; }
+    if (!cur) rows.set(key, { id: ourId, taxonId, name: t.name, commonName: t.preferred_common_name || t.name, first: o.observed_on, count: 1, ...(o.sound ? { heard: true } : {}) });
+    else { cur.count += 1; if (!o.sound) delete cur.heard; if (o.observed_on < cur.first) cur.first = o.observed_on; }
   }
   return [...rows.values()];
 }
@@ -150,7 +151,7 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
         const t = o.taxon;
         const f = slimFind(o);
         if (f) finds.push(f);
-        if (t) keep.push({ observed_on: o.observed_on, taxon: { id: t.id, rank: t.rank, name: t.name, preferred_common_name: t.preferred_common_name, ancestor_ids: t.ancestor_ids, min_species_taxon_id: t.min_species_taxon_id } });
+        if (t) keep.push({ observed_on: o.observed_on, ...(o.sounds?.length && !o.photos?.length ? { sound: true, agreed: o.quality_grade === 'research' } : {}), taxon: { id: t.id, rank: t.rank, name: t.name, preferred_common_name: t.preferred_common_name, ancestor_ids: t.ancestor_ids, min_species_taxon_id: t.min_species_taxon_id } });
       }
       if (results.length < 200) break;
     }

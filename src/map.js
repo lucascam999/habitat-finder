@@ -1,6 +1,7 @@
 // Map tab: basemaps, public bushland, the 4 habitat zones and spot markers.
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
+import { fetchTile } from './habitat-tile.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter.js';
@@ -93,21 +94,6 @@ async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.json();
-}
-
-/**
- * One habitat tile. The live site keeps its tiles gzipped (index.gz, written by
- * scripts/habitat/pack.sh) so the whole state fits in what GitHub Pages allows.
- * The two first bytes say if it still needs unpacking: a server may do it itself.
- */
-async function fetchTile(url, gz) {
-  if (!gz) return fetchJson(url);
-  const res = await fetch(`${url}.gz`);
-  if (!res.ok) throw new Error(`${url}.gz: HTTP ${res.status}`);
-  const buf = await res.arrayBuffer();
-  const [a, b] = new Uint8Array(buf, 0, 2);
-  const body = a === 0x1f && b === 0x8b ? new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')) : buf;
-  return new Response(body).json();
 }
 
 // The overview is the map's biggest file: start it with the app, not after the data.
