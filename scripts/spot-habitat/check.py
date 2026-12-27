@@ -4,8 +4,8 @@ Usage: python3 -I scripts/spot-habitat/check.py <cacheDir> [<spotId> ...]
 (no ids = every spot). Needs numpy, scipy, rasterio and shapely. The first run
 with an empty cacheDir takes about 3 minutes (creek lines for greater Sydney).
 Spots inside BOX are measured together. A spot outside it gets its own box,
-PAD degrees past its route on every side, so this works anywhere in Australia
-that has NSW creek lines. Rivers that rise outside that box are measured on the
+PAD degrees past its route on every side. Outside NSW the maps come from
+scripts/states/<state>.py. Rivers that rise outside that box are measured on the
 part inside it.
 
 For every route option it measures:
@@ -56,7 +56,8 @@ COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_
 FIRES = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Fire/NPWS_Fire_History/MapServer/0'
 GEOLOGY = 'https://spatial.industry.nsw.gov.au/arcgis/rest/services/Minerals/NSW_SeamlessGeology_Zone56_%s/MapServer/%d'
 ROCK_BOX = (150.78, -33.99, 151.45, -33.44)  # what data/geology/rock.json covers
-K = np.array([111320 * math.cos(math.radians(33.65)), 110574])
+LAT = -33.65  # the scale NSW is measured with; other states use their own latitude
+K = np.array([111320 * math.cos(math.radians(LAT)), 110574])
 NEAR, WIDE = 100, 300
 CLEAN_PCT = 5  # effective imperviousness of a lightly built catchment, Tippler et al. 2012
 FARM_PCT = 10  # cleared land; Tunks and Colah Creeks (11 and 17%) measured off the clean range
@@ -268,6 +269,13 @@ def box_for(route):
     return down(min(xs)), down(min(ys)), up(max(xs)), up(max(ys))
 
 
+def scale(lat):
+    """Measure in metres at this latitude from here on."""
+    K[0] = 111320 * math.cos(math.radians(lat))
+    habitat_tile.cache_clear()
+    mapped_rock.cache_clear()
+
+
 def main(cache, ids):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
@@ -275,6 +283,17 @@ def main(cache, ids):
     routes = {r['id']: r for r in load('routes.json')['routes']}
     old = {r['id']: r for r in json.loads(OUT.read_text())['checks']} if OUT.exists() else {}
     todo = ids or list(spots)
+    for lat, band in streams.states.bands(todo, lambda i: tuple(routes[i]['options'][0]['path'][0]), LAT):
+        scale(lat)
+        check_band(cache, band, spots, routes, old)
+    head = ('{"schemaVersion":1,"source":"NSW Water Theme, DCCEEW Estuaries, NPWS Fire History, ESA WorldCover 2021","checks":[\n')
+    OUT.write_text(head + ',\n'.join(json.dumps(old[i], separators=(',', ':')) for i in spots if i in old) + '\n]}\n')
+    subprocess.run(SYNC, check=True)  # save the records that changed
+    print(f'{len(todo)} spots checked. Now run: node --test tests/unit/spot-habitat.test.js')
+
+
+def check_band(cache, todo, spots, routes, old):
+    """Measure these spots, which share one scale, into old."""
     groups = defaultdict(list)
     for i in todo:
         groups[box_for(routes[i])].append(i)
@@ -321,10 +340,6 @@ def main(cache, ids):
                 else:
                     print(f"{i}: the route changed, so its reviews were dropped. Look again and write new ones: {json.dumps(was['reviewed'])}")
             old[i] = rec
-    head = ('{"schemaVersion":1,"source":"NSW Water Theme, DCCEEW Estuaries, NPWS Fire History, ESA WorldCover 2021","checks":[\n')
-    OUT.write_text(head + ',\n'.join(json.dumps(old[i], separators=(',', ':')) for i in spots if i in old) + '\n]}\n')
-    subprocess.run(SYNC, check=True)  # save the records that changed
-    print(f'{len(todo)} spots checked. Now run: node --test tests/unit/spot-habitat.test.js')
 
 
 if __name__ == '__main__':

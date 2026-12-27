@@ -16,7 +16,7 @@ Work is done one zoom 10 cell at a time, in parallel, so the area can keep growi
 (two 100 km circles took 40 minutes as one big union; per cell it scales with area).
 Fails if any tile reported an overlap with private land.
 """
-import glob, json, math, os, shutil, sys
+import glob, importlib.util, json, math, os, shutil, sys
 from datetime import date
 from multiprocessing import Pool
 import numpy as np
@@ -57,6 +57,17 @@ def cut(a, b):
         return shapely.intersection(a, b)
     except shapely.errors.GEOSException:
         return shapely.intersection(shapely.make_valid(a), shapely.make_valid(b), grid_size=0.01)
+
+
+spec = importlib.util.spec_from_file_location('states', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'states', 'states.py'))
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
+
+
+def state_credits(tiles):
+    """The maps of every other state these tiles reach."""
+    found = {s for t in tiles for s in states.states_in(shapely.transform(cell_box(*map(int, t.split('_')), TILE_ZOOM), to_deg).bounds)}
+    return [c for s in sorted(found - {'NSW'}) for c in states.adapter(s).CREDITS]
 
 
 def cell_box(x, y, z):
@@ -300,6 +311,7 @@ if __name__ == '__main__':
             {'title': 'NPWS managed land', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0', 'checked': today},
             {'title': 'NSW LEP land zoning', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2', 'checked': today},
             {'title': 'NSW property boundaries (Spatial Services)', 'url': 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12', 'checked': today},
+            *({**c, 'checked': today} for c in state_credits(tiles)),
             {'title': 'Zone mapping (data/habitat-zones.json)', 'url': 'https://github.com/lucascam999/habitat-finder/blob/main/data/habitat-zones.json', 'checked': today}
         ]
     }

@@ -40,7 +40,11 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
 subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
 OUT = os.path.join(ROOT, 'data', 'feasibility.json')
-KX, KY = 111320 * math.cos(math.radians(-33.65)), 110574
+LAT = -33.65  # the scale NSW is measured with; other states use their own latitude
+KX, KY = 111320 * math.cos(math.radians(LAT)), 110574
+spec = importlib.util.spec_from_file_location('states', os.path.join(ROOT, 'scripts', 'states', 'states.py'))
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
 STEP = 10
 FOOT = {'footway', 'path', 'steps', 'track', 'pedestrian', 'cycleway', 'bridleway'}
 MAIN = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary'}
@@ -167,11 +171,8 @@ def sibling(name):
     spec.loader.exec_module(module)
     return module
 
-def main(ids):
-    spots = {s['id']: s for s in load('spots.json')['spots']}
-    routes = {r['id']: r for r in load('routes.json')['routes']}
-    old = {r['id']: r for r in load('feasibility.json')['checks']} if os.path.exists(OUT) else {}
-    todo = ids or list(spots)
+def check_band(todo, spots, routes, old):
+    """Measure these spots, which share one scale, into old."""
     pts = [p for i in todo for o in routes.get(i, {}).get('options', []) for p in o['path']] + [(spots[i]['parking']['lat'], spots[i]['parking']['lng']) for i in todo]
     pad = 0.012
     m = Map(*fetch((min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)))
@@ -190,6 +191,16 @@ def main(ids):
             if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]: rec['reviewed'] = was['reviewed']
             else: print(f"{i}: the route or parking changed, so its reviews were dropped. Look again and write new ones: {json.dumps(was['reviewed'])}")
         old[i] = rec
+
+def main(ids):
+    global KX
+    spots = {s['id']: s for s in load('spots.json')['spots']}
+    routes = {r['id']: r for r in load('routes.json')['routes']}
+    old = {r['id']: r for r in load('feasibility.json')['checks']} if os.path.exists(OUT) else {}
+    todo = ids or list(spots)
+    for lat, band in states.bands(todo, lambda i: (spots[i]['parking']['lat'], spots[i]['parking']['lng']), LAT):
+        KX = 111320 * math.cos(math.radians(lat))
+        check_band(band, spots, routes, old)
     checks = [old[i] for i in spots if i in old]
     with open(OUT, 'w') as f:
         f.write('{"schemaVersion":1,"source":"OpenStreetMap contributors, ODbL, via Overture Maps %s","checks":[\n' % RELEASE)
