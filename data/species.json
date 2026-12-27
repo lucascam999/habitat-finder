@@ -7139,44 +7139,6 @@
       ]
     },
     {
-      "id": "jungle-carpet-python",
-      "commonName": "Jungle Carpet Python",
-      "scientificName": "Morelia spilota cheynei",
-      "group": "snakes",
-      "taxon": "snake",
-      "family": "Pythonidae",
-      "activity": "nocturnal",
-      "threatened": false,
-      "inatTaxonId": 32172,
-      "inatRollupId": 50238,
-      "inatRollupLat": {
-        "above": -18.5
-      },
-      "notes": "Activity class: nocturnal. About half of 200 timed iNaturalist records are between 7pm and 5am, though people are out mostly by day (28 Dec 2026). Plain Carpet Python records north of 18.5 S count as this one: iNaturalist has 440 records named as this subspecies between 15 and 18.5 S against 79 of the coastal one, and 8 against 355 around Townsville (judgement call).",
-      "sources": [
-        {
-          "url": "https://www.inaturalist.org/taxa/32172",
-          "title": "iNaturalist taxon: Morelia spilota cheynei",
-          "checked": "2026-12-28"
-        },
-        {
-          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/jungle-carpet-python",
-          "title": "Toohey Forest Environmental Education Centre: jungle carpet python",
-          "checked": "2026-12-28"
-        },
-        {
-          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Morelia/spilota",
-          "title": "Australian Reptile Online Database: Carpet Python",
-          "checked": "2026-12-28"
-        },
-        {
-          "url": "https://doi.org/10.1071/ZO26034",
-          "title": "Natusch et al. 2026, Notes on the natural history of the carpet python, Australian Journal of Zoology 74",
-          "checked": "2026-12-28"
-        }
-      ]
-    },
-    {
       "id": "white-crowned-snake",
       "commonName": "White-crowned Snake",
       "scientificName": "Cacophis harriettae",
@@ -11889,6 +11851,184 @@
         {
           "url": "https://grasslands.ecolinc.vic.edu.au/fieldguide/fauna/lowland-copperhead",
           "title": "Ecolinc, Grasslands: Lowland Copperhead",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "lowlands-earless-skink",
+      "commonName": "Lowlands Earless Skink",
+      "scientificName": "Hemiergis peronii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38366,
+      "notes": "Activity class is a judgement call: no source read states its active hours. It lives mostly in litter and loose sand and is never used as a night target.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38366",
+          "title": "iNaturalist taxon: Hemiergis peronii",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/download/biostor-114344/biostor-114344.pdf",
+          "title": "Smyth 1968, The distribution and life history of the skink Hemiergis peronii, Transactions of the Royal Society of South Australia 92",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "striped-worm-lizard",
+      "commonName": "Striped Worm-lizard",
+      "scientificName": "Aprasia striolata",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Pygopodidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "status": {
+        "vic": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr655",
+            "title": "Victorian threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "nsw": {
+          "level": "NL",
+          "source": {
+            "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "NL",
+          "source": {
+            "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2472817",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
+      "inatTaxonId": 36950,
+      "notes": "Activity class: believed to be active by day (Victorian assessment 2021). Endangered in Victoria.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/36950",
+          "title": "iNaturalist taxon: Aprasia striolata",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Aprasia_striolata_12150.pdf",
+          "title": "Victorian threatened species assessment 2021: Striped Worm-Lizard",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.swifft.net.au/cb_pages/sp_striped_worm-lizard.php",
+          "title": "SWIFFT: Striped Worm-lizard",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-smooth-froglet",
+      "commonName": "Southern Smooth Froglet",
+      "scientificName": "Geocrinia laevis",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Myobatrachidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 25248,
+      "notes": "Activity class is a judgement call, like the Eastern Smooth Froglet: frog surveys are done at night, but the sources do not state calling hours.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/25248",
+          "title": "iNaturalist taxon: Geocrinia laevis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/geocrinia-laevis",
+          "title": "FrogID: Southern Smooth Froglet",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-whites-skink",
+      "commonName": "Southern White's Skink",
+      "scientificName": "Liopholis whitii",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 38592,
+      "notes": "Activity class: diurnal (Museums Victoria). Split in 2026: animals in Queensland, NSW, the ACT and north-east Victoria are the Northern White's Skink.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38592",
+          "title": "iNaturalist taxon: Liopholis whitii",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.11646/zootaxa.5792.3.2",
+          "title": "Parkin et al. 2026, Zootaxa 5792: 457-493 (White's skink complex)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/10627",
+          "title": "Museums Victoria: White's Skink",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "jungle-carpet-python",
+      "commonName": "Jungle Carpet Python",
+      "scientificName": "Morelia spilota cheynei",
+      "group": "snakes",
+      "taxon": "snake",
+      "family": "Pythonidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 32172,
+      "inatRollupId": 50238,
+      "inatRollupLat": {
+        "above": -18.5
+      },
+      "notes": "Activity class: nocturnal. About half of 200 timed iNaturalist records are between 7pm and 5am, though people are out mostly by day (28 Dec 2026). Plain Carpet Python records north of 18.5 S count as this one: iNaturalist has 440 records named as this subspecies between 15 and 18.5 S against 79 of the coastal one, and 8 against 355 around Townsville (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/32172",
+          "title": "iNaturalist taxon: Morelia spilota cheynei",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/jungle-carpet-python",
+          "title": "Toohey Forest Environmental Education Centre: jungle carpet python",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Morelia/spilota",
+          "title": "Australian Reptile Online Database: Carpet Python",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.1071/ZO26034",
+          "title": "Natusch et al. 2026, Notes on the natural history of the carpet python, Australian Journal of Zoology 74",
           "checked": "2026-12-28"
         }
       ]

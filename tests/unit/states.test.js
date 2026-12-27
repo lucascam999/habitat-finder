@@ -70,3 +70,12 @@ test('a plain carpet python is a Diamond Python in East Gippsland and the inland
   assert.equal(isInland(-36.65, 144.22), true);
   assert.equal(isInland(-36.4, 148.4), true, 'north of 37.2 S the old line holds');
 });
+
+test("White's Skink: an old southern name east of Cape Conran means the northern animal", async () => {
+  const { taxonMap } = await import('../../src/scoring/local.js');
+  const both = [{ id: 'north', inatTaxonId: 1677839 }, { id: 'south', inatTaxonId: 38592 }];
+  assert.equal(taxonMap(both, -37.53, 149.74).get(38592), 'north');
+  assert.equal(taxonMap(both, -37.8, 148.74).get(38592), 'south');
+  assert.equal(taxonMap(both, -37.2, 142.4).get(38592), 'south');
+  assert.equal(taxonMap(both).get(38592), 'south', 'with no place, a record keeps its own name');
+});

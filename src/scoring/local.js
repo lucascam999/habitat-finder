@@ -39,9 +39,14 @@ export function since90(date) {
 export const isInland = (lat, lng) => lat < -23 && lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : 151.6);
 /** A species that is wild further north: south of its line a record is an escaped pet, a stowaway or a moved animal. */
 export const isStray = (s, lat) => s?.nativeNorthOf !== undefined && lat !== undefined && lat <= s.nativeNorthOf;
-export const taxonMap = (species, lat = -33.7, lng = 153.5) => {
-  const here = ({ above = -90, below = 90, inland = false } = {}) => lat > above && lat <= below && inland === isInland(lat, lng);
-  return new Map(species.filter((s) => s.inatTaxonId).flatMap((s) => [[s.inatTaxonId, s.id], ...(s.inatRollupId && here(s.inatRollupLat) ? [[s.inatRollupId, s.id]] : [])]));
+const [NORTHERN_SKINK, SOUTHERN_SKINK, SKINK_LINE] = [1677839, 38592, 149.2];
+export const taxonMap = (species, lat = -33.7, lng = null) => {
+  const here = ({ above = -90, below = 90, inland = false } = {}) => lat > above && lat <= below && inland === isInland(lat, lng ?? 153.5);
+  const map = new Map(species.filter((s) => s.inatTaxonId).flatMap((s) => [[s.inatTaxonId, s.id], ...(s.inatRollupId && here(s.inatRollupLat) ? [[s.inatRollupId, s.id]] : [])]));
+  // White's Skink was split in 2026 and many old records keep the southern name. The paper's own animals from
+  // Genoa and Mallacoota are the northern one and Cape Conran's the southern (doi.org/10.11646/zootaxa.5792.3.2).
+  if (lng !== null && lng >= SKINK_LINE && map.has(NORTHERN_SKINK) && map.has(SOUTHERN_SKINK)) map.set(SOUTHERN_SKINK, map.get(NORTHERN_SKINK));
+  return map;
 };
 
 function countsBySpecies(resp, species, lat, lng) {
