@@ -61,7 +61,7 @@ test('a made-up walk along a main road, behind houses, with a bad pin, is caught
   assert.ok(unsettled(found, [{ issue: 'parking' }]).every((p) => p.issue !== 'parking'));
 });
 
-test('a catchment or an Aboriginal Place stops a walk and a cruise, and only a near miss can be settled', () => {
+test('a catchment stops a walk and a cruise; a declared Aboriginal Place needs the land manager page that invites visitors, and passing near one is fine', () => {
   const spot = { route: { name: 'Test Track' }, difficulty: {} };
   const route = { options: [{ id: 'a', pick: 'main' }] };
   const schema = readJson('schemas/feasibility.schema.json');
@@ -72,9 +72,12 @@ test('a catchment or an Aboriginal Place stops a walk and a cruise, and only a n
     const issues = (more) => problems(spot, route, { parkingToRoadM: 0, options: [{ ...o, ...more }] }).map((p) => p.issue);
     assert.deepEqual(issues({ noEntryM: 0, aboriginalPlace: 'clear' }), []);
     assert.deepEqual(issues({ noEntryM: 1, aboriginalPlace: 'inside' }), ['no-entry', 'aboriginal-inside']);
-    assert.deepEqual(issues({ noEntryM: 0, aboriginalPlace: 'near' }), ['aboriginal-place']);
+    assert.deepEqual(issues({ noEntryM: 0, aboriginalPlace: 'near' }), []);
     assert.deepEqual(issues({}), ['no-entry', 'aboriginal-untested']);
   }
-  assert.ok(canReview.includes('aboriginal-place'));
-  for (const never of ['no-entry', 'aboriginal-inside', 'aboriginal-untested']) assert.ok(!canReview.includes(never), never);
+  assert.ok(canReview.includes('aboriginal-inside'));
+  for (const c of readJson('data/feasibility.json').checks) {
+    for (const r of (c.reviewed || []).filter((x) => x.issue === 'aboriginal-inside')) assert.match(r.reason, /https:\/\/\S+/, `${c.id}: link the page that invites visitors`);
+  }
+  for (const never of ['no-entry', 'aboriginal-untested']) assert.ok(!canReview.includes(never), never);
 });

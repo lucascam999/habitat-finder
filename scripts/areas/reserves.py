@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CLASSES = ['park', 'nature_reserve', 'species_management_area', 'recreation_ground', 'environmental', 'conservation']
 MAX_KM2 = 40  # bigger shapes are parks the NPWS layer has, or marine and world heritage areas
 # National parks come from the NPWS layer. Clubs, schools and paid places are not open bush.
-SKIP = re.compile(r'golf|school|college|private|cemetery|memorial gardens|scout|caravan|holiday|zoo|wildlife park|showground|racecourse|retirement|aborigin|engraving', re.I)
+SKIP = re.compile(r'golf|school|college|private|cemetery|memorial gardens|scout|caravan|holiday|zoo|wildlife park|showground|racecourse|retirement', re.I)
 
 
 def main():

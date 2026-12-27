@@ -92,11 +92,10 @@ def main(src, reserves, habitat, cache, out):
         track = sum(lines[i].intersection(bush).length for i in hits)
         rec = {'key': key, 'name': name, 'kind': 'reserve', 'at': [lat, lng], 'trackM': round(track), 'bushTrackM': round(track), 'live': [], 'kmFrom': from_km,
                'habitatScore': round(10 * sum(g.area * weight[z] for z, g in bits) / area, 1)}
-        if short.cultural(name): rec.update(status='left out', why='no entry, or a cultural site')
-        elif len(live.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'live'
+        if len(live.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'live'
         elif len(listed.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'listed'
         elif track < MIN_TRACK_M: rec.update(status='left out', why=f'under {MIN_TRACK_M} m of track in bush on any map')
-        elif inside(CATCHMENT, lat, lng, 'schedule=1'): rec.update(status='left out', why='no entry, or a cultural site')
+        elif inside(CATCHMENT, lat, lng, 'schedule=1'): rec.update(status='left out', why='no entry')
         elif inside(ESTATE, lat, lng): added['inside a national park, already checked as part of it'] += 1; continue
         else:
             rec.update(status='put back', why='its name is only on the government map' if key.startswith('gov') else 'no walk found on its land')

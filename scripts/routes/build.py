@@ -37,6 +37,7 @@ PUBLIC_ZONES = {'RE1', 'C1', 'C2'}
 ESTATE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0'
 # Sydney Metro vegetation map: Saline Wetlands (mangrove, saltmarsh) mark tidal water.
 VEG = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2'
+SITE_M = 80  # a published place to stop and look at must be this close to the track
 TIDAL_M = 60  # a creek stop this close to saline wetland is treated as tidal (stops sit on the line, banks are wider)
 LAT0 = math.radians(-33.75)
 KX, KY = 111320 * math.cos(LAT0), 110574
@@ -741,9 +742,12 @@ def main():
                 stops = find_stops(line, creeks, falls, contours, ctree, cruise=o['mode'] == 'cruise', saline=saline)
                 if r.get('noRockStops'): stops = [s for s in stops if s['kind'] != 'rock']  # steep contours that are dunes or banks, not rock (reason in the recipe)
                 for st in o.get('stops', []):  # hand-written notes, e.g. where to turn back
-                    want = min(st['atM'], one_way) if 'atM' in st else st['atFrac'] * one_way
-                    stops.append({'kind': 'note', 'd': want, 'title': st['title'], 'habitat': st['habitat'], 'text': st['text']})
-                if o['mode'] == 'walk' and not [s for s in stops if s['kind'] != 'note'] and samples:
+                    if 'near' in st:  # [lng, lat] the source publishes: the stop sits on the track beside it
+                        there = Point(m(st['near'])); want = line.project(there)
+                        if line.distance(there) > SITE_M: raise SystemExit(f"{r['spotId']}/{o['id']}: {st['title']} is {line.distance(there):.0f} m from the track")
+                    else: want = min(st['atM'], one_way) if 'atM' in st else st['atFrac'] * one_way
+                    stops.append({'kind': st.get('kind', 'note'), 'd': want, 'title': st['title'], 'habitat': st['habitat'], 'text': st['text'], **({'source': st['source']} if 'source' in st else {})})
+                if o['mode'] == 'walk' and not [s for s in stops if s['kind'] not in ('note', 'site')] and samples:
                     # No mapped water or rock: one stop in the middle, in whatever
                     # habitat the map shows there.
                     zd = min(samples, key=lambda x: abs(x[0] - one_way / 2))
@@ -756,7 +760,7 @@ def main():
                     opt['stops'] = []
                     for i, st in enumerate(stops):
                         lat_lng = ll(line.interpolate(st['d']).coords[0])
-                        opt['stops'].append({'n': i + 1, 'kind': st['kind'], 'title': st['title'], 'at': [round(lat_lng[1], 5), round(lat_lng[0], 5)], 'habitat': st['habitat'], 'text': st['text']})
+                        opt['stops'].append({'n': i + 1, 'kind': st['kind'], 'title': st['title'], 'at': [round(lat_lng[1], 5), round(lat_lng[0], 5)], 'habitat': st['habitat'], 'text': st['text'], **({'source': st['source']} if 'source' in st else {})})
                 print(f"{r['spotId']}/{o['id']}: stops {[s['kind'] for s in opt.get('stops', [])]} main-road {busy:.0f} m, {opt['lengthKm']} km, climb {total_up} m, steepest {steep}%, {level}, mix {mix}, off-bushland links {off:.0f} m")
                 return opt
         for o in r['options'] + auto:

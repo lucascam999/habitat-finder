@@ -18,8 +18,8 @@ Closing hours never rule a walk out (Lucas, 22 Dec: "as long as there's
 physical access"). A walk in a park that closes at night gets tenure kind
 `npws-closes-at-night` and an `hoursNote` disclaimer with the closing times
 and closure type; a park with no access record yet gets `npws-hours-unknown`.
-Private land, cultural sites (config `rejectNames`) and safety closures stay
-out. Run stats count `privateLand` separately, plus `keptClosesAtNight` and
+Private land, names already rejected (config `rejectNames`) and safety closures
+stay out. Run stats count `privateLand` separately, plus `keptClosesAtNight` and
 `keptHoursUnknown`.
 
 ## Bush gaps
