@@ -135,8 +135,8 @@ export function weatherText(f, who, good, { part = 'night', window = null } = {}
   const deg = `About ${Math.round(v)}\u00b0C ${when}`;
   switch (f.input) {
     case 'tempWindow': return good ? `${deg}, warm enough for ${who}` : `${deg}, ${v < 24 ? 'cooler' : 'hotter'} than ${who} like${who.startsWith('the ') ? 's' : ''} best`;
-    case 'rain72': case 'rain24': {
-      const days = f.input === 'rain72' ? 'the last 3 days' : 'the last day';
+    case 'rain72': case 'rain24': case 'rain240': {
+      const days = f.input === 'rain72' ? 'the last 3 days' : f.input === 'rain240' ? 'the last 10 days' : 'the last day';
       if (v < 0.5) return good ? `No rain in ${days}, which suits ${who}` : `No rain in ${days}, dry for ${who}`;
       if (v < 3) return good ? `Hardly any rain in ${days}, which suits ${who}` : `Only ${mm} of rain in ${days}, dry for ${who}`;
       return good ? `${mm} of rain in ${days} suits ${who}` : f.dry ? `${mm} of rain in ${days}, wet for ${who}` : `Only ${mm} of rain in ${days}, not much for ${who}`;

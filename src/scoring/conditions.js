@@ -7,6 +7,7 @@ import { curve, guildOf, guildModel } from './model.js';
 export const TEMP = { input: 'tempWindow', min: 10, max: 30, unit: 'C', label: 'Temperature 8 to 11pm' };
 export const RAIN72 = { input: 'rain72', min: 0, max: 40, unit: 'mm', label: 'Rain in the last 3 days' };
 export const RAIN24 = { input: 'rain24', min: 0, max: 20, unit: 'mm', label: 'Rain in the last 24 hours' };
+export const RAIN240 = { input: 'rain240', min: 0, max: 80, unit: 'mm', label: 'Rain in the last 10 days' };
 export const HUMIDITY = { input: 'rhWindow', min: 40, max: 100, unit: '%', label: 'Humidity' };
 export const WIND = { input: 'windMax', min: 0, max: 50, unit: 'km/h', label: 'Wind' };
 /** By day it gets hotter, and some lizards are best past 30 degrees. */
@@ -66,10 +67,13 @@ export function matrix(cond, { cols = 21, rows = 17 } = {}) {
   return { temps, rains, cells, rain, at, best: { temp: temps[best.col], rain: rains[best.row], row: best.row, col: best.col } };
 }
 
-/** The strips to show: temperature, every rain curve that applies, humidity, wind. */
+/** The strips to show: temperature, every rain curve that applies, the species' own day heat or rain-while-out curve, humidity, wind. */
 export function stripAxes(cond) {
-  const rains = [RAIN72, RAIN24].filter((a) => cond.factor(a.input));
-  return [TEMP, ...(rains.length ? rains : [RAIN72]), HUMIDITY, WIND];
+  const rains = [RAIN72, RAIN24, RAIN240].filter((a) => cond.factor(a.input));
+  // A species' own curve for the day's heat or rain while out (Diamond Python)
+  // is not on the matrix, so it gets a strip, or it would look like its group.
+  const own = [DAY_MAX, RAIN_NOW].filter((a) => cond.own(a.input));
+  return [TEMP, ...(rains.length ? rains : [RAIN72]), ...own, HUMIDITY, WIND];
 }
 
 /** How much of the best a condition can cost: 0 = it makes no difference. */

@@ -177,7 +177,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
 
   const group = GROUP_NAME[groupModel.id] || groupModel.id;
   const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : `no effect found for the ${group} group`);
-  const NAMES = { tempWindow: 'Temp', rain72: 'Rain 3 days', rain24: 'Rain 24 h', rhWindow: 'Humidity', windMax: 'Wind' };
+  const NAMES = { tempWindow: 'Temp', rain72: 'Rain 3 days', rain24: 'Rain 24 h', rain240: 'Rain 10 days', dayMax: 'Hottest today', rainDuring: 'Rain falling', rhWindow: 'Humidity', windMax: 'Wind' };
   const strips = new Map();
   const tickAt = (axis, x, cls, title) => el('i', { class: cls, style: `left: ${Math.max(0, Math.min(100, ((x - axis.min) / (axis.max - axis.min)) * 100))}%`, title });
   const rows = stripAxes(cond).map((axis) => {
@@ -196,7 +196,12 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
         el('div', { class: 'cc-ends' }, el('span', {}, fmt(axis.min, axis.unit)), el('span', {}, fmt(axis.max, axis.unit)))),
       el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `${nowWord}: steady ${fmt(now, axis.unit)}, gusts ${fmt(gust, axis.unit)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
   });
-  const notes = [cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
+  // Most species have no weather study or enough records of their own, so they
+  // share their group's curves and look alike here: say so (Lucas, 27 Dec).
+  const shared = !cond.guild
+    ? `Uses the shared ${group} pattern: no study or enough records yet to give it its own, so it looks the same as other ${group} without one.`
+    : cond.guild.species.length > 1 ? `Shares its curves with the other ${cond.guild.label.toLowerCase()}.` : null;
+  const notes = [shared, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate.'].filter(Boolean).join(' ');
   const tickNote = el('p', { class: 'meta' });
   const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where we expect it, and your finds.' : null].filter(Boolean).join(' '); };

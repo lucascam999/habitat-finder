@@ -258,8 +258,10 @@ test('conditions chart: temperature x rain matrix and one strip per condition, w
   await expect(box).toBeVisible();
   await expect(box.locator('svg.cc-grid rect')).toHaveCount(21 * 17);
   await expect(box.locator('.cc-grid circle.cc-best')).toHaveCount(1);
-  await expect(box.locator('.cc-row')).toHaveCount(4);
+  await expect(box.locator('.cc-row')).toHaveCount(5);
   await expect(box).toContainText('Rain 3 days');
+  await expect(box).toContainText('Rain 10 days');
+  await expect(box).toContainText('Shares its curves with the other toadlets');
   await expect(box).toContainText('fitted for toadlets');
   await expect(box).toContainText('frog group curve');
   await expect(box).toContainText('40 km/h gusts');
