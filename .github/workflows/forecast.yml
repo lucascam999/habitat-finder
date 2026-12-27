@@ -11,6 +11,10 @@ name: Shared forecast
 on:
   schedule:
     - cron: '41 * * * *'
+  # New spots get their forecast straight away, not at the next hourly look.
+  push:
+    branches: [main]
+    paths: ['records/spots/**']
   workflow_dispatch:
     inputs:
       force:
