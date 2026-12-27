@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
 import { atHour, fakeForecastBody, routeFakeForecast } from './fake-forecast.js';
@@ -257,6 +258,10 @@ test('map: a target species shows its red heatmap, with a key, until it is clear
   await expect(box).toHaveAttribute('data-heat', 'common-tree-snake');
   await expect(image).toHaveCount(1);
   await expect(page.locator('.heat-key')).toContainText('Reported less');
+  // Still there after a refresh.
+  await page.reload();
+  await expect(box).toHaveAttribute('data-heat', 'common-tree-snake');
+  await expect(image).toHaveCount(1);
   await page.locator('.spot-card[data-card]').first().click();
   await expect(box).toHaveAttribute('data-site', /./);
   await expect(image).toHaveCount(0);
@@ -265,6 +270,69 @@ test('map: a target species shows its red heatmap, with a key, until it is clear
   await page.locator('[data-target-clear]').click();
   await expect(image).toHaveCount(0);
   await expect(page.locator('.heat-key')).toHaveCount(0);
+});
+
+test('map: a species with no spots can still be a target, with its heatmap and a plain note', async ({ page }) => {
+  await openMap(page);
+  const pickSpecies = async (name, id) => {
+    await page.locator('#target-chip').click();
+    await page.locator('#target-panel').getByRole('searchbox').fill(name);
+    await page.locator(`#target-panel [data-species="${id}"]`).click();
+    await expect(page.locator('#map')).toHaveAttribute('data-heat', id);
+  };
+  const note = page.locator('[data-no-target-spots]');
+  await pickSpecies('cane toad', 'cane-toad');
+  await expect(note).toHaveText('No spots for this one yet. Zoom out to see where it is reported.');
+  await expect(note.locator('[data-heat-hint]')).toBeVisible();
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight')).toContainText('No spots match');
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await pickSpecies('land mullet', 'land-mullet');
+  await expect(note).toContainText('No spots for this one within 30 km.');
+  await page.locator('[data-target-clear]').click();
+  await expect(note).toHaveCount(0);
+  await expect(page.locator('.spot-card[data-card]').first()).toBeVisible();
+});
+
+test('map: a heatmap that cannot load says so, and Try again brings it', async ({ page }, testInfo) => {
+  let blocked = true;
+  await page.route('**/data/heat/**', (route) => (blocked ? route.fulfill({ status: 503, body: '' }) : route.continue()));
+  await openMap(page);
+  await page.locator('#target-chip').click();
+  await page.locator('#target-panel').getByRole('searchbox').fill('common tree snake');
+  await page.locator('#target-panel [data-species="common-tree-snake"]').click();
+  const key = page.locator('.heat-key');
+  await expect(key).toHaveText('Loading the red heatmap...');
+  await expect(key).toContainText('could not load');
+  blocked = false;
+  await key.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('#map')).toHaveAttribute('data-heat', 'common-tree-snake');
+  await expect(key).toContainText('Reported less');
+  testInfo.errors_.splice(0, testInfo.errors_.length, ...testInfo.errors_.filter((e) => !/503|data\/heat/.test(e)));
+});
+
+test('an app left open gets the new version when you come back to it, once', async ({ page }) => {
+  // The page as version aaa; then bbb goes live.
+  let live = 'aaa';
+  const stamped = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  await page.route(/\/index\.html/, (route) => route.fulfill({ contentType: 'text/html', body: stamped.replace('src/main.js"', `src/main.js?v=${live}"`) }));
+  await openMap(page);
+  const comeBack = () => page.evaluate(() => { window.stillHere = true; document.dispatchEvent(new Event('visibilitychange')); });
+  await comeBack();
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.stillHere)).toBe(true);
+  live = 'bbb';
+  // Never while something is open that a reload would lose.
+  await page.locator('#target-chip').click();
+  await comeBack();
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.stillHere)).toBe(true);
+  await page.keyboard.press('Escape');
+  await comeBack();
+  await expect.poll(() => page.evaluate(() => window.stillHere === undefined).catch(() => false)).toBe(true);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('script[type=module]')).toHaveAttribute('src', 'src/main.js?v=bbb');
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
 });
 
 test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {

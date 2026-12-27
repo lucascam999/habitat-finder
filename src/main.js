@@ -9,6 +9,7 @@ import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
+import { markTried, newerVersion, versionIn } from './new-version.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
@@ -95,10 +96,20 @@ const REOPEN_KEY = 'hf-reopen';
 // Coming back after 3 hours starts afresh too: newer forecast, sightings and closures.
 const OPENED = Date.now();
 const STALE_MS = 3 * 3600 * 1000;
+// So does coming back once a newer version of the app is live.
+let newer = null;
+/** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
+const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
+async function cameBack() {
+  if (newDay(document.body.dataset.view, true) || !navigator.onLine) return;
+  newer = await newerVersion(versionIn(import.meta.url));
+  if (newer && document.visibilityState === 'visible') newDay(document.body.dataset.view, true);
+}
 function newDay(view, back = false) {
-  const old = back && Date.now() - OPENED > STALE_MS && navigator.onLine && !walkMap?.isOpen() && !recce?.isOpen();
+  const old = back && (newer || Date.now() - OPENED > STALE_MS) && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
   try { sessionStorage.setItem(REOPEN_KEY, view); } catch { /* private mode */ }
+  if (newer) markTried(newer);
   location.reload();
   return true;
 }
@@ -1381,11 +1392,27 @@ const placesNamed = (name) => searchPlaces(name, { spots: appData?.spots });
 // The key to the target's red heatmap (src/heat.js). Records show where people
 // looked, so it never says this is how many live there.
 let heatShown = null;
+let heatState = null;
+const HEAT_TEXT = { loading: 'Loading the red heatmap...', none: 'Too few records for a red heatmap.', failed: 'The red heatmap could not load.' };
 function heatKey() {
-  if (!heatShown) return el('div', { 'data-heat-key': '', hidden: '' });
+  if (!heatShown && !HEAT_TEXT[heatState]) return el('div', { 'data-heat-key': '', hidden: '' });
+  if (!heatShown) {
+    const again = heatState === 'failed' ? el('button', { type: 'button', class: 'link' }, 'Try again') : null;
+    again?.addEventListener('click', () => mapCtl?.retryHeat());
+    return el('div', { class: 'heat-key', 'data-heat-key': '', role: 'status' }, HEAT_TEXT[heatState], ...(again ? [again] : []));
+  }
   return el('div', { class: 'heat-key', 'data-heat-key': heatShown.id },
     el('span', {}, 'Reported less'), el('i', { 'aria-hidden': 'true' }), el('span', {}, 'more often'),
     ...(heatShown.broad ? [el('span', { class: 'broad' }, 'Broad areas only')] : []));
+}
+
+/** Why a target has no spots on the map, when the other filters are not to blame. */
+function noSpotsForTarget(f, data) {
+  const sp = f.speciesId && speciesById.get(f.speciesId);
+  if (!sp) return null;
+  const spots = data.spots.filter((s) => !isClosed(s.id) && hasTarget(s, sp.id));
+  if (candidates(spots, { ...DEFAULT_FILTER, speciesId: sp.id, time: targetTime(sp), origin: f.origin, radiusKm: f.radiusKm }).length) return null;
+  return spots.length ? `No spots for this one within ${f.radiusKm} km.` : 'No spots for this one yet.';
 }
 
 function targetHead(f) {
@@ -1439,7 +1466,9 @@ function speciesRow(r) {
     if (currentFilter.targetsOnly) setKeep('targetsOnly', true);
   });
   const count = r.spots ? `${r.spots} spot${r.spots === 1 ? '' : 's'}` : r.known ? 'none in range' : 'no spots yet';
-  const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots ? {} : { disabled: '' }) },
+  // Any species can be picked, spots or not: the map still shows where it is
+  // reported (Lucas, 27 Dec 2026). Escaped pets have no such map.
+  const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots || !s.escapee ? {} : { disabled: '' }) },
     el('span', { class: 'nm' }, s.commonName, el('small', {}, describe(s))),
     el('span', { class: 'n' }, count));
   const on = currentFilter.speciesId === s.id;
@@ -1775,6 +1804,12 @@ function showZone(info, data) {
       box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-map-loading': '' }, `Working out ${whenWord(f)}'s chances for every spot...`));
       return;
     }
+    const none = !picked.length && noSpotsForTarget(f, data);
+    if (none) {
+      box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-no-target-spots': '' }, none,
+        el('span', { 'data-heat-hint': '', ...(heatShown ? {} : { hidden: '' }) }, ' Zoom out to see where it is reported.')));
+      return;
+    }
     if (!picked.length) {
       box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.savedOnly ? noSavedText() : f.newOnly
         ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots, or try a bigger radius.`
@@ -2107,7 +2142,7 @@ async function start() {
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view, true); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cameBack(); });
 
   let routesSchema = null;
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
@@ -2188,7 +2223,12 @@ async function start() {
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
       heatDir: dataDir() === 'data' ? 'data/heat' : null,
-      onHeat: (grid) => { heatShown = grid; document.querySelector('[data-heat-key]')?.replaceWith(heatKey()); },
+      onHeat: (state, grid = null) => {
+        heatState = state;
+        heatShown = grid;
+        document.querySelector('[data-heat-key]')?.replaceWith(heatKey());
+        document.querySelector('[data-heat-hint]')?.toggleAttribute('hidden', !grid);
+      },
       view: back.map,
       scorer,
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },

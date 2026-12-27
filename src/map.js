@@ -659,22 +659,31 @@ export function mountMap(el, options = {}) {
     el.dataset.heat = grid.id;
     setCanvasOpacity();
   }
+  // onHeat(state, grid): loading, shown, none (no records) or failed, or null
+  // with no target, so the map always says why there is no red.
   async function updateHeat() {
     const id = (heatDir && filter.speciesId) || null;
     if (id === heatFor) return;
     heatFor = id;
     dropHeat();
-    onHeat(null);
+    onHeat(id && 'loading');
     if (!id) return;
-    try {
-      const grid = await fetchJson(`${heatDir}/${id}.json`);
+    for (const wait of [0, 1500, 5000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
       if (heatFor !== id) return;
-      drawHeat(grid);
-      onHeat(heat && grid);
-    } catch (err) {
-      if (heatFor === id) heatFor = null; // try again next time
-      onIssue(`heatmap for ${id} failed: ${err.message}`);
+      try {
+        const grid = await fetchJson(`${heatDir}/${id}.json`);
+        if (heatFor !== id) return;
+        drawHeat(grid);
+        onHeat(heat ? 'shown' : 'none', heat && grid);
+        return;
+      } catch (err) {
+        onIssue(`heatmap for ${id} failed: ${err.message}`);
+      }
     }
+    if (heatFor !== id) return;
+    heatFor = null; // so the next change, or Try again, asks afresh
+    onHeat('failed');
   }
   map.on('zoomend', () => { heat?.layer.setOpacity(heatOpacity(map.getZoom())); setCanvasOpacity(); });
 
@@ -866,6 +875,7 @@ export function mountMap(el, options = {}) {
     /** Move the ring only, while the distance slider is being dragged. */
     previewRadius,
     setFilter,
+    retryHeat: updateHeat,
     getFilter: () => filter,
     picked: () => picked,
     // Spot cards (layout A): light up one pin and bring it into view.
