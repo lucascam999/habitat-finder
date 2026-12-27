@@ -136,15 +136,24 @@ def set_up(state):
     return False
 
 
+def beside_mapped(state, r):
+    """Whether a box lies within about 15 km of another state that has maps."""
+    return any(g.distance(r) < 0.15 for s, g in borders().items() if s != state and (s == 'NSW' or (HERE / f'{s.lower()}.py').exists()))
+
+
 def beyond(box):
     """The states other than NSW to ask about this box. One with no maps set up is
     passed over beside one that has them (a Tasmanian islet lies 10 km off Wilsons
-    Promontory), and so is one that is nearly all sea. Any other box wholly inside
-    such a state stops the run."""
+    Promontory), and so is one that is nearly all sea or within about 15 km of a
+    state with maps (South Australia starts 2 km from Nelson). Any other box
+    wholly inside such a state stops the run."""
     here = states_in(box)
     if len(here) == 1:
         r = rectangle(*box)
         if here != ['NSW'] and not (HERE / f'{here[0].lower()}.py').exists() and borders()[here[0]].intersection(r).area < r.area / 10: return []
+        if here != ['NSW'] and not (HERE / f'{here[0].lower()}.py').exists() and beside_mapped(here[0], r):
+            set_up(here[0])  # says so in the log
+            return []
         return [s for s in here if s != 'NSW']
     return [s for s in here if s != 'NSW' and set_up(s)]
 

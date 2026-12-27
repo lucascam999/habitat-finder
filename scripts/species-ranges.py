@@ -57,6 +57,7 @@ BOXES = [
     (-37.2, -36.8001, 146.6, 147.7999),  # Victorian Alps: Bogong High Plains and Hotham (28 Dec)
     (-38.0, -37.6001, 146.2, 146.5999),  # Baw Baw (28 Dec)
     (-38.6, -38.0001, 144.8, 145.5999),  # Mornington Peninsula and Western Port (28 Dec)
+    (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2

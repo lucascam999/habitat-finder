@@ -295,6 +295,7 @@ EVC = [
     (r'^damp (sands|heathy)', 'Dry Sclerophyll Forests'),
     (r'wet heathland|heathland thicket', 'Heathlands'),
     (r'^water|bare rock|sand$|mudflat|unvegetated|private land|unknown', None),
+    (r'^coastal mallee scrub', 'Heathlands'),  # Cape Nelson's soap mallee: scrub on a wet coast, not dry inland mallee
     (r'mallee|semi-arid', 'Semi-arid Woodlands'),
     (r'chenopod|samphire|saltbush|gypsum|salt paperbark|salt lake|raak', 'Arid Shrublands'),
     (r'rocky outcrop|escarpment', 'Heathlands'),
