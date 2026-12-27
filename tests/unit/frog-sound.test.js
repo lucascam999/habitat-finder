@@ -6,6 +6,9 @@ import { CACHE, FILES, TOTAL, level } from '../../src/frog-listen.js';
 import { heardAs, toSchemaRecord } from '../../src/log-core.js';
 import { lifeList } from '../../src/intel.js';
 import { trialsFromLogs } from '../../src/scoring/calibrate.js';
+import { inatLifeRows } from '../../src/inat-life.js';
+import { walkSightings } from '../../src/inat-walks.js';
+import { toWav } from '../../src/call-store.js';
 import { lookTip } from '../../src/frog-panel.js';
 
 const labels = JSON.parse(readFileSync('vendor/frog-sound/labels.json', 'utf8'));
@@ -70,4 +73,30 @@ test('a sound guess says likely heard, stays off the life list and is neither fo
 test('where to look: a tip for any weather comes first', () => {
   assert.equal(lookTip([{ about: 'spot', title: 'x' }, { about: 'look', if: ['wet'], title: 'wet' }, { about: 'look', title: 'any' }]), 'any');
   assert.equal(lookTip([]), null);
+});
+
+test('a call sent to iNaturalist counts as heard only once someone there agrees', () => {
+  const t = { id: 1, rank: 'species', name: 'A a', ancestor_ids: [1] };
+  const by = new Map([[1, 'a']]);
+  const row = (extra) => ({ observed_on: '2026-01-02', taxon: t, ...extra });
+  assert.deepEqual(inatLifeRows([row({ sound: true, agreed: false })], by), []);
+  const heard = inatLifeRows([row({ sound: true, agreed: true })], by);
+  assert.equal(lifeList([], heard).get('a').seen, false);
+  assert.equal(lifeList([], inatLifeRows([row({ sound: true, agreed: true }), row({})], by)).get('a').seen, true);
+  assert.equal(inatLifeRows([row({}), row({ sound: true, agreed: true })], by)[0].heard, undefined);
+});
+
+test('the night review knows which logged frogs iNaturalist has confirmed', () => {
+  const log = { id: 'w', date: '2026-01-02', startedAt: '2026-01-02T10:00:00Z', endedAt: '2026-01-02T12:00:00Z', found: [{ speciesId: 'a', how: 'heard', guess: true }] };
+  const obs = (grade) => ({ id: 5, at: '2026-01-02T11:00:00Z', lat: -30, lng: 140, acc: 10, hidden: false, grade, taxon: { id: 1, name: 'A a', common: 'A', up: [20978, 1] } });
+  const run = (grade) => walkSightings(log, { obs: [obs(grade)] }, { loc: { lat: -30, lng: 140 }, speciesByTaxon: new Map([[1, 'a']]) }).confirmed.map((x) => x.speciesId);
+  assert.deepEqual(run('needs_id'), []);
+  assert.deepEqual(run('research'), ['a']);
+});
+
+test('a kept call is a proper WAV, with a quiet one turned up', () => {
+  const wav = new DataView(toWav(new Float32Array([0, 0.1, -0.1]), 32000));
+  assert.equal(wav.byteLength, 50);
+  assert.equal(wav.getUint32(24, true), 32000);
+  assert.equal(wav.getInt16(46, true), Math.round(0.9 * 32767));
 });

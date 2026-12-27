@@ -2,7 +2,7 @@
 // The limits come from 319 NSW recordings the model had never heard and 99 of
 // owls, possums and insects: docs/research/frog-sound.md.
 
-const HIT = 0.25; // one 3 second window this sure is a hint
+export const HIT = 0.25; // one 3 second window this sure is a hint
 const STRONG = 0.5;
 const ONE_IS_ENOUGH = 0.7; // shown from a single window
 const ONE_IS_LIKELY = 0.8;

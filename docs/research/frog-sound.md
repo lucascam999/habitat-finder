@@ -20,5 +20,13 @@ Windows of 3 seconds, one every 1.5 seconds. These limits are judgement calls, p
 - The middle column is a floor: a second frog calling in the background counts as wrong here.
 - A frog not recorded within 25 km (`data/species-ranges.json`) shows only when it is Likely. Hiding those altogether lost 5 in 100 right answers.
 - Every window is brought to the same loudness. At 3% of the volume the first guess stayed at 80%.
-- A guess is saved as `guess: true`: likely heard, off the life list, neither found nor missed in the scores.
+- A guess is saved as `guess: true`: likely heard, off the life list, neither found nor missed in the scores, until iNaturalist agrees.
 - Not yet tested: a real phone microphone at night, wind, rain, or footsteps.
+
+## Keeping a call and sending it (checked 27 Dec 2026)
+
+- Add keeps the clearest 10 seconds of that call on the phone (`src/call-store.js`), never online.
+- "Send to iNaturalist" opens the phone's share sheet. The Android iNaturalist app takes shared sounds (`audio/*` in its [manifest](https://github.com/inaturalist/iNaturalistAndroid/blob/main/iNaturalist/src/main/AndroidManifest.xml)) but not their time or place ([ObservationEditor](https://github.com/inaturalist/iNaturalistAndroid/blob/main/iNaturalist/src/main/java/org/inaturalist/android/ObservationEditor.java), `importSounds`). The iPhone app takes no shared sounds ([iNaturalist forum](https://forum.inaturalist.org/t/add-import-via-sharing-options-for-sounds/57704)); the website takes wav, mp3 and m4a ([help page](https://help.inaturalist.org/en/support/solutions/articles/151000169939)).
+- iNaturalist's newer app ([source](https://github.com/inaturalist/iNaturalistReactNative)) lists only images for sharing, so this may stop working if it replaces the Android one.
+- Posting for the person, with time and place filled in, needs a registered iNaturalist application. Its owner needs an account two months old and 10 improving identifications in the last month ([source](https://github.com/inaturalist/inaturalist/blob/main/app/controllers/oauth_applications_controller.rb)). Not done.
+- An iNaturalist record with a sound and no photo counts as heard, and only at research grade. It clears `guess` on the walk it matches (`confirmHeard` in `src/log.js`).
