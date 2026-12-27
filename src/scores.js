@@ -143,7 +143,7 @@ export function createScorer(data, opts = {}) {
       const urls = localUrls(spot, since90(date));
       const get = (u) => fetcher(u).then((r) => (r.ok ? r.json() : null), () => null);
       liveRecords.set(spot.id, Promise.all([get(urls.allTime), get(urls.recent), get(urls.total)]).then(([allTime, recent, total]) =>
-        (allTime && recent && total ? { ...parseLocal({ allTime, recent, total }, data.species || []), asOf: date } : null)));
+        (allTime && recent && total ? { ...parseLocal({ allTime, recent, total }, data.species || [], spot.location.lat), asOf: date } : null)));
     }
     return liveRecords.get(spot.id);
   }

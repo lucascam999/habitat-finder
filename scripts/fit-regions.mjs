@@ -20,6 +20,7 @@
 //    gap to Sydney's normal (see src/scoring/regions.js).
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { taxonMap } from '../src/scoring/local.js';
 
 const ROOT = new URL('../', import.meta.url);
 const API = 'https://api.inaturalist.org';
@@ -105,6 +106,8 @@ async function fetchClimate(point) {
   return { ...climateOf(d.hourly), elevationM: Math.round(d.elevation), point, years: CLIMATE_YEARS.map((x) => x.slice(0, 4)).join(' to ') };
 }
 
+const isParentHere = (s, region) => s.inatRollupLat && taxonMap([s], region.centre.lat).has(s.inatRollupId);
+
 async function main() {
   const file = JSON.parse(readFileSync(new URL('data/regional-profiles.json', ROOT)));
   const species = JSON.parse(readFileSync(new URL('data/species.json', ROOT))).species;
@@ -129,7 +132,8 @@ async function main() {
     c.species ??= {};
     for (const s of species) {
       if (!c.species[s.id]) {
-        c.species[s.id] = await months(region, s.inatTaxonId);
+        // Species that share a parent record (Carpet Python) count under it where it is theirs.
+        c.species[s.id] = await months(region, isParentHere(s, region) ? s.inatRollupId : s.inatTaxonId);
         save();
       }
     }

@@ -1,0 +1,210 @@
+{
+  "id": "bar-mountain-circuit-border-ranges",
+  "name": "Bar Mountain circuit",
+  "subareaId": "border-ranges-tweed-range",
+  "location": {
+    "lat": -28.458,
+    "lng": 153.127,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Bar Mountain picnic area",
+    "lat": -28.45895,
+    "lng": 153.13325,
+    "note": "Unsealed gravel car park on Bar Mountain Road, named by NPWS. The track starts opposite.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park is always open, though it can shut for bad weather or fire danger, and NPWS lists no night gate on this road."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "dirtKm": 13,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bar-mountain-circuit/visitor-info",
+        "title": "NPWS: Bar Mountain circuit visitor info",
+        "checked": "2026-12-26"
+      },
+      "wet": "4wd"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "border-ranges-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bar Mountain Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bar-mountain-circuit/visitor-info",
+      "title": "NPWS: Bar Mountain circuit visitor info: 4 km loop from Bar Mountain picnic area, 2WD, 4WD required in wet weather",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.458&lng=153.127&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 30,
+    "last90Days": 2,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Beech forest and rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "great-barred-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "fletchers-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pouched-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tusked-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "border-ranges-leaf-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-speckled-forest-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "angle-headed-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.8,
+    "ascentM": 305,
+    "surface": "Formed track with steps"
+  },
+  "howTo": [
+    "Pick a mild, wet night. It is more than 1,000 m up and gets cold fast.",
+    "Check trunks, ferns, logs and the track edge by headlamp. Look only: never lift or flip anything.",
+    "Listen at soaks and small gullies. Stay on the track: wet ground here is easily damaged.",
+    "Keep to the circuit and leave the lookouts for daylight.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Fog and cold at any time of year",
+    "Slippery roots and steps",
+    "Steep ground near the lookouts: stay on the track",
+    "Leeches and ticks, more so after rain",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bar-mountain-circuit/visitor-info",
+        "title": "NPWS: Bar Mountain circuit visitor info: 4 km loop from Bar Mountain picnic area, 2WD, 4WD required in wet weather",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.458&lng=153.127&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  },
+  "suburb": "Upper Horseshoe Creek"
+}

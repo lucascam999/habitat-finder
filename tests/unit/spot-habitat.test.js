@@ -63,6 +63,13 @@ test('a species we list as a subspecies is counted from its iNaturalist species 
   assert.deepEqual(local, { 'made-up-python': { allTime: 41, last90: 0 } });
 });
 
+test('a species with two of our subspecies counts for the one that lives there', () => {
+  const resp = { results: [{ count: 9, taxon: { id: 50238, ancestor_ids: [1, 50238] } }] };
+  const at = (lat) => parseLocal({ allTime: resp, recent: null, total: null }, species, lat).local;
+  assert.deepEqual(Object.keys(at(-33.7)), ['diamond-python']);
+  assert.deepEqual(Object.keys(at(-28.4)), ['coastal-carpet-python']);
+});
+
 test('published water tests point at real spots', () => {
   for (const t of tests) for (const id of t.spots) assert.ok(spots.some((s) => s.id === id), `${t.id}: ${id}`);
 });

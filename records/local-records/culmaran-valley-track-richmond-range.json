@@ -1,0 +1,41 @@
+{
+  "id": "culmaran-valley-track-richmond-range",
+  "asOf": "2026-12-27",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "stephens-banded-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "three-toed-skink",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.808&lng=152.74&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

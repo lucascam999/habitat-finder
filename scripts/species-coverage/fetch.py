@@ -3,22 +3,27 @@
 holds records of, per 0.2 degree square (about 20 km), across the area the app
 covers. tests/unit/species-coverage.test.js compares it with Intel.
 
-  python3 -I scripts/species-coverage/fetch.py
+  python3 -I scripts/species-coverage/fetch.py          every square again
+  python3 -I scripts/species-coverage/fetch.py --new    only squares not in the file yet
 
-Run it again when a spot goes in outside BOX (widen BOX first), or now and
-then to pick up new records. Takes a few minutes.
+When a spot goes in outside BOXES, add a box and run it with --new. Run the
+whole thing now and then to pick up new records. Takes a few minutes.
 """
 import concurrent.futures
 import json
 import pathlib
+import sys
 import time
 import urllib.parse
 import urllib.request
 
 OUT = pathlib.Path(__file__).resolve().parent / 'recorded.json'
 CELL = 0.2
-# Tenths of a degree, so the edges stay exact.
-BOX = {'south': -358, 'north': -316, 'west': 1480, 'east': 1534}
+# Tenths of a degree, so the edges stay exact: south, north, west, east.
+BOXES = [
+    (-358, -316, 1480, 1534),  # 200 km of Sydney and Mount Wilson
+    (-290, -278, 1522, 1536),  # Border Ranges, for Explore
+]
 MIN_RECORDS = 2
 
 
@@ -44,9 +49,11 @@ def square(key):
 
 
 def main():
-    keys = [(a / 10, b / 10) for a in range(BOX['south'], BOX['north'], 2) for b in range(BOX['west'], BOX['east'], 2)]
+    keys = [(a / 10, b / 10) for south, north, west, east in BOXES for a in range(south, north, 2) for b in range(west, east, 2)]
+    kept = json.loads(OUT.read_text())['squares'] if '--new' in sys.argv else []
+    have = {tuple(r['square']) for r in kept}
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        rows = [{'square': list(k), 'species': dict(sorted(v.items()))} for k, v in pool.map(square, keys)]
+        rows = kept + [{'square': list(k), 'species': dict(sorted(v.items()))} for k, v in pool.map(square, [k for k in keys if k not in have])]
     lines = ',\n'.join('    ' + json.dumps(r) for r in rows)
     OUT.write_text(f'{{\n  "source": "https://api.ala.org.au/",\n  "checked": "{time.strftime("%Y-%m-%d")}",\n  "squares": [\n{lines}\n  ]\n}}\n')
     print(len(rows), 'squares,', len({n for r in rows for n in r['species']}), 'names')

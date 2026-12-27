@@ -9,12 +9,13 @@
 // against the region's own best month. An estimate: it follows people as well as animals.
 // Every run works the months out again for all regions, since quiet ones lean on their state.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { taxonMap } from '../../src/scoring/local.js';
 
 const FILE = new URL('../../data/explore-regions.json', import.meta.url);
 const API = 'https://api.inaturalist.org/v1/';
 const SEA = /^(Hydrophis|Aipysurus|Emydocephalus|Laticauda|Ephalophis|Parahydrophis|Hydrelaps|Chelonia|Caretta|Eretmochelys|Natator|Lepidochelys|Dermochelys) /;
 const TAXON = { frogs: 20979, snakes: 85553, turtles: 39532 };
-const OURS = new Map(JSON.parse(readFileSync(new URL('../../data/species.json', import.meta.url))).species.map((s) => [s.inatTaxonId, s.id]));
+const SPECIES = JSON.parse(readFileSync(new URL('../../data/species.json', import.meta.url))).species;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(path, query) {
@@ -30,6 +31,9 @@ async function get(path, query) {
 // How many everyday sightings the shared pattern is worth: a quiet region leans on its
 // state's usual months, a well-recorded one speaks for itself.
 export const PRIOR = 1500;
+// Only regions this close share their months: the far north of a state has its own seasons.
+const LEAN_KM = 400;
+const kmApart = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lng - b.lng) * 111.2 * Math.cos((a.lat * Math.PI) / 180));
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 /**
  * Best months: twelve numbers, the best month is 1.
@@ -56,7 +60,8 @@ async function count(region) {
   const all = await month({});
   const counts = { total: species.length, frogs: inGroup(TAXON.frogs), snakes: inGroup(TAXON.snakes), turtles: inGroup(TAXON.turtles) };
   counts.lizards = counts.total - counts.frogs - counts.snakes - counts.turtles;
-  const speciesFound = found.results.filter((r) => !SEA.test(r.taxon.name)).map((r) => OURS.get(r.taxon.id)).filter(Boolean);
+  const ours = taxonMap(SPECIES, lat);
+  const speciesFound = found.results.filter((r) => !SEA.test(r.taxon.name)).map((r) => ours.get(r.taxon.id)).filter(Boolean);
   return { counts, speciesFound, monthly: { found: herps, all } };
 }
 
@@ -69,6 +74,6 @@ if (process.argv[1]?.endsWith('explore/counts.mjs')) {
     console.log(region.id, JSON.stringify(region.counts), sum(region.monthly.found));
   }
   const counted = file.regions.filter((r) => r.monthly);
-  for (const r of counted) r.season = season(r.monthly, counted.filter((o) => o.country === r.country && o.state === r.state).map((o) => o.monthly));
+  for (const r of counted) r.season = season(r.monthly, counted.filter((o) => o.country === r.country && o.state === r.state && kmApart(r.centre, o.centre) <= LEAN_KM).map((o) => o.monthly));
   writeFileSync(FILE, `${JSON.stringify(file, null, 2)}\n`);
 }

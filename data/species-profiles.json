@@ -33031,7 +33031,7 @@
         "unknown": "No movement, density, lifespan, diet or detection study was found under this name. Fire: no study found for this species (searched OpenAlex, Crossref, Europe PMC, NSW BioNet, FrogID-based fire studies (Rowley et al. 2020, Mitchell et al. 2024), Beranek et al. 2023, Westgate et al. 2012 and 2018, Virkki 2014 thesis, Lowe 2013 thesis, Carpenter-Bundhoo et al. 2026 preprint; 26 Dec 2026)."
       },
       "bush": {
-        "slope": 6.0,
+        "slope": 6,
         "ref": 0.98,
         "walks": 5,
         "source": "docs/research/bush-cover-fit.json"
@@ -53062,6 +53062,1996 @@
         "water": "near",
         "why": "North Central CMA fact sheet: eggs are laid in damp leaf litter and tussocks near water and hatch once the area floods."
       }
+    },
+    {
+      "id": "fleays-barred-frog",
+      "summary": "Large ground frog of clear rainforest streams on the NSW and Queensland border. It declined badly from disease and has been recovering at some streams.",
+      "when": {
+        "text": "Calls from July to April (FrogID). The NSW survey guide searches September to March. iNaturalist records from north-east NSW and south-east Queensland (446, not corrected for how many people were out) are most numerous in Jan, Mar, Dec.",
+        "peakMonths": [
+          1,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "In a 7-year study of two streams, heavy rain (over 40 mm in the previous 7 days) was the rain measure that best explained how many frogs were caught (Newell et al. 2013).",
+        "basis": "species",
+        "rain": "Over 40 mm in the previous week."
+      },
+      "where": {
+        "text": "Rainforest and wet eucalypt forest of the escarpment and foothills, usually close to gravelly streams from small headwaters to permanent creeks, not ponds. Some are found hundreds of metres from a stream (NSW BioNet).",
+        "microhabitat": "Leaf litter and gravel beside small permanent streams.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "creek-search",
+          "listen"
+        ],
+        "text": "Walk a rainforest creek track after dark, listen for the soft \"op, op, op\", and look for a big frog sitting in the litter near the water."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "NSW BioNet: usually close to gravelly streams, first to third order, and not found in ponds or ephemeral pools."
+      },
+      "call": "A short \"op..op..op\" or a longer \"a.a.a.a.ah\" (NSW BioNet).",
+      "identification": {
+        "features": "Brown above with darker blotches, a dark Y shape starting between the eyes, narrow bars on the legs, and an eye that is silver-blue in the upper half (NSW BioNet, FrogID).",
+        "size": "Up to 9 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Great Barred Frog",
+            "howToTell": "Check the eye. In Fleay's the upper half is silver-blue."
+          }
+        ]
+      },
+      "diet": "Insects (NSW National Parks).",
+      "conservation": "Endangered in NSW and nationally. Found only in ranges near the border.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "One male and one female stayed in the capture record of the same streams for more than 6 years (Newell et al. 2013), though some frogs are found hundreds of metres from water (NSW BioNet)."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/mixophyes-fleayi",
+          "title": "FrogID: Fleay's Barred Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10537",
+          "title": "NSW BioNet profile: Fleay's Barred Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0058559",
+          "title": "Newell, Goldingay & Brooks 2013, Population recovery following decline in Mixophyes fleayi, PLoS ONE 8",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.nationalparks.nsw.gov.au/plants-and-animals/fleays-barrred-frog",
+          "title": "NSW National Parks: Fleay's Barred Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://epubs.scu.edu.au/esm_pubs/1098",
+          "title": "Goldingay, Newell & Graham 1999, The status of rainforest stream frogs in northeastern New South Wales (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22064",
+          "title": "iNaturalist taxon: Mixophyes fleayi",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "pouched-frog",
+      "summary": "Tiny mountain forest frog. The male carries the tadpoles in pouches on his hips until they are little frogs.",
+      "when": {
+        "text": "FrogID lists peak calling from September to December, with some calling through to May. Strongest before dawn (4am to 6am) and after dusk (8:30pm to 11pm) (NSW survey guide). iNaturalist records from north-east NSW and south-east Queensland (127, not corrected for how many people were out) are most numerous in Sep, Oct, Nov.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Calls most in spring and early summer during and just after the first good rain (over 50 mm in 72 hours), and may go quiet later in the season once it has bred (NSW survey guide).",
+        "basis": "species",
+        "rain": "First falls over 50 mm in 72 hours."
+      },
+      "where": {
+        "text": "Cool, moist rainforest and moist eucalypt forest in the mountains, mostly above 800 m but as low as about 300 m or less (NSW BioNet, NSW survey guide). It does not breed in open water.",
+        "microhabitat": "Deep damp leaf litter.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen from the track at dusk. It is hard to see in the litter, so a call is the usual find."
+      },
+      "call": "A series of six to ten fast \"eh\" notes, strongest around dawn and dusk (NSW BioNet).",
+      "identification": {
+        "features": "Grey to reddish brown with darker patches, dark sides, a pink spot at the base of each arm, and slightly swollen finger tips without webbing (NSW BioNet). Males have a pouch on each side.",
+        "size": "About 2 cm (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Common Eastern Froglet",
+            "howToTell": "Lives near open water and has no pouches. Calls differ: listen to both on FrogID."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Vulnerable in NSW and nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/assa-darlingtoni",
+          "title": "FrogID: Pouched Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10070",
+          "title": "NSW BioNet profile: Pouched Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25240",
+          "title": "iNaturalist taxon: Assa darlingtoni",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "cascade-tree-frog",
+      "summary": "Small green or brown tree frog of flowing rainforest creeks, the common stream frog of the Border Ranges.",
+      "when": {
+        "text": "Calls for most of the year, with a peak from August to November (FrogID). iNaturalist records from north-east NSW and south-east Queensland (532, not corrected for how many people were out) are most numerous in Jan, Oct, Nov.",
+        "peakMonths": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general frog evidence: warm, damp nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Near streams in wet eucalypt forest and rainforest (FrogID). A 1997-98 survey of 54 rainforest stream sites in north-east NSW found it at 38 of them (Goldingay et al. 1999).",
+        "microhabitat": "Rocks, ferns and low plants beside running water.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "creek-search",
+          "listen"
+        ],
+        "text": "Shine along creekside plants and wet rocks from the track or crossing."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "FrogID: occurs near streams in wet sclerophyll forest and rainforest, with eggs attached to rocks in stream pools."
+      },
+      "call": "Described in McDonald and Davies 1990; recordings are on FrogID.",
+      "identification": {
+        "features": "Bright green to yellow-brown, a thin gold or silver line from the snout over the eye with a black stripe below it, and pale red in the armpits and groin (FrogID).",
+        "size": "Nearly 4 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Leaf Green Tree Frog",
+            "howToTell": "Very similar. It mostly lives further south, so place is the best guide; calls also differ."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW. It has declined and gone from some sites because of chytrid fungus (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-pearsoniana",
+          "title": "FrogID: Cascade Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.16016899",
+          "title": "McDonald & Davies 1990, Morphology and biology of Litoria pearsoniana (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://epubs.scu.edu.au/esm_pubs/1098",
+          "title": "Goldingay, Newell & Graham 1999, The status of rainforest stream frogs in northeastern New South Wales (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632587",
+          "title": "iNaturalist taxon: Dryopsophus pearsoniana",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "masked-mountain-frog",
+      "summary": "Small burrowing frog of wet mountain rainforest. Also called Loveridge's Frog. You usually hear it rather than see it.",
+      "when": {
+        "text": "Calls mainly in November to January, with a peak in December (FrogID); surveys run October to January (NSW survey guide). iNaturalist records from north-east NSW and south-east Queensland (35, not corrected for how many people were out) are most numerous in Jan, Nov, Dec.",
+        "peakMonths": [
+          1,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Spring and early summer rain starts the calling season. It calls mostly by day, more in the early morning (Familiar-Lopez 2016).",
+        "basis": "species",
+        "rain": "Spring and early summer rain."
+      },
+      "where": {
+        "text": "Headwaters of small streams and soaks where groundwater sits near the surface, in rainforest and wet eucalypt forest of the Nightcap and Border Ranges areas (NSW BioNet). Less tied to headwaters than its relatives: also boggy edges of larger creeks and drains beside walking tracks (NSW survey guide).",
+        "microhabitat": "Shallow burrows in mud, moss or litter at soaks and headwater streams.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for soft growls from soaks beside the track, by day as well as at night. It stays in its burrow, so expect to hear it, not see it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "NSW BioNet: depends on high moisture, in headwaters of small streams and soaks where groundwater is close to the surface."
+      },
+      "call": "A soft, low call from inside the burrow (NSW survey guide).",
+      "identification": {
+        "features": "Light to dark brown, often with a black patch on the lower back or flank, a black band from the snout through the eye, and no webbing (FrogID, NSW BioNet).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Other mountain frogs (Philoria)",
+            "howToTell": "They look alike and each keeps to its own ranges, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in NSW.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-loveridgei",
+          "title": "FrogID: Masked Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10619",
+          "title": "NSW BioNet profile: Loveridge's Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.25904/1912/2775",
+          "title": "Familiar-Lopez 2016, Philoria loveridgei in the face of climate change, Griffith University thesis (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22058",
+          "title": "iNaturalist taxon: Philoria loveridgei",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "richmond-range-mountain-frog",
+      "summary": "Small, often brightly coloured burrowing frog found only around the Richmond Range.",
+      "when": {
+        "text": "Calls from August to January, with a peak in October (FrogID); surveys run September to January (NSW survey guide).",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Air temperature was the main driver of its calling in a study summarised by Bolitho et al. 2023, who found soil temperature and rain mattered for its close relative.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Mid to high forest of the Richmond Range, Toonumbar and Yabbra areas: soaks, headwaters and edges of constant streams in rainforest, and wet eucalypt forest where rock holds water (NSW BioNet).",
+        "microhabitat": "Shallow burrows in mud, moss or litter at soaks and headwater streams.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for soft growls from soaks beside the track, by day as well as at night. It stays in its burrow, so expect to hear it, not see it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "NSW BioNet: requires continually high moisture, at headwaters, constantly flowing streams or permanent soaks."
+      },
+      "call": "A soft, low call from inside the burrow (NSW survey guide).",
+      "identification": {
+        "features": "Yellow, red, maroon or tan above, a dark stripe from the snout through the eye to the arm, and often black patches on the lower back (NSW BioNet).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Other mountain frogs (Philoria)",
+            "howToTell": "They look alike and each keeps to its own ranges, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in NSW and nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-richmondensis",
+          "title": "FrogID: Richmond Range Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10972",
+          "title": "NSW BioNet profile: Richmond Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3390/d15080931",
+          "title": "Bolitho et al. 2023, Bioacoustic monitoring of Philoria kundagungan, Diversity 15: 931",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22056",
+          "title": "iNaturalist taxon: Philoria richmondensis",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "mount-ballow-mountain-frog",
+      "summary": "Small burrowing frog named only in 2022, found in a small area on the border from Levers Plateau west.",
+      "when": {
+        "text": "FrogID lists peak calling from September to January.",
+        "peakMonths": [
+          1,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied for this species. Its close relative Philoria kundagungan calls more once the soil warms past about 11 C and after rain (Bolitho et al. 2023).",
+        "basis": "related-species",
+        "rain": "Rain helps its close relative."
+      },
+      "where": {
+        "text": "Mountain rainforest and wet eucalypt forest between Levers Plateau and the Mount Barney area (FrogID). One nest was found in seeping headwaters.",
+        "microhabitat": "Shallow burrows in mud, moss or litter at soaks and headwater streams.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for soft growls from soaks beside the track, by day as well as at night. It stays in its burrow, so expect to hear it, not see it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "FrogID: one nest has been observed, in seepy headwaters of mountain rainforest."
+      },
+      "call": "A soft, low call from inside the burrow (NSW survey guide).",
+      "identification": {
+        "features": "Light brown, sometimes with a green or red tinge, two or three dark patches or many small spots, and a black stripe from the snout to the arm (FrogID).",
+        "size": "About 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Other mountain frogs (Philoria)",
+            "howToTell": "They look alike and each keeps to its own ranges, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered nationally (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-knowlesi",
+          "title": "FrogID: Mount Ballow Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3390/d15080931",
+          "title": "Bolitho et al. 2023, Bioacoustic monitoring of Philoria kundagungan, Diversity 15: 931",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1363722",
+          "title": "iNaturalist taxon: Philoria knowlesi",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "red-and-yellow-mountain-frog",
+      "summary": "Bright red, orange or yellow burrowing frog of a few high ranges west of the Border Ranges.",
+      "when": {
+        "text": "Calls from August to February, with a peak from October to December (FrogID). Most calls are by day, with peaks after sunrise and before sunset (Bolitho et al. 2023).",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Over 8,760 hours of recordings, calling took off once the soil averaged about 11 C, was best near 13.8 C, and rose with rain (Bolitho et al. 2023).",
+        "basis": "species",
+        "rain": "Calls more during and after rain."
+      },
+      "where": {
+        "text": "Mostly rainforest above 800 m from the Mistake Mountains to Tooloom National Park, in soaks and headwaters with constant water (NSW BioNet, NSW survey guide).",
+        "microhabitat": "Shallow burrows in mud, moss or litter at soaks and headwater streams.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for soft growls from soaks beside the track, by day as well as at night. It stays in its burrow, so expect to hear it, not see it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "NSW BioNet: requires continually high moisture, along constantly flowing streams or around permanent soaks."
+      },
+      "call": "A soft, low call from inside the burrow (NSW survey guide).",
+      "identification": {
+        "features": "Red-purple, orange or yellow above, bright yellow below with a red throat, and no webbing (FrogID).",
+        "size": "Nearly 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Other mountain frogs (Philoria)",
+            "howToTell": "They look alike and each keeps to its own ranges, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in NSW and nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-kundagungan",
+          "title": "FrogID: Red and Yellow Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10618",
+          "title": "NSW BioNet profile: Mountain Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.3390/d15080931",
+          "title": "Bolitho et al. 2023, Bioacoustic monitoring of Philoria kundagungan, Diversity 15: 931",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22055",
+          "title": "iNaturalist taxon: Philoria kundagungan",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "summary": "Small brown tree frog with a piercing, bleating call. Lives on the north-east NSW coast from about Taree to the border.",
+      "when": {
+        "text": "FrogID lists peak calling from November to February. iNaturalist records from north-east NSW and south-east Queensland (817, not corrected for how many people were out) are most numerous in Jan, Nov, Dec.",
+        "peakMonths": [
+          1,
+          2,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. It breeds in temporary water, so rain that fills ponds and ditches should set it off (our estimate).",
+        "basis": "group",
+        "rain": "Rain that fills temporary ponds (estimate)."
+      },
+      "where": {
+        "text": "Permanent and temporary creeks and ponds in natural and disturbed country along the north-east NSW coast (FrogID).",
+        "microhabitat": "Edges of ponds, ditches and flooded grass.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Follow the loud bleating to a pond or flooded ditch, then look low in the plants around it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID: breeds in ponds and ephemeral drainage lines or water courses."
+      },
+      "call": "An extremely loud, piercing bleat (Rowley et al. 2021).",
+      "identification": {
+        "features": "Pale brown or cream with a wide darker band down the back and an eye that is red on top (FrogID).",
+        "size": "Up to 4.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Slender Bleating Tree Frog",
+            "howToTell": "Almost the same frog. They replace each other north and south, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-dentata",
+          "title": "FrogID: Robust Bleating Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.11646/zootaxa.5071.1.1",
+          "title": "Rowley et al. 2021, Two new frog species from the Litoria rubella species group, Zootaxa 5071 (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632549",
+          "title": "iNaturalist taxon: Colleeneremia dentata",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "slender-bleating-tree-frog",
+      "summary": "Small brown tree frog with a piercing, bleating call. Lives in south-east Queensland, down to the foothills near the border.",
+      "when": {
+        "text": "FrogID lists peak calling from October to February. iNaturalist records from north-east NSW and south-east Queensland (490, not corrected for how many people were out) are most numerous in Jan, Feb, Nov.",
+        "peakMonths": [
+          1,
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. It breeds in temporary water, so rain that fills ponds and ditches should set it off (our estimate).",
+        "basis": "group",
+        "rain": "Rain that fills temporary ponds (estimate)."
+      },
+      "where": {
+        "text": "Open forest, woodland and sometimes rainforest, breeding in shallow temporary drainage lines, wetlands and small dams (FrogID).",
+        "microhabitat": "Edges of ponds, ditches and flooded grass.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Follow the loud bleating to a pond or flooded ditch, then look low in the plants around it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID: breeds in ponds and ephemeral drainage lines or water courses."
+      },
+      "call": "An extremely loud, piercing bleat (Rowley et al. 2021).",
+      "identification": {
+        "features": "Pale brown or cream with a wide darker band down the back and an eye that is red on top (FrogID).",
+        "size": "Up to 4.2 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Robust Bleating Tree Frog",
+            "howToTell": "Almost the same frog. They replace each other north and south, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-balatus",
+          "title": "FrogID: Slender Bleating Tree Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.11646/zootaxa.5071.1.1",
+          "title": "Rowley et al. 2021, Two new frog species from the Litoria rubella species group, Zootaxa 5071 (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632550",
+          "title": "iNaturalist taxon: Colleeneremia balatus",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "scarlet-sided-banjo-frog",
+      "summary": "Big, stocky frog with scarlet patches in the groin and a single \"bonk\" call. Until 2024 it was called the Northern Banjo Frog.",
+      "when": {
+        "text": "Calls from September to March, with a peak from November to February (FrogID). iNaturalist records from north-east NSW and south-east Queensland (947, not corrected for how many people were out) are most numerous in Oct, Nov, Dec.",
+        "peakMonths": [
+          1,
+          2,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds from spring to late summer after rain (FrogID).",
+        "basis": "species",
+        "rain": "Breeds after rain."
+      },
+      "where": {
+        "text": "Eucalypt forest, open woodland, paperbark wetlands, coastal heath, farms and suburbs, breeding in ponds, dams, swamps, roadside ditches and creek pools (FrogID).",
+        "microhabitat": "Still water and the ground around it.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Listen for \"bonk\" from dams and ditches after rain, and watch wet roads for a big frog crossing."
+      },
+      "gardens": true,
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID: eggs are laid on ponds, dams, swamps, roadside ditches and creek pools."
+      },
+      "call": "A short, single \"bonk\", like other banjo frogs.",
+      "identification": {
+        "features": "Dark brown or grey-brown with orange and yellow patches on the sides and scarlet on the inner thighs and groin (FrogID).",
+        "size": "Up to 7.8 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Banjo Frog",
+            "howToTell": "Lacks the scarlet patches in the groin and legs (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/limnodynastes-grayi",
+          "title": "FrogID: Scarlet-sided Banjo Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1545223",
+          "title": "iNaturalist taxon: Limnodynastes grayi",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "wallum-sedge-frog",
+      "summary": "Small green or bronze frog that lives only in acid, sandy swamps near the coast.",
+      "when": {
+        "text": "Calls from September to April, with a peak in October and November (FrogID); surveys run August to March (NSW survey guide). iNaturalist records from north-east NSW and south-east Queensland (116, not corrected for how many people were out) are most numerous in Oct, Nov, Dec.",
+        "peakMonths": [
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Best searched on warm nights (15 C or more) with little wind and high humidity, when the swamps are full (NSW survey guide).",
+        "basis": "species",
+        "rain": "Enough to fill the swamps."
+      },
+      "where": {
+        "text": "Coastal sandplain (wallum) swamps with acid water and upright sedges (NSW survey guide). Not a mountain species: it is on the list because the coast is close.",
+        "microhabitat": "Upright sedges standing in water.",
+        "zones": [
+          "wetland-creek",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "listen"
+        ],
+        "text": "Shine across upright sedges from the edge of a coastal swamp. Stay out of the swamp itself."
+      },
+      "needs": {
+        "water": "near",
+        "why": "NSW survey guide: an acid frog confined to the coastal sandplain wallum swamps."
+      },
+      "call": "Not described in the sources read; recordings are on FrogID.",
+      "identification": {
+        "features": "Bright green or bronze, a dark stripe from the snout along the side, a white stripe under the eye that breaks into spots, and blue, orange or purple behind the thighs (FrogID).",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Dwarf Tree Frog",
+            "howToTell": "Very similar. It lives in many kinds of water, while this frog needs acid coastal swamps."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Vulnerable in NSW and nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-olongburensis",
+          "title": "FrogID: Wallum Sedge Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1071/zo12030",
+          "title": "Shuker & Hero 2013, Perch substrate use by the wallum sedge frog, Australian Journal of Zoology (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632580",
+          "title": "iNaturalist taxon: Drymomantis olongburensis",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "copper-backed-toadlet",
+      "summary": "Tiny copper-coloured ground frog with a black and white marbled belly.",
+      "when": {
+        "text": "FrogID lists peak calling in February and March, with some from September. iNaturalist records from north-east NSW and south-east Queensland (177, not corrected for how many people were out) are most numerous in Jan, Feb, Mar.",
+        "peakMonths": [
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Eggs sit in damp nests on land until rain floods them (FrogID), so calling should follow damp ground and rain (our estimate).",
+        "basis": "group",
+        "rain": "Damp ground before, flooding rain after."
+      },
+      "where": {
+        "text": "Open coastal forest and drainage lines near small creeks and swamps (FrogID).",
+        "microhabitat": "Damp leaf litter in drainage lines.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen along damp drainage lines beside the track, then look on the ground near the call."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "FrogID: eggs are laid on land in seepages or muddy holes near small creeks and swamps, and wait for flooding rain."
+      },
+      "call": "Not described in the sources read; recordings are on FrogID.",
+      "identification": {
+        "features": "Copper or red-grey back with small black spots, grey sides clearly split from the back by a black stripe, red upper arms and legs, and a marbled belly (FrogID).",
+        "size": "Nearly 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Great Brown Broodfrog",
+            "howToTell": "Both have marbled bellies. Compare the back: blue-grey with an orange-red patch in the broodfrog."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-raveni",
+          "title": "FrogID: Copper-backed Toadlet",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25250",
+          "title": "iNaturalist taxon: Pseudophryne raveni",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "great-brown-broodfrog",
+      "summary": "Small blue-grey ground frog with an orange-red patch on the head. It calls in the cool months.",
+      "when": {
+        "text": "FrogID lists peak calling from April to June. iNaturalist records from north-east NSW and south-east Queensland (32, not corrected for how many people were out) are most numerous in Apr, May, Jul.",
+        "peakMonths": [
+          4,
+          5,
+          6
+        ]
+      },
+      "triggers": {
+        "text": "Eggs sit in damp nests on land until rain floods them (FrogID), so calling should follow damp ground and rain (our estimate).",
+        "basis": "group",
+        "rain": "Damp ground before, flooding rain after."
+      },
+      "where": {
+        "text": "Open woodland, heath, swamps and farmland, from far north-east NSW north (FrogID).",
+        "microhabitat": "Damp leaf litter in drainage lines.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen along damp drainage lines beside the track, then look on the ground near the call."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "FrogID: eggs are laid on land in seepages or muddy holes near small creeks and swamps, and wait for flooding rain."
+      },
+      "call": "Not described in the sources read; recordings are on FrogID.",
+      "identification": {
+        "features": "Grey or blue-grey back, often orange-red from the snout down the middle, bright yellow at the top of the arms, and a marbled belly (FrogID).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Copper-backed Toadlet",
+            "howToTell": "Both have marbled bellies. Compare the back: copper all over in the toadlet."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-major",
+          "title": "FrogID: Great Brown Broodfrog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25261",
+          "title": "iNaturalist taxon: Pseudophryne major",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "striped-burrowing-frog",
+      "summary": "Large brown or olive frog with a pale stripe down the back, from drier woodland west of the ranges.",
+      "when": {
+        "text": "Calls from October to March, with a peak in January and February (FrogID). iNaturalist records from north-east NSW and south-east Queensland (71, not corrected for how many people were out) are most numerous in Mar, Oct, Nov.",
+        "peakMonths": [
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Breeds in dams and flooded ditches (FrogID), so heavy summer rain should bring it out (our estimate).",
+        "basis": "group",
+        "rain": "Heavy summer rain (estimate)."
+      },
+      "where": {
+        "text": "Dry woodland and nearby cleared grassland (FrogID).",
+        "microhabitat": "Edges of dams and flooded ditches.",
+        "zones": [
+          "grassy-woodland",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "listen"
+        ],
+        "text": "Drive back roads slowly on the first wet summer nights and watch for a big striped frog."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID: eggs are laid near the edges of dams and flooded ditches."
+      },
+      "call": "Not described in the sources read; recordings are on FrogID.",
+      "identification": {
+        "features": "Brown or olive-green with a pale stripe down the middle, rows of raised bumps beside it, a dark stripe through the eye, and white spots behind the thighs (FrogID).",
+        "size": "Up to 8.5 cm (FrogID)"
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/cyclorana-alboguttata",
+          "title": "FrogID: Striped Burrowing Frog",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632563",
+          "title": "iNaturalist taxon: Cyclorana alboguttata",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "coastal-carpet-python",
+      "summary": "The big patterned python of the north coast and south-east Queensland, in rainforest, woodland and backyards.",
+      "when": {
+        "text": "Usually most active at night but often met by day (Toohey Forest centre). iNaturalist records from north-east NSW and south-east Queensland (6211, not corrected for how many people were out) are most numerous in Sep, Oct, Nov.",
+        "peakMonths": [
+          1,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general snake evidence: warm nights, less when it is cold.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest to dry woodland, and suburbs (Toohey Forest centre; Fearn et al. 2001).",
+        "microhabitat": "Branches, creek edges and warm roads.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Drive forest roads slowly on warm nights, and check branches over the track."
+      },
+      "gardens": true,
+      "identification": {
+        "features": "Heavy-bodied with brown and pale blotches or bands. The pattern varies a lot; it lacks the many small yellow spots of a Diamond Python.",
+        "size": "Commonly 2 to 3 m, up to 4 m (Toohey Forest centre)",
+        "lookAlikes": [
+          {
+            "name": "Diamond Python",
+            "howToTell": "Black with many small yellow or cream spots, and lives further south."
+          }
+        ]
+      },
+      "diet": "Rats, mice, possums, birds, bats, bandicoots, frogs and lizards (Toohey Forest centre).",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: most range widely.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/coastal-carpet-python",
+          "title": "Toohey Forest Environmental Education Centre: Coastal Carpet Python",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Morelia/spilota",
+          "title": "Australian Reptile Online Database: Carpet Python",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1071/WR00106",
+          "title": "Fearn et al. 2001, Pythons in the pergola, Wildlife Research 28 (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/32174",
+          "title": "iNaturalist taxon: Morelia spilota mcdowelli",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "white-crowned-snake",
+      "summary": "Small, slim night snake with a black head ringed by a white band.",
+      "when": {
+        "text": "Mainly nocturnal (NSW BioNet). iNaturalist records from north-east NSW and south-east Queensland (353, not corrected for how many people were out) are most numerous in Mar, Oct, Dec.",
+        "peakMonths": [
+          1,
+          3,
+          4,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general snake evidence: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Low to mid elevation dry eucalypt forest and woodland with deep, varied leaf litter; sometimes moist eucalypt forest and coastal heath (NSW BioNet).",
+        "microhabitat": "Leaf litter.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Walk slowly through open forest with thick leaf litter on a warm night and watch the track edge."
+      },
+      "identification": {
+        "features": "Dark grey above, paler below, black crown circled by a creamy-white band that is widest on the neck and runs around the snout (NSW BioNet).",
+        "size": "Up to 45 cm (NSW BioNet); maximum 56 cm (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Golden-crowned Snake",
+            "howToTell": "Has a brown to yellow streak along each side of the neck, not a broad white band (AROD)."
+          }
+        ]
+      },
+      "diet": "Small lizards (NSW BioNet).",
+      "conservation": "Vulnerable in NSW.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: most range widely.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10117",
+          "title": "NSW BioNet profile: White-crowned Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Cacophis/harriettae",
+          "title": "Australian Reptile Online Database: White-crowned Snake",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35049",
+          "title": "iNaturalist taxon: Cacophis harriettae",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "keelback",
+      "summary": "Harmless water-loving snake that can eat small cane toads. Easy to mix up with the dangerous Rough-scaled Snake.",
+      "when": {
+        "text": "Most photo records are by day. iNaturalist records from north-east NSW and south-east Queensland (1470, not corrected for how many people were out) are most numerous in Oct, Nov, Dec.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Semi-aquatic (AROD): creeks, swamps and wet ground.",
+        "microhabitat": "Grass and litter at the water's edge.",
+        "zones": [
+          "wetland-creek",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan the edges of creeks and swamps from the track in warm weather."
+      },
+      "needs": {
+        "water": "near",
+        "why": "Australian Reptile Online Database: semi-aquatic."
+      },
+      "identification": {
+        "features": "Grey, brown or reddish with faint dark bands, small light and dark flecks, and strongly keeled scales (AROD).",
+        "size": "About 50 cm, up to 1.2 m (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Rough-scaled Snake",
+            "howToTell": "Dangerously venomous and very alike. Telling them apart needs a close look at scales, so treat any of these as venomous and keep back."
+          }
+        ]
+      },
+      "diet": "Frogs and tadpoles, and it can eat small cane toads (AROD).",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied. Snakes default to low fidelity: most range widely.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Tropidonophis/mairii",
+          "title": "Australian Reptile Online Database: Keelback",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/114571",
+          "title": "iNaturalist taxon: Tropidonophis mairii",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "border-ranges-leaf-tailed-gecko",
+      "summary": "Large, flat gecko with a leaf-shaped tail and superb bark camouflage. Also called the Southern Leaf-tailed Gecko.",
+      "when": {
+        "text": "Active at night. Photo records run all year with the fewest in June and July. iNaturalist records from north-east NSW and south-east Queensland (797, not corrected for how many people were out) are most numerous in Apr, Nov, Dec.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general gecko evidence: mild to warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Subtropical rainforest, often on strangler figs and the buttress roots of large trees, from the coastal ranges of south-east Queensland into NSW east of the Clarence River (Couper et al. 2008).",
+        "microhabitat": "Trunks, buttress roots and strangler figs.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk rainforest tracks after dark and check big trunks from ground to head height, looking for the outline rather than eye-shine."
+      },
+      "identification": {
+        "features": "Grey to brown with lichen-like blotches, spiny skin, a deep V between the eyes and a broad leaf-shaped tail with two wide pale zones (Couper et al. 2008).",
+        "size": "Up to 13.4 cm head and body (Couper et al. 2008)",
+        "lookAlikes": [
+          {
+            "name": "Broad-tailed Gecko",
+            "howToTell": "Lives on Sydney sandstone, well to the south."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Geckos default to high fidelity: most stay around the same trees or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.60.2008.1492",
+          "title": "Couper et al. 2008, A reassessment of Saltuarius swaini, Records of the Australian Museum 60",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.17082/j.2204-1478.60.2017.2017-10",
+          "title": "Revell et al. 2017, Range extension for the Border Ranges Leaf-tailed Gecko, Memoirs of the Queensland Museum: Nature 60 (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33838",
+          "title": "iNaturalist taxon: Saltuarius swaini",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "major-skink",
+      "summary": "Very large, shy brown skink that basks in family groups near logs and rocks.",
+      "when": {
+        "text": "A day-active basker. iNaturalist records from north-east NSW and south-east Queensland (556, not corrected for how many people were out) are most numerous in Oct, Nov, Dec.",
+        "peakMonths": [
+          1,
+          2,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Basks until its body reaches about 30 to 32 C, and goes quiet for winter early (Toohey Forest centre).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Rainforest, vine scrub, woodland and rocky places, north from about Coffs Harbour (AROD, Toohey Forest centre).",
+        "microhabitat": "Sunny spots beside logs and rocks.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan logs and rocks in sunny gaps from a distance; it runs to cover early."
+      },
+      "identification": {
+        "features": "Thickset, fawn to brown to nearly black (Toohey Forest centre).",
+        "size": "Up to 40 cm in total (Toohey Forest centre); 18 cm head and body (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Land Mullet",
+            "howToTell": "Larger and glossy black, with a pale ring around the eye."
+          }
+        ]
+      },
+      "diet": "Insects, snails, spiders, small reptiles and fruit (Toohey Forest centre).",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Not studied. Its close relative the Land Mullet keeps to about 1 ha around favourite logs, so this one probably does something similar."
+      },
+      "sources": [
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/major-skink",
+          "title": "Toohey Forest Environmental Education Centre: Major Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Bellatorias/frerei",
+          "title": "Australian Reptile Online Database: Major Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38618",
+          "title": "iNaturalist taxon: Bellatorias frerei",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "martins-skink",
+      "summary": "Small brown climbing skink of open forest, tree trunks and garden walls.",
+      "when": {
+        "text": "Often out by day (Greer 1992). iNaturalist records from north-east NSW and south-east Queensland (423, not corrected for how many people were out) are most numerous in Jan, Oct, Nov.",
+        "peakMonths": [
+          1,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Vine thickets, open forest and woodland, and clearings in them; rarely if ever in dense rainforest. Sometimes on walls and in houses (Greer 1992).",
+        "microhabitat": "Logs, stumps and trunks.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Check trunks, stumps and logs in open forest on a sunny day."
+      },
+      "gardens": true,
+      "identification": {
+        "features": "Brown with darker sides and markings, without a dark stripe down the middle of the neck (Greer 1992, via AROD).",
+        "size": "About 7 cm head and body (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Bar-sided Skink",
+            "howToTell": "Very alike. Told apart by small head scales, so a photo often can't settle it."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.44.1992.26",
+          "title": "Greer 1992, Species previously associated with Eulamprus tenuis, Records of the Australian Museum 44",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Eulamprus/martini",
+          "title": "Australian Reptile Online Database: Martin's Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539500",
+          "title": "iNaturalist taxon: Concinnia martini",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "truncate-snake-skink",
+      "summary": "Worm-like burrowing skink with four tiny stubs for legs.",
+      "when": {
+        "text": "Lives under cover, so sightings are few. iNaturalist records from north-east NSW and south-east Queensland (56, not corrected for how many people were out) are most numerous in Feb, Nov, Dec.",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest and wet eucalypt forest on the mainland; heath on sandy soil on the Moreton Bay islands. Rare or absent in the dry forest between (Greer & Cogger 1985, AROD).",
+        "microhabitat": "Loose soil and litter.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "It lives underground and under cover, so it is not one to search for."
+      },
+      "identification": {
+        "features": "Long and snake-like with minute front and back limbs that have no toes (AROD).",
+        "size": "About 8 cm head and body (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Three-toed Snake-tooth Skink",
+            "howToTell": "Has three toes on each limb (AROD)."
+          }
+        ]
+      },
+      "diet": "Invertebrates, including earthworms (AROD).",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.37.1985.334",
+          "title": "Greer & Cogger 1985, Reduce-limbed and limbless skinks assigned to Anomalopus, Records of the Australian Museum 37",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ophioscincus/truncatus",
+          "title": "Australian Reptile Online Database: Short-limbed Snake-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37842",
+          "title": "iNaturalist taxon: Ophioscincus truncatus",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "scute-snouted-calyptotis",
+      "summary": "Small secretive skink of damp leaf litter, common around Brisbane and the border.",
+      "when": {
+        "text": "Lives under litter and logs; photo records are spread over the year. iNaturalist records from north-east NSW and south-east Queensland (183, not corrected for how many people were out) are most numerous in Apr, Sep, Oct.",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest and moist eucalypt forest, much more common in the second (Greer 1983).",
+        "microhabitat": "Loose soil and leaf litter.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "It hides in litter and under logs, so it is not one to search for. You may see one cross the track."
+      },
+      "identification": {
+        "features": "Small and brown with short legs. The ear is only a scaly dent, not an open hole (Greer 1983).",
+        "size": "About 5.5 cm head and body (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Red-tailed Calyptotis",
+            "howToTell": "Has open ears and extra scales on the snout (AROD)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.35.1983.301",
+          "title": "Greer 1983, The Australian scincid lizard genus Calyptotis, Records of the Australian Museum 35",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Calyptotis/scutirostrum",
+          "title": "Australian Reptile Online Database: Scute-snouted Calyptotis",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37277",
+          "title": "iNaturalist taxon: Calyptotis scutirostrum",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "rainforest-cool-skink",
+      "summary": "Small copper-headed skink found only in cool, high rainforest.",
+      "when": {
+        "text": "Not active in cool conditions (NSW determination).",
+        "peakMonths": [
+          1,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Basks among litter and at the edges of cleared tracks, and stays hidden when it is cool (NSW determination).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Cool rainforest above 500 m, mostly above 700 m, including Antarctic beech forest (NSW determination). It reaches lower down gullies and creeks than ridges (Oliver et al. 2026).",
+        "microhabitat": "Deep moist litter in small sunny gaps.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, scan sunny leaf litter at the edge of high rainforest tracks."
+      },
+      "identification": {
+        "features": "Brown, more copper towards the snout, a dark line with clean edges along the side, a bright yellow belly and a red-brown tail tip (NSW determination).",
+        "size": "Up to 5.5 cm head and body (NSW determination)"
+      },
+      "diet": "Small litter and soil animals, including insects, caterpillars and earthworms (NSW determination).",
+      "conservation": "Vulnerable in NSW and nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/rainforest-cool-skink-harrisoniascincus-zia-final-determination.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Rainforest Cool-skink final determination (2024)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20466",
+          "title": "NSW BioNet profile: Rainforest Cool-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/aec.70275",
+          "title": "Oliver et al. 2026, Elevational distribution patterns in an Australian subtropical rainforest lizard fauna, Austral Ecology (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/318684",
+          "title": "iNaturalist taxon: Harrisoniascincus zia",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "tryons-skink",
+      "summary": "Rich brown forest skink found only in high rainforest around the Lamington Plateau.",
+      "when": {
+        "text": "Active on warm afternoons (Queensland Museum). iNaturalist records from north-east NSW and south-east Queensland (38, not corrected for how many people were out) are most numerous in Jan, Oct, Dec.",
+        "peakMonths": [
+          1,
+          10,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Active on warm afternoons (Queensland Museum).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "High rainforest on the border. Murray's Skink takes over lower down (Queensland Museum, Oliver et al. 2026).",
+        "microhabitat": "Rocks and logs on the forest floor.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Look on rocks and logs beside high rainforest tracks on a warm afternoon."
+      },
+      "identification": {
+        "features": "Rich brown with narrow dark bars, a large black shoulder patch, small white dots on the sides and a yellow belly (NSW assessment).",
+        "size": "Up to 10 cm head and body (NSW assessment)",
+        "lookAlikes": [
+          {
+            "name": "Murray's Skink",
+            "howToTell": "Similar, and more common lower down. It lacks the large black shoulder patch."
+          }
+        ]
+      },
+      "diet": "Probably insects and other small animals; one had eaten frog eggs (Queensland Museum).",
+      "conservation": "Not listed in NSW, where too little is known. Vulnerable in Queensland.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://blog.qm.qld.gov.au/2021/09/22/a-rare-skink-and-a-case-of-mistaken-identity/",
+          "title": "Queensland Museum: Tryon's Skink (2021)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/2024-09/data-deficient-conservation-assessment-karma-tryoni.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Tryon's Skink assessment (2019)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://doi.org/10.1111/aec.70275",
+          "title": "Oliver et al. 2026, Elevational distribution patterns in an Australian subtropical rainforest lizard fauna, Austral Ecology (abstract)",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/540198",
+          "title": "iNaturalist taxon: Silvascincus tryoni",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "challenger-skink",
+      "summary": "Small brown skink that moves about openly on the rainforest floor by day.",
+      "when": {
+        "text": "Active by day on the surface (Sadlier et al. 1993). iNaturalist records from north-east NSW and south-east Queensland (41, not corrected for how many people were out) are most numerous in Jan, Feb, Dec.",
+        "peakMonths": [
+          1,
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Closed gully forest, mostly from sea level to 500 m, on the forest floor and stream edges around the McPherson, Tweed, Nightcap, Tooloom and Richmond ranges (Sadlier et al. 1993).",
+        "microhabitat": "Forest floor and stream edges.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the forest floor and creek edges beside the track by day."
+      },
+      "identification": {
+        "features": "Brown, with a well-defined dark side stripe with a pale edge, and pale blotches on top of the tail (Sadlier et al. 1993, AROD).",
+        "size": "About 5.7 cm head and body (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Rose's Shadeskink",
+            "howToTell": "Alike. Rose's has 7 scales above the eye, not 6 (AROD), so a photo often can't settle it."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/download/biostor-260252/biostor-260252.pdf",
+          "title": "Sadlier, Colgan & Shea 1993, Saproscincus challengeri and related species, Memoirs of the Queensland Museum 34",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/challengeri",
+          "title": "Australian Reptile Online Database: Challenger Skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37723",
+          "title": "iNaturalist taxon: Saproscincus challengeri",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "three-clawed-worm-skink",
+      "summary": "Long, snake-like skink with tiny front legs and stumps at the back, often mistaken for a small snake.",
+      "when": {
+        "text": "Lives under cover; photo records run all year. iNaturalist records from north-east NSW and south-east Queensland (563, not corrected for how many people were out) are most numerous in Jan, Feb, Nov.",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Cleared land, dry eucalypt forest, woodland and rainforest, where it is mostly in openings. Common in Brisbane suburbs (Greer & Cogger 1985).",
+        "microhabitat": "Loose soil and litter under cover.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "It lives in soil and under cover, so it is not one to search for. You may see one cross the track."
+      },
+      "gardens": true,
+      "identification": {
+        "features": "Snake-like, with small front legs with three toes and a stump for each back leg (AROD).",
+        "size": "Up to 18.5 cm head and body (AROD)",
+        "lookAlikes": [
+          {
+            "name": "Two-clawed Worm-skink",
+            "howToTell": "Has two toes on the front leg."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.3853/j.0067-1975.37.1985.334",
+          "title": "Greer & Cogger 1985, Reduce-limbed and limbless skinks assigned to Anomalopus, Records of the Australian Museum 37",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Anomalopus/verreauxii",
+          "title": "Australian Reptile Online Database: Three-clawed Worm-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539344",
+          "title": "iNaturalist taxon: Anomalopus verreauxii",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "tommy-roundhead",
+      "summary": "Tiny, slender dragon that perches on low branches and drops onto insects.",
+      "when": {
+        "text": "Active by day: none of 80 timed photo records in the region were at night. iNaturalist records from north-east NSW and south-east Queensland (80, not corrected for how many people were out) are most numerous in Apr, Sep, Nov.",
+        "peakMonths": [
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Woodland, paperbark swamp, coastal dunes and other seasonally dry forest (Toohey Forest centre).",
+        "microhabitat": "Low shrubs and branches.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Look along low branches and shrubs in open forest on a sunny day."
+      },
+      "identification": {
+        "features": "Brown to rusty brown with darker flecks, a folded skin line at the throat, and a tail about twice as long as the body (Toohey Forest centre, AROD).",
+        "size": "About 5 cm head and body (AROD)"
+      },
+      "diet": "Insects (Toohey Forest centre).",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/tommy-roundhead",
+          "title": "Toohey Forest Environmental Education Centre: Tommy Roundhead",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Diporiphora/australis",
+          "title": "Australian Reptile Online Database: Tommy Roundhead",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31108",
+          "title": "iNaturalist taxon: Diporiphora australis",
+          "checked": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "robust-rainbow-skink",
+      "summary": "Solid little rainbow-skink that only just reaches NSW.",
+      "when": {
+        "text": "Active by day: one of 46 timed photo records in the region was at night. iNaturalist records from north-east NSW and south-east Queensland (46, not corrected for how many people were out) are most numerous in Jan, Sep, Dec.",
+        "peakMonths": [
+          1,
+          9,
+          10,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general day reptile evidence: sunny, warm weather.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Queensland and the far north-east of NSW (AROD). The sources read do not describe its habitat; relatives nearby live in dry open forest with grass and litter (Hoskin & Couper 2012).",
+        "microhabitat": "Litter and grass in open forest (from relatives).",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch sunny litter and grass beside the track in open forest."
+      },
+      "identification": {
+        "features": "Three ridges on each back scale in this part of its range (AROD).",
+        "size": "About 7 cm head and body (AROD)"
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small lizards default to high fidelity: most stay in a small area.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/schmeltzii",
+          "title": "Australian Reptile Online Database: Robust Rainbow-skink",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://mapress.com/zootaxa/2012/f/zt03546p028.pdf",
+          "title": "Hoskin & Couper 2012, Two new Carlia species from north-east Australia, Zootaxa 3546",
+          "checked": "2026-12-26"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37255",
+          "title": "iNaturalist taxon: Carlia schmeltzii",
+          "checked": "2026-12-26"
+        }
+      ]
     }
   ]
 }

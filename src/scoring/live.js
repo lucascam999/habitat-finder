@@ -65,7 +65,7 @@ export async function scoreSpotLive({ spot, data, groupModels, profiles, date, r
   if (!rec) {
     const [allTime, recent, total] = loc;
     if (!allTime || !recent || !total) throw new Error(`no iNaturalist records for ${spot.id}`);
-    rec = parseLocal({ allTime, recent, total }, data.species);
+    rec = parseLocal({ allTime, recent, total }, data.species, spot.location.lat);
   }
   const threatened = new Set(data.species.filter((s) => s.threatened).map((s) => s.id));
   const speciesGroup = new Map(data.species.map((s) => [s.id, s.group]));
