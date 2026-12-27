@@ -163,3 +163,6 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
     gateWalk: gateWalk ? { km: gateWalk, hours: Math.round(walk * 10) / 10, level } : null
   };
 }
+
+/** The score out of 10 this same trip would get in perfect weather and season. */
+export const bestTen = (site) => Math.floor(site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip) * 100 + 1e-9) / 10;
