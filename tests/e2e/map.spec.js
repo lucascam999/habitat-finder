@@ -267,6 +267,28 @@ test('map: a target species shows its red heatmap, with a key, until it is clear
   await expect(page.locator('.heat-key')).toHaveCount(0);
 });
 
+test('map: a species with no spots can still be a target, with its heatmap and a plain note', async ({ page }) => {
+  await openMap(page);
+  const pickSpecies = async (name, id) => {
+    await page.locator('#target-chip').click();
+    await page.locator('#target-panel').getByRole('searchbox').fill(name);
+    await page.locator(`#target-panel [data-species="${id}"]`).click();
+    await expect(page.locator('#map')).toHaveAttribute('data-heat', id);
+  };
+  const note = page.locator('[data-no-target-spots]');
+  await pickSpecies('cane toad', 'cane-toad');
+  await expect(note).toHaveText('No spots for this one yet. Zoom out to see where it is reported.');
+  await expect(note.locator('[data-heat-hint]')).toBeVisible();
+  await page.getByRole('tab', { name: 'Today' }).click();
+  await expect(page.locator('#tab-tonight')).toContainText('No spots match');
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await pickSpecies('land mullet', 'land-mullet');
+  await expect(note).toContainText('No spots for this one within 30 km.');
+  await page.locator('[data-target-clear]').click();
+  await expect(note).toHaveCount(0);
+  await expect(page.locator('.spot-card[data-card]').first()).toBeVisible();
+});
+
 test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS says so', async ({ page }) => {
   await page.addInitScript(() => {
     navigator.geolocation.getCurrentPosition = (ok, fail) => setTimeout(() => fail({ code: 1, message: 'User denied Geolocation' }), 50);

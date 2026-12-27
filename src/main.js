@@ -1388,6 +1388,15 @@ function heatKey() {
     ...(heatShown.broad ? [el('span', { class: 'broad' }, 'Broad areas only')] : []));
 }
 
+/** Why a target has no spots on the map, when the other filters are not to blame. */
+function noSpotsForTarget(f, data) {
+  const sp = f.speciesId && speciesById.get(f.speciesId);
+  if (!sp) return null;
+  const spots = data.spots.filter((s) => !isClosed(s.id) && hasTarget(s, sp.id));
+  if (candidates(spots, { ...DEFAULT_FILTER, speciesId: sp.id, time: targetTime(sp), origin: f.origin, radiusKm: f.radiusKm }).length) return null;
+  return spots.length ? `No spots for this one within ${f.radiusKm} km.` : 'No spots for this one yet.';
+}
+
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
   if (!sp) return el('div', { class: 'label' }, `${f.savedOnly ? 'Saved' : `Top ${f.top}`}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[whenOf(f)]}, ${EFFORT_TEXT[f.effort]}`);
@@ -1439,7 +1448,9 @@ function speciesRow(r) {
     if (currentFilter.targetsOnly) setKeep('targetsOnly', true);
   });
   const count = r.spots ? `${r.spots} spot${r.spots === 1 ? '' : 's'}` : r.known ? 'none in range' : 'no spots yet';
-  const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots ? {} : { disabled: '' }) },
+  // Any species can be picked, spots or not: the map still shows where it is
+  // reported (Lucas, 27 Dec 2026). Escaped pets have no such map.
+  const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots || !s.escapee ? {} : { disabled: '' }) },
     el('span', { class: 'nm' }, s.commonName, el('small', {}, describe(s))),
     el('span', { class: 'n' }, count));
   const on = currentFilter.speciesId === s.id;
@@ -1773,6 +1784,12 @@ function showZone(info, data) {
     if (!picked.length && rankingText.startsWith('working')) {
       head.querySelector('.meta').textContent = `${data.spots.length} spots.`;
       box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-map-loading': '' }, `Working out ${whenWord(f)}'s chances for every spot...`));
+      return;
+    }
+    const none = !picked.length && noSpotsForTarget(f, data);
+    if (none) {
+      box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-no-target-spots': '' }, none,
+        el('span', { 'data-heat-hint': '', ...(heatShown ? {} : { hidden: '' }) }, ' Zoom out to see where it is reported.')));
       return;
     }
     if (!picked.length) {
@@ -2188,7 +2205,11 @@ async function start() {
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
       heatDir: dataDir() === 'data' ? 'data/heat' : null,
-      onHeat: (grid) => { heatShown = grid; document.querySelector('[data-heat-key]')?.replaceWith(heatKey()); },
+      onHeat: (grid) => {
+        heatShown = grid;
+        document.querySelector('[data-heat-key]')?.replaceWith(heatKey());
+        document.querySelector('[data-heat-hint]')?.toggleAttribute('hidden', !grid);
+      },
       view: back.map,
       scorer,
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
