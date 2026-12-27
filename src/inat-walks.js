@@ -173,12 +173,11 @@ export function setPick(id, pick, store = globalThis.localStorage) { return writ
 /**
  * A walk's own iNaturalist sightings, one line per kind of animal:
  * { others: shown, herps: frogs and reptiles not logged yet, more: the rest,
- * confirmed: logged ones iNaturalist agrees on,
  * pending: could be from another walk, each with `walks` it could be }.
  * `walks` are all of his walks, as for walkOf(). Pending ones count nowhere.
  */
 export function walkSightings(log, cache, { loc, trails = [], walks = null, walkOf: chosen = {}, list = [], picks = {}, speciesByTaxon = new Map() } = {}) {
-  const out = { others: [], herps: [], more: [], confirmed: [], pending: [] };
+  const out = { others: [], herps: [], more: [], pending: [] };
   const night = (walks || [{ log, loc, trails }]).filter((w) => Math.abs(Date.parse(w.log.date) - Date.parse(log.date)) <= 86400000);
   const seen = new Set();
   const logged = new Set((log.found || []).map((f) => f.speciesId));
@@ -194,7 +193,7 @@ export function walkSightings(log, cache, { loc, trails = [], walks = null, walk
     if (HERPS.some((h) => t.up.includes(h))) {
       if (!ours || picks[o.id] === 'remove') continue;
       if (whose.pending) { out.pending.push({ ...row, walks: whose.pending }); continue; }
-      if (logged.has(ours)) { if (o.grade === 'research' && match === 'yes') out.confirmed.push({ ...row, speciesId: ours }); continue; }
+      if (logged.has(ours)) continue;
       seen.add(key);
       out.herps.push({ ...row, speciesId: ours, pt: !o.hidden && o.lat !== null && (o.acc ?? 0) <= 50 ? [o.lat, o.lng] : null });
       continue;

@@ -172,7 +172,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
   // ---- Live walk ----
 
   /**
-   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], frogs() -> createFrogPanel(), onGps(), onFinish(), onList() }
+   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], onGps(), onFinish(), onList() }
    */
   function openLive(w) {
     const f = open('live', { spot: w.spot, title: w.title, label: 'Live walk' });
@@ -184,8 +184,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     const dot = L.layerGroup().addTo(map);
     const onDrag = () => { follow = false; paint(); };
     map.on('dragstart', onDrag);
-    const frogs = w.frogs?.();
-    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); frogs?.close(); });
+    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); });
     // The frog list sits between two parts that are redrawn on every GPS fix, and is left alone itself.
     const above = el('div', { class: 'wk-part' });
     const below = el('div', { class: 'wk-part' });
@@ -226,8 +225,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       const far = near && (near.m >= 1000 ? `${(near.m / 1000).toFixed(1)} km` : `${Math.round(near.m / 10) * 10} m`);
       const stat = (v, label) => el('div', {}, el('b', {}, v), el('span', {}, label));
       const n = w.found().length;
-      if (above.parentNode !== panel) panel.replaceChildren(above, ...(frogs ? [frogs.el] : []), below);
-      frogs?.draw();
+      if (above.parentNode !== panel) panel.replaceChildren(above, below);
       above.replaceChildren(
         el('div', { class: 'wk-side' },
           fix && !follow ? button('Follow me', { class: 'chip' }, () => { follow = true; paint(); }) : null,
