@@ -59,8 +59,23 @@ async function sameOrigin(req) {
     if (err.message === 'stalled') weakUntil = Date.now() + WEAK_MS;
     const hit = await savedAnswer(req);
     if (hit) return hit;
+    if (req.mode === 'navigate' && self.location.search === '?app') return noSignalPage();
     throw err;
   }
+}
+
+/**
+ * The Android and iPhone app only (src/offline.js asks for sw.js?app there): with this worker running, the app never gets
+ * to show its own No signal page (app/web/index.html) and Android's bare error
+ * came up instead. A browser has its own page for this.
+ */
+function noSignalPage() {
+  return new Response(`<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herp Finder</title>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;box-sizing:border-box;background:#1b2723;color:#eef4f1;font:17px/1.45 system-ui,sans-serif}h1{font-size:1.4rem;margin:0}p{margin:0;max-width:34ch}button{justify-self:start;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:600;background:#8fd0bb;color:#12201b}</style>
+<h1>No signal</h1><p id="walk" hidden>Your walk is safe on this phone. If GPS was on, it is still recording.</p>
+<p>Herp Finder isn't saved on this phone yet, so it needs signal to open.</p><button type="button">Try again</button>
+<script>const go=()=>location.reload();document.querySelector('button').onclick=go;addEventListener('online',go);
+try{const w=localStorage.getItem('hf.activeWalk.v1');document.getElementById('walk').hidden=!w||w==='null'}catch{}</script>`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
 /** What the phone has for one of the app's own files, or null. */

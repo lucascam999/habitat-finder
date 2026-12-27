@@ -5,6 +5,8 @@
 set -eu
 scripts/build.sh _site apptest
 echo "export const BACKUP = { projectId: '', apiKey: '' };" > _site/src/backup-config.js
+# The app keeps itself on the phone from this list, so it opens with no signal (scripts/packs/).
+node scripts/packs/build.mjs _site apptest
 cp app/test/iphone-page.js _site/iphone-page.js
 node -e '
 const fs = require("fs");
