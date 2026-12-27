@@ -15,7 +15,7 @@ export function nextHow(how) {
   return { undefined: 'heard', heard: 'seen', seen: undefined }[how];
 }
 
-/** How a find reads on screen. `guess` is one the phone made from a call (src/frog-panel.js). */
+/** How a find reads on screen. `guess` is one the phone made from a call, on 27 Dec 2026 only (docs/research/frog-sound.md). */
 export const heardAs = (f) => (f.guess ? 'likely heard' : f.how);
 
 /** Unique target species for a spot, with their best likelihood, in group order. */
