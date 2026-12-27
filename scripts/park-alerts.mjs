@@ -68,6 +68,9 @@ export function kindOf(category) {
 // out: every park has one most of summer and they never stop a walk.
 const KEEP_OTHER = /fire|flood|storm|hazard|danger/i;
 const DROP_OTHER = /fire ban/i;
+// Polluted water or ground is worth knowing whatever type the alert is filed under (Lucas, 27 Dec 2026).
+const POLLUTION = /pollut|contaminat|water quality|sewage|asbestos|alga(e|l)|\bpfas\b/i;
+const keepOther = (category, title) => POLLUTION.test(title) || (KEEP_OTHER.test(category) && !DROP_OTHER.test(category));
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'alert';
 
@@ -109,7 +112,7 @@ export function parseFeed(xml, parks, checked) {
       const category = sec.category;
       const title = sec.title.replace(/[.:\s]+$/, '').trim() || category;
       const kind = kindOf(category);
-      if (kind === 'other' && (!KEEP_OTHER.test(category) || DROP_OTHER.test(category))) return;
+      if (kind === 'other' && !keepOther(category, title)) return;
       let id = slug(`${park}-${title}`);
       for (let n = 2; seen.has(id); n++) id = `${slug(`${park}-${title}`)}-${n}`;
       seen.add(id);
@@ -193,7 +196,7 @@ export function parseApi(json, park, locationId, pageUrl, checked) {
       : reason;
     const parkWide = where.all && where.names.some((n) => n.toLowerCase() === park.toLowerCase());
     const kind = parkWide && /clos/i.test(category) ? 'park-closed' : kindOfType(category, reason);
-    if (kind === 'other' && (!KEEP_OTHER.test(category) || DROP_OTHER.test(category))) continue;
+    if (kind === 'other' && !keepOther(category, reason)) continue;
     let id = slug(`${park}-${title}`);
     for (let k = 2; seen.has(id); k++) id = `${slug(`${park}-${title}`)}-${k}`;
     seen.add(id);

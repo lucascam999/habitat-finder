@@ -14,7 +14,7 @@ import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { goFor, siteGo } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
-import { waterView } from './spot-habitat.js';
+import { pollutionView, waterView } from './spot-habitat.js';
 import { whyCard } from './why-card.js';
 import { foundCard } from './found-here.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
@@ -488,6 +488,12 @@ export function renderSpotDetail(root, ctx) {
   if (road) parts.push(el('div', { class: `gate-warn note${road.strong ? '' : ' plain'}`, role: 'note', 'data-road-in': spot.parking.roadIn.level },
     el('div', { class: 'gate-title' }, road.title),
     el('div', {}, `${road.text} `, el('a', { href: road.source.url, target: '_blank', rel: 'noopener' }, 'Source'))));
+  const habitatCheck = (ctx.habitatChecks || []).find((c) => c.id === spot.id);
+  const pollution = pollutionView(habitatCheck, o?.id, ctx.waterTests);
+  // A drive never touches the water, so it only gets the details in the Water section.
+  if (pollution?.warning && spot.route.kind !== 'public-road') parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-pollution': '' },
+    el('div', { class: 'gate-title' }, 'Water may be polluted'),
+    el('div', {}, pollution.warning)));
   const closed = closureNote(ctx.closure, ctx.alertsChecked, true);
   const stale = access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
   if (stale) parts.push(stale);
@@ -601,7 +607,7 @@ export function renderSpotDetail(root, ctx) {
 
   // Water beside the chosen route: fresh or tidal, what drains into it, and
   // any published test.
-  const water = waterView((ctx.habitatChecks || []).find((c) => c.id === spot.id), o?.id, ctx.waterTests);
+  const water = waterView(habitatCheck, o?.id, ctx.waterTests);
   if (water) {
     parts.push(el('div', { class: 'card sd-section', 'data-water': water.kind },
       el('div', { class: 'label' }, 'Water'),
@@ -616,7 +622,11 @@ export function renderSpotDetail(root, ctx) {
           el('summary', {}, el('span', { class: 'name' }, 'What drains into it'), el('span', { class: 'meta' }, 'estimate')),
           el('ul', { class: 'sd-rock-notes' }, ...water.creeks.map((c) => el('li', {}, `${c.name}: ${c.text}`))),
           el('div', { class: 'meta' }, 'Worked out from NSW creek maps and satellite land cover (ESA WorldCover 2021).')) : null),
-      water.tests.length || water.kind === 'none' ? null : el('p', { class: 'meta' }, 'Pollution: unknown. No published water test found for this creek yet.')));
+pollution ? el('div', { class: 'sd-pollution' },
+        el('div', { class: 'label sd-gap' }, 'Pollution'),
+        pollution.items.length ? el('ul', { class: 'sd-rock-notes' }, ...pollution.items.map((x) => el('li', {}, `${x.text}. `, el('a', { href: x.url, target: '_blank', rel: 'noopener' }, 'EPA')))) : null,
+        el('div', { class: 'meta' }, `${pollution.items.length ? 'A listing is not a reading of the water.' : 'The EPA lists no pollution source here or just upstream, which does not prove the water is clean.'} Drains, sewer overflows and spills are not on these lists.`)) : null,
+      water.tests.length || water.kind === 'none' ? null : el('p', { class: 'meta' }, 'No published water test found for this creek yet, so how clean it is stays unknown.')));
   }
 
   // Rock underfoot along the chosen route (or at the spot), from NSW Seamless

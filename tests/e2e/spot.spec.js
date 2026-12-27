@@ -117,6 +117,14 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await expect(detail.locator('.sd-rock')).toHaveAttribute('data-rock', 'ready');
   await expect(detail.locator('.sd-rock')).toContainText('Hawkesbury Sandstone');
   await expect(detail.locator('[data-water] .sd-water-head')).not.toBeEmpty();
+  await expect(detail.locator('[data-water] .sd-pollution')).toContainText('not on these lists');
+});
+
+test('spot detail: a walk below a listed source says so at the top', async ({ page }) => {
+  await ready(page, '#spot=blue-gum-walk');
+  const note = page.locator('#tab-spot [data-pollution]');
+  await expect(note).toContainText('Water may be polluted');
+  await expect(note).toContainText('sewage treatment plant');
 });
 
 test('spot detail: Log a walk opens Me > Walks with that spot picked', async ({ page }) => {

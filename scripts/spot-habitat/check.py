@@ -19,6 +19,7 @@ For every route option it measures:
 - habitat: which of the 4 mapped habitats lie within 100 m of the route.
 - rock: share of the route on sandstone, and the ground within 100 m (ground.py).
 - fresh water: share of the route within 100 m and 300 m of fresh water (water.py).
+- pollution: EPA-listed sources beside the route or upstream of its creek (pollution.py).
 - fire: share of the route burnt in the last 10 years (NPWS map, parks only).
 
 Results go to data/spot-habitat.json. tests/unit/spot-habitat.test.js applies
@@ -74,6 +75,9 @@ spec.loader.exec_module(bushcover)
 spec = importlib.util.spec_from_file_location('firehistory', ROOT / 'scripts' / 'spot-habitat' / 'fire.py')
 firehistory = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(firehistory)
+spec = importlib.util.spec_from_file_location('pollution', ROOT / 'scripts' / 'spot-habitat' / 'pollution.py')
+known_pollution = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(known_pollution)
 spec = importlib.util.spec_from_file_location('trailwater', ROOT / 'scripts' / 'spot-habitat' / 'trailwater.py')
 trailwater = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trailwater)
@@ -288,6 +292,7 @@ def main(cache, ids):
         burns = dict(zip(todo, pool.map(lambda i: firehistory.fire(routes[i], cache), todo)))
         around = dict(zip(todo, pool.map(lambda i: bushcover.cover(routes[i], cache), todo)))
         beside = dict(zip(todo, pool.map(lambda i: bushcover.beside(routes[i], cache), todo)))
+    dirty = known_pollution.pollution([routes[i] for i in todo], cache)
     for area, members in groups.items():
         net = creeks(cache, area)
         tree = STRtree([c['g'] for c in net])
@@ -301,6 +306,7 @@ def main(cache, ids):
                     o['trailWater'] = tw
                 if land:
                     o['trailLand'] = land
+                o['pollution'] = dirty[i][o['id']]
                 if o['id'] in burns[i]:
                     o['fire'] = burns[i][o['id']]
                 if o['id'] in around[i] and o['id'] in beside[i]:

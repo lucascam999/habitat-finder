@@ -97,6 +97,7 @@ const API = {
     { AlertId: 'a2', Type: 'Closure', Title: 'Closure due to flood damage', LocationDetail: '**Where:** All parts of [Example National Park](/visit-a-park/parks/example) (see on map).', Description: 'Flood damage.', AlertStatus: 'Current', Locations: at('AAAA-1111') },
     { AlertId: 'a7', Type: 'Closure', Title: 'Closure due to safety risk', LocationDetail: '**Where:** Some parts of [Example National Park](/visit-a-park/parks/example) (see on map). Only applies to: Example Lookout (see map). **When:** soon', Description: 'Lookout shut.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
     { AlertId: 'a3', Type: 'Other alerts', Title: 'Total fire ban', Description: 'No fires.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
+    { AlertId: 'a8', Type: 'Other alerts', Title: 'Polluted water in Example Creek', Description: 'Do not swim.', AlertStatus: 'Current', Locations: at('aaaa-1111') },
     { AlertId: 'a4', Type: 'Fire', Title: 'Hazard reduction burn', Description: 'Smoke.', AlertStatus: 'Current', Locations: [] },
     { AlertId: 'a5', Type: 'Closed areas', Title: 'Future closure', Description: 'Soon.', AlertStatus: 'Upcoming', Locations: at('aaaa-1111') },
     { AlertId: 'a6', Type: 'Closed areas', Title: 'Other park track closed', Description: 'Elsewhere.', AlertStatus: 'Current', Locations: at('bbbb-2222') }
@@ -116,6 +117,7 @@ test('alerts API parser keeps this park\'s closures and hazards (inside it too),
     ['area-closed', 'Closure due to rockfall: Example Creek Track'],
     ['park-closed', 'Closure due to flood damage: Example National Park'],
     ['area-closed', 'Closure due to safety risk: Example National Park (partial: Example Lookout)'],
+    ['other', 'Polluted water in Example Creek'],
     ['other', 'Hazard reduction burn']]);
   assert.match(got[0].text, /^Where: All parts of Example Creek Track \(see on map\)\. Closed for repairs/);
   assert.equal(got[0].published, '2026-12-20T00:00:00Z');
