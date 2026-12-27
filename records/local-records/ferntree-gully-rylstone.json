@@ -1,0 +1,31 @@
+{
+  "id": "ferntree-gully-rylstone",
+  "asOf": "2026-12-27",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.657&lng=150.041&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
