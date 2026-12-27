@@ -1,0 +1,149 @@
+{
+  "id": "shepherds-lookout-track",
+  "name": "Shepherds Lookout track",
+  "subareaId": "canberra-rivers",
+  "location": {
+    "lat": -35.243,
+    "lng": 148.984,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Stockdill Drive",
+    "lat": -35.24545,
+    "lng": 148.98094,
+    "note": "Small car park with more room along the road.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "woodstock-nr",
+  "route": {
+    "kind": "walking-track",
+    "name": "Shepherds Lookout and Ginninderry track",
+    "source": {
+      "url": "https://australianhiker.com.au/trails/shepherds-lookout-act-1-3km/",
+      "title": "Australian Hiker: Shepherds Lookout walk and the Stockdill Drive car park",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "ACT Parks and Conservation Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+      "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.243&lng=148.984&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 70,
+    "last90Days": 8,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Box woodland and grass",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Cypress pine and dry gum forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.5,
+    "ascentM": 107,
+    "surface": "Dirt track, hilly"
+  },
+  "howTo": [
+    "Check trunks, logs, leaf litter edges and the track itself by headlamp. Look only: never lift or flip anything.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Ticks, and snakes on the track after dark",
+    "Steep drops near the lookout"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://australianhiker.com.au/trails/shepherds-lookout-act-1-3km/",
+        "title": "Australian Hiker: Shepherds Lookout walk and the Stockdill Drive car park",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+        "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.243&lng=148.984&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Belconnen",
+  "state": "ACT"
+}
