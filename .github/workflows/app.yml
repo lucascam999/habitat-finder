@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 60
     env:
       APP_VERSION: ${{ github.run_number }}
+      ANDROID_AVD_HOME: /tmp/avd
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -68,7 +69,8 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           BIN=$ANDROID_HOME/cmdline-tools/latest/bin
           IMAGE='system-images;android-35;google_apis;x86_64'
-          "$BIN/sdkmanager" emulator "$IMAGE" < /dev/null | tail -3
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$BIN/sdkmanager" emulator "$IMAGE" < /dev/null | tr '\r' '\n' | tail -3
           echo no | "$BIN/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emulator.log 2>&1 &
