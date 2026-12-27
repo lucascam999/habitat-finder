@@ -56,6 +56,7 @@ BOXES = [
     (-386, -382, 1464, 1468),  # Victoria: Tarra-Bulga
     (-372, -366, 1466, 1476),  # Victoria: Mount Buffalo, Bogong High Plains and Hotham
     (-380, -376, 1462, 1466),  # Victoria: Baw Baw
+    (-386, -382, 1448, 1456),  # Victoria: Mornington Peninsula and Western Port
 ]
 MIN_RECORDS = 2
 
