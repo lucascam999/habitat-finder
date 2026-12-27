@@ -1,0 +1,188 @@
+{
+  "id": "yankee-hat-track-namadgi",
+  "name": "Yankee Hat track",
+  "subareaId": "namadgi-south",
+  "location": {
+    "lat": -35.75,
+    "lng": 148.969,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Yankee Hat car park",
+    "lat": -35.75721,
+    "lng": 148.97411,
+    "note": "Car park on Old Boboyan Road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No closing time was found for this park car park, but no page says there is no gate either. Check the signs."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "wet": "dry-only",
+      "source": {
+        "url": "https://www.namadginationalpark.com.au/trails/yankee-hat/",
+        "title": "Namadgi guide: Yankee Hat, 6.5 km return, open, with the rock art shelter and boardwalk",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 3
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "namadgi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Yankee Hat track",
+    "source": {
+      "url": "https://www.namadginationalpark.com.au/trails/yankee-hat/",
+      "title": "Namadgi guide: Yankee Hat, 6.5 km return, open, with the rock art shelter and boardwalk",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "ACT Parks and Conservation Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+      "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.75&lng=148.969&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 48,
+    "last90Days": 8,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Open valley grass",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Creek and wet flats",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dendys-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 5.7,
+    "ascentM": 88,
+    "surface": "Dirt track and boardwalk, mostly flat"
+  },
+  "howTo": [
+    "After rain, stand still by water and listen for calling frogs.",
+    "Look along the track edge and around logs by headlamp. Look only."
+  ],
+  "hazards": [
+    "The valley can be boggy after rain",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Snow, ice and cold nights from about May to October"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.namadginationalpark.com.au/trails/yankee-hat/",
+        "title": "Namadgi guide: Yankee Hat, 6.5 km return, open, with the rock art shelter and boardwalk",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+        "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.75&lng=148.969&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Rendezvous Creek",
+  "state": "ACT"
+}
