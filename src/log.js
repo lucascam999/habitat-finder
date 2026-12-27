@@ -32,7 +32,7 @@ import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
-import { cachedFindObs, getInatUser, isOwner, repoWalksFor } from './inat-life.js';
+import { cachedFindObs, getInatUser, isOwner, refreshInatLife, repoWalksFor } from './inat-life.js';
 import { assign, assignCard, toAssign } from './inat-assign.js';
 import { placedFinds, spotsNearFinds } from './inat-finds.js';
 import { addFromInat, cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkOf, walkSightings } from './inat-walks.js';
@@ -651,73 +651,94 @@ export function renderLog(root, data, ctx = {}) {
     asked = true;
     refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
-  // "Update from iNaturalist" on the night review (Lucas, 28 Dec 2026): looks
-  // now, and puts his reptiles and frogs from this walk on it by itself.
-  let inatState = { id: null };
-  async function updateFromInat(id) {
+  // "Update" beside iNaturalist on Me (Lucas, 28 Dec 2026): looks now and puts
+  // every reptile and frog on the walk it is from. Unclear ones go to "To assign".
+  const RECENT_MS = 14 * 86400000; // why a sighting was left off is only said for new ones
+  const inatNode = el('section', { class: 'card me-inat', 'aria-label': 'iNaturalist' });
+  let inatState = {};
+  async function updateFromInat() {
     if (inatState.busy) return;
-    inatState = { id, busy: true };
+    inatState = { busy: true };
+    fillInat();
     const began = Date.now();
-    const done = (text, more = {}) => { inatState = { id, text, ...more }; if (view === 'review' && reviewId === id) draw(); };
+    const done = (state) => { inatState = state; if (!active() && (view === 'home' || view === 'review')) draw(); ctx.onInat?.(); fillInat(); };
     try {
-      const cache = await refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force: true });
-      if (!(cache?.fetchedAt >= began)) { done('Could not reach iNaturalist. Nothing was changed. Try again with a connection.'); return; }
+      const [cache, life] = await Promise.all([refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force: true }), refreshInatLife({ store: storage, force: true })]);
+      if (!(life?.fetchedAt >= began) || (allLogs().length && !(cache?.fetchedAt >= began))) { done({ text: 'Could not reach iNaturalist. Nothing was changed. Try again with a connection.' }); return; }
+      globalThis.dispatchEvent?.(new Event('hf-inat-update')); // weather and spots of the new ones
+      if (!allLogs().length) { done({ text: 'Your life list is up to date. You have no walks yet to put sightings on.' }); return; }
       // The new sightings may need more tracks than were here before.
-      for (let i = 0; i < 2; i++) { needLines(getLog(id)); await fetching; }
-      needLines(getLog(id));
-      const log = getLog(id);
-      if (!log) { inatState = { id: null }; return; }
-      if (!linesIn) { done('Could not load the tracks needed to match your sightings. Nothing was changed. Try again with a connection.'); return; }
-      const now = getLog(id);
-      const s = sightingsFor(now);
-      const add = s.toAdd.filter((x) => !x.wait);
-      const unsure = s.toAdd.filter((x) => x.wait);
-      const found = addFromInat(now.found, add);
-      if (add.length && !patchWalk(id, { found })) { done('Could not save on this phone. Storage may be full or blocked.'); return; }
-      const n = add.length;
-      const names = [...new Set(add.map((x) => x.speciesId))].map((sp) => { const c = add.filter((x) => x.speciesId === sp).length; return `${speciesName(sp)}${c > 1 ? ` x${c}` : ''}`; });
-      const other = s.others.length + s.more.length;
-      const noTime = cache.obs.filter((o) => !o.at && o.on === now.date).length;
-      done([
-        n ? `Added ${names.join(', ')}.` : 'No new frogs or reptiles for this walk. If you only just uploaded, give iNaturalist a little while and try again.',
-        s.pending.length ? `${s.pending.length} could be from somewhere else: pick lower down.` : null,
-        s.unnamed.length ? `Not added: ${s.unnamed.map((x) => `${x.name} (${x.exact ? 'not in the app\u2019s list' : 'no exact species yet'})`).join(', ')}.` : null,
-        unsure.length ? `Waiting: ${[...new Set(unsure.map((x) => speciesName(x.speciesId)))].join(', ')} (a sound only, and nobody on iNaturalist has agreed yet).` : null,
-        noTime ? `${noTime} from that day ${noTime === 1 ? 'has' : 'have'} no time on iNaturalist, so the app can\u2019t tell which walk.` : null,
-        other ? `${other} other animal${other === 1 ? ' is' : 's are'} lower down.` : null
-      ].filter(Boolean).join(' '), n ? { before: now.found, after: JSON.stringify(getLog(id).found) } : {});
-      if (n) refreshReview(id);
-      globalThis.dispatchEvent?.(new Event('hf-inat-update')); // the life list
+      for (let i = 0; i < 2; i++) { needLines(); await fetching; }
+      needLines();
+      if (!linesIn) { done({ text: 'Could not load the tracks needed to match your sightings. No walk was changed. Try again with a connection.' }); return; }
+      const added = [];
+      const off = [];
+      for (const { id } of allLogs()) {
+        const log = getLog(id);
+        const s = sightingsFor(log);
+        const rows = s.toAdd.filter((x) => !x.wait);
+        off.push(...s.unnamed.map((x) => ({ at: x.at, text: `${x.name} (${x.exact ? 'not in the app\u2019s list' : 'no exact species yet'})` })),
+          ...s.toAdd.filter((x) => x.wait).map((x) => ({ at: x.at, text: `${speciesName(x.speciesId)} (a sound nobody on iNaturalist has agreed on yet)` })));
+        if (!rows.length) continue;
+        const wasLocal = localLogs().some((l) => l.id === id);
+        if (!patchWalk(id, { found: addFromInat(log.found, rows) })) { done({ text: 'Could not save on this phone. Storage may be full or blocked.', added }); return; }
+        const count = new Map();
+        for (const x of rows) count.set(x.speciesId, (count.get(x.speciesId) || 0) + 1);
+        added.push({ id, wasLocal, before: log.found, after: JSON.stringify(getLog(id).found), n: rows.length,
+          text: `${whereName(log)}, ${longDate(log.date)}: ${[...count].map(([sp, c]) => `${speciesName(sp)}${c > 1 ? ` x${c}` : ''}`).join(', ')}` });
+      }
+      const fresh = [...new Set(off.filter((x) => began - Date.parse(x.at) < RECENT_MS).map((x) => x.text))];
+      const n = added.reduce((t, w) => t + w.n, 0);
+      done({
+        added,
+        text: n ? `Added ${n} sighting${n === 1 ? '' : 's'} to ${added.length === 1 ? 'a walk' : `${added.length} walks`}.` : 'No new frogs or reptiles for your walks. If you only just uploaded, give iNaturalist a little while and try again.',
+        off: fresh.length ? `Not on a walk: ${fresh.join(', ')}.` : null
+      });
+      for (const w of added) await enrich(w.id); // the ground, water and plants at the new pins
     } catch (err) {
       console.warn('[habitat-finder] iNaturalist update failed', err);
-      done('Something went wrong. Nothing was added. Try again in a moment.');
+      done({ text: 'Something went wrong. Try again in a moment.' });
     }
   }
-  function inatBox(log) {
-    if (log.joined || !getInatUser(storage)) return null;
-    const st = inatState.id === log.id ? inatState : {};
-    const go = el('button', { type: 'button', class: 'btn pri', 'data-inat-update': '', disabled: Boolean(st.busy) }, st.busy ? 'Checking iNaturalist...' : 'Update from iNaturalist');
-    go.addEventListener('click', () => { go.disabled = true; go.textContent = 'Checking iNaturalist...'; updateFromInat(log.id); });
-    let undo = null;
-    if (st.after && st.after === JSON.stringify(log.found)) {
-      undo = el('button', { type: 'button', class: 'linkish', 'data-inat-undo': '' }, 'Undo');
-      undo.addEventListener('click', () => {
-        if (!patchWalk(log.id, { found: st.before })) return;
-        inatState = { id: log.id, text: 'Taken off again. They are listed lower down if you want to add any.' };
-        draw();
-        refreshReview(log.id);
-      });
+  function undoInat() {
+    for (const w of inatState.added) {
+      // A walk that came with the app goes back to its own copy.
+      if (w.wasLocal) patchWalk(w.id, { found: w.before }); else { saveLocal(localLogs().filter((l) => l.id !== w.id)); derived.delete(w.id); }
     }
-    return el('div', { class: 'rv-inat' }, go, el('p', { class: 'meta', role: 'status' }, st.text || null, undo ? ' ' : null, undo));
+    inatState = { text: 'Taken off again.' };
+    if (!active()) draw();
+    ctx.onInat?.();
+    fillInat();
+  }
+  function fillInat() {
+    const st = inatState;
+    const at = cachedWalkObs(storage)?.fetchedAt;
+    const when = at ? `Checked ${localDate(undefined, new Date(at)) === localDate() ? '' : `${longDate(localDate(undefined, new Date(at)))}, `}${clockText(new Date(at).toISOString())}` : `@${getInatUser(storage)}`;
+    const go = el('button', { type: 'button', class: 'btn pri', 'data-inat-update': '', 'aria-label': 'Update from iNaturalist', disabled: Boolean(st.busy) }, st.busy ? 'Checking...' : 'Update');
+    go.addEventListener('click', updateFromInat);
+    const link = (text, attrs, fn) => { const b = el('button', { type: 'button', class: 'linkish', ...attrs }, text); b.addEventListener('click', fn); return b; };
+    const added = st.added || [];
+    const undo = added.length && added.every((w) => JSON.stringify(getLog(w.id)?.found) === w.after) ? link('Undo', { 'data-inat-undo': '' }, undoInat) : null;
+    const waiting = st.text && !st.busy && linesIn ? assignRows().length : 0;
+    const pick = waiting ? link(`${waiting} to assign`, { 'data-inat-assign': '' }, () => { if (!active()) { view = 'home'; draw(); } ctx.openLog?.(); root.querySelector('[data-assign-card]')?.scrollIntoView({ block: 'center' }); }) : null;
+    inatNode.replaceChildren(...[
+      el('div', { class: 'me-home-row' }, el('div', {}, el('b', {}, 'iNaturalist'), el('span', { class: 'meta' }, when)), go),
+      el('div', { role: 'status' }, st.text ? el('p', { class: 'meta' }, st.text) : null,
+        added.length ? el('ul', { class: 'me-inat-list' }, ...added.slice(0, 5).map((w) => el('li', {}, w.text)), added.length > 5 ? el('li', {}, `and ${added.length - 5} more walks`) : null) : null,
+        st.off ? el('p', { class: 'meta' }, st.off) : null),
+      undo || pick ? el('div', { class: 'me-home-foot' }, pick, undo) : null
+    ].filter(Boolean));
   }
   // Sightings that could be from more than one walk or spot, in one list.
   let lastAssigned = null;
-  function assignBox() {
-    if (!linesIn) return null;
+  function assignRows() {
     const walks = allLogs().map(placeOf);
     const finds = placedFinds({ speciesByTaxon: byTaxon, walks, spots: data.spots.map((s) => ({ id: s.id, paths: trailsOf(s.id) })), store: storage });
-    const rows = toAssign(finds, walks.flatMap((w) => sightingsFor(w.log).pending), { name: speciesName, spotOfWalk: (id) => getLog(id)?.spotId ?? null });
-    return assignCard(rows, {
+    return toAssign(finds, walks.flatMap((w) => sightingsFor(w.log).pending), { name: speciesName, spotOfWalk: (id) => getLog(id)?.spotId ?? null });
+  }
+  function assignBox() {
+    if (!linesIn) return null;
+    return assignCard(assignRows(), {
       when: (at) => `${longDate(nightDate(at))}, ${clockText(at)}`, spotName, last: lastAssigned,
       walkName: (id) => { const l = getLog(id); return l ? whereName(l) : 'another walk'; },
       onPick: (r, pick, to) => { assign(r.ids, pick, storage); lastAssigned = { ids: r.ids, name: r.name, to }; draw(); },
@@ -734,7 +755,7 @@ export function renderLog(root, data, ctx = {}) {
   });
   globalThis.addEventListener?.('hf-finds', () => {
     if (!root.isConnected || latest.get(root) !== mounted) return;
-    loadSightings(true);
+    loadSightings(!(Date.now() - (cachedWalkObs(storage)?.fetchedAt ?? 0) < 60000));
     if (view === 'home' && !active()) draw();
   });
   // Every species listed at the spot, or found, against the weather he had.
@@ -798,7 +819,7 @@ export function renderLog(root, data, ctx = {}) {
             }
           });
         },
-        joined: log.joined || null, inat: inatBox(log),
+        joined: log.joined || null,
         people: ctx.sharing ? peopleNode(log) : null,
         loc: spot?.location || log.place || null, openFinds,
         onAt: (id, time) => {
@@ -1134,6 +1155,8 @@ export function renderLog(root, data, ctx = {}) {
   placeFrogid();
   return {
     redraw: draw,
+    /** The iNaturalist card for the top of Me, or null with no username. */
+    inatCard() { if (!getInatUser(storage)) return null; fillInat(); return inatNode; },
     /** The map is ready: a walk in progress goes straight back to it. */
     resume() {
       const w = active();

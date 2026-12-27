@@ -41,7 +41,7 @@ function sections({ spotCount, speciesCount }) {
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
       ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved. Tap it while it spins to stop.'],
-      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then open the walk\u2019s Night review and tap Update from iNaturalist. Your frogs and reptiles from that walk go on it.'],
+      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Update on Me. Your frogs and reptiles go on the walks they are from. Any it can\u2019t be sure of wait under To assign, in Log.'],
       ['Add my FrogID frogs?', 'Me, then Settings. Load the captures file FrogID emails you. Only confirmed frogs count, and a newer file never doubles them up.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],

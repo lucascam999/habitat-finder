@@ -87,8 +87,7 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
  *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
  *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsId, pick), onAddFind(row),
- *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags),
- *   inat: the update button or null }
+ *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags) }
  */
 export function reviewNodes(o) {
   const { log, spot, route, name, speciesById } = o;
@@ -102,8 +101,6 @@ export function reviewNodes(o) {
   const times = log.startedAt && log.endedAt ? `${clockText(log.startedAt)} to ${clockText(log.endedAt)}` : `${log.hours} h`;
   out.push(el('div', { class: 'rv-head' }, button('\u2039', { class: 'sd-back', 'aria-label': 'Back to the log' }, o.onBack),
     el('div', {}, el('h2', {}, o.title), el('div', { class: 'meta' }, [o.when, times, kmText ? `${kmText}${km.estimate ? ' (drawn, so an estimate)' : ''}` : null].filter(Boolean).join(', ')))));
-
-  if (o.inat) out.push(o.inat);
 
   // Someone else's walk that he joined is read only.
   const mine = !o.joined;

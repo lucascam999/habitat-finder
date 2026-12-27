@@ -2077,6 +2077,7 @@ const RENDERERS = {
         // A home just set is where you start now. Removing one leaves a picked place alone.
         onChange: (set) => { if (set || isHomeStart(currentFilter.origin)) mapCtl?.setFilter({ origin: home() }); dispatchEvent(new Event('hf-logs-changed')); }
       })).node,
+      inatCard: () => logApi?.inatCard() ?? null,
       accountCard: () => account()?.node ?? null,
       olderWalks: () => account()?.older ?? null,
       editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
@@ -2084,6 +2085,8 @@ const RENDERERS = {
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, suggestSpot: () => picked[0]?.spot?.id, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, lines: routeLines,
+        openLog: () => meApi?.showPane('walks'),
+        onInat: () => { intelApi?.lifeNodes(); meApi?.refresh(); },
         get sharing() { return backup?.status().on ? sharing : null; },
         // Walks belong to an account (Lucas, 25 Dec). Looking around needs none.
         needsLogin: () => Boolean(backup) && !backup.status().on

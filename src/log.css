@@ -107,6 +107,10 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .me-home { margin-bottom: 12px; padding: 10px 14px; }
 .me-home-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .me-home-row b { display: block; }
+.me-inat { margin-bottom: 12px; padding: 10px 14px; }
+.me-inat .btn { width: auto; margin: 0; min-height: 44px; padding: 8px 18px; }
+.me-inat p { margin: 8px 0 0; }
+.me-inat-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
 .me-home-btn { color: var(--accent); font-size: 0.85rem; min-height: 40px; padding: 0 4px; }
 .me-home .in-search { margin-top: 8px; }
 .me-home-foot { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
@@ -214,10 +218,6 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .rv-finds li, .rv-pat li { padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
 .rv-finds li:last-child, .rv-pat li:last-child { border-bottom: 0; }
 .rv-gap { margin-top: 12px; }
-.rv-inat { margin: 0 0 12px; }
-#tab-log .rv-inat .btn { margin: 0; }
-.rv-inat p { margin: 8px 2px 0; }
-.rv-inat p:empty { display: none; }
 .rv-list { margin: 8px 0 0; padding-left: 20px; font-size: 0.88rem; line-height: 1.45; }
 .rv-list li { margin-bottom: 6px; }
 .rv-list.good li::marker { content: "\2713  "; color: var(--accent); }

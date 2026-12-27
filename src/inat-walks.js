@@ -59,14 +59,15 @@ export async function refreshWalkObs(walks, { fetcher = fetch, store = globalThi
   if (!force && cached && Date.now() - cached.fetchedAt < MAX_AGE_MS && cached.from <= dates[0] && cached.to >= dates.at(-1)) return cached;
   try {
     const obs = [];
-    for (let page = 1; page <= 5; page++) {
-      const q = new URLSearchParams({ user_login: user, d1: dates[0], d2: addDays(dates.at(-1), 1), without_taxon_id: PLANTS_ETC, per_page: '200', page: String(page), order_by: 'observed_on', order: 'asc', ...(force ? { ttl: '-1' } : {}) }); // ttl -1: iNaturalist otherwise repeats its last answer for 5 minutes
+    for (let page = 1; page <= 10; page++) {
+      const q = new URLSearchParams({ user_login: user, d1: dates[0], d2: addDays(dates.at(-1), 1), without_taxon_id: PLANTS_ETC, per_page: '200', page: String(page), order_by: 'observed_on', order: 'desc', ...(force ? { ttl: '-1' } : {}) }); // ttl -1: iNaturalist otherwise repeats its last answer for 5 minutes
       const res = await fetcher(`https://api.inaturalist.org/v1/observations?${q}`);
       if (!res.ok) return cached;
       const got = (await res.json())?.results || [];
       obs.push(...got.map(slimObs).filter(Boolean));
       if (got.length < 200) break;
     }
+    obs.sort((a, b) => Date.parse(a.at || a.on) - Date.parse(b.at || b.on)); // asked for newest first, so a very long list never loses the new ones
     // Only native vertebrates need a count: the rest go by the notable list.
     const ids = [...new Set(obs.filter((o) => o.taxon.rank === 'species' && o.taxon.up.includes(VERTEBRATES) && !HERPS.some((h) => o.taxon.up.includes(h))).map((o) => o.taxon.id))];
     const counts = {};
@@ -195,7 +196,7 @@ export function walkSightings(log, cache, { loc, trails = [], walks = null, walk
     if (herp && !whose.pending && picks[o.id] !== 'remove') {
       const f = logged.get(ours);
       // One he tapped himself may be this same animal, so only finds that came from iNaturalist grow.
-      if (!ours) out.unnamed.push({ id: o.id, name: t.common, exact: ['species', 'subspecies'].includes(t.rank) });
+      if (!ours) out.unnamed.push({ id: o.id, at: o.at, name: t.common, exact: ['species', 'subspecies'].includes(t.rank) });
       else if (!f || (f.inat && !f.inat.includes(o.id))) out.toAdd.push({ id: o.id, speciesId: ours, at: o.at, pt, ...(o.sound ? { sound: true, ...(o.grade === 'research' ? {} : { wait: true }) } : {}) });
     }
     if (!whose.pending && seen.has(key)) continue;
