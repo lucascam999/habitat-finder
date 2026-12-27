@@ -12,6 +12,7 @@ const SIX_TOPO = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_To
 // The shared forecast (src/scoring/forecast.js SHARED_URL): kept like Open-Meteo's for offline.
 const SHARED_FORECAST = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/';
 // Newest sightings (src/sightings.js NEW_URL), kept the same way.
+const TRIP_PLANS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/trips/';
 const NEW_SIGHTINGS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/sightings/';
 // Weak signal can hang a request for a minute: give up and use the saved copy.
 const STALL_MS = 7000;
@@ -84,5 +85,5 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
   else if (url.hostname === 'tile.openstreetmap.org') e.respondWith(osmTile(req));
-  else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS)) e.respondWith(forecast(req));
+  else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS) || req.url.startsWith(TRIP_PLANS)) e.respondWith(forecast(req));
 });

@@ -74,3 +74,18 @@
 .ex-spots { margin-top: 6px; }
 .ex-spot { display: block; width: 100%; padding: 10px 0; background: none; border: 0; border-bottom: 1px solid var(--line); }
 .ex-spot span:not(.mk) { display: block; margin-top: 1px; font-size: 0.85rem; color: var(--muted); }
+
+/* Trips: a row of times that slides sideways, then big cards for the one picked. */
+.ex-times { display: flex; gap: 8px; margin: 12px -12px 0; padding: 0 12px 4px; overflow-x: auto; scrollbar-width: none; position: relative; }
+.ex-times::-webkit-scrollbar { display: none; }
+.ex-times .chip { flex: none; min-height: 40px; white-space: nowrap; }
+.ex-basis { margin: 8px 0 10px; }
+.ex-finds { display: block; margin-top: 6px; font-size: 0.88rem; line-height: 1.45; color: var(--text-soft); }
+.ex-finds > span { display: block; }
+.ex-more-trips { min-height: 44px; margin-top: 8px; font-weight: 600; }
+.ex-why { margin: 0; line-height: 1.45; }
+.ex-night { display: flex; gap: 12px; align-items: baseline; }
+.ex-night > b { flex: none; width: 58px; font-size: 0.88rem; color: var(--accent); }
+.ex-chance { margin-left: auto; padding-left: 8px; }
+.ex-about { min-height: 44px; margin-top: 14px; }
+.ex-spots + .ex-map { margin-top: 16px; }
