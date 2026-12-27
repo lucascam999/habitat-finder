@@ -1142,3 +1142,24 @@ test('map: private bush shows as a faint grey hatch from zoom 13, and the key ex
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
 });
+
+test('an open spot past the search distance still shows its habitat colours @site', async ({ page }) => {
+  await page.goto('/index.html#spot=darri-track');
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'darri-track');
+  // How much of the map's canvases is painted: habitat fills thousands of these samples, pins and lines few.
+  const painted = () => page.evaluate(() => [...document.querySelectorAll('#map canvas')].reduce((sum, c) => {
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4 * 97) if (d[i]) n++;
+    return sum + n;
+  }, 0));
+  await page.evaluate(() => window.__hfMap.setFilter({ radiusKm: 5 }));
+  await expect.poll(painted).toBeGreaterThan(1000);
+  // Back on the main map the colours stay inside the ring.
+  // Look again each time: closing a spot eases the map back to the whole ring, which can land after this move.
+  await page.evaluate(() => window.__hfMap.clearSite());
+  await expect.poll(async () => {
+    await page.evaluate(() => { window.__hfMap.map.setView([-33.7193, 151.1501], 14, { animate: false }); });
+    return painted();
+  }).toBeLessThan(1000);
+});

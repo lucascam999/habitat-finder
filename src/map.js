@@ -261,8 +261,10 @@ export function mountMap(el, options = {}) {
   const habitatRenderer = new ClippedCanvas({ padding: 0.5 });
   habitatRenderer.on('add', setCanvasOpacity);
   let dragKm = null;
+  // An open spot shows its colours wherever it is: the ring is hidden then.
+  let siteOn = false;
   function clipCircle() {
-    if (!filter?.origin || !filter.radiusKm) return null;
+    if (siteOn || !filter?.origin || !filter.radiusKm) return null;
     const o = L.latLng(filter.origin.lat, filter.origin.lng);
     const p = map.latLngToLayerPoint(o);
     const km = dragKm ?? filter.radiusKm;
@@ -270,7 +272,7 @@ export function mountMap(el, options = {}) {
     return { x: p.x, y: p.y, r: Math.abs(p.y - edge.y) };
   }
   function insideRadius(latlng) {
-    return !filter?.origin || L.latLng(filter.origin.lat, filter.origin.lng).distanceTo(latlng) <= filter.radiusKm * 1000;
+    return siteOn || !filter?.origin || L.latLng(filter.origin.lat, filter.origin.lng).distanceTo(latlng) <= filter.radiusKm * 1000;
   }
   function redrawHabitat() {
     if (!habitatRenderer._map) return;
@@ -724,7 +726,6 @@ export function mountMap(el, options = {}) {
   // SVG, not the canvas the rest of the map uses, so each route is its own
   // tappable element (and tests can find it).
   const siteRenderer = L.svg({ padding: 0.5 });
-  let siteOn = false;
   updateHeat();
   const stopPins = new Map();
   // How much of the screen the map gets above the info (src/split.js), and what
@@ -830,6 +831,7 @@ export function mountMap(el, options = {}) {
       markers.remove(); extras.remove(); ring.remove(); originDot.remove(); handle.remove();
       site.addTo(map);
       siteOn = true;
+      redrawHabitat();
       el.dataset.site = spot.id;
     }
     el.dataset.site = spot.id;
@@ -844,6 +846,7 @@ export function mountMap(el, options = {}) {
     site.remove();
     markers.addTo(map); extras.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
+    redrawHabitat();
     heat?.layer.addTo(map);
     framed = null;
     delete el.dataset.site;
