@@ -106,7 +106,9 @@ export function renderLog(root, data, ctx = {}) {
   const species = new Map(data.species.map((s) => [s.id, s]));
   const spotName = (id) => spots.get(id)?.name || id;
   // Where a walk was: a spot, or a place Lucas named and pinned himself.
-  const whereName = (log) => log.place?.name || spots.get(log.spotId)?.name || log.joined?.title || log.spotId;
+  // A spot taken out of the app since: its id read as words, and said so.
+  const goneName = (id) => `${String(id || 'Unknown spot').replace(/-dusk$/, '').split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} (no longer listed)`;
+  const whereName = (log) => log.place?.name || spots.get(log.spotId)?.name || log.joined?.title || goneName(log.spotId);
   function myPlaces() {
     const byName = new Map();
     for (const l of localLogs()) if (l.place?.name) byName.set(l.place.name, l.place);
@@ -916,7 +918,7 @@ export function renderLog(root, data, ctx = {}) {
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
       log.joined ? el('div', { class: 'meta lg-joined' }, el('span', { class: 'chip' }, 'Joined'), ` ${log.joined.by}\u2019s walk`) : null,
       el('div', { class: 'meta' }, meta),
-      log.origin === 'phone' && !weather ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
+      log.origin === 'phone' && !weather && (spots.has(log.spotId) || log.place) ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
       extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null, review);
     const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${whereName(log)} on ${longDate(log.date)}` }, 'Edit');
     edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
