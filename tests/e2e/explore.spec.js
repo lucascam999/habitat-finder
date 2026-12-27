@@ -22,10 +22,14 @@ async function open(page, at = '') {
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
 }
 const tab = (page) => page.locator('#tab-explore');
+async function photos(page) {
+  await page.click('[data-tab="explore"]');
+  await tab(page).getByRole('button', { name: 'Photos' }).click();
+}
 
 test('explore: photos, calendar and the state buttons show the same regions @site', async ({ page }) => {
   await open(page);
-  await page.click('[data-tab="explore"]');
+  await photos(page);
   const cards = tab(page).locator('.ex-card');
   await expect(cards.first()).toBeVisible();
   const n = await cards.count();
@@ -57,7 +61,7 @@ test('explore: photos, calendar and the state buttons show the same regions @sit
 
 test('explore: sorting by most species', async ({ page }) => {
   await open(page);
-  await page.click('[data-tab="explore"]');
+  await photos(page);
   await tab(page).getByLabel('Sort regions').selectOption('species');
   const counts = (await tab(page).locator('.ex-nums b').allTextContents()).map(parseFloat);
   expect(counts).toEqual([...counts].sort((a, b) => b - a));
@@ -65,7 +69,7 @@ test('explore: sorting by most species', async ({ page }) => {
 
 test('explore: a region opens its walks and comes back to where you were', async ({ page }) => {
   await open(page);
-  await page.click('[data-tab="explore"]');
+  await photos(page);
   const card = tab(page).locator('.ex-card').nth(4);
   await card.scrollIntoViewIfNeeded();
   const id = await card.getAttribute('data-region');
@@ -98,9 +102,91 @@ test('explore: a species opens in Intel, and a refresh keeps the region open', a
   await expect(tab(page).locator('h2')).toHaveText('Myall Lakes and Port Stephens');
   await tab(page).locator('[data-explore-back]').click();
   await expect(tab(page).locator('h2')).toHaveText('Explore');
+  await tab(page).getByRole('button', { name: 'Photos' }).click();
   await tab(page).locator('[data-region="myall-port-stephens"]').click();
   await tab(page).locator('[data-species="southern-death-adder"]').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
   await expect(page.locator('#tab-intel')).toContainText('Death Adder');
   expect(new URL(page.url()).hash).not.toContain('region');
+});
+
+/** Made-up plans for real regions, dated from the phone's own today. */
+async function withTrips(page) {
+  await page.route(/\/trips\/trips\.json/, async (route) => {
+    const { timesFrom, addDays } = await import('../../src/trips-core.js');
+    const { localDate } = await import('../../src/scoring/live.js');
+    const { readFileSync } = await import('node:fs');
+    const { spotsByRegion } = await import('../../src/explore-core.js');
+    const { regions } = JSON.parse(readFileSync('data/explore-regions.json'));
+    const found = spotsByRegion(regions, JSON.parse(readFileSync('data/spots.json')).spots);
+    const today = localDate();
+    const times = timesFrom(today).map((t, k) => ({
+      ...t, basis: k === 0 ? 'forecast' : k === 1 ? 'part' : 'usual',
+      trips: regions.slice(0, 30).map((r, i) => {
+        const ids = found.get(r.id).map((s) => s.id);
+        const value = 40 - ((i * 7 + k * 5) % 30);
+        return { region: r.id, nights: [0, 1, 2].map((n) => addDays(t.from, n + 1)), value, rank: value, pct: 80, suits: 0.8, walks: ids.slice(0, 3), days: ids.slice(3, 4), spare: ids.slice(4, 6), species: r.speciesFound.slice(0, 12).map((id, n) => [id, 0.5 - n * 0.03]), weather: k ? { from: 'usual', evening: 21, wet: 0.4, moon: 0.1 } : { from: 'forecast', evening: 22, rain72: 12, gust: 48, moon: 0.7 } };
+      })
+    }));
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ schemaVersion: 1, date: today, times }) });
+  });
+}
+
+test('trips: pick a time, a range of places, each named once, and a plan behind each @site', async ({ page }) => {
+  await withTrips(page);
+  await open(page);
+  await page.click('[data-tab="explore"]');
+  const times = tab(page).locator('[data-time]');
+  const cards = tab(page).locator('.ex-trip');
+  await expect(cards).toHaveCount(3);
+  const n = await times.count();
+  expect(n).toBeGreaterThan(6);
+  await expect(times.first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(page)).toContainText('From the weather forecast');
+  const names = [];
+  for (let i = 0; i < n; i++) {
+    await times.nth(i).click();
+    await expect(times.nth(i)).toHaveAttribute('aria-pressed', 'true');
+    await expect(times.nth(i)).toBeInViewport({ ratio: 0.9 });
+    names.push(...await cards.locator('.ex-top b').allTextContents());
+  }
+  expect(names.length).toBeGreaterThan(20);
+  expect(new Set(names).size).toBe(names.length);
+  await expect(tab(page)).toContainText('An estimate');
+  // A day is never a number out of 10.
+  expect(await tab(page).innerText()).not.toMatch(/\/10|out of 10/);
+  await tab(page).locator('.ex-more-trips').click();
+  await expect(cards).toHaveCount(30);
+  expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);
+
+  await times.nth(3).click();
+  const picked = await times.nth(3).textContent();
+  const name = await cards.first().locator('.ex-top b').textContent();
+  await cards.first().click();
+  await expect(tab(page).locator('h2')).toHaveText(name);
+  await expect(tab(page)).toContainText('Around');
+  await expect(tab(page).locator('.ex-night')).toHaveCount(3);
+  await expect(tab(page).locator('.ex-map path').first()).toBeAttached();
+  await expect(tab(page).locator('.ex-chance').first()).toHaveText(/^\d+%$/);
+  expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);
+  // A walk, then back: the plan, the region's own page, the plan, the list.
+  await tab(page).locator('.ex-night .ex-spot').first().click();
+  await expect(page.locator('#tab-spot')).toBeVisible();
+  await page.goBack();
+  await expect(tab(page).locator('.ex-night')).toHaveCount(3);
+  await tab(page).locator('[data-about-region]').click();
+  await expect(tab(page)).toContainText('Worth looking for');
+  await page.goBack();
+  await expect(tab(page).locator('.ex-night')).toHaveCount(3);
+  // The list is as it was left.
+  await page.goBack();
+  await expect(tab(page).locator('[data-time][aria-pressed="true"]')).toHaveText(picked);
+});
+
+test('trips: with no plans to be had it says so, and the regions are still there', async ({ page }) => {
+  await open(page);
+  await page.click('[data-tab="explore"]');
+  await expect(tab(page)).toContainText('could not be loaded');
+  await tab(page).getByRole('button', { name: 'Photos' }).click();
+  await expect(tab(page).locator('.ex-card').first()).toBeVisible();
 });

@@ -13,8 +13,6 @@ on:
     # About 5am Sydney, after the overnight forecast update.
     - cron: '20 18 * * *'
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-qa0gy7']
 
 permissions:
   contents: write

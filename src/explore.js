@@ -1,4 +1,4 @@
-// Explore tab (Lucas, 27 Dec 2026): trip plans on a timeline, a photo list of
+// Explore tab (Lucas, 27 Dec 2026): trip plans by time, a photo list of
 // regions worth a trip, the same regions as a season calendar, and a page for
 // each trip and region. The walks are
 // the app's own checked spots, found by where they are.
@@ -49,9 +49,12 @@ export function renderExplore(root, data, ctx) {
     place: placesIn(regions).includes(kept.place) ? kept.place : 'All',
     sort: SORTS.some(([id]) => id === kept.sort) ? kept.sort : 'season',
     region: regions.some((r) => r.id === kept.region) ? kept.region : null,
+    time: typeof kept.time === 'string' ? kept.time : null, // the time picked on Trips
     trip: typeof kept.trip === 'string' ? kept.trip : null // the time of the trip open, with its region
   };
+  let chipsAt = 0;
   let plans; // undefined until asked for, null when they can't be had
+  let asked = null;
   const more = new Set(); // times showing every trip
   const page = () => (state.region ? `${state.region} ${state.trip ?? ''}` : null);
   // Where each page was scrolled to, so coming back lands on the same region or walk.
@@ -116,7 +119,7 @@ export function renderExplore(root, data, ctx) {
       .filter((r) => (state.place === 'All' || placeOf(r) === state.place) && open(r).length)
       .map((region) => ({ region, km: ctx.kmTo(region.centre) })), state.sort, ctx.month());
     if (state.view === 'trips') {
-      root.replaceChildren(el('h2', {}, 'Explore'), el('p', { class: 'ex-lead' }, 'Trips worth planning, from this week to about two months ahead.'), views, places, ...timeline());
+      root.replaceChildren(el('h2', {}, 'Explore'), el('p', { class: 'ex-lead' }, 'Trips worth planning, from this week to about two months ahead.'), views, ...tripCards());
       return;
     }
     const calendar = state.view === 'calendar';
@@ -187,37 +190,51 @@ export function renderExplore(root, data, ctx) {
   const byId = new Map(regions.map((r) => [r.id, r]));
   const shownTimes = () => tripsToShow(plans, {
     today: ctx.today(),
-    keep: (id) => byId.has(id) && open(byId.get(id)).length > 0 && (state.place === 'All' || placeOf(byId.get(id)) === state.place),
+    keep: (id) => byId.has(id) && open(byId.get(id)).length > 0,
     kmApart: (a, b) => kmBetween(byId.get(a).centre, byId.get(b).centre)
   });
 
-  function timeline() {
+  /** Layout A (Lucas, 28 Dec 2026): pick a time along the top, then a few big cards for it. */
+  function tripCards() {
     if (plans === undefined) {
-      ctx.trips().then((file) => { plans = file; if ((state.view === 'trips' && !state.region) || state.trip) draw(); });
+      // Asked for once, and only when Explore is opened.
+      if (document.body.dataset.view === 'explore') asked ??= ctx.trips().then((file) => { plans = file; if ((state.view === 'trips' && !state.region) || state.trip) draw(); });
       return [el('div', { class: 'card empty muted', role: 'status' }, 'Getting the trip plans.')];
     }
     const times = plans ? shownTimes() : [];
-    if (!times.length) return [el('div', { class: 'card empty muted' }, plans ? 'No trips here in the next two months.' : 'The trip plans could not be loaded. Try again with a signal.')];
-    return [el('div', { class: 'ex-times' }, ...times.map((time) => {
-      const all = more.has(time.id);
-      const first = time.picks || PICKS;
-      return el('section', { class: 'ex-time', 'data-time': time.id },
-        el('h3', {}, time.label),
-        el('p', { class: 'meta' }, `${datesLabel(time.from, time.to, { weekday: false })}. ${BASIS[time.basis]}`),
-        ...time.trips.slice(0, all ? undefined : first).map((trip) => tripRow(time, trip)),
-        time.trips.length > first ? button({ class: 'link ex-more-trips', 'aria-expanded': String(all) }, () => { if (all) more.delete(time.id); else more.add(time.id); drawList(); root.querySelector(`[data-time="${time.id}"] .ex-more-trips`)?.focus({ preventScroll: true }); }, all ? 'Show fewer' : `Show ${time.trips.length - first} more`) : null);
-    }))];
+    if (!times.length) return [el('div', { class: 'card empty muted' }, plans ? 'No trips in the next two months.' : 'The trip plans could not be loaded. Try again with a signal.')];
+    const time = times.find((t) => t.id === state.time) ?? times[0];
+    const chips = el('div', { class: 'ex-times', role: 'group', 'aria-label': 'When' }, ...times.map((t) => button({ class: 'chip', 'data-time': t.id, 'aria-pressed': String(t === time) }, () => {
+      state.time = t.id;
+      drawList();
+      root.querySelector(`[data-time="${t.id}"]`)?.focus({ preventScroll: true });
+    }, t.label)));
+    chips.addEventListener('scroll', () => { chipsAt = chips.scrollLeft; }, { passive: true });
+    // Back where the row was, with the chosen time in sight.
+    requestAnimationFrame(() => {
+      chips.scrollLeft = chipsAt;
+      const on = chips.querySelector('[aria-pressed="true"]');
+      if (on && (on.offsetLeft < chips.scrollLeft || on.offsetLeft + on.offsetWidth > chips.scrollLeft + chips.clientWidth)) chips.scrollLeft = on.offsetLeft - 40;
+    });
+    const all = more.has(time.id);
+    const first = time.picks || PICKS;
+    return [chips,
+      el('p', { class: 'meta ex-basis' }, `${datesLabel(time.from, time.to, { weekday: false })}. ${BASIS[time.basis]}`),
+      el('div', { class: 'ex-list' }, ...time.trips.slice(0, all ? undefined : first).map((trip) => tripCard(time, trip))),
+      ...(time.trips.length > first ? [button({ class: 'link ex-more-trips', 'aria-expanded': String(all) }, () => { if (all) more.delete(time.id); else more.add(time.id); drawList(); root.querySelector('.ex-more-trips')?.focus({ preventScroll: true }); }, all ? 'Show fewer' : `Show ${time.trips.length - first} more places`)] : [])];
   }
-  function tripRow(time, trip) {
+  function tripCard(time, trip) {
     const region = byId.get(trip.region);
     const v = verdict(region, time, trip);
     const finds = headline(region, trip);
-    return button({ class: 'ex-trip', 'data-trip': `${region.id} ${time.id}` }, () => show(region.id, { trip: time.id }),
-      picture(region.photos[0], { alt: '' }),
-      el('span', {}, el('b', {}, region.name),
-        el('span', { class: 'ex-sub' }, el('span', { class: `ex-now go-${v.go}` }, v.word), ` \u00b7 ${Math.round(ctx.kmTo(region.centre))} km`),
-        finds.length ? el('span', { class: 'ex-finds' }, ...finds.map(([id, p]) => el('span', {}, ...[targetMark(id)].filter(Boolean), `${species.get(id).commonName} ${chance(p)}`))) : null,
-        el('span', { class: 'ex-sub' }, tripDates(time, trip))));
+    const photo = region.photos[0];
+    return button({ class: 'ex-card ex-trip', 'data-trip': region.id }, () => show(region.id, { trip: time.id }),
+      el('span', { class: 'ex-pic' }, picture(photo), el('small', { class: 'ex-credit' }, `${photo.by}, ${photo.licence}`)),
+      el('span', { class: 'ex-body' },
+        el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${v.go}` }, v.word)),
+        el('span', { class: 'ex-nums' }, el('b', {}, tripDates(time, trip))),
+        el('span', { class: 'ex-sub' }, `${kmText(region)}, ${count(trip.nights.length, 'night')}`),
+        finds.length ? el('span', { class: 'ex-finds' }, ...finds.map(([id, p]) => el('span', {}, ...[targetMark(id)].filter(Boolean), `${species.get(id).commonName} ${chance(p)}`))) : null));
   }
 
   /** Why these nights: the weather behind the plan and the moon, in plain words. */
@@ -282,7 +299,7 @@ export function renderExplore(root, data, ctx) {
     const mapBox = el('div', { class: 'ex-map', role: 'application', 'aria-label': `Map of walks and cruises in ${region.name}` });
     const rest = region.speciesFound.filter((id) => !region.notable.includes(id));
     root.replaceChildren(
-      button({ class: 'link ex-back', 'data-explore-back': '' }, () => close(), '\u2039 All regions'),
+      button({ class: 'link ex-back', 'data-explore-back': '' }, () => close(), state.view === 'trips' ? '\u2039 All trips' : '\u2039 All regions'),
       el('h2', {}, region.name),
       el('p', { class: 'ex-lead' }, `${placeOf(region)}, ${kmText(region)}. Near ${listOf(region.towns)}.`),
       el('div', { class: 'ex-photos', tabindex: '0', role: 'group', 'aria-label': 'Photos' }, ...region.photos.map((p) => el('figure', {}, picture(p),
@@ -314,7 +331,7 @@ export function renderExplore(root, data, ctx) {
     map = null;
     const region = regions.find((r) => r.id === state.region);
     if (region && state.trip) {
-      if (plans === undefined) { root.replaceChildren(...timeline()); return; }
+      if (plans === undefined) { root.replaceChildren(...tripCards()); return; }
       const time = plans?.times.find((t) => t.id === state.trip);
       const trip = time?.trips.find((t) => t.region === region.id);
       if (trip) { drawTrip(region, time, trip); return; }
