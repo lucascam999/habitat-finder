@@ -191,6 +191,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     const below = el('div', { class: 'wk-part' });
     const stops = () => (f.option?.path ? f.option.stops || [] : []).filter((s) => s.kind !== 'note');
 
+    const finish = twice(button('Finish', { class: 'btn', 'data-wk-finish': '' }, () => {}), 'Tap again', () => { close(); w.onFinish(); });
     function paint() {
       const walk = w.walk();
       if (!walk) return;
@@ -233,11 +234,16 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
           button('Whole route', { class: 'chip' }, () => { const b = L.latLngBounds(optionBounds(f.option) || []); for (const p of walk.track || []) b.extend([p[0], p[1]]); if (b.isValid()) { follow = false; f.fit(b); paint(); } })),
         el('div', { class: 'wk-stats' }, stat(String(km.walk), 'km walked'), km.drive ? stat(String(km.drive), 'km driven') : null, stat(String(n), 'species'),
           stops().length ? stat(near ? far : todo.length ? '?' : 'All', near ? `to stop ${near.s.n}` : todo.length ? 'to next stop' : 'stops done') : null));
+      // GPS redraws this often: leave the buttons alone unless they change, so a
+      // tap is never lost and Finish remembers its first one.
+      const buttons = `${w.tracker.available} ${walk.gps} ${st.awake}`;
+      if (below.dataset.for === buttons) return;
+      below.dataset.for = buttons;
       below.replaceChildren(
         button('Log a find', { class: 'btn pri', 'data-wk-find': '' }, () => go('finds')),
         el('div', { class: 'wk-row' }, button('Photo or note', { class: 'btn' }, () => go('extras')),
           w.tracker.available ? button(walk.gps ? 'Pause GPS' : 'Start GPS', { class: 'btn', 'data-wk-gps': '' }, () => { w.onGps(); paint(); }) : null,
-          twice(button('Finish', { class: 'btn', 'data-wk-finish': '' }, () => {}), 'Tap again', () => { close(); w.onFinish(); })),
+          finish),
         el('p', { class: 'meta' }, walk.gps ? `${st.awake ? 'Screen kept on while this is open.' : 'Keep this page open and the screen on.'} GPS stops if you lock the phone or switch apps, and the gap is marked.` : 'Finds are only pinned to the map while GPS is on.'));
     }
     function go(v) { view = v; drawView(); }
