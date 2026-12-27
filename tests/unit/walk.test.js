@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { sinceSunset, tagText, tap, microExport, microOf } from '../../src/microhabitat.js';
 import { heightText, terrain } from '../../src/terrain.js';
 import { creeksOf, distText, fireAt, lookupBox, samplePath } from '../../src/walk-place.js';
-import { onWalk, slimObs, walkOf, walkSightings } from '../../src/inat-walks.js';
+import { addFromInat, onWalk, slimObs, walkOf, walkSightings } from '../../src/inat-walks.js';
 import { findPatterns, handover, walkRow } from '../../src/walk-patterns.js';
 import { toGpx, toSchemaRecord } from '../../src/log-core.js';
 import { forecastUrl } from '../../src/scoring/weather.js';
@@ -268,4 +268,28 @@ test('two walks the same night: GPS settles it, then the times, else it waits on
   for (const w of both) { assert.equal(see(w).others.length, 0); assert.equal(see(w).pending.length, 1); }
   assert.equal(see(east, { 1: 'east' }).others.length, 1);
   assert.deepEqual([see(west, { 1: 'east' }).others.length, see(west, { 1: 'east' }).pending.length], [0, 0]);
+});
+
+test('Update from iNaturalist: counts, calls, later uploads and renamed sightings', () => {
+  const log = { ...walk(1), found: [{ speciesId: 'tapped', how: 'heard' }], drawn: [{ mode: 'walk', path: [[-33.71, 151.15], [-33.712, 151.15]] }] };
+  const at = (m) => `2026-12-01T21:${m}:00+11:00`;
+  const o = (id, taxon, x = {}) => ({ id, on: '2026-12-01', at: at(10 + id), lat: -33.711, lng: 151.1502, acc: 10, hidden: false, photo: null, grade: 'needs_id', ...x, taxon: { id: taxon, rank: 'species', name: `T${taxon}`, common: `T${taxon}`, up: [26036], ...x.taxon } });
+  const species = new Map([[1, 'tapped'], [2, 'gecko'], [3, 'frog'], [4, 'snake'], [5, 'other']]);
+  const see = (l, obs, picks = {}) => walkSightings(l, { obs, counts: {} }, { speciesByTaxon: species, picks });
+  const obs = [o(1, 1), o(2, 2), o(3, 2), o(4, 3, { sound: true }), o(5, 4, { hidden: true }), o(6, 99, { taxon: { rank: 'genus' } }), o(7, 5)];
+  const s = see(log, obs, { 7: 'remove' });
+  assert.deepEqual(s.toAdd.map((x) => x.id), [2, 3, 4, 5]); // not the one he tapped himself, nor the one he took off
+  assert.deepEqual(s.unnamed.map((x) => [x.id, x.exact]), [[6, false]]);
+  assert.deepEqual(s.toAdd.filter((x) => x.wait).map((x) => x.id), [4]); // a call nobody has agreed on waits for the button
+  const found = addFromInat(log.found, s.toAdd);
+  assert.deepEqual(found.map((f) => [f.speciesId, f.how, f.count, f.guess, f.pts?.length, f.inat]), [
+    ['tapped', 'heard', undefined, undefined, undefined, undefined], ['gecko', 'seen', 2, undefined, 2, [2, 3]],
+    ['frog', 'heard', undefined, undefined, 1, [4]], ['snake', 'seen', 1, undefined, undefined, [5]]]); // a hidden place gives no pin
+  assert.equal(log.found.length, 1);
+  // Again with nothing new, then with one more upload and one renamed.
+  assert.deepEqual(see({ ...log, found }, obs, { 7: 'remove' }).toAdd, []);
+  const later = see({ ...log, found }, [...obs.filter((x) => x.id !== 3), o(3, 4), o(8, 2)], { 7: 'remove' });
+  assert.deepEqual(addFromInat(found, later.toAdd).slice(1).map((f) => [f.speciesId, f.count, f.pts?.length, f.inat]), [['gecko', 2, 2, [2, 8]], ['frog', undefined, 1, [4]], ['snake', 2, 1, [5, 3]]]);
+  // The only sighting behind a find renamed: the find goes with it.
+  assert.deepEqual(addFromInat([{ speciesId: 'gecko', how: 'seen', count: 1, inat: [2], tags: { a: 1 } }], [{ id: 2, speciesId: 'snake', at: at(12), pt: null }]).map((f) => [f.speciesId, f.count, f.tags]), [['snake', 1, { a: 1 }]]);
 });
