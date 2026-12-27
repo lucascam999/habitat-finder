@@ -1,0 +1,32 @@
+{
+  "id": "mystery-face-walk-torrington",
+  "asOf": "2026-12-27",
+  "radiusKm": 3,
+  "herpTotal": 9,
+  "species": [
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "nobbi-dragon",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "snake-eyed-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "tree-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 2
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-29.3&lng=151.639&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

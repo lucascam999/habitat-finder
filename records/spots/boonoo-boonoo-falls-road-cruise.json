@@ -1,0 +1,293 @@
+{
+  "id": "boonoo-boonoo-falls-road-cruise",
+  "name": "Boonoo Boonoo Falls Road",
+  "subareaId": "boonoo-boonoo-river",
+  "location": {
+    "lat": -28.815,
+    "lng": 152.164,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Boonoo Boonoo Falls picnic area",
+    "lat": -28.79831,
+    "lng": 152.16669,
+    "note": "Unsealed car park, named by NPWS. The drive starts and ends here.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "NPWS says the park is always open and lists no closing time, but the map shows a gate on Boonoo Boonoo Falls Road and nothing says whether it locks."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/rockpools-view-walk/visitor-info",
+        "title": "NPWS: Rockpools View walk visitor info",
+        "checked": "2026-12-27"
+      },
+      "wet": "can-close",
+      "dirtKm": 13
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "boonoo-boonoo-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Boonoo Boonoo Falls Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/boonoo-boonoo-falls-picnic-area/visitor-info",
+      "title": "NPWS: Boonoo Boonoo Falls picnic area visitor info: Boonoo Boonoo Falls Road is the way in",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.833&lng=152.155&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 91,
+    "last90Days": 4,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Open forest on granite",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-backed-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "granite-leaf-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-crevice-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "martins-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Boonoo Boonoo River",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 17.8,
+    "ascentM": 276,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Cruise slowly on a mild, damp night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals.",
+    "If a gate is shut, do not drive in."
+  ],
+  "hazards": [
+    "Speed limit 40 km/h, and gravel is slippery when wet",
+    "The road in can flood in heavy rain",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/boonoo-boonoo-falls-picnic-area/visitor-info",
+        "title": "NPWS: Boonoo Boonoo Falls picnic area visitor info: Boonoo Boonoo Falls Road is the way in",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.833&lng=152.155&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/boonoo-boonoo-falls-picnic-area/visitor-info",
+      "title": "NPWS: Boonoo Boonoo Falls picnic area visitor info: Boonoo Boonoo Falls Road is the way in",
+      "checked": "2026-12-27"
+    }
+  },
+  "suburb": "Boorook"
+}

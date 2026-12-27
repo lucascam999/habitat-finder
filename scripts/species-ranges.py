@@ -28,6 +28,8 @@ BOXES = [
     (-30.0, -29.0001, 151.6, 153.5999),  # North coast, Gibraltar Range and the Clarence (27 Dec)
     (-29.0, -27.8001, 152.2, 153.5999),  # Border Ranges, for Explore (27 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
+    (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
+    (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
     (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
 ]
 CELL = 0.2
@@ -44,6 +46,7 @@ ALSO = {
     'sphagnum-frog': ['Philoria sphagnicolus'],
     'glandular-frog': ['Litoria subglandulosa'],
     'eastern-tree-dtella': ['Gehyra variegata'],
+    'freckled-monitor': ['Varanus tristis'],
     'water-holding-frog': ['Cyclorana platycephalus'],
 }
 # West of the ranges a plain carpet python is the inland one (isInland in src/scoring/local.js).
@@ -72,7 +75,8 @@ def where(sp, boxes):
         other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
         inland = east < (149.5 if south < -32 else 151.6)
         if inland:
-            use = [n for n in names if INLAND.get(n, sp['id']) == sp['id']]
+            south_only = other - set(INLAND) if sp['id'] not in ONLY_NORTH else set()
+            use = [n for n in names if INLAND.get(n, sp['id']) == sp['id'] and n not in south_only]
         else:
             use = [n for n in names if (sp['id'] in ONLY_NORTH or n not in other) and INLAND.get(n) != sp['id']]
         if sp['id'] in ONLY_NORTH and not (in_north or (in_middle and sp['id'] in MIDDLE)):

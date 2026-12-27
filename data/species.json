@@ -7753,6 +7753,266 @@
       "inatRollupLat": {
         "inland": true
       }
+    },
+    {
+      "id": "new-holland-frog",
+      "commonName": "New Holland Frog",
+      "scientificName": "Cyclorana novaehollandiae",
+      "group": "frogs",
+      "taxon": "frog",
+      "family": "Pelodryadidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1632572,
+      "notes": "Activity class: nocturnal. Frog surveys in NSW are done at night (nsw-frog-survey-guide-2020).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1632572",
+          "title": "iNaturalist taxon: Cyclorana novaehollandiae",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/cyclorana-novaehollandiae",
+          "title": "FrogID: New Holland Frog",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "freckled-monitor",
+      "commonName": "Freckled Monitor",
+      "scientificName": "Varanus orientalis",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Varanidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 1689923,
+      "notes": "Activity class: diurnal, seen basking in the cool of the morning (Central Queensland Coast Landcare Network). Named as a full species in 2025; older lists call it Varanus tristis orientalis.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1689923",
+          "title": "iNaturalist taxon: Varanus orientalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Black-headed_monitor",
+          "title": "Wikipedia: Black-headed monitor (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/freckled-monitor/",
+          "title": "Central Queensland Coast Landcare Network: Freckled Monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=tristis",
+          "title": "Reptile Database: Varanus tristis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "broad-banded-sand-swimmer",
+      "commonName": "Broad-banded Sand-swimmer",
+      "scientificName": "Eremiascincus richardsonii",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 38503,
+      "notes": "Activity class: nocturnal (via Wikipedia). A skink, kept with the geckos because it is out at night.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/38503",
+          "title": "iNaturalist taxon: Eremiascincus richardsonii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Eremiascincus_richardsonii",
+          "title": "Wikipedia: Eremiascincus richardsonii (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Eremiascincus&species=richardsonii",
+          "title": "Reptile Database: Eremiascincus richardsonii",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "nandewar-zigzag-gecko",
+      "commonName": "Nandewar Zigzag Gecko",
+      "scientificName": "Amalosia hinesi",
+      "group": "geckos",
+      "taxon": "lizard",
+      "family": "Diplodactylidae",
+      "activity": "nocturnal",
+      "threatened": false,
+      "inatTaxonId": 1545920,
+      "notes": "Activity class: nocturnal (Hoskin and Couper 2023).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/1545920",
+          "title": "iNaturalist taxon: Amalosia hinesi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://treatment.plazi.org/GgServer/xml/03FC6E41F4618840FF28F34E42CEDF03",
+          "title": "Hoskin and Couper 2023: Revision of zigzag geckos, Zootaxa 5343 (Amalosia hinesi)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Amalosia&species=hinesi",
+          "title": "Reptile Database: Amalosia hinesi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "five-clawed-worm-skink",
+      "commonName": "Five-clawed Worm-skink",
+      "scientificName": "Anomalopus mackayi",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "nsw": {
+          "level": "E",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10055",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-27"
+          }
+        },
+        "national": {
+          "level": "V",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10055",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-27"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/5225605",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-27"
+          }
+        }
+      },
+      "inatTaxonId": 37613,
+      "notes": "Activity class is a placeholder: it lives underground and no source read states when it moves. Kept out of the night groups. Not a field target.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37613",
+          "title": "iNaturalist taxon: Anomalopus mackayi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10055",
+          "title": "NSW BioNet profile: Five-clawed Worm-skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Anomalopus&species=mackayi",
+          "title": "Reptile Database: Anomalopus mackayi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bells-turtle",
+      "commonName": "Bell's Turtle",
+      "scientificName": "Myuchelys bellii",
+      "group": "dusk",
+      "taxon": "turtle",
+      "family": "Chelidae",
+      "activity": "diurnal",
+      "threatened": true,
+      "status": {
+        "nsw": {
+          "level": "E",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10266",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-27"
+          }
+        },
+        "national": {
+          "level": "E",
+          "source": {
+            "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10266",
+            "title": "NSW Government BioNet",
+            "checked": "2026-12-27"
+          }
+        },
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/7009387",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-27"
+          }
+        }
+      },
+      "inatTaxonId": 146299,
+      "notes": "Activity class: a judgement call. Turtles sit in the day group so they never show as night targets.",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/146299",
+          "title": "iNaturalist taxon: Myuchelys bellii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10266",
+          "title": "NSW BioNet profile: Bell's Turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bell%27s_turtle",
+          "title": "Wikipedia: Bell's turtle (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brown-backed-yellow-lined-ctenotus",
+      "commonName": "Brown-backed Yellow-lined Ctenotus",
+      "scientificName": "Ctenotus eurydice",
+      "group": "dusk",
+      "taxon": "lizard",
+      "family": "Scincidae",
+      "activity": "diurnal",
+      "threatened": false,
+      "inatTaxonId": 37108,
+      "notes": "Activity class: diurnal, as for striped skinks (Ctenotus) as a group (judgement call).",
+      "sources": [
+        {
+          "url": "https://www.inaturalist.org/taxa/37108",
+          "title": "iNaturalist taxon: Ctenotus eurydice",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_eurydice",
+          "title": "Wikipedia: Ctenotus eurydice (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=eurydice",
+          "title": "Reptile Database: Ctenotus eurydice",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }
