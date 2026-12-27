@@ -423,7 +423,7 @@ body[data-view="map"] .map-cards { display: block; }
 .cards-head .meta { font-size: 0.68rem; }
 .cards-head .target-head { gap: 6px; }
 .heat-key { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: 0.72rem; color: var(--text-soft); }
-.heat-key i { width: 64px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--heat-low), var(--heat-mid), var(--heat-high)); }
+.heat-key i { width: 64px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--heat-low) 35%, var(--heat-high)); }
 .heat-key .broad { margin-left: auto; color: var(--muted); }
 .spot-cards {
   display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 6px;

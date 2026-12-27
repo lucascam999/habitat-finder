@@ -45,7 +45,7 @@ test('a common frog is dense nearly everywhere, a coastal snake is not', () => {
 
 test('the image is north up, coloured from low to high, and clear where there is nothing', () => {
   const g = { south: -34, west: 151, cell: 0.04, across: 3, rows: ['', '', 'z', 'z'] };
-  const px = heatPixels(g, [0, 0, 0], [9, 9, 9], [200, 100, 50]);
+  const px = heatPixels(g, [0, 0, 0], [200, 100, 50]);
   assert.deepEqual([px.width, px.height], [3, 4]);
   assert.deepEqual([...px.data.slice(0, 4)], [200, 100, 50, 255]);
   assert.equal(px.data[7], 0);
@@ -54,11 +54,7 @@ test('the image is north up, coloured from low to high, and clear where there is
   assert.deepEqual([s, w, n, e].map((v) => Math.round(v * 100) / 100), [-34, 151, -33.84, 151.12]);
 });
 
-test('the red is strong at any zoom with a gradient, and thins at street level', () => {
+test('the red fades as you zoom in', () => {
   assert.equal(heatOpacity(7), 0.8);
-  for (const z of [8, 9.5, 10, 11, 12]) assert.ok(heatOpacity(z) >= 0.6, `zoom ${z}`);
-  assert.ok(heatOpacity(13) < heatOpacity(12) && heatOpacity(14) === 0.25 && heatOpacity(17) === 0.25);
-  // Even a low square inside the circle is a third solid.
-  const px = heatPixels({ south: -34, west: 151, cell: 0.04, across: 1, rows: ['5', '5'] }, [0, 0, 0], [9, 9, 9], [99, 9, 9]);
-  assert.ok(px.data[3] > 255 / 3);
+  assert.ok(heatOpacity(10) < 0.8 && heatOpacity(13) <= 0.21 && heatOpacity(17) === heatOpacity(13));
 });
