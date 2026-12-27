@@ -6,6 +6,8 @@ set -euo pipefail
 APP="$1"; OUT="$2"; PKG=io.github.lucascam999.herpfinder
 mkdir -p "$OUT"
 sed -i '' 's#</body>#<script type="module" src="iphone-page.js"></script></body>#' _site/index.html
+# Waits for what the page says (listen.mjs), as a borrowed Mac can be slow.
+said() { for _ in $(seq "$1"); do if node app/test/said.mjs "$OUT/told.jsonl" "$2"; then return 0; fi; sleep 5; done; echo "The page never said enough"; tail -c 1500 "$OUT/told.jsonl" || true; xcrun simctl io "$SIM" screenshot "$OUT/iphone-stuck.png"; return 1; }
 SITE_DIR=_site node scripts/serve.mjs 4173 & SERVE=$!
 node app/test/listen.mjs "$OUT/told.jsonl" & LISTEN=$!
 trap 'kill $SERVE $LISTEN || true' EXIT
@@ -20,7 +22,7 @@ xcrun simctl privacy "$SIM" grant location "$PKG"
 # A made-up line south at a walking pace.
 xcrun simctl location "$SIM" start --speed=1.2 --interval=3 -33.70,151.10 -33.72,151.10
 xcrun simctl launch "$SIM" "$PKG"
-sleep 100
+said 90 "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 xcrun simctl io "$SIM" screenshot "$OUT/iphone-1-walk.png"
 echo "Another app in front for 6 minutes"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$OUT/left"
@@ -28,6 +30,6 @@ xcrun simctl launch "$SIM" com.apple.Preferences
 sleep 360
 date -u +%Y-%m-%dT%H:%M:%SZ > "$OUT/back"
 xcrun simctl launch "$SIM" "$PKG"
-sleep 25
+said 36 "$(cat "$OUT/back")"
 xcrun simctl io "$SIM" screenshot "$OUT/iphone-2-back.png"
 node app/test/iphone-check.mjs "$OUT"

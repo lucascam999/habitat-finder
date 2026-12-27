@@ -107,7 +107,8 @@ jobs:
           xcodebuild build -project app/ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/phone CODE_SIGNING_ALLOWED=NO -quiet
       - name: Build the copy to test
         run: |
-          app/test/prepare.sh
+          brew list gnu-sed > /dev/null 2>&1 || brew install -q gnu-sed # the site's build needs it
+          PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$PATH" app/test/prepare.sh
           (cd app && npx cap sync ios)
           /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true' app/ios/App/App/Info.plist
           xcodebuild build -project app/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/sim -quiet
