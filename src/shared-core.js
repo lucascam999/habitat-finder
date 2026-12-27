@@ -29,7 +29,7 @@ export function toShared(log, { by, title, people = [], photos = [] }) {
   return defined({
     date: log.date, spotId: log.spotId, title, place: log.place && { name: log.place.name, lat: log.place.lat, lng: log.place.lng },
     hours: log.hours, method: log.method, startedAt: log.startedAt, endedAt: log.endedAt, km: log.km,
-    found: (log.found || []).map((f) => defined({ speciesId: f.speciesId, how: f.how, count: f.count, at: f.at, pts: f.pts, tags: f.tags })),
+    found: (log.found || []).map((f) => defined({ speciesId: f.speciesId, how: f.how, guess: f.guess === true || undefined, count: f.count, at: f.at, pts: f.pts, tags: f.tags })),
     otherFinds: log.otherFinds, weatherNote: log.weatherNote, track: log.track, drawn: log.drawn?.map((r) => ({ mode: r.mode, path: r.path })),
     by, people, photos
   });
@@ -59,7 +59,7 @@ export function fromShared(sid, raw) {
     id: joinedId(sid), date, spotId: raw.spotId, place, hours: num(raw.hours, 0, 24) ?? 2, method: raw.method === 'cruise' ? 'cruise' : 'walk',
     startedAt: iso(raw.startedAt), endedAt: iso(raw.endedAt), km: num(raw.km, 0, 1000),
     found: list(raw.found, 200).filter((f) => id(f?.speciesId) && ['seen', 'heard'].includes(f.how))
-      .map((f) => defined({ speciesId: f.speciesId, how: f.how, count: num(f.count, 1, 999), at: iso(f.at), pts: f.pts ? points(f.pts) : undefined, tags: tags(f.tags) })),
+      .map((f) => defined({ speciesId: f.speciesId, how: f.how, guess: f.guess === true || undefined, count: num(f.count, 1, 999), at: iso(f.at), pts: f.pts ? points(f.pts) : undefined, tags: tags(f.tags) })),
     otherFinds: text(raw.otherFinds, 500), weatherNote: text(raw.weatherNote, 300),
     track: track.length > 1 ? track : undefined, drawn: drawn.length ? drawn : undefined, targets: [], modelVersion: 'none',
     joined: { sid, title: text(raw.title, 200) || 'Shared walk', by: cleanName(raw.by) || 'Someone', people: list(raw.people, 30).map(cleanName).filter(Boolean), photos: list(raw.photos, 100).filter((p) => /^[\w-]{1,200}$/.test(p)) }

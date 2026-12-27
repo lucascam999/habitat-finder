@@ -162,6 +162,31 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .wk-stats { display: flex; justify-content: space-around; text-align: center; }
 .wk-stats b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .wk-stats span { font-size: 0.76rem; color: var(--muted); }
+.wk-part { display: grid; gap: 9px; }
+/* Frog listening switch and list (src/frog-panel.js). */
+.fl { display: grid; gap: 8px; min-width: 0; }
+.fl [hidden] { display: none; }
+/* Room for the map: the screen-on note goes while the list is up. */
+.fl[data-phase="listen"] ~ .wk-part > p { display: none; }
+.fl-switch { font: inherit; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; min-height: 50px; padding: 7px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.fl-switch b, .fl-switch small { display: block; }
+.fl-switch small { font-size: 0.76rem; color: var(--muted); }
+.fl-switch i { flex: none; width: 46px; height: 26px; border-radius: 99px; background: var(--line); position: relative; }
+.fl-switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--panel); transition: transform 0.15s; }
+.fl-switch[aria-checked="true"] i { background: var(--accent); }
+.fl-switch[aria-checked="true"] i::after { transform: translateX(20px); }
+.fl-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-bars { display: flex; align-items: center; gap: 3px; height: 22px; padding: 0 4px; }
+.fl-bars i { flex: 1; min-height: 2px; border-radius: 3px; background: var(--accent-mid); }
+.fl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; max-height: 25vh; overflow-y: auto; }
+.fl-list li { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+.fl-list img { flex: none; border-radius: 10px; object-fit: cover; background: var(--panel-2); }
+.fl-name { flex: 1; min-width: 0; line-height: 1.3; }
+.fl-name small { font-size: 0.8rem; color: var(--text-soft); }
+.fl-tag { font-size: 0.72rem; font-weight: 700; border-radius: 99px; padding: 1px 8px; background: var(--panel-2); color: var(--text-soft); }
+.fl-tag[data-level="likely"] { background: var(--accent-soft); color: var(--on-accent-soft); }
+.fl-list .btn { flex: none; min-height: 44px; padding: 8px 14px; }
+.fl-list .btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); border-color: var(--accent); }
 .wk-row { display: flex; gap: 8px; }
 .wk-row .btn { flex: 1; padding: 8px 4px; }
 .wk-panel-head { position: sticky; top: -14px; z-index: 1; margin: -14px 0 0; padding: 12px 0 8px; background: var(--bg); display: flex; align-items: center; justify-content: space-between; }

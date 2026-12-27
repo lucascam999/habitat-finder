@@ -85,6 +85,7 @@ export function lifeList(logs, inatRows = []) {
   const ordered = [...logs].sort((a, b) => a.date.localeCompare(b.date));
   for (const log of ordered) {
     for (const f of log.found || []) {
+      if (f.guess) continue; // the phone's guess from a call is not a find until it is confirmed
       const cur = out.get(f.speciesId);
       if (!cur) out.set(f.speciesId, { first: log.date, spotId: log.spotId, placeName: log.place?.name, seen: f.how === 'seen', walks: 1, inat: 0, firstFrom: 'walk' });
       else { cur.walks += 1; if (f.how === 'seen') cur.seen = true; }

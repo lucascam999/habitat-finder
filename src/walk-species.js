@@ -20,7 +20,7 @@ const about = (k) => { const p = Math.round((k - 1) * 100); return Math.abs(p) <
  */
 export function speciesFromWalks(id, logs, { learnt = null, locOf = () => null, profileZones = [] } = {}) {
   const e = learnt?.evidence?.[id] ?? { looked: 0, found: 0, expected: 0 };
-  const hits = logs.filter((l) => l.found.some((f) => f.speciesId === id));
+  const hits = logs.filter((l) => l.found.some((f) => f.speciesId === id && !f.guess));
   if (!hits.length && !e.looked) return null;
   const finds = hits.flatMap((l) => microOf(l, locOf(l)).filter((m) => m.speciesId === id).map((m) => ({ ...m, log: l })));
   const zones = finds.map((m) => m.place?.zone ?? m.log.found.find((f) => f.speciesId === id)?.habitat).filter((z) => ZONES[z]);

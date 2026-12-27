@@ -51,6 +51,7 @@
             "properties": {
               "speciesId": { "$ref": "#/$defs/id" },
               "how": { "enum": ["seen", "heard"] },
+              "guess": { "description": "The phone guessed it from its call and nobody has confirmed it. Left out of the life list and every score, as neither found nor missed.", "const": true },
               "count": { "type": "integer", "minimum": 1 },
               "habitat": { "description": "Mapped habitat zone where it was found. Never coordinates.", "enum": ["wet-forest-gully", "woodland-ridge", "heath-rock", "wetland-creek", "grassy-woodland", "mallee-woodland", "saltbush-mulga"] },
               "creekM": { "description": "Rough metres to the nearest mapped creek (400 means 400 or more). Left out for threatened species.", "type": "integer", "minimum": 0, "maximum": 400 },

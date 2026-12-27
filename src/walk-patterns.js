@@ -24,6 +24,9 @@ export function walkRow(log, { spot = null, groupOf = () => null } = {}) {
   const timed = Boolean(log.startedAt && log.endedAt);
   const planned = {};
   for (const z of spot?.zones || []) planned[z.habitat] = true;
+  // Frogs the phone guessed from a call are left out until confirmed.
+  const guessed = new Set(log.found.filter((f) => f.guess).map((f) => f.speciesId));
+  const sure = (f) => !guessed.has(f.speciesId);
   return {
     id: log.id, date: log.date, spotId: log.place ? 'own place' : log.spotId, method: log.method, hours: log.hours,
     start: timed ? localTime(log.startedAt) : null, end: timed ? localTime(log.endedAt) : null,
@@ -35,10 +38,10 @@ export function walkRow(log, { spot = null, groupOf = () => null } = {}) {
     mix: log.where?.mix ?? null, rock: log.where?.rock ?? null, creekMed: log.where?.creekMed ?? null, creekNear: log.where?.creekNear ?? null,
     roadMed: log.where?.roadMed ?? null, roadNear: log.where?.roadNear ?? null,
     land: log.where?.land ?? null,
-    micro: microOf(log, spot?.location || log.place).map((m) => ({ ...m, group: groupOf(m.speciesId) })),
+    micro: microOf(log, spot?.location || log.place).filter(sure).map((m) => ({ ...m, group: groupOf(m.speciesId) })),
     spotHabitats: Object.keys(planned),
-    finds: log.found.map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, count: f.count ?? 1 })),
-    placed: (log.where?.finds || []).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, zone: f.zone, rock: f.rock, creekM: f.creekM, roadM: f.roadM, land: f.land?.land ?? null, at: f.at ? localTime(f.at) : null, via: f.via, temp: tempAt(log, f.at) }))
+    finds: log.found.filter(sure).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, count: f.count ?? 1 })),
+    placed: (log.where?.finds || []).filter(sure).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, zone: f.zone, rock: f.rock, creekM: f.creekM, roadM: f.roadM, land: f.land?.land ?? null, at: f.at ? localTime(f.at) : null, via: f.via, temp: tempAt(log, f.at) }))
   };
 }
 function tempAt(log, iso) {
