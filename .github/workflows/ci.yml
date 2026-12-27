@@ -28,6 +28,10 @@ jobs:
       - run: npm ci
       - name: Unit and data schema tests
         run: npm run test:unit
+        env:
+          # The daily sightings refresh can take a species' last record near a spot.
+          # Pull requests still stop on that, but it must not hold up publishing main.
+          HF_DAILY_REFRESH: ${{ github.event_name != 'pull_request' && '1' || '' }}
 
   browser:
     runs-on: ubuntu-latest
