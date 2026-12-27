@@ -85,7 +85,8 @@ jobs:
           retention-days: 14
 
   iphone:
-    runs-on: macos-latest
+    # The newer Macs are often all taken: a job waited 15 minutes, then was dropped.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7

@@ -119,9 +119,13 @@ try {
   sh('input keyevent 187');
   await wait(3000);
   const [w, h] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
-  sh(`input swipe ${w / 2} ${Math.round(h * 0.5)} ${w / 2} ${Math.round(h * 0.05)} 150`);
-  await wait(3000);
-  assert.ok(!new RegExp(`Task\\{[^}]*${PKG}`).test(sh('dumpsys activity recents').split('Visible recent tasks')[0]), 'the app is off the recent list');
+  // The emulator is slow, so a flick can miss: try again until the app is off the list.
+  const listed = () => new RegExp(`Task\\{[^}]*${PKG}`).test(sh('dumpsys activity recents').split('Visible recent tasks')[0]);
+  for (let i = 0; i < 5 && listed(); i++) {
+    sh(`input swipe ${w / 2} ${Math.round(h * 0.5)} ${w / 2} ${Math.round(h * 0.05)} ${200 + i * 100}`);
+    await wait(5000);
+  }
+  assert.ok(!listed(), 'the app is off the recent list');
   assert.ok(recording(), 'still recording after a swipe away');
   const swiped = await walkOn(5);
   launch();
