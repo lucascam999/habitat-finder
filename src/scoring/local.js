@@ -34,7 +34,8 @@ export function since90(date) {
  * West of the ranges the parent means the Inland Carpet Python (`inland`). The
  * line is a judgement call from where iNaturalist has each subspecies (27 Dec 2026).
  */
-export const isInland = (lat, lng) => lng < (lat < -32 ? 149.5 : 151.6);
+// East Gippsland is on the coast side, though it lies west of 149.5: its pythons are Diamond Pythons.
+export const isInland = (lat, lng) => lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : 151.6);
 export const taxonMap = (species, lat = -33.7, lng = 153.5) => {
   const here = ({ above = -90, below = 90, inland = false } = {}) => lat > above && lat <= below && inland === isInland(lat, lng);
   return new Map(species.filter((s) => s.inatTaxonId).flatMap((s) => [[s.inatTaxonId, s.id], ...(s.inatRollupId && here(s.inatRollupLat) ? [[s.inatRollupId, s.id]] : [])]));

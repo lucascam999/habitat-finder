@@ -1,0 +1,174 @@
+{
+  "id": "heathland-walk-cape-conran",
+  "name": "Cape Conran Heathland Walk",
+  "subareaId": "cape-conran",
+  "location": {
+    "lat": -37.796,
+    "lng": 148.739,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Banksia Bluff Road, park office",
+    "lat": -37.7943,
+    "lng": 148.7476,
+    "note": "Pull in by the park office, clear of the gate and campers.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has an overnight campground here and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/cape-conran-coastal-park/cape-conran-coastal-park-visitor-guide.pdf",
+        "title": "Parks Victoria, Cape Conran visitor guide: map of sealed and unsealed roads",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 1
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cape-conran-cp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Heathland Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/cape-conran-coastal-park/cape-conran-coastal-park-walks-guide.pdf",
+      "title": "Parks Victoria: Cape Conran walks guide: Heathland Walk, flat, from Banksia Bluff Road",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.796&lng=148.739&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 251,
+    "last90Days": 27,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Coastal heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "haswells-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-rock-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 3,
+    "ascentM": 8,
+    "surface": "Flat path, slippery when wet"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at creeks, soaks and pools. Never step into the swamp.",
+    "Take binoculars by day and scan sunny logs beside wet heath from the track.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Parks staff shoot deer here at times: check the park page the same day, and wear a light",
+    "Very remote: carry water and tell someone your plans",
+    "Ticks and leeches: check yourself after",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/cape-conran-coastal-park/cape-conran-coastal-park-walks-guide.pdf",
+        "title": "Parks Victoria: Cape Conran walks guide: Heathland Walk, flat, from Banksia Bluff Road",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.796&lng=148.739&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Cape Conran",
+  "state": "VIC"
+}
