@@ -1156,6 +1156,10 @@ test('an open spot past the search distance still shows its habitat colours @sit
   await page.evaluate(() => window.__hfMap.setFilter({ radiusKm: 5 }));
   await expect.poll(painted).toBeGreaterThan(1000);
   // Back on the main map the colours stay inside the ring.
-  await page.evaluate(() => { window.__hfMap.clearSite(); window.__hfMap.map.setView([-33.7193, 151.1501], 14, { animate: false }); });
-  await expect.poll(painted).toBeLessThan(1000);
+  // Look again each time: closing a spot eases the map back to the whole ring, which can land after this move.
+  await page.evaluate(() => window.__hfMap.clearSite());
+  await expect.poll(async () => {
+    await page.evaluate(() => window.__hfMap.map.setView([-33.7193, 151.1501], 14, { animate: false }));
+    return painted();
+  }).toBeLessThan(1000);
 });
