@@ -86,3 +86,12 @@ Fitted the next species by Sydney night record count (scripts/fit-species-ratios
 - **Broad-headed Snake (23):** no records below 18 C, against 127 group records on such nights, which the night snake temperature curve already covers. Nothing else stands out. Group curve kept.
 - Same night, separate work: rain in the days before was tested for every snake and lizard group (scripts/fit-prior-rain.py, PR 360). Only small skinks gained, and they now have their own `rain72` curve.
 - Next runs: recheck these species once the weekly refit adds 2023 to 2026 records. Wallum Rocket Frog stays on the group curve, because its records are likely mixed with other rocket frogs.
+
+## 28 Dec 2026 (overnight run)
+Next species by Sydney night record count (scripts/fit-species-ratios.py; caches now run to 2026).
+- **Lesueur's Velvet Gecko (66 night records, a target):** flat for temperature, humidity, rain and wind, a little more often on cool nights (1.2 to 1.7 below 16 C, few records). Gecko group curve kept.
+- **Leaf-green Tree Frog (246):** no steady pattern beyond the tree frog guild (a higher share on dry-air nights under 60% humidity, against no change from 60 to 100%, so not used). Guild kept.
+- **Lesueur's Stony Creek Frog (36):** 20 of its records come from a few hot, dry, windy nights, so the bins show where people went, not the frog. Group curve kept.
+- **Common Scaly-foot:** a day reptile here, so its night share is not a fair test. Left on the day curves.
+- Night bands refitted (`scripts/fit-night-bands.mjs`) after 27 Dec's new curves: 10-day rain for toadlets and froglet, blind snakes, Marsh Snake.
+- Next: Burton's Legless Lizard and Dainty Tree Frog have about 30 records each; recheck the small-count curves as records grow.
