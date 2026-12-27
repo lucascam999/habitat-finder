@@ -128,8 +128,11 @@ export function parseFeed(xml, parks, checked) {
 }
 
 
-/** Pages filed under another name than the park's own: the old address leads here (checked 27 Dec 2026). */
-const PAGE_NAMES = { 'Sherwood Nature Reserve': 'sherwood-national-park' };
+/** Pages filed under another name than the park's own: the old address leads here (checked 27 and 28 Dec 2026). */
+const PAGE_NAMES = {
+  'Sherwood Nature Reserve': 'sherwood-national-park',
+  'The Rock Nature Reserve': 'the-rock-nature-reserve-kengal-aboriginal-place'
+};
 
 /** Park name to the slug of its page on the parks website, from the sitemap. */
 export function parkPages(sitemapXml, parks) {
