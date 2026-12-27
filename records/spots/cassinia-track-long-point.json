@@ -1,0 +1,148 @@
+{
+  "id": "cassinia-track-long-point",
+  "name": "Cassinia track, Long Point",
+  "subareaId": "oxley-long-point",
+  "location": {
+    "lat": -30.669,
+    "lng": 151.931,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Long Point picnic area",
+    "lat": -30.66644,
+    "lng": 151.93379,
+    "note": "Gravel car park, named by NPWS. The walk starts here.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "NPWS says the park is always open and lists no closing time, but the map shows a gate on the road in and nothing says whether it locks."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/long-point-campground-and-picnic-area/visitor-info",
+        "title": "NPWS: Long Point campground and picnic area visitor info",
+        "checked": "2026-12-27"
+      },
+      "wet": "dry-only",
+      "dirtKm": 20
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "oxley-wild-rivers-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Cassinia Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/cassinia-walking-track/visitor-info",
+      "title": "NPWS: Cassinia walking track visitor info: 1.5 km loop from Long Point campground and picnic area",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-30.669&lng=151.931&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Dry gorge-top woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.5,
+    "ascentM": 52,
+    "surface": "Hard-packed, rocky in places"
+  },
+  "howTo": [
+    "Best on a warm, still night. Nights after a hot day suit geckos and snakes here.",
+    "Look for eye shine on bark, fallen timber and rock faces by headlamp. Look only: never lift or flip anything.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep drops into the gorge nearby: stay on the track",
+    "Campers sleep near the start: keep your light and voice down",
+    "The dirt road in can be boggy after rain",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/cassinia-walking-track/visitor-info",
+        "title": "NPWS: Cassinia walking track visitor info: 1.5 km loop from Long Point campground and picnic area",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-30.669&lng=151.931&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Hillgrove"
+}

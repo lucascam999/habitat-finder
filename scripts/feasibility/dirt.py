@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ROADS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5'
 UNSEALED = {2, 3, 4}
 STEP, NEAR = 50, 25  # metres
+# Marked unsealed on the road map, but the land manager says the road is sealed. Name: its page, read on the date.
+SEALED = {'BALD ROCK ACCESS': 'https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-walk/visitor-info (27 Dec 2026)'}
 CELL = 0.1  # degrees: roads are fetched in squares this size
 
 
@@ -35,7 +37,7 @@ def square(key, where):
     while True:
         q = urllib.parse.urlencode({'where': where, 'geometry': f'{x * CELL},{y * CELL},{(x + 1) * CELL},{(y + 1) * CELL}',
                                     'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326, 'spatialRel': 'esriSpatialRelIntersects',
-                                    'outFields': 'surface', 'resultOffset': offset, 'resultRecordCount': 1000, 'f': 'geojson'})
+                                    'outFields': 'surface,roadnamebase', 'resultOffset': offset, 'resultRecordCount': 1000, 'f': 'geojson'})
         for attempt in range(5):
             try:
                 page = json.load(urllib.request.urlopen(f'{ROADS}/query?{q}', timeout=90))['features']
@@ -46,7 +48,7 @@ def square(key, where):
         for f in page:
             g = f['geometry']
             for line in [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']:
-                if len(line) > 1: out.append((f['properties']['surface'], LineString([flat(p[0], p[1]) for p in line])))
+                if len(line) > 1: out.append((1 if f['properties'].get('roadnamebase') in SEALED else f['properties']['surface'], LineString([flat(p[0], p[1]) for p in line])))
         if len(page) < 1000: return out
         offset += 1000
 

@@ -58294,6 +58294,451 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "new-holland-frog",
+      "summary": "Big, wide-mouthed burrowing frog that only just reaches northern NSW.",
+      "when": {
+        "text": "Calls from October to March, with a peak from December to February (FrogID).",
+        "peakMonths": [
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Breeds in spring and summer after heavy rain (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "River floodplains with clay soils, across Queensland and a small part of northern NSW (FrogID).",
+        "microhabitat": "Under the ground in dry times, then flooded ditches, creek pools and dams after rain",
+        "zones": [
+          "wetland-creek",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "road-cruise"
+        ],
+        "text": "After heavy rain, listen at flooded ditches and paddocks beside the road, then scan the edges by headlamp. On dry nights expect none."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID: breeds in ponds, dams and flooded ground after rain, and lives in dry country between times."
+      },
+      "identification": {
+        "features": "Grey or brown with dark mottling, a very large head and mouth, a brown stripe from snout to arm and unwebbed fingers (FrogID).",
+        "size": "Up to 10 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Rough Frog",
+            "howToTell": "Smaller, with a wartier back. The New Holland Frog has a bigger head and mouth."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/cyclorana-novaehollandiae",
+          "title": "FrogID: New Holland Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632572",
+          "title": "iNaturalist taxon: Cyclorana novaehollandiae",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "freckled-monitor",
+      "summary": "Small, shy tree goanna covered in fine pale freckles.",
+      "when": {
+        "text": "Most active in spring, and inactive for the cold half of the year. Breeds around November (via Wikipedia).",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forest and woodland, often near rivers, in northern and eastern Australia (via Wikipedia). It reaches NSW in the dry north (Atlas of Living Australia).",
+        "microhabitat": "Tree hollows, loose bark and rock crevices (via Wikipedia).",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a cool sunny morning, scan dead trees and the mouths of tree hollows for a small goanna warming up. It is shy, so stop well back."
+      },
+      "identification": {
+        "features": "Slim dark goanna with small pale freckles and a rough, spiny tail (via Wikipedia, Reptile Database).",
+        "size": "Up to about 60 cm long with the tail (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Lace Monitor",
+            "howToTell": "Much bigger, with bold bands and a longer neck. The Freckled Monitor is small and finely spotted."
+          }
+        ]
+      },
+      "diet": "Lizards, small snakes, large insects and nestling birds (Central Queensland Coast Landcare Network).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern as Varanus tristis (via Wikipedia).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "It may walk a kilometre a day in search of food (via Wikipedia), so an old record says little about today.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Black-headed_monitor",
+          "title": "Wikipedia: Black-headed monitor (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://cqclandcarenetwork.org.au/wildlife/freckled-monitor/",
+          "title": "Central Queensland Coast Landcare Network: Freckled Monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=tristis",
+          "title": "Reptile Database: Varanus tristis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1689923",
+          "title": "iNaturalist taxon: Varanus orientalis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "broad-banded-sand-swimmer",
+      "summary": "Shiny banded skink that comes out after dark and swims through loose sand.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry country across inland Australia, on sand and on heavy or stony soil, with a few records on the north-west slopes of NSW (via Wikipedia).",
+        "microhabitat": "Loose sand, soil cracks, crevices and burrows by day.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, shine along sandy ground at the edge of the track and around the base of logs and rocks. Look only: never lift them."
+      },
+      "identification": {
+        "features": "Smooth, glossy yellow-brown skink with dark bands: 8 to 14 on the neck and body and 19 to 32 on the tail (via Wikipedia).",
+        "size": "About 7.5 cm snout to vent, up to 11 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Bynoe's Gecko",
+            "howToTell": "Has soft dull skin, big eyes with no eyelids and thin clawed toes. The sand-swimmer is glossy and smooth."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Eremiascincus_richardsonii",
+          "title": "Wikipedia: Eremiascincus richardsonii (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Eremiascincus&species=richardsonii",
+          "title": "Reptile Database: Eremiascincus richardsonii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38503",
+          "title": "iNaturalist taxon: Eremiascincus richardsonii",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "nandewar-zigzag-gecko",
+      "summary": "Slim gecko with a pale zigzag stripe, only named in 2023. Few people have found one.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open woodland from near Inverell north through Texas and Warwick into Queensland (Hoskin and Couper 2023).",
+        "microhabitat": "Low branches and twigs, stumps, trunks and leaf litter.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Shine slowly over low branches, twigs and stumps beside the track. The people who named it say few are seen at any site."
+      },
+      "identification": {
+        "features": "Pale stripe down the back with dark zigzag edges, broken into blotches on the lower back (Hoskin and Couper 2023).",
+        "size": "Up to about 6 cm snout to vent (Hoskin and Couper 2023)",
+        "lookAlikes": [
+          {
+            "name": "Lesueur's Velvet Gecko",
+            "howToTell": "Broader and flatter, on rock. The zigzag gecko is slim and mostly on low branches and stumps."
+          }
+        ]
+      },
+      "diet": "Insects and other small arthropods (Hoskin and Couper 2023).",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://treatment.plazi.org/GgServer/xml/03FC6E41F4618840FF28F34E42CEDF03",
+          "title": "Hoskin and Couper 2023: Revision of zigzag geckos, Zootaxa 5343 (Amalosia hinesi)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Amalosia&species=hinesi",
+          "title": "Reptile Database: Amalosia hinesi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1545920",
+          "title": "iNaturalist taxon: Amalosia hinesi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "five-clawed-worm-skink",
+      "summary": "Long, worm-like burrowing skink with tiny legs. Endangered.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Grassy woodland on deep black or cracking clay soils, from the Ashford area west to Mungindi and Walgett (NSW BioNet).",
+        "microhabitat": "Deep burrows and soil cracks, and under fallen timber and litter.",
+        "zones": [
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "It lives underground and under logs. Finding one would mean moving its shelter, so leave it be."
+      },
+      "identification": {
+        "features": "Brown and worm-like with very short legs: three toes on each front foot and two on each back foot (NSW BioNet).",
+        "size": "Up to 27 cm long (NSW BioNet)",
+        "lookAlikes": []
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in NSW (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10055",
+          "title": "NSW BioNet profile: Five-clawed Worm-skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Anomalopus&species=mackayi",
+          "title": "Reptile Database: Anomalopus mackayi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37613",
+          "title": "iNaturalist taxon: Anomalopus mackayi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bells-turtle",
+      "summary": "Rare river turtle of the New England granite country. Endangered.",
+      "when": {
+        "text": "Nests from late September to January. The eggs take about 80 days to hatch (NSW BioNet).",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12,
+          1
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Pools in the upper reaches of the Namoi, Gwydir and Border Rivers in granite country (NSW BioNet).",
+        "microhabitat": "Pools mostly under 3 m deep, with rock or sand on the bottom and some water plants.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stop quietly above a river pool in the sun and watch the rocks, logs and surface. Stay off sandy banks from September to January, when nests are there."
+      },
+      "identification": {
+        "features": "Broad brown shell with a saw-toothed back edge when young, a yellow stripe along the jaw and throat, and a short neck with tiny bumps (NSW BioNet).",
+        "size": "Shell up to 23 cm in males and 30 cm in females (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Snake-necked Turtle",
+            "howToTell": "Has a neck about as long as its shell. This one has a short neck."
+          }
+        ]
+      },
+      "diet": "Mostly water plants and fallen leaves, and also insects, crayfish and carrion (NSW BioNet).",
+      "conservation": "Endangered in NSW (NSW BioNet). Foxes digging up nests are a main threat.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Lives in four separate groups of rivers (NSW BioNet). No movement study was read, so this is the default for turtles that stay in one river.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10266",
+          "title": "NSW BioNet profile: Bell's Turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bell%27s_turtle",
+          "title": "Wikipedia: Bell's turtle (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/146299",
+          "title": "iNaturalist taxon: Myuchelys bellii",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brown-backed-yellow-lined-ctenotus",
+      "summary": "Fast striped skink of rocky New England country.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky places in north-east NSW and south-east Queensland (via Wikipedia). Records cluster in the granite country around Tenterfield (Atlas of Living Australia).",
+        "microhabitat": "Around rock slabs and boulders (judgement call).",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, stand back from open rock slabs and watch the edges for a fast, striped skink. Look only: never lift rock."
+      },
+      "identification": {
+        "features": "Brown back with yellow lines, as its name says. A clear photo of the side is needed to tell striped skinks apart.",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Bigger, with a dark stripe edged in white down the middle of the back."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_eurydice",
+          "title": "Wikipedia: Ctenotus eurydice (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=eurydice",
+          "title": "Reptile Database: Ctenotus eurydice",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.ala.org.au/",
+          "title": "Atlas of Living Australia: occurrence records",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37108",
+          "title": "iNaturalist taxon: Ctenotus eurydice",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }
