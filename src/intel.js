@@ -6,6 +6,7 @@
 // tap. Photos come from iNaturalist with their licence and observer shown;
 // without a network the app falls back to a coloured initial.
 
+import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
@@ -79,8 +80,9 @@ const STATUS_FILTERS = [['threatened', 'All threatened'], ...[...THREATENED, ...
  * (key inat-<taxon id>) so the count matches iNaturalist.
  * @param {object[]} logs  walk logs
  * @param {object[]} inatRows  from inatLifeRows()
+ * @param {object[]} frogs  from frogidRows()
  */
-export function lifeList(logs, inatRows = []) {
+export function lifeList(logs, inatRows = [], frogs = []) {
   const out = new Map();
   const ordered = [...logs].sort((a, b) => a.date.localeCompare(b.date));
   for (const log of ordered) {
@@ -100,6 +102,15 @@ export function lifeList(logs, inatRows = []) {
       if (r.first < cur.first) { cur.first = r.first; cur.firstFrom = 'inat'; }
     } else {
       out.set(key, { first: r.first, seen: !r.heard, walks: 0, inat: r.count, firstFrom: 'inat', extra: !r.id, taxonId: r.taxonId, name: r.name, commonName: r.commonName });
+    }
+  }
+  for (const r of frogs) {
+    const key = r.id || [...out].find(([, l]) => l.extra && l.name === r.name)?.[0] || `frogid-${r.name}`;
+    const cur = out.get(key);
+    if (!cur) out.set(key, { first: r.first, seen: false, walks: 0, inat: 0, frogid: r.count, firstFrom: 'frogid', extra: !r.id, name: r.name, commonName: r.name });
+    else {
+      cur.frogid = r.count;
+      if (r.first < cur.first) { cur.first = r.first; cur.firstFrom = 'frogid'; }
     }
   }
   return out;
@@ -383,7 +394,9 @@ export function renderIntel(root, data, ctx = {}) {
   const byTaxon = taxonMap(data.species);
   const store = ctx.storage || globalThis.localStorage;
   const inatRows = () => inatLifeRows(cachedInatLife(store)?.observations, byTaxon);
-  let life = lifeList(lifeLogs(), inatRows());
+  const frogOf = frogMatcher(data.species);
+  const allLife = (rows) => lifeList(lifeLogs(), rows, frogidRows(readFrogid(store), frogOf));
+  let life = allLife(inatRows());
   // Refresh from iNaturalist in the background; redraw if anything changed.
   const syncInat = (force = false) => refreshInatLife({ store, force }).then((c) => {
     if (c && JSON.stringify(inatLifeRows(c.observations, byTaxon)) !== JSON.stringify(inatRows.last)) draw();
@@ -395,8 +408,8 @@ export function renderIntel(root, data, ctx = {}) {
   // The app is often left open for days: look for new sightings on coming back to it.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncInat(); });
   inatRows.last = inatRows();
-  const lifeWhere = (l) => (l.firstFrom === 'inat' ? 'iNaturalist' : l.placeName || spotName(l.spotId));
-  const lifeCounts = (l) => [l.walks ? `${l.walks} walk${l.walks === 1 ? '' : 's'}` : null, l.inat ? `${l.inat} iNaturalist observation${l.inat === 1 ? '' : 's'}` : null].filter(Boolean).join(', ');
+  const lifeWhere = (l) => ({ inat: 'iNaturalist', frogid: 'FrogID' }[l.firstFrom] || l.placeName || spotName(l.spotId));
+  const lifeCounts = (l) => [l.walks ? `${l.walks} walk${l.walks === 1 ? '' : 's'}` : null, l.inat ? `${l.inat} iNaturalist observation${l.inat === 1 ? '' : 's'}` : null, l.frogid ? `${l.frogid} FrogID recording${l.frogid === 1 ? '' : 's'}` : null].filter(Boolean).join(', ');
 
   function toggleTarget(id) {
     targets = getTargets();
@@ -765,7 +778,7 @@ export function renderIntel(root, data, ctx = {}) {
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
     const found = life.get(id);
     const lifeLine = el('p', { class: `in-lifeline${found ? ' on' : ''}` }, found
-      ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'inat' ? ' (iNaturalist)' : ` at ${lifeWhere(found)}`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`
+      ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'walk' ? ` at ${lifeWhere(found)}` : ` (${lifeWhere(found)})`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`
       : 'Not on your life list yet.');
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
     // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
@@ -870,12 +883,12 @@ export function renderIntel(root, data, ctx = {}) {
       const body = el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, [...targets]), name),
           el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard'),
-          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null, statusTag(sp)),
+          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null, l.frogid ? el('span', { class: 'in-when nt' }, 'FrogID') : null, statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),
         el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),
         el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. Not in the local species list.' : '')));
       if (l.extra) {
-        return el('li', {}, el('a', { class: 'in-row', href: `https://www.inaturalist.org/taxa/${l.taxonId}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
+        return el('li', {}, el('a', { class: 'in-row', href: l.taxonId ? `https://www.inaturalist.org/taxa/${l.taxonId}` : `https://www.inaturalist.org/search?q=${encodeURIComponent(l.name)}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
           el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, name[0]), body));
       }
       const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp, photosFor.get(sp.id)?.[0]), body);
@@ -890,14 +903,15 @@ export function renderIntel(root, data, ctx = {}) {
       worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Season on each species.`) : '',
       el('p', { class: 'meta in-foot' }, getInatUser(store)
         ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, checked again every 6 hours when you open the app. Times and places stay on this phone. The weather lookup gets a place rounded to about 1 km.`
-        : 'Add your iNaturalist username in Me (tap Settings) to include your iNaturalist observations.')
+        : 'Add your iNaturalist username in Me (tap Settings) to include your iNaturalist observations.'),
+      el('p', { class: 'meta in-foot' }, 'Use FrogID? Load your captures file in Me, under Settings, and the frogs it confirmed land here.')
     ];
   }
 
   function draw({ focus = false } = {}) {
     targets = getTargets();
     inatRows.last = inatRows();
-    life = lifeList(lifeLogs(), inatRows.last);
+    life = allLife(inatRows.last);
     if (state.walksFor !== state.open) state.walksFor = null;
     const sheet = root.closest('.sheet');
     if (state.open && byId.has(state.open)) {
@@ -961,7 +975,7 @@ export function renderIntel(root, data, ctx = {}) {
     getLife: () => life,
     // The life list for the Me tab, without Intel's back button. Rows open
     // the species overview here in Intel.
-    lifeNodes: () => { life = lifeList(lifeLogs(), inatRows()); return lifeView().slice(1); },
+    lifeNodes: () => { life = allLife(inatRows()); return lifeView().slice(1); },
     showLife: () => { state.open = null; state.tipsView = false; state.lifeView = true; draw(); }
   };
 }
