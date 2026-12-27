@@ -5,6 +5,7 @@
 // an idea to test, never a finding; nothing here changes a score. Finds are
 // compared with the same walks' own ground, because finds alone only show
 // where he goes.
+import { cleanConditions } from './after-walk.js';
 import { TAPS, microExport, microOf } from './microhabitat.js';
 import { GROUP_NAME, hourText, localTime, minutesInto } from './walk-core.js';
 
@@ -39,6 +40,7 @@ export function walkRow(log, { spot = null, groupOf = () => null } = {}) {
     roadMed: log.where?.roadMed ?? null, roadNear: log.where?.roadNear ?? null,
     land: log.where?.land ?? null,
     micro: microOf(log, spot?.location || log.place).filter(sure).map((m) => ({ ...m, group: groupOf(m.speciesId) })),
+    conditions: cleanConditions(log.conditions) ?? null, // his own taps; blank means not answered
     spotHabitats: Object.keys(planned),
     finds: log.found.filter(sure).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, count: f.count ?? 1 })),
     placed: (log.where?.finds || []).filter(sure).map((f) => ({ speciesId: f.speciesId, group: groupOf(f.speciesId), how: f.how, zone: f.zone, rock: f.rock, creekM: f.creekM, roadM: f.roadM, land: f.land?.land ?? null, at: f.at ? localTime(f.at) : null, via: f.via, temp: tempAt(log, f.at) }))

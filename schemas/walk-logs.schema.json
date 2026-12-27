@@ -64,6 +64,20 @@
         "targets": { "type": "array", "items": { "$ref": "#/$defs/target" } },
         "oldScore": { "description": "Score the old (Muse) app gave the night, kept for comparison.", "type": "number", "minimum": 0, "maximum": 10 },
         "modelVersion": { "type": "string", "minLength": 1 },
+        "conditions": {
+          "description": "Tapped by hand after the walk (src/after-walk.js). A question left out was skipped: that never means none. No score reads this.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "frogs": { "description": "All species together, on the North American amphibian calling index: countable, overlapping, full chorus.", "enum": ["none", "few", "overlapping", "chorus"] },
+            "wind": { "description": "Felt where he was, not the area's model.", "enum": ["still", "light", "moderate", "strong"] },
+            "ground": { "description": "The road surface on a cruise.", "enum": ["dry", "damp", "wet"] },
+            "water": { "description": "Creeks and pools passed. Walks only.", "enum": ["dry", "pools", "flowing", "high"] },
+            "insects": { "description": "Around his light. Not asked by day.", "enum": ["none", "some", "lots"] },
+            "disturbance": { "description": "People, dogs and cars.", "enum": ["none", "some", "lots"] },
+            "search": { "description": "How closely he looked. Walks only.", "enum": ["passing", "steady", "careful"] }
+          }
+        },
         "weatherNote": { "type": "string" },
         "notes": { "type": "string" },
         "source": { "type": "string", "minLength": 1 }

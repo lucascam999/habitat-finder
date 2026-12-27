@@ -58,7 +58,7 @@ const pool = spots.filter((s) => walked.some((w) => metresBetween(at(w), at(s.id
 const rows = logs.map((l) => walkRow(l, { spot: spot.get(l.spotId), groupOf }));
 const nights = logs.map((l, i) => {
   const r = rows[i];
-  return { id: l.id, gaps: surprise(l, baseP2), factors: {
+  return { id: l.id, noted: r.conditions, gaps: surprise(l, baseP2), factors: {
     'temperature': r.temp, 'humidity': r.rh, 'rain in 3 days': r.rain72, 'top gust': r.gust, 'moon lit %': r.moonUp === null ? null : r.moonUp ? r.moonLit : 0,
     'start time': r.startMin, 'finish time': r.endMin, 'hours out': r.hours,
     'gully %': r.mix?.['wet-forest-gully'] ?? (r.mix ? 0 : null), 'ridge %': r.mix?.['woodland-ridge'] ?? (r.mix ? 0 : null), 'near creek %': r.creekNear, 'near road %': r.roadNear
@@ -71,7 +71,7 @@ const line = (x) => console.log(x);
 line(`MARK ${mark}`);
 line(`WALKS ${logs.length}: ${walks.length} from the backup, ${logs.length - walks.length} that came with the app`);
 line('\nEACH WALK (group: species found / expected)');
-for (const n of nights) line(`- ${n.id}: ${Object.entries(n.gaps).map(([g, x]) => `${g} ${x.found}/${x.expected}`).join(', ') || 'no saved chances'} | ${Object.entries(n.factors).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+for (const n of nights) line(`- ${n.id}: ${Object.entries(n.gaps).map(([g, x]) => `${g} ${x.found}/${x.expected}`).join(', ') || 'no saved chances'} | ${Object.entries(n.factors).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `${k} ${v}`).join(', ')}${n.noted ? ` | he noted: ${Object.entries(n.noted).map(([k, v]) => `${k} ${v}`).join(', ')}` : ''}`);
 line(`\nDO THE PERCENTAGES COME TRUE (needs ${MIN_WALKS} walks; blanks are never held against a score)`);
 for (const x of walkCheck(nights.map((n) => Object.entries(n.gaps).map(([group, g]) => ({ group, expected: g.expected, found: g.found }))))) line(`- ${x.group}: ${x.found} found, ${x.expected} expected over ${x.walks} walks${x.range ? `, found ${x.range[0]} to ${x.range[1]} times as many` : ''}: ${x.verdict === 'too few' ? 'too few walks to judge' : x.verdict === 'harsh' ? 'TOO HARSH' : 'nothing clear'}`);
 line(`\nWHAT THE WALKED SPOTS SHARE (${walked.length} spots against ${pool.length} walks within ${REACH_M / 1000} km)`);

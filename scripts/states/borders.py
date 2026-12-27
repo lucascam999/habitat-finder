@@ -8,16 +8,16 @@ Shared borders are simplified together, about 40 m out at most, so no gap or
 overlap opens between two states. Jervis Bay Territory counts as NSW: the NSW
 map layers cover it.
 """
-import json
+import json, runpy
 from pathlib import Path
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
 import shapely
 from shapely import wkb
 
-RELEASE = '2026-12-16.0'
 TOLERANCE = 0.0004  # degrees
 SEA = 0.05  # degrees
 OUT = Path(__file__).with_name('borders.json')
+RELEASE = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'overture.py'))['latest']()
 
 fs = pfs.S3FileSystem(anonymous=True, region='us-west-2')
 data = ds.dataset(f'overturemaps-us-west-2/release/{RELEASE}/theme=divisions/type=division_area/', filesystem=fs, format='parquet')
