@@ -58,6 +58,7 @@ import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
+import { readTrips, TRIPS_URL } from './trips-core.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
@@ -1881,13 +1882,14 @@ function zoneToast(info) {
   t.replaceChildren(el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), el('b', {}, info.zoneLabel), el('span', {}, info.community));
 }
 
-// Explore (Lucas, 27 Dec 2026): regions worth a trip. #region=<id> opens one.
+// Explore (Lucas, 27 Dec 2026): regions worth a trip. #region=<id> opens one, with &trip=<time> its trip plan.
 let exploreApi = null;
 let keptExplore;
-const REGION_HASH = /^#region=([a-z0-9-]+)$/;
+const REGION_HASH = /^#region=([a-z0-9-]+)(?:&trip=([a-z0-9-]+))?$/;
 function openRegionLink() {
   showTab('explore');
-  exploreApi?.show(location.hash.match(REGION_HASH)[1], { push: false });
+  const [, id, trip = null] = location.hash.match(REGION_HASH);
+  exploreApi?.show(id, { push: false, trip });
 }
 
 const RENDERERS = {
@@ -2030,6 +2032,8 @@ const RENDERERS = {
       kmTo: (at) => kmBetween(currentFilter.origin || START, at),
       month: () => Number(localDate().slice(5, 7)) - 1,
       closures: () => closures,
+      today: localDate,
+      trips: () => fetchJson(TRIPS_URL).then((file) => readTrips(file, localDate()), () => null),
       openSpot: (id) => openSpot(id),
       openSpecies,
       scroller: document.getElementById('sheet'),

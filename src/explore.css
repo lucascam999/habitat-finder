@@ -74,3 +74,24 @@
 .ex-spots { margin-top: 6px; }
 .ex-spot { display: block; width: 100%; padding: 10px 0; background: none; border: 0; border-bottom: 1px solid var(--line); }
 .ex-spot span:not(.mk) { display: block; margin-top: 1px; font-size: 0.85rem; color: var(--muted); }
+
+/* Trips: one line of times down the page, the best places under each. */
+.ex-times { margin: 14px 0 0 6px; padding-left: 17px; border-left: 2px solid var(--line); }
+.ex-time { padding-bottom: 20px; }
+#tab-explore .ex-time h3 { position: relative; margin: 0; }
+.ex-time h3::before { content: ""; position: absolute; left: -24px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.ex-time .meta { margin: 2px 0 0; }
+.ex-trip { display: flex; gap: 12px; width: 100%; min-height: 96px; margin-top: 10px; padding: 0 12px 0 0; overflow: hidden; font: inherit; color: inherit; text-align: left; cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.ex-trip img { flex: none; align-self: stretch; width: 88px; height: auto; min-height: 96px; object-fit: cover; background: var(--panel-2); }
+.ex-trip > span { flex: 1; min-width: 0; padding: 9px 0; line-height: 1.35; }
+.ex-trip b { display: block; font-size: 0.98rem; }
+.ex-trip .ex-sub { display: block; }
+.ex-finds { display: block; font-size: 0.86rem; color: var(--text-soft); }
+.ex-finds > span { display: block; }
+.ex-more-trips { min-height: 40px; margin-top: 4px; font-weight: 600; }
+.ex-why { margin: 0; line-height: 1.45; }
+.ex-night { display: flex; gap: 12px; align-items: baseline; }
+.ex-night > b { flex: none; width: 58px; font-size: 0.88rem; color: var(--accent); }
+.ex-chance { margin-left: auto; padding-left: 8px; }
+.ex-about { min-height: 44px; margin-top: 14px; }
+.ex-spots + .ex-map { margin-top: 16px; }
