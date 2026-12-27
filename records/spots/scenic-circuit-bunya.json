@@ -1,0 +1,216 @@
+{
+  "id": "scenic-circuit-bunya",
+  "name": "Scenic circuit, Bunya Mountains",
+  "subareaId": "bunya-mountains",
+  "location": {
+    "lat": -26.871,
+    "lng": 151.598,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Dandabah car park",
+    "lat": -26.8786,
+    "lng": 151.59805,
+    "note": "Main car park at the Dandabah day-use area, off Bunya Avenue.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says the Scenic circuit is open 24 hours a day and lists no gate at this car park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "bunya-mountains-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Scenic circuit",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/bunya-mountains/journeys/scenic-circuit",
+      "title": "Queensland Parks: Scenic circuit from Dandabah",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-26.871&lng=151.598&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 224,
+    "last90Days": 37,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Bunya pine rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "great-barred-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bunya-sunskink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "major-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Small creeks and falls",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.3,
+    "ascentM": 239,
+    "surface": "Formed track, some steps"
+  },
+  "howTo": [
+    "Scan big trunks and buttress roots for leaf-tailed geckos. Hold the light to one side so the outline throws a shadow.",
+    "After rain, listen at gullies and small creek crossings before you look. Search from the track.",
+    "On warm nights watch the track and the edges of clearings for snakes and pythons.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Steep drop at Pine Gorge lookout: keep behind the rail",
+    "Use the boot washdown station before and after the walk, and stay on the track: fines apply",
+    "The roads up are steep, narrow and winding: take them slowly at night and watch for wallabies",
+    "Stinging trees beside the track: never touch the big heart-shaped leaves, even dead ones",
+    "Leeches and ticks, more so after rain",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/bunya-mountains/journeys/scenic-circuit",
+        "title": "Queensland Parks: Scenic circuit from Dandabah",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Darling_Downs.html",
+        "title": "Queensland Traffic, Darling Downs: no closure on the roads in",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-26.871&lng=151.598&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Bunya Mountains"
+}
