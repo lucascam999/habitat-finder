@@ -36,6 +36,16 @@
                 "description": "Animals records only, and required there: before (planning: when to go, what to bring) or during (what to do out there). Groups the checklist.",
                 "enum": ["before", "during"]
               },
+              "about": {
+                "description": "Species records only, and required there. look: exactly where to look on the day (surface, height, feature, water, time after dark), first on the Find it tab. spot: how to notice, hear or tell it apart. plan: time of year, region and patience, on the Season tab.",
+                "enum": ["look", "spot", "plan"]
+              },
+              "if": {
+                "description": "look tips only: show first when any of these fits today's forecast (limits in src/field-tips.js); without it the tip always holds.",
+                "type": "array",
+                "minItems": 1,
+                "items": { "enum": ["wet", "dry", "warm", "cool", "hot", "sunny", "cloudy"] }
+              },
               "basis": {
                 "description": "study: a paper measured it. guide: a museum, government or expert guide says it. account: people who found the animal describe it. estimate: we worked it out from the sources.",
                 "enum": ["study", "guide", "account", "estimate"]
