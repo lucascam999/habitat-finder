@@ -36,17 +36,21 @@ test('explore: photos, calendar and the state buttons show the same regions @sit
   await tab(page).getByRole('button', { name: 'Calendar' }).click();
   await expect(tab(page).locator('.ex-row')).toHaveCount(n);
   await expect(tab(page).locator('.ex-row').first().locator('.ex-strip i')).toHaveCount(12);
-  // Each state shows its own regions, and together they make the whole list.
-  let shown = 0;
-  for (const state of ['NSW', 'VIC']) {
-    await tab(page).locator(`[data-place="${state}"]`).click();
-    await expect(tab(page).locator(`[data-place="${state}"]`)).toHaveAttribute('aria-pressed', 'true');
-    const own = await tab(page).locator('.ex-row').count();
-    expect(own).toBeGreaterThan(0);
-    expect(own).toBeLessThan(n);
-    shown += own;
+  await tab(page).locator('[data-place="NSW"]').click();
+  await expect(tab(page).locator('[data-place="NSW"]')).toHaveAttribute('aria-pressed', 'true');
+  // Each state shows only some of the regions, and together they make the whole list.
+  const places = (await tab(page).locator('[data-place]').evaluateAll((all) => all.map((x) => x.dataset.place))).filter((p) => p !== 'All');
+  expect(places).toEqual(expect.arrayContaining(['ACT', 'NSW']));
+  const seen = [];
+  for (const place of places) {
+    await tab(page).locator(`[data-place="${place}"]`).click();
+    await expect(tab(page).locator(`[data-place="${place}"]`)).toHaveAttribute('aria-pressed', 'true');
+    const some = await tab(page).locator('.ex-row').count();
+    expect(some).toBeGreaterThan(0);
+    expect(some).toBeLessThan(n);
+    seen.push(some);
   }
-  expect(shown).toBeLessThanOrEqual(n);
+  expect(seen.reduce((a, b) => a + b, 0)).toBe(n);
   // Nothing pushes the page wider than the phone.
   expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);
 });

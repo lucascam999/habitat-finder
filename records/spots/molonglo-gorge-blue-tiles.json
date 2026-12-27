@@ -1,0 +1,188 @@
+{
+  "id": "molonglo-gorge-blue-tiles",
+  "name": "Molonglo Gorge, Blue Tiles",
+  "subareaId": "canberra-rivers",
+  "location": {
+    "lat": -35.33,
+    "lng": 149.262,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Molonglo Gorge picnic area",
+    "lat": -35.32857,
+    "lng": 149.24944,
+    "note": "Picnic area car park at the end of the road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No hours were found for this picnic area, and there are locked gates on side roads. Check the signs on the way in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "molonglo-gorge-nr",
+  "route": {
+    "kind": "walking-track",
+    "name": "Blue Tiles walk",
+    "source": {
+      "url": "https://australianhiker.com.au/trails/blue-tiles-walk-act-6-8km/",
+      "title": "Australian Hiker: Blue Tiles walk along Molonglo Gorge, with the car park",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "ACT Parks and Conservation Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+      "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.33&lng=149.262&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 114,
+    "last90Days": 23,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Rocky gum forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "River and bottlebrush",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 7.2,
+    "ascentM": 378,
+    "surface": "Rough dirt and rock"
+  },
+  "howTo": [
+    "Check trunks, logs, leaf litter edges and the track itself by headlamp. Look only: never lift or flip anything.",
+    "After rain, stand still by water and listen for calling frogs.",
+    "Shine rock faces beside the track for geckos and skinks."
+  ],
+  "hazards": [
+    "Rough, with drops to the river: carry a spare light",
+    "The river can rise fast after rain",
+    "Ticks, and snakes on the track after dark",
+    "Old mine at Captains Flat upstream: its metals have been found in the river mud as far as Canberra, so keep hands out of the water"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://australianhiker.com.au/trails/blue-tiles-walk-act-6-8km/",
+        "title": "Australian Hiker: Blue Tiles walk along Molonglo Gorge, with the car park",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+        "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.33&lng=149.262&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.nsw.gov.au/sites/default/files/2023-08/Captains_Flat_Conceptual_Site_Model_Part1.pdf",
+        "title": "NSW Government (Ramboll, October 2022): Captains Flat site model, mine contamination in Molonglo River sediment up to 63 km downstream, to Lake Burley Griffin",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Kowen",
+  "state": "ACT"
+}

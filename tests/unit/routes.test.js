@@ -248,7 +248,7 @@ test('a place to stop and look is published, sits beside a walk, and is never a 
   const sites = data.routes.flatMap((r) => r.options.flatMap((o) => (o.stops || []).filter((st) => st.kind === 'site').map((st) => ({ ...st, id: r.id }))));
   assert.ok(sites.length, 'some walks pass one');
   for (const st of sites) {
-    assert.match(st.source?.url ?? '', /^https:\/\/(www\.nationalparks\.nsw\.gov\.au|[\w.-]+\.nsw\.gov\.au)\//, `${st.id}: only sites National Parks or a council publishes for visitors`);
+    assert.match(st.source?.url ?? '', /^https:\/\/(www\.nationalparks\.nsw\.gov\.au|[\w.-]+\.nsw\.gov\.au|visitcanberra\.com\.au)\//, `${st.id}: only sites National Parks, a council or the ACT Government publishes for visitors`);
     assert.match(st.text, /never touch/i, `${st.id}: says not to touch`);
     assert.deepEqual(stopTargets({ zones: [{ habitat: st.habitat, targets: [{ speciesId: 'diamond-python', group: 'snakes', likelihood: 'likely' }] }] }, st, 'night'), []);
   }
