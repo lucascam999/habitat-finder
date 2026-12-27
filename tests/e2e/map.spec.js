@@ -1159,7 +1159,7 @@ test('an open spot past the search distance still shows its habitat colours @sit
   // Look again each time: closing a spot eases the map back to the whole ring, which can land after this move.
   await page.evaluate(() => window.__hfMap.clearSite());
   await expect.poll(async () => {
-    await page.evaluate(() => window.__hfMap.map.setView([-33.7193, 151.1501], 14, { animate: false }));
+    await page.evaluate(() => { window.__hfMap.map.setView([-33.7193, 151.1501], 14, { animate: false }); });
     return painted();
   }).toBeLessThan(1000);
 });
