@@ -1,0 +1,380 @@
+{
+  "id": "sheldon-forest-track-jubilee-avenue",
+  "name": "Sheldon Forest Track",
+  "suburb": "Pymble",
+  "subareaId": "lane-cove-headwaters",
+  "location": {
+    "lat": -33.744,
+    "lng": 151.126,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Jubilee Avenue, at the track",
+    "lat": -33.7403,
+    "lng": 151.13251,
+    "note": "Kerbside parking at the end of Jubilee Avenue. Keep the track entrance and driveways clear.",
+    "nightGate": {
+      "status": "none",
+      "why": "It starts from the kerb of a public suburban street with no gate on the way in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Sheldon Forest and Rofe Park tracks",
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Sheldon-Forest-Track",
+      "title": "Ku-ring-gai Council: Sheldon Forest Track, 1.7 km one way, medium, from Warragal Road, also joined from Jubilee or Kimbarra Avenues, ridge tops, open forest and down to a creek, Blue Gum High Forest and Sydney Turpentine Ironbark Forest",
+      "checked": "2026-12-26"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Sheldon-Forest-Track",
+      "title": "Ku-ring-gai Council: Sheldon Forest Track, 1.7 km one way, medium, from Warragal Road, also joined from Jubilee or Kimbarra Avenues, ridge tops, open forest and down to a creek, Blue Gum High Forest and Sydney Turpentine Ironbark Forest",
+      "checked": "2026-12-26"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.744&lng=151.126&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-26"
+    },
+    "radiusKm": 3,
+    "allTime": 1616,
+    "last90Days": 185,
+    "checked": "2026-12-26"
+  },
+  "zones": [
+    {
+      "name": "Ridge and slope forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Blue gum forest down to the creek",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek in the gully below the track",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.2,
+    "ascentM": 169,
+    "surface": "Bush track"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep and rough in places",
+    "Creek crossing can be slippery after rain"
+  ],
+  "verified": {
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "url": "https://www.krg.nsw.gov.au/Things-to-do/Bushwalking-tracks/Sheldon-Forest-Track",
+        "title": "Ku-ring-gai Council: Sheldon Forest Track, 1.7 km one way, medium, from Warragal Road, also joined from Jubilee or Kimbarra Avenues, ridge tops, open forest and down to a creek, Blue Gum High Forest and Sydney Turpentine Ironbark Forest",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.744&lng=151.126&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-26"
+      }
+    ]
+  }
+}
