@@ -56437,6 +56437,375 @@
           "checked": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "sphagnum-frog",
+      "summary": "Small burrowing frog of wet mountain forest, from the ranges west of Coffs Harbour south to Comboyne. You usually hear it rather than see it.",
+      "when": {
+        "text": "Calls from August to December, with a peak from September to November (FrogID). Surveys run August to January (NSW survey guide).",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Needs ground that stays wet, and can call at any hour, by day too (NSW survey guide, NSW BioNet). No temperature or rain threshold was found for it.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Seeps, soaks and mossy banks in rainforest, including beech forest, and wet eucalypt forest. Mostly high country, but down to about 250 m in wet foothills (NSW BioNet).",
+        "microhabitat": "Shallow burrows in moss, mud or leaf litter at soaks, and wet cracks beside waterfalls.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for soft calls from soaks and seeping banks beside the track, by day as well as at night. It stays in its burrow, so expect to hear it, not see it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "NSW BioNet: lives where moisture stays high, in moss beds, soaks and seepages."
+      },
+      "call": "A soft call from inside the burrow (NSW survey guide).",
+      "identification": {
+        "features": "Cream, yellow, orange, russet or black above, often with dark flecks. A dark band with a thin pale upper edge runs from the snout through the eye to the shoulder. No webbing on fingers or toes (NSW BioNet).",
+        "size": "Males to 3.5 cm, females to 3.7 cm (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Common Eastern Froglet",
+            "howToTell": "Has a different belly colour and usually lacks the clear black stripe from snout to arm (FrogID)."
+          },
+          {
+            "name": "Pugh's Mountain Frog",
+            "howToTell": "Lives further north, around Gibraltar Range and Washpool, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Ants and other insects (NSW BioNet).",
+      "conservation": "Vulnerable in NSW and nationally. Changes to water, trampled soaks and chytrid fungus are among its threats (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-sphagnicola",
+          "title": "FrogID: Sphagnum Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10620",
+          "title": "NSW BioNet profile: Sphagnum Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1402638",
+          "title": "iNaturalist taxon: Philoria sphagnicola",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "pughs-mountain-frog",
+      "summary": "Small, colourful burrowing frog found only around Gibraltar Range and Washpool. You usually hear it rather than see it.",
+      "when": {
+        "text": "Calls from August to December, and sometimes January (FrogID). Surveys run September to January (NSW survey guide).",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Needs ground that stays wet, and can call at any hour, by day too (NSW survey guide). No temperature or rain threshold was found for it.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Seeps, soaks and small creek beds in rainforest and wet eucalypt forest above about 800 m (NSW survey guide).",
+        "microhabitat": "Shallow burrows in soil, moss or leaf litter at headwaters and soaks, and rock faces where water seeps out.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen for soft calls from soaks and tiny creeks beside the track, by day as well as at night. It stays in its burrow, so expect to hear it, not see it."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "near",
+        "why": "NSW survey guide: known from places with moisture all year, at seeps and soaks."
+      },
+      "call": "A soft call from inside the burrow (NSW survey guide).",
+      "identification": {
+        "features": "Yellow-orange or red-purple back, sometimes with dark patches low on the back. Black stripe from snout to arm, yellow belly with red patches, no webbing (FrogID).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Other mountain frogs (Philoria)",
+            "howToTell": "They look alike and each keeps to its own ranges, so the place is the best guide."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in NSW and nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/philoria-pughi",
+          "title": "FrogID: Pugh's Mountain Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22057",
+          "title": "iNaturalist taxon: Philoria pughi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "glandular-frog",
+      "summary": "Green and brown stream frog of the New England escarpment. Also called the New England Tree Frog.",
+      "when": {
+        "text": "FrogID has it calling from August to March, with a peak from October to December. Surveys run October to December (NSW survey guide).",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No weather threshold was found for this species. General frog evidence applies: mild, damp nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Permanent streams in rainforest and wet or dry eucalypt forest, and swamps in the high country, above 500 m. Known from near Walcha north to Girraween in Queensland (NSW survey guide, NSW BioNet).",
+        "microhabitat": "Stream edges; eggs are stuck to rocks under water in pools.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "creek-search"
+        ],
+        "text": "Listen first where the track crosses or runs beside a mountain stream, then scan plants and rocks at the edge from the track. Keep out of the water."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "NSW survey guide: breeds only in permanent streams."
+      },
+      "identification": {
+        "features": "Green back with brown mottling, or light brown with lime mottling. Dark brown stripe from the snout along the side, cream stripe on the upper lip, green eardrum, and yellow in the armpits, groin and backs of the legs (FrogID).",
+        "size": "Up to 5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Blue Mountains Tree Frog",
+            "howToTell": "Has a brown eardrum. The Glandular Frog has a green one (FrogID)."
+          },
+          {
+            "name": "Davies' Tree Frog",
+            "howToTell": "Lives further south, so the place is the best guide (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Vulnerable in NSW and nationally. Clearing, muddied streams, pigs, trout and chytrid fungus are among its threats (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-subglandulosa",
+          "title": "FrogID: Glandular Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10493",
+          "title": "NSW BioNet profile: Glandular Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf",
+          "title": "NSW survey guide for threatened frogs (2020)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1632592",
+          "title": "iNaturalist taxon: Dryopsophus subglandulosus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "granite-leaf-tailed-gecko",
+      "summary": "Large, flat, spiny gecko that hunts on bare granite at night. Listed as endangered in NSW in December 2025.",
+      "when": {
+        "text": "Active at night (NSW Threatened Species Scientific Committee 2025). No study of its calling or activity months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Falls back to general gecko evidence: mild to warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Granite outcrops in open forest and woodland, from Gibraltar Range and Washpool north to the Queensland granite belt (NSW Threatened Species Scientific Committee 2025).",
+        "microhabitat": "Open granite faces and cracks, and sometimes shrubs and trees beside the rock.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Scan granite faces and big boulders beside the track by headlamp, looking for the flat outline and leaf-shaped tail. Then check trunks right beside the rock. Look only."
+      },
+      "needs": {
+        "ground": "rock",
+        "why": "NSW Threatened Species Scientific Committee 2025: strongly tied to granite outcrops."
+      },
+      "identification": {
+        "features": "Tan to grey with dark blotches, a narrow pale stripe down the back broken by four paler patches, a pale V between the eyes, and a leaf-shaped tail with two pale bands (NSW Threatened Species Scientific Committee 2025).",
+        "size": "About 20 cm in total; head and body up to 10.8 cm (Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Border Ranges Leaf-tailed Gecko",
+            "howToTell": "Larger, and lives in rainforest on trees. The granite species is smaller, flatter and keeps to rock (Reptile Database)."
+          }
+        ]
+      },
+      "diet": "Spiders, moths, beetles, cockroaches, grasshoppers and bugs, from studies of leaf-tailed geckos as a group (NSW Threatened Species Scientific Committee 2025).",
+      "conservation": "Endangered in NSW. Repeated fire, clearing, lantana, foxes and cats are its main threats.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Geckos default to high fidelity: most stay around the same rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/2025-11/final-determination-saltuarius-wyberba-2025.pdf",
+          "title": "NSW Threatened Species Scientific Committee: Granite Belt Leaf-tailed Gecko, final determination (2025)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saltuarius&species=wyberba",
+          "title": "Reptile Database: Saltuarius wyberba",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33837",
+          "title": "iNaturalist taxon: Saltuarius wyberba",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bellinger-river-turtle",
+      "summary": "Critically endangered river turtle found only in the Bellinger River system. A disease in 2015 killed most of them.",
+      "when": {
+        "text": "Much less active in winter, when it is rarely seen. Nests in late spring and early summer (NSW Scientific Committee 2016).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No weather study was found. It basks on banks and fallen trees, so sunny days suit it (NSW Scientific Committee 2016).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Only the Bellinger River catchment. It likes clear pools more than 2 m deep with a rocky bed (NSW Scientific Committee 2016, NSW BioNet).",
+        "microhabitat": "Deep, rocky river pools; basks on banks and trees fallen into the water.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "not-a-field-target"
+        ],
+        "text": "Very few adults are left in the wild, so do not go looking for it. If you see a turtle in the Bellinger River, look from the bank, leave it alone, and report it if it seems sick."
+      },
+      "needs": {
+        "stream": true,
+        "water": "near",
+        "why": "NSW Scientific Committee 2016: rarely, if ever, leaves the river except to bask and nest."
+      },
+      "identification": {
+        "features": "Short-necked turtle with a pale yellow band on the side of the head and neck and a marbled, pale lower shell with a greenish blue tinge (Reptile Database).",
+        "size": "Shell to about 22 cm in the specimen it was named from (Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Manning River Helmeted Turtle",
+            "howToTell": "Nearly the same, but has a dark mark down the throat and tail and lives in a different river (Reptile Database)."
+          },
+          {
+            "name": "Eastern Short-necked Turtle",
+            "howToTell": "Shares the river and breeds with it, so some turtles look in between (NSW Scientific Committee 2016)."
+          }
+        ]
+      },
+      "diet": "Mostly small animals from the river bed, with fruit and water plants (NSW Scientific Committee 2016).",
+      "conservation": "Critically endangered in NSW and nationally. Area-level locations only.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Moves readily between pools at normal river flow, but rarely if ever over land (NSW Scientific Committee 2016). Turtles default to low fidelity.",
+        "unknown": "No home-range figure was given in the sources read."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20301",
+          "title": "NSW BioNet profile: Bellinger River Snapping Turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/bellinger-river-snapping-turtle-nsw-scientific-committee-final-determination.pdf",
+          "title": "NSW Scientific Committee: Bellinger River Snapping Turtle, final determination (2016)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Myuchelys&species=georgesi",
+          "title": "Reptile Database: Myuchelys georgesi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/146300",
+          "title": "iNaturalist taxon: Myuchelys georgesi",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }

@@ -103,7 +103,7 @@ def identify(lng, lat, layers):
                                 'returnGeometry': 'false', 'f': 'json'})
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(f'{FESM}/identify?{q}', headers={'User-Agent': 'habitat-finder-data/0.1'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(f'{FESM}/identify?{q}', headers={'User-Agent': 'herp-data/0.1'}), timeout=60) as r:
                 d = json.load(r)
             break
         except OSError:

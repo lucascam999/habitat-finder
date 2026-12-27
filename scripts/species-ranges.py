@@ -21,7 +21,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'species-ranges.json'
 # South, north, west, east. A box for each part of the country the app has walks in.
 BOXES = [
-    (-35.8, -31.2001, 147.8, 152.9999),  # 200 km of Sydney and Mount Wilson (26 Dec)
+    (-35.8, -32.0001, 147.8, 152.9999),  # 200 km of Sydney and Mount Wilson (26 Dec)
+    (-32.0, -31.2001, 147.8, 151.5999),  # the same circle, inland
+    (-32.0, -30.0001, 151.6, 153.5999),  # North coast, Crowdy Bay to Dorrigo (27 Dec)
+    (-30.0, -29.0001, 151.6, 153.5999),  # North coast, Gibraltar Range and the Clarence (27 Dec)
     (-29.0, -27.8001, 152.2, 153.5999),  # Border Ranges, for Explore (27 Dec)
     (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
 ]
@@ -36,11 +39,17 @@ ALSO = {
     'ruddy-tree-frog': ['Litoria rubella'],
     'leaf-green-tree-frog': ['Litoria phyllochroa'],
     'scarlet-sided-banjo-frog': ['Limnodynastes terraereginae'],
+    'sphagnum-frog': ['Philoria sphagnicolus'],
+    'glandular-frog': ['Litoria subglandulosa'],
 }
 # Names that mean another animal in the north: up there these belong to the species in ONLY_NORTH.
-SOUTH_NAMES = {'Morelia spilota', 'Litoria dentata', 'Mixophyes balbus'}
+SOUTH_NAMES = {'Morelia spilota', 'Litoria dentata', 'Mixophyes balbus', 'Philoria sphagnicolus'}
 # Northern species: the few names filed near Sydney are strays, pets or mix-ups (scripts/species-coverage/names.json).
-ONLY_NORTH = set(json.loads((ROOT / 'scripts' / 'species-coverage' / 'names.json').read_text())['north']['species'])
+NAMES = json.loads((ROOT / 'scripts' / 'species-coverage' / 'names.json').read_text())
+ONLY_NORTH = set(NAMES['north']['species'])
+# Some of them also live on the coast and ranges down to about Taree (names.json, middle).
+MIDDLE = set(NAMES['middle']['species'])
+MIDDLE_NAMES = set(NAMES['middle']['alias'])
 
 
 def where(sp, boxes):
@@ -53,8 +62,10 @@ def where(sp, boxes):
     parts = []
     for south, north, west, east in boxes:
         in_north = south >= -30
-        use = [n for n in names if sp['id'] in ONLY_NORTH or not (in_north and n in SOUTH_NAMES)]
-        if sp['id'] in ONLY_NORTH and not in_north:
+        in_middle = not in_north and south >= -32 and west >= 151.6
+        other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
+        use = [n for n in names if sp['id'] in ONLY_NORTH or n not in other]
+        if sp['id'] in ONLY_NORTH and not (in_north or (in_middle and sp['id'] in MIDDLE)):
             continue
         listed = ' OR '.join(f'"{n}"' for n in use)
         parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')

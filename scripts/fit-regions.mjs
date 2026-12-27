@@ -42,7 +42,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url, pause = 1100) {
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-refit' } });
+      const res = await fetch(url, { headers: { 'User-Agent': 'herp-refit' } });
       if (res.ok) {
         await sleep(pause); // iNaturalist asks for about 1 request a second
         return await res.json();

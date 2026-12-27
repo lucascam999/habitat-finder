@@ -9,7 +9,7 @@ const species = readJson('data/species.json').species;
 const spots = readJson('data/spots.json').spots;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
 const squares = readJson('scripts/species-coverage/recorded.json').squares;
-const { alias, leftOut, north } = readJson('scripts/species-coverage/names.json');
+const { alias, leftOut, north, middle } = readJson('scripts/species-coverage/names.json');
 const HELP = 'see scripts/species-coverage/README.md';
 
 const byName = new Map(species.map((s) => [s.scientificName, s.id]));
@@ -41,7 +41,8 @@ test('every species recorded around a spot is in Intel, or left out for a stated
 test('names.json points at real species and gives reasons', () => {
   const ids = new Set(species.map((s) => s.id));
   for (const [n, id] of Object.entries(alias)) assert.ok(ids.has(id), `${n}: ${id}`);
-  for (const id of [...Object.values(north.alias), ...north.species]) assert.ok(ids.has(id), id);
+  for (const id of [...Object.values(north.alias), ...north.species, ...Object.values(middle.alias)]) assert.ok(ids.has(id), id);
+  for (const id of middle.species) assert.ok(north.species.includes(id), id);
   for (const [n, why] of Object.entries(leftOut)) assert.ok(why.length > 15 && !byName.has(n), n);
 });
 
@@ -62,9 +63,11 @@ test('every species in Intel has a full profile', () => {
 test('a northern species is not claimed near Sydney, nor a southern lookalike in the north', () => {
   const rows = new Map(readJson('data/species-ranges.json').ranges.map((r) => [r.id, r.squares]));
   const southern = { 'coastal-carpet-python': 'diamond-python', 'robust-bleating-tree-frog': 'screaming-tree-frog' };
-  for (const id of north.species) assert.ok((rows.get(id) || []).every(([lat]) => lat > -30), id);
+  // A square is named by its south edge. Some of them also live on the coast and ranges down to about Taree.
+  const limit = (id) => (middle.species.includes(id) ? -32 : -30);
+  for (const id of north.species) assert.ok((rows.get(id) || []).every(([lat]) => lat >= limit(id)), id);
   for (const [here, there] of Object.entries(southern)) {
     assert.ok(rows.get(here).length, here);
-    assert.ok(rows.get(there).every(([lat]) => lat < -30), there);
+    assert.ok(rows.get(there).every(([lat]) => lat <= -30), there);
   }
 });

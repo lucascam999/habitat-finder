@@ -16,7 +16,7 @@ const since = new Date(Date.parse(today) - 90 * 86400000).toISOString().slice(0,
 async function total(params) {
   const url = `https://api.inaturalist.org/v1/observations?${new URLSearchParams({ ...params, per_page: '0' })}`;
   for (let attempt = 1; attempt <= 3; attempt++) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-data/0.1' } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'herp-data/0.1' } });
     if (res.ok) return (await res.json()).total_results;
     await new Promise((r) => setTimeout(r, 2000 * attempt));
   }

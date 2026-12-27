@@ -42,7 +42,7 @@ def query(layer, box, where, fields, cache, name):
         q = urllib.parse.urlencode({'where': where, 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326, 'outFields': fields, 'returnGeometry': 'true', 'resultOffset': len(out), 'f': 'geojson'})
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(urllib.request.Request(f'{layer}/query?{q}', headers={'User-Agent': 'habitat-finder-data/0.1'}), timeout=60) as r:
+                with urllib.request.urlopen(urllib.request.Request(f'{layer}/query?{q}', headers={'User-Agent': 'herp-data/0.1'}), timeout=60) as r:
                     d = json.load(r)
                 break
             except OSError:

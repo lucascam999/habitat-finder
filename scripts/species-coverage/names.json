@@ -20,7 +20,9 @@
     "Suta spectabilis": "dwyers-snake",
     "Ctenotus spaldingi": "robust-ctenotus",
     "Saproscincus challengeri": "roses-shadeskink",
-    "Limnodynastes terraereginae": "scarlet-sided-banjo-frog"
+    "Limnodynastes terraereginae": "scarlet-sided-banjo-frog",
+    "Philoria sphagnicolus": "sphagnum-frog",
+    "Litoria subglandulosa": "glandular-frog"
   },
   "leftOut": {
     "Boa constrictor": "Kept as a pet or in a zoo; not wild here (judgement call).",
@@ -30,7 +32,6 @@
     "Pogona vitticeps": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Aspidites ramsayi": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Tiliqua multifasciata": "Kept as a pet or in a zoo; not wild here (judgement call).",
-    "Myuchelys georgesi": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Strophurus williamsi": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Heteronotia binoei": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Oxyuranus scutellatus": "Kept as a pet or in a zoo; not wild here (judgement call).",
@@ -72,16 +73,20 @@
     "Assa wollumbin": "Found only on one mountain that visitors are asked not to climb, so it is not one to look for.",
     "Carlia pectoralis": "Its range ends around Brisbane (Hoskin & Couper 2012); the few records here are strays or wrong names (judgement call).",
     "Saltuarius kateae": "Lives on ranges south and west of the Border Ranges walks (Couper et al. 2008); the few records are at the edge (judgement call).",
-    "Saltuarius wyberba": "Lives in granite country well to the west (Couper et al. 2008); two records only.",
     "Morelia bredli": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Hydrophis peronii": "Sea snake: washed up on beaches, not found on a walk (judgement call).",
     "Aipysurus duboisii": "Sea snake: washed up on beaches, not found on a walk (judgement call).",
     "Cyclorana brevipes": "A frog of drier Queensland country; the few records are at the northern edge (judgement call).",
-    "Saproscincus oriarus": "A little-known skink of the north coast lowlands that the state assessment calls data deficient; eight records at the edge of the area (judgement call).",
+    "Saproscincus oriarus": "A little-known skink of the north coast lowlands that the state assessment calls data deficient; a few records near the north coast walks (judgement call).",
     "Anilios affinis": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Concinnia brachysoma": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Carlia munda": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
-    "Varanus panoptes": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call)."
+    "Varanus panoptes": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
+    "Ctenotus eurydice": "Lives on the tablelands west of the walks; to be written up when walks there go in (27 Dec 2026).",
+    "Myuchelys bellii": "Lives on the tablelands west of the walks; to be written up when walks there go in (27 Dec 2026).",
+    "Heleioporus inornatus": "Lives in Western Australia; the few records here are wrong names (judgement call).",
+    "Litoria adelaidensis": "Lives in Western Australia; the two records here are wrong names (judgement call).",
+    "Litoria piperata": "Not seen for certain since the 1970s; the few records are old or doubtful (judgement call)."
   },
   "north": {
     "note": "North of 30 degrees south some old names mean a different animal. alias replaces the list above up there. species: Intel species that live only in the north, so scripts/species-ranges.py ignores stray records of them near Sydney.",
@@ -118,6 +123,26 @@
       "truncate-snake-skink",
       "tryons-skink",
       "wallum-sedge-frog",
+      "white-crowned-snake"
+    ]
+  },
+  "middle": {
+    "note": "Coast and ranges from about Taree to 30 degrees south. species: from the north list, the ones with a run of records down here too. alias: old names that mean the northern animal here as well.",
+    "alias": {
+      "Litoria dentata": "robust-bleating-tree-frog",
+      "Saproscincus challengeri": "challenger-skink"
+    },
+    "species": [
+      "border-ranges-leaf-tailed-gecko",
+      "challenger-skink",
+      "major-skink",
+      "martins-skink",
+      "pouched-frog",
+      "rainforest-cool-skink",
+      "robust-bleating-tree-frog",
+      "scute-snouted-calyptotis",
+      "three-clawed-worm-skink",
+      "truncate-snake-skink",
       "white-crowned-snake"
     ]
   }

@@ -20,7 +20,7 @@ def get(url, f):
         return f.read_text()
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'habitat-finder-data/0.1'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'herp-data/0.1'}), timeout=60) as r:
                 s = r.read().decode('utf-8', 'replace')
             f.write_text(s)
             return s

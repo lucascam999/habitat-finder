@@ -41,7 +41,7 @@ if (inner >= cfg.maxKm) {
 
 const TRANSPORT = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5/query';
 const ESTATE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0/query';
-const UA = { 'User-Agent': 'habitat-finder-data/0.1' };
+const UA = { 'User-Agent': 'herp-data/0.1' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getJson(url, tries = 4) {

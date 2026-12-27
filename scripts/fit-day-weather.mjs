@@ -60,7 +60,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJson(url) {
   for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-refit' } });
+      const r = await fetch(url, { headers: { 'User-Agent': 'herp-refit' } });
       if (r.ok) return await r.json();
       console.error(`HTTP ${r.status} ${url.slice(0, 60)}`);
     } catch (e) { console.error(e.message); }

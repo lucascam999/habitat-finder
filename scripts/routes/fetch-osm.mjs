@@ -19,7 +19,7 @@ async function overpass(q) {
   for (let attempt = 0; attempt < 6; attempt++) {
     const url = ENDPOINTS[attempt % ENDPOINTS.length];
     try {
-      const r = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: q }), headers: { 'User-Agent': 'habitat-finder route builder' } });
+      const r = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: q }), headers: { 'User-Agent': 'herp route builder' } });
       if (r.ok) return await r.json();
       console.warn(url, r.status);
     } catch (e) { console.warn(url, e.message); }

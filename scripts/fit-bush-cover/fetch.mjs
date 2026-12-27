@@ -13,7 +13,7 @@ for (const s of spots) {
   while (true) {
     const u = `https://api.inaturalist.org/v1/observations?lat=${s.location.lat}&lng=${s.location.lng}&radius=${r}&taxon_id=20978,26036&quality_grade=research&verifiable=true&d1=2010-01-01&per_page=200&page=${page}&order_by=id&order=asc`;
     let j = null;
-    for (let a = 0; a < 4 && !j; a++) { try { const res = await fetch(u, { headers: { 'User-Agent': 'habitat-finder-data/0.1' } }); if (res.ok) j = await res.json(); else await wait(3000 * (a + 1)); } catch { await wait(3000); } }
+    for (let a = 0; a < 4 && !j; a++) { try { const res = await fetch(u, { headers: { 'User-Agent': 'herp-data/0.1' } }); if (res.ok) j = await res.json(); else await wait(3000 * (a + 1)); } catch { await wait(3000); } }
     await wait(1100);
     if (!j) { ok = false; break; }
     rows.push(...j.results.map((o) => ({ t: o.taxon?.id, anc: o.taxon?.ancestor_ids, u: o.user?.id, d: o.observed_on, loc: o.location, acc: o.positional_accuracy, obs: o.obscured, gp: o.geoprivacy, tgp: o.taxon_geoprivacy })));
