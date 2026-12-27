@@ -1,0 +1,308 @@
+{
+  "id": "nightjar-rusty-waters",
+  "name": "Nightjar and Rusty Waters",
+  "subareaId": "koala-bushlands",
+  "location": {
+    "lat": -27.629,
+    "lng": 153.186,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Leo Lindo Drive",
+    "lat": -27.6356,
+    "lng": 153.1839,
+    "note": "Street parking at the end of Leo Lindo Drive, by the bush gate. Homes are close: keep it quiet.",
+    "nightGate": {
+      "status": "none",
+      "why": "The walk starts from a public street, outside the park gate that is locked each evening."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "daisy-hill-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Orb Weaver Break, Oakey Mountain Break and Rusty Waters (Nightjar walk)",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/daisy-hill/journeys",
+      "title": "Queensland Parks: Nightjar walk (2.1 km) and Rusty waters loop (1.2 km)",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-27.629&lng=153.186&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 590,
+    "last90Days": 30,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Dry eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "clouded-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "frilled-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rusty Waters gully",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "scarlet-sided-banjo-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-thighed-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tusked-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "keelback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "saw-shelled-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3,
+    "ascentM": 80,
+    "surface": "Wide fire trail, steep parts"
+  },
+  "howTo": [
+    "After rain, stop at each low, wet spot and listen for frogs before you look.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "Scan rough bark, dead trees and rock faces for geckos. Hold the light beside your eyes and look for eye shine.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Queensland Parks suggests finishing walks here in daylight: go with someone and carry a spare light",
+    "Cane Toads are common here and easy to mistake for native frogs",
+    "Ticks, and snakes on the track after dark"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/daisy-hill/journeys",
+        "title": "Queensland Parks: Nightjar walk (2.1 km) and Rusty waters loop (1.2 km)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Metropolitan.html",
+        "title": "Queensland Traffic, Metropolitan: no closure on the roads in",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-27.629&lng=153.186&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Shailer Park"
+}

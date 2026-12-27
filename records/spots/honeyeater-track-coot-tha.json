@@ -1,0 +1,312 @@
+{
+  "id": "honeyeater-track-coot-tha",
+  "name": "Honeyeater Track, Mt Coot-tha",
+  "subareaId": "mt-coot-tha",
+  "location": {
+    "lat": -27.487,
+    "lng": 152.949,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Reservoir Trail car park",
+    "lat": -27.48448,
+    "lng": 152.95536,
+    "note": "Car park on Sir Samuel Griffith Drive, just west of the lookout. The track starts at its edge.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "Some Mt Coot-tha picnic areas are locked from 7pm to 6am. Brisbane City Council names no gate at this car park, so check the sign before you leave the car."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mt-coot-tha-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Honeyeater Track",
+    "source": {
+      "url": "https://www.brisbane.qld.gov.au/environment-waste/natural-environment/bushland-reserves/mt-coot-tha-forest",
+      "title": "Brisbane City Council: Honeyeater Track, 2.1 km",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Brisbane City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-27.487&lng=152.949&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 2245,
+    "last90Days": 131,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Dry eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "slender-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "white-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "clouded-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dubious-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-spotted-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lively-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "martins-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tommy-roundhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "friendly-sunskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "major-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "arcane-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "open-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 2.6,
+    "ascentM": 152,
+    "surface": "Formed track, steep in parts"
+  },
+  "howTo": [
+    "Scan rough bark, dead trees and rock faces for geckos. Hold the light beside your eyes and look for eye shine.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "After rain, stop at each low, wet spot and listen for frogs before you look.",
+    "Keep your light low and off wildlife for more than a moment."
+  ],
+  "hazards": [
+    "Loose, sloping track: take care on the way down",
+    "Cane Toads are common here and easy to mistake for native frogs",
+    "Ticks, and snakes on the track after dark"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.brisbane.qld.gov.au/environment-waste/natural-environment/bushland-reserves/mt-coot-tha-forest",
+        "title": "Brisbane City Council: Honeyeater Track, 2.1 km",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Metropolitan.html",
+        "title": "Queensland Traffic, Metropolitan: no closure on the roads in",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-27.487&lng=152.949&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Mount Coot-tha"
+}
