@@ -156,6 +156,7 @@ export function createScorer(data, opts = {}) {
     if (!s) return { reason: 'No forecast: the weather service did not answer' };
     if (!rec) return { reason: 'No sighting records for this spot yet' };
     const om = s.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    if (!om) return { reason: 'New here, so its forecast is still on the way' };
     const inputs = {};
     try {
       // The night groups share a search window, so its weather is read once.
@@ -423,6 +424,7 @@ export function createScorer(data, opts = {}) {
         .catch((err) => {
           console.warn('[habitat-finder] score failed', spot.id, err);
           unscored.set(spot.id, 'Scoring failed');
+          refresh();
           return null;
         })
         .finally(() => pending.delete(spot.id)));

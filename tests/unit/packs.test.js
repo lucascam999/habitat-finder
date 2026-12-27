@@ -1,0 +1,190 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { packGeo, makePart, FORMAT } from '../../scripts/packs/format.mjs';
+import { loadReader } from '../../scripts/packs/reader.mjs';
+import { EXTRA, spotTiles, stateSpecies, touches } from '../../scripts/packs/build.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { DATASETS } from '../../src/data.js';
+import * as packs from '../../src/packs.js';
+
+const SITE = 'http://localhost/';
+const ring = (x, y, d = 0.00123) => [[x, y], [x + d, y], [x + d, y + d], [x, y]].map((p) => p.map((v) => Number(v.toFixed(5))));
+const tile = { type: 'FeatureCollection', features: [
+  { type: 'Feature', properties: { z: 'heath-rock', g: 7 }, geometry: { type: 'Polygon', coordinates: [ring(151.21, -33.61), ring(151.2102, -33.6098, 0.0001)] } },
+  { type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: [[ring(-0.5, 0.5)], [ring(150, -30)]] } }] };
+
+/** A phone's cache store, kept in memory. */
+function phone() {
+  const stores = new Map();
+  const url = (k) => (typeof k === 'string' ? k : k.url);
+  const open = async (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const m = stores.get(name);
+    return {
+      match: async (k) => m.get(url(k))?.clone(), put: async (k, res) => { m.set(url(k), new Response(await res.blob())); },
+      keys: async () => [...m.keys()].map((u) => ({ url: u })), delete: async (k) => m.delete(url(k))
+    };
+  };
+  return { open, has: async (n) => stores.has(n), delete: async (n) => stores.delete(n), stores };
+}
+/** A live site made of parts: { id: { path: text } }. */
+function site(v, app, own = {}, photos = {}) {
+  const files = new Map();
+  const part = (id, content) => {
+    const list = Object.entries(content).map(([path, body]) => ({ path, how: Buffer.isBuffer(body) ? 'raw' : 'gz', body: Buffer.from(body) }));
+    const { hash, bytes } = makePart(list);
+    files.set(`packs/${hash}.bin`, bytes);
+    return { id, hash, size: bytes.length, files: Object.keys(content) };
+  };
+  const all = (x) => Object.entries(x).map(([id, c]) => part(id, c));
+  const list = { format: FORMAT, v, app: all(app), packs: { NSW: { name: 'NSW', spots: 1, parts: all(own), photos: all(photos) } } };
+  files.set('packs/index.json', Buffer.from(JSON.stringify(list)));
+  return { files, list };
+}
+
+/** A phone and a live site joined up, with every request to the network written down. */
+function setup(t, live) {
+  const world = { live, online: true, asked: [] };
+  const caches = phone();
+  const fetcher = async (input) => {
+    const path = String(input.url ?? input).replace(SITE, '').split('?')[0];
+    world.asked.push(path);
+    if (!world.online) throw new TypeError('Failed to fetch');
+    const body = world.live.files.get(path);
+    return body ? new Response(body) : new Response('', { status: 404 });
+  };
+  const box = new Map();
+  const globals = { caches, fetch: fetcher, localStorage: { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: (k) => box.delete(k) }, location: { href: SITE } };
+  for (const [k, value] of Object.entries(globals)) {
+    const was = Object.getOwnPropertyDescriptor(globalThis, k);
+    Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
+    t.after(() => { if (was) Object.defineProperty(globalThis, k, was); else delete globalThis[k]; });
+  }
+  const worker = loadReader();
+  world.caches = caches;
+  world.worker = worker;
+  world.open = async () => (await worker.respond({ url: SITE, mode: 'navigate' }))?.text() ?? null;
+  world.get = async (path, more = {}) => (await worker.respond({ url: path.startsWith('http') ? path : SITE + path, mode: 'cors', ...more }))?.text() ?? null;
+  world.install = async (choice = { packs: ['NSW'], photos: true }) => { const got = await packs.download(await packs.fetchList(), choice); worker.changed(); return got; };
+  return world;
+}
+
+test('a habitat tile comes back exactly the same, and is refused when it would not', () => {
+  const bytes = packGeo(tile);
+  assert.deepEqual(loadReader().unpackGeo(bytes), tile);
+  assert.ok(bytes.length < JSON.stringify(tile).length / 2);
+  const odd = structuredClone(tile);
+  odd.features[0].geometry.coordinates[0][0][0] = Math.PI;
+  assert.equal(packGeo(odd), null);
+  assert.equal(packGeo({ ...tile, name: 'extra' }), null);
+});
+
+test('a part keeps its name until its contents change', () => {
+  const file = (body) => [{ path: 'data/a.json', how: 'gz', body: Buffer.from(body) }];
+  assert.equal(makePart(file('one')).hash, makePart(file('one')).hash);
+  assert.notEqual(makePart(file('one')).hash, makePart(file('two')).hash);
+});
+
+test('with nothing downloaded the worker stays out of the way', async (t) => {
+  const w = setup(t, site('1', { app: { 'index.html': 'page 1' } }));
+  assert.equal(await w.open(), null);
+  assert.equal(await w.get('data/spots.json'), null);
+  assert.deepEqual(w.asked, []);
+});
+
+const first = () => site('1', { app: { 'index.html': 'page 1', 'src/main.js': 'main 1' }, spots: { 'data/spots.json': '["a","b"]' }, notes: { 'data/notes.json': 'same' } },
+  { h: { 'data/habitat/zones/1_1.json': 'zone' } }, { p: { 'photo/55': Buffer.from([0xff, 0xd8, 1]) } });
+
+test('a downloaded state: opening the app asks only for the list', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.asked.length = 0;
+  assert.equal(await w.open(), 'page 1');
+  assert.equal(await w.get('src/main.js?v=1'), 'main 1');
+  assert.equal(await w.get('data/spots.json'), '["a","b"]');
+  assert.equal(await w.get('data/habitat/zones/1_1.json.gz'), 'zone');
+  const photo = await w.worker.respond({ url: 'https://inaturalist-open-data.s3.amazonaws.com/photos/55/medium.jpg', mode: 'no-cors' });
+  assert.equal(photo.headers.get('content-type'), 'image/jpeg');
+  assert.deepEqual(w.asked, ['packs/index.json']);
+  // The check for a new version must reach the live site.
+  assert.equal(await w.get('index.html?now=5', { cache: 'no-store' }), null);
+});
+
+test('a spot added, changed or removed on the live site shows at once, and only that is fetched', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b","c"]' }, notes: { 'data/notes.json': 'same' } }, { h: { 'data/habitat/zones/1_1.json': 'zone' } });
+  w.asked.length = 0;
+  assert.equal(await w.open(), 'page 2');
+  assert.equal(await w.get('src/main.js?v=2'), 'main 2');
+  assert.equal(await w.get('data/spots.json'), '["b","c"]');
+  assert.equal(await w.get('data/notes.json'), 'same');
+  assert.equal(await w.get('src/main.js?v=0'), null, 'another version of a script is never mixed in');
+  assert.equal(w.asked.length, 3);
+  // The update finishes from what the page already fetched, and the old spot list is gone from the phone.
+  w.asked.length = 0;
+  await w.install({ packs: ['NSW'], photos: false });
+  assert.deepEqual(w.asked, ['packs/index.json']);
+  assert.deepEqual([...await packs.heldParts()].sort(), [...w.live.list.app, ...w.live.list.packs.NSW.parts].map((p) => p.hash).sort());
+  w.online = false;
+  assert.equal(await w.open(), 'page 2');
+  assert.equal(await w.get('data/spots.json'), '["b","c"]');
+});
+
+test('no signal: everything comes from the last complete download, one version throughout', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.online = false;
+  assert.equal(await w.open(), 'page 1');
+  assert.equal(await w.get('src/main.js?v=1'), 'main 1');
+  assert.equal(await w.get('data/spots.json'), '["a","b"]');
+  assert.equal(await w.get('data/nowhere.json'), null);
+});
+
+test('a tile that changed is not shown old while there is signal, only when the network fails', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.live = site('2', { app: { 'index.html': 'page 2' } }, { h: { 'data/habitat/zones/1_1.json': 'new zone' } });
+  await w.open();
+  assert.equal(await w.get('data/habitat/zones/1_1.json'), null);
+  assert.equal(await (await w.worker.lastResort({ url: `${SITE}data/habitat/zones/1_1.json`, mode: 'cors' })).text(), 'zone');
+});
+
+test('a download cut off half way changes nothing, and carries on where it stopped', async (t) => {
+  const w = setup(t, first());
+  const last = w.live.list.packs.NSW.photos[0];
+  const kept = w.live.files.get(`packs/${last.hash}.bin`);
+  w.live.files.delete(`packs/${last.hash}.bin`);
+  await assert.rejects(w.install());
+  assert.equal(packs.readPack(), null);
+  assert.equal(await w.open(), null, 'half a download is never used');
+  w.live.files.set(`packs/${last.hash}.bin`, kept);
+  const { missing } = packs.plan(w.live.list, { packs: ['NSW'], photos: true }, await packs.heldParts());
+  assert.deepEqual(missing.map(([h]) => h), [last.hash]);
+  await w.install();
+  assert.equal(await w.open(), 'page 1');
+  await packs.removePacks();
+  w.worker.changed();
+  assert.equal(await w.open(), null);
+  assert.equal(await w.caches.has(packs.PACK_CACHE), false);
+});
+
+test('states, tiles and species are sorted into the right pack', () => {
+  const square = { type: 'Polygon', coordinates: [[[150, -34], [152, -34], [152, -32], [150, -32], [150, -34]]] };
+  assert.equal(touches(square, [150.5, -33.5, 150.6, -33.4]), true);
+  assert.equal(touches(square, [149, -35, 153, -31]), true);
+  assert.equal(touches(square, [153, -33, 154, -32]), false);
+  const species = stateSpecies(square, [{ id: 'here', squares: [[-33, 151]] }, { id: 'far', squares: [[-20, 140]] }, { id: 'twin', squares: [[-20, 140]] }], [{ a: { speciesId: 'here' }, b: { speciesId: 'twin' } }]);
+  assert.deepEqual([...species].sort(), ['here', 'twin']);
+  const tiles = spotTiles({ location: { lat: -33.7, lng: 151.1 } }, { options: [{ box: [-33.7, 151.1, -33.69, 151.3] }] });
+  assert.ok(tiles.size >= 3);
+});
+
+
+test('every data file the app names is in the download, so it works with no signal', () => {
+  const src = new URL('../../src/', import.meta.url);
+  const named = new Set(readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js')).flatMap((f) => [...readFileSync(new URL(f, src), 'utf8').matchAll(/['"`](data\/[a-z0-9/-]+\.json)['"`]/g)].map((m) => m[1])));
+  // data/routes.json is only for the topo map copy: a download holds each route's own file.
+  const held = new Set([...EXTRA, ...DATASETS.map((d) => `data/${d}.json`)]);
+  assert.deepEqual([...named].filter((f) => !held.has(f)), [], 'add it to EXTRA in scripts/packs/build.mjs');
+});

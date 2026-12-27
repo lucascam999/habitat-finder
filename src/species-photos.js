@@ -2,7 +2,8 @@
 // different view, chosen by eye from openly licensed iNaturalist photos, then
 // (28 Dec) one or two more that each show a feature to identify it by. The
 // list, credits and licences live in data/species-photos.json. The images load
-// from iNaturalist's open data bucket for now; region packs can carry them later.
+// from iNaturalist's open data bucket, or from a downloaded state (sw-pack.js),
+// which carries small copies with the same credits.
 
 const BUCKET = 'https://inaturalist-open-data.s3.amazonaws.com/photos';
 

@@ -63121,6 +63121,401 @@
           "checked": "2026-12-28"
         }
       ]
+    },
+    {
+      "id": "martins-toadlet",
+      "summary": "Threatened toadlet found almost only on the Gippsland coast. Calls from swamps and ponds in spring rain. Listen only, never pinpointed.",
+      "when": {
+        "text": "Calls from September to February, and possibly to May, with none in June to August (FrogID). Males call in spring and early summer when there is a lot of rain (Victorian assessment 2021).",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds during or after big rain, when the ground is saturated (NSW profile).",
+        "basis": "species",
+        "rain": "Big spring rain that soaks the ground."
+      },
+      "where": {
+        "text": "Coastal heath and open forest on sandy soil. Breeds in medium-sized swamps and ponds, seasonal wetlands, flooded grass and drainage lines (NSW profile; Victorian assessment 2021). Rare or missing where the bush has been cleared.",
+        "microhabitat": "Base of reeds and rushes, and wet leaf litter at the water edge.",
+        "zones": [
+          "wetland-creek",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen from the track after rain. Do not enter swamps, move litter or handle frogs."
+      },
+      "identification": {
+        "features": "Light grey-brown to dark grey with darker patches and yellow or red-tipped bumps, big raised glands on the shoulders, bright yellow groin and thigh backs, and a dark brown belly with fine pale blue-grey spots (FrogID; NSW profile).",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Smooth Toadlet",
+            "howToTell": "Has a different belly colour (FrogID)."
+          },
+          {
+            "name": "Tyler's Toadlet",
+            "howToTell": "Has a different call (FrogID)."
+          }
+        ]
+      },
+      "diet": "Invertebrates, the main food of frogs (Victorian assessment 2021). Its own diet has not been studied.",
+      "conservation": "Endangered nationally and in NSW, and on Victoria's threatened list. Listen only, area level only, never pinpointed.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Not studied. The Smooth Toadlet, a close relative, mostly stays put, and those that moved went about 70 to 180 m.",
+        "figures": [
+          {
+            "measure": "site-fidelity",
+            "value": "77 of 104 recaptures (74%) were at the same trap array as before; arrays were 30 m or more apart",
+            "metres": 30,
+            "studied": "Uperoleia laevigata",
+            "what": "Pitfall and funnel trap mark-recapture with elastomer tags, 12 farms, five survey rounds 2014 to 2015",
+            "region": "Southern and Central Tablelands, NSW (grazing land with Box-Gum woodland remnants)",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 240 m between captures within the same five-day survey (mean 69.4 m for movers)",
+            "metres": 240,
+            "studied": "Uperoleia laevigata",
+            "what": "Same study, 27 recaptured toadlets that changed trap array",
+            "region": "Southern and Central Tablelands, NSW",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Up to 437 m between captures a month to a year apart (mean 183 m for movers)",
+            "metres": 437,
+            "studied": "Uperoleia laevigata",
+            "what": "Same study",
+            "region": "Southern and Central Tablelands, NSW",
+            "source": {
+              "url": "https://doi.org/10.25911/5d70f0e486a24",
+              "title": "Pulsford 2017, PhD thesis, ANU: Reptile and frog responses to different farm management practices in grazing landscapes (chapter 5, movement)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement study of Martin's Toadlet was found."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-martini",
+          "title": "FrogID: Uperoleia martini",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20459",
+          "title": "NSW threatened species profile: Martin's Toadlet",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Uperoleia_martini_13930.pdf",
+          "title": "Victorian threatened species assessment 2021: Martin's Toadlet",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25266",
+          "title": "iNaturalist taxon: Uperoleia martini",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-toadlet",
+      "summary": "Small dark toadlet with an orange and marbled belly. Calls from damp ground in autumn, when the first good rain arrives.",
+      "when": {
+        "text": "Calls from February to May, most in March and April (FrogID). In south-west Victoria males start after the first autumn rain and stop once nights drop below 10 C (SWIFFT).",
+        "peakMonths": [
+          3,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "The first autumn rain starts the calling, and nights under 10 C end it. Later rain floods the nests and frees the tadpoles (SWIFFT).",
+        "basis": "species",
+        "rain": "First good autumn rain."
+      },
+      "where": {
+        "text": "Damp low ground in forest, woodland, heath and grassland, usually under litter, logs or rocks, and not always near lasting water (SWIFFT). Males call from shallow burrows near boggy ground (North Central CMA).",
+        "microhabitat": "Damp hollows that flood after rain.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland",
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Stop at damp hollows beside the track on mild autumn nights and listen. Leave litter and logs alone: eggs and guarding males are under them."
+      },
+      "identification": {
+        "features": "Dark brown, grey or olive back with black spots and bumps. Throat, underside of the legs and lower belly bright orange or yellow, with black and white marbling (FrogID; North Central CMA). It walks more than it hops.",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Brown Toadlet",
+            "howToTell": "The call is very similar. The Southern Toadlet has the orange or yellow underside (SWIFFT)."
+          }
+        ]
+      },
+      "diet": "Ants, beetles and millipedes (North Central CMA).",
+      "conservation": "Endangered in Victoria. Not listed nationally; Least Concern on the IUCN Red List. Listen only.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Stays within about 5 metres of its breeding site.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "About 5 m from the breeding site",
+            "metres": 5,
+            "studied": "Pseudophryne semimarmorata",
+            "what": "Figure quoted in the SWIFFT species summary",
+            "region": "Victoria",
+            "source": {
+              "url": "https://www.swifft.net.au/cb_pages/sp_southern_toadlet.php",
+              "title": "SWIFFT: Southern Toadlet",
+              "checked": "2026-12-28"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/pseudophryne-semimarmorata",
+          "title": "FrogID: Pseudophryne semimarmorata",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.swifft.net.au/cb_pages/sp_southern_toadlet.php",
+          "title": "SWIFFT: Southern Toadlet",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.nccma.vic.gov.au/sites/default/files/publications/southern_toadlet.pdf",
+          "title": "North Central CMA: Southern Toadlet fact sheet",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25251",
+          "title": "iNaturalist taxon: Pseudophryne semimarmorata",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "swamp-skink",
+      "summary": "Threatened, shy skink of dense swamps and wet heath. It basks by day close to its burrow. Area level only.",
+      "when": {
+        "text": "Active from early September to early May. Active by day (SWIFFT). Young are born in late January or early February (Clemann et al. 2004).",
+        "peakMonths": [
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "It basks on fallen timber, driftwood, sedges and tussocks (SWIFFT). No temperature threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Densely planted swamps and creek edges, wet heath, sedge and saltmarsh, with little tree cover (SWIFFT; NSW profile). It uses its own burrows and those of freshwater crayfish.",
+        "microhabitat": "Sunny gaps at the edge of thick, low swamp plants.",
+        "zones": [
+          "wetland-creek",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan logs and tussocks at the swamp edge from the track on a sunny day. Stay out of the swamp and do not lift anything."
+      },
+      "identification": {
+        "features": "Olive, greenish or yellow-brown with a black stripe along each side of the back and a broad black band on the upper side, flecked with pale scales. Throat and lower sides often greenish (SWIFFT).",
+        "size": "Up to 25 cm total (SWIFFT)"
+      },
+      "diet": "Spiders, beetles, moths, ants, bugs and swamp shrimps, plus berries, seeds and other plants (Clemann et al. 2004).",
+      "conservation": "Endangered nationally, in Victoria and in NSW, and on the IUCN Red List. Area level only, never pinpointed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Lives within about 10 metres of its burrow and chases other Swamp Skinks away. Young ones move up to 200 metres.",
+        "figures": [
+          {
+            "measure": "home-range",
+            "value": "About 10 m from its burrow",
+            "metres": 10,
+            "studied": "Lissolepis coventryi",
+            "what": "Robertson 1980, quoted in the SWIFFT species summary",
+            "region": "Victoria",
+            "source": {
+              "url": "https://www.swifft.net.au/cb_pages/sp_swamp_skink.php",
+              "title": "SWIFFT: Swamp Skink",
+              "checked": "2026-12-28"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "Young ones disperse up to 200 m",
+            "metres": 200,
+            "studied": "Lissolepis coventryi",
+            "what": "Robertson 1980, quoted in the SWIFFT species summary",
+            "region": "Victoria",
+            "source": {
+              "url": "https://www.swifft.net.au/cb_pages/sp_swamp_skink.php",
+              "title": "SWIFFT: Swamp Skink",
+              "checked": "2026-12-28"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.swifft.net.au/cb_pages/sp_swamp_skink.php",
+          "title": "SWIFFT: Swamp Skink",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20447",
+          "title": "NSW threatened species profile: Swamp Skink",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "http://hdl.handle.net/1885/77675",
+          "title": "Clemann, Chapple and Wainer 2004, Journal of Herpetology 38(3): sexual dimorphism, diet and reproduction in the Swamp Skink (abstract)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38631",
+          "title": "iNaturalist taxon: Lissolepis coventryi",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "lowland-copperhead",
+      "summary": "Venomous snake of damp country in southern Victoria. It comes out earlier in spring and in cooler weather than most snakes.",
+      "when": {
+        "text": "About from spring to autumn. Cooler places have shorter days and seasons for it than warmer ones (Rohr and Malone 2001). Most sightings are from September to March (iNaturalist, 3,094 research-grade records, not corrected for how many people were out).",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "It keeps its body near 27 C by basking, whatever the local climate. In spring some hunted frogs around ponds with bodies as cool as 18.5 C (Rohr and Malone 2001).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Damp places near streams and swamps, common at lower altitudes across southern Victoria (Ecolinc). East of about Orbost, sightings are of the Highlands Copperhead (iNaturalist).",
+        "microhabitat": "Tussocks and sunny edges beside ponds, swamps and creeks.",
+        "zones": [
+          "wetland-creek",
+          "grassy-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan the sunny edges of ponds, swamps and creeks from the track. Never approach: it is venomous."
+      },
+      "identification": {
+        "features": "Pale brown to black, with a clear orange, red or brown streak along the lower sides. The head is fairly small (Ecolinc).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Tiger Snake",
+            "howToTell": "The copperhead has a smaller head for its body (Ecolinc). Treat both as dangerous."
+          },
+          {
+            "name": "Highlands Copperhead",
+            "howToTell": "It lives in the high country, and also down to the coast east of about Orbost. Place is the best clue."
+          }
+        ]
+      },
+      "diet": "Frogs, lizards, small mammals and other snakes, including its own kind (Ecolinc).",
+      "conservation": "Common in southern Victoria (Ecolinc).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "related-species",
+        "summary": "Not measured in the sources read. The Highlands Copperhead, a close relative, stayed close to water: adults averaged 188 m from it.",
+        "figures": [
+          {
+            "measure": "distance-from-water",
+            "value": "Gravid females always within 150 m of water (mean 45 m); non-gravid adults mean 188 m (n = 20)",
+            "metres": 188,
+            "studied": "Austrelaps ramsayi (reported as A. superbus, the name then used for New England copperheads)",
+            "what": "Distance from water of snakes found in the field",
+            "region": "New England Tablelands, NSW",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/shine1979.pdf",
+              "title": "Shine 1979, Activity patterns in Australian elapid snakes, Herpetologica 35: 1-11 (full text, scanned)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "measure": "max-move",
+            "value": "A preovulatory female moved 100 m to a brushpile at a swamp edge within 5 days, stayed about 21 days, then returned near her release point",
+            "metres": 100,
+            "studied": "Austrelaps ramsayi (reported as A. superbus)",
+            "what": "Radio-tracking of one female",
+            "region": "New England Tablelands, NSW",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/shine1979.pdf",
+              "title": "Shine 1979, Activity patterns in Australian elapid snakes, Herpetologica 35: 1-11 (full text, scanned)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "unknown": "No movement study of the Lowland Copperhead was found."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/ZO01018",
+          "title": "Rohr and Malone 2001, Australian Journal of Zoology: activity times and body temperature in Australian copperheads (abstract)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/fieldguide/fauna/lowland-copperhead",
+          "title": "Ecolinc, Grasslands: Lowland Copperhead",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/94946",
+          "title": "iNaturalist taxon: Austrelaps superbus",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }
