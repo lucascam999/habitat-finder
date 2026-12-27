@@ -112,7 +112,9 @@ test('a species that lives nowhere at the spot says so', () => {
 
 test('a far spot can lose points for the drive, a near one never does', () => {
   const trips = (km) => ids.map((id) => whyAt(warmDry, id, 'night', {}, km).reasons.find((r) => r.id === 'trip')).filter(Boolean);
-  assert.ok(trips(60).length && trips(60).every((r) => !r.good && /^60 km away/.test(r.text)));
+  // Deep inside a locked gate the walk in costs more than the drive, and says so.
+  assert.ok(trips(60).length && trips(60).every((r) => !r.good && /^60 km away|^\d+(\.\d)? km walk in each way once the gate locks/.test(r.text)));
+  assert.ok(trips(60).some((r) => /^60 km away/.test(r.text)));
   assert.ok(trips(3).every((r) => r.good || /walk in/.test(r.text)));
 });
 
