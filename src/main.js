@@ -1,4 +1,4 @@
-import { setUpApp } from './native.js';
+import { inApp, onAppBack, setUpApp } from './native.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
@@ -2157,8 +2157,10 @@ function mountBack() {
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
-    { open: () => !location.hash && guard.open(), close: guard.close }
-  ]);
+    // The app keeps recording after it is left, so only a browser needs the guard.
+    { open: () => !inApp() && !location.hash && guard.open(), close: guard.close }
+  ], inApp() ? { Watcher: null } : {}); // the app hands over the back button itself
+  onAppBack(back.closeTop);
 }
 
 async function start() {

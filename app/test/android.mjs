@@ -174,6 +174,22 @@ try {
   picture('8-share');
   sh('input keyevent 4');
   await wait(1500);
+
+  step('Back closes what is open, then leaves without closing the app');
+  const front = () => sh('dumpsys activity activities | grep -i resumed').includes(PKG);
+  assert.ok(front(), 'the app is in front again');
+  await page.evaluate(() => document.querySelector('[data-tab="map"]').click());
+  await page.evaluate(() => document.querySelector('#filter-btn').click());
+  await wait(1000);
+  assert.equal(await page.evaluate(() => document.querySelector('#filter-panel').hidden), false);
+  sh('input keyevent 4');
+  await wait(1500);
+  assert.equal(await page.evaluate(() => document.querySelector('#filter-panel').hidden), true, 'back closed the panel');
+  assert.ok(front(), 'and the app stayed in front');
+  sh('input keyevent 4');
+  await wait(2000);
+  assert.ok(!front(), 'back again goes to the home screen');
+  assert.ok(sh(`pidof ${PKG}`).trim(), 'with the app still running');
   console.log('\nAll good.');
 } catch (err) {
   failed = err;

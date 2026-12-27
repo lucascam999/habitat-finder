@@ -95,6 +95,10 @@ function showPhoto(href) {
 
 // ---- Once, when the page starts --------------------------------------------
 
+let closeTop = () => false;
+/** What the back button closes first (src/back.js). */
+export const onAppBack = (close) => { closeTop = close; };
+
 export function setUpApp() {
   if (!inApp()) return;
   document.documentElement.dataset.app = cap().getPlatform();
@@ -114,12 +118,15 @@ export function setUpApp() {
       .catch((err) => { if (err?.name !== 'AbortError') console.warn('[habitat-finder] could not share the file', err?.message); });
   });
 
-  // Android's back button: back through the app, then out to the home screen without closing it.
+  // Android's back button: close what is on top, then back through the app, then out
+  // to the home screen without closing it. Only spot, species and region pages have
+  // a step to go back to; before those there may be the app's own No signal page.
   if (cap().getPlatform() === 'android' && has('App')) {
     cap().addListener('App', 'backButton', ({ canGoBack }) => {
       const photo = document.querySelector('.app-photo');
       if (photo) photo.close();
-      else if (canGoBack) history.back();
+      else if (closeTop()) return;
+      else if (canGoBack && location.hash) history.back();
       else call('App', 'minimizeApp').catch(() => {});
     });
   }

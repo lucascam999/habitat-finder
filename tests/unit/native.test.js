@@ -4,7 +4,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createTracker } from '../../src/gps.js';
-import { inApp, walkRecorder } from '../../src/native.js';
+import { inApp, onAppBack, setUpApp, walkRecorder } from '../../src/native.js';
 
 const T0 = Date.parse('2026-12-27T10:00:00Z');
 const settle = () => new Promise((r) => setTimeout(r, 5));
@@ -92,4 +92,28 @@ test('the app shows the live site and keeps no signing key', () => {
   assert.ok(read('ios/App/App/Info.plist').includes('<string>lucascam999.github.io</string>'));
   assert.match(read('android/.gitignore'), /^\*\.jks$/m);
   assert.match(read('android/.gitignore'), /^\*\.keystore$/m);
+});
+
+test('back closes what is open, then goes back a page, then leaves without closing the app', () => {
+  const real = { location: globalThis.location, history: globalThis.history };
+  const did = [];
+  Object.assign(document, { documentElement: { dataset: {} }, querySelector: () => null });
+  Capacitor.PluginHeaders = [{ name: 'App' }];
+  Capacitor.nativePromise = async (_, method) => { did.push(method); };
+  globalThis.location = { hash: '' };
+  globalThis.history = { back: () => did.push('back') };
+  try {
+    setUpApp();
+    let open = true;
+    onAppBack(() => { const was = open; open = false; if (was) did.push('closed'); return was; });
+    location.hash = '#spot=a';
+    phone.fix({ canGoBack: true });
+    phone.fix({ canGoBack: true });
+    location.hash = '';
+    phone.fix({ canGoBack: true });
+    assert.deepEqual(did, ['closed', 'back', 'minimizeApp']);
+  } finally {
+    onAppBack(() => false);
+    Object.assign(globalThis, real);
+  }
 });
