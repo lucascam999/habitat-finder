@@ -1,0 +1,179 @@
+{
+  "id": "mt-glenrowan-ridge-track",
+  "name": "Mt Glenrowan Ridge Track",
+  "subareaId": "warby-ovens",
+  "location": {
+    "lat": -36.425,
+    "lng": 146.215,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Taminick Gap",
+    "lat": -36.41008,
+    "lng": 146.21037,
+    "note": "Dirt parking beside the Ridge Track, before the gate.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate. The parking is outside the track gate, beside the public road."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "warby-ovens-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mt Glenrowan Lookout Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/mt-glenrowan-lookout-walk-",
+      "title": "Parks Victoria: Mt Glenrowan Lookout Walk: 9 km return, park on the dirt beside the Ridge Track before the gate",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.425&lng=146.215&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 52,
+    "last90Days": 8,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Dry forest on granite",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 9.5,
+    "ascentM": 243,
+    "surface": "Sealed at first, then dirt"
+  },
+  "howTo": [
+    "Check bark, logs and granite cracks by headlamp for geckos. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here. Walk slowly and check the track edges for snakes.",
+    "On warm days look for monitors on trunks and skinks on the rocks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The first part is a steep sealed service road",
+    "Hot and dry in summer: carry plenty of water",
+    "Clean your boots before and after: a plant disease is in this park",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/mt-glenrowan-lookout-walk-",
+        "title": "Parks Victoria: Mt Glenrowan Lookout Walk: 9 km return, park on the dirt beside the Ridge Track before the gate",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
+        "title": "Vicmap Transport: track mapped by the State of Victoria",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.425&lng=146.215&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Wangaratta South",
+  "state": "VIC"
+}
