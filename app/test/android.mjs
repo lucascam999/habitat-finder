@@ -116,16 +116,14 @@ try {
   sh('cmd statusbar collapse');
 
   step('App swiped away');
-  sh('input keyevent 187');
-  await wait(3000);
-  const [w, h] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
-  // The emulator is slow, so a flick can miss: try again until the app is off the list.
-  const listed = () => new RegExp(`Task\\{[^}]*${PKG}`).test(sh('dumpsys activity recents').split('Visible recent tasks')[0]);
-  for (let i = 0; i < 5 && listed(); i++) {
-    sh(`input swipe ${w / 2} ${Math.round(h * 0.5)} ${w / 2} ${Math.round(h * 0.05)} ${200 + i * 100}`);
-    await wait(5000);
-  }
-  assert.ok(!listed(), 'the app is off the recent list');
+  // What a swipe in the recent apps list does: Android removes the app's task. A made-up swipe misses too often here.
+  sh('input keyevent 3');
+  await wait(4000);
+  const task = () => sh('am stack list').match(new RegExp(`taskId=(\\d+): ${PKG.replaceAll('.', '\\.')}/`))?.[1];
+  console.log(sh('am stack list'));
+  sh(`am stack remove ${task()}`);
+  await wait(4000);
+  assert.equal(task(), undefined, 'the app is off the recent list');
   assert.ok(recording(), 'still recording after a swipe away');
   const swiped = await walkOn(5);
   launch();
