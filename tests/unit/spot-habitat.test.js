@@ -114,7 +114,8 @@ test('pollution note: says what is listed, never that unlisted water is clean', 
   const pfas = view([source({ kind: 'pfas', what: 'PFAS investigation', place: 'Example Lake', warn: false, url: 'https://example.org/' })]);
   assert.equal(pfas.warning, null);
   assert.match(pfas.items[0].text, /PFAS investigation site Example Lake/);
-  assert.deepEqual(view([]), { warning: null, items: [] });
+  assert.deepEqual([view([]).warning, view([]).items], [null, []]);
+  assert.match(view([]).note, /does not prove the water is clean/);
   assert.equal(pollutionView({ id: 's', options: [option()] }, 'a'), null, 'never checked is not the same as nothing listed');
   assert.match(view([], [{ spots: ['s'], result: 'affected', creek: 'Made Up Creek', when: 'May 2026' }]).warning, /tested below natural quality \(May 2026\)/);
 });

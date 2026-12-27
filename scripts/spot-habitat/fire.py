@@ -14,6 +14,8 @@ the maps say for each walk option in data/spot-habitat.json as `fire`:
   in the last 10, 20 and 30 years.
 - severity: for seasons from 2016-17 on, the share of the burnt part in each
   FESM class (low, moderate, high, extreme), sampled every SEVERITY_STEP m.
+- outside NSW the fires come from that state's own map (scripts/states), with
+  no severity.
 - parkPct: share of the walk inside NPWS estate, where the NPWS map is kept
   for every fire. Outside it the maps hold only the fires other agencies sent
   in, so a walk outside parks with no fire is unknown, never unburnt.
@@ -97,6 +99,8 @@ def estate_near(box, cache):
 
 
 def identify(lng, lat, layers):
+    if streams.states.state_of(lng, lat) != 'NSW':
+        return {}  # severity is only mapped for NSW
     q = urllib.parse.urlencode({'geometry': f'{lng},{lat}', 'geometryType': 'esriGeometryPoint', 'sr': 4326,
                                 'layers': 'all:' + ','.join(map(str, layers)), 'tolerance': 0,
                                 'mapExtent': f'{lng - 0.01},{lat - 0.01},{lng + 0.01},{lat + 0.01}', 'imageDisplay': '200,200,96',
