@@ -11,8 +11,10 @@ const EPA_NSW = {
   licences: 'https://apps.epa.nsw.gov.au/prpoeoapp/'
 };
 
+// `filled`: the first pass over the whole state is done, so place search takes any
+// town in it, however far the nearest spot is (src/geocode.js).
 export const STATES = {
-  NSW: { name: 'NSW', timeZone: 'Australia/Sydney', pollution: EPA_NSW },
+  NSW: { name: 'NSW', filled: true, timeZone: 'Australia/Sydney', pollution: EPA_NSW },
   ACT: { name: 'the ACT', timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'Source', none: 'No pollution source is listed here or just upstream, which does not prove the water is clean.', contaminated: 'listed contaminated site', sites: 'https://www.act.gov.au/', licences: 'https://www.act.gov.au/' } },
   VIC: { name: 'Victoria', timeZone: 'Australia/Melbourne', pollution: { ...EPA_NSW, contaminated: 'EPA-listed contaminated site', sites: 'https://www.epa.vic.gov.au/', licences: 'https://www.epa.vic.gov.au/' } },
   QLD: {

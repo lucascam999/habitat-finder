@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { searchPlaces } from '../../src/geocode.js';
+import { placeLabel, searchPlaces } from '../../src/geocode.js';
 
 const place = (name, admin1, country_code, latitude, longitude) => ({ name, admin1, country_code, latitude, longitude });
 const spots = [{ location: { lat: -33.6, lng: 151.2 } }];
@@ -26,6 +26,14 @@ test('a town with no spot in reach says so, until a spot opens near it', async (
   assert.deepEqual(await search('Awayville'), { places: [], note: 'No spots near Awayville, Queensland yet.' });
   const grown = await search('Awayville', [...spots, { state: 'QLD', location: { lat: -20.1, lng: 146.1 } }]);
   assert.deepEqual([grown.places.map((p) => p.name), grown.note], [['Awayville, Queensland'], null]);
+});
+
+test('any town in NSW comes up, and says how far the nearest spot is when none is in reach', async () => {
+  world.push(place('Farwest', 'New South Wales', 'AU', -32, 141.5));
+  const { places, note } = await search('Farwest');
+  assert.equal(note, null);
+  assert.match(placeLabel(places[0]), /^Farwest, New South Wales \(nearest spot 9\d\d km away\)$/);
+  assert.equal(placeLabel((await search('Testville')).places[0]), 'Testville, New South Wales');
 });
 
 test('a state name asks for a town, or says there are no spots there yet', async () => {

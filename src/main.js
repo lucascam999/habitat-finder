@@ -25,7 +25,7 @@ import { toolFold } from './fold.js';
 import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
 import { savedJson, spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
-import { searchPlaces } from './geocode.js';
+import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
@@ -1366,7 +1366,7 @@ function startPanel(data) {
   });
   let timer = null;
   const row = (p) => {
-    const b = el('button', { type: 'button' }, p.name);
+    const b = el('button', { type: 'button' }, placeLabel(p));
     b.addEventListener('click', () => start(p));
     return el('li', {}, b);
   };
@@ -1813,6 +1813,12 @@ function showZone(info, data) {
     if (none) {
       box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-no-target-spots': '' }, none,
         el('span', { 'data-heat-hint': '', ...(heatShown ? {} : { hidden: '' }) }, ' Zoom out to see where it is reported.')));
+      return;
+    }
+    // A bigger radius can't help where even the furthest shows nothing: far western NSW.
+    const nearest = !picked.length && !f.savedOnly && data.spots.length ? Math.round(Math.min(...data.spots.map((s) => kmBetween(f.origin, s.location)))) : 0;
+    if (nearest > RADIUS_MAX) {
+      box.replaceChildren(head, el('div', { class: 'spot-card empty' }, `The nearest spot is ${nearest} km away.`));
       return;
     }
     if (!picked.length) {

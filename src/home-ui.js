@@ -1,6 +1,7 @@
 // "Set home" on Me: one line that opens a place search. Home is where trips
 // start from. It is saved with the account and goes from the phone on log out.
 import { clearHome, saveHome, savedHome } from './home.js';
+import { placeLabel } from './geocode.js';
 import { shortName } from './start-places.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -48,7 +49,7 @@ export function homeCard(o) {
           const { places, note } = await o.search(typed);
           if (typed !== input.value) return;
           results.replaceChildren(...places.map((p) => {
-            const b = el('button', { type: 'button' }, p.name);
+            const b = el('button', { type: 'button' }, placeLabel(p));
             b.addEventListener('click', () => set(p));
             return el('li', {}, b);
           }));

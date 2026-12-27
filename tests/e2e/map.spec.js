@@ -508,6 +508,17 @@ test('map: the place search says what it covers instead of showing places overse
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-away.png` });
 });
 
+test('map: a far western NSW town can be picked, and says how far the nearest spot is', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Farwest', admin1: 'New South Wales', country_code: 'AU', latitude: -33.7, longitude: 149 }] } }));
+  await openMap(page, '?data=tests/fixtures/good');
+  await page.locator('#place-btn').click();
+  await page.locator('#start-panel input[type="search"]').fill('Farwest');
+  await page.locator('.place-results button', { hasText: 'nearest spot 194 km away' }).click();
+  await expect(page.locator('#place-btn')).toHaveText('Farwest, 30 km');
+  await expect(page.locator('#map-info')).toContainText('The nearest spot is 194 km away.');
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/far-west.png` });
+});
+
 test('map: real data switches from habitat ranking to tonight\'s scores @site', async ({ page }) => {
   await openMap(page);
   const box = page.locator('#map');

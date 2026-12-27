@@ -1,8 +1,8 @@
 // Place search for the start point, using the Open-Meteo geocoding API (free, no key).
 // https://open-meteo.com/en/docs/geocoding-api
 // Only places the app covers come up (Lucas, 28 Dec 2026): somewhere with a live
-// spot inside the furthest distance the slider allows. There is no list of
-// states or towns to keep up to date: new spots open up the places around them.
+// spot inside the furthest distance the slider allows, so new spots open up the
+// places around them, or anywhere in a state already filled in (src/states.js).
 import { kmBetween } from './data.js';
 import { RADIUS_MAX } from './spot-filter.js';
 import { STATES } from './states.js';
@@ -30,13 +30,16 @@ function stateNote(id, spots) {
     ? `Type a town or suburb in ${sayState(id)}.` : `No spots in ${sayState(id)} yet.`;
 }
 
+/** A result's text, which says so when even the furthest distance shows no spots there. */
+export const placeLabel = (p) => (p.nearestKm ? `${p.name} (nearest spot ${p.nearestKm} km away)` : p.name);
+
 /**
  * Covered places with that name, exact names and then the closest to a spot of
  * ours first. `note` is one plain line for the person when what they typed is a
  * state, isn't covered yet or isn't found, else null.
  * @param {string} name
  * @param {{ spots?: { location: { lat: number, lng: number }, state?: string }[], fetcher?: typeof fetch }} [o]
- * @returns {Promise<{ places: { lat: number, lng: number, name: string }[], note: string | null }>}
+ * @returns {Promise<{ places: { lat: number, lng: number, name: string, nearestKm?: number }[], note: string | null }>}
  */
 export async function searchPlaces(name, { spots = [], fetcher = fetch } = {}) {
   const typed = norm(name);
@@ -53,9 +56,11 @@ export async function searchPlaces(name, { spots = [], fetcher = fetch } = {}) {
       .filter((r) => (r.country_code ?? 'AU') === 'AU' && (!stateId || r.admin1 === FULL_NAMES[stateId]))
       .map((r) => {
         const place = { lat: r.latitude, lng: r.longitude, name: [r.name, r.admin1].filter(Boolean).join(', ') };
-        return { place, exact: norm(r.name) === text, km: spots.length ? Math.min(...spots.map((s) => kmBetween(place, s.location))) : 0 };
+        const filled = Object.keys(STATES).some((id) => STATES[id].filled && FULL_NAMES[id] === r.admin1);
+        return { place, filled, exact: norm(r.name) === text, km: spots.length ? Math.min(...spots.map((s) => kmBetween(place, s.location))) : 0 };
       });
-    const covered = found.filter((f) => f.km <= RADIUS_MAX);
+    const covered = found.filter((f) => f.km <= RADIUS_MAX || f.filled);
+    for (const f of covered) if (f.km > RADIUS_MAX) f.place.nearestKm = Math.round(f.km);
     // The name as typed beats a longer one: Hornsby before Hornsby Park.
     if (spots.length) covered.sort((a, b) => Number(b.exact) - Number(a.exact) || a.km - b.km);
     return { covered, away: covered.some((f) => f.exact) ? null : found.find((f) => f.exact) };
