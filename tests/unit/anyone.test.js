@@ -6,11 +6,12 @@ import { readFileSync } from 'node:fs';
 import { sync } from '../../scripts/records/sync.mjs';
 
 sync();
-const SHOWN = ['spots', 'routes', 'access', 'subareas', 'species', 'species-profiles', 'scoring-model', 'evidence', 'lookalikes', 'field-tips', 'notable-animals', 'water-tests', 'regional-profiles', 'rock-types', 'park-alerts'];
+const SHOWN = ['spots', 'routes', 'access', 'subareas', 'species', 'species-profiles', 'scoring-model', 'evidence', 'lookalikes', 'field-tips', 'explore-regions', 'park-species', 'notable-animals', 'water-tests', 'regional-profiles', 'rock-types', 'park-alerts'];
 
 test('no data the app shows is personal to its owner', () => {
   for (const name of SHOWN) {
-    const text = readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8');
+    // A photographer's credit is their own name, so it is left out.
+    const text = readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8').replace(/"by":\s*"[^"]*"/g, '');
     const hit = /.{0,80}(\bLucas\b|you have used|claude\.ai\/code).{0,80}/.exec(text);
     assert.equal(hit?.[0], undefined, `data/${name}.json`);
   }

@@ -8,7 +8,7 @@
 
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
-import { speciesTips, tipsCard } from './field-tips.js';
+import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { speciesNear } from './species-range.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -22,6 +22,7 @@ import {
 import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
 import { targetIcon, targetMark } from './marks.js';
+import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
 import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
@@ -64,8 +65,12 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // and "as many other relevant filters" (19 Dec 2026).
 const FILTERS = [
   ['active', 'Peaking now'], ['targets', 'My targets'], ['life', 'On my life list'],
-  ['notseen', 'Not seen'], ['spots', 'Near start point'], ['threatened', 'Threatened']
+  ['notseen', 'Not seen'], ['spots', 'Near start point']
 ];
+// Conservation status, on a row of its own that is also the key to the tags.
+// Any of the levels picked will do; "threatened" is the first three together.
+const THREATENED = ['V', 'E', 'CE'];
+const STATUS_FILTERS = [['threatened', 'All threatened'], ...[...THREATENED, ...LEVELS.filter((l) => !THREATENED.includes(l))].map((l) => [`status-${l}`, LEVEL_NAME[l], l])];
 
 /**
  * Life list from walk logs and iNaturalist: every species found (heard or
@@ -413,7 +418,8 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
     if (nearOnly() && !near.has(sp.id)) return false;
-    if (f.has('threatened') && !sp.threatened) return false;
+    const picked = STATUS_FILTERS.flatMap(([id, , level]) => (f.has(id) ? level ?? THREATENED : []));
+    if (picked.length && !picked.includes(levelOf(sp))) return false;
     if (!state.q) return true;
     const q = state.q.toLowerCase();
     return sp.commonName.toLowerCase().includes(q) || sp.scientificName.toLowerCase().includes(q);
@@ -451,14 +457,14 @@ export function renderIntel(root, data, ctx = {}) {
     const when = sp.group === 'dusk' ? 'dusk' : 'night';
     const notTarget = (p?.how?.methods || []).includes('not-a-field-target');
     if (notTarget) tags.push('not a target');
-    const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, sp.threatened ? 'threatened' : null].filter(Boolean);
+    const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, LEVEL_NAME[levelOf(sp)]?.toLowerCase()].filter(Boolean);
     const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${status.length ? `, ${status.join(', ')}` : ''}. Open overview.` },
       thumb(sp, photosFor.get(sp.id)?.[0]),
       el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' },
           el('span', { class: 'name' }, targetMark(sp.id, [...targets]), sp.commonName),
           life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
-          sp.threatened ? el('span', { class: 'in-flag' }, 'Threatened') : null),
+          statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp.scientificName),
         el('span', { class: 'in-row-tags' },
           el('span', { class: `in-when ${when}` }, when === 'dusk' ? (sp.activity === 'crepuscular' ? 'Dusk' : 'Day') : 'Night'),
@@ -489,7 +495,7 @@ export function renderIntel(root, data, ctx = {}) {
       const b = el('button', { type: 'button', class: 'in-row pk-row', 'data-peak-id': r.sp.id },
         thumb(r.sp, photosFor.get(r.sp.id)?.[0]),
         el('span', { class: 'in-row-body' },
-          el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName),
+          el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName), statusTag(r.sp)),
           targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (by day)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
           monthStrip(r, nowMonth)));
       b.addEventListener('click', () => open(r.sp.id));
@@ -561,19 +567,22 @@ export function renderIntel(root, data, ctx = {}) {
     sortSel.addEventListener('change', () => { state.sort = sortSel.value; note(); sayFold(); fillList(); });
     const sort = el('label', { class: 'q-sortbar in-sortbar' }, el('span', {}, 'Sort by'), sortSel);
     const filters = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Filters' });
-    for (const [id, label] of FILTERS) {
-      const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, label);
+    const statuses = el('div', { class: 'in-groups in-filters in-status', role: 'group', 'aria-label': 'Conservation status' });
+    for (const [id, label, level] of [...FILTERS, ...STATUS_FILTERS]) {
+      const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, level ? levelTag(level, { silent: true }) : null, label);
       b.addEventListener('click', () => {
         if (state.filters.has(id)) state.filters.delete(id); else state.filters.add(id);
         if (id === 'life') state.filters.delete('notseen');
         if (id === 'notseen') state.filters.delete('life');
-        filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter))));
+        if (id === 'threatened') THREATENED.forEach((l) => state.filters.delete(`status-${l}`));
+        if (THREATENED.includes(level)) state.filters.delete('threatened');
+        for (const x of [...filters.children, ...statuses.children]) x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter)));
         sayFold();
         fillList();
       });
-      filters.append(b);
+      (id === 'threatened' || level ? statuses : filters).append(b);
     }
-    const fold = toolFold('intel', 'Filter and sort', 0, filters, sort, sortNote);
+    const fold = toolFold('intel', 'Filter and sort', 0, filters, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
     function sayFold() { fold.say([...state.filters].filter((k) => k !== 'spots').length + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
     const seenCount = [...life.values()].filter((l) => l.seen).length;
@@ -593,7 +602,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      tipsCard(data['field-tips'], state), peakCard(), search, groups, fold,
+      tipsLink(data['field-tips'], openTips), peakCard(), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
@@ -631,6 +640,13 @@ export function renderIntel(root, data, ctx = {}) {
     const content = body.filter(Boolean);
     if (!content.length) return null;
     return el('section', { class: 'card tile in-sec' }, el('h3', { class: 'label' }, title), ...content);
+  }
+  /** Which list says what, each with its own link and the day it was checked. */
+  function statusLines(sp) {
+    if (!sp.status) return null;
+    const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+    return el('dl', { class: 'rv-dl st-lists' }, ...listings(sp).flatMap((l) => [el('dt', {}, l.name), el('dd', {}, el('b', {}, l.level), l.listedAs ? ` as ${l.listedAs}` : '',
+      el('span', { class: 'meta' }, el('a', { href: l.source.url, target: '_blank', rel: 'noopener' }, l.source.title), `, checked ${day(l.source.checked)}`))]));
   }
   const para = (text) => (text ? el('p', {}, text) : null);
 
@@ -693,8 +709,9 @@ export function renderIntel(root, data, ctx = {}) {
   function detailView(id) {
     const sp = byId.get(id);
     const p = profiles.get(id) || {};
-    const from = state.pushed && history.state?.species === id ? byId.get(history.state.from) : null;
-    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': `Back to ${from ? from.commonName : 'all species'}` }, `‹ ${from ? from.commonName : 'All species'}`);
+    const came = state.pushed && history.state?.species === id ? history.state : null;
+    const from = came?.back || byId.get(came?.from)?.commonName;
+    const back = el('button', { type: 'button', class: 'in-back', 'aria-label': `Back to ${from || 'all species'}` }, `‹ ${from || 'All species'}`);
     back.addEventListener('click', () => {
       if (state.pushed) { history.back(); return; }
       history.replaceState(null, '', location.pathname + location.search);
@@ -740,36 +757,77 @@ export function renderIntel(root, data, ctx = {}) {
       ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'inat' ? ' (iNaturalist)' : ` at ${lifeWhere(found)}`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`
       : 'Not on your life list yet.');
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
+    // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
+    const panes = [
+      ['find', 'Find it', [
+        section('How to find it', methods, tips?.tips || para(p.how?.text)),
+        section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
+        section('Spots where it is a target', spotList),
+        ...fromWalks(sp, p)]],
+      ['identify', 'Identify', [
+        section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`)),
+        pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
+        section('Call', para(p.call))]],
+      ['about', 'About', [
+        facts.childElementCount ? facts : null,
+        section('Good to know', tips?.facts),
+        section('Diet', para(p.diet)),
+        section('Life history', ...lifeHistory(p)),
+        p.fire ? section('Fire', para(FIRE_TEXT[p.fire.prefers] + (p.fire.yearsBest ? ` Best about ${p.fire.yearsBest[0]} to ${p.fire.yearsBest[1]} years after a fire.` : '') + (p.fire.avoidsSevere ? ' Severe fire hits it harder.' : '')), el('p', { class: 'meta' }, p.fire.why), p.fire.basis === 'related-species' ? el('p', { class: 'meta' }, 'Based on a related species.') : null) : null,
+        section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
+        section('Notes', para(p.notes || sp.notes)),
+        section('Sources', sources),
+        inat]],
+      ['season', 'Season', [
+        months,
+        section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
+        modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
+        section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null)]]
+    ].map(([key, label, body]) => [key, label, body.filter(Boolean)]).filter(([, , body]) => body.length);
+    const bar = el('div', { class: 'seg in-tabs', role: 'group', 'aria-label': `About ${sp.commonName}` });
+    const nodes = panes.map(([key, , body]) => el('div', { 'data-pane': key }, ...body));
+    const show = (want) => {
+      const on = panes.some(([key]) => key === want) ? want : panes[0]?.[0];
+      state.pane = on;
+      for (const b of bar.children) b.setAttribute('aria-pressed', String(b.dataset.intelPane === on));
+      for (const n of nodes) n.hidden = n.dataset.pane !== on;
+    };
+    for (const [key, label] of panes) {
+      const b = el('button', { type: 'button', 'data-intel-pane': key }, label);
+      b.addEventListener('click', () => show(key));
+      bar.append(b);
+    }
+    show(state.pane);
     return [
       back,
       hero, noPhotos,
       el('div', { class: 'in-title' },
-        el('h2', { tabindex: '-1' }, sp.commonName),
-        el('div', { class: 'meta' }, el('i', {}, sp.scientificName), sp.threatened ? ' · Threatened' : '')),
+        el('div', { class: 'in-name' }, el('h2', { tabindex: '-1' }, sp.commonName), statusTag(sp)),
+        el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')),
       el('div', { class: 'in-actions' }, targetBtn),
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
-      facts.childElementCount ? facts : null,
-      section('How to find it', methods, tips?.tips || para(p.how?.text)),
-      section('Good to know', tips?.facts),
-      months,
-      section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
-      modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
-      section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null),
-      ...fromWalks(sp, p),
-      section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
-      section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`)),
-      pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
-      section('Call', para(p.call)),
-      section('Diet', para(p.diet)),
-      section('Life history', ...lifeHistory(p)),
-      p.fire ? section('Fire', para(FIRE_TEXT[p.fire.prefers] + (p.fire.yearsBest ? ` Best about ${p.fire.yearsBest[0]} to ${p.fire.yearsBest[1]} years after a fire.` : '') + (p.fire.avoidsSevere ? ' Severe fire hits it harder.' : '')), el('p', { class: 'meta' }, p.fire.why), p.fire.basis === 'related-species' ? el('p', { class: 'meta' }, 'Based on a related species.') : null) : null,
-      section('Conservation', para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
-      section('Spots where it is a target', spotList),
-      section('Notes', para(p.notes || sp.notes)),
-      section('Sources', sources),
-      inat
+      bar, ...nodes
     ];
+  }
+
+  function tipsView() {
+    const back = el('button', { type: 'button', class: 'in-back' }, '\u2039 Intel');
+    back.addEventListener('click', () => {
+      if (history.state?.tips) { history.back(); return; }
+      history.replaceState(null, '', location.pathname + location.search);
+      state.tipsView = false;
+      draw({ focus: true });
+    });
+    return [back, el('div', { class: 'in-top' }, el('h2', { tabindex: '-1' }, 'Field tips')), ...tipsPage(data['field-tips'], state, store)];
+  }
+  function openTips() {
+    const sheet = root.closest('.sheet');
+    state.listScroll = sheet?.scrollTop || 0;
+    state.tipsView = true;
+    history.pushState({ tips: true }, '', '#tips');
+    draw({ focus: true });
+    if (sheet) sheet.scrollTop = 0;
   }
 
   // Full life list: every species found on a walk, newest first.
@@ -797,7 +855,7 @@ export function renderIntel(root, data, ctx = {}) {
       const body = el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, [...targets]), name),
           el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard'),
-          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null),
+          l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null, statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),
         el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),
         el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. Not in the local species list.' : '')));
@@ -814,7 +872,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
       entries.length > 1 ? el('div', { class: 'in-sort' }, sort) : '',
       entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
-      worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Best conditions on each species.`) : '',
+      worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Season on each species.`) : '',
       el('p', { class: 'meta in-foot' }, getInatUser(store)
         ? `Includes @${getInatUser(store)}'s reptile and frog observations on iNaturalist, checked again every 6 hours when you open the app. Times and places stay on this phone. The weather lookup gets a place rounded to about 1 km.`
         : 'Add your iNaturalist username in Me (tap Settings) to include your iNaturalist observations.')
@@ -831,6 +889,9 @@ export function renderIntel(root, data, ctx = {}) {
       root.replaceChildren(...detailView(state.open).filter(Boolean));
       if (sheet) sheet.scrollTop = 0;
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
+    } else if (state.tipsView) {
+      root.replaceChildren(...tipsView());
+      if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else if (state.lifeView) {
       root.replaceChildren(...lifeView());
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
@@ -840,12 +901,14 @@ export function renderIntel(root, data, ctx = {}) {
     }
   }
 
-  function open(id) {
+  /** @param {string|null} [back]  the page it was opened from, when that is not Intel */
+  function open(id, back = null) {
     const sheet = root.closest('.sheet');
     const from = state.open; // set when a lookalike is opened from another species
-    if (!from) state.listScroll = sheet?.scrollTop || 0;
+    if (!from || back) state.pane = 'find'; // a lookalike opens on the tab he was on
+    if (!from && !back) state.listScroll = sheet?.scrollTop || 0;
     state.open = id;
-    history.pushState({ species: id, from }, '', `#species=${id}`);
+    history.pushState({ species: id, from: back ? null : from, back }, '', `#species=${id}`);
     state.pushed = true;
     draw({ focus: true });
   }
@@ -853,14 +916,17 @@ export function renderIntel(root, data, ctx = {}) {
   window.addEventListener('popstate', () => {
     const m = location.hash.match(/^#species=([a-z0-9-]+)$/);
     const next = m && byId.has(m[1]) ? m[1] : null;
-    if (next === state.open) return;
+    const tipsNow = location.hash === '#tips';
+    if (next === state.open && tipsNow === Boolean(state.tipsView)) return;
     state.open = next;
+    state.tipsView = tipsNow;
     if (!next) state.pushed = false;
     draw({ focus: true });
   });
 
   const deep = location.hash.match(/^#species=([a-z0-9-]+)$/);
   if (deep && byId.has(deep[1])) state.open = deep[1];
+  if (location.hash === '#tips' && data['field-tips']?.length) state.tipsView = true;
   draw();
   return {
     open,
@@ -873,6 +939,6 @@ export function renderIntel(root, data, ctx = {}) {
     // The life list for the Me tab, without Intel's back button. Rows open
     // the species overview here in Intel.
     lifeNodes: () => { life = lifeList(lifeLogs(), inatRows()); return lifeView().slice(1); },
-    showLife: () => { state.open = null; state.lifeView = true; draw(); }
+    showLife: () => { state.open = null; state.tipsView = false; state.lifeView = true; draw(); }
   };
 }

@@ -18,8 +18,8 @@ For every route option, sampled every 10 m along the line:
   few hundred metres from water);
 - gully: the share of the walk within GULLY_M of an unmapped gully (5 m
   ground model, flow from at least GULLY_HA of land) or closed dip (at least
-  DIP_M deep), and not already beside mapped water: likely wet after rain,
-  never mapped water.
+  DIP_M deep), and not already beside mapped water, fresh or tidal: likely
+  wet after rain, never mapped water.
 Fresh water as in water.py (tidal water left out). All distances and weights
 are judgement calls, written down in docs/research/spot-habitat.md.
 
@@ -205,7 +205,10 @@ def trail_water(route, cache):
             mapped = nearAny >= 1
             CHECK.append((int(mapped.sum()), int((mapped & (wet_d[rows, cols] <= GULLY_M)).sum()), int((~mapped).sum()), int(((~mapped) & (wet_d[rows, cols] <= GULLY_M)).sum())))
         if wet_d is not None:
-            res_o['gully'] = round(100 * float(((wet_d[rows, cols] <= GULLY_M) & (nearAny < 1)).mean()))
+            # Beside tidal water a dip or flow line is the tidal flat or creek
+            # itself, salty, so it is never counted as a fresh gully (27 Dec).
+            salty = ramp(salt_d[rows, cols], NEAR_FULL, NEAR_ZERO) >= 1 if salt_d is not None else np.zeros(n, bool)
+            res_o['gully'] = round(100 * float(((wet_d[rows, cols] <= GULLY_M) & (nearAny < 1) & ~salty).mean()))
         elif wet is not None:
             res_o['gully'] = 0
         if surf:

@@ -641,6 +641,30 @@ export function mountMap(el, options = {}) {
   const siteRenderer = L.svg({ padding: 0.5 });
   let siteOn = false;
   const stopPins = new Map();
+  // How much of the screen the map gets above the info (src/split.js), and what
+  // it was last framed on: once someone moves the map themselves, it stays put.
+  let split = 0.5;
+  let framed = null;
+  const splitPx = () => map.getSize().y * split;
+  const framePad = () => ({ top: Math.min(90, Math.round(splitPx() * 0.22)), bottom: Math.round(map.getSize().y - splitPx()) + 16 });
+  function frame(bounds, maxZoom = 16) {
+    const { top, bottom } = framePad();
+    map.fitBounds(bounds, { paddingTopLeft: [24, top], paddingBottomRight: [24, bottom], maxZoom });
+    const zoom = Math.min(maxZoom, map.getBoundsZoom(bounds, false, L.point(48, top + bottom)));
+    framed = { bounds, zoom, maxZoom };
+  }
+  map.on('dragstart', () => { framed = null; });
+  function setSplit(share) {
+    const by = (share - split) * map.getSize().y;
+    split = share;
+    if (!siteOn || !by) return;
+    // Still on the whole walk: keep it whole, no closer than it opened. Else keep the same middle.
+    if (framed && map.getZoom() === framed.zoom) {
+      const { bounds, maxZoom, closest = framed.zoom } = framed;
+      frame(bounds, Math.min(maxZoom, closest));
+      framed.closest = closest;
+    } else map.panBy([0, -Math.round(by / 2)]);
+  }
   // Light up one numbered stop; pan to it unless it is already in view above the sheet.
   function focusStop(n, pan = true) {
     for (const [k, pin] of stopPins) {
@@ -651,10 +675,11 @@ export function mountMap(el, options = {}) {
     if (!pin || !pan) return;
     const size = map.getSize();
     const p = map.latLngToContainerPoint(pin.getLatLng());
-    const visible = p.x > 20 && p.x < size.x - 20 && p.y > 80 && p.y < size.y * 0.5 - 10;
+    const visible = p.x > 20 && p.x < size.x - 20 && p.y > framePad().top - 10 && p.y < splitPx() - 10;
     if (!visible) {
-      // Centre the stop in the strip of map above the half-height sheet.
-      const target = map.containerPointToLatLng([size.x / 2, size.y * 0.25 + 40]);
+      // Centre the stop in the strip of map above the sheet.
+      const target = map.containerPointToLatLng([size.x / 2, splitPx() / 2 + Math.min(40, splitPx() * 0.1)]);
+      framed = null;
       const centre = map.getCenter();
       map.panTo([centre.lat + pin.getLatLng().lat - target.lat, centre.lng + pin.getLatLng().lng - target.lng]);
     }
@@ -666,8 +691,7 @@ export function mountMap(el, options = {}) {
   // Zoom out to the whole walk in from the parking outside the gate.
   function showAfterGate() {
     if (!afterGate?.path) return;
-    const h = map.getSize().y;
-    map.fitBounds(L.latLngBounds(afterGate.path), { paddingTopLeft: [24, 90], paddingBottomRight: [24, Math.round(h * 0.5) + 16], maxZoom: 16 });
+    frame(L.latLngBounds(afterGate.path));
   }
   function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true, onStopTap = () => {}) {
     site.clearLayers();
@@ -723,10 +747,7 @@ export function mountMap(el, options = {}) {
     }
     el.dataset.site = spot.id;
     el.dataset.siteRoute = sel?.id ?? '';
-    if (fit) {
-      const h = map.getSize().y;
-      map.fitBounds(bounds, { paddingTopLeft: [24, 90], paddingBottomRight: [24, Math.round(h * 0.5) + 16], maxZoom: 16 });
-    }
+    if (fit) frame(bounds);
   }
   function clearSite() {
     if (!siteOn) return;
@@ -736,6 +757,7 @@ export function mountMap(el, options = {}) {
     site.remove();
     markers.addTo(map); extras.addTo(map); ring.addTo(map); originDot.addTo(map); handle.addTo(map);
     siteOn = false;
+    framed = null;
     delete el.dataset.site;
     delete el.dataset.siteRoute;
     map.fitBounds(radiusBounds(filter), FIT);
@@ -770,6 +792,7 @@ export function mountMap(el, options = {}) {
     clearSite,
     focusStop,
     showAfterGate,
+    setSplit,
     map,
     ready,
     setBasemap,

@@ -60,6 +60,7 @@ test('text and go colours are readable in both themes', () => {
     }
     if (contrast(t.accent, t['on-accent']) < 4.5) low.push(`${name}: on-accent`);
     for (const [a, b] of [['recce', 'on-recce'], ['recce', 'recce-soft'], ['text-soft', 'recce-soft']]) if (contrast(t[a], t[b]) < 4.5) low.push(`${name}: ${a} with ${b}`);
+    for (const [tag, ink] of [['nt', 'dark'], ['v', 'dark'], ['e', 'light'], ['ce', 'light']]) if (contrast(t[`st-${tag}`], t[`st-${ink}-ink`]) < 4.5) low.push(`${name}: status ${tag}`);
     if (contrast(t['accent-soft'], t['on-accent-soft']) < 4.5) low.push(`${name}: on-accent-soft`);
   }
   assert.deepEqual(low, []);

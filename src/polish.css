@@ -57,7 +57,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
 .q-keep { display: flex; flex: 1 0 100%; gap: 6px; } /* a row of its own, first (Lucas, 26 Dec) */
-.sd-score[class*="go-"] b, .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
+.why-sp b[class*="go-"], .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
 .me-bar[class*="go-"] i { background: var(--go-bar); }
 .evening { margin: 0 4px 8px; }
 .spot-card .pct small { font-size: 0.7rem; }
@@ -197,8 +197,27 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 /* Recent places line up with Home and GPS. */
 #start-panel [data-start-recent] { display: contents; }
 
-/* Why this spot: the card under a spot's name (src/why-card.js). */
-.why h3 { margin: 0 0 6px; font-size: 0.95rem; }
+/* Scores on a spot page: day beside night, then what is behind the box picked (src/spot-scores.js). */
+.ss-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; align-items: center; font-size: 0.88rem; font-weight: 600; }
+.ss-head { text-align: center; font-size: 0.8rem; }
+.ss-head small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); }
+.ss-box, .ss-none { display: grid; place-items: center; min-height: 44px; }
+.ss-box { padding: 0; border: 2px solid transparent; border-radius: 10px; background: var(--panel-2); color: var(--go, var(--text)); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.ss-box[aria-pressed="true"] { border-color: var(--accent); background: var(--panel); }
+.ss-box small { font-weight: 400; font-size: 0.7rem; color: var(--muted); }
+.ss-none { color: var(--muted); }
+.ss-under { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ss-under h3 { margin: 0; font-size: 0.95rem; }
+.ss-under .ss-best { margin: 1px 0 6px; }
+.ss-ideal { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.ss-ideal th { text-align: left; font-weight: 400; }
+.ss-ideal thead th { padding-bottom: 4px; font-size: 0.74rem; color: var(--muted); }
+.ss-ideal thead th:first-child { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+.ss-ideal tbody th, .ss-ideal td { padding: 6px 6px 6px 0; border-top: 1px solid var(--line); }
+.ss-ideal .ok { color: var(--go-4); }
+.ss-ideal .off { color: var(--go-1); }
+
+/* The plain reasons and species photos (src/why-card.js). */
 .why-list { list-style: none; margin: 0; padding: 0; font-size: 0.86rem; line-height: 1.4; color: var(--text-soft); }
 .why-list li { display: flex; gap: 8px; padding: 3px 0; }
 .why-list i { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 0.85rem; line-height: 18px; text-align: center; }
@@ -217,10 +236,35 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 
 /* Distance slider in the start panel. */
 .km-head { display: flex; align-items: baseline; justify-content: space-between; }
-.km-head output { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.km-head { align-items: center; }
+.km-type { display: flex; align-items: center; gap: 5px; font-weight: 700; color: var(--text); cursor: text; }
+/* 16px or more, or phones zoom the page in when it is tapped. */
+.start-panel .km-type input { width: 3.6em; margin: 0; padding: 7px 6px; font-size: 1rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 .start-panel .km-slide { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
 .km-slide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); }
 .km-slide::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); }
 .km-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; border: 3px solid var(--panel); background: var(--accent); box-shadow: 0 1px 6px var(--shadow); }
 .km-slide::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--panel); background: var(--accent); box-shadow: 0 1px 6px var(--shadow); }
 .km-slide:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }
+
+/* Usually found here: what is on record around a spot, all year. */
+.fh-effort { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.4; }
+.fh-label { margin: 14px 0 2px; }
+.fh-list, .fh-listed { list-style: none; margin: 0; padding: 0; }
+.fh-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.fh-pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--panel-2); color: var(--muted); font-weight: 700; }
+.fh-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fh-text { flex: 1; min-width: 0; }
+.fh-name { display: block; font-size: 0.9rem; }
+.fh-row small { display: block; font-size: 0.72rem; line-height: 1.3; color: var(--muted); }
+.fh-n { flex: none; text-align: right; }
+.fh-n b { font-size: 1rem; color: var(--accent); }
+.fh-more { margin: 14px 0 8px; }
+.fh-listed li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.fh-listed li:last-child { border-bottom: 0; }
+.fh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.fh-top .lk { border: 0; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+.fh-block { margin-top: 14px; }
+.fh-more .sd-zones { margin: 8px 0 0 10px; }
+.fh-go { color: var(--text); font-size: 0.88rem; text-align: left; }
+.fh-inat { display: inline-block; margin-top: 8px; font-size: 0.86rem; }

@@ -6,6 +6,7 @@
   /* Shell measurements the map can use to keep its controls clear. */
   --topbar-h: 64px;
   --dock-h: calc(58px + env(safe-area-inset-bottom));
+  --split: 50%; /* top of the info on a spot page, set by src/split.js */
   font-family: 'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -258,8 +259,19 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
 .q-open { margin-top: 12px; width: 100%; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
 
 /* Spot detail (layout A with numbered stops, chosen 19 Dec 2026). The map
-   shows the site above; the sheet sits at half height so both stay usable. */
-.sheet[data-state="site"] { top: 50%; padding-top: 14px; }
+   shows the site above; the bar between them drags (src/split.js). */
+.sheet[data-state="site"] { top: var(--split); padding-top: 0; scroll-padding-top: 36px; }
+.sheet.resizing { transition: none; }
+.split-bar { display: none; }
+body[data-view="spot"] .split-bar {
+  position: sticky; z-index: 3; top: 0; display: flex; align-items: center; justify-content: center;
+  height: 30px; margin: 0 -12px 2px; background: var(--bg); cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+/* Easier to catch with a thumb than it looks. */
+.split-bar::after { content: ""; position: absolute; left: 25%; right: 25%; top: 0; height: 42px; }
+.split-bar::before { content: ""; width: 44px; height: 5px; border-radius: 3px; background: var(--muted); opacity: 0.6; }
+.split-bar:active::before, .resizing .split-bar::before { background: var(--accent); opacity: 1; }
+.split-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 body[data-view="spot"] .topbar { display: none; }
 .sd-head { display: flex; align-items: flex-start; gap: 10px; margin: 0 2px 10px; }
 .sd-back {
@@ -268,10 +280,6 @@ body[data-view="spot"] .topbar { display: none; }
 }
 .sd-title { flex: 1; min-width: 0; }
 .sd-title h2 { margin: 0 0 2px; font-size: 1.1rem; }
-.sd-score { flex: none; width: 88px; text-align: right; }
-.sd-score span { display: block; line-height: 1.25; }
-.sd-score b { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.1; }
-.sd-score span { font-size: 0.7rem; color: var(--muted); }
 .sd-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
 .sd-chips button {
   flex: none; display: flex; align-items: center; gap: 6px; font: inherit; font-size: 0.78rem; white-space: nowrap;
@@ -612,6 +620,16 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
               linear-gradient(90deg, var(--zone-heath-rock) 0 50%, var(--zone-wetland-creek) 50%) bottom / 100% 50% no-repeat; }
 .map-chips { -webkit-mask-image: none; mask-image: none; }
 .layers-panel { top: calc(var(--topbar-h) + 68px + env(safe-area-inset-top)); }
+/* Map styles: a round layers button at the top right, always in reach (Lucas, 27 Dec 2026). */
+.map-chips .chip.basemap-btn { position: sticky; right: 0; margin-left: auto; width: 38px; height: 38px; padding: 0; justify-content: center; }
+/* Narrow phones: drop the little arrows so all four buttons fit without overlapping. */
+@media (max-width: 389px) { .map-chips .chip .caret { display: none; } .map-chips { gap: 6px; } }
+.basemap-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+.map-chips .chip.basemap-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.basemap-panel { position: fixed; z-index: 5; right: 12px; top: calc(var(--topbar-h) + 68px + env(safe-area-inset-top)); width: 132px; margin: 0; padding: 5px; box-shadow: 0 8px 24px var(--shadow); }
+.basemap-panel[hidden] { display: none; }
+.basemap-panel button { display: block; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.basemap-panel button[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); font-weight: 700; }
 /* Target chip on: dark chip, green edge and text (was green on green, Lucas 21 Dec). */
 .map-chips .chip.target[aria-pressed="true"] { background: var(--float); }
 .map-chips .chip.target[aria-pressed="true"] .x { color: var(--text); font-size: 1.05rem; padding: 0 2px 0 4px; }
@@ -702,3 +720,8 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
    Leaflet adds its own CSS after this file, so the blend mode needs !important:
    with Leaflet's plus-lighter the overlap shows as a bright line. */
 .leaflet-container img.leaflet-tile { mix-blend-mode: normal !important; width: 256.5px !important; height: 256.5px !important; }
+
+/* A species name that opens its profile (src/species-link.js): looks like the text around it, with a quiet underline. */
+.sp-link { appearance: none; font: inherit; color: inherit; background: none; border: 0; margin: -7px 0; padding: 7px 0; text-align: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* In the heading of a closed fold a tap opens the fold, name included; once open, the name is a link. */
+details:not([open]) > summary .sp-link { pointer-events: none; text-decoration: none; }

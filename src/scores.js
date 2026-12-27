@@ -27,7 +27,7 @@ import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
 import { visitLift } from './scoring/fidelity.js';
-import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare } from './spot-habitat.js';
+import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare, coverShare, waterAfterVisits } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 import { timeLeft } from './gate-hours.js';
 import { kindChance, kindOf } from './animals.js';
@@ -88,16 +88,31 @@ export function createScorer(data, opts = {}) {
   const ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
   const fireAt = fireShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], Number(String(date ?? '').slice(0, 4)) || new Date().getFullYear());
   const landAt = landShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
+  const coverAt = coverShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || []);
   // Share of the walk worth searching for a species: away from houses, for
   // species tied to fresh water within reach of it, in its own habitat and on
-  // the shape of land its sources name (26 Dec).
-  const searchedAt = (spotId, inputs = {}) => {
+  // the shape of land its sources name (26 Dec), and with enough bush around
+  // the walk for species whose records follow bush (27 Dec).
+  // Water beside a walk is read from maps, which miss roadside drains, soaks
+  // and seeps. Separate visits that found a water species within 300 m of
+  // this walk show there is water it uses there, so the water cut never goes
+  // below 1 - (1 - lift)^visits, the same lift per visit as presence
+  // (fidelity.js). Two visits at least (waterAfterVisits in spot-habitat.js).
+  // Other cuts stay, so busy walks are not lifted by their records (27 Dec,
+  // after Lucas found a Wallum Rocket Frog on West Head Rd, where the map
+  // shows no water beside the road and the frog was held to 5%).
+  const searchedAt = (spotId, inputs = {}, local = {}) => {
     const bush = besideHouses(spotId);
     const water = waterAt(spotId, inputs?.frogs?.rain72 ?? 0);
     const own = ownAt(spotId);
     const land = landAt(spotId);
     const burnt = fireAt(spotId);
-    return (id) => bush(id) * water(id) * own(id) * land(id) * burnt(id);
+    const around = coverAt(spotId);
+    return (id) => {
+      const visits = local?.[id]?.visits ?? 0;
+      const wet = waterAfterVisits(water(id), visits, lift(id));
+      return bush(id) * wet * own(id) * land(id) * burnt(id) * around(id);
+    };
   };
   const unscored = new Map(); // spot id -> reason it could not be scored
   // Fair in any climate: each spot's own region gives its rarity, best months
@@ -151,7 +166,7 @@ export function createScorer(data, opts = {}) {
       return { reason: `No forecast for ${day}` };
     }
     if (!listed.has(spot.id)) listed.set(spot.id, spotSpecies({ spot, profiles: profilesAt(spot), local: rec.local, herpTotal: rec.herpTotal, threatened, habitat: habitatFor(spot), speciesGroup, runoff: runoff.has(spot.id), lift }));
-    const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs), lift });
+    const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs, rec.local), lift });
     return { score: { ...score, region: regionAt(spot)?.id ?? null } };
   }
   configureGo({ bands: data['night-bands'] || [], profiles, species: data.species || [], profilesFor: (id) => regional.profilesFor((data['regional-profiles'] || []).find((r) => r.id === id) ?? null) });
@@ -514,7 +529,7 @@ export function createScorer(data, opts = {}) {
     // Judged by what the other walks taught, never by its own finds.
     let others = calibration;
     if (walkId && calibration) try { others = learn(walkId); } catch { others = null; }
-    const run = (inputs, hours) => ({ ...scoreSpot({ spot, groupModels: new Map([...modelsAt(spot, day)].filter(([id]) => inputs[id])), profiles: profilesAt(spot), inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs), lift }), region: regionAt(spot)?.id ?? null });
+    const run = (inputs, hours) => ({ ...scoreSpot({ spot, groupModels: new Map([...modelsAt(spot, day)].filter(([id]) => inputs[id])), profiles: profilesAt(spot), inputs, date: day, hours, local: rec.local, herpTotal: rec.herpTotal, calibration: others, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs, rec.local), lift }), region: regionAt(spot)?.id ?? null });
     const usual = {};
     for (const gm of groupModels.values()) usual[gm.id] = groupInputs(om, day, gm, spot.location);
     const standard = run(usual);

@@ -188,7 +188,7 @@ Record share measures how often people meet and photograph a species, not true a
 
 ### Why this spot (Lucas, 26 Dec 2026)
 
-Each spot page opens with two or three reasons for its score and up to three notable species. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
+Each spot page gives two or three reasons for its score and, under All animals, up to three notable species. Since 27 Dec 2026 they sit under the grid of scores described below. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
 
 - **Habitat**: what is mapped along the spot's own main route and measured beside it (habitat share, creek crossings, rock walls, sandstone), how many kinds of the leading group are likely or possible there, and where its best-night potential sits among the region's spots. Better than 60% of them is a plus, below 40% a minus.
 - **Weather that helps**: for the group adding most to the score, the factor furthest above its own worst value. **Weather that hurts**: each group's lowest multiplier (0.7 or less), sized by the points out of 10 that group loses to season and weather, and shown from 0.3 points. A factor only one species uses counts as no effect for the rest of its group.
@@ -197,6 +197,12 @@ Each spot page opens with two or three reasons for its score and up to three not
 - **Notable species**: snakes (not blind snakes), monitors, dragons, native geckos that are not house geckos, blue-tongues and other very large skinks, frogs with a novelty of 0.5 or more, and starred targets. They need a 3% chance or better today and must be under 10% of all records (that leaves out the Water Dragon). Best chance first, with a place kept for a second group. When none qualifies, the card says so.
 
 All these cut-offs are judgement calls about what is worth saying. None of them changes a score.
+
+### Scores on a spot page (Lucas, 27 Dec 2026)
+
+A grid of All animals, Frogs, Lizards and Snakes by day and after dark (`src/spot-scores.js`). A tap on a box shows its best day or night, its reasons, its most likely species, and the weather beside the ideal. Best day is the same trip in perfect weather and season.
+
+The ideal (`src/scoring/ideal.js`) is read off the curve the score itself used, for the spot's own region: the range where the curve is within a tenth of its best, the same cut-off as the night review (a judgement call). Where some of the animals have their own curves, the table shows the set carrying the most chance at that spot. All animals after dark have no one ideal, so each kind gets its overall share of perfect weather.
 
 **To evolve**: once Lucas's walk logs hold enough nights, check the snake bonus and scale against which trips he rates as good.
 
@@ -362,7 +368,7 @@ The heat map on Today, Plan and the walk review: temperature across, and up the 
 | Frogs with reptiles | Rain over 3 days | Rain moves frogs most. A reptile sits level with the forecast, as any rain suits it, until it is tapped. |
 
 - **Night snakes, checked apart from the python** (`scripts/fit-day-heat.py`, [`day-heat-fit.json`](day-heat-fit.json), 2,786 Sydney evenings). The chart first used the day's heat for every night snake, from a pooled fit that 142 Diamond Python records of 592 leaned on. Apart, at the same evening temperature: Diamond Python 3.6 times (1.7 to 7.6) per 10 C the day passed 24 C; the night snakes with no curves of their own 1.6 times (0.78 to 3.3), with no gain on left-out years. So only the python uses it.
-- **Rain falling** is what holds for the rest: 0.57 times the records (0.40 to 0.81) on evenings with rain, better in 10 of 11 left-out years, in line with Eskew and Todd (2017). On the 165 records of snakes with no curves of their own it leans the same way (0.66, 0.38 to 1.14) but is not settled. The python shows no drop (1.08, 0.66 to 1.78), though its scoring curve still has the group's.
+- **Rain falling** is what holds for the rest: 0.57 times the records (0.40 to 0.81) on evenings with rain, better in 10 of 11 left-out years, in line with Eskew and Todd (2017). On the 165 records of snakes with no curves of their own it leans the same way (0.66, 0.38 to 1.14) but is not settled. The python shows no drop (1.08, 0.66 to 1.78), so its score no longer changes with rain while you are out.
 - **Match %** on the chart counts every weather curve, for reptiles also sun or cloud, rain falling and, for the Diamond Python, the day's heat.
 - **Judgement calls.** The order of a species' own curves, and flat below 24 C and past 34 C.
 

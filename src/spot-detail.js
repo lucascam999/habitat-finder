@@ -6,15 +6,18 @@
 //
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
+import { speciesLink, speciesLinks } from './species-link.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { roadInNote } from './road-in.js';
 import { hasLines } from './route-lines.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
-import { goFor, siteGo } from './scoring/go.js';
+import { levelOf, levelTag } from './status.js';
+import { goFor } from './scoring/go.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { waterView } from './spot-habitat.js';
-import { whyCard } from './why-card.js';
+import { spotScores } from './spot-scores.js';
+import { foundCard } from './found-here.js';
 import { feedBySpecies, speciesLine, clock } from './sightings.js';
 
 export const ROUTE_COLOURS = { main: 'var(--route-main)', short: 'var(--route-short)', long: 'var(--route-long)', flat: 'var(--route-flat)', habitat: 'var(--route-habitat)' };
@@ -117,7 +120,8 @@ export function speciesByZone(spot, speciesById) {
         group: GROUP_LABEL[t.group],
         dusk: t.group === 'dusk',
         likelihood: t.likelihood,
-        threatened: Boolean(speciesById.get(t.speciesId)?.threatened)
+        threatened: Boolean(speciesById.get(t.speciesId)?.threatened),
+        level: levelOf(speciesById.get(t.speciesId))
       }))
     };
   });
@@ -143,7 +147,7 @@ export function stopTargets(spot, stop, speciesById, max = 4) {
     }
   }
   return [...seen.entries()].sort((a, b) => a[1] - b[1]).slice(0, max)
-    .map(([id]) => speciesById.get(id)?.commonName ?? id);
+    .map(([id]) => ({ id, name: speciesById.get(id)?.commonName ?? id }));
 }
 
 /** Highlight one stop in the list (from a list tap or a map pin tap). */
@@ -224,7 +228,7 @@ export function sightingsCard(feed, speciesById, today, checked) {
     el('summary', {},
       el('i', { class: 'sf-dot' }),
       el('span', { class: 'sf-text' },
-        el('span', { class: 'name' }, r.name, r.isNew ? el('em', { class: 'sf-new' }, 'new') : null),
+        el('span', { class: 'name' }, speciesLink(speciesById.has(r.key) ? r.key : null, r.name), r.isNew ? el('em', { class: 'sf-new' }, 'new') : null),
         el('small', {}, speciesLine(r), r.threatened ? ', threatened, area level only' : ''))),
     el('ul', { class: 'sf-recs' }, ...r.records.map((x) => el('li', {},
       `${x.observed}${x.time ? `, ${clock(x.time)}` : ''}${x.grade === 'needs_id' ? ', awaiting ID' : ''}${x.obscured ? ', location obscured' : ''}. `,
@@ -299,14 +303,14 @@ export function speciesChanceList(items, first = 6, night = undefined) {
   const some = items.some((s) => s.chance > 0);
   const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${s.chance > 0 || !some ? go.level : 'na'}` },
     el('div', { class: 'sc-top' },
-      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), s.name),
+      el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), speciesLink(s.id, s.name), s.level ? levelTag(s.level) : ''),
       el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
     el('div', { class: 'sc-bar' }, el('i', { style: `width: ${s.pct}%` })),
     el('small', {}, [s.kind, s.estimate ? `${s.likelihood}, estimate from its habitat` : s.likelihood, s.walks, s.drive, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
   const list = el('ul', { class: 'sc-list' }, ...items.slice(0, first).map(row));
   if (items.length <= first) return list;
   const rest = el('details', { class: 'sc-more' }, el('summary', {}, `All ${items.length} potential species`), el('ul', { class: 'sc-list' }, ...items.slice(first).map(row)));
-  return el('div', {}, list, rest);
+  return first ? el('div', {}, list, rest) : rest;
 }
 
 /**
@@ -448,7 +452,7 @@ export function closureNote(c, checked, withOthers = false) {
 }
 
 export function renderSpotDetail(root, ctx) {
-  const { spot, route, access, speciesById, scoreView } = ctx;
+  const { spot, route, access, speciesById } = ctx;
   const options = orderedOptions(route);
   const o = options.find((x) => x.id === ctx.selected) || defaultOption(route);
   // The line, heights and stops arrive just after the page (src/route-lines.js).
@@ -459,21 +463,16 @@ export function renderSpotDetail(root, ctx) {
     el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Back' }, '\u2039'),
     el('div', { class: 'sd-title' },
       el('h2', {}, spot.name),
-      el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)),
-    ctx.site ? el('div', { class: `sd-score go-${siteGo(ctx.site).level}` }, el('b', {}, ctx.site.ten.toFixed(1)), el('span', {}, `out of 10 ${ctx.site.part === 'day' ? 'by day' : 'tonight'}, ${siteGo(ctx.site).word.toLowerCase()}`), scoreView ? el('span', {}, `${scoreView.pct}% any find`) : null)
-      : scoreView ? el('div', { class: 'sd-score' }, el('b', {}, `${scoreView.pct}%`), el('span', {}, 'any find')) : null);
+      el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)));
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
   if (ctx.onToggleSave) {
     const on = !!ctx.isSaved;
     const star = el('button', { type: 'button', class: 'sd-save', 'aria-pressed': String(on), 'aria-label': on ? 'Saved. Tap to remove from saved spots' : 'Save this spot' }, on ? '\u2605' : '\u2606');
     star.addEventListener('click', () => ctx.onToggleSave());
-    head.insertBefore(star, head.querySelector('.sd-score'));
+    head.append(star);
   }
 
   const parts = [head];
-  const why = whyCard(ctx.why, { photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies });
-  // The reasons card says it when there is one.
-  if (scoreView?.vetoed && !why) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-veto': '' }, el('div', { class: 'gate-title' }, scoreView.headline), el('div', {}, `The forecast trips a safety limit, so this spot scores 0. On its best ${scoreView.part}: ${scoreView.bestPct}% chance of any find.`)));
   const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
@@ -490,7 +489,9 @@ export function renderSpotDetail(root, ctx) {
   const stale = access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
   if (stale) parts.push(stale);
   if (closed) parts.push(closed);
-  if (why) parts.push(why);
+  // The night for the colours is the spot's own, as on every list.
+  const scores = ctx.scores ? spotScores({ ...ctx.scores, chanceList: (items, first) => speciesChanceList(items, first, ctx.night), photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }) : null;
+  if (scores) parts.push(scores);
   // What people using the app added: unconfirmed, so kept apart from the checked access data.
   if (ctx.recceCard) parts.push(ctx.recceCard);
   if (ctx.editButton) parts.push(ctx.editButton);
@@ -545,7 +546,7 @@ export function renderSpotDetail(root, ctx) {
           el('div', {},
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
-            look.length ? el('div', { class: 'sd-look' }, `Look for: ${look.join(', ')}`) : null,
+            look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
             st.walkId ? walkStopExtra(st, ctx) : null));
         if (!said.has(st.text)) said.set(st.text, st.n);
         const pick = () => { markStop(root, st.n); ctx.onStopTap?.(st.n); };
@@ -567,24 +568,13 @@ export function renderSpotDetail(root, ctx) {
   for (const step of spot.howTo) how.append(el('li', {}, step));
   parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'How to herp it'), how));
 
-  // Most likely today: every potential species with its chance.
-  if (scoreView?.allSpecies?.length) {
-    parts.push(el('div', { class: 'card sd-section sd-likely' },
-      el('div', { class: 'label' }, ctx.site?.part === 'day' ? 'Most likely today' : 'Most likely tonight'),
-      el('div', { class: 'meta' }, 'Chance of finding each in 2 hours. Potential, never a guarantee.'),
-      speciesChanceList(scoreView.allSpecies, 6, ctx.night)));
-  }
-
-  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);
-  if (seen) parts.push(seen);
-
-  // Species by zone.
+  // Species by zone: what the habitat suits, folded inside the section below.
   const zones = el('div', { class: 'sd-zones' });
   for (const z of speciesByZone(spot, speciesById)) {
     const list = el('ul', { class: 'sd-species' });
     for (const s of z.species) {
       list.append(el('li', { class: s.dusk ? 'dusk' : '' },
-        el('span', {}, s.name, s.threatened ? el('em', {}, ' threatened, area level only') : null),
+        el('span', {}, speciesLink(s.id, s.name), s.level ? levelTag(s.level) : null, s.threatened ? el('em', {}, ' threatened, area level only') : null),
         el('span', { class: `lk ${s.likelihood}` }, s.dusk ? `day, ${s.likelihood}` : s.likelihood)));
     }
     zones.append(el('details', { class: 'sd-zone' },
@@ -594,6 +584,12 @@ export function renderSpotDetail(root, ctx) {
         el('span', { class: 'meta' }, `${z.night} night${z.dusk ? `, ${z.dusk} day` : ''}`)),
       list));
   }
+  // What is on record here all year, apart from today's chances (Lucas, 27 Dec).
+  parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }));
+
+  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked);
+  if (seen) parts.push(seen);
+
   // Water beside the chosen route: fresh or tidal, what drains into it, and
   // any published test.
   const water = waterView((ctx.habitatChecks || []).find((c) => c.id === spot.id), o?.id, ctx.waterTests);
@@ -644,11 +640,6 @@ export function renderSpotDetail(root, ctx) {
       el('div', { class: 'meta' }, points.length > 1 ? 'Share of the route on each rock type.' : 'Rock at the spot.'),
       el('div', { class: 'sd-zones' }, ...rows));
   });
-
-  parts.push(el('div', { class: 'card sd-section' },
-    el('div', { class: 'label' }, 'Species by zone'),
-    el('div', { class: 'meta' }, 'Potential, never a guarantee.'),
-    zones));
 
   // Access, parking and hazards.
   const hours = access?.hours?.daylightSaving

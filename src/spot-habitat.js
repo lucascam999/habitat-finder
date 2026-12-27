@@ -14,7 +14,7 @@
  */
 export const CLEAN_WATER_FROGS = new Set(['red-crowned-toadlet', 'giant-burrowing-frog']);
 
-/** Frogs shown to breed in brackish water (same evidence as model.js). */
+/** Frogs that breed in water a little salty (model.js SALT_TOLERANT): a zone may list them beside a tidal creek. */
 const SALT_OK = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
 
 /** Least share of a walk counted for a water species: soaks, seeps and pools too small for any map (judgement call). */
@@ -24,13 +24,17 @@ export const WATER_FLOOR = 0.25;
  * How close to fresh water each species lives: 'near' (within 100 m), 'wide'
  * (within 300 m) or null when water does not decide where it is. From the
  * profile's needs.water, sourced; frogs without one count as near, since they
- * breed in fresh water, except SALT_OK frogs, which breed in brackish water
- * too (26 Dec, Lucas: frogs = actual water, every species by its own needs).
+ * breed in fresh water (26 Dec, Lucas: frogs = actual water, every species by
+ * its own needs). That includes Common Eastern Froglet and Green and Golden
+ * Bell Frog: they breed in water only a little salty (up to about 5 ppt,
+ * model.js SALT_TOLERANT), while a tidal mangrove creek runs near seawater
+ * (about 35 ppt), so tidal water beside a walk does not count for them either
+ * (27 Dec, after Lucas saw Gibberagong still high for frogs).
  * @returns {(speciesId: string) => 'near'|'wide'|null}
  */
 export function waterNeed(profiles = [], groupOf = () => null) {
   const own = new Map(profiles.filter((p) => p.needs?.water).map((p) => [p.id, p.needs.water]));
-  return (id) => own.get(id) ?? (groupOf(id) === 'frogs' && !SALT_OK.has(id) ? 'near' : null);
+  return (id) => own.get(id) ?? (groupOf(id) === 'frogs' ? 'near' : null);
 }
 
 /** Size weights for water species that are not frogs: they keep their own needs (rivers count in full for Water Dragon and turtles). */
@@ -231,6 +235,52 @@ export function fireShare(checks = [], routes = [], profiles = [], year = new Da
       const p = pref.get(id);
       if (!p || y === undefined) return 1;
       return Math.min(raw(y, p) / median(p), FIRE.cap);
+    };
+  };
+}
+
+/** Separate visits that show a water species is found at a walk whatever the map says about water there. */
+export const WATER_VISITS = 2;
+
+/**
+ * The water share after the visits that found the species within 300 m of
+ * the walk: never below 1 - (1 - lift)^visits once there are WATER_VISITS or
+ * more (27 Dec). Maps miss roadside drains, soaks and seeps. Held out on
+ * Sydney walks: frogs with 2 or more visits before 2021 were recorded again
+ * from 2023 at 82% of walks with almost no mapped water and 87% of walks with
+ * plenty; after 1 visit, 37% against 68%, so one find does not count.
+ */
+export const waterAfterVisits = (share, visits = 0, lift = 0) => (visits >= WATER_VISITS ? Math.max(share, 1 - Math.pow(1 - lift, visits)) : share);
+
+/** Lowest bush factor (judgement call): a walk with almost no bush around it still gets some search time. */
+export const BUSH_FLOOR = 0.1;
+
+/**
+ * Bush around the walk (27 Dec 2026, after Lucas saw Duck River, a strip of
+ * park in the suburbs, top the day list). For a species whose profile carries
+ * `bush` (fitted on Sydney walks with effort held constant, kept only where it
+ * held up on later years: scripts/fit-bush-cover/fit.py), search time is
+ * multiplied by exp(slope x (share - ref)), the share being bush within 1 km of
+ * the main walk (spot-habitat bushCover.m1000, scripts/spot-habitat/cover.py)
+ * and ref the median share where the species was recorded. Never above 1: a
+ * species recorded more in built-up places is never lifted there, because those
+ * records follow people. Never below BUSH_FLOOR. Unmeasured walks are unknown: 1.
+ * @returns {(spotId: string) => (speciesId: string) => number}
+ */
+export function coverShare(checks = [], routes = [], profiles = []) {
+  const fit = new Map(profiles.filter((p) => p.bush).map((p) => [p.id, p.bush]));
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const share = new Map();
+  for (const c of checks) {
+    const o = c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0];
+    if (o?.bushCover) share.set(c.id, o.bushCover.m1000 / 100);
+  }
+  return (spotId) => {
+    const c = share.get(spotId);
+    return (id) => {
+      const f = fit.get(id);
+      if (!f || c === undefined) return 1;
+      return Math.min(1, Math.max(BUSH_FLOOR, Math.exp(f.slope * (c - f.ref))));
     };
   };
 }

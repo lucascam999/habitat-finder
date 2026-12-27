@@ -105,7 +105,7 @@ test('water share: frogs and water species are searched only within reach of fre
   const need = waterNeed(profiles, (id) => group[id]);
   assert.equal(need('pond-frog'), 'near', 'a frog with no water need of its own');
   assert.equal(need('sandy-frog'), 'wide', 'its source says it lives a few hundred metres from water');
-  assert.equal(need('common-eastern-froglet'), null, 'breeds in brackish water too');
+  assert.equal(need('common-eastern-froglet'), 'near', 'breeds only in water a little salty (27 Dec): a tidal creek does not count for it');
   assert.equal(need('ridge-snake'), null, 'no source ties it to water');
   const at = waterShare(checks, routes, need);
   assert.equal(at('creek')('pond-frog'), 0.8, 'the main walk, not the longest');
@@ -115,6 +115,11 @@ test('water share: frogs and water species are searched only within reach of fre
   assert.equal(at('ridge')('ridge-snake'), 1);
   assert.equal(at('old')('pond-frog'), 1, 'never measured: unknown, unchanged');
   assert.equal(at('nowhere')('pond-frog'), 1);
+  // A walk beside a tidal creek only (made up): the tidal water and its flats count for no frog.
+  const tidal = [{ id: 'mangrove', options: [{ id: 'a', trailWater: { near: 5, nearAny: 5, wide: 10, wideAny: 10, nearAll: 95, wideAll: 100, gully: 0 } }] }];
+  const t = waterShare(tidal, [], need, (id) => group[id]);
+  assert.equal(t('mangrove')('common-eastern-froglet'), WATER_FLOOR);
+  assert.equal(t('mangrove')('pond-frog'), WATER_FLOOR);
 });
 
 test('a zone researched as woodland stands where the map now says grassy woodland', () => {
@@ -228,4 +233,33 @@ test('fire: only tested preferences count; unmapped outside parks stays unknown 
   assert.ok(at('just-burnt')('copper-tailed-skink') <= FIRE.cap);
   assert.equal(at('town')('copper-tailed-skink'), 1, 'no fire mapped outside parks: unknown');
   assert.equal(at('old')('untested'), 1, 'a preference that failed the records test is not scored');
+});
+
+test('bush around the walk: species whose records follow bush are marked down where little surrounds the walk, never up (27 Dec)', async () => {
+  const { coverShare, BUSH_FLOOR } = await import('../../src/spot-habitat.js');
+  // Made-up walks and species.
+  const opt = (id, m1000) => ({ id, bushCover: { m500: m1000, m1000, m2000: m1000 } });
+  const checks = [{ id: 'park', options: [opt('a', 10)] }, { id: 'bush', options: [opt('a', 95)] }, { id: 'edge', options: [opt('a', 60)] }, { id: 'old', options: [{ id: 'a' }] }];
+  const profiles = [{ id: 'bush-snake', bush: { slope: 3, ref: 0.9, walks: 20, source: 'made up' } }, { id: 'yard-skink' }];
+  const at = coverShare(checks, [], profiles);
+  assert.equal(at('bush')('bush-snake'), 1, 'more bush than where it is usually recorded: never lifted');
+  assert.ok(Math.abs(at('edge')('bush-snake') - Math.exp(3 * (0.6 - 0.9))) < 1e-9);
+  assert.equal(at('park')('bush-snake'), BUSH_FLOOR, 'almost no bush: the floor');
+  assert.equal(at('park')('yard-skink'), 1, 'no fitted need for bush: unchanged');
+  assert.equal(at('old')('bush-snake'), 1, 'never measured: unknown, unchanged');
+});
+
+test('every walk has its bush measured', () => {
+  const routes = new Map(readJson('data/routes.json').routes.map((r) => [r.id, r]));
+  const missing = readJson('data/spot-habitat.json').checks
+    .filter((c) => routes.has(c.id) && c.options.some((o) => !o.bushCover || !o.bushBeside)).map((c) => c.id);
+  assert.deepEqual(missing, [], 'run python3 -I scripts/spot-habitat/cover.py <cacheDir> <spotId>');
+});
+
+test('water after visits: two or more finds near a walk show water the map missed; one does not (27 Dec)', async () => {
+  const { waterAfterVisits, WATER_FLOOR } = await import('../../src/spot-habitat.js');
+  assert.equal(waterAfterVisits(WATER_FLOOR, 0, 0.4), WATER_FLOOR);
+  assert.equal(waterAfterVisits(WATER_FLOOR, 1, 0.4), WATER_FLOOR, 'one find can be a frog on the move');
+  assert.ok(Math.abs(waterAfterVisits(WATER_FLOOR, 2, 0.4) - 0.64) < 1e-9);
+  assert.equal(waterAfterVisits(0.9, 2, 0.4), 0.9, 'never lowers a share');
 });

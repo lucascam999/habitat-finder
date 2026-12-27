@@ -2,6 +2,7 @@ import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
+import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
@@ -10,7 +11,8 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { ROCK_COLOURS } from './rock.js';
 import { localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
-import { START, RADIUS_MIN, RADIUS_MAX, DEFAULT_FILTER, staysOpen, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
+import { mountSplit } from './split.js';
+import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, staysOpen, useSpecies, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -23,7 +25,7 @@ import { savedJson, spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
 import { searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
-import { FILTER_KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
+import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
@@ -56,6 +58,7 @@ import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
+import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
@@ -114,6 +117,33 @@ function showTab(name) {
   }
   // After the switch: its map and place on the page need the tab on screen.
   if (name === 'explore') exploreApi?.refresh();
+}
+
+// A species opened from anywhere outside Intel, and where to go back to: the
+// page, how far down it was, and which folds were open.
+const TAB_WORD = { map: 'Map', tonight: 'Today', plan: 'Plan', explore: 'Explore', me: 'Me' };
+let speciesFrom = null;
+function openSpecies(id) {
+  if (!intelApi) return;
+  const tab = document.body.dataset.view;
+  if (tab !== 'intel') {
+    speciesFrom = { tab, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+  }
+  intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
+  showTab('intel');
+}
+function backFromSpecies() {
+  const { tab, top, folds, spotFrom, route } = speciesFrom;
+  speciesFrom = null;
+  const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
+  if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; } else if (REGION_HASH.test(location.hash)) openRegionLink();
+  else showTab(tab === 'spot' ? spotFrom : tab);
+  // After Intel has put its own list back.
+  setTimeout(() => {
+    const now = [...document.querySelectorAll(`#tab-${tab} details`)];
+    if (now.length === folds.length) now.forEach((d, i) => { d.open = folds[i]; });
+    document.getElementById('sheet').scrollTop = top;
+  });
 }
 
 // Each tab renders inside its own try/catch so one failure cannot blank the others.
@@ -366,11 +396,11 @@ function siteWorking(site, km, species, view, night) {
   const pc = (x) => `${Math.round(x * 100)}%`;
   const mins = Math.round(site.drive * 30);
   const nameOf = (id) => species.get(id)?.commonName || id;
-  const top = site.top.filter((t) => t.adds >= 0.01).map((t) => `${nameOf(t.speciesId)} (${Math.round(t.today * 100)}%)`);
+  const top = site.top.filter((t) => t.adds >= 0.01).map((t) => ({ id: t.speciesId, name: nameOf(t.speciesId), after: ` (${Math.round(t.today * 100)}%)` }));
   const go = siteGo(site);
   const lines = [
     `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
-    `${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}${top.length ? `, most from ${top.join(', ')}` : ''}.`,
+    [`${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}`, ...(top.length ? [', most from ', ...speciesLinks(top)] : []), '.'],
     `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,
     `Colour: ${go.word.toLowerCase()}. ${go.why}. The lower of the two sets the colour, so the same score is always the same colour, and green needs a good day or night and a good spot.`,
@@ -378,7 +408,7 @@ function siteWorking(site, km, species, view, night) {
     `Chance of any ${view.part} find ${view.pct}%, best ${view.part} here ${view.bestPct}%.`,
     ...(view.holding.length ? [`Holding it back: ${view.holding.map((h) => h.text).join('; ')}.`] : [])
   ];
-  return el('details', { class: 'q-site', 'data-working': '' }, el('summary', {}, 'How this score is worked out'), el('ul', {}, ...lines.map((x) => el('li', {}, x))));
+  return el('details', { class: 'q-site', 'data-working': '' }, el('summary', {}, 'How this score is worked out'), el('ul', {}, ...lines.map((x) => el('li', {}, ...[x].flat()))));
 }
 
 function whyFor(spot, score, site, km, species) {
@@ -918,7 +948,7 @@ async function drawPlanner() {
       el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
       el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.headline}: ${v.finds}.`),
-      el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, `${x.name} ${x.pct}%`)))));
+      el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
   }
   const metricName = chasing ? nameOf(planMetric) : [planTime === 'all' ? null : TIMES_ON.find(([id]) => id === planTime)[1], kind?.label].filter(Boolean).join(', ') || 'All';
   const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
@@ -965,6 +995,27 @@ function showSpotOnMap(spot, optionId, fit) {
   mapCtl?.showSite(spot, spotRoutes.get(spot.id) || null, optionId, ROUTE_COLOURS, (opt) => openSpot(spot.id, opt, false), fit, (n) => markStop(document.getElementById('tab-spot'), n, true));
 }
 
+// The box open on a spot page, kept while that spot stays open (a new score or route redraws it).
+let spotBox = null;
+/** What the score grid on a spot page reads (src/spot-scores.js): day and night apart, whatever the filter shows. */
+function scoresFor(spot, full, site, species) {
+  const score = scoreShown(spot, full);
+  const km = kmTo(spot);
+  const parts = spot.openHoursOnly ? ['day'] : ['day', 'night'];
+  // Coloured on the scale of the list it was opened from; an outing the list leaves out is on its own.
+  const outingsFor = (part) => (partsNow().includes(part) ? partsNow() : [part]);
+  const sites = Object.fromEntries(parts.map((part) => [part, site?.part === part ? site : { ...scorer.site(spot.id, km, part), outings: outingsFor(part) }]));
+  const target = currentFilter.speciesId ? speciesById.get(currentFilter.speciesId) : null;
+  const kindId = target ? KINDS.find((k) => k.taxon === target.taxon)?.id : currentFilter.group;
+  if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
+  return {
+    score, sites, taxonOf, start: spotBox,
+    onPick: (box) => { spotBox = { id: spot.id, ...box }; },
+    speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
+    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { group: kind, parts: [part] } })
+  };
+}
+
 function openSpot(id, optionId, fit = true) {
   const spot = appData?.spots.find((s) => s.id === id);
   if (!spot) return;
@@ -976,7 +1027,6 @@ function openSpot(id, optionId, fit = true) {
   const species = new Map(appData.species.map((s) => [s.id, s]));
   const row = scorer?.rows.get(id);
   const site = row ? siteAt(id, kmTo(spot)) : null;
-  const view = row ? viewOf(spot, row.score, site, species) : null;
   openSpotId = id;
   const waiting = !routeLines.has(id);
   if (linesFailed !== id || !waiting) linesFailed = null;
@@ -995,13 +1045,13 @@ function openSpot(id, optionId, fit = true) {
     rockTypes: appData['rock-types'] || [],
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
-    scoreView: view,
+    localRecord: (appData['local-records'] || []).find((r) => r.id === id) || null,
+    parkSpecies: dataDir() === 'data' ? loadParkSpecies : null,
+    suited: row ? Object.values(row.score.groups).flatMap((g) => g.species) : null,
     night: row?.score.night,
-    site,
-    // Worked out from the score on screen each time, for whatever the filter shows.
-    why: row ? whyFor(spot, row.score, site, kmTo(spot), species) : null,
+    scores: row ? scoresFor(spot, row.score, site, species) : null,
     photosOf: (sid) => (appData['species-photos'] || []).find((p) => p.id === sid)?.photos || [],
-    onOpenSpecies: (sid) => { intelApi?.open(sid); showTab('intel'); },
+    onOpenSpecies: openSpecies,
     selected,
     noRouteReason: route?.notMapped,
     linesFailed: linesFailed === id,
@@ -1073,6 +1123,7 @@ function showSharePreview({ text, blob }) {
 function leaveSpot() {
   openSpotId = null;
   linesFailed = null;
+  spotBox = null;
   document.getElementById('zone-toast')?.remove();
   recce?.clear();
   mapCtl?.clearSite();
@@ -1205,16 +1256,37 @@ function startPanel(data) {
   // Any distance up to 100 km (Lucas, 26 Dec). The ring follows the thumb; spots
   // are ranked again once it is let go.
   const radius = el('input', { type: 'range', id: 'radius-slide', class: 'km-slide', min: RADIUS_MIN, max: RADIUS_MAX, step: 1 });
-  const radiusText = el('output', { for: 'radius-slide' });
+  // Or tap the number and type it (Lucas, 27 Dec).
+  const radiusText = el('input', { type: 'text', id: 'radius-type', inputmode: 'numeric', maxlength: 3, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': 'Distance in km' });
+  let typing = false;
   showRadius = (km) => {
     radius.value = String(km);
     radius.style.setProperty('--fill', `${((km - RADIUS_MIN) / (RADIUS_MAX - RADIUS_MIN)) * 100}%`);
     radius.setAttribute('aria-valuetext', `${km} km`);
-    radiusText.value = `${km} km`;
+    if (!typing) radiusText.value = String(km);
   };
   showRadius(currentFilter.radiusKm);
   radius.addEventListener('input', () => { const km = Number(radius.value); showRadius(km); mapCtl?.previewRadius(km); });
   radius.addEventListener('change', () => mapCtl?.setFilter({ radiusKm: Number(radius.value) }, { fit: true }));
+  const typedKm = () => (/^\d+$/.test(radiusText.value) ? snapRadius(Number(radiusText.value)) : null);
+  radiusText.addEventListener('focus', () => { typing = true; radiusText.select(); });
+  radiusText.addEventListener('input', () => {
+    radiusText.value = radiusText.value.replace(/\D/g, '');
+    const km = typedKm();
+    if (km) { showRadius(km); mapCtl?.previewRadius(km); }
+  });
+  // Done, a tap elsewhere or closing the panel uses what was typed. Left empty, nothing changes.
+  radiusText.addEventListener('blur', () => {
+    typing = false;
+    const km = typedKm() ?? currentFilter.radiusKm;
+    showRadius(km);
+    if (km !== currentFilter.radiusKm) mapCtl?.setFilter({ radiusKm: km }, { fit: true });
+    else mapCtl?.previewRadius(km);
+  });
+  radiusText.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') radiusText.value = '';
+    if (e.key === 'Enter' || e.key === 'Escape') radiusText.blur();
+  });
   // Only what this person has set or searched for (Lucas, 26 Dec): never a place of ours.
   const homeBtn = el('button', { type: 'button', class: 'chip', 'data-start': 'home' }, 'Home');
   const gps = el('button', { type: 'button', class: 'chip', 'data-start': 'gps' }, 'My GPS');
@@ -1243,9 +1315,9 @@ function startPanel(data) {
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, homeBtn, gps, recent),
-    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), radiusText), radius);
+    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), el('label', { class: 'km-type' }, radiusText, ' km')), radius);
   document.body.append(panel);
-  function close() { panel.hidden = true; place.setAttribute('aria-expanded', 'false'); }
+  const close = closeStart;
   place.setAttribute('aria-expanded', 'false');
   place.setAttribute('aria-controls', 'start-panel');
   place.addEventListener('click', () => {
@@ -1383,6 +1455,7 @@ function openTargets() {
 
 function closeStart() {
   const panel = document.getElementById('start-panel');
+  if (panel?.contains(document.activeElement)) document.activeElement.blur(); // keeps a distance just typed
   if (panel) panel.hidden = true;
   document.getElementById('place-btn')?.setAttribute('aria-expanded', 'false');
 }
@@ -1408,6 +1481,7 @@ function closePanelsOutside(e) {
   if (!inside('target-panel') && !inside('target-chip')) closeTargets();
   if (!inside('filter-panel') && !inside('filter-btn')) closeFilters();
   if (!inside('layers-panel') && !inside('layers-btn')) closeLayers();
+  if (!inside('basemap-panel') && !inside('basemap-btn')) closeBasemaps();
 }
 document.addEventListener('pointerdown', closePanelsOutside);
 document.addEventListener('keydown', (e) => {
@@ -1416,6 +1490,7 @@ document.addEventListener('keydown', (e) => {
   closeTargets();
   closeFilters();
   closeLayers();
+  closeBasemaps();
 });
 
 // Species already seen (life list, seen not just heard).
@@ -1484,6 +1559,12 @@ function closeLayers() {
   const panel = document.getElementById('layers-panel');
   if (panel) panel.hidden = true;
   document.getElementById('layers-btn')?.setAttribute('aria-expanded', 'false');
+}
+
+function closeBasemaps() {
+  const panel = document.getElementById('basemap-panel');
+  if (panel) panel.hidden = true;
+  document.getElementById('basemap-btn')?.setAttribute('aria-expanded', 'false');
 }
 
 function openFilters() {
@@ -1751,35 +1832,45 @@ const RENDERERS = {
     for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
       rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));
     }
-    const bases = el('div', { class: 'seg', role: 'group', 'aria-label': 'Basemap' });
+    const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat zones'), legend,
+      el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'));
+    const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style', hidden: '' });
     for (const [key, b] of Object.entries(BASEMAPS)) {
       const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
       btn.addEventListener('click', () => {
         pressOne(bases, btn);
         mapCtl?.setBasemap(key);
+        // The rock map hides the habitat zones, so the legend swaps its key too.
         rockKey.hidden = !b.rock;
+        zoneKey.hidden = Boolean(b.rock);
+        closeBasemaps();
       });
       bases.append(btn);
     }
     // Layout A (Lucas, 19 Dec 2026): spot cards float over the map; the sheet stays
-    // out of the way on the Map view. Zone key and basemap sit behind one button.
+    // out of the way on the Map view. The zone key sits behind Legend, and the map
+    // styles behind their own round layers button beside it (Lucas, 27 Dec 2026).
     root.replaceChildren(el('h2', { class: 'sr-only' }, 'Map'));
     document.getElementById('map-cards')?.remove();
     document.getElementById('layers-btn')?.remove();
     document.getElementById('layers-panel')?.remove();
+    document.getElementById('basemap-panel')?.remove();
     document.body.append(el('section', { id: 'map-cards', class: 'map-cards', 'aria-label': 'Today on the map' },
       el('div', { id: 'map-info' })));
-    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend and basemap' },
+    const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend' },
       el('span', { class: 'key', 'aria-hidden': 'true' }), 'Legend', el('span', { class: 'caret', 'aria-hidden': 'true' }));
-    const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' },
-      el('div', { class: 'label' }, 'Habitat zones'), legend,
-      el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'),
-      el('div', { class: 'label' }, 'Basemap'), bases, rockKey);
+    const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' }, zoneKey, rockKey);
     layersBtn.addEventListener('click', () => {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
     });
-    document.body.append(layers);
+    const baseBtn = el('button', { type: 'button', id: 'basemap-btn', class: 'chip basemap-btn', 'aria-expanded': 'false', 'aria-controls': 'basemap-panel', 'aria-label': 'Map style', title: 'Map style' });
+    baseBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/></svg>';
+    baseBtn.addEventListener('click', () => {
+      bases.hidden = !bases.hidden;
+      baseBtn.setAttribute('aria-expanded', String(!bases.hidden));
+    });
+    document.body.append(layers, bases);
     showZone(null, data);
 
     // Filters fold into one summary pill that opens a filter sheet (Lucas, 19 Dec:
@@ -1843,7 +1934,7 @@ const RENDERERS = {
       el('div', { class: 'target-top' }, el('h3', {}, 'Filters'), reset), body, done));
     const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
     target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
-    chips.append(summary, target, layersBtn);
+    chips.append(summary, target, layersBtn, baseBtn);
     document.body.append(chips);
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
@@ -1856,7 +1947,7 @@ const RENDERERS = {
       month: () => Number(localDate().slice(5, 7)) - 1,
       closures: () => closures,
       openSpot: (id) => openSpot(id),
-      openSpecies: (id) => { intelApi?.open(id); showTab('intel'); },
+      openSpecies,
       scroller: document.getElementById('sheet'),
       place: keptExplore
     });
@@ -1920,7 +2011,7 @@ const RENDERERS = {
       getLife: () => intelApi?.getLife() || new Map(),
       lifeNodes: () => intelApi?.lifeNodes() || [],
       openSpot: (id) => openSpot(id),
-      openSpecies: (id, from) => { if (from === 'life') intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
+      openSpecies: (id, from) => { if (from !== 'life') { openSpecies(id); return; } intelApi?.showLife(); intelApi?.open(id); showTab('intel'); },
       // A new iNaturalist username swaps whose walks show (Lucas's repo walks are his phone only).
       onUserChange: () => {
         refreshWalked(data);
@@ -1955,7 +2046,10 @@ async function start() {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
+  onSpeciesLink(openSpecies);
   window.addEventListener('popstate', () => {
+    if (speciesFrom && !location.hash.startsWith('#species=') && document.body.dataset.view === 'intel') { backFromSpecies(); return; }
+    if (!location.hash.startsWith('#species=')) speciesFrom = null;
     const m = location.hash.match(/^#spot=([a-z0-9-]+)$/);
     if (m) openSpot(m[1]);
     else if (document.body.dataset.view === 'spot') closeSpot();
@@ -1973,7 +2067,7 @@ async function start() {
   try { first = sessionStorage.getItem(REOPEN_KEY) || first; sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
-  showTab(back.view ? first : location.hash.startsWith('#species=') ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
+  showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(document.body.dataset.view); });
 
   let routesSchema = null;
@@ -2072,7 +2166,7 @@ async function start() {
         drawSummary(f);
         drawTonight();
         // A spot opened from a link before scoring finished gets its score now.
-        if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot .sd-score') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
+        if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
         if (ranking === 'tonight') { readyPlan(data); readyLines(); }
@@ -2080,8 +2174,9 @@ async function start() {
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
     window.__hfMap = mapCtl;
+    mountSplit(document.getElementById('sheet'), document.querySelector('.dock'), (share) => mapCtl.setSplit(share));
     // Offline mode B (Lucas, 20 Dec): keep today's spots saved on the phone.
-    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES] : [] });
+    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES, PARK_SPECIES] : [] });
     window.__hfOffline = offlineApi;
     offlineApi.spotsChanged();
   } catch (err) {

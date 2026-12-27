@@ -3,6 +3,7 @@
 // and night together, averaged over every spot in range, not one spot): how good
 // it is through the day as one line, what is behind it at any time, and which
 // species are out when.
+import { speciesLink, speciesLinks } from './species-link.js';
 import { kindOf } from './animals.js';
 import { bestStretch, clockText, runs, spanText, STEP } from './scoring/times.js';
 import { TIMES, vetoText } from './planner.js';
@@ -216,7 +217,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric, kin
         el('div', { class: 'bt-now-row' }, el('b', {}, clockText(r.min)), bad ? el('span', { class: 'bt-bad' }, `Not safe: ${r.vetoes.map(vetoText).join(', ')}${plain ? '' : `. ${score} if it eases`}`) : el('b', { class: 'bt-val' }, score)),
         el('div', { class: 'meta' }, weatherText(r.point.inputs)),
         ...(some ? [el('div', { class: 'meta', 'data-bt-left-out': '' }, some)] : []),
-        el('div', { class: 'meta' }, who.length ? `Most likely, chance at an average spot: ${who.join(', ')}` : 'Nothing likely at this time'));
+        el('div', { class: 'meta' }, ...(who.length ? ['Most likely, chance at an average spot: ', ...speciesLinks(who)] : ['Nothing likely at this time'])));
     };
     slider.addEventListener('input', () => { state.at = rows[Number(slider.value)].min; show(); });
     show();
@@ -236,7 +237,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric, kin
   /** The three likeliest species at one time. */
   function likeliest(min, metric) {
     return [...day.species].filter(([id, s]) => shown(id, s.group, metric)).map(([id, s]) => [id, s.run.find((r) => r.min === min)?.chance ?? 0])
-      .filter(([, c]) => c >= 0.005).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, c]) => `${name(id)} ${pct(c)}`);
+      .filter(([, c]) => c >= 0.005).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, c]) => ({ id, name: name(id), after: ` ${pct(c)}` }));
   }
 
   /** One row per species: a strip of the evening, darker = more active, with its best time and season. */
@@ -249,7 +250,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric, kin
     }
     list.sort((a, b) => b.target - a.target || b.chance - a.chance);
     const row = (r) => el('li', { 'data-bt-row': r.id },
-      el('div', { class: 'bt-sp' }, el('span', {}, mark(r.id), name(r.id)), el('small', {}, `${r.best ? (r.best.flat ? `all ${when === 'tonight' ? 'evening' : 'day'}` : spanText(r.best)) : `not ${when}`}${r.few ? '*' : ''}, ${seasonWord(r.season)}`)),
+      el('div', { class: 'bt-sp' }, el('span', {}, mark(r.id), speciesLink(r.id, name(r.id))), el('small', {}, `${r.best ? (r.best.flat ? `all ${when === 'tonight' ? 'evening' : 'day'}` : spanText(r.best)) : `not ${when}`}${r.few ? '*' : ''}, ${seasonWord(r.season)}`)),
       el('div', { class: 'bt-strip', 'aria-hidden': 'true' }, ...r.run.map((p) => el('i', { style: `opacity:${(0.08 + 0.92 * Math.sqrt(p.value)).toFixed(2)}` }))));
     const ends = el('div', { class: 'bt-ends' }, el('span', {}, clockText(from)), el('span', {}, `darker = more active ${when}`), el('span', {}, clockText(to)));
     const rest = list.slice(MAX_SPECIES);
