@@ -151,13 +151,31 @@ def coarse_cell(args):
     return out
 
 
+def snap(g, precision):
+    """Round a shape's points to a grid. Now and then the whole shape trips the geometry library
+    (one speck near 146.25, -34.25 stopped the job on 28 Dec 2026), so then each piece is done alone,
+    and one that still fails is first drawn in by a fiftieth of the grid."""
+    try:
+        return shapely.set_precision(g, precision)
+    except shapely.errors.GEOSException:
+        pieces = []
+        for p in shapely.get_parts(g):
+            try:
+                q = shapely.set_precision(p, precision)
+            except shapely.errors.GEOSException:
+                q = shapely.set_precision(p.buffer(-precision / 50), precision)
+            pieces += [x for x in shapely.get_parts(q) if x.geom_type == 'Polygon' and not x.is_empty]
+        print('snapped in', len(pieces), 'pieces', flush=True)
+        return shapely.MultiPolygon(pieces)
+
+
 def write_fc(path, shapes, precision, min_m2):
     feats = []
     for z, g in sorted(shapes.items()):
         keep = [p for p in shapely.get_parts(g) if p.area >= min_m2]
         if keep:
             feats.append({'type': 'Feature', 'properties': {'z': z},
-                          'geometry': mapping(shapely.set_precision(shapely.transform(shapely.MultiPolygon(keep), to_deg), precision))})
+                          'geometry': mapping(snap(shapely.transform(shapely.MultiPolygon(keep), to_deg), precision))})
     if feats:
         with open(path, 'w') as out:
             json.dump({'type': 'FeatureCollection', 'features': feats}, out, separators=(',', ':'))
