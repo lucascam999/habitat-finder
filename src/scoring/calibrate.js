@@ -16,10 +16,18 @@
 // at a spot (presence), so a walk with no find never marks it absent; each walk
 // counts as half a trial (WALK_WEIGHT); and the prior is tight (sigma 0.35, a
 // few walks move a rate by well under two-fold).
+//
+// Lucas (27 Dec): not finding anything must never ruin a spot, and only a lot
+// of data from many different people should really move scores. One person's
+// walks are not that, and a blank can be a call not yet identified or a miss.
+// So walks can only raise a find rate (FLOOR_K): a blank pulls a learnt lift
+// back towards the science, but never below it.
 
 export const PRIOR_SIGMA = 0.35;
 /** Weight of one logged walk against the prior (judgement call, Lucas 23 Dec). */
 export const WALK_WEIGHT = 0.5;
+/** Walks never lower a find rate below the starting numbers (Lucas, 27 Dec). */
+export const FLOOR_K = 1;
 const GRID = Array.from({ length: 241 }, (_, i) => -3 + i * 0.025); // log k from -3 to 3
 
 /** The model's chance for a trial with its find rate multiplied by k. */
@@ -81,7 +89,7 @@ export function calibrate(trials) {
     byGroup.get(t.group).push(t);
   }
   for (const [g, ts] of byGroup) {
-    groups[g] = round3(fitK(ts, 0));
+    groups[g] = round3(Math.max(FLOOR_K, fitK(ts, 0)));
     const bySp = new Map();
     for (const t of ts) {
       if (!bySp.has(t.speciesId)) bySp.set(t.speciesId, []);
@@ -90,7 +98,8 @@ export function calibrate(trials) {
     for (const [s, sts] of bySp) {
       // Species rate relative to its group's fitted rate.
       const kS = fitK(sts, Math.log(groups[g]));
-      species[s] = round3(kS / groups[g]);
+      // Never below the starting numbers in total, so species x group >= 1.
+      species[s] = round3(Math.max(FLOOR_K, kS) / groups[g]);
     }
   }
   return { groups, species, trials: trials.length };

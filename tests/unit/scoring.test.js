@@ -177,20 +177,20 @@ test('ranking filters by method, difficulty and target species', () => {
   assert.equal(rankSpots(rows, { kind: 'dusk' }).length, 2);
 });
 
-test('calibration: finds push the rate up, blanks push it down, and one walk moves it only so far', () => {
+test('calibration: finds push the rate up, blanks never push it below the starting numbers (Lucas, 27 Dec)', () => {
   const t = (found) => ({ speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.3, exposure: 1, hours: 2, found });
   const up = calibrate([t(true), t(true), t(true)]);
-  const down = calibrate([t(false), t(false), t(false)]);
+  const down = calibrate(Array.from({ length: 20 }, () => t(false)));
   assert.ok(up.groups.frogs > 1);
-  assert.ok(down.groups.frogs < 1);
-  const one = calibrate([t(false)]);
-  assert.ok(one.groups.frogs > 0.3, `one blank should not crush the rate, got ${one.groups.frogs}`);
+  assert.equal(down.groups.frogs, 1);
+  assert.equal(down.species['frog-a'], 1);
+  assert.ok(calibrate([t(true), t(true), t(true), t(false)]).groups.frogs < up.groups.frogs, 'a blank still tempers a lift');
   assert.deepEqual(calibrate([]), { groups: {}, species: {}, trials: 0 });
 });
 
 test('calibration improves the Brier score on the walks it learnt from', () => {
   const trials = [];
-  for (let i = 0; i < 30; i++) trials.push({ speciesId: 'snake-a', group: 'snakes', presence: 0.8, p2: 0.6, exposure: 1, hours: 2, found: i % 10 === 0 });
+  for (let i = 0; i < 30; i++) trials.push({ speciesId: 'snake-a', group: 'snakes', presence: 0.8, p2: 0.05, exposure: 1, hours: 2, found: i % 3 === 0 });
   const cal = calibrate(trials);
   assert.ok(skill(trials, cal).brier < skill(trials).brier);
 });
@@ -567,16 +567,18 @@ test('the part of a walk beside houses gives no search time for bush species, an
   near(run(at('never-measured'), 2)['frog-a'], run(null, 2)['frog-a']);
 });
 
-test("Lucas's walks are a light input: a few walks move a rate well under two-fold, and blanks never touch presence", () => {
+test("Lucas's walks are a light input: a few walks move a rate well under two-fold, and blanks never lower a score", () => {
   const t = (found) => ({ speciesId: 'frog-a', group: 'frogs', presence: 0.9, p2: 0.3, exposure: 1, hours: 2, found });
-  const four = calibrate([t(false), t(false), t(false), t(false)]);
-  assert.ok(four.groups.frogs > 0.6, `four blank walks moved the rate to ${four.groups.frogs}`);
+  const four = calibrate([t(true), t(true), t(true), t(true)]);
+  assert.ok(four.groups.frogs < 2, `four finds moved the rate to ${four.groups.frogs}`);
+  const blanks = calibrate([t(false), t(false), t(false), t(false)]);
   const spot = { id: 'made-up-gully', methods: ['trail'], difficulty: { level: 'easy', distanceKm: 1, ascentM: 0, surface: 'track' },
     zones: [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [{ speciesId: 'frog-a', group: 'frogs', likelihood: 'likely' }] }] };
   const profs = new Map([['frog-a', flatProfile('frog-a', 0.3)]]);
   const run = (calibration) => scoreSpot({ spot, groupModels, profiles: profs, inputs: allGroups(perfect), date: '2026-12-15', calibration }).groups.frogs.species[0];
-  assert.equal(run(four).presence, run(null).presence, 'presence is never lowered by a walk');
-  assert.ok(run(four).today < run(null).today, 'only the find rate moves');
+  assert.equal(run(blanks).presence, run(null).presence, 'presence is never lowered by a walk');
+  assert.equal(run(blanks).today, run(null).today, 'blank walks change nothing');
+  assert.ok(run(four).today > run(null).today, 'finds lift the find rate');
 });
 
 test('rough weather box: gust range, storm and rain hours, read for the hour they fall', async () => {

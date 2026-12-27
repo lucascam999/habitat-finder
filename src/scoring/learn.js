@@ -20,6 +20,11 @@ import { WALK_WEIGHT, calibrate, chance, trialsFromLogs } from './calibrate.js';
 export const HABITAT_DOUBT = 8;
 /** No habitat may move a rate further than this. Judgement call. */
 export const HABITAT_LIMIT = 1.5;
+/**
+ * Habitat lifts only raise: where his finds did not come from is never marked
+ * down, so quiet walks can't sink a spot (Lucas, 27 Dec).
+ */
+export const HABITAT_FLOOR = 1;
 export const LEARN_KEY = 'hf.walkLearning.v1';
 
 const round3 = (x) => Math.round(x * 1000) / 1000;
@@ -82,7 +87,7 @@ function lifts(rows, prior = {}) {
     if (z === 'none') continue;
     const p = prior[z] ?? 1;
     const w = (HABITAT_DOUBT * p + WALK_WEIGHT * (got[z] || 0)) / (HABITAT_DOUBT + WALK_WEIGHT * exp[z] * (finds / search));
-    out[z] = round3(Math.min(HABITAT_LIMIT, Math.max(1 / HABITAT_LIMIT, w)));
+    out[z] = round3(Math.min(HABITAT_LIMIT, Math.max(HABITAT_FLOOR, w)));
   }
   return out;
 }

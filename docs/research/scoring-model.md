@@ -496,3 +496,11 @@ The research thread gathered weather evidence for the 16 night snakes on the sha
 - **Brown Tree Snake:** humidity mattered on Guam, but Sydney records show no humidity pattern (39 records), so not used.
 - **Broad-headed Snake:** few timed records (23), none below 18 C, as its body-temperature study suggests, which the group curve already gives. Cloud (negative in the study) needs a day-cloud test with more records. Kept on the group curve.
 - **Red-naped, Small-eyed and the rest:** under 20 timed records, so the study findings are kept in their profiles and they stay on the shared curve until there is enough to test.
+
+## Quiet walks never lower a score (27 Dec 2026)
+
+Lucas: not finding anything must not ruin a spot's score, and only a lot of data from many different people should really move scores. A blank can be a call not yet identified, a FrogID result not back yet, or a miss.
+
+Before: each of his walks was half a trial against a tight prior, so blanks lowered find rates for every spot (5 blank walks on a species the model gave 60% took its rate to about 0.9 of the start, 20 blanks to about 0.7), and habitat lifts could mark down habitat his finds did not come from, to two thirds.
+
+Now (`FLOOR_K` in `src/scoring/calibrate.js`, `HABITAT_FLOOR` in `src/scoring/learn.js`): walks can only raise a find rate or a habitat, never below the starting numbers from the science and records. A blank still tempers a lift that finds made, so a lucky night is not taken as the rule. Presence was never touched by walks and still isn't. The internal check of predictions against real finds can still see every blank; it just does not feed the score.
