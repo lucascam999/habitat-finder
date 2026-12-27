@@ -1,7 +1,7 @@
 {
   "$id": "species-photos",
   "title": "Species ID photos",
-  "description": "At least three openly licensed iNaturalist photos per species, each showing something different (Lucas, 24 Dec 2026). The first is the main photo and the list thumbnail. Chosen by eye; scripts/species-photos.py gathers the candidates. Every licence here allows sharing with credit; NC ones not for profit, ND ones not as altered copies.",
+  "description": "At least three openly licensed iNaturalist photos per species, each showing something different (Lucas, 24 Dec 2026), then feature photos that each show one thing to identify it by, named in shows (Lucas, 28 Dec 2026). The first is the main photo and the list thumbnail. Chosen by eye; scripts/species-photos.py gathers the candidates. Every licence here allows sharing with credit; NC ones not for profit, ND ones not as altered copies.",
   "file": {
     "key": "photos"
   },
@@ -73,6 +73,22 @@
             "defensive",
             "another"
           ]
+        },
+        "shows": {
+          "description": "On a feature photo: the ID feature to look for in it, short and plain, no full stop. Only what the species' Intel profile or a lookalike record says (both sourced) and the photo clearly shows.",
+          "type": "string",
+          "pattern": "^.{8,80}$"
+        },
+        "focus": {
+          "description": "On a feature photo: where the feature is, as [across, down, width], each a percentage of the photo. The species page zooms in there; full screen still shows the whole photo. Never on an ND licence, which allows no altered copies.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
         },
         "by": {
           "description": "Photographer, as iNaturalist credits them.",
