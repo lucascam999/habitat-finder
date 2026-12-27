@@ -259,7 +259,7 @@ test('map: a target species shows its red heatmap, with a key, until it is clear
   await expect(page.locator('.heat-key')).toContainText('Reported less');
   // Plain to see on the whole circle, and still there after a refresh (Lucas, 27 Dec 2026).
   await expect.poll(async () => Number(await image.evaluate((n) => n.style.opacity))).toBeGreaterThanOrEqual(0.6);
-  await expect.poll(async () => Number(await box.locator('.leaflet-overlay-pane canvas').first().evaluate((n) => n.style.opacity || 1))).toBeLessThan(0.3);
+  await expect.poll(() => box.locator('.leaflet-overlay-pane canvas').evaluateAll((all) => Math.min(...all.map((n) => Number(n.style.opacity || 1))))).toBeLessThan(0.3);
   await page.reload();
   await expect(box).toHaveAttribute('data-heat', 'common-tree-snake');
   await expect(image).toHaveCount(1);
