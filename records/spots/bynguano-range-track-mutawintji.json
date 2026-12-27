@@ -1,0 +1,222 @@
+{
+  "id": "bynguano-range-track-mutawintji",
+  "name": "Bynguano Range track, Mutawintji",
+  "subareaId": "mutawintji",
+  "location": {
+    "lat": -31.279,
+    "lng": 142.316,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Homestead Creek picnic area",
+    "lat": -31.27817,
+    "lng": 142.29813,
+    "note": "Picnic area car park at the start of the gorge walks, named by NPWS.",
+    "nightGate": {
+      "status": "none",
+      "why": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/homestead-creek-campground/visitor-info",
+        "title": "NPWS: Homestead Creek campground visitor info",
+        "checked": "2026-12-27"
+      },
+      "wet": "dry-only",
+      "dirtKm": 14
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mutawintji-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Byngnano Range Walk",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bynguano-range-walking-track/visitor-info",
+      "title": "NPWS: Bynguano Range walking track visitor info: 7.5 km loop",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.279&lng=142.316&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 103,
+    "last90Days": 3,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Red rock ridge",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "inland-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Mulga and spinifex",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "curl-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "box-patterned-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Creek and red gums",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 6.5,
+    "ascentM": 143,
+    "surface": "Rough, steep and rocky"
+  },
+  "howTo": [
+    "Dragons sit up on rocks, logs and low shrubs on warm mornings.",
+    "Scan open sand, spinifex, trunks and rock faces by headlamp for geckos. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Four to six hours with scrambling: a daylight walk unless you know it well",
+    "Rock art here is fragile: never touch or wet the rock",
+    "Can reach 50 degrees in summer: go in autumn, winter or spring, or keep to the night",
+    "Very remote: carry plenty of water, food and fuel, and tell someone your plan",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bynguano-range-walking-track/visitor-info",
+        "title": "NPWS: Bynguano Range walking track visitor info: 7.5 km loop",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.279&lng=142.316&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Mutawintji"
+}

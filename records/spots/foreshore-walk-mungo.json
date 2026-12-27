@@ -1,0 +1,233 @@
+{
+  "id": "foreshore-walk-mungo",
+  "name": "Foreshore walk, Mungo",
+  "subareaId": "mungo",
+  "location": {
+    "lat": -33.713,
+    "lng": 143.023,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mungo Visitor Centre",
+    "lat": -33.72354,
+    "lng": 143.02693,
+    "note": "Large sealed car park, named by NPWS.",
+    "nightGate": {
+      "status": "none",
+      "why": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/main-campground/visitor-info",
+        "title": "NPWS: Main campground, Mungo visitor info",
+        "checked": "2026-12-27"
+      },
+      "wet": "dry-only"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mungo-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Foreshore Walk",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/foreshore-walk/visitor-info",
+      "title": "NPWS: Foreshore walk visitor info: starts at Mungo Visitor Centre",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.713&lng=143.023&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 85,
+    "last90Days": 4,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee and belah on sand",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "eastern-shovel-nosed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-beaked-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "hooded-scaly-foot",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "barred-wedge-snout",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-mallee-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "saltbush-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Saltbush lake edge",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "curl-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "saltbush-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.5,
+    "ascentM": 0,
+    "surface": "Formed track, short steep hills"
+  },
+  "howTo": [
+    "Scan open sand, spinifex, trunks and rock faces by headlamp for geckos. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Dragons sit up on rocks, logs and low shrubs on warm mornings.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Can reach 50 degrees in summer: go in autumn, winter or spring, or keep to the night",
+    "Very remote: carry plenty of water, food and fuel, and tell someone your plan",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/foreshore-walk/visitor-info",
+        "title": "NPWS: Foreshore walk visitor info: starts at Mungo Visitor Centre",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.713&lng=143.023&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Mungo"
+}

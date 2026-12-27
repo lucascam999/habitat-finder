@@ -1,0 +1,194 @@
+{
+  "id": "livingstone-loop-track",
+  "name": "Livingstone loop, south of Wagga",
+  "subareaId": "the-rock-livingstone",
+  "location": {
+    "lat": -35.354,
+    "lng": 147.344,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Livingstone trailhead",
+    "lat": -35.34335,
+    "lng": 147.3479,
+    "note": "Small clearing at the trackhead off Wrigleys Road, named by NPWS.",
+    "nightGate": {
+      "status": "none",
+      "why": "NPWS says the park is always open, though it can shut for bad weather or fire danger, and lists no night gate here."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/livingstone-loop-track/visitor-info",
+        "title": "NPWS: Livingstone multi-use track visitor info",
+        "checked": "2026-12-27"
+      },
+      "dirtKm": 3
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "livingstone-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Livingstone NP walking track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/livingstone-loop-track/visitor-info",
+      "title": "NPWS: Livingstone multi-use track visitor info: starts at the track head off Wrigleys Road",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.354&lng=147.344&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 3,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Dry forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "giant-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "inland-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Box woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "inland-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.2,
+    "ascentM": 97,
+    "surface": "Formed shared track"
+  },
+  "howTo": [
+    "Check trunks, bark edges, logs and rock faces by headlamp for geckos. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Lizards sun themselves on rocks and logs on warm mornings.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Old military shells may be buried in part of the park: keep to the formed trail and never dig or pick anything up",
+    "Shared with mountain bikes and horses",
+    "Very hot in summer: carry plenty of water",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/livingstone-loop-track/visitor-info",
+        "title": "NPWS: Livingstone multi-use track visitor info: starts at the track head off Wrigleys Road",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.354&lng=147.344&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Big Springs"
+}

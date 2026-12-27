@@ -59245,6 +59245,1899 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "sloanes-froglet",
+      "summary": "Tiny winter-calling froglet of the Riverina and Murray plains. Endangered.",
+      "when": {
+        "text": "Calls mostly from April to October, with a peak from June to September (FrogID).",
+        "peakMonths": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "triggers": {
+        "text": "Breeds in winter and early spring (FrogID), so cool, wet weather suits it, not summer storms.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Plants beside shallow, still water in grassland, woodland and disturbed ground that floods now and then (FrogID, NSW BioNet).",
+        "microhabitat": "Flooded grass and the planted edges of swamps, dams and ponds.",
+        "zones": [
+          "wetland-creek",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "On a cool, wet winter night, stop beside flooded grass and listen for a short metallic chick, chick, chick. Log it at area level only."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID and NSW BioNet: breeds in still, shallow water and ground that floods."
+      },
+      "identification": {
+        "features": "Grey or mustard-yellow back with bigger dark patches, grey bars on the upper lip, and unwebbed toes with no discs. Call: short metallic chicks, repeated often (FrogID, NSW BioNet).",
+        "size": "Up to 2 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Common Eastern Froglet",
+            "howToTell": "Looks almost the same. The call is the way to tell them apart (FrogID)."
+          },
+          {
+            "name": "Eastern Sign-bearing Froglet",
+            "howToTell": "Looks almost the same. The call is the way to tell them apart (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered in NSW and nationally (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=20088",
+          "title": "NSW BioNet profile: Sloane's Froglet",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/crinia-sloanei",
+          "title": "FrogID: Sloane's Froglet",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25228",
+          "title": "iNaturalist taxon: Crinia sloanei",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "painted-dragon",
+      "summary": "Colourful ground dragon of sandy saltbush and spinifex country. Breeding males flush blue and yellow.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Sun matters: it spends much of the day basking (via Wikipedia).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Shrubland and spinifex on sandy or salty soil in the dry inland, reaching central-western NSW (via Wikipedia).",
+        "microhabitat": "Short burrows at the foot of shrubs such as saltbush; low branches and fallen logs.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm, sunny morning, scan low branches and fallen wood at the edge of open sand. It runs to its burrow if you get close."
+      },
+      "identification": {
+        "features": "Short, deep head and fine even scales. Males are brown to orange with dark-edged pale bars over a dark back stripe, and turn blue on the lips and throat with yellow on the shoulders when breeding. Females are duller (via Wikipedia).",
+        "size": "About 7.5 cm snout to vent, 18 to 25 cm in all (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Mallee Dragon",
+            "howToTell": "Has no blue throat, and stays close to spinifex."
+          }
+        ]
+      },
+      "diet": "Mostly insects, including ants, caught by sitting and waiting (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenophorus_pictus",
+          "title": "Wikipedia: Ctenophorus pictus (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=pictus",
+          "title": "Reptile Database: Ctenophorus pictus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31226",
+          "title": "iNaturalist taxon: Ctenophorus pictus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "barred-wedge-snout",
+      "summary": "Tiny, quick striped skink of mallee and spinifex, with orange marks along its sides.",
+      "when": {
+        "text": "Breeds from October to February (via Wikipedia).",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days. It is most active early and late in the day (via Wikipedia).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry inland country from central-western NSW to Western Australia (via Wikipedia). Near Balranald it was tied to big, unbroken mallee (Simpson and others).",
+        "microhabitat": "Spinifex clumps under trees.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still beside spinifex or litter in the morning or late afternoon and watch for a small, fast skink."
+      },
+      "identification": {
+        "features": "Small skink with brown and orange stripes on the back and orange marks along the side (via Wikipedia).",
+        "size": "Up to 5 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Barred Wedge-snout Ctenotus",
+            "howToTell": "Very alike. A clear photo of the side is needed to tell small Ctenotus apart."
+          }
+        ]
+      },
+      "diet": "Mostly termites, with spiders, crickets, grasshoppers and beetles (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Keeps to a home range of only 40 to 60 square metres (via Wikipedia), so a record marks where it really lives.",
+        "unknown": "The study behind the figure was not read."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_schomburgkii",
+          "title": "Wikipedia: Ctenotus schomburgkii (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://publish.csiro.au/wr/Fulltext/wr23034",
+          "title": "Simpson and others: mallee reptiles near Balranald",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37051",
+          "title": "iNaturalist taxon: Ctenotus schomburgkii",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "unbanded-delma",
+      "summary": "Slim legless lizard of spinifex country, plain grey-brown with a pale yellow belly.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry country, often with spinifex (Ecolinc). It is recorded across southern and central Australia, including NSW (Reptile Database).",
+        "microhabitat": "In and around spinifex clumps.",
+        "zones": [
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly past spinifex and watch the gaps between clumps for a thin lizard sliding away. Look only: never pull a clump apart."
+      },
+      "identification": {
+        "features": "Grey-brown or dark green with dark edges to the scales, pale yellow or white below, and no dark or pale bands on the head and neck (Ecolinc, Reptile Database).",
+        "size": "Up to 10 cm snout to vent (Ecolinc), with a tail three times as long (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Burton's Legless Lizard",
+            "howToTell": "Has a long, wedge-shaped snout. This one has a short, rounded head."
+          },
+          {
+            "name": "Hooded Scaly-foot",
+            "howToTell": "Bigger, with keeled scales and a dark band on the neck."
+          }
+        ]
+      },
+      "diet": "Insects (Ecolinc).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://grasslands.ecolinc.vic.edu.au/fieldguide/fauna/unbanded-delma",
+          "title": "Ecolinc Victorian grasslands: Unbanded Delma",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Delma&species=butleri",
+          "title": "Reptile Database: Delma butleri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Delma_butleri",
+          "title": "Wikipedia: Delma butleri (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/36942",
+          "title": "iNaturalist taxon: Delma butleri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eastern-beaked-gecko",
+      "summary": "Thin little ground gecko with a beak-like snout, made for eating termites.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry country across the Murray-Darling side of NSW and Queensland, mostly where plants are sparse: floodplains, eucalypt woodland and mulga (via Wikipedia).",
+        "microhabitat": "Open ground at night; spider holes by day.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "From just after sunset, scan open sandy or red ground beside the track for small eyeshine and a thin gecko. Look only."
+      },
+      "identification": {
+        "features": "Snout ends in a small beak. Wavy pale patches down a dark back, pale spots on the head, a thin tail and slender toes with claws (via Wikipedia).",
+        "size": "Up to 5 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Box-patterned Gecko",
+            "howToTell": "Has a rounded snout, not a beak."
+          }
+        ]
+      },
+      "diet": "Only termites (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Rhynchoedura_ormsbyi",
+          "title": "Wikipedia: Rhynchoedura ormsbyi (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Rhynchoedura&species=ormsbyi",
+          "title": "Reptile Database: Rhynchoedura ormsbyi",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/146410",
+          "title": "iNaturalist taxon: Rhynchoedura ormsbyi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "strap-snouted-brown-snake",
+      "summary": "Slender, fast brown snake of the dry inland with a chisel-shaped snout. Highly venomous.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Hunts by day, and later into the evening in hot weather (Australian Museum).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dry grassland, shrubland, open woodland and dry forest, and farms, from central NSW to South Australia (Australian Museum).",
+        "microhabitat": "Under fallen timber and rock slabs, in old burrows and deep soil cracks.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga",
+          "grassy-woodland",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the track well ahead on warm days and give any brown snake plenty of room. Keep back and let it go: it is dangerously venomous."
+      },
+      "identification": {
+        "features": "Long and slim with a small head and a chisel-shaped snout from above. Pale to medium brown, often with darker bands towards the tail, and a red-orange ring around the pupil (Australian Museum).",
+        "size": "Up to about 1.5 m (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Brown Snake",
+            "howToTell": "Lacks the chisel-shaped snout. Treat both as dangerous and keep back."
+          }
+        ]
+      },
+      "diet": "Lizards, other snakes, young birds and small mammals such as mice (Australian Museum).",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Larger snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/western-brown-snakes/",
+          "title": "Australian Museum: Western Brown Snakes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Strap-snouted_brown_snake",
+          "title": "Wikipedia: Strap-snouted brown snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/111067",
+          "title": "iNaturalist taxon: Pseudonaja aspidorhyncha",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mallee-black-backed-snake",
+      "summary": "Small, glossy night snake of the mallee with a black head and a black stripe down its back.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group night snake evidence applies: warm, still nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Mallee, dry woodland and spinifex country across southern Australia, including western NSW (via Wikipedia).",
+        "microhabitat": "Under fallen timber, rocks and deep leaf litter, in soil cracks and old burrows.",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "On a hot, still night, scan the track and the edges of logs and litter for a small shiny snake. Look only and keep back: it is venomous."
+      },
+      "identification": {
+        "features": "Glossy black head and neck joined to a broad black stripe down the back, pale reddish-brown sides, and a cream or white belly (via Wikipedia).",
+        "size": "16 to 53 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Curl Snake",
+            "howToTell": "Has a dark head but no black stripe down the back."
+          },
+          {
+            "name": "Dwyer's Snake",
+            "howToTell": "Has a dark head patch that stops at the neck, with a plain brown back."
+          }
+        ]
+      },
+      "diet": "Small skinks and geckos, taken at night, and sometimes other small snakes (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Suta_nigriceps",
+          "title": "Wikipedia: Suta nigriceps (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Suta&species=nigriceps",
+          "title": "Reptile Database: Suta nigriceps",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1127951",
+          "title": "iNaturalist taxon: Suta nigriceps",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mallee-worm-lizard",
+      "summary": "Tiny pink-tailed legless lizard that burrows in red mallee sand and raids ant nests. Endangered.",
+      "when": {
+        "text": "Probably breeds in spring (NSW BioNet).",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Mallee woodland on red sand in the far south-west, mostly between Balranald and Gol Gol (NSW BioNet).",
+        "microhabitat": "Loose sand, leaf litter and mallee stumps, near spinifex.",
+        "zones": [
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Chance finds only. On a mild day, watch bare sand and litter beside the track. Never dig, rake or lift anything. Log it at area level only."
+      },
+      "identification": {
+        "features": "Worm-like, pale olive-brown or grey-brown with a reddish-brown head and a bright red-orange, blunt tail. No ear opening (NSW BioNet, via Wikipedia).",
+        "size": "About 13.5 cm snout to vent (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Pink-tailed Worm-lizard",
+            "howToTell": "Lives far to the east, under rocks in grassland, and has a pinker tail."
+          }
+        ]
+      },
+      "diet": "Eggs and young of small black ants (NSW BioNet).",
+      "conservation": "Endangered in NSW. Clearing, frequent fire, heavy grazing and packed-down soil are among its threats (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10060",
+          "title": "NSW BioNet profile: Mallee Worm-lizard",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Aprasia_inaurita",
+          "title": "Wikipedia: Aprasia inaurita (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/36958",
+          "title": "iNaturalist taxon: Aprasia inaurita",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "narrow-banded-snake",
+      "summary": "Little banded burrowing snake of the far north-west, seldom seen above the sand. Threatened.",
+      "when": {
+        "text": "Lays eggs in late spring and early summer (via Wikipedia).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Comes to the surface on warm nights to feed (via Wikipedia). No threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Open woodland and shrubland in north-western NSW, sometimes with spinifex (NSW BioNet).",
+        "microhabitat": "Under embedded logs and stumps, in soil cracks and beneath grass hummocks.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "On a warm night, scan sandy track and quiet dirt road for a small banded snake. Look only and keep back: it is mildly venomous. Never lift logs."
+      },
+      "identification": {
+        "features": "Ragged narrow black bands on a white and pink background, with dark blotches on the head and nape and a shovel-shaped snout (NSW BioNet, via Wikipedia).",
+        "size": "About 30 cm, up to 40 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Shovel-nosed Snake",
+            "howToTell": "Has neater pale-centred bands on a pink or red back, and lives further east."
+          }
+        ]
+      },
+      "diet": "Small skinks and their eggs (via Wikipedia).",
+      "conservation": "Vulnerable in NSW. Clearing, removing fallen timber and heavy grazing are among its threats (NSW BioNet).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10757",
+          "title": "NSW BioNet profile: Narrow-banded Snake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Brachyurophis_fasciolatus",
+          "title": "Wikipedia: Brachyurophis fasciolatus (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/318644",
+          "title": "iNaturalist taxon: Brachyurophis fasciolatus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "desert-froglet",
+      "summary": "Tiny inland froglet that chirps like a sparrow after summer rain.",
+      "when": {
+        "text": "Breeds in spring and summer after rain (FrogID).",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Breeds after rain (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Plants beside still water on black soil in north-western NSW and inland Queensland (FrogID).",
+        "microhabitat": "Plants at the edge of pools, swamps, dams and flooded grass.",
+        "zones": [
+          "wetland-creek",
+          "grassy-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "After rain, stop beside flooded ground and listen for a sparrow-like chirp, then scan the grassy edge."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "FrogID: breeds in swamps, temporary pools and flooded grassland."
+      },
+      "identification": {
+        "features": "Grey, brown, olive or reddish back with darker patches or stripes, often a triangle between the eyes, a white belly and unwebbed toes (FrogID).",
+        "size": "Up to 2 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Sign-bearing Froglet",
+            "howToTell": "Looks much the same. The call is the way to tell them apart (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/crinia-deserticola",
+          "title": "FrogID: Desert Froglet",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Crinia_deserticola",
+          "title": "Wikipedia: Crinia deserticola (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25225",
+          "title": "iNaturalist taxon: Crinia deserticola",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "barrier-range-dragon",
+      "summary": "Blue-grey rock dragon found only in the ranges around Mutawintji and Broken Hill. Endangered.",
+      "when": {
+        "text": "Breeding starts in the lead-up to spring and can run to early November (NSW Government fact sheet).",
+        "peakMonths": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "Active by day but not in the hottest hours, about 1 to 3 pm (via Wikipedia).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Rock outcrops in ranges and gorges with plenty of cracks (NSW BioNet).",
+        "microhabitat": "Prominent rocks near crevices.",
+        "zones": [
+          "heath-rock",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny spring morning, scan the tops of rocks along a gorge from the track. Keep well back and never move rock. Log it at area level only."
+      },
+      "needs": {
+        "ground": "rock",
+        "why": "NSW BioNet: restricted to rock outcrops in ranges and gorges."
+      },
+      "identification": {
+        "features": "Males are grey to pale blue with a black stripe along the side and orange and cream on the head and neck. Females are brown (via Wikipedia, NSW BioNet).",
+        "size": "Up to 22 cm in all (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Painted Dragon",
+            "howToTell": "Lives on sand, not rock, and has a deeper head and small dark back bars."
+          }
+        ]
+      },
+      "diet": "Beetles, termites and other small insects, and leaves and flowers (NSW Government fact sheet).",
+      "conservation": "Endangered in NSW. Goats that eat the plants and foul the crevices are its main threat (NSW Government fact sheet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10188",
+          "title": "NSW BioNet profile: Barrier Range Dragon",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/barrier-range-dragon-ctenophorus-mirrityana-fact-sheet-200494.pdf",
+          "title": "NSW Government: Barrier Range dragon fact sheet",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenophorus_mirrityana",
+          "title": "Wikipedia: Ctenophorus mirrityana (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/554062",
+          "title": "iNaturalist taxon: Ctenophorus mirrityana",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eastern-mallee-dragon",
+      "summary": "Small orange-brown dragon that lives among spinifex on red mallee sand.",
+      "when": {
+        "text": "Many adults die off from late December into January (via Wikipedia), so spring and early summer are the best bet.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Red sand plains and mallee with spinifex in south-western and central NSW (via Wikipedia).",
+        "microhabitat": "Bare sand between spinifex clumps.",
+        "zones": [
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, watch open red sand beside spinifex for a small lizard that sprints from clump to clump."
+      },
+      "identification": {
+        "features": "Pale brown to sandy orange with a pale stripe down each side edged in dark, dark blotches on the back and a dark chest patch on males (via Wikipedia).",
+        "size": "About 15.5 to 18 cm in all (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Painted Dragon",
+            "howToTell": "Stockier, with dark bars across the back, and males turn blue on the throat."
+          }
+        ]
+      },
+      "diet": "Not given for this species. Its close relative the Western Mallee Dragon eats mostly ants (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Eastern_mallee_dragon",
+          "title": "Wikipedia: Eastern mallee dragon (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=spinodomus",
+          "title": "Reptile Database: Ctenophorus spinodomus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1129160",
+          "title": "iNaturalist taxon: Ctenophorus spinodomus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "southern-mallee-ctenotus",
+      "summary": "Dark, neatly striped skink that lives in and on spinifex.",
+      "when": {
+        "text": "Breeds from October to February (via Wikipedia).",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Forages early to mid morning and late afternoon (via Wikipedia).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Mallee with spinifex in south-western NSW (via Wikipedia).",
+        "microhabitat": "In, on and beside spinifex in the open.",
+        "zones": [
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still near open spinifex in the morning and watch the bare ground beside the clumps."
+      },
+      "identification": {
+        "features": "Dark brown or black back and sides with 8 or 10 fine pale stripes and a white belly (via Wikipedia).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Barred Wedge-snout Ctenotus",
+            "howToTell": "Smaller, with orange marks on the side."
+          }
+        ]
+      },
+      "diet": "Bees, wasps, ants, spiders, beetles, termites, cockroaches and crickets (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_atlas",
+          "title": "Wikipedia: Ctenotus atlas (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=atlas",
+          "title": "Reptile Database: Ctenotus atlas",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37133",
+          "title": "iNaturalist taxon: Ctenotus atlas",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "short-clawed-ctenotus",
+      "summary": "Striped skink of the dry south-west, and little studied.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry country in western NSW, north-west Victoria and South Australia (Reptile Database). Records here come from the mallee and the ranges near Broken Hill (Atlas of Living Australia).",
+        "microhabitat": "Open ground beside low cover (judgement call from related species).",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the edges of low shrubs and spinifex on a sunny morning. A clear side-on photo helps."
+      },
+      "identification": {
+        "features": "Slender and long-tailed, with pale stripes along a brown back (read from the photos here).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Bigger and far more common, with a dark stripe edged in white down the back."
+          }
+        ]
+      },
+      "diet": "Not given for this species. Its relatives eat small insects and spiders.",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=brachyonyx",
+          "title": "Reptile Database: Ctenotus brachyonyx",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_brachyonyx",
+          "title": "Wikipedia: Ctenotus brachyonyx (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1250238",
+          "title": "iNaturalist taxon: Ctenotus brachyonyx",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "leonhardis-ctenotus",
+      "summary": "Slim brown desert skink with rows of pale side spots.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open grassland, spinifex sandplain and dry shrubland across inland Australia (via Wikipedia).",
+        "microhabitat": "Open ground among low shrubs and grass.",
+        "zones": [
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, watch the bare ground between low shrubs for a slim, fast skink."
+      },
+      "identification": {
+        "features": "Brown to ochre-brown, sometimes with a dark stripe down the middle of the back (via Wikipedia), and pale spots along the sides (read from the photos here).",
+        "size": "Up to 7.9 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Pale-rumped Ctenotus",
+            "howToTell": "Has bolder dark and white stripes and a reddish tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Its relatives eat small insects and spiders.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_leonhardii",
+          "title": "Wikipedia: Ctenotus leonhardii (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=leonhardii",
+          "title": "Reptile Database: Ctenotus leonhardii",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37085",
+          "title": "iNaturalist taxon: Ctenotus leonhardii",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "saltbush-ctenotus",
+      "summary": "Small spotted skink of stony saltbush plains.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry shrubland and stony plains with saltbush, reaching far western NSW (via Wikipedia).",
+        "microhabitat": "Under and beside rocks, logs and bushes on heavy, stony soil.",
+        "zones": [
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan stony ground beside saltbush on a sunny morning. Look only: never lift rocks."
+      },
+      "identification": {
+        "features": "Beige to brown, often shiny, with a dark stripe down the middle of the back, a broken pale side line and rows of white spots on a darker side (via Wikipedia).",
+        "size": "6 to 7.2 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Leonhardi's Ctenotus",
+            "howToTell": "Bigger, up to 7.9 cm. The two are close relatives and hard to tell apart."
+          }
+        ]
+      },
+      "diet": "Insects and spiders (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_olympicus",
+          "title": "Wikipedia: Ctenotus olympicus (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=olympicus",
+          "title": "Reptile Database: Ctenotus olympicus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37078",
+          "title": "iNaturalist taxon: Ctenotus olympicus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "pale-rumped-ctenotus",
+      "summary": "Boldly striped skink with a reddish tail, common on dry sand and loam.",
+      "when": {
+        "text": "Lays eggs in early summer (via Wikipedia).",
+        "peakMonths": [
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sandy and loamy dry country in western NSW, from Mungo to the far north-west (via Wikipedia).",
+        "microhabitat": "Low shrubs such as saltbush, bluebush and nitre bush.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the ground around low saltbush on a sunny morning. It darts between shrubs."
+      },
+      "identification": {
+        "features": "Blackish-brown stripes along the back, white spots on the sides between pale lines, and a reddish-brown tail (via Wikipedia).",
+        "size": "About 7.2 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Bigger, with a dark back stripe edged in white and no reddish tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Its relatives eat small insects and spiders.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Home range estimated at only 40 to 60 square metres (via Wikipedia), so a record marks where it really lives.",
+        "unknown": "The study behind the figure was not read."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_regius",
+          "title": "Wikipedia: Ctenotus regius (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=regius",
+          "title": "Reptile Database: Ctenotus regius",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37061",
+          "title": "iNaturalist taxon: Ctenotus regius",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "southern-rock-dtella",
+      "summary": "Lichen-patterned gecko of rocky hills in the dry west.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rocky outcrops and stony hills from central and western NSW to South Australia (via Wikipedia).",
+        "microhabitat": "Rock faces and crevices; sometimes thick bark and logs.",
+        "zones": [
+          "heath-rock",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "rock-wall"
+        ],
+        "text": "Shine slowly across rock faces beside the track for small eyeshine. Look only."
+      },
+      "needs": {
+        "ground": "rock",
+        "why": "Wikipedia, citing field guides: relies on rocky outcrops and stony hills."
+      },
+      "identification": {
+        "features": "Dull brown to grey-brown, speckled with white spots like patches of lichen, with a flat body and slim tail (via Wikipedia).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Eastern Tree Dtella",
+            "howToTell": "Mostly on trees, with a netted grey pattern instead of pale speckles."
+          }
+        ]
+      },
+      "diet": "Small insects and spiders (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Gehyra_lazelli",
+          "title": "Wikipedia: Gehyra lazelli (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=lazelli",
+          "title": "Reptile Database: Gehyra lazelli",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/101299",
+          "title": "iNaturalist taxon: Gehyra lazelli",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "desert-skink",
+      "summary": "Plain red-brown skink that digs its own burrow in desert sand and waits at the door.",
+      "when": {
+        "text": "Breeds from September to early May (via Wikipedia).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group gecko evidence applies: mild to warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry country with deep, loose sand and thin plant cover in western NSW (via Wikipedia).",
+        "microhabitat": "Mouth of its burrow, often on higher sand.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "From dusk, scan open sand for burrow mouths and look for a lizard sitting just inside. Never dig or block a burrow."
+      },
+      "identification": {
+        "features": "Pale to reddish brown with small cream spots, a pale belly and a long fourth toe (via Wikipedia).",
+        "size": "7.5 to 8.4 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Broad-banded Sand-swimmer",
+            "howToTell": "Has dark bands across the body. This one is plain with small pale spots."
+          }
+        ]
+      },
+      "diet": "Mostly ants and termites (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not measured in the sources read. It lives in its own burrow and mostly feeds close to the entrance (via Wikipedia).",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Liopholis_inornata",
+          "title": "Wikipedia: Liopholis inornata (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Liopholis&species=inornata",
+          "title": "Reptile Database: Liopholis inornata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38624",
+          "title": "iNaturalist taxon: Liopholis inornata",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "gibber-gecko",
+      "summary": "Blotched ground gecko of stony plains, saltbush and open woodland.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Mallee, open woodland, saltbush and sandy desert in central and southern inland NSW (via Wikipedia).",
+        "microhabitat": "Open ground at night; litter, holes and cracks by day.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Scan open ground on foot, or drive quiet dirt roads slowly on a warm night. Look only."
+      },
+      "identification": {
+        "features": "Pale fawn to dark brown with four or five dark W-shaped bars between the neck and hips, and tiny pale dots (via Wikipedia).",
+        "size": "Up to 8 cm in all (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Beaded Gecko",
+            "howToTell": "Has a cream band down the back edged like a string of beads, not W-shaped bars."
+          }
+        ]
+      },
+      "diet": "Small spiders, ants, cockroaches, crickets, termites and moths (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lucasium_byrnei",
+          "title": "Wikipedia: Lucasium byrnei (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lucasium&species=byrnei",
+          "title": "Reptile Database: Lucasium byrnei",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33183",
+          "title": "iNaturalist taxon: Lucasium byrnei",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "beaded-gecko",
+      "summary": "Slim red-brown ground gecko with a pale, beaded stripe. Common on mallee sand.",
+      "when": {
+        "text": "Breeds from late September to December (via Wikipedia).",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry woodland, mallee and spinifex sandhills in western NSW (via Wikipedia).",
+        "microhabitat": "Open sand at night; insect and spider holes by day.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Scan bare sand beside the track by headlamp, or drive quiet sandy roads slowly. Look only."
+      },
+      "identification": {
+        "features": "Reddish brown with a cream band down the back edged like a chain of beads, and pale blotches along the sides (via Wikipedia).",
+        "size": "About 7 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Gibber Gecko",
+            "howToTell": "Has W-shaped dark bars across the back, not a pale band down it."
+          }
+        ]
+      },
+      "diet": "Mainly insects (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lucasium_damaeum",
+          "title": "Wikipedia: Lucasium damaeum (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lucasium&species=damaeum",
+          "title": "Reptile Database: Lucasium damaeum",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/34334",
+          "title": "iNaturalist taxon: Lucasium damaeum",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "smooth-knob-tailed-gecko",
+      "summary": "Big-headed, big-eyed desert gecko with a carrot-shaped tail that ends in a tiny knob.",
+      "when": {
+        "text": "Breeds from October to March (via Wikipedia).",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Hunts at night, above all after rain, and stays active at lower temperatures than other desert geckos (via Wikipedia).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dry woodland, scrub, spinifex and dunes in western NSW (via Wikipedia).",
+        "microhabitat": "Open sand between shrubs and spinifex; burrows by day.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Walk slow laps of open sand after dark and watch for bright eyeshine low to the ground. Look only."
+      },
+      "identification": {
+        "features": "Robust, with a big triangular head, very large eyes, thin legs and a short, flat, carrot-shaped tail ending in a knob (via Wikipedia).",
+        "size": "8 to 10 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Thick-tailed Gecko",
+            "howToTell": "Has rows of white or yellow spots and a plump tail with no knob on the end."
+          }
+        ]
+      },
+      "diet": "Spiders, grasshoppers, beetles, cockroaches, scorpions, centipedes and small geckos (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Nephrurus_levis",
+          "title": "Wikipedia: Nephrurus levis (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Nephrurus&species=levis",
+          "title": "Reptile Database: Nephrurus levis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/34191",
+          "title": "iNaturalist taxon: Nephrurus levis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "inland-velvet-gecko",
+      "summary": "Purple-brown velvet gecko with pale bands, on trees and rock in the dry west.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Western NSW and inland Queensland, mostly in woodland and on rock (via Wikipedia).",
+        "microhabitat": "Hollows and bark of small trees such as belah; rock cracks.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "rock-wall"
+        ],
+        "text": "Shine up trunks with hollows and loose bark, and across rock faces. Look only: never pull bark."
+      },
+      "identification": {
+        "features": "Purplish brown with five or six pale bands, clearest in young ones, yellow flecks in adults and a thick tail (via Wikipedia).",
+        "size": "About 9 cm snout to vent, up to 10.8 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Robust Velvet Gecko",
+            "howToTell": "Has big square pale blotches down the back, not bands, and lives further east."
+          }
+        ]
+      },
+      "diet": "Insects and other small animals, and sap (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Oedura_cincta",
+          "title": "Wikipedia: Oedura cincta (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Oedura&species=cincta",
+          "title": "Reptile Database: Oedura cincta",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/540002",
+          "title": "iNaturalist taxon: Oedura cincta",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "border-beaked-gecko",
+      "summary": "Thin, spotted ground gecko with a beak-like snout, from the far north-west corner.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open, dry ground in the far west of NSW and into South Australia and Queensland (via Wikipedia, Atlas of Living Australia).",
+        "microhabitat": "Open ground at night; old burrows and soil cracks by day.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "From just after sunset, scan open red ground for a very thin gecko. Look only."
+      },
+      "identification": {
+        "features": "Reddish brown with many whitish or yellow spots, big eyes and a short, pointed, beak-like snout (via Wikipedia).",
+        "size": "Up to 9.5 cm in all (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Beaked Gecko",
+            "howToTell": "Almost the same to look at. It lives further east, so the place is the best clue."
+          }
+        ]
+      },
+      "diet": "Mostly termites, with some spiders (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Rhynchoedura_angusta",
+          "title": "Wikipedia: Rhynchoedura angusta (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Rhynchoedura&species=angusta",
+          "title": "Reptile Database: Rhynchoedura angusta",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/146407",
+          "title": "iNaturalist taxon: Rhynchoedura angusta",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "jewelled-gecko",
+      "summary": "Small dark gecko dotted with white, living only in spinifex. Threatened.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Seen moving between spinifex clumps in stormy weather (NSW BioNet).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Spinifex on red sand in the far south-west, from Menindee to the Murray and east to Hatfield (NSW BioNet).",
+        "microhabitat": "Inside and on the outside of spinifex clumps.",
+        "zones": [
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Shine slowly over the outside of spinifex clumps from the track. Never pull a clump apart. Log it at area level only."
+      },
+      "identification": {
+        "features": "Dark brown to velvety grey or black with scattered small white spots, each edged in black, and a short plump tail with no spines (NSW BioNet).",
+        "size": "About 4.5 cm snout to vent (NSW BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Southern Spiny-tailed Gecko",
+            "howToTell": "Bigger and pale grey, with rows of orange-brown spines on the tail."
+          }
+        ]
+      },
+      "diet": "Small crickets, caterpillars, termites, spiders, cockroaches and moths (NSW BioNet).",
+      "conservation": "Vulnerable in NSW. Clearing, grazing, frequent fire, cats and foxes are among its threats (NSW BioNet, via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10230",
+          "title": "NSW BioNet profile: Jewelled Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Strophurus_elderi",
+          "title": "Wikipedia: Strophurus elderi (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33211",
+          "title": "iNaturalist taxon: Strophurus elderi",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "saltbush-morethia",
+      "summary": "Small olive-grey skink that lives around saltbush. Breeding males flush orange below.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry shrubland, above all saltbush, in western NSW (via Wikipedia).",
+        "microhabitat": "Foot of saltbush and other low shrubs, and bare sand beside them.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the shade line at the foot of saltbush on a mild, sunny day."
+      },
+      "identification": {
+        "features": "Grey or olive-grey with dark, speckled bands along the sides and a broken white line through the ear (via Wikipedia).",
+        "size": "About 5 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Boulenger's Skink",
+            "howToTell": "Has a clean, unbroken white stripe along the side. This one is broken and speckled."
+          }
+        ]
+      },
+      "diet": "Insects (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Morethia_adelaidensis",
+          "title": "Wikipedia: Morethia adelaidensis (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Morethia&species=adelaidensis",
+          "title": "Reptile Database: Morethia adelaidensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37921",
+          "title": "iNaturalist taxon: Morethia adelaidensis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "painted-burrowing-frog",
+      "summary": "Plump burrowing frog of the far south-west mallee, up only after heavy rain. Endangered in NSW.",
+      "when": {
+        "text": "Breeds from late summer to spring after heavy rain (FrogID).",
+        "peakMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "triggers": {
+        "text": "Comes up only after heavy rain (NSW BioNet). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Mallee, woodland, grassland and farmland in the far south-west, in and around flooded ground (NSW BioNet).",
+        "microhabitat": "Flooded claypans, roadside pools, ditches and farm dams; under the ground in dry times.",
+        "zones": [
+          "mallee-woodland",
+          "wetland-creek",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "road-cruise"
+        ],
+        "text": "After heavy rain, listen at flooded claypans and roadside pools for a long trill. On dry nights expect none. Log it at area level only."
+      },
+      "needs": {
+        "ephemeral": true,
+        "water": "wide",
+        "why": "NSW BioNet and FrogID: breeds in flooded claypans, temporary pools and dams after heavy rain."
+      },
+      "identification": {
+        "features": "Yellow-brown or grey with darker patches, a pale line down the middle, a white belly, a vertical pupil and a black digging spade on each back foot (FrogID, NSW BioNet).",
+        "size": "Up to 6.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Sudell's Frog",
+            "howToTell": "Smaller and has a different call (FrogID). Record the call to tell them apart."
+          }
+        ]
+      },
+      "diet": "Not well known; probably many kinds of small animals (NSW BioNet).",
+      "conservation": "Endangered in NSW. Fewer than 30 have been found in the state (NSW BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs that burrow default to high fidelity.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/neobatrachus-pictus",
+          "title": "FrogID: Painted Burrowing Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10553",
+          "title": "NSW BioNet profile: Painted Burrowing Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/22075",
+          "title": "iNaturalist taxon: Neobatrachus pictus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "western-brown-snake",
+      "summary": "Fast, slim desert brown snake that comes in many colours. Highly venomous.",
+      "when": {
+        "text": "Not studied in the sources read.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Hunts by day, and later into the evening in hot weather (Australian Museum).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dry grassland, shrubland, open woodland and farms (Australian Museum). In NSW it is a snake of the far west.",
+        "microhabitat": "Under fallen timber and rock slabs, in old burrows and deep soil cracks.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the track well ahead on warm days and give any brown snake plenty of room. Keep back and let it go: it is dangerously venomous."
+      },
+      "identification": {
+        "features": "Slender with a narrow head. Colour runs from light brown to almost black; one form is orange with a black head, another has a pale head and grey nape (via Wikipedia).",
+        "size": "About 1.2 m, up to 2 m (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Strap-snouted Brown Snake",
+            "howToTell": "Has a chisel-shaped snout from above. Treat both as dangerous and keep back."
+          }
+        ]
+      },
+      "diet": "Lizards, other snakes, young birds and small mammals (Australian Museum).",
+      "conservation": "Not listed in NSW or nationally.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Larger snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://australian.museum/learn/animals/reptiles/western-brown-snakes/",
+          "title": "Australian Museum: Western Brown Snakes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Western_brown_snake",
+          "title": "Wikipedia: Western brown snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/111069",
+          "title": "iNaturalist taxon: Pseudonaja mengdeni",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "eyrean-earless-dragon",
+      "summary": "Small stone-coloured dragon that stands upright like a tiny meerkat.",
+      "when": {
+        "text": "Breeds from early spring to mid autumn (via Wikipedia).",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry open plains and shrubland in inland NSW and beyond (via Wikipedia).",
+        "microhabitat": "Stones and clods on open ground.",
+        "zones": [
+          "saltbush-mulga",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan small stones on open plains on a sunny morning. It sits still and looks like one of them."
+      },
+      "identification": {
+        "features": "Red-brown to brown with four to six broken dark bands, banded legs and tail, and no visible ear opening. Older females can be plain (via Wikipedia).",
+        "size": "4.6 to 7.2 cm snout to vent for adult females (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Painted Dragon",
+            "howToTell": "Has a visible ear opening and blue on the throat of breeding males."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Tympanocryptis_tetraporophora",
+          "title": "Wikipedia: Tympanocryptis tetraporophora (used only for statements it cites to a named source)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=tetraporophora",
+          "title": "Reptile Database: Tympanocryptis tetraporophora",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31341",
+          "title": "iNaturalist taxon: Tympanocryptis tetraporophora",
+          "checked": "2026-12-27"
+        }
+      ]
     }
   ]
 }
