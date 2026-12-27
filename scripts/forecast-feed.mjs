@@ -77,7 +77,7 @@ async function main() {
   const ask = async (url) => {
     let body = null;
     for (let attempt = 0; attempt < 4 && !body; attempt++) {
-      const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-forecast-feed' } }).catch(() => null);
+      const res = await fetch(url, { headers: { 'User-Agent': 'herp-forecast-feed' } }).catch(() => null);
       if (res?.ok) body = await res.json();
       else { console.error(`HTTP ${res?.status ?? 'error'}, retry`); await sleep(65000); }
     }

@@ -32,7 +32,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-data/0.1' } });
+      const res = await fetch(url, { headers: { 'User-Agent': 'herp-data/0.1' } });
       if (res.ok) return await res.json();
       console.warn(`HTTP ${res.status} ${url}`);
     } catch (e) {

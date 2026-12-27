@@ -105,7 +105,7 @@ export function feedFor(spot, resp, byTaxon, today, near = {}) {
 
 async function get(url) {
   for (let attempt = 1; attempt <= 3; attempt++) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-data/0.1' } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'herp-data/0.1' } });
     if (res.ok) return res.json();
     await new Promise((r) => setTimeout(r, 3000 * attempt));
   }

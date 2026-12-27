@@ -91,7 +91,7 @@ def dem(box, cache):
             continue
         url = f'{DEM}?bbox={x0},{y0},{x1},{y1}&bboxSR=28356&imageSR=28356&size={w},{h}&format=tiff&pixelType=F32&noData=-9999&interpolation=RSP_BilinearInterpolation&f=image'
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'habitat-finder-data/0.1'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'herp-data/0.1'})
             f.write_bytes(urllib.request.urlopen(req, timeout=180).read())
             with rasterio.open(f) as d:
                 if (d.read(1) > -9000).mean() > 0.5:

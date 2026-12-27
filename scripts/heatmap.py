@@ -41,8 +41,9 @@ SOUTH, NORTH, WEST, EAST = -37.8, -27.8, 147.8, 153.8
 CELL = 0.04
 H, W = round((NORTH - SOUTH) / CELL), round((EAST - WEST) / CELL)
 BROAD = 5  # squares across a 0.2 degree pool
-# Two boxes, because some names mean another animal north of 30 S (species-ranges.py).
-BOXES = [(SOUTH, -30.0001, WEST, EAST - 0.0001), (-30.0, NORTH - 0.0001, WEST, EAST - 0.0001)]
+# Split where some names start to mean another animal (species-ranges.py): about Taree on the coast, and 30 S.
+BOXES = [(SOUTH, -32.0001, WEST, EAST - 0.0001), (-32.0, -30.0001, WEST, 151.5999), (-32.0, -30.0001, 151.6, EAST - 0.0001),
+         (-30.0, NORTH - 0.0001, WEST, EAST - 0.0001)]
 # Judgement calls: they set how smooth the picture is, never a score.
 THIN = 30
 BLUR = 1.3  # squares, about 5 km

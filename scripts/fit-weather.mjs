@@ -42,7 +42,7 @@ const BINS = {
 async function getJson(url) {
   for (let i = 0; i < 5; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'habitat-finder-refit' } });
+      const r = await fetch(url, { headers: { 'User-Agent': 'herp-refit' } });
       if (r.ok) return await r.json();
       console.error(`HTTP ${r.status}`);
     } catch (e) {

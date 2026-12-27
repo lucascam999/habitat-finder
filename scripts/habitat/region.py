@@ -30,7 +30,7 @@ Writes per tile, under <out-dir>:
   checks/x_y.json       {"tile", "shapes", "overlaps", "unmapped": {formation: m2}}
 combine.py then numbers the communities, links zone shapes across tiles and writes the overview.
 """
-import json, math, os, re, sys, time, urllib.parse, urllib.request
+import json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import numpy as np
 import shapely
 from shapely.geometry import shape, mapping, box
@@ -109,7 +109,7 @@ def get(url, tries=5):
     for i in range(tries):
         try:
             # spatial.industry.nsw.gov.au refuses Python's default user agent.
-            req = urllib.request.Request(url, headers={'User-Agent': 'habitat-finder-build (github.com/lucascam999/habitat-finder)'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'herp-data-build'})
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except Exception:  # network hiccup or a busy server: back off and retry
@@ -126,12 +126,29 @@ def query(url, bounds, where, fields, order='OBJECTID', page=1000, extra=None):
              'inSR': 4326, 'outSR': 4326, 'spatialRel': 'esriSpatialRelIntersects',
              'orderByFields': order, 'resultOffset': offset, 'resultRecordCount': page, 'f': 'geojson'}
         q.update(extra or {})
-        data = get(f'{url}/query?{urllib.parse.urlencode(q)}')
+        try:
+            data = get(f'{url}/query?{urllib.parse.urlencode(q)}', tries=2)
+        except urllib.error.HTTPError:  # too heavy for the server in one go
+            return query_by_id(url, q)
         got = data.get('features', [])
         feats += [f for f in got if f.get('geometry')]
         if len(got) < page and not data.get('exceededTransferLimit'):
             return feats
         offset += page
+
+
+def query_by_id(url, q):
+    """The same query, a few shapes at a time. Some shapes are 20 MB each, and a
+    full page of them makes the server give up (HTTP 500)."""
+    ids = get(f'{url}/query?{urllib.parse.urlencode({**q, "returnIdsOnly": "true", "returnGeometry": "false", "f": "json", "resultOffset": 0})}').get('objectIds') or []
+    feats = []
+    for i in range(0, len(ids), 10):
+        few = {k: v for k, v in q.items() if k not in ('resultOffset', 'resultRecordCount', 'geometry', 'geometryType', 'spatialRel', 'where')}
+        got = get(f'{url}/query?{urllib.parse.urlencode({**few, "objectIds": ",".join(map(str, ids[i:i + 10]))})}').get('features', [])
+        feats += [f for f in got if f.get('geometry')]
+    if len(feats) < len(ids) * 0.9:
+        raise RuntimeError(f'{url}: only {len(feats)} of {len(ids)} shapes came back')
+    return feats
 
 
 def metre_grid(lat):

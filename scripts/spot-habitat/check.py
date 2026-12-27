@@ -30,7 +30,7 @@ Sources: NSW Water Theme HydroLine, NSW Seamless Geology, DCCEEW Estuaries, NPWS
 Government, CC BY); ESA WorldCover 2021 v200 (CC BY 4.0, 10 m satellite land
 cover); the app's own habitat and rock tiles.
 """
-import hashlib, importlib.util, json, math, subprocess, sys
+import hashlib, importlib.util, json, math, os, subprocess, sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -198,7 +198,7 @@ def is_clean(c):
 
 @lru_cache(None)
 def habitat_tile(x, y):
-    f = ROOT / 'data' / 'habitat' / 'zones' / f'{x}_{y}.json'
+    f = Path(os.environ.get('HABITAT_DIR') or ROOT / 'data' / 'habitat') / 'zones' / f'{x}_{y}.json'
     # Features without "z" are tidal swamp shapes, not one of the 4 habitats.
     return [(p['properties']['z'], metres(shape(p['geometry']).buffer(0))) for p in json.loads(f.read_text())['features'] if 'z' in p['properties']] if f.exists() else []
 
