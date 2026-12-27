@@ -58,15 +58,15 @@ test('broken or missing phone data is ignored and phone edits win', () => {
   assert.deepEqual(learnFromWalks([]).habitat, { groups: {}, species: {} });
 });
 
-test('scores: presence stays put, rock spots gain more than gully spots, and the shift is labelled', () => {
+test('scores: walks move no score for now (Lucas, 27 Dec), and presence stays put', () => {
   const spot = { id: 'test-spot', zones: [{ name: 'Rock', habitat: 'heath-rock', targets: [{ speciesId: 'gecko-a', group: 'geckos', likelihood: 'possible' }] }] };
   const run = (calibration, mix) => scoreSpot({ spot, groupModels, profiles: new Map([['gecko-a', { id: 'gecko-a', group: 'geckos', p2: 0.4, season: Array(12).fill(1), hour: Array(24).fill(1), share: 0.01 }]]), inputs: { geckos: { temp: 24, humidity: 70, rain72: 5, wind: 5, gust: 10, moonUp: 0 } }, date: '2026-01-20', calibration, mix }).groups.geckos.species[0];
   const learnt = learnFromWalks(many(8, { zone: 'heath-rock' }));
   const [plain, rock, gully] = [run(null), run(learnt, { 'heath-rock': 100 }), run(learnt, { 'wet-forest-gully': 100 })];
   assert.equal(rock.presence, plain.presence);
-  assert.ok(rock.today > gully.today && rock.today > plain.today);
-  assert.equal(rock.without, plain.today);
-  assert.match(walkNote(rock), /^up from \d+% from your walks$/);
+  assert.equal(rock.today, plain.today);
+  assert.equal(gully.today, plain.today);
+  assert.equal(walkNote(rock), null);
   assert.equal(walkNote(plain), null);
 });
 
@@ -84,11 +84,10 @@ test('species page: counts, where it was found, and what differs from the profil
   assert.match(w.summary, /Found on 3 of 3 walks/);
   assert.deepEqual(w.rows.find(([k]) => k === 'Habitat'), ['Habitat', 'heath and rock (3)']);
   assert.match(w.differs, /heath and rock/);
-  assert.match(w.effect, /up about \d+%/);
-  assert.match(speciesFromWalks('gecko-a', logs, {}).effect, /switched off/);
+  assert.match(w.effect, /do not change any scores/);
   assert.equal(speciesFromWalks('nobody', logs, { learnt }), null);
   assert.equal(biggestShifts(learnt, () => 'geckos')[0].id, 'gecko-a');
   // A species he never found can still rise with its group, and says so.
   const other = logs.map((l) => ({ ...l, targets: [...l.targets, { ...target('gecko-b'), presence: 0.05 }] }));
-  assert.match(speciesFromWalks('gecko-b', other, { learnt: learnFromWalks(other) }).effect, /rest of its group/);
+  assert.doesNotMatch(speciesFromWalks('gecko-b', other, { learnt: learnFromWalks(other) }).effect, /rest of its group/);
 });

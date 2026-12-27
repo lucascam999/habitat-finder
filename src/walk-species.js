@@ -3,6 +3,7 @@
 // the researched profile.
 import { TAPS, microOf } from './microhabitat.js';
 import { LAND } from './terrain.js';
+import { WALKS_MOVE_SCORES } from './scoring/learn.js';
 
 const ZONES = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', 'grassy-woodland': 'grassy woodland and grassland', 'mallee-woodland': 'mallee and dry inland woodland', 'saltbush-mulga': 'saltbush and mulga' };
 const s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -44,11 +45,12 @@ export function speciesFromWalks(id, logs, { learnt = null, locOf = () => null, 
   const moved = about(rate);
   const summary = e.looked ? `Found on ${e.found} of ${s(e.looked, 'walk')} where it was a chance. The scores expected about ${e.expected < 0.95 ? (e.expected < 0.1 ? 'none' : e.expected.toFixed(1)) : Math.round(e.expected * 10) / 10}.`
     : `Found on ${s(hits.length, 'walk')}, with no saved chances to compare with.`;
-  const effect = !learnt ? 'Your walks are switched off for scores.'
+  const effect = !WALKS_MOVE_SCORES ? 'Your walks do not change any scores: one person\'s walks are too few to go on, so the scores rest on everyone\'s records. A find you post to iNaturalist counts like anyone else\'s.'
+    : !learnt ? 'Your walks are switched off for scores.'
     : moved || by.length ? `Your walks move how easily it is found ${[moved ? `${moved} everywhere` : null, ...by.map(([z, w]) => `${w} in ${ZONES[z]}`)].filter(Boolean).join(', ')}. They never change where it is thought to live.`
       : 'Too little so far to move its scores.';
   const odd = profileZones.length ? count(zones).filter(([z]) => !profileZones.includes(z)) : [];
-  const lent = !e.found && rate > 1 && moved ? ' That comes from the rest of its group, which you find more often than the scores expected.' : '';
+  const lent = WALKS_MOVE_SCORES && !e.found && rate > 1 && moved ? ' That comes from the rest of its group, which you find more often than the scores expected.' : '';
   return { summary, effect: effect + lent, rows, differs: odd.length ? `You found it in ${odd.map(([z]) => ZONES[z]).join(' and ')}, which its profile does not list. The pin or the map can be out, so more finds would settle it.` : null };
 }
 
