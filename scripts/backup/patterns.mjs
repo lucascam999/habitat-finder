@@ -12,6 +12,7 @@ import { learnFromWalks, mergeLogs } from '../../src/scoring/learn.js';
 import { findPatterns, walkRow } from '../../src/walk-patterns.js';
 import { biggestShifts } from '../../src/walk-species.js';
 import { sync } from '../records/sync.mjs';
+import { MIN_WALKS, walkCheck } from '../scorecard/core.mjs';
 import { alike, surprise, surprises } from './patterns-core.mjs';
 
 if (process.env.GITHUB_ACTIONS) { console.error('Not in GitHub Actions: its logs are public.'); process.exit(1); }
@@ -71,6 +72,8 @@ line(`MARK ${mark}`);
 line(`WALKS ${logs.length}: ${walks.length} from the backup, ${logs.length - walks.length} that came with the app`);
 line('\nEACH WALK (group: species found / expected)');
 for (const n of nights) line(`- ${n.id}: ${Object.entries(n.gaps).map(([g, x]) => `${g} ${x.found}/${x.expected}`).join(', ') || 'no saved chances'} | ${Object.entries(n.factors).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+line(`\nDO THE PERCENTAGES COME TRUE (needs ${MIN_WALKS} walks; blanks are never held against a score)`);
+for (const x of walkCheck(nights.map((n) => Object.entries(n.gaps).map(([group, g]) => ({ group, expected: g.expected, found: g.found }))))) line(`- ${x.group}: ${x.found} found, ${x.expected} expected over ${x.walks} walks${x.range ? `, found ${x.range[0]} to ${x.range[1]} times as many` : ''}: ${x.verdict === 'too few' ? 'too few walks to judge' : x.verdict === 'harsh' ? 'TOO HARSH' : 'nothing clear'}`);
 line(`\nWHAT THE WALKED SPOTS SHARE (${walked.length} spots against ${pool.length} walks within ${REACH_M / 1000} km)`);
 for (const r of alike(walked, pool)) line(`- ${r.holds ? 'HOLDS UP' : 'idea only'}: ${r.key}, his average ${r.yours} (${r.range.join(' to ')}, ${r.spots} spots), typical ${r.typical}. Luck ${r.luck}, corrected ${r.corrected}`);
 line('\nWHAT SURPRISES GO WITH');
