@@ -103,7 +103,7 @@
               },
               "pollution": {
                 "type": "object",
-                "description": "Pollution sources the NSW EPA lists beside the walk (besideM) or upstream of a creek within 100 m of it (km along the creek), from scripts/spot-habitat/pollution.py, refreshed weekly. An empty list means none is listed, never that the water is clean. smallHit: small creeks (order 1 and 2) within 300 m that run below a source, PFAS sites left out. warn and the distances are judgement calls.",
+                "description": "Pollution sources the state's environment authority lists beside the walk (besideM) or upstream of a creek within 100 m of it (km along the creek), from scripts/spot-habitat/pollution.py, refreshed weekly. An empty list means none is listed, never that the water is clean. smallHit: small creeks (order 1 and 2) within 300 m that run below a source, PFAS sites left out. unknown: the state publishes no list. warn and the distances are judgement calls.",
                 "additionalProperties": false,
                 "required": ["sources", "smallHit"],
                 "properties": {
@@ -112,7 +112,7 @@
                     "what": { "type": "string", "minLength": 1 }, "place": { "type": "string", "minLength": 1 }, "creek": { "type": "string", "minLength": 1 },
                     "km": { "type": "number", "minimum": 0 }, "besideM": { "type": "integer", "minimum": 0 }, "warn": { "type": "boolean" },
                     "licence": { "type": "integer" }, "url": { "type": "string", "pattern": "^https://" } } } },
-                  "smallHit": { "type": "integer", "minimum": 0 }
+                  "unknown": { "const": true }, "smallHit": { "type": "integer", "minimum": 0 }
                 }
               },
               "burntPct": { "$ref": "#/$defs/pct" }

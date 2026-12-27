@@ -37,7 +37,7 @@ rests on the maps without condition, so mown parkland can still count.
 check.py runs this for every new or changed spot. Outside the repo's habitat
 build it needs HABITAT_DIR, as water.py does.
 """
-import json, math, os, subprocess, sys, time, urllib.parse, urllib.request
+import importlib.util, json, math, os, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -65,6 +65,11 @@ DEGRADED = ("DistName IN ('31: Parkland open understorey','24: Urban mixed use',
             "'51: Evidence of cultivation') OR UstorName IN ('20: Weeds and exotics','24: Urban and hard surface') "
             "OR (DiSevName LIKE '4:%' AND DistName IN ('13: Weeds','19: Clearing/Part clearing','30: Soil disturbance','32: African Olive','27: Pittosporum'))")
 NOT_BUSH = (40, 50)       # cropland, built-up: never bush, whatever a vegetation map says
+
+
+spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
 
 
 def tiles(box):
@@ -122,6 +127,8 @@ def metro(box, where, cache, geometry=True):
     name = Path(cache) / ('metro_%s_%d.json' % ('_'.join('%.4f' % v for v in box), hash(where) % 10 ** 8 if geometry else 0))
     if name.exists():
         return json.loads(name.read_text())
+    if 'NSW' not in states.states_in(box):
+        return []  # no map of bush condition there: `condition` is saved as false
     out = []
     while True:
         q = urllib.parse.urlencode({'where': where, 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326,

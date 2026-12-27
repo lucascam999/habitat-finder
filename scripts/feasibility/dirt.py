@@ -22,19 +22,35 @@ STEP, NEAR = 50, 25  # metres
 # Marked unsealed on the road map, but the land manager says the road is sealed. Name: its page, read on the date.
 SEALED = {'BALD ROCK ACCESS': 'https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-walk/visitor-info (27 Dec 2026)'}
 CELL = 0.1  # degrees: roads are fetched in squares this size
+spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
 
 
-KX, KY = 111320 * math.cos(math.radians(-33.5)), 110574  # one scale for all of it: out by a percent or two at the edges
+LAT = -33.5  # NSW is measured with one scale: out by a percent or two at the edges
+KX, KY = 111320 * math.cos(math.radians(LAT)), 110574
 
 
 def flat(lng, lat):
     return lng * KX, lat * KY
 
 
+def lines_in(features):
+    """[(surface, line in metres)] for these road features."""
+    out = []
+    for f in features:
+        g = f['geometry']
+        for line in [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']:
+            if len(line) > 1: out.append((1 if f['properties'].get('roadnamebase') in SEALED else f['properties']['surface'], LineString([flat(p[0], p[1]) for p in line])))
+    return out
+
+
 def square(key, where):
     x, y = key
-    out, offset = [], 0
-    while True:
+    box = (x * CELL, y * CELL, (x + 1) * CELL, (y + 1) * CELL)
+    extra, nsw = states.other(ROADS, box, where)
+    out, offset = lines_in(extra), 0
+    while nsw:
         q = urllib.parse.urlencode({'where': where, 'geometry': f'{x * CELL},{y * CELL},{(x + 1) * CELL},{(y + 1) * CELL}',
                                     'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326, 'spatialRel': 'esriSpatialRelIntersects',
                                     'outFields': 'surface,roadnamebase', 'resultOffset': offset, 'resultRecordCount': 1000, 'f': 'geojson'})
@@ -45,12 +61,10 @@ def square(key, where):
             except Exception:
                 if attempt == 4: raise
                 time.sleep(2 ** attempt)
-        for f in page:
-            g = f['geometry']
-            for line in [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']:
-                if len(line) > 1: out.append((1 if f['properties'].get('roadnamebase') in SEALED else f['properties']['surface'], LineString([flat(p[0], p[1]) for p in line])))
+        out += lines_in(page)
         if len(page) < 1000: return out
         offset += 1000
+    return out
 
 
 def surfaces(points, where):
@@ -77,6 +91,15 @@ def along(way):
 
 def measure_all(spots, roads):
     """{spot id: metres of dirt on the drive in}"""
+    global KX
+    out = {}
+    for lat, group in states.bands(spots, lambda s: (s['parking']['lat'], s['parking']['lng']), LAT):
+        KX = 111320 * math.cos(math.radians(lat))
+        out.update(measure_band(group, roads))
+    return out
+
+
+def measure_band(spots, roads):
     ways = {s['id']: roads.way_out(s['parking']['lat'], s['parking']['lng'], gate=3000, track=3) for s in spots}
     cut = {i: along(w) for i, w in ways.items() if w}
     def dirt(ids, where):

@@ -1,0 +1,65 @@
+// Spots outside NSW: the state on each record, and the wording that changes with it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readJson } from './helpers.js';
+import { STATES, clockNote, stateOf } from '../../src/states.js';
+import { pollutionView } from '../../src/spot-habitat.js';
+
+const borders = readJson('scripts/states/borders.json').states;
+const inRing = (x, y, ring) => {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[i], [bx, by] = ring[j];
+    if ((ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) hit = !hit;
+  }
+  return hit;
+};
+const within = (x, y, g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(([outer, ...holes]) => inRing(x, y, outer) && !holes.some((h) => inRing(x, y, h)));
+const stateAt = (lat, lng) => Object.keys(borders).find((s) => within(lng, lat, borders[s]));
+
+test('state borders: towns on either side of each border', () => {
+  for (const [lat, lng, want] of [[-35.28, 149.13, 'ACT'], [-35.353, 149.234, 'NSW'], [-28.178, 153.537, 'NSW'], [-28.17, 153.52, 'QLD'], [-36.13, 146.89, 'VIC'], [-36.07, 146.91, 'NSW'], [-28.348, 152.965, 'NSW'], [-16.92, 145.77, 'QLD']]) assert.equal(stateAt(lat, lng), want, `${lat}, ${lng}`);
+});
+
+test('every spot names its state, by where the car is parked', () => {
+  const bad = [];
+  for (const s of readJson('data/spots.json').spots) {
+    const at = stateAt(s.parking.lat, s.parking.lng);
+    if (at && at !== (s.state ?? 'NSW')) bad.push(`${s.id}: parked in ${at}, says ${s.state ?? 'NSW (no state)'}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('every state with maps set up has its own wording and credits', () => {
+  for (const state of Object.keys(STATES)) {
+    const f = `scripts/states/${state.toLowerCase()}.py`;
+    if (!existsSync(f)) continue;
+    const text = readFileSync(f, 'utf8');
+    for (const name of ['def roads', 'def contours', 'def creeks', 'def water_areas', 'def falls', 'def estuary', 'def salt_marsh', 'def estate', 'def zoning', 'def lots', 'def geology', 'def fires', 'def no_entry', 'def aboriginal_places', 'def pollution_sources', 'def locality', 'def ground', 'SOURCES = ', 'CREDITS = ']) assert.ok(text.includes(name), `${f} has no "${name}"`);
+  }
+});
+
+test('the scripts read every state file', () => {
+  const out = execFileSync('python3', ['-I', '-c', `
+import ast, pathlib
+for f in pathlib.Path('scripts/states').glob('*.py'): ast.parse(f.read_text())
+print('ok')`], { encoding: 'utf8' });
+  assert.equal(out.trim(), 'ok');
+});
+
+test('clock note: only where the local clock differs from Sydney that night', () => {
+  assert.equal(clockNote({}, '2026-12-27'), null);
+  assert.equal(clockNote({ state: 'VIC' }, '2026-12-27'), null);
+  assert.match(clockNote({ state: 'QLD' }, '2026-12-27'), /Clocks in Queensland are an hour behind/);
+  assert.equal(clockNote({ state: 'QLD' }, '2026-07-01'), null, 'no daylight saving in winter');
+});
+
+test('pollution outside NSW: its own words, and no list is never read as none', () => {
+  const view = (pollution, state) => pollutionView({ id: 's', options: [{ id: 'a', pollution }] }, 'a', [], stateOf({ state }));
+  const qld = view({ sources: [], smallHit: 0 }, 'QLD');
+  assert.doesNotMatch(qld.note, /EPA/);
+  assert.match(qld.note, /no public map of contaminated or PFAS sites/);
+  assert.match(view({ sources: [], smallHit: 0, unknown: true }, 'ACT').note, /unknown/);
+});

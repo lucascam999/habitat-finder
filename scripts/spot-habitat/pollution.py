@@ -5,7 +5,8 @@ Usage: python3 -I scripts/spot-habitat/pollution.py <cacheDir> [<spotId> ...]
 for new and changed spots, and .github/workflows/pollution.yml runs this every
 week, so new listings reach the app with nobody looking.
 
-Sources, all NSW Environment Protection Authority:
+Outside NSW the list comes from that state (pollution_sources() in
+scripts/states/<state>.py). Sources in NSW, all Environment Protection Authority:
 - contaminated sites notified to the EPA, only those still under regulation,
   an order or ongoing maintenance (most of the 2,000 listed need none);
 - environment protection licences, only the kinds that put waste or waste
@@ -33,7 +34,7 @@ from pathlib import Path
 
 import numpy as np
 from shapely import STRtree, transform
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, Point, Polygon, mapping, shape
 from shapely.ops import nearest_points, unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,7 +45,8 @@ spec.loader.exec_module(streams)
 SITES = 'https://mapprod2.environment.nsw.gov.au/arcgis/rest/services/EPA/Contaminated_land_notified_sites/FeatureServer/0'
 LICENCES = 'https://mapprod.environment.nsw.gov.au/arcgis/rest/services/EPA/Environment_Protection_Licences_Pub/MapServer/3'
 PFAS = 'https://www.epa.nsw.gov.au/Your-environment/Chemicals/PFAS-in-NSW/nsw-government-pfas-investigation-program?page=%d'
-K = np.array([111320 * math.cos(math.radians(33.65)), 110574])
+LAT = -33.65  # the scale NSW is measured with; other states use their own latitude
+K = np.array([111320 * math.cos(math.radians(LAT)), 110574])
 NEAR, WIDE = 100, 300  # metres from the walk to the creek: beside it, and near enough for frogs that breed in small creeks
 START = 100  # a creek this close to a site takes its runoff; for a site on a map pin, the nearest within PIN
 PIN = 300
@@ -94,6 +96,21 @@ def rows(layer, fields):
     if not want or len(out) < want:
         raise SystemExit(f'{layer}: read {len(out)} of {want} rows')
     return out
+
+
+def state_sources(state, cache):
+    """Another state's list, or None when it publishes none. Kept for the day."""
+    f = cache / f'pollution_{state}_{date.today().isoformat()}.json'
+    if f.exists():
+        raw = json.loads(f.read_text())
+    else:
+        got = streams.states.adapter(state).pollution_sources()
+        raw = None if got is None else [{**s, 'shape': mapping(s['shape'])} for s in got]
+        f.write_text(json.dumps(raw))
+    if raw is None:
+        return None
+    out = [{**{k: v for k, v in s.items() if k != 'shape'}, 'state': state, 'centre': shape(s['shape']).centroid.coords[0], 'g': metres(shape(s['shape']))} for s in raw]
+    return [s for s in out if not s['g'].is_empty and s['g'].area <= BIG_KM2 * 1e6]
 
 
 def sources(cache):
@@ -171,7 +188,8 @@ class Creeks:
                         continue
                     pts = [p for part in ([g['coordinates']] if g['type'] == 'LineString' else g['coordinates']) for p in part]
                     a, b = key(pts[0]), key(pts[-1])
-                    self.lines[i] = {'name': f['properties']['hydroname'], 'g': LineString([(p[0] * K[0], p[1] * K[1]) for p in pts]), 'a': a, 'b': b}
+                    p = f['properties']
+                    self.lines[i] = {'name': p['hydroname'], 'nsw': 'hydronametype' not in p, 'full': f"{p['hydroname']} {p.get('hydronametype') or ''}".strip() if p['hydroname'] else None, 'g': LineString([(p[0] * K[0], p[1] * K[1]) for p in pts]), 'a': a, 'b': b}
                     self.starts[a].add(i)
                     self.ends[b].add(i)
                 self.trees[(x, y)] = (ids, STRtree([self.lines[i]['g'] for i in ids]))
@@ -252,13 +270,32 @@ def creek_names(ids):
 
 def pollution(routes, cache):
     """{spot id: {option id: {sources: [...], smallHit: n}}} for the routes given."""
+    out = {}
+    start = lambda r: tuple(r['options'][0]['path'][0])
+    for lat, band in streams.states.bands(routes, start, LAT):
+        K[0] = 111320 * math.cos(math.radians(lat))
+        out.update(pollution_band(band, cache))
+    K[0] = 111320 * math.cos(math.radians(LAT))
+    return out
+
+
+def pollution_band(routes, cache):
+    """The same, for routes that share one scale."""
+    known, silent = [], set()
+    pts = [p for r in routes for o in r['options'] for p in o['path']]
+    box = (min(p[1] for p in pts) - 0.1, min(p[0] for p in pts) - 0.1, max(p[1] for p in pts) + 0.1, max(p[0] for p in pts) + 0.1)
+    for state in (['NSW'] if 'NSW' in streams.states.states_in(box) else []) + streams.states.beyond(box):
+        got = sources(cache) if state == 'NSW' else state_sources(state, cache)
+        if got is None:
+            silent.add(state)
+        known += got or []
     lines, who = [], []
     for r in routes:
         for o in r['options']:
             lines.append(LineString([(b * K[0], a * K[1]) for a, b in o['path']]))
             who.append((r['id'], o['id']))
     tree = STRtree(lines)
-    todo = [s for s in sources(cache) if len(tree.query(s['g'].buffer(KINDS[s['kind']][0] * 1000)))]
+    todo = [s for s in known if len(tree.query(s['g'].buffer(KINDS[s['kind']][0] * 1000)))]
     creeks = Creeks(cache)
     with ThreadPoolExecutor(4) as pool:
         traces = list(pool.map(lambda s: creeks.downstream(s, KINDS[s['kind']][0]), todo))
@@ -289,10 +326,14 @@ def pollution(routes, cache):
         for n, b in best.items():
             if 'km' in b:
                 b['km'] = round(b['km'], 1)
+            if not s.get('place'):
+                s['place'] = streams.states.adapter(s['state']).locality(*s['centre']) or 'an unnamed locality'
             item = {'kind': s['kind'], 'what': s['what'], 'place': s['place'], **b, 'warn': bool(warn and ('besideM' in b or b['km'] <= warn))}
             item.update({k: s[k] for k in ('licence', 'url') if k in s})
             out[who[n][0]][who[n][1]]['sources'].append(item)
-    title = creek_names({b for spot in out.values() for o in spot.values() for b in (x.get('line') for x in o['sources']) if b})
+    used = {b for spot in out.values() for o in spot.values() for b in (x.get('line') for x in o['sources']) if b}
+    title = {i: place(creeks.lines[i]['full']) for i in used if creeks.lines[i]['full']}  # other states' lines come with their whole name
+    title.update(creek_names({i for i in used if creeks.lines[i]['nsw']}))
     for spot in out.values():
         for o in spot.values():
             for x in o['sources']:
@@ -301,6 +342,10 @@ def pollution(routes, cache):
                     x['creek'] = name
             o['sources'].sort(key=lambda x: (not x['warn'], x.get('km', 0), x['kind'], x['place']))
             o['smallHit'] = len(o.pop('small'))
+    for r in routes:
+        if streams.states.state_of(*reversed(r['options'][0]['path'][0])) in silent:
+            for o in out[r['id']].values():
+                o['unknown'] = True  # nobody publishes a list there: never read as none
     return out
 
 

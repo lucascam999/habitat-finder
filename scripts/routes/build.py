@@ -19,7 +19,7 @@ Checks (the build fails on any of them):
 - the route starts within 250 m of the spot's parking point.
 Requires shapely 2.
 """
-import glob, heapq, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import glob, heapq, importlib.util, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import unary_union, substring, linemerge
@@ -39,13 +39,23 @@ ESTATE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estat
 VEG = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2'
 SITE_M = 80  # a published place to stop and look at must be this close to the track
 TIDAL_M = 60  # a creek stop this close to saline wetland is treated as tidal (stops sit on the line, banks are wider)
-LAT0 = math.radians(-33.75)
-KX, KY = 111320 * math.cos(LAT0), 110574
+LAT0 = -33.75  # the scale NSW is measured with; other states use their own latitude (main)
+KX, KY = 111320 * math.cos(math.radians(LAT0)), 110574
+spec = importlib.util.spec_from_file_location('states', os.path.join(ROOT, 'scripts', 'states', 'states.py'))
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
 SNAP_M = 4
 LINK_MAX_M = 120
 SURFACE = {0: 'unknown', 1: 'sealed', 2: 'unsealed', 3: 'unsealed 4WD', 4: 'unsealed 4WD'}
 CLASS = {9: 'path', 8: 'fire trail or vehicle track'}
 TODAY = date.today().isoformat()
+
+# What a spot's page lists as its sources. The other states have the same three in scripts/states/<state>.py.
+MAPS = {
+    'roads': {'url': ROADS, 'title': 'NSW Spatial Services, NSW Transport Theme: Road Segment (paths, fire trails, roads). CC BY.'},
+    'water': {'url': WATER, 'title': 'NSW Spatial Services, Water Theme: watercourses and waterfalls (creek crossing and creekside stops). CC BY.'},
+    'contours': {'url': CONTOURS, 'title': 'NSW Spatial Services, Elevation and Depth Theme: 2 m contours (climb and descent). CC BY.'}
+}
 
 def m(c): return (c[0] * KX, c[1] * KY)
 def ll(p): return (p[0] / KX, p[1] / KY)
@@ -54,8 +64,9 @@ def query(base, bbox, where, fields, name):
     path = os.path.join(CACHE, name)
     if os.path.exists(path):
         return json.load(open(path))
+    extra, nsw = states.other(base, bbox, where)
     feats, offset = [], 0
-    while True:
+    while nsw:
         q = urllib.parse.urlencode({
             'where': where, 'geometry': ','.join(map(str, bbox)), 'geometryType': 'esriGeometryEnvelope',
             'inSR': 4326, 'outSR': 4326, 'spatialRel': 'esriSpatialRelIntersects', 'outFields': fields,
@@ -71,7 +82,7 @@ def query(base, bbox, where, fields, name):
         feats += page.get('features', [])
         if len(page.get('features', [])) < 1000: break
         offset += 1000
-    out = {'type': 'FeatureCollection', 'features': feats}
+    out = {'type': 'FeatureCollection', 'features': feats + extra}
     os.makedirs(CACHE, exist_ok=True)
     json.dump(out, open(path, 'w'))
     return out
@@ -149,9 +160,13 @@ def zone_at(lng, lat):
     if k not in disk:
         q = urllib.parse.urlencode({'geometry': k, 'geometryType': 'esriGeometryPoint', 'inSR': 4326, 'spatialRel': 'esriSpatialRelIntersects',
                                     'outFields': 'SYM_CODE', 'returnGeometry': 'false', 'f': 'json'})
-        with urllib.request.urlopen(f'{ZONING}/query?{q}', timeout=60) as r:
-            feats = json.load(r).get('features', [])
-        disk[k] = feats[0]['attributes']['SYM_CODE'] if feats else None
+        if states.state_of(lng, lat) == 'NSW':
+            with urllib.request.urlopen(f'{ZONING}/query?{q}', timeout=60) as r:
+                feats = json.load(r).get('features', [])
+            disk[k] = feats[0]['attributes']['SYM_CODE'] if feats else None
+        else:
+            here = [f for f in states.other(ZONING, (lng, lat, lng + 1e-6, lat + 1e-6))[0] if shape(f['geometry']).intersects(Point(lng, lat))]
+            disk[k] = here[0]['properties']['SYM_CODE'] if here else None
         json.dump(disk, open(path, 'w'))
     _zone_cache[key] = disk[k]
     return disk[k]
@@ -504,7 +519,11 @@ def after_gate(spot, spots, access, extra=()):
     return best
 
 def main():
+    global KX
     recipes = json.load(open(RECIPES))
+    bands = states.bands([o['waypoints'][0] for r in recipes['routes'] for o in r['options']], lambda w: (w[1], w[0]), LAT0)
+    if len(bands) > 1: raise SystemExit(f'These routes are too far apart for one scale: build {len(bands)} recipe files, one for each of latitude {[b[0] for b in bands]}')
+    if bands: KX = 111320 * math.cos(math.radians(bands[0][0]))
     spots = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data/spots.json')))['spots']}
     # The built map keeps bushland in tiles, with an empty bushland.json beside them.
     bush_files = [os.path.join(ROOT, 'data/habitat/bushland.json'), *sorted(glob.glob(os.path.join(ROOT, 'data/habitat/bushland/*.json')))]
@@ -778,10 +797,10 @@ def main():
         sources = []
         if 'osm' in used:
             sources.append({'url': 'https://www.openstreetmap.org/copyright', 'title': f"OpenStreetMap contributors, ODbL, via {osm['osmBase']}: tracks and roads. Ways closed to walkers excluded.", 'checked': osm['fetched']})
-        if 'nsw' in used:
-            sources.append({'url': ROADS, 'title': 'NSW Spatial Services, NSW Transport Theme: Road Segment (paths, fire trails, roads). CC BY.', 'checked': TODAY})
-        sources.append({'url': WATER, 'title': 'NSW Spatial Services, Water Theme: watercourses and waterfalls (creek crossing and creekside stops). CC BY.', 'checked': TODAY})
-        sources.append({'url': CONTOURS, 'title': 'NSW Spatial Services, Elevation and Depth Theme: 2 m contours (climb and descent). CC BY.', 'checked': TODAY})
+        state = states.state_of(*pts_all[0])
+        maps = MAPS if state == 'NSW' else states.adapter(state).SOURCES
+        if 'nsw' in used: sources.append({**maps['roads'], 'checked': TODAY})
+        sources += [{**maps['water'], 'checked': TODAY}, {**maps['contours'], 'checked': TODAY}]
         rec = {'id': r['spotId'], 'options': options, 'sources': sources}
         ag = after_gate(spot, spots, access, recipes.get('outsideParking', []))
         if ag: rec['afterGate'] = ag

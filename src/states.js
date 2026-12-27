@@ -1,0 +1,45 @@
+// What changes from state to state in the app's wording. A spot with no
+// `state` is in NSW (schemas/spots.schema.json). Maps and lists used by the
+// check scripts are in scripts/states/.
+
+const EPA_NSW = {
+  link: 'EPA',
+  none: 'The EPA lists no pollution source here or just upstream, which does not prove the water is clean.',
+  gaps: 'Drains, sewer overflows and spills are not on these lists.',
+  contaminated: 'EPA-regulated contaminated site',
+  sites: 'https://www.epa.nsw.gov.au/Your-environment/Contaminated-land/notified-and-regulated-contaminated-land/list-of-notified-sites',
+  licences: 'https://apps.epa.nsw.gov.au/prpoeoapp/'
+};
+
+export const STATES = {
+  NSW: { name: 'NSW', timeZone: 'Australia/Sydney', pollution: EPA_NSW },
+  ACT: { name: 'the ACT', timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'Source', none: 'No pollution source is listed here or just upstream, which does not prove the water is clean.', contaminated: 'listed contaminated site', sites: 'https://www.act.gov.au/', licences: 'https://www.act.gov.au/' } },
+  VIC: { name: 'Victoria', timeZone: 'Australia/Melbourne', pollution: { ...EPA_NSW, contaminated: 'EPA-listed contaminated site', sites: 'https://www.epa.vic.gov.au/', licences: 'https://www.epa.vic.gov.au/' } },
+  QLD: {
+    name: 'Queensland', timeZone: 'Australia/Brisbane',
+    pollution: {
+      link: 'Licence',
+      none: 'Queensland licenses no big polluting site here or just upstream, which does not prove the water is clean.',
+      gaps: 'Drains, sewer overflows and spills are not on this list, and Queensland has no public map of contaminated or PFAS sites.',
+      contaminated: 'contaminated site',
+      licences: 'https://apps.des.qld.gov.au/public-register/'
+    }
+  }
+};
+
+export const stateOf = (spot) => STATES[spot?.state ?? 'NSW'] ?? STATES.NSW;
+
+const offset = (timeZone, at) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(at).map((x) => [x.type, Number(x.value)]));
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+};
+
+/** The app runs on Sydney time. Says so where the local clock is different that night, else null. */
+export function clockNote(spot, date) {
+  const s = stateOf(spot);
+  const at = new Date(`${date}T10:00:00Z`);
+  const behind = (offset('Australia/Sydney', at) - offset(s.timeZone, at)) / 60000;
+  if (!behind) return null;
+  const by = Math.abs(behind) === 60 ? 'an hour' : Math.abs(behind) === 30 ? 'half an hour' : `${Math.abs(behind) / 60} hours`;
+  return `Times here are Sydney time. Clocks in ${s.name} are ${by} ${behind > 0 ? 'behind' : 'ahead'}.`;
+}

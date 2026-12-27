@@ -13,9 +13,9 @@ beside houses when either is true:
   (a shopping centre, school or factory)
 - it is in a strip: homes on both sides, 150 m or less apart across the track
 The real bush starts at the first point with 150 m of track ahead clear of both.
-Outside NSW only the building map answers, so check the aerial photo there.
+Outside NSW the lots and housing land come from that state's maps (scripts/states).
 """
-import json, math, subprocess, sys, time, urllib.parse, urllib.request
+import importlib.util, json, math, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pfs
@@ -46,8 +46,15 @@ def within(box):
     return (pc.field('bbox', 'xmin') < e) & (pc.field('bbox', 'xmax') > w) & (pc.field('bbox', 'ymin') < n) & (pc.field('bbox', 'ymax') > s)
 
 
+spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
+states = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(states)
+
+
 def query(url, box, where, field):
     """Every feature in a box from a government map layer. Fails loudly: a gap would read as no houses."""
+    extra, nsw = states.other(url, box, where)
+    if not nsw: return extra
     out = []
     while True:
         q = urllib.parse.urlencode({'where': where, 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326,
@@ -62,7 +69,7 @@ def query(url, box, where, field):
                 if attempt == 4: raise
                 time.sleep(2 ** attempt)
         out += page['features']
-        if len(page['features']) < 1000: return [f for f in out if f['geometry']]
+        if len(page['features']) < 1000: return [f for f in out if f['geometry']] + extra
 
 
 class Homes:

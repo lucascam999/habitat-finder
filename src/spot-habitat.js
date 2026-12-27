@@ -12,6 +12,7 @@
  * purpose: stormwater creeks in the Blue Mountains held more frog species than
  * clean ones nearby (lane-burgin-2008).
  */
+import { STATES } from './states.js';
 export const CLEAN_WATER_FROGS = new Set(['red-crowned-toadlet', 'giant-burrowing-frog']);
 
 /** Frogs that breed in water a little salty (model.js SALT_TOLERANT): a zone may list them beside a tidal creek. */
@@ -344,12 +345,10 @@ export function waterView(check, optionId, tests = []) {
   return { kind, headline, creeks, frogs, tests: tests.filter((t) => t.spots.includes(check.id)) };
 }
 
-const SITES_URL = 'https://www.epa.nsw.gov.au/Your-environment/Contaminated-land/notified-and-regulated-contaminated-land/list-of-notified-sites';
-const LICENCES_URL = 'https://apps.epa.nsw.gov.au/prpoeoapp/';
 const an = (s) => (/^[aeiou]/i.test(s) ? `an ${s}` : `a ${s}`);
 
 /**
- * Known pollution for one route option: what the EPA lists beside the walk or
+ * Known pollution for one route option: what the state's authority lists beside the walk or
  * upstream of its creek (scripts/spot-habitat/pollution.py), and published
  * tests that found the creek affected. A listing is not a reading of the
  * water, and no listing is not a clean result, so the wording says neither.
@@ -357,17 +356,19 @@ const an = (s) => (/^[aeiou]/i.test(s) ? `an ${s}` : `a ${s}`);
  * says the levels found need no care beyond its advice on eating fish.
  * @returns {{warning: string|null, items: {text: string, url: string, warn: boolean}[]}|null} null when it was never checked
  */
-export function pollutionView(check, optionId, tests = []) {
+export function pollutionView(check, optionId, tests = [], state = STATES.NSW) {
   const o = check?.options.find((x) => x.id === optionId) ?? check?.options[0];
   if (!o?.pollution) return null;
+  const words = state.pollution;
   const items = o.pollution.sources.map((s) => {
-    const what = s.kind === 'pfas' ? `the PFAS investigation site ${s.place}` : `${an(s.kind === 'contaminated' ? `EPA-regulated contaminated site (${s.what})` : s.what)} at ${s.place}`;
+    const what = s.kind === 'pfas' ? `the PFAS investigation site ${s.place}` : `${an(s.kind === 'contaminated' ? `${words.contaminated} (${s.what})` : s.what)} at ${s.place}`;
     const text = s.besideM != null ? `This walk passes ${what}` : `${s.creek ?? 'A creek here'} runs below ${what}, about ${Math.max(s.km, 0.1)} km upstream`;
-    return { text, warn: s.warn, url: s.url ?? (s.kind === 'contaminated' ? SITES_URL : LICENCES_URL) };
+    return { text, warn: s.warn, url: s.url ?? (s.kind === 'contaminated' ? words.sites : words.licences) };
   });
   const bad = tests.filter((t) => t.result === 'affected' && t.spots.includes(check.id));
   const lines = [...items.filter((x) => x.warn).map((x) => x.text), ...bad.map((t) => `${t.creek} tested below natural quality (${t.when})`)];
-  return { warning: lines.length ? `${lines.join('. ')}. Keep out of the water and wash your hands after.` : null, items };
+  return { warning: lines.length ? `${lines.join('. ')}. Keep out of the water and wash your hands after.` : null, items, link: words.link,
+    note: `${items.length ? 'A listing is not a reading of the water.' : o.pollution.unknown ? `No public list of pollution sources was found for ${state.name}, so this is unknown.` : words.none} ${words.gaps}` };
 }
 
 /**
