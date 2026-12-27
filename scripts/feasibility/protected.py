@@ -16,7 +16,7 @@ the car or from outside a gate.
   a site is fine (Lucas, 27 Dec 2026). 'inside' needs a reviewed reason linking the
   land manager's own page that invites visitors onto that track; 'near' is only noted.
 Outside NSW both come from that state's maps: no_entry() and aboriginal_places() in
-scripts/states/<state>.py.
+scripts/states/<state>.py. A state that keeps its list private gives 'no-list', never 'clear'.
 Some places have their location withheld. An official, open public track is
 judged like any other, wherever they are. When run by hand the script prints which
 spots need that extra care: keep to the official track, with no stops, side trips or
@@ -56,6 +56,8 @@ def area_of(geometry):
 
 
 class Protected:
+    silent = frozenset()  # states that keep their list of Aboriginal places private
+
     def __init__(self):
         self.no_entry = [area_of(f['geometry']) for f in features(CATCHMENTS, 'schedule=1')]
         mapped = features(f'{HERITAGE}/8', '1=1')
@@ -76,8 +78,10 @@ class Protected:
     def with_states(self, box):
         """This, and what the other states in the box have."""
         extra, places = states.joined('no_entry', box), states.joined('aboriginal_places', box)
-        if not extra and not places: return self
+        silent = {s for s in states.beyond(box) if states.adapter(s).aboriginal_places(box) is None}
+        if not extra and not places and not silent: return self
         out = copy.copy(self)
+        out.silent = silent
         out.no_entry, out.places = self.no_entry + extra, self.places + places
         return out
 
@@ -94,8 +98,10 @@ class Protected:
         def nearest(shapes): return min((g.distance(here) for g in close(shapes)), default=math.inf)
         def word(d): return 'inside' if d == 0 else 'near' if d < NEAR_M else 'clear'
         shut = [g for g in close(self.no_entry) if g.intersects(here)]
+        place = word(nearest(self.places))
+        if place == 'clear' and states.state_of(*reversed(lines[0][0])) in self.silent: place = 'no-list'
         return {'noEntryM': max(1, round(unary_union(shut).intersection(here).length)) if shut else 0,
-                'aboriginalPlace': word(nearest(self.places)), 'withheld': word(nearest(self.withheld))}
+                'aboriginalPlace': place, 'withheld': word(nearest(self.withheld))}
 
 
 def lines_of(spot, route, option):

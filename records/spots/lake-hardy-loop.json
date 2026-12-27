@@ -1,0 +1,175 @@
+{
+  "id": "lake-hardy-loop",
+  "name": "Lake Hardy loop",
+  "subareaId": "pink-lakes",
+  "location": {
+    "lat": -35.071,
+    "lng": 141.737,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lake Hardy day visitor area",
+    "lat": -35.06476,
+    "lng": 141.73471,
+    "note": "Car park by the information board.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has overnight campgrounds on this road and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/pioneer-drive",
+        "title": "Parks Victoria: Pioneer Drive: suitable for 2WD vehicles",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "fine",
+      "wet": "dry-only",
+      "dirtKm": 12
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "murray-sunset-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Lake Hardy Loop Nature Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/lake-hardy-day-visitor-area",
+      "title": "Parks Victoria: Lake Hardy day visitor area: circuit walk from the information board",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.071&lng=141.737&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 18,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee and cypress pine",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.1,
+    "ascentM": 0,
+    "surface": "Well-formed track"
+  },
+  "howTo": [
+    "Follow the blue triangles.",
+    "Scan open sand, spinifex, trunks and low shrubs by headlamp for geckos and legless lizards. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Dragons sit up on logs and low shrubs on warm mornings.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Summer heat can be extreme: carry plenty of water and keep to the night",
+    "Remote: tell someone your plan",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/lake-hardy-day-visitor-area",
+        "title": "Parks Victoria: Lake Hardy day visitor area: circuit walk from the information board",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.071&lng=141.737&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Murray-Sunset",
+  "state": "VIC"
+}

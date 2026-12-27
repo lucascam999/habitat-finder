@@ -1,6 +1,7 @@
 // "Set home" on Me: one line that opens a place search. Home is where trips
 // start from. It is saved with the account and goes from the phone on log out.
 import { clearHome, saveHome, savedHome } from './home.js';
+import { placeLabel } from './geocode.js';
 import { shortName } from './start-places.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -45,14 +46,14 @@ export function homeCard(o) {
       timer = setTimeout(async () => {
         const typed = input.value;
         try {
-          const found = await o.search(typed);
+          const { places, note } = await o.search(typed);
           if (typed !== input.value) return;
-          results.replaceChildren(...found.map((p) => {
-            const b = el('button', { type: 'button' }, p.name);
+          results.replaceChildren(...places.map((p) => {
+            const b = el('button', { type: 'button' }, placeLabel(p));
             b.addEventListener('click', () => set(p));
             return el('li', {}, b);
           }));
-          status.textContent = !found.length && typed.trim().length > 2 ? 'No place found with that name.' : '';
+          status.textContent = note ?? '';
         } catch { status.textContent = 'Place search is not reachable right now.'; }
       }, 350);
     });

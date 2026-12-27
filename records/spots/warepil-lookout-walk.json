@@ -1,0 +1,214 @@
+{
+  "id": "warepil-lookout-walk",
+  "name": "Warepil Lookout walk",
+  "subareaId": "hattah-lakes",
+  "location": {
+    "lat": -34.719,
+    "lng": 142.308,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Warepil Lookout car park",
+    "lat": -34.71946,
+    "lng": 142.30671,
+    "note": "Car park on the Old Calder Highway.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has overnight campgrounds on this road and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/hattah---kulkyne-and-murray-kulkyne-visitor-guide/hattah-kulkyne-national-park-and-murray-kulkyne-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Hattah-Kulkyne visitor guide: most tracks suit 2WD, but some are sandy and can be impassable after rain",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "fine",
+      "wet": "dry-only",
+      "dirtKm": 5
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "hattah-kulkyne-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Warepil Lookout Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/news/2021/06/17/05/52/five-great-winter-hikes-in-north-west-victoria",
+      "title": "Parks Victoria: winter hikes in north-west Victoria: Warepil Lookout Walk, 600 m return from the car park",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.719&lng=142.308&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 87,
+    "last90Days": 9,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee and spinifex on red dunes",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "prong-snouted-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-shovel-nosed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "desert-skink",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "short-clawed-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 0.5,
+    "ascentM": 17,
+    "surface": "Sandy track, gentle climb"
+  },
+  "howTo": [
+    "Scan open sand, spinifex, trunks and low shrubs by headlamp for geckos and legless lizards. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Dragons sit up on logs and low shrubs on warm mornings.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Summer heat can be extreme: carry plenty of water and keep to the night",
+    "Remote: tell someone your plan",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/news/2021/06/17/05/52/five-great-winter-hikes-in-north-west-victoria",
+        "title": "Parks Victoria: winter hikes in north-west Victoria: Warepil Lookout Walk, 600 m return from the car park",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.719&lng=142.308&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Hattah",
+  "state": "VIC"
+}

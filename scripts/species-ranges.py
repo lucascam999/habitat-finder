@@ -36,6 +36,7 @@ BOXES = [
     (-34.2, -33.2001, 142.4, 143.7999),  # Mungo (27 Dec)
     (-31.0, -30.0001, 145.2, 146.3999),  # Gundabooka (27 Dec)
     (-37.8, -35.8001, 149.0, 150.5999),  # South coast to Eden (27 Dec)
+    (-36.2, -34.2001, 141.0, 142.9999),  # Victorian Mallee: Hattah, Murray-Sunset and Wyperfeld (27 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
@@ -53,6 +54,7 @@ ALSO = {
     'eastern-tree-dtella': ['Gehyra variegata'],
     'freckled-monitor': ['Varanus tristis'],
     'water-holding-frog': ['Cyclorana platycephalus'],
+    'ribbon-ctenotus': ['Ctenotus brooksi'], 'yellow-tailed-slider': ['Lerista xanthura'],
 }
 # West of the ranges a plain carpet python is the inland one (isInland in src/scoring/local.js).
 INLAND = {'Morelia spilota': 'inland-carpet-python'}
@@ -64,6 +66,8 @@ ONLY_NORTH = set(NAMES['north']['species'])
 # Some of them also live on the coast and ranges down to about Taree (names.json, middle).
 MIDDLE = set(NAMES['middle']['species'])
 MIDDLE_NAMES = set(NAMES['middle']['alias'])
+# South of the Murray in the Mallee (names.json, mallee).
+MALLEE = NAMES['mallee']
 
 
 def where(sp, boxes):
@@ -76,6 +80,9 @@ def where(sp, boxes):
     parts = []
     for south, north, west, east in boxes:
         in_north = south >= -30
+        in_mallee = north < -34.2 and east < 143.5
+        if in_mallee and sp['id'] in MALLEE['notHere']:
+            continue
         in_middle = not in_north and south >= -32 and west >= 151.6
         other = SOUTH_NAMES if in_north else MIDDLE_NAMES if in_middle else set()
         inland = east < (149.5 if south < -32 else 151.6)
@@ -86,6 +93,8 @@ def where(sp, boxes):
             use = [n for n in names if (sp['id'] in ONLY_NORTH or n not in other) and INLAND.get(n) != sp['id']]
         if sp['id'] in ONLY_NORTH and not (in_north or (in_middle and sp['id'] in MIDDLE)):
             continue
+        if in_mallee:
+            use = [n for n in use if MALLEE['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in MALLEE['alias'].items() if i == sp['id']]
         listed = ' OR '.join(f'"{n}"' for n in use)
         parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
     return ' OR '.join(parts)

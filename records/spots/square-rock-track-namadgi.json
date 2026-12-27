@@ -1,0 +1,168 @@
+{
+  "id": "square-rock-track-namadgi",
+  "name": "Square Rock track",
+  "subareaId": "namadgi-north",
+  "location": {
+    "lat": -35.53,
+    "lng": 148.902,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Square Rock car park",
+    "lat": -35.51907,
+    "lng": 148.91479,
+    "note": "Car park on Corin Road, sealed all the way.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "Corin Road can shut for snow or fire danger. No night closing was found."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "namadgi-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Square Rock track",
+    "source": {
+      "url": "https://www.namadginationalpark.com.au/trails/square-rock/",
+      "title": "Namadgi guide: Square Rock, 10 km return from Corin Road, open",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "ACT Parks and Conservation Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+      "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.53&lng=148.902&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 103,
+    "last90Days": 2,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Snow gum forest",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Wet flats",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 9.2,
+    "ascentM": 300,
+    "surface": "Dirt track, one ladder at the rock"
+  },
+  "howTo": [
+    "Check trunks, logs, leaf litter edges and the track itself by headlamp. Look only: never lift or flip anything.",
+    "After rain, stand still by water and listen for calling frogs.",
+    "Shine cracks and ledges in the granite for geckos and skinks from the track. Keep off the cliffs."
+  ],
+  "hazards": [
+    "Cliffs and a ladder at Square Rock: stop at the foot after dark",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Snow, ice and cold nights from about May to October"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.namadginationalpark.com.au/trails/square-rock/",
+        "title": "Namadgi guide: Square Rock, 10 km return from Corin Road, open",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Public_Land_Reserves/FeatureServer/0",
+        "title": "ACT Government: Public Land Reserves map (the route is inside a public reserve)",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.53&lng=148.902&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Paddys River",
+  "state": "ACT"
+}

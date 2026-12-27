@@ -1,6 +1,7 @@
 {
   "note": "Atlas of Living Australia names that are not species of their own in Intel. alias: an older or lumped name for a species Intel has. leftOut: not living wild around our spots, with the reason. tests/unit/species-coverage.test.js fails on any recorded name that is in neither list and not in Intel.",
   "alias": {
+    "Aprasia pulchella": "pink-tailed-worm-lizard",
     "Cryptoblepharus virgatus": "snake-eyed-skink",
     "Hemiergis decresiensis": "three-toed-earless-skink",
     "Liopholis whitii": "whites-skink",
@@ -33,7 +34,11 @@
     "Ctenophorus fordi": "eastern-mallee-dragon",
     "Ctenotus uber": "oriental-ctenotus",
     "Oedura marmorata": "inland-velvet-gecko",
-    "Pygopus nigriceps": "hooded-scaly-foot"
+    "Pygopus nigriceps": "hooded-scaly-foot",
+    "Ctenophorus maculatus": "southern-mallee-dragon",
+    "Ctenotus brooksi": "ribbon-ctenotus",
+    "Lerista xanthura": "yellow-tailed-slider",
+    "Anilios australis": "dark-spined-blind-snake"
   },
   "leftOut": {
     "Boa constrictor": "Kept as a pet or in a zoo; not wild here (judgement call).",
@@ -50,11 +55,9 @@
     "Carinascincus metallicus": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Ctenophorus rubens": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Limnodynastes dorsalis": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
-    "Anilios bicolor": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Litoria infrafrenata": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Hydrophis stokesii": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Diplodactylus platyurus": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
-    "Tiliqua occipitalis": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Neobatrachus fulvus": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Lerista puncticauda": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Chelodina canni": "Filed under the wrong species: lives in another part of Australia, and a local lookalike fits the place (judgement call). Here: Eastern Snake-necked Turtle.",
@@ -129,6 +132,15 @@
       "tryons-skink",
       "wallum-sedge-frog",
       "white-crowned-snake"
+    ]
+  },
+  "mallee": {
+    "note": "Victoria's Mallee, south of the Murray River and west of 143.5. alias: old names that mean the southern animal here (the mallee dragons were split in 2019 and 2023). notHere: species whose few names here are mix-ups with it.",
+    "alias": {
+      "Ctenophorus fordi": "southern-mallee-dragon"
+    },
+    "notHere": [
+      "eastern-mallee-dragon"
     ]
   },
   "middle": {

@@ -1,0 +1,175 @@
+{
+  "id": "kline-loop-pink-lakes",
+  "name": "Kline Loop, Pink Lakes",
+  "subareaId": "pink-lakes",
+  "location": {
+    "lat": -35.046,
+    "lng": 141.737,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lake Crosbie campground",
+    "lat": -35.04231,
+    "lng": 141.72517,
+    "note": "North end of the main campground, where Parks Victoria says the walk starts. Keep clear of tent sites.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has overnight campgrounds on this road and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/pioneer-drive",
+        "title": "Parks Victoria: Pioneer Drive: suitable for 2WD vehicles",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "fine",
+      "wet": "dry-only",
+      "dirtKm": 15
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "murray-sunset-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Kline Loop Nature Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/kline-loop-nature-walk",
+      "title": "Parks Victoria: Kline Loop Nature Walk: 4.8 km from the north end of the main campground",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.046&lng=141.737&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 33,
+    "last90Days": 0,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee and cypress pine",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.4,
+    "ascentM": 14,
+    "surface": "Formed track, sandy in parts"
+  },
+  "howTo": [
+    "Follow the orange arrows on posts.",
+    "Scan open sand, spinifex, trunks and low shrubs by headlamp for geckos and legless lizards. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "Dragons sit up on logs and low shrubs on warm mornings.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Summer heat can be extreme: carry plenty of water and keep to the night",
+    "Remote: tell someone your plan",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/kline-loop-nature-walk",
+        "title": "Parks Victoria: Kline Loop Nature Walk: 4.8 km from the north end of the main campground",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.046&lng=141.737&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Murray-Sunset",
+  "state": "VIC"
+}

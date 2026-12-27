@@ -1,0 +1,210 @@
+{
+  "id": "wyperfeld-discovery-walk",
+  "name": "Discovery Walk, Wyperfeld",
+  "subareaId": "wyperfeld",
+  "location": {
+    "lat": -35.574,
+    "lng": 142.059,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Wonga camping area",
+    "lat": -35.58389,
+    "lng": 142.0532,
+    "note": "Pull in at the camping area, clear of tent sites. The walk starts behind the toilets.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has overnight campgrounds on this road and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/places-to-see/parks/wyperfeld-national-park",
+        "title": "Parks Victoria: Wyperfeld National Park: sealed road to Wonga camping area",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "fine",
+      "dirtKm": 11
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "wyperfeld-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Discovery Walk",
+    "source": {
+      "url": "https://bushwalkingvictoria.org.au/?p=7656",
+      "title": "Bushwalking Victoria: Wyperfeld Discovery Walk, 4 km from Wonga campground",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.574&lng=142.059&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 48,
+    "last90Days": 7,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee and pine on dunes",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "dark-spined-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shrubland-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "unbanded-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Tea-tree scrub on the slopes",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ragged-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.1,
+    "ascentM": 36,
+    "surface": "Sandy track with short soft patches"
+  },
+  "howTo": [
+    "The walk is marked with posts and signs.",
+    "Scan open sand, spinifex, trunks and low shrubs by headlamp for geckos and legless lizards. Look only: never lift or flip anything.",
+    "Hot days and still, warm nights suit reptiles here.",
+    "After big rain, listen for burrowing frogs on flooded ground.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Summer heat can be extreme: carry plenty of water and keep to the night",
+    "Remote: tell someone your plan",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://bushwalkingvictoria.org.au/?p=7656",
+        "title": "Bushwalking Victoria: Wyperfeld Discovery Walk, 4 km from Wonga campground",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.parks.vic.gov.au/news/2021/06/17/05/52/five-great-winter-hikes-in-north-west-victoria",
+        "title": "Parks Victoria: Discovery Walk starts at Wonga Campground",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.574&lng=142.059&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Yaapeet",
+  "state": "VIC"
+}

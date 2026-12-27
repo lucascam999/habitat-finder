@@ -368,7 +368,7 @@ export function pollutionView(check, optionId, tests = [], state = STATES.NSW) {
   const bad = tests.filter((t) => t.result === 'affected' && t.spots.includes(check.id));
   const lines = [...items.filter((x) => x.warn).map((x) => x.text), ...bad.map((t) => `${t.creek} tested below natural quality (${t.when})`)];
   return { warning: lines.length ? `${lines.join('. ')}. Keep out of the water and wash your hands after.` : null, items, link: words.link,
-    note: `${items.length ? 'A listing is not a reading of the water.' : o.pollution.unknown ? `No public list of pollution sources was found for ${state.name}, so this is unknown.` : words.none} ${words.gaps}` };
+    note: `${items.length ? 'A listing is not a reading of the water.' : o.pollution.unknown ? words.unknown ?? `No public list of pollution sources was found for ${state.name}, so this is unknown.` : words.none} ${words.gaps}` };
 }
 
 /**
