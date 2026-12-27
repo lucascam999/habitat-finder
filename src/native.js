@@ -169,8 +169,9 @@ export function setUpApp() {
   }
 
   // The clock and battery at the top must be readable on the app's own light or dark.
+  // An iPhone's strip behind them is always the dark colour in capacitor.config.json.
   if (has('SystemBars')) {
-    const bars = () => call('SystemBars', 'setStyle', { style: document.documentElement.dataset.theme === 'light' ? 'LIGHT' : 'DARK' }).catch(() => {});
+    const bars = () => call('SystemBars', 'setStyle', { style: cap().getPlatform() !== 'ios' && document.documentElement.dataset.theme === 'light' ? 'LIGHT' : 'DARK' }).catch(() => {});
     new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     bars();
   }
