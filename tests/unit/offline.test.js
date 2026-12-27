@@ -47,3 +47,14 @@ test('what is saved follows the start point, the same way anywhere', () => {
   assert.ok(kept.length > 5 && kept.length < many.length);
   assert.ok(offlinePlan(kept, new Map()).topo.some((u) => u.startsWith(`${SIX_TOPO}16/`)));
 });
+
+test('starred spots are saved wherever they are, as long as they fit', () => {
+  const home = { lat: -33.7, lng: 151.1 };
+  const pick = spot('pick', -33.7, 151.1);
+  const far = spot('far', -31.3, 142.3);
+  const huge = spot('huge', -30, 150);
+  const routes = new Map([['huge', { options: [{ path: [[-30, 150], [-30.6, 150.6]] }] }]]);
+  const ids = (stars) => spotsToSave([pick], [pick, far, huge], home, routes, stars).map((s) => s.id);
+  assert.deepEqual(ids([]), ['pick']);
+  assert.deepEqual(ids([huge, far, pick]), ['pick', 'far']);
+});

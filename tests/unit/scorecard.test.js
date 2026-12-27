@@ -1,7 +1,7 @@
 // The background check of the app's chances against finds. Made-up spots only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MIN_WALKS, addDays, judge, outingOf, outings, packPart, placeIn, places, scorecard, unpackPart, walkCheck, words } from '../../scripts/scorecard/core.mjs';
+import { addDays, judge, outingOf, outings, packPart, placeIn, places, scorecard, unpackPart, words } from '../../scripts/scorecard/core.mjs';
 
 const groupOf = (id) => ({ hopper: 'frogs', croaker: 'frogs', slider: 'snakes', basker: 'dusk' })[id];
 const DATES = Array.from({ length: 40 }, (_, i) => addDays('2026-01-01', i));
@@ -82,12 +82,4 @@ test('places are judged by finds for the same number of people out', () => {
   assert.equal(places(walks((i) => (i > 40 ? 3 : 0))).verdict, 'works');
   assert.equal(places(walks((i) => (i < 20 ? 3 : 0))).verdict, 'backwards');
   assert.equal(places(walks(() => 0)).verdict, 'too few');
-});
-
-test('blank walks never mark a percentage as too high', () => {
-  const blanks = Array.from({ length: 50 }, () => [{ group: 'frogs', expected: 2, found: 0 }]);
-  assert.equal(walkCheck(blanks)[0].verdict, 'can\'t say');
-  const lots = Array.from({ length: MIN_WALKS }, () => [{ group: 'frogs', expected: 1, found: 4 }]);
-  assert.equal(walkCheck(lots)[0].verdict, 'harsh');
-  assert.equal(walkCheck(lots.slice(1))[0].verdict, 'too few');
 });

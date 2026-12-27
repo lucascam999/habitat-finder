@@ -38,6 +38,7 @@ import { whyList } from './why-card.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor, trackingOf } from './closures.js';
 import { mountOffline } from './offline-ui.js';
+import { readKept } from './packs.js';
 import { cruiseRoads } from './cruise.js';
 import { createConfirm } from './confirm-ui.js';
 import { createRecce } from './recce-ui.js';
@@ -1105,7 +1106,7 @@ function openSpot(id, optionId, fit = true) {
     accessById: new Map(appData.access.map((a) => [a.id, a])),
     onLog: () => { meApi?.showPane('walks'); logApi?.pickSpot(id); showTab('me'); },
     isSaved: loadSaved().includes(id),
-    onToggleSave: () => { toggleSaved(id); savedChanged(); readyLines(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
+    onToggleSave: () => { toggleSaved(id); savedChanged(); readyLines(); offlineApi?.spotsChanged(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
     confirmRow: confirmRow?.(id),
@@ -1219,13 +1220,15 @@ let sightingsChecked = null;
 let newSightings = null;
 const askNew = () => (location.hostname.endsWith('github.io') && dataDir() === 'data' ? fetchJson(NEW_URL).then(readNew, () => null) : Promise.resolve(null));
 let offlineApi = null;
-// What offline mode saves: today's picks and the spots nearest the start
+// What offline mode saves: today's picks, starred spots and the spots nearest the start
 // point, wherever that is, as many as fit. Worked out again only when either changes.
 let toSave = { key: null, spots: [] };
 function offlineSpots() {
   const origin = currentFilter.origin || START;
-  const key = JSON.stringify([origin.lat, origin.lng, picked.map((p) => p.spot.id)]);
-  if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.slice(0, 20).map((p) => p.spot), tonightData?.spots || [], origin, spotRoutes) : [] };
+  const all = tonightData?.spots || [];
+  const stars = new Set(loadSaved());
+  const key = JSON.stringify([origin.lat, origin.lng, picked.map((p) => p.spot.id), [...stars]]);
+  if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.slice(0, 20).map((p) => p.spot), all, origin, spotRoutes, all.filter((s) => stars.has(s.id))) : [] };
   return toSave.spots;
 }
 let clearCruise = null;
@@ -2217,7 +2220,9 @@ async function start() {
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
-  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish });
+  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish,
+    // What the phone keeps answers with no signal too (sw-pack.js).
+    online: () => navigator.onLine !== false || Boolean(readKept()) });
   window.addEventListener('online', () => { if (openSpotId && linesFailed === openSpotId) { linesFailed = null; bringLines(openSpotId); } });
   walkMap = createWalkMap({
     getMap: () => mapCtl,

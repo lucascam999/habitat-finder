@@ -40,7 +40,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Add someone to a walk?', 'Me, then Log. Tap Review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
-      ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved. Tap it while it spins to stop.'],
+      ['Use it with no signal?', 'Tap the cloud at the top and download the state while you have Wi-Fi. It stays on your phone and only changes are fetched after that. Leave Topo map near me on, and set your start point to where you are going before you leave.'],
       ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Update on Me. Your frogs and reptiles go on the walks they are from. Everything else waits under Pending observations, at the top of Log.'],
       ['Add my FrogID frogs?', 'Me, then Settings. Load the captures file FrogID emails you. Only confirmed frogs count, and a newer file never doubles them up.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
@@ -65,7 +65,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Safety', 'Likely storms (at least 2 of 3 forecasts agree), gusts over 40 km/h or very heavy rain set the score to 0.']])]],
     ['data', 'Where the data comes from', () => [el('ul', { class: 'help-list' },
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
-      el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
+      el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist'), '. Photos in a downloaded state are smaller copies.'),
       el('li', {}, el('b', {}, 'Habitat and rock'), ' NSW Government vegetation and geology maps'),
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. Not tracked in the ACT'),
       el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),

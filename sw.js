@@ -3,6 +3,11 @@
 // network fails (or stalls in the bush) does it fall back to what
 // src/offline.js saved for tonight. Nothing here caches on its own, except the
 // last forecast, so tonight's scores still work with no signal.
+//
+// With a state downloaded (sw-pack.js), the app and its data are read from the
+// phone and only what changed on the live site is fetched.
+
+importScripts('sw-pack.js');
 
 const SAVED = 'hf-offline-v1';
 // Put in last by src/offline.js: a copy without it was cancelled or cut off.
@@ -16,6 +21,10 @@ const TRIP_PLANS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder
 const NEW_SIGHTINGS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/sightings/';
 // Weak signal can hang a request for a minute: give up and use the saved copy.
 const STALL_MS = 7000;
+// After one request hangs, read the saved copy first for a while. Files are asked
+// for in turn (page, script, its imports, data), so waiting for each would add up.
+const WEAK_MS = 30000;
+let weakUntil = 0;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -38,13 +47,27 @@ async function fromSaved(req, opts) {
 }
 
 async function sameOrigin(req) {
+  const own = await self.hfPack.respond(req).catch(() => null);
+  if (own) return own;
+  if (Date.now() < weakUntil) {
+    const hit = await savedAnswer(req);
+    if (hit) return hit;
+  }
   try {
     return await withTimeout(fetch(req), STALL_MS);
   } catch (err) {
-    const hit = (await fromSaved(req)) || (req.mode === 'navigate' ? await fromSaved(new URL('./', self.registration.scope).href, { ignoreSearch: true }) || await fromSaved(new URL('index.html', self.registration.scope).href, { ignoreSearch: true }) : null);
+    if (err.message === 'stalled') weakUntil = Date.now() + WEAK_MS;
+    const hit = await savedAnswer(req);
     if (hit) return hit;
     throw err;
   }
+}
+
+/** What the phone has for one of the app's own files, or null. */
+async function savedAnswer(req) {
+  const page = async (path) => fromSaved(new URL(path, self.registration.scope).href, { ignoreSearch: true });
+  return (await self.hfPack.lastResort(req).catch(() => null)) || (await fromSaved(req))
+    || (req.mode === 'navigate' ? (await page('./')) || (await page('index.html')) : null) || null;
 }
 
 // Saved NSW topo tiles first (they change rarely), then the network.
@@ -78,12 +101,20 @@ async function forecast(req) {
   }
 }
 
+// Species photos: a downloaded state brings its own small copies.
+async function photo(req) {
+  return (await self.hfPack.respond(req).catch(() => null)) || fetch(req);
+}
+
+self.addEventListener('message', (e) => { if (e.data === 'hf-pack-changed') self.hfPack.changed(); });
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
+  else if (url.hostname === 'inaturalist-open-data.s3.amazonaws.com') e.respondWith(photo(req));
   else if (url.hostname === 'tile.openstreetmap.org') e.respondWith(osmTile(req));
   else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS) || req.url.startsWith(TRIP_PLANS)) e.respondWith(forecast(req));
 });
