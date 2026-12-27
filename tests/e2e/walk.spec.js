@@ -29,6 +29,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.route(/mapprod3\.environment\.nsw\.gov\.au/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }); });
   testInfo.errors_ = errors;
 });
+test.afterEach(async ({ page }) => { if (!page.isClosed()) expect(await page.locator('body').textContent()).not.toMatch(/\[object |undefined/); });
 test.afterEach(async ({}, testInfo) => { expect(testInfo.errors_, 'console and page errors').toEqual([]); });
 
 const ready = (page) => expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
@@ -196,7 +197,7 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   expect(text).not.toMatch(/drawn|"pts"|"track"|-33\.|151\./);
 });
 
-test('my iNaturalist sightings land on the walk, and a deleted one stays gone', async ({ page }) => {
+test('iNaturalist sightings wait in the review, go on with a tap, and one left off stays off', async ({ page }) => {
   await seedOldLog(page);
   const date = yesterday();
   const obs = (id, name, up, extra = {}) => ({ id, observed_on: date, time_observed_at: `${date}T21:30:00+11:00`, location: '-33.7192,151.1502', positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'research', taxon: { id: id * 10, rank: 'species', name, preferred_common_name: name, ancestor_ids: up }, ...extra });
@@ -206,14 +207,16 @@ test('my iNaturalist sightings land on the walk, and a deleted one stays gone', 
   await openLog(page);
   await page.locator('[data-review$="-darri-track"]').first().click();
   const card = page.locator('[data-rv="others"]');
-  await expect(card.locator('.rv-others > li')).toHaveCount(1);
+  const waiting = card.locator('[data-rv-waiting] > li');
+  await expect(waiting).toHaveCount(2);
   await expect(card).toContainText('Made-up Owl');
   await expect(card).not.toContainText('Far Owl');
-  await card.getByRole('button', { name: 'Remove Made-up Owl' }).click();
-  await expect(card.locator('.rv-others > li')).toHaveCount(0);
-  await card.locator('summary').click();
+  await card.getByRole('button', { name: 'Made-up Owl is not from this walk' }).click();
+  await expect(waiting).toHaveCount(1);
   await card.getByRole('button', { name: 'Add Made-up Moth' }).click();
+  await expect(waiting).toHaveCount(0);
   await expect(card.locator('.rv-others > li')).toHaveCount(1);
+  await expect(card).toContainText('1 left off');
   await page.reload();
   await ready(page);
   await page.getByRole('tab', { name: 'Me' }).click();
@@ -340,6 +343,9 @@ test('two walks in one night: a sighting that fits both waits on both until he p
   await expect(card).not.toContainText('Clear Owl'); // its GPS is on the other track
   await back();
   await open('gibberagong-track-bobbin-head');
+  await expect(card.locator('[data-rv-waiting]')).toContainText('Clear Owl');
+  await expect(card.locator('[data-move-to]')).toHaveText('Move to Murrua Fire Trail');
+  await card.locator('[data-add-all]').click();
   await expect(card.locator('.rv-others')).toContainText('Clear Owl');
   await card.locator('[data-rv-pending] [data-walk-of$="gibberagong-track-bobbin-head"]').click();
   await expect(card.locator('[data-rv-pending]')).toHaveCount(0);
@@ -354,7 +360,7 @@ test('two walks in one night: a sighting that fits both waits on both until he p
   await expect(card).toHaveCount(0);
 });
 
-test('To assign: a sighting that fits two walks waits in one list until he picks', async ({ page }) => {
+test('Pending observations: a sighting that fits two walks waits until he picks', async ({ page }) => {
   const date = yesterday();
   const taxon = (await (await page.request.get('/data/species.json')).json()).species.find((s) => s.id === 'broad-tailed-gecko').inatTaxonId;
   await page.route(/api\.inaturalist\.org\/v1\/observations\?/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [
@@ -365,13 +371,13 @@ test('To assign: a sighting that fits two walks waits in one list until he picks
   }, [KEY, date]);
   await openLog(page);
   const card = page.locator('[data-assign-card]');
-  await expect(card).toContainText('To assign (1)');
+  await expect(card).toContainText('Pending observations (1)');
   await expect(card.locator('[data-to-walk]')).toHaveCount(2);
   await card.locator(`[data-to-walk="${date}-darri-track"]`).click();
   await expect(card).toContainText('All done');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf.inatWalkOf.v1')))).toEqual({ 77: `${date}-darri-track` });
   await card.locator('[data-assign-undo]').click();
-  await expect(card).toContainText('To assign (1)');
+  await expect(card).toContainText('Pending observations (1)');
   await card.locator('[data-to-none]').click();
   await page.reload();
   await openLog(page);
@@ -416,7 +422,7 @@ test('Update on Me puts every new sighting on the walk it is from, with undo, an
   await expect(card).toContainText('Added 3');
   // The one that fits two walks waits in the Log.
   await card.locator('[data-inat-assign]').click();
-  await expect(page.locator('[data-assign-card]')).toContainText('To assign (1)');
+  await expect(page.locator('[data-assign-card]')).toContainText('Pending observations (1)');
   // Taken off by hand in Edit: the next update leaves it off.
   await page.locator('[data-edit$="-darri-track"]').click();
   await page.locator('[data-species="lesueurs-velvet-gecko"]').click();
@@ -429,4 +435,44 @@ test('Update on Me puts every new sighting on the walk it is from, with undo, an
   down = true;
   await go.click();
   await expect(card).toContainText('Could not reach iNaturalist');
+});
+
+test('Pending observations: Add all puts each walk\u2019s animals on it, with undo; the card and review agree', async ({ page }) => {
+  const date = yesterday();
+  await page.addInitScript(([k, d]) => {
+    localStorage.setItem('hf.inatUser.v1', 'made-up-tester');
+    const w = (spotId, from, to) => ({ id: `${d}-${spotId}`, date: d, spotId, startedAt: `${d}T${from}:00+11:00`, endedAt: `${d}T${to}:00+11:00`, hours: 0.75, method: 'walk', found: [], targets: [], modelVersion: 'pending', source: 'x', track: [[-33.7193, 151.1501, `${d}T${from}:00+11:00`], [-33.7195, 151.1503, `${d}T${to}:00+11:00`]] });
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([w('darri-track', '21:45', '22:30'), w('step-track-bradley-reserve', '19:00', '19:40')]));
+  }, [KEY, date]);
+  const gecko = (await (await page.request.get('/data/species.json')).json()).species.find((s) => s.id === 'broad-tailed-gecko').inatTaxonId;
+  const obs = (id, name, up, taxon = id * 10) => ({ id, observed_on: date, time_observed_at: `${date}T21:${50 + id}:00+11:00`, location: '-33.7194,151.1502', positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'needs_id', taxon: { id: taxon, rank: 'species', name, preferred_common_name: name, ancestor_ids: up } });
+  const results = [obs(1, 'Made-up Lacewing', [47158]), obs(2, 'Made-up Beetle', [47158]), obs(3, 'Made-up Spider', [47119]), obs(4, 'Broad-tailed Gecko', [26036, gecko], gecko)];
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?.*d1=/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results }) }));
+  await openLog(page);
+  const box = page.locator('[data-assign-card]');
+  const walk = page.locator('[data-log-id$="-darri-track"]');
+  await expect(box).toContainText('Pending observations (4)');
+  await expect(walk).toContainText('4 pending');
+  await expect(walk).not.toContainText('nothing found');
+  await expect(walk).not.toContainText('GPS');
+  await expect(walk.locator('[data-review]')).toHaveText('Review');
+  await box.locator('[data-add-all]').click();
+  await expect(box).toContainText('All done.');
+  await expect(walk).toContainText('1 species, 1 seen, 3 other animals');
+  await box.locator('[data-assign-undo]').click();
+  await expect(box).toContainText('Pending observations (4)');
+  expect((await logs(page)).map((l) => l.found)).toEqual([[], []]);
+  await box.getByRole('button', { name: 'Made-up Spider is not from this walk' }).click();
+  await expect(box).toContainText('Pending observations (3)');
+  await walk.locator('[data-review]').click();
+  const card = page.locator('[data-rv="others"]');
+  await expect(card.locator('[data-rv-waiting] > li')).toHaveCount(3);
+  await card.locator('[data-add-all]').click();
+  await expect(card.locator('.rv-others > li')).toHaveCount(2);
+  expect((await logs(page)).flatMap((l) => l.found.map((f) => f.speciesId))).toEqual(['broad-tailed-gecko']);
+  const file = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download GPS track (GPX)' }).click();
+  expect((await file).suggestedFilename()).toBe(`${date}-darri-track.gpx`);
+  await page.getByRole('button', { name: 'Back to the log' }).click();
+  await expect(box).toHaveCount(0);
 });

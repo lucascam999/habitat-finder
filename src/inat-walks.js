@@ -167,24 +167,28 @@ export function walkOf(o, walks, chosen = null) {
 export const readWalkOf = (store = globalThis.localStorage) => read(store, WALK_OF_KEY) || {};
 export function setWalkOf(ids, walkId, store = globalThis.localStorage) { return write(store, WALK_OF_KEY, { ...readWalkOf(store), ...Object.fromEntries(ids.map((id) => [id, walkId])) }); }
 
-/** 'add' or 'remove' for a sighting, kept for good. */
+/** 'add' or 'remove' for a sighting (or several), kept for good. Undefined forgets it. */
 export const readPicks = (store = globalThis.localStorage) => read(store, PICKS_KEY) || {};
-export function setPick(id, pick, store = globalThis.localStorage) { return write(store, PICKS_KEY, { ...readPicks(store), [id]: pick }); }
+export function setPick(ids, pick, store = globalThis.localStorage) { return write(store, PICKS_KEY, { ...readPicks(store), ...Object.fromEntries([ids].flat().map((id) => [id, pick])) }); }
 
 /**
  * A walk's own iNaturalist sightings, one line per kind of animal:
- * { others: shown, herps: frogs and reptiles not logged yet, more: the rest,
+ * { others: animals he put on the walk, waiting: other animals he has not decided on (notable ones first),
+ * herps: frogs and reptiles not logged yet, more: ones he left off,
  * toAdd: every reptile or frog sighting for addFromInat(), one row each (`wait`: a sound nobody has agreed on),
  * unnamed: reptiles and frogs with no species in our list,
  * pending: could be from another walk, each with `walks` it could be }.
  * `walks` are all of his walks, as for walkOf(). Pending ones count nowhere.
  */
 export function walkSightings(log, cache, { loc, trails = [], walks = null, walkOf: chosen = {}, list = [], picks = {}, speciesByTaxon = new Map() } = {}) {
-  const out = { others: [], herps: [], more: [], pending: [], toAdd: [], unnamed: [] };
+  const out = { others: [], waiting: [], herps: [], more: [], pending: [], toAdd: [], unnamed: [] };
   const night = (walks || [{ log, loc, trails }]).filter((w) => Math.abs(Date.parse(w.log.date) - Date.parse(log.date)) <= 86400000);
   const seen = new Set();
   const logged = new Map((log.found || []).map((f) => [f.speciesId, f]));
-  for (const o of cache?.obs || []) {
+  // Ones he has put on this walk first, so they speak for their kind.
+  const onIt = (o) => picks[o.id] !== 'remove' && (picks[o.id] === 'add' || chosen[o.id] === log.id);
+  const obs = cache?.obs || [];
+  for (const o of [...obs.filter(onIt), ...obs.filter((x) => !onIt(x))]) {
     const whose = walkOf(o, night, chosen[o.id]);
     if (!whose || (whose.id !== log.id && !whose.pending?.includes(log.id))) continue;
     const { match } = whose;
@@ -204,21 +208,21 @@ export function walkSightings(log, cache, { loc, trails = [], walks = null, walk
     if (herp) {
       if (!ours || picks[o.id] === 'remove') continue;
       if (whose.pending) { out.pending.push({ ...row, walks: whose.pending }); continue; }
-      if (logged.has(ours)) continue;
+      const f = logged.get(ours);
+      if (f && !(f.inat && !f.inat.includes(o.id))) continue;
       seen.add(key);
       out.herps.push({ ...row, speciesId: ours });
       continue;
     }
     const why = notable(o, list, cache.counts);
     if (whose.pending) {
-      if (picks[o.id] === 'add' || (why && picks[o.id] !== 'remove')) out.pending.push({ ...row, why, walks: whose.pending });
-      else out.more.push(row);
+      if (picks[o.id] !== 'remove') out.pending.push({ ...row, why, walks: whose.pending });
       continue;
     }
     seen.add(key);
-    if (picks[o.id] === 'add' || (why && picks[o.id] !== 'remove')) out.others.push({ ...row, why });
-    else out.more.push(row);
+    out[onIt(o) ? 'others' : picks[o.id] === 'remove' ? 'more' : 'waiting'].push({ ...row, why });
   }
+  out.waiting.sort((a, b) => Boolean(b.why) - Boolean(a.why));
   return out;
 }
 

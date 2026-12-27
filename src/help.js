@@ -37,11 +37,11 @@ function sections({ spotCount, speciesCount }) {
       ['See more of the map on a spot?', 'Drag the small bar under the map up or down.'],
       ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
       ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk.'],
-      ['Add someone to a walk?', 'Me, then Log. Open Night review on the walk and pick who was with you. New people get a link first.'],
+      ['Add someone to a walk?', 'Me, then Log. Tap Review on the walk and pick who was with you. New people get a link first.'],
       ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
       ['Get back a deleted walk?', 'Me, then Settings.'],
       ['Use it with no signal?', 'Set your start point to where you are going, then tap the cloud at the top before you leave. Green tick means saved. Tap it while it spins to stop.'],
-      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Update on Me. Your frogs and reptiles go on the walks they are from. Any it can\u2019t be sure of wait under To assign, in Log.'],
+      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Update on Me. Your frogs and reptiles go on the walks they are from. Everything else waits under Pending observations, at the top of Log.'],
       ['Add my FrogID frogs?', 'Me, then Settings. Load the captures file FrogID emails you. Only confirmed frogs count, and a newer file never doubles them up.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
