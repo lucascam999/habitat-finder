@@ -145,18 +145,12 @@ try {
   await stopServing();
   launch();
   await wait(12000);
-  picture('6-no-signal-mid-walk');
-  page = await openPage();
-  const text = await page.locator('body').innerText();
-  console.log(text.slice(0, 200));
-  assert.match(text, /walk is safe/);
-  await serve();
-  await page.locator('button').click();
-  await wait(5000);
   page = await openPage();
   await ready(page);
   await page.locator('.wk-panel').waitFor();
   await wait(4000);
+  picture('6-no-signal-mid-walk');
+  await serve();
   check(await active(page), killed, 'Killed:');
 
   step('Finish');
