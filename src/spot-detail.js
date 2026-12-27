@@ -244,7 +244,7 @@ export function sightingsCard(feed, speciesById, today, checked) {
     g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
     g.day.length ? el('div', { class: 'label sf-day-label' }, 'By day') : null,
     g.day.length ? el('div', { class: 'sf-list' }, ...g.day.map(row)) : null,
-    el('div', { class: 'meta' }, 'From iNaturalist. People log most finds near houses, roads and trails, and animals move on, so this shows what lives in the area, not where to look. It does not change the score.'),
+    el('div', { class: 'meta' }, 'From iNaturalist. People log most finds near houses, roads and trails, and animals move on, so this shows what lives in the area, not where to look. A frog or day reptile found within 300 m of the walk in the last month lifts its chance there a little; snakes and geckos showed no such lift.'),
     el('a', { href: feed.source.url, target: '_blank', rel: 'noopener' }, 'Open on iNaturalist'));
 }
 
