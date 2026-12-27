@@ -93,3 +93,22 @@ test('a gated road locked around dark is never a night cruise, only a day one', 
   assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise', time: 'night' })), []);
   assert.deepEqual(ids(pickSpots([gated], { mode: 'cruise', time: 'day' })), ['gated']);
 });
+
+test('Saved shows every saved spot, past the radius and the top 10, with the other filters still on', async () => {
+  const { useSaved } = await import('../../src/spot-filter.js');
+  const near = Array.from({ length: 12 }, (_, i) => spot(`near-${i}`, { targets: [t('a', 'frogs', 'likely')] }));
+  const far = { ...spot('far', { targets: [t('a', 'frogs', 'likely')] }), location: { lat: START.lat - 5, lng: START.lng } };
+  const all = [...near, far, spot('not-saved', { targets: [t('a', 'frogs', 'likely')] })];
+  useSaved([...near.map((s) => s.id), 'far']);
+  try {
+    const shown = ids(pickSpots(all, { savedOnly: true }));
+    assert.equal(shown.length, 13);
+    assert.ok(shown.includes('far') && !shown.includes('not-saved'));
+    // A spot worth nothing tonight is still one he saved.
+    assert.equal(pickSpots(all, { savedOnly: true }, () => 0).length, 13);
+    assert.deepEqual(ids(pickSpots(all, { savedOnly: true, mode: 'cruise' })), []);
+    assert.equal(pickSpots(all, {}).length, 10);
+  } finally {
+    useSaved([]);
+  }
+});
