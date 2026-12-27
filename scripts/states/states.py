@@ -132,15 +132,21 @@ def keep(where, p):
 def set_up(state):
     """Whether the state has its own file here yet."""
     if (HERE / f'{state.lower()}.py').exists(): return True
-    print(f'{state} has no maps set up yet (scripts/states/{state.lower()}.py): only the NSW side of the border is read')
+    print(f'{state} has no maps set up yet (scripts/states/{state.lower()}.py): only the other side of the border is read')
     return False
 
 
 def beyond(box):
-    """The states other than NSW to ask about this box. One with no maps set up
-    is passed over beside NSW, as before; a box wholly outside NSW stops the run."""
+    """The states other than NSW to ask about this box. One with no maps set up is
+    passed over beside one that has them (a Tasmanian islet lies 10 km off Wilsons
+    Promontory), and so is one that is nearly all sea. Any other box wholly inside
+    such a state stops the run."""
     here = states_in(box)
-    return [s for s in here if s != 'NSW' and ('NSW' not in here or set_up(s))]
+    if len(here) == 1:
+        r = rectangle(*box)
+        if here != ['NSW'] and not (HERE / f'{here[0].lower()}.py').exists() and borders()[here[0]].intersection(r).area < r.area / 10: return []
+        return [s for s in here if s != 'NSW']
+    return [s for s in here if s != 'NSW' and set_up(s)]
 
 
 def other(layer, box, where='1=1'):

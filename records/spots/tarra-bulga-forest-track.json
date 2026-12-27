@@ -1,0 +1,167 @@
+{
+  "id": "tarra-bulga-forest-track",
+  "name": "Forest Track, Balook",
+  "subareaId": "tarra-bulga",
+  "location": {
+    "lat": -38.435,
+    "lng": 146.577,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tarra-Bulga visitor centre",
+    "lat": -38.428859,
+    "lng": 146.566614,
+    "note": "Car park at the visitor centre, Balook.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "tarra-bulga-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Forest Track",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/tarra-bulga-national-park/tarra-bulga-national-park-visitor-guide.pdf",
+      "title": "Parks Victoria: Tarra-Bulga visitor guide: Forest Track",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-38.435&lng=146.577&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 21,
+    "last90Days": 1,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Tall wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-forest-coolskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rainforest gully",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5.7,
+    "ascentM": 241,
+    "surface": "Unsurfaced track, steep in parts"
+  },
+  "howTo": [
+    "Check the tops and ends of fallen logs from the track by headlamp. Look only.",
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Slippery when wet",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/tarra-bulga-national-park/tarra-bulga-national-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Tarra-Bulga visitor guide: Forest Track",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-38.435&lng=146.577&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "suburb": "Balook",
+  "state": "VIC"
+}

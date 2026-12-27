@@ -7426,10 +7426,10 @@
         1,
         0.87,
         0.63,
+        0.53,
+        0.55,
+        0.55,
         0.52,
-        0.55,
-        0.55,
-        0.51,
         0.52,
         0.58,
         0.67
@@ -8225,7 +8225,7 @@
         0.43,
         0.45,
         0.54,
-        0.65
+        0.66
       ]
     },
     {
@@ -8405,7 +8405,7 @@
         0.46,
         0.28,
         0.29,
-        0.39,
+        0.4,
         0.62,
         0.88,
         1,
@@ -9000,9 +9000,9 @@
       },
       "countsChecked": "2026-12-27",
       "season": [
-        0.81,
-        0.9,
-        1,
+        0.8,
+        0.89,
+        0.99,
         1,
         0.73,
         0.54,
@@ -9818,9 +9818,9 @@
       "countsChecked": "2026-12-27",
       "season": [
         0.98,
-        0.89,
+        0.88,
         0.83,
-        0.75,
+        0.74,
         0.6,
         0.55,
         0.64,
@@ -11126,12 +11126,174 @@
         0.9,
         0.6,
         0.41,
-        0.41,
+        0.4,
         0.45,
         0.5,
         0.57,
         0.65,
         0.69
+      ]
+    },
+    {
+      "id": "wilsons-prom",
+      "name": "Wilsons Promontory and Tarra-Bulga",
+      "country": "Australia",
+      "state": "VIC",
+      "centre": {
+        "lat": -38.8,
+        "lng": 146.4
+      },
+      "radiusKm": 50,
+      "summary": "Granite, coastal heath and tall forest at mainland Australia's southern tip, plus rainforest gullies inland. Tiger snakes, copperheads and skinks.",
+      "towns": [
+        "Tidal River",
+        "Foster",
+        "Balook"
+      ],
+      "stay": "Camp at Tidal River: it books out months ahead in summer. Drive very slowly at night, as wombats and wallabies are on the road.",
+      "notable": [
+        "tiger-snake",
+        "lowland-copperhead",
+        "white-lipped-snake",
+        "southern-whites-skink",
+        "metallic-skink",
+        "trunk-climbing-skink"
+      ],
+      "photos": [
+        {
+          "file": "wilsons-prom-1.jpg",
+          "caption": "Grass trees above the sea at Wilsons Promontory",
+          "by": "Tom Ratz",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/246939173",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "wilsons-prom-2.jpg",
+          "caption": "Myrtle beech in the Tarra Valley",
+          "by": "David Akers",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/222524638",
+          "checked": "2026-12-27"
+        },
+        {
+          "file": "wilsons-prom-3.jpg",
+          "caption": "Tree ferns in Lilly Pilly Gully",
+          "by": "Bryce Watts-Parker",
+          "licence": "CC BY 4.0",
+          "page": "https://www.inaturalist.org/observations/347916296",
+          "checked": "2026-12-27"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.parks.vic.gov.au/places-to-see/parks/wilsons-promontory-national-park",
+          "title": "Parks Victoria: Wilsons Promontory National Park",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.parks.vic.gov.au/places-to-see/parks/tarra-bulga-national-park",
+          "title": "Parks Victoria: Tarra-Bulga National Park",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.parks.vic.gov.au/-/media/0165dbf3b06f4ca5b17e95acdb522af0.pdf",
+          "title": "Parks Victoria: Wilsons Promontory visitor guide",
+          "checked": "2026-12-27"
+        }
+      ],
+      "counts": {
+        "total": 39,
+        "frogs": 12,
+        "snakes": 4,
+        "turtles": 2,
+        "lizards": 21
+      },
+      "speciesFound": [
+        "southern-water-skink",
+        "tiger-snake",
+        "black-rock-skink",
+        "blotched-blue-tongue",
+        "pale-flecked-garden-skink",
+        "lowland-copperhead",
+        "southern-brown-tree-frog",
+        "southern-whites-skink",
+        "lace-monitor",
+        "metallic-skink",
+        "striped-marsh-frog",
+        "white-lipped-snake",
+        "eastern-banjo-frog",
+        "swamp-skink",
+        "common-eastern-froglet",
+        "growling-grass-frog",
+        "mccoys-skink",
+        "trunk-climbing-skink",
+        "eastern-snake-necked-turtle",
+        "eastern-smooth-froglet",
+        "spotted-marsh-frog",
+        "weasel-skink",
+        "southern-forest-coolskink",
+        "eastern-three-lined-skink",
+        "dark-flecked-garden-skink",
+        "verreauxs-tree-frog",
+        "red-bellied-black-snake",
+        "southern-toadlet",
+        "marbled-gecko",
+        "perons-tree-frog",
+        "glossy-grass-skink",
+        "eastern-blue-tongue",
+        "southern-grass-skink",
+        "haswells-froglet",
+        "jacky-dragon",
+        "yellow-bellied-water-skink",
+        "martins-toadlet",
+        "eastern-bearded-dragon",
+        "eastern-short-necked-turtle"
+      ],
+      "monthly": {
+        "found": [
+          125,
+          112,
+          177,
+          111,
+          40,
+          33,
+          17,
+          41,
+          80,
+          151,
+          87,
+          175
+        ],
+        "all": [
+          13771,
+          13062,
+          11321,
+          9431,
+          7610,
+          5294,
+          4004,
+          4619,
+          9531,
+          13043,
+          11946,
+          11710
+        ]
+      },
+      "countsChecked": "2026-12-27",
+      "season": [
+        0.81,
+        0.82,
+        1,
+        0.87,
+        0.56,
+        0.43,
+        0.47,
+        0.58,
+        0.71,
+        0.75,
+        0.8,
+        0.89
       ]
     }
   ]

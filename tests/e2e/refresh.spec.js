@@ -49,6 +49,8 @@ const scrolledNear = (page, top) => expect.poll(async () => Math.abs((await scro
 
 // Two tests, not one: each refresh loads the whole app again, and six loads ran close to the time limit.
 test('refresh: Today, Plan and Me stay put with their scroll and filters @site', async ({ page }) => {
+  // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
+  test.setTimeout(60000);
   await page.goto('/index.html');
   await ready(page);
   await view(page, 'map');
@@ -95,6 +97,8 @@ test('refresh: Intel stays put with its search and open species @site', async ({
 });
 
 test('refresh: an open spot and the map come back as they were @site', async ({ page }) => {
+  // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
+  test.setTimeout(60000);
   await page.goto('/index.html');
   await ready(page);
   await page.evaluate(() => window.__hfMap.map.setView([-33.6, 151.2], 14, { animate: false }));
@@ -118,6 +122,8 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
 });
 
 test('refresh: Today keeps Day, Night or All @site', async ({ page }) => {
+  // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
+  test.setTimeout(60000);
   await page.goto('/index.html');
   await ready(page);
   await tab(page, 'tonight').click();

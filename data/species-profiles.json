@@ -74203,6 +74203,113 @@
       ]
     },
     {
+      "id": "metallic-skink",
+      "summary": "Small brown to bronze skink of southern Victoria and Tasmania, where it is the common garden skink.",
+      "when": {
+        "text": "Warm months. iNaturalist records peak in January and run from September to March, few in winter. Young are born in January in a Tasmanian study.",
+        "peakMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "It warms up by basking, so sunny spells suit it. No temperature for being active was found in the sources read.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry forest, dense forest and heath (Museums Victoria), and coastal dunes. In Victoria most records are on the south coast, such as Wilsons Promontory.",
+        "microhabitat": "On the ground in shaded places with medium to dense plant cover and thick litter. It basks on ground, litter and rock (Melville and Swain 1999).",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny day and scan litter and low plants beside the track. It rarely goes far from cover. Leave logs and rocks in place."
+      },
+      "identification": {
+        "features": "Brown to bronze and very variable, often with a pink or orange underside. Some have a darker stripe down the back and a clear stripe along the side (Museums Victoria).",
+        "size": "Head and body to about 6.5 cm (Museums Victoria)",
+        "lookAlikes": []
+      },
+      "diet": "Not described in detail in the sources read. Museums Victoria lists it as a meat eater.",
+      "conservation": "Not listed. Least Concern on the IUCN Red List.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied. Small skinks default to high fidelity: they live in a small patch of leaf litter, logs or rock.",
+        "unknown": "No movement or home-range study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Mates in autumn. Females store the sperm over winter and use it in spring.",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/13713",
+              "title": "Museums Victoria Collections: Metallic Cool-skink",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "breeding",
+            "text": "Has live young, up to eight in bigger females. In a Tasmanian study they were born in January.",
+            "source": {
+              "url": "https://ecite.utas.edu.au/8851",
+              "title": "Annual reproductive cycle of female Niveoscincus metallicus from Tasmania, Journal of Herpetology 30, 140 to 146 (abstract read)",
+              "checked": "2026-12-28"
+            },
+            "read": "abstract"
+          },
+          {
+            "topic": "shelter",
+            "text": "Uses more closed, shaded places than some of its relatives, with thick litter and plants over the ground.",
+            "source": {
+              "url": "https://eprints.utas.edu.au/13610/4/1999_Melville_Habitat_rst.pdf",
+              "title": "Melville and Swain 1999, Habitat associations and natural history of the Tasmanian snow skinks, Papers and Proceedings of the Royal Society of Tasmania 133(1)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://collections.museumsvictoria.com.au/species/13713",
+          "title": "Museums Victoria Collections: Metallic Cool-skink",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://eprints.utas.edu.au/13610/4/1999_Melville_Habitat_rst.pdf",
+          "title": "Melville and Swain 1999, Habitat associations and natural history of the Tasmanian snow skinks, Papers and Proceedings of the Royal Society of Tasmania 133(1)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://ecite.utas.edu.au/8851",
+          "title": "Annual reproductive cycle of female Niveoscincus metallicus from Tasmania, Journal of Herpetology 30, 140 to 146 (abstract read)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Metallic_skink",
+          "title": "Wikipedia: Metallic skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/552265",
+          "title": "iNaturalist taxon: Carinascincus metallicus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
       "id": "bunya-sunskink",
       "summary": "The biggest garden-type sunskink, found only in the Bunya Mountains.",
       "when": {
