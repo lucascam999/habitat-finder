@@ -1,0 +1,34 @@
+{
+  "id": "triplet-falls-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "mccoys-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "otway-smooth-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-38.672&lng=143.494&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

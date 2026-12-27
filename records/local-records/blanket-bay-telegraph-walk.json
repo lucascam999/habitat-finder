@@ -1,0 +1,48 @@
+{
+  "id": "blanket-bay-telegraph-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 32,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 3,
+      "last90": 3,
+      "visits": 3
+    },
+    {
+      "id": "otway-smooth-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 16,
+      "last90": 1,
+      "visits": 11
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 9,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "trunk-climbing-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-38.825&lng=143.583&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

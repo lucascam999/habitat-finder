@@ -73401,6 +73401,110 @@
       ]
     },
     {
+      "id": "otway-smooth-frog",
+      "summary": "Small ground frog found only in the Otways. Named in 2023 for the bright, flower-like spots many have on the back and sides.",
+      "when": {
+        "text": "Calls from January to July and most from March to May (FrogID). It breeds from late summer to autumn.",
+        "peakMonths": [
+          3,
+          4,
+          5
+        ]
+      },
+      "triggers": {
+        "text": "No species-specific threshold found. Eggs are laid on land and hatch once the ground floods (FrogID). Group evidence: calling follows season most, then warmth over the past 10 days, then recent rain (evidence: thompson-2022-frogid, lemckert-penman-mahony-2013).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rainforest, wet and dry eucalypt forest, farmland and suburban parks, only in the Otway Plains and Ranges (FrogID; Parkin et al. 2023).",
+        "microhabitat": "Under leaf litter, in matted reeds and at the base of tussock grasses, in low ground that floods later.",
+        "zones": [
+          "wet-forest-gully",
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen beside damp gullies and creek flats in autumn. Males often sit near their eggs under litter, so you will hear more than you see. Do not lift litter or tussocks."
+      },
+      "call": "Very like the Eastern Smooth Froglet (Australian Museum): a long note, then faster short ones.",
+      "identification": {
+        "features": "Golden-yellow, red-orange or brown, sometimes with bright yellow or white spots ringed in black. Dark stripe from the snout to behind the eye. No webbing or toe discs (FrogID).",
+        "size": "Up to 3.5 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Southern Smooth Froglet",
+            "howToTell": "Go by the call: the Southern gives only slow creaks. The two meet and cross in a narrow belt at the edge of the Otways."
+          },
+          {
+            "name": "Common Eastern Froglet",
+            "howToTell": "Looks similar but has a different call."
+          }
+        ]
+      },
+      "diet": "Not described in the sources read.",
+      "conservation": "Not listed. It has the smallest range of the three south-eastern smooth frogs. The Australian Museum says it seems fairly common for now, but drier autumns could hurt it.",
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Eggs go on land, stuck to reeds, litter or tussocks. A male may guard several clutches of different ages.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/geocrinia-sparsiflora/",
+              "title": "FrogID: Otway Smooth Frog (Geocrinia sparsiflora)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "breeding",
+            "text": "Young take about 150 to 178 days to become frogs, usually in spring after the nest floods.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/geocrinia-sparsiflora/",
+              "title": "FrogID: Otway Smooth Frog (Geocrinia sparsiflora)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "range-and-climate",
+            "text": "It meets the Southern Smooth Froglet in a belt only 9 to 30 km wide, and that belt has not moved for over 50 years.",
+            "source": {
+              "url": "https://doi.org/10.1016/j.ympev.2023.107934",
+              "title": "Parkin et al. 2023, south-eastern Australian smooth frogs, Molecular Phylogenetics and Evolution 189 (abstract read)",
+              "checked": "2026-12-28"
+            },
+            "read": "abstract"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/geocrinia-sparsiflora/",
+          "title": "FrogID: Otway Smooth Frog (Geocrinia sparsiflora)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://australian.museum/blog/amri-news/smooth-operators/",
+          "title": "Australian Museum: Smooth operators, a tiny new smooth frog from southern Victoria",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.ympev.2023.107934",
+          "title": "Parkin et al. 2023, south-eastern Australian smooth frogs, Molecular Phylogenetics and Evolution 189 (abstract read)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1530452",
+          "title": "iNaturalist taxon: Geocrinia sparsiflora",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
       "id": "eungella-day-frog",
       "summary": "Small stream frog that waves its hands. Found only in the Clarke Range, and endangered.",
       "when": {

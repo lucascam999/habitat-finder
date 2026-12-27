@@ -1,0 +1,68 @@
+{
+  "id": "shelly-beach-elliot-river",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 49,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 8,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mccoys-skink",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "otway-smooth-frog",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "southern-forest-coolskink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 10,
+      "last90": 1,
+      "visits": 5
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 10,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-38.791&lng=143.623&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
