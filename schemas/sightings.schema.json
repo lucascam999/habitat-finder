@@ -30,6 +30,8 @@
         "time": { "$ref": "#/$defs/time" },
         "grade": { "enum": ["research", "needs_id"] },
         "obscured": { "type": "boolean" },
+        "nearWalk": { "const": true, "description": "Public position good to 300 m, within 300 m of the spot's walks. Left out otherwise, and always for obscured records and threatened species." },
+        "observer": { "type": "string", "pattern": "^[0-9a-f]{10}$", "description": "Opaque key for who posted it, only beside nearWalk, so the scores count separate people and days." },
         "url": { "type": "string", "format": "uri" }
       }
     }

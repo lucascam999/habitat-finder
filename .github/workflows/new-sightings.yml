@@ -1,0 +1,55 @@
+name: New sightings
+
+# Every 2 hours: a light look for wild reptile and frog records posted to
+# iNaturalist since the daily refresh (scripts/new-sightings.mjs), usually one
+# request. The result lives alone on the `sightings` branch, one commit,
+# replaced each time, so it can't clash with the jobs that commit to main and
+# needs no deploy: the app reads it when it opens. No AI and no secrets.
+#
+# If it stops working for 8 hours, or the daily refresh is 2 days old, it opens
+# one issue that mentions the repo owner (GitHub emails that) and closes it
+# again once things work. The app also says so on the spot page.
+
+on:
+  schedule:
+    - cron: '37 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: new-sightings
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Read iNaturalist
+        run: node scripts/new-sightings.mjs --out "$RUNNER_TEMP/new-sightings.json"
+      - name: Publish to the sightings branch
+        run: |
+          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          cp "$RUNNER_TEMP/new-sightings.json" .
+          printf 'New sightings for Herp Finder, written by .github/workflows/new-sightings.yml on main.\nRecords from iNaturalist (https://www.inaturalist.org/). No coordinates or place names.\n' > README.md
+          git init -q -b sightings
+          git config user.name "habitat-finder-sightings"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add new-sightings.json README.md
+          git commit -qm "New sightings $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sightings
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Say so if sightings have gone stale
+        if: ${{ !cancelled() }}
+        run: node scripts/sightings-health.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
