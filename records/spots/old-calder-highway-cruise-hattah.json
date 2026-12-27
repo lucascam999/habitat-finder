@@ -1,0 +1,223 @@
+{
+  "id": "old-calder-highway-cruise-hattah",
+  "name": "Old Calder Hwy cruise, Hattah",
+  "subareaId": "hattah-lakes",
+  "location": {
+    "lat": -34.751,
+    "lng": 142.326,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hattah visitor centre",
+    "lat": -34.75617,
+    "lng": 142.33883,
+    "note": "Car park at the park visitor centre, on Hattah Entrance Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria has overnight campgrounds on this road and lists no closing hours or night gate."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/hattah---kulkyne-and-murray-kulkyne-visitor-guide/hattah-kulkyne-national-park-and-murray-kulkyne-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Hattah-Kulkyne visitor guide: most tracks suit 2WD, but some are sandy and can be impassable after rain",
+        "checked": "2026-12-27"
+      },
+      "normalCar": "fine",
+      "wet": "dry-only"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "hattah-kulkyne-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Old Calder Highway",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/hattah---kulkyne-and-murray-kulkyne-visitor-guide/hattah-kulkyne-national-park-and-murray-kulkyne-park-visitor-guide.pdf",
+      "title": "Parks Victoria: Hattah-Kulkyne visitor guide: scenic drives",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on public park land",
+      "checked": "2026-12-27"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.751&lng=142.326&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 313,
+    "last90Days": 17,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Mallee on red dunes",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "painted-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "prong-snouted-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-shovel-nosed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "desert-skink",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marble-faced-delma",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "short-clawed-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 26.1,
+    "ascentM": 59,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Cruise slowly on a hot, still night. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Sandy, and can be impassable after rain: turn back if it is soft",
+    "Watch for kangaroos and emus",
+    "Summer heat can be extreme: carry plenty of water and keep to the night",
+    "Remote: tell someone your plan",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/hattah---kulkyne-and-murray-kulkyne-visitor-guide/hattah-kulkyne-national-park-and-murray-kulkyne-park-visitor-guide.pdf",
+        "title": "Parks Victoria: Hattah-Kulkyne visitor guide: scenic drives",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on public park land",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.751&lng=142.326&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through the park with no gate listed. It can close after rain or fire.",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/visitor-guides-and-publications/hattah---kulkyne-and-murray-kulkyne-visitor-guide/hattah-kulkyne-national-park-and-murray-kulkyne-park-visitor-guide.pdf",
+      "title": "Parks Victoria: Hattah-Kulkyne visitor guide: scenic drives",
+      "checked": "2026-12-27"
+    }
+  },
+  "suburb": "Hattah",
+  "state": "VIC"
+}

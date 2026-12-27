@@ -128,10 +128,25 @@ def keep(where, p):
     return True
 
 
+@lru_cache(None)
+def set_up(state):
+    """Whether the state has its own file here yet."""
+    if (HERE / f'{state.lower()}.py').exists(): return True
+    print(f'{state} has no maps set up yet (scripts/states/{state.lower()}.py): only the NSW side of the border is read')
+    return False
+
+
+def beyond(box):
+    """The states other than NSW to ask about this box. One with no maps set up
+    is passed over beside NSW, as before; a box wholly outside NSW stops the run."""
+    here = states_in(box)
+    return [s for s in here if s != 'NSW' and ('NSW' not in here or set_up(s))]
+
+
 def other(layer, box, where='1=1'):
     """(features from the other states in this box, whether NSW is in it too)."""
     here = states_in(box)
-    rest = [s for s in here if s != 'NSW']
+    rest = beyond(box)
     if not rest: return [], True
     nsw = 'NSW' in here
     if any(layer.endswith(c) for c in COVERED): return [], nsw
@@ -154,6 +169,5 @@ def other(layer, box, where='1=1'):
 def joined(name, box, *args):
     """One list from every state but NSW in this box that has the function `name`, for lists of shapes."""
     out = []
-    for s in states_in(box):
-        if s != 'NSW': out += getattr(adapter(s), name)(tuple(box), *args) or []
+    for s in beyond(box): out += getattr(adapter(s), name)(tuple(box), *args) or []
     return out

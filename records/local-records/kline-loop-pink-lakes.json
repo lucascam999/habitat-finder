@@ -1,0 +1,51 @@
+{
+  "id": "kline-loop-pink-lakes",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 33,
+  "species": [
+    {
+      "id": "central-bearded-dragon",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "dwyers-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "pale-rumped-ctenotus",
+      "allTime": 7,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 13,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "southern-mallee-dragon",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "strap-snouted-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.046&lng=141.737&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

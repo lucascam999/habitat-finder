@@ -266,7 +266,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     crown += npws + forests
     private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     metre = lambda g: polys(shapely.transform(g, to_m))
-    beyond = [states.adapter(s).ground(fetch_box) for s in states.states_in(fetch_box) if s != 'NSW']
+    beyond = [states.adapter(s).ground(fetch_box) for s in states.beyond(fetch_box)]
     crown += [metre(g) for b in beyond for g in b['public']]
     private_zones += [('OTHER STATE', metre(g)) for b in beyond for g in b['private']]
     private = [g for _, g in private_zones]

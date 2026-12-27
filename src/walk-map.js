@@ -172,7 +172,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
   // ---- Live walk ----
 
   /**
-   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], frogs() -> createFrogPanel(), onGps(), onFinish(), onList() }
+   * @param {object} w { walk(), spot, title, tracker, elapsed(), finds(): Node[], extras(): Node[], onGps(), onFinish(), onList() }
    */
   function openLive(w) {
     const f = open('live', { spot: w.spot, title: w.title, label: 'Live walk' });
@@ -184,13 +184,13 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     const dot = L.layerGroup().addTo(map);
     const onDrag = () => { follow = false; paint(); };
     map.on('dragstart', onDrag);
-    const frogs = w.frogs?.();
-    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); frogs?.close(); });
+    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); });
     // The frog list sits between two parts that are redrawn on every GPS fix, and is left alone itself.
     const above = el('div', { class: 'wk-part' });
     const below = el('div', { class: 'wk-part' });
     const stops = () => (f.option?.path ? f.option.stops || [] : []).filter((s) => s.kind !== 'note');
 
+    const finish = twice(button('Finish', { class: 'btn', 'data-wk-finish': '' }, () => {}), 'Tap again', () => { close(); w.onFinish(); });
     function paint() {
       const walk = w.walk();
       if (!walk) return;
@@ -225,19 +225,23 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       const far = near && (near.m >= 1000 ? `${(near.m / 1000).toFixed(1)} km` : `${Math.round(near.m / 10) * 10} m`);
       const stat = (v, label) => el('div', {}, el('b', {}, v), el('span', {}, label));
       const n = w.found().length;
-      if (above.parentNode !== panel) panel.replaceChildren(above, ...(frogs ? [frogs.el] : []), below);
-      frogs?.draw();
+      if (above.parentNode !== panel) panel.replaceChildren(above, below);
       above.replaceChildren(
         el('div', { class: 'wk-side' },
           fix && !follow ? button('Follow me', { class: 'chip' }, () => { follow = true; paint(); }) : null,
           button('Whole route', { class: 'chip' }, () => { const b = L.latLngBounds(optionBounds(f.option) || []); for (const p of walk.track || []) b.extend([p[0], p[1]]); if (b.isValid()) { follow = false; f.fit(b); paint(); } })),
         el('div', { class: 'wk-stats' }, stat(String(km.walk), 'km walked'), km.drive ? stat(String(km.drive), 'km driven') : null, stat(String(n), 'species'),
           stops().length ? stat(near ? far : todo.length ? '?' : 'All', near ? `to stop ${near.s.n}` : todo.length ? 'to next stop' : 'stops done') : null));
+      // GPS redraws this often: leave the buttons alone unless they change, so a
+      // tap is never lost and Finish remembers its first one.
+      const buttons = `${w.tracker.available} ${walk.gps} ${st.awake}`;
+      if (below.dataset.for === buttons) return;
+      below.dataset.for = buttons;
       below.replaceChildren(
         button('Log a find', { class: 'btn pri', 'data-wk-find': '' }, () => go('finds')),
         el('div', { class: 'wk-row' }, button('Photo or note', { class: 'btn' }, () => go('extras')),
           w.tracker.available ? button(walk.gps ? 'Pause GPS' : 'Start GPS', { class: 'btn', 'data-wk-gps': '' }, () => { w.onGps(); paint(); }) : null,
-          twice(button('Finish', { class: 'btn', 'data-wk-finish': '' }, () => {}), 'Tap again', () => { close(); w.onFinish(); })),
+          finish),
         el('p', { class: 'meta' }, walk.gps ? `${st.awake ? 'Screen kept on while this is open.' : 'Keep this page open and the screen on.'} GPS stops if you lock the phone or switch apps, and the gap is marked.` : 'Finds are only pinned to the map while GPS is on.'));
     }
     function go(v) { view = v; drawView(); }

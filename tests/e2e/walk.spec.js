@@ -81,6 +81,10 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   // Finish needs two taps, then the review opens.
   await page.locator('[data-wk-finish]').click();
   await expect(panel).toBeVisible();
+  // A GPS update between the two must not forget the first.
+  await context.setGeolocation({ latitude: -33.71918, longitude: 151.1502, accuracy: 8 });
+  await expect(page.locator('#wk-gps')).toContainText('good to 8 m');
+  await expect(page.locator('[data-wk-finish]')).toHaveText('Tap again');
   await page.locator('[data-wk-finish]').click();
   await expect(page.locator('[data-rv="score"] .rv-g')).not.toHaveCount(0);
   await expect(page.locator('[data-rv="score"]')).toContainText('when you set out');

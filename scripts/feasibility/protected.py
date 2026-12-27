@@ -78,7 +78,7 @@ class Protected:
     def with_states(self, box):
         """This, and what the other states in the box have."""
         extra, places = states.joined('no_entry', box), states.joined('aboriginal_places', box)
-        silent = {s for s in states.states_in(box) if s != 'NSW' and states.adapter(s).aboriginal_places(box) is None}
+        silent = {s for s in states.beyond(box) if states.adapter(s).aboriginal_places(box) is None}
         if not extra and not places and not silent: return self
         out = copy.copy(self)
         out.silent = silent
@@ -113,19 +113,14 @@ def lines_of(spot, route, option):
 def measure_all(spots, routes):
     """{spot id: {option id: {noEntryM, aboriginalPlace}}}. Prints, and never saves, the spots that must keep strictly to an official track."""
     out, care = {}, []
-    # One box for the spots in each square degree, no wider than their lines need, so a run over
-    # several states never asks one for the whole country, or asks a state no walk comes near.
-    lines = {s['id']: {o['id']: lines_of(s, routes.get(s['id'], {}), o) for o in routes.get(s['id'], {}).get('options', [])} for s in spots}
-    cells = {}
-    for s in spots: cells.setdefault((math.floor(s['parking']['lat']), math.floor(s['parking']['lng'])), []).append(s)
     base = Protected()
-    for group in cells.values():
-        at = [(s['parking']['lat'], s['parking']['lng']) for s in group] + [p for s in group for ls in lines[s['id']].values() for l in ls for p in l]
-        lats, lngs = [p[0] for p in at], [p[1] for p in at]
-        p = base.with_states((min(lngs) - 0.02, min(lats) - 0.02, max(lngs) + 0.02, max(lats) + 0.02))
-        for s in group:
-            out[s['id']] = {k: p.measure(ls) for k, ls in lines[s['id']].items()}
-            if any([m.pop('withheld') != 'clear' for m in out[s['id']].values()]): care.append(s['id'])
+    for s in spots:
+        route = routes.get(s['id'], {})
+        pts = [q for o in route.get('options', []) for line in lines_of(s, route, o) for q in line]
+        # A little past the lines, further than NEAR_M, so 'near' is seen too.
+        p = base.with_states((min(q[1] for q in pts) - 0.01, min(q[0] for q in pts) - 0.01, max(q[1] for q in pts) + 0.01, max(q[0] for q in pts) + 0.01)) if pts else base
+        out[s['id']] = {o['id']: p.measure(lines_of(s, route, o)) for o in route.get('options', [])}
+        if any([m.pop('withheld') != 'clear' for m in out[s['id']].values()]): care.append(s['id'])
     if care: print(f"OFFICIAL OPEN TRACK ONLY, no added stops or side trips. Do not write this down anywhere (see protected.py): {', '.join(care)}")
     return out
 
