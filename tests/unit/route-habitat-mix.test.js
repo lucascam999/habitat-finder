@@ -1,0 +1,16 @@
+// A walk's habitat mix feeds its score. Routes built before their area's habitat
+// map say "none" all the way, which scores real bush as if it were cleared
+// (77 far spots had this until 28 Dec 2026).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// The finished map really has no habitat colour along these.
+const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
+  'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee']);
+
+test('every route has the habitat along it filled in', () => {
+  const { routes } = JSON.parse(readFileSync('data/routes.json', 'utf8'));
+  const empty = routes.filter((r) => !BLANK.has(r.id) && r.options.every((o) => (o.habitatMix?.none ?? 0) === 100)).map((r) => r.id);
+  assert.deepEqual(empty, [], 'run scripts/routes/mix.py with the habitat map (or tiles built locally) unpacked');
+});
