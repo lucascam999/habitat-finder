@@ -107,17 +107,12 @@ def lines_of(spot, route, option):
 def measure_all(spots, routes):
     """{spot id: {option id: {noEntryM, aboriginalPlace}}}. Prints, and never saves, the spots that must keep strictly to an official track."""
     out, care = {}, []
-    pins = [(s['parking']['lat'], s['parking']['lng']) for s in spots]
-    # Boxes of one degree, so a run over several states never asks one for the whole country.
-    cell = lambda lat, lng: (math.floor(lng), math.floor(lat), math.floor(lng) + 1, math.floor(lat) + 1)
-    pad = lambda b: (b[0] - 0.2, b[1] - 0.2, b[2] + 0.2, b[3] + 0.2)
     base = Protected()
-    near = {}
-    for s, pin in zip(spots, pins):
+    for s in spots:
         route = routes.get(s['id'], {})
-        c = pad(cell(*pin))
-        if c not in near: near[c] = base.with_states(c)
-        p = near[c]
+        pts = [q for o in route.get('options', []) for line in lines_of(s, route, o) for q in line]
+        # A little past the lines, further than NEAR_M, so 'near' is seen too.
+        p = base.with_states((min(q[1] for q in pts) - 0.01, min(q[0] for q in pts) - 0.01, max(q[1] for q in pts) + 0.01, max(q[0] for q in pts) + 0.01)) if pts else base
         out[s['id']] = {o['id']: p.measure(lines_of(s, route, o)) for o in route.get('options', [])}
         if any([m.pop('withheld') != 'clear' for m in out[s['id']].values()]): care.append(s['id'])
     if care: print(f"OFFICIAL OPEN TRACK ONLY, no added stops or side trips. Do not write this down anywhere (see protected.py): {', '.join(care)}")

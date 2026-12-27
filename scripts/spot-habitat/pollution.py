@@ -283,7 +283,8 @@ def pollution_band(routes, cache):
     """The same, for routes that share one scale."""
     known, silent = [], set()
     pts = [p for r in routes for o in r['options'] for p in o['path']]
-    for state in streams.states.states_in((min(p[1] for p in pts) - 0.1, min(p[0] for p in pts) - 0.1, max(p[1] for p in pts) + 0.1, max(p[0] for p in pts) + 0.1)):
+    box = (min(p[1] for p in pts) - 0.1, min(p[0] for p in pts) - 0.1, max(p[1] for p in pts) + 0.1, max(p[0] for p in pts) + 0.1)
+    for state in (['NSW'] if 'NSW' in streams.states.states_in(box) else []) + streams.states.beyond(box):
         got = sources(cache) if state == 'NSW' else state_sources(state, cache)
         if got is None:
             silent.add(state)

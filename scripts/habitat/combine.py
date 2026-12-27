@@ -67,7 +67,7 @@ spec.loader.exec_module(states)
 def state_credits(tiles):
     """The maps of every other state these tiles reach."""
     found = {s for t in tiles for s in states.states_in(shapely.transform(cell_box(*map(int, t.split('_')), TILE_ZOOM), to_deg).bounds)}
-    return [c for s in sorted(found - {'NSW'}) for c in states.adapter(s).CREDITS]
+    return [c for s in sorted(found - {'NSW'}) if states.set_up(s) for c in states.adapter(s).CREDITS]
 
 
 def cell_box(x, y, z):

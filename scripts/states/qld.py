@@ -59,15 +59,15 @@ CREDITS = [
 ]
 
 
-def get(url, data=None, raw=False):
-    for attempt in range(5):
+def get(url, data=None, raw=False, tries=5):
+    for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=AGENT), timeout=120) as r:
                 out = r.read() if raw else json.load(r)
             if not raw and 'error' in out: raise OSError(out['error'])
             return out
         except (OSError, ValueError):
-            if attempt == 4: raise
+            if attempt == tries - 1: raise
             time.sleep(2 ** attempt)
 
 
@@ -77,7 +77,15 @@ def query(layer, box=None, where='1=1', fields='*', **more):
     while True:
         q = {'where': where, 'outFields': fields, 'outSR': 4326, 'geometryPrecision': 6, 'orderByFields': 'objectid', 'resultOffset': len(out), 'f': 'geojson', **more}
         if box: q.update({'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'spatialRel': 'esriSpatialRelIntersects'})
-        page = get(f'{layer}/query', urllib.parse.urlencode(q).encode())
+        big = box and max(box[2] - box[0], box[3] - box[1]) > 0.01
+        try:
+            page = get(f'{layer}/query', urllib.parse.urlencode(q).encode(), tries=2 if big else 5)
+        except OSError:  # too heavy for the server in one go: ask for the box in quarters
+            if not big: raise
+            x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            parts = ((box[0], box[1], x, y), (x, box[1], box[2], y), (box[0], y, x, box[3]), (x, y, box[2], box[3]))
+            found = {json.dumps(f, sort_keys=True): f for part in parts for f in query(layer, part, where, fields, **more)}
+            return list(found.values())
         got = page['features']
         out += got
         if not got or not (page.get('exceededTransferLimit') or page.get('properties', {}).get('exceededTransferLimit')):
