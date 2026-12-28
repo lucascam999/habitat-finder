@@ -22,7 +22,7 @@ import { microExport, microOf, sinceSunset } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { walkRecorder } from './native.js';
 import { frogMatcher, placeCaptures, readFrogid, writeFrogid } from './frogid.js';
-import { FROGID_ERRORS, frogidLine, getFrogidUser, lastFrogidCheck, syncFrogid } from './frogid-profile.js';
+import { canCheckFrogid, FROGID_ERRORS, frogidLine, getFrogidUser, lastFrogidCheck, syncFrogid } from './frogid-profile.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
 import { conditionsChart } from './intel.js';
@@ -785,7 +785,7 @@ export function renderLog(root, data, ctx = {}) {
     const waiting = st.text && !st.busy && linesIn ? pendingWalks().reduce((n, w) => n + w.rows.length, 0) + assignRows().length : 0;
     const pick = waiting ? link(`${waiting} pending`, { 'data-inat-assign': '' }, () => { if (!active()) { view = 'home'; draw(); } ctx.openLog?.(); root.querySelector('[data-assign-card]')?.scrollIntoView({ block: 'center' }); }) : null;
     inatNode.replaceChildren(...[
-      el('div', { class: 'me-home-row' }, el('div', {}, el('b', {}, [inat && 'iNaturalist', frog && 'FrogID'].filter(Boolean).join(' and ')), el('span', { class: 'meta' }, when)), go),
+      el('div', { class: 'me-home-row' }, el('div', {}, el('b', {}, [inat && 'iNaturalist', frog && 'FrogID'].filter(Boolean).join(' and ')), el('span', { class: 'meta' }, when)), inat || canCheckFrogid() ? go : null),
       frog ? el('p', { class: 'meta', 'data-frogid-line': '' }, frogidLine(storage)) : null,
       el('div', { role: 'status' }, st.text ? el('p', { class: 'meta' }, st.text) : null,
         added.length ? el('ul', { class: 'me-inat-list' }, ...added.slice(0, 5).map((w) => el('li', {}, w.text)), added.length > 5 ? el('li', {}, `and ${added.length - 5} more walks`) : null) : null,
