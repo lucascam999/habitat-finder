@@ -10,6 +10,8 @@ Lucas asked for as much FrogID data as possible, for every frog. This is what is
 - A new release comes about once a year. `frogid.yml` asks weekly whether there is one.
 - Places of sensitive frogs are blurred by FrogID before release. Those records never reach a spot, and no threatened frog gets a line at a spot at all.
 
+Frogs from the state wildlife atlases and museums came next: [`frog-atlases.md`](frog-atlases.md).
+
 ## What stays out
 
 FrogID's [terms](https://www.frogid.net.au/participate/terms-of-use/) (4.2, read 28 Dec 2026) do not allow its content to be copied into datasets without written permission. So the live map (records since Nov 2024) and other people's recordings are not used, not even for a private test. Permission is asked at research@frogid.net.au.

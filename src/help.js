@@ -4,6 +4,7 @@
 // itself where it is. Safety and closing-time warnings stay on the spots.
 // Keep it matching docs/research/scoring-model.md.
 import { askRelay } from './frogid-relay.js';
+import { ATLAS_PAGE } from './frogid-records.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -67,6 +68,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
       el('li', {}, el('b', {}, 'Frog calls'), ' ', link('https://doi.org/10.15468/wazqft', 'FrogID, Australian Museum'), ' (CC BY-NC 4.0), through the Atlas of Living Australia'),
+      el('li', {}, el('b', {}, 'Frog surveys'), ' ', link(ATLAS_PAGE, 'State wildlife atlases, museums and survey groups'), ', through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Bush and rock'), ' Government vegetation and geology maps'),
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
       el('li', {}, el('b', {}, 'Maps and tracks'), ' OpenStreetMap and NSW Government'),
