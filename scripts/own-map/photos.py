@@ -17,7 +17,7 @@ It fills in `photo` (seen, part, not seen, or empty when not looked at) and `tru
 <work>/official/photos.json, so the monthly job looks only at new pieces. What it has no time for
 stays empty until the next run.
 """
-import io, json, math, sys, time, urllib.request
+import io, json, math, sys, time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -26,6 +26,7 @@ from threading import Lock
 import geopandas as gpd
 import numpy as np
 import pandas as pd
+import requests
 import shapely
 from PIL import Image
 from scipy.ndimage import map_coordinates, uniform_filter1d
@@ -51,6 +52,8 @@ class Photos:
 
     def __init__(self, url):
         self.url, self.kept, self.lock, self.pool = url, OrderedDict(), Lock(), ThreadPoolExecutor(24)
+        self.web = requests.Session()  # keeps its connections: several times quicker
+        self.web.mount('https://', requests.adapters.HTTPAdapter(pool_maxsize=24))
 
     def tile(self, key):
         with self.lock:
@@ -58,8 +61,9 @@ class Photos:
         got = None
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(urllib.request.Request(self.url.format(z=ZOOM, x=key[0], y=key[1]), headers=AGENT), timeout=40) as r:
-                    got = np.asarray(Image.open(io.BytesIO(r.read())).convert('L'))
+                r = self.web.get(self.url.format(z=ZOOM, x=key[0], y=key[1]), headers=AGENT, timeout=40)
+                r.raise_for_status()
+                got = np.asarray(Image.open(io.BytesIO(r.content)).convert('L'))
                 break
             except (OSError, ValueError): time.sleep(attempt)
         with self.lock:
@@ -83,7 +87,8 @@ class Photos:
         side = np.stack([-way[:, 1], way[:, 0]], 1)
         off = np.arange(-75, 76)
         at = np.stack([np.interp(t, d, dots[:, 0]), np.interp(t, d, dots[:, 1])], 1)[:, None] + side[:, None] * (off[None, :, None] / m)
-        keys = np.unique((at.reshape(-1, 2) // 256).astype(int), axis=0)
+        x, y = (at.reshape(-1, 2) // 256).astype(np.int64).T
+        keys = np.stack(np.divmod(np.unique(x << 20 | y), 1 << 20), 1)
         x0, y0 = keys.min(0)
         w, h = keys.max(0) - (x0, y0) + 1
         if w * h > 600: return None
@@ -135,10 +140,10 @@ def look(state, d, scores, minutes, save):
     def one(row):
         return (row[0], score(photos, row[1])) if time.time() < stop else (None, None)
 
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(16) as pool:
         for n, (key, s) in enumerate(pool.map(one, zip(todo.key, todo.geometry)), 1):
             if key: scores[key] = None if s is None else round(s, 2)  # None: no photo good enough
-            if n % 2000 == 0 and key:
+            if n % 1000 == 0 and key:
                 print(f'{state}: {n} looked at', flush=True)
                 save()
 
