@@ -39,7 +39,12 @@ jobs:
         with:
           node-version: 22
       # A failure here is not the end: the script then asks the web service.
-      - run: python3 -m pip install --quiet numpy omfiles fsspec s3fs
+      # In its own folder: the reader runs with `python3 -I`, which can't see the
+      # packages pip puts in the user's.
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet numpy omfiles fsspec s3fs
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
         continue-on-error: true
       - name: Join the spot records
         run: node scripts/records/sync.mjs
