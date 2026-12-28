@@ -81,6 +81,10 @@ BOXES = [
     (-346, -342, 1394, 1398),  # South Australia: Brookfield
     (-346, -342, 1404, 1408),  # South Australia: Katarapko, Riverland
     (-360, -350, 1406, 1410),  # South Australia: Karte and Ngarkat
+    (-362, -356, 1364, 1370),  # South Australia: western Kangaroo Island
+    (-354, -350, 1368, 1370),  # South Australia: Innes, Yorke Peninsula
+    (-350, -346, 1356, 1360),  # South Australia: Lincoln
+    (-348, -344, 1352, 1356),  # South Australia: Coffin Bay
 ]
 MIN_RECORDS = 2
 

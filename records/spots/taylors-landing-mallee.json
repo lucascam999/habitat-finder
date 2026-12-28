@@ -1,0 +1,195 @@
+{
+  "id": "taylors-landing-mallee",
+  "name": "Taylors Landing Mallee",
+  "subareaId": "sa-lower-eyre",
+  "location": {
+    "lat": -34.851,
+    "lng": 135.953,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Taylors Landing campground",
+    "lat": -34.85514,
+    "lng": 135.95863,
+    "note": "Parking at the campground, clear of the sites.",
+    "nightGate": {
+      "status": "none",
+      "why": "It is beside a campground, and National Parks says open daily, with no night gate listed."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.parks.sa.gov.au/parks/lincoln-national-park",
+        "title": "National Parks and Wildlife Service SA: Taylor's Landing",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 7
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "lincoln-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Taylors Landing Mallee",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/lincoln-national-park",
+      "title": "National Parks and Wildlife Service SA: Lincoln: Taylor's Landing to Pillie Lake",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.851&lng=135.953&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 6,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Coastal mallee",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "south-coast-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bull-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mallee-tree-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "peninsula-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "peninsula-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "oriental-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "masters-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowlands-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-four-toed-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shrubland-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 6.4,
+    "ascentM": 39,
+    "surface": "Easy dirt track"
+  },
+  "howTo": [
+    "Shine across open sand and limestone between the shrubs for gecko eyeshine.",
+    "Scan trunks, peeling bark and stumps for geckos by headlamp. Look only.",
+    "On sunny days watch the sandy track edges for dragons and skinks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Feral bees gather around water and car parks: carry allergy medicine if you need it",
+    "Summer days can pass 40 degrees: go at night or early, and carry water",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/lincoln-national-park",
+        "title": "National Parks and Wildlife Service SA: Lincoln: Taylor's Landing to Pillie Lake",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.851&lng=135.953&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Lincoln National Park",
+  "state": "SA"
+}
