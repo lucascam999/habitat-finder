@@ -7,8 +7,9 @@ PKG=io.github.lucascam999.herpfinder
 DATA=/data/data/$PKG
 about() { adb shell dumpsys package $PKG | grep -o "$1=.*" | head -1 | cut -d' ' -f1; }
 open() { adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 20; adb shell pidof $PKG; }
-adb root > /dev/null
-adb wait-for-device
+# Just after starting up, the phone can drop the first call.
+for _ in 1 2 3 4 5 6; do adb root > /dev/null 2>&1 || true; sleep 3; [ "$(adb shell id -u 2> /dev/null)" = 0 ] && break; done
+[ "$(adb shell id -u)" = 0 ]
 adb install "$1"
 open
 adb shell "test -d '$DATA/app_webview/Default/Local Storage/leveldb'" # where the page keeps walks
