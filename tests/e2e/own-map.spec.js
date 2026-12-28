@@ -150,6 +150,34 @@ test('own map: a pinch moves and scales every picture on the map together', asyn
   expect(errors).toEqual([]);
 });
 
+test('own map: a long drag never comes to the end of any layer, with every switch on', async ({ page }) => {
+  const { box, errors } = await openMap(page);
+  await page.evaluate(() => window.__hfMap.setLayers({ shade: true, lines: true, creeks: true, tracks: true, roads: true, gates: true, names: true }));
+  await expect(box).toHaveAttribute('data-own-map-parts', /lines shade/);
+  await expect(page.locator('.leaflet-own-near-ground-pane canvas')).toHaveAttribute('style', /width/); // the last picture made once it rests
+  await page.evaluate(() => {
+    window.__bare = [];
+    const view = document.querySelector('#map').getBoundingClientRect();
+    const look = () => {
+      for (const name of ['own-ground', 'own-shade', 'own-detail', 'hf-habitat']) {
+        const r = document.querySelector(`.leaflet-${name}-pane canvas, .${name}-pane canvas`).getBoundingClientRect();
+        if (r.left > view.left + 1 || r.top > view.top + 1 || r.right < view.right - 1 || r.bottom < view.bottom - 1) window.__bare.push(name);
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  const finger = await page.context().newCDPSession(page);
+  const touch = (type, x) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y: 350 }] });
+  for (let n = 0; n < 3; n++) { // three slow drags, near two screens in all
+    await touch('touchStart', 60);
+    for (let i = 1; i <= 50; i++) { await touch('touchMove', 60 + i * 5); await page.waitForTimeout(20); }
+    await touch('touchEnd');
+  }
+  expect(await page.evaluate(() => window.__bare)).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('own map: a touch on a habitat zone opens its card, at every zoom that shows zones and straight after a pinch', async ({ page }) => {
   const { box, errors } = await openMap(page);
   const card = page.locator('#map-cards .zone-card');

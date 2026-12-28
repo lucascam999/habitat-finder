@@ -70,7 +70,7 @@ function outside([west, south, east, north], { origin: [left, top], w, tall, zoo
 
 const WORLD_UNITS = 2 ** 20; // a path in shares of the world would be rounded away
 const KEEP_BUSH = 24;
-const SOFT = 40; // dots over which hills and lines fade out at the edge of a picture
+export const SOFT = 40; // dots over which hills and lines fade out at the edge of a picture
 /** Longitude and latitude as shares of the web map's square world, from its top left. */
 const toWorld = ([lng, lat]) => [(lng + 180) / 360, (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2];
 
@@ -165,7 +165,7 @@ export function painter(store, onMore = () => {}) {
   }
 
   /**
-   * @param {object} job { sort: 'view', 'far', 'wide' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
+   * @param {object} job { sort: 'view', 'far', 'wide', 'near' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
    *   inks, on: from readLayers(), ratio: dots to a pixel for each picture asked for, pins: [[x0, y0, x1, y1]] to
    *   keep names clear of, patience: ms to wait before going without a tile, habitat: { dir, tiles, level, gz, colours,
    *   ring: { lat, lng, km } or null } for a picture of the habitat colours too }

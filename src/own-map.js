@@ -2,7 +2,7 @@
 // worker where the phone has them, so this file only places finished pictures. The last
 // picture stays, moved and scaled with everything else on the map, until the next is ready.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
-import { painter } from './own-map-paint.js';
+import { painter, SOFT } from './own-map-paint.js';
 
 // Name, height among the map's layers, and the sharpest it is ever drawn: only lines and
 // names need nearly every dot. Three for the view, because the habitat colours would hide tracks
@@ -10,13 +10,16 @@ import { painter } from './own-map-paint.js';
 // picture of the country around, seen past the edges while zooming out, `wide` the same for
 // twice as far, and `world` the
 // coast of this side of the world, for zooming out faster than that. `bush` is the habitat
-// colours of the rough picture, in place of the real ones while those don't fill the screen.
-const PANES = [['world', 203, 1], ['wide', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['bush', 379, 1], ['shade', 385, 1], ['detail', 390, 2.5]];
+// colours of the rough picture, in place of the real ones while those don't fill the screen. `near-` is a softer copy with no
+// names, reaching much further, for the strip a hard flick can uncover before the next picture.
+const PANES = [['world', 203, 1], ['wide', 204, 1], ['far', 205, 1], ['near-ground', 207, 1], ['ground', 210, 2], ['bush', 379, 1], ['near-shade', 384, 1], ['shade', 385, 1], ['near-detail', 389, 1], ['detail', 390, 2.5]];
+const NEARBY = ['near-ground', 'near-shade', 'near-detail'];
 const PINCHING = 1.4; // sharp enough while fingers move, and ready in a third of the time
 // Drawn past each edge of the screen, in its own dots: a little at first, so a new zoom is sharp
 // soon, then at once a lot more, so a scroll never comes to the end of any layer.
 const PAD = 90;
 const ROOMY = 280;
+const NEAR = 620; // dots past each edge that the softer copy reaches
 const FAST = 500; // dots a second: quicker than this nobody sees a softer picture, and it is ready sooner
 const FAR = { far: 2, wide: 4 }; // zooms further out the rough pictures are: four and sixteen screens across
 const WORLD = { zoom: 4.4, from: [18, 88], to: [-62, 192], until: 8.5 }; // what it shows, and the zoom it is hidden from
@@ -105,6 +108,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       canvas.bush.hidden = fills;
       canvas.bush.style.opacity = String(colours.opacity);
     }
+    const bare = drawn.ground?.zoom === zoom && drawn['near-ground']?.zoom === zoom && !abroad && spare() < SOFT;
+    for (const name of NEARBY) canvas[name].hidden = !bare;
     for (const [name, d] of Object.entries(drawn)) {
       if (canvas[name].hidden) continue;
       const scale = map.getZoomScale(zoom, d.zoom);
@@ -112,9 +117,17 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
         const out = drawn.far && !canvas.far.hidden && d.zoom - zoom > 0.1;
         canvas[name].style.opacity = out ? String(Math.min(1, Math.max(0, (room(d) - FADE[1]) / (FADE[0] - FADE[1])))) : '';
       }
+      if (name.startsWith('near-')) { if (bare) beside(canvas[name], d); }
       const to = map.project(map.unproject(d.origin, d.zoom), zoom).subtract(corner);
       L.DomUtil.setTransform(canvas[name], scale === 1 ? to.round() : to, scale);
     }
+  }
+  /** Only the part of a softer copy outside the real picture, or lines would show twice. */
+  function beside(el, { origin, w, tall }) {
+    if (el === canvas['near-ground']) return; // the real one hides it
+    const { x, y } = drawn.ground.origin.subtract(origin);
+    const [a, b, c, d] = [x + SOFT / 2, y + SOFT / 2, x + drawn.ground.w - SOFT / 2, y + drawn.ground.tall - SOFT / 2].map((v) => `${Math.round(v)}px`);
+    el.style.clipPath = `polygon(evenodd, 0 0, ${w}px 0, ${w}px ${tall}px, 0 ${tall}px, 0 0, ${a} ${b}, ${c} ${b}, ${c} ${d}, ${a} ${d}, ${a} ${b})`;
   }
   function show(pictures, { origin, zoom, w, tall }) {
     for (const [name, picture] of Object.entries(pictures)) {
@@ -154,11 +167,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   async function draw({ again = false, center = map.getCenter(), zoom = map.getZoom(), lead } = {}) {
     if (gone || !map._loaded) return;
     const fast = lead && Math.hypot(...going(1000)) > FAST;
-    const dots = Math.min(map.touchZoom?._zooming || fast ? PINCHING : 9, window.devicePixelRatio || 1);
+    const dots = Math.min(fast ? 1 : map.touchZoom?._zooming ? PINCHING : 9, window.devicePixelRatio || 1);
     const ratio = Object.fromEntries(PANES.filter(([name]) => ['ground', 'shade', 'detail'].includes(name)).map(([name, , sharpest]) => [name, Math.min(sharpest, dots)]));
     // Without a worker the page itself paints, so it stays with the small picture.
     const roomy = brush.away && !map.touchZoom?._zooming && drawn.ground?.zoom === zoom;
-    const want = job('view', center, zoom, roomy ? ROOMY : PAD, ratio, lead);
+    const want = job('view', center, zoom, roomy ? (fast ? ROOMY * 1.8 : ROOMY) : PAD, ratio, lead);
     if (!want.on.shade) delete want.ratio.shade;
     want.pins = pins(L.point(want.origin), want.zoom);
     pinsAt = pinKey();
@@ -189,7 +202,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
 
   /** The rough pictures wait until a scroll has stopped, so they never hold up the real one. */
-  const drawAround = () => { if (!map._panAnim?._inProgress && !map.dragging?.moving()) drawFar().then(() => drawFar('wide')); };
+  const drawAround = () => { if (!map._panAnim?._inProgress && !map.dragging?.moving()) drawNear().then(() => drawFar()).then(() => drawFar('wide')); };
 
   /** Drawn once, and again for a new theme. */
   async function drawWorld() {
@@ -199,6 +212,20 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const done = await brush.paint(want).catch(() => null);
     await still();
     if (done && !gone) show({ world: done.pictures.ground }, want);
+  }
+
+  async function drawNear(again = false) {
+    const zoom = map.getZoom();
+    if (!brush.away || !drawn.ground || abroad) return;
+    const d = drawn['near-ground'];
+    if (d && !again && d.zoom === zoom && spare([0, 0], d) > NEAR * 0.6) return;
+    const { shade } = style().on;
+    const want = { ...job('near', map.getCenter(), zoom, NEAR, { ground: 1, detail: 1, ...(shade && { shade: 1 }) }), patience: 6000 };
+    want.on = { ...want.on, names: false };
+    const done = await brush.paint(want).catch(() => null);
+    if (!done || gone || done.gaps || map.getZoom() !== zoom) return;
+    if (!done.pictures.shade) delete drawn['near-shade'];
+    show(Object.fromEntries(Object.entries(done.pictures).map(([name, p]) => [`near-${name}`, p])), want);
   }
 
   /** The rough picture, made again only once the map nears its edge, has changed zoom or shows other habitat. */
@@ -234,8 +261,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     asked = requestAnimationFrame(() => { if (!map._animatingZoom) { draw({ again: force }); force = false; } }); // the end of a zoom asks again
   }
   /** How many dots of the picture are left past the nearest edge of the screen. */
-  function spare(ahead = [0, 0]) {
-    const { origin, zoom, w, tall } = drawn.ground ?? {};
+  function spare(ahead = [0, 0], picture = drawn.ground) {
+    const { origin, zoom, w, tall } = picture ?? {};
     if (zoom !== map.getZoom()) return -1;
     const off = map.project(map.getCenter(), zoom).add(ahead).subtract(origin);
     const half = map.getSize().divideBy(2);
@@ -297,11 +324,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   for (const [name, run] of Object.entries(events)) map.on(name, run);
   window.addEventListener('online', afresh);
   if (!brush.away) document.fonts?.ready.then(afresh);
-  brush.onMore = (sort) => (sort === 'far' || sort === 'wide' ? drawFar(sort, true) : sort === 'world' ? drawWorld() : afresh());
+  brush.onMore = (sort) => (sort === 'near' ? drawNear(true) : sort === 'far' || sort === 'wide' ? drawFar(sort, true) : sort === 'world' ? drawWorld() : afresh());
   redraw();
   return {
     /** Draw again, after a change of theme or layers. */
-    redraw() { afresh(); for (const name of Object.keys(FAR)) if (drawn[name]) drawFar(name, true); if (drawn.world) drawWorld(); },
+    redraw() { afresh(); if (drawn['near-ground']) drawNear(true); for (const name of Object.keys(FAR)) if (drawn[name]) drawFar(name, true); if (drawn.world) drawWorld(); },
     place,
     /** The habitat colours may have changed: the rough picture follows. */
     recolour() { if (drawn.far) drawFar(); },
