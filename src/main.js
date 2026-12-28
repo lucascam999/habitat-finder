@@ -71,6 +71,9 @@ import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
+import { bestsFor, loadSpotBest } from './spot-best.js';
+import { scoreBoxes } from './spot-scores.js';
+import { bestShown, closeBest, openBest } from './best-screen.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
@@ -144,14 +147,16 @@ let speciesFrom = null;
 function openSpecies(id) {
   if (!intelApi) return;
   const tab = document.body.dataset.view;
+  const best = bestShown(); // tapped on a spot's best potential score screen, which comes back with it
+  closeBest();
   if (tab !== 'intel') {
-    speciesFrom = { tab, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+    speciesFrom = { tab, best, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || undefined };
   }
   intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
   showTab('intel');
 }
 function backFromSpecies() {
-  const { tab, top, folds, spotFrom, route } = speciesFrom;
+  const { tab, top, folds, spotFrom, route, best } = speciesFrom;
   speciesFrom = null;
   const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
   if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; } else if (REGION_HASH.test(location.hash)) openRegionLink();
@@ -161,6 +166,7 @@ function backFromSpecies() {
     const now = [...document.querySelectorAll(`#tab-${tab} details`)];
     if (now.length === folds.length) now.forEach((d, i) => { d.open = folds[i]; });
     document.getElementById('sheet').scrollTop = top;
+    if (best && openSpotId) showBest(openSpotId, best);
   });
 }
 
@@ -1096,6 +1102,24 @@ function showSpotOnMap(spot, optionId, fit) {
   mapCtl?.showSite(spot, spotRoutes.get(spot.id) || null, optionId, ROUTE_COLOURS, (opt) => openSpot(spot.id, opt, false), fit, (n) => markStop(document.getElementById('tab-spot'), n, true));
 }
 
+/** The best potential score screen of a spot (src/best-screen.js), on the outing and animal given. */
+async function showBest(id, start) {
+  const spot = appData.spots.find((s) => s.id === id);
+  const row = scorer?.rows.get(id);
+  if (!spot || !row) return;
+  try {
+    const record = await loadSpotBest(row.score.region, id);
+    if (!record || openSpotId !== id || document.body.dataset.view !== 'spot') return;
+    const { score, sites, taxonOf: taxon, bestOf, speciesOf } = scoresFor(spot, row.score, siteAt(id, kmTo(spot)), speciesById);
+    const bests = bestsFor({ record, rows: scoreBoxes(score, sites, taxon, bestOf), speciesOf, taxonOf: taxon });
+    openBest({ name: spot.name, bests, start, photosOf: (sid) => (appData['species-photos'] || []).find((p) => p.id === sid)?.photos || [], onOpenSpecies: openSpecies });
+    checkBack();
+  } catch (err) {
+    console.warn('[habitat-finder] best potential score', err);
+    mapNote('This needs signal the first time. Try again when you have some.');
+  }
+}
+
 // The box open on a spot page, kept while that spot stays open (a new score or route redraws it).
 let spotBox = null;
 /** What the score grid on a spot page reads (src/spot-scores.js): day and night apart, whatever the filter shows. */
@@ -1110,8 +1134,9 @@ function scoresFor(spot, full, site, species) {
   const kindId = target ? KINDS.find((k) => k.taxon === target.taxon)?.id : currentFilter.group;
   if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
   return {
-    score, sites, taxonOf, start: spotBox,
+    score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
     onPick: (box) => { spotBox = { id: spot.id, ...box }; },
+    onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
     whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { group: kind, parts: [part] } })
   };
@@ -2241,6 +2266,7 @@ function renderIssues(issues) {
 }
 
 /** What the phone's back button closes, topmost first (src/back.js). */
+let checkBack = () => {}; // for a screen that opens later than the tap that asked for it
 function mountBack() {
   const tap = (selector) => ({ open: () => Boolean(document.querySelector(selector)), close: () => document.querySelector(selector).click() });
   const panel = (id, close) => ({ open: () => document.getElementById(id)?.hidden === false, close });
@@ -2249,7 +2275,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#help .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#help .help-x'), tap('#best-screen .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
@@ -2257,6 +2283,7 @@ function mountBack() {
     { open: () => !inApp() && !location.hash && guard.open(), close: guard.close }
   ], inApp() ? { Watcher: null } : {}); // the app hands over the back button itself
   onAppBack(back.closeTop);
+  checkBack = back.check;
 }
 
 async function start() {

@@ -2,13 +2,15 @@
 // Closures and alerts for spots outside NSW, read on a schedule by GitHub
 // Actions (.github/workflows/park-alerts.yml). NSW has its own script,
 // park-alerts.mjs, which this one borrows its page reading from.
-// Usage: node scripts/state-alerts.mjs [--state VIC|QLD|ACT] [--out data/state-alerts.json]
+// Usage: node scripts/state-alerts.mjs [--state VIC|QLD|SA|ACT] [--out data/state-alerts.json]
 //
 // VIC  Parks Victoria's list of parks with changed conditions (one page), CC BY 4.0.
 //      Planned burns and road closures are not read: VicEmergency's terms bar
 //      reusing its feed, and VicTraffic has no open one.
 // QLD  Queensland Parks' alerts list, then the page of each alert in our parks;
 //      and QLDTraffic's district reports for state roads closed to all traffic.
+// SA   The parks service's closures and alerts page, then the page of each notice
+//      for our parks. Council, forest and road closures are not read.
 // ACT  The parks site refuses automated visits, so reserve closures are NOT
 //      tracked and the app says so. Two ACT Government open maps are read:
 //      trail disruptions and prescribed burns, matched to each walk's line.
@@ -27,6 +29,7 @@ import { norm } from '../src/closures.js';
 
 export const VIC_LIST = 'https://www.parks.vic.gov.au/coc-listing';
 export const QLD_LIST = 'https://parks.qld.gov.au/park-alerts';
+export const SA_LIST = 'https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts';
 const QLD_ROADS = 'https://data.qldtraffic.qld.gov.au/htmlreports/district-';
 const QLD_DISTRICTS = ['South_Coast', 'Metropolitan', 'North_Coast', 'Darling_Downs', 'Wide_Bay-Burnett', 'Fitzroy', 'Mackay-Whitsunday', 'Northern', 'Far_North', 'Central_West', 'North_West', 'South_West'];
 const QLD_LOCALITIES = 'https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/2/query';
@@ -271,6 +274,67 @@ async function qldRoads(spots, access, checked) {
   return out;
 }
 
+// ---- South Australia ----
+
+// The site breaks long words with hidden hyphens and joins short ones with hidden spaces.
+const saPlain = (html) => plain(html.replace(/&shy;|&#173;|\u00ad|\u200b/g, '')).replace(/\u00a0/g, ' ').trim();
+
+/** Every notice on the closures and alerts page: [{ park, reason, text, url }]. One notice can name several parks. */
+export function parseSaList(html) {
+  return html.split(/<p class="font-bold">/).slice(1).map((block) => {
+    const links = [...block.matchAll(/<a\s+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    const details = links.find((l) => /^\s*Details/.test(l[2]));
+    const reason = links.find((l) => l[1].includes('park-closure-descriptions'));
+    if (!details) return null;
+    const body = block.slice(block.indexOf('</p>') + 4, details.index).replace(reason?.[0] ?? '', '');
+    return { park: saPlain(block.split('</p>')[0]), reason: reason ? saPlain(reason[2]) : 'Notice', text: saPlain(body), url: details[1] };
+  }).filter((n) => n?.park);
+}
+
+/** A notice's own page: its heading, date and words. */
+export function parseSaNotice(html) {
+  const main = html.slice(html.indexOf('<h1')).split('</main>')[0];
+  const title = saPlain((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] ?? '');
+  const published = saPlain(main).match(/Published: (\d{1,2} [A-Z][a-z]+ \d{4})/)?.[1];
+  const text = saPlain(main.split(/<div class="c-text/).slice(1).join('<div class="c-text')).replace(/^[^>]*>\s*/, '');
+  return { title, published, text };
+}
+
+/** park-closed only when the whole park is shut day and night with no end date. A closure on set dates or hours is a warning. */
+export function saKind(park, text) {
+  const t = plain(text);
+  const start = parkKey(t).startsWith(`${parkKey(park)} is `);
+  if (start && /^[^.]*\bis (currently |temporarily )?closed\b[^.]*until further notice/i.test(t) && !/\bpart(s|ial|ially|ly)?\b/i.test(t.split('.')[0])) return 'park-closed';
+  return /\bclos(ed|ure|es)\b|no access/i.test(t) ? 'area-closed' : 'other';
+}
+
+async function readSa({ access, checked }) {
+  await obeyRobots('https://www.parks.sa.gov.au', ['/know-before-you-go/closures-and-alerts']);
+  const list = parseSaList(await get(SA_LIST));
+  if (list.length < 5) throw new Error(`the closures page has only ${list.length} notices: its layout may have changed`);
+  const ours = access.filter((a) => /National Parks and Wildlife Service SA/i.test(a.landManager) && a.sources.some((s) => /^https:\/\/www\.parks\.sa\.gov\.au\/parks\//.test(s.url)));
+  const names = [...new Set(ours.map((a) => a.name))];
+  const alerts = [];
+  for (const n of list) {
+    const hit = names.filter((p) => ` ${parkKey(n.park)} `.includes(` ${parkKey(p)} `));
+    if (!hit.length) continue;
+    let page = null;
+    try { page = parseSaNotice(await get(n.url, 'text', 1)); } catch (err) { console.warn(`${n.url}: ${err.message}`); }
+    await sleep(1000);
+    const title = page?.title || `${n.reason}: ${n.park}`;
+    const text = page?.text || n.text;
+    if (!keep(title) && !MATTERS.test(n.text)) continue;
+    for (const park of hit) {
+      const kind = saKind(park, n.text);
+      alerts.push({
+        state: 'SA', park, kind, category: kind === 'other' ? 'Notice' : 'Closure', title, text: text.slice(0, TEXT_MAX), ...(page?.published && { published: page.published }),
+        source: { url: n.url, title: `National Parks and Wildlife Service SA: ${title}`, checked }
+      });
+    }
+  }
+  return { parks: names, alerts };
+}
+
 // ---- ACT ----
 
 /** Metres from a point to the nearest part of a line, both as [lat, lng]. */
@@ -368,7 +432,7 @@ async function obeyRobots(origin, paths) {
   for (const p of paths) if (!robotsAllow(robots, p)) throw new Error(`${origin}/robots.txt bars ${p}`);
 }
 
-const READERS = { VIC: readVic, QLD: readQld, ACT: readAct };
+const READERS = { VIC: readVic, QLD: readQld, SA: readSa, ACT: readAct };
 const FAIL_DAYS = 1;
 
 /** One state's part of the file, or its last good part when it can't be read. */

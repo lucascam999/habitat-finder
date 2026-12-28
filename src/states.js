@@ -47,13 +47,27 @@ export const STATES = {
       contaminated: 'contaminated site',
       licences: 'https://apps.des.qld.gov.au/public-register/'
     }
+  },
+  SA: {
+    name: 'South Australia', timeZone: 'Australia/Adelaide',
+    closures: {
+      who: 'National Parks SA', page: ['National Parks SA closures and alerts', 'https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts'],
+      gaps: { text: 'Road closures and forest reserves are not tracked here. Check', links: [['Traffic SA', 'https://www.traffic.sa.gov.au/'], ['CFS warnings', 'https://www.cfs.sa.gov.au/warnings-restrictions/']] }
+    },
+    pollution: {
+      link: 'EPA South Australia',
+      none: 'EPA South Australia licenses no polluting site here or just upstream, which does not prove the water is clean.',
+      gaps: 'Drains, sewer overflows, spills and old contaminated sites are not on this list.',
+      contaminated: 'EPA-listed contaminated site',
+      licences: 'https://www.epa.sa.gov.au/public_register'
+    }
   }
 };
 
 export const stateOf = (spot) => STATES[spot?.state ?? 'NSW'] ?? STATES.NSW;
 
 /** The BOM's warnings page for a state. NSW's covers the ACT too. */
-export const warningsUrl = (state) => `https://www.bom.gov.au/${{ VIC: 'vic', QLD: 'qld' }[state] ?? 'nsw'}/warnings/`;
+export const warningsUrl = (state) => `https://www.bom.gov.au/${{ VIC: 'vic', QLD: 'qld', SA: 'sa' }[state] ?? 'nsw'}/warnings/`;
 
 const offset = (timeZone, at) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(at).map((x) => [x.type, Number(x.value)]));

@@ -38,3 +38,34 @@ test('every fitted region has a night and day scale from real nights', () => {
     assert.ok(r.nights >= 300, `${r.id}: ${r.nights} nights`);
   }
 });
+
+test("a spot's best is its own best nights, and its page file says when they fall", async () => {
+  const { readdirSync } = await import('node:fs');
+  const file = readJson('data/score-scale.json');
+  for (const r of file.regions.filter((x) => x.best)) {
+    for (const [id, b] of Object.entries(r.best)) {
+      assert.ok(b.night >= 0 && b.night <= 1 && b.day >= 0 && b.day <= 1, id);
+      for (const v of Object.values(b.groups)) assert.ok(v >= 0 && v <= 1, id);
+    }
+  }
+  const { buildSchema } = await import('../../src/data.js');
+  const { validate } = await import('../../src/validate.js');
+  const schema = buildSchema(readJson('schemas/spot-best.schema.json'), readJson('schemas/common.json'));
+  for (const f of readdirSync('data/spot-best')) {
+    const d = readJson(`data/spot-best/${f}`);
+    assert.deepEqual(validate(d, schema), [], f);
+    assert.equal(`${d.region}.json`, f);
+    for (const s of d.spots) for (const t of [s.night, s.day, ...Object.values(s.groups ?? {})]) {
+      if (!t) continue;
+      assert.equal(t.months.length, 12, s.id);
+      assert.equal(t.months.reduce((a, b) => a + b, 0), t.nights, s.id);
+      for (const k of ['temp', 'rain72', 'rh', 'wind']) assert.ok(!t[k] || t[k][0] <= t[k][1], `${s.id} ${k}`);
+    }
+  }
+});
+
+test('the best potential score is never below the score now', async () => {
+  const { bestTen } = await import('../../src/scoring/site.js');
+  assert.equal(bestTen({ ten: 9.3, best: 0.39, ref: 0.4243, parts: { place: 1, trip: 1 } }), 9.3);
+  assert.equal(bestTen({ ten: 5, best: 0.39, ref: 0.4243, parts: { place: 1, trip: 1 } }), 9.1);
+});

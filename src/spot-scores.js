@@ -22,16 +22,18 @@ const FIRST = 3;
  * @param {object} score  The row's score, already limited to day on a road that shuts at dark.
  * @param {{day: object|null, night: object|null}} sites  Site score of each outing.
  * @param {(id: string) => string} taxonOf
+ * @param {(table: string) => number|null} [bestOf]  The spot's own best chance for a group table on its own best nights (null: perfect weather instead).
  * @returns {{ part: string, kind: string, text: string, best: string, go: object }[][]}  rows of [day, night]
  */
-export function scoreBoxes(score, sites, taxonOf) {
+export function scoreBoxes(score, sites, taxonOf, bestOf = () => null) {
   const all = PARTS.map((part) => {
     const has = sites[part] && PART_GROUPS[part].some((g) => score.groups[g]?.species.length);
-    return has ? { part, kind: 'all', text: String(hundred(sites[part].ten)), best: `${hundred(bestTen(sites[part]))}/100`, go: siteGo(sites[part]) } : null;
+    return has ? { part, kind: 'all', text: String(hundred(sites[part].ten)), best: `${hundred(bestTen(sites[part]))}/100`, bestValue: bestTen(sites[part]), go: siteGo(sites[part]) } : null;
   });
   const kinds = FILTER_KINDS.map((kind) => PARTS.map((part) => {
     const on = sites[part] ? kindChance(score, kind, [part], taxonOf) : null;
-    return on && { part, kind: kind.id, text: `${pct(on.chance)}%`, best: `${pct(on.best)}%`, go: goFor(on.chance, { ...on.who, spotBest: on.best }, score.night) };
+    const best = on && Math.max(on.chance, bestOf(on.who.table) ?? on.best);
+    return on && { part, kind: kind.id, text: `${pct(on.chance)}%`, best: `${pct(best)}%`, bestValue: best, go: goFor(on.chance, { ...on.who, spotBest: on.best }, score.night) };
   }));
   return [all, ...kinds];
 }
@@ -77,18 +79,29 @@ function weatherByKind(rows) {
  * @param {object} o.score
  * @param {{day: object|null, night: object|null}} o.sites
  * @param {(id: string) => string} o.taxonOf
+ * @param {(table: string) => number|null} [o.bestOf]
  * @param {{part: string, kind: string}} o.start   Box to open on.
  * @param {(box: {part: string, kind: string}) => void} [o.onPick]
+ * @param {((box: {part: string, kind: string}) => void)|null} [o.onBest]  Opens the best potential score screen; null when the spot's region has none yet.
  * @param {(box: object) => object|null} o.whyOf   whySpot() for a box.
  * @param {(part: string) => object[]} o.speciesOf  spotView().allSpecies for an outing.
  * @param {(items: object[], first: number) => Node} o.chanceList  speciesChanceList for this spot's night.
  */
-export function spotScores({ score, sites, taxonOf, start, onPick, whyOf, speciesOf, chanceList, photosOf, onOpenSpecies }) {
-  const rows = scoreBoxes(score, sites, taxonOf);
+export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBest = null, whyOf, speciesOf, chanceList, photosOf, onOpenSpecies }) {
+  const rows = scoreBoxes(score, sites, taxonOf, bestOf);
   const box = firstBox(rows, start);
   if (!box) return null;
   const under = el('div', { class: 'ss-under', 'aria-live': 'polite' });
   const buttons = new Map();
+
+  // Tapping it opens the screen behind it (Lucas, 28 Dec 2026).
+  const bestLine = (b) => {
+    const text = `Best potential score ${b.best}`;
+    if (!onBest) return el('p', { class: 'meta ss-best', title: 'In perfect weather, at the best time of year' }, text);
+    const line = el('button', { type: 'button', class: 'ss-best ss-best-go' }, text);
+    line.addEventListener('click', () => onBest({ part: b.part, kind: b.kind }));
+    return line;
+  };
 
   function show(b) {
     for (const [x, node] of buttons) node.setAttribute('aria-pressed', String(x === b));
@@ -114,7 +127,7 @@ export function spotScores({ score, sites, taxonOf, start, onPick, whyOf, specie
     under.dataset.under = `${b.part}-${b.kind}`;
     under.replaceChildren(...[
       el('h3', {}, `${nameOf(b)} ${WORD[b.part]}`),
-      el('p', { class: 'meta ss-best', title: 'In perfect weather, at the best time of year' }, `Best potential score ${b.best}`), // Lucas, 28 Dec
+      bestLine(b),
       reasons.length ? whyList({ reasons }) : null,
       pics.length ? el('div', { class: 'why-notable' }, el('div', { class: 'why-sub' }, kind ? `Most likely${safe}` : why.notableTitle, kind ? estimate : null), speciesPics(pics, { photosOf, onOpenSpecies })) : null,
       !kind && why?.notableNote ? el('p', { class: 'meta' }, why.notableNote) : null,

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "When each spot is at its best (data/spot-best/<region>.json)",
+  "description": "Made by scripts/fit-score-scale.mjs from 10 years of real nights at the region's climate point. Per spot: each species' own best chance (98th percentile), and the months and weather of its best nights and days, overall and for each kind of animal. Weather is the middle half (25th to 75th percentile) at 9pm, or 1pm by day.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "region",
+    "generated",
+    "spots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "region": {
+      "type": "string"
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "spots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "species"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "species": {
+            "type": "object",
+            "description": "Species id to its own best chance, 0 to 1 (only 0.5% or more)."
+          },
+          "night": {
+            "$ref": "#/$defs/times"
+          },
+          "day": {
+            "$ref": "#/$defs/times"
+          },
+          "groups": {
+            "type": "object",
+            "description": "Kind of animal (group id) to the same months and weather as night and day, for its own best nights or days."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "times": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "nights": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "months": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 12,
+          "maxItems": 12
+        },
+        "temp": {
+          "$ref": "#/$defs/range"
+        },
+        "rain72": {
+          "$ref": "#/$defs/range"
+        },
+        "rh": {
+          "$ref": "#/$defs/range"
+        },
+        "wind": {
+          "$ref": "#/$defs/range"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actAlerts, metresToLine, parseQldAlert, parseQldList, parseQldRoads, qldDates, qldReportDate, readState, spotsOnRoad, vicAlerts, vicKind, vicParks, withoutOpen } from '../../scripts/state-alerts.mjs';
+import { actAlerts, metresToLine, parseQldAlert, parseQldList, parseQldRoads, parseSaList, parseSaNotice, qldDates, qldReportDate, readState, saKind, spotsOnRoad, vicAlerts, vicKind, vicParks, withoutOpen } from '../../scripts/state-alerts.mjs';
 import { withLast } from '../../scripts/park-alerts.mjs';
 import { spotClosure, trackingOf } from '../../src/closures.js';
 import { STATES } from '../../src/states.js';
@@ -121,4 +121,23 @@ test('a place no source covers is never taken as open', () => {
   assert.equal(trackingOf({ state: 'VIC' }, { name: 'Test State Forest' }, states).tracked, false);
   assert.equal(trackingOf({ state: 'ACT' }, { name: 'Test Reserve' }, states).tracked, false);
   for (const [id, s] of Object.entries(STATES)) if (id !== 'NSW') assert.match(s.closures.page[1], /^https:/, id);
+});
+
+const saNotice = (park, reason, text, slug) => `<div class="c-text"><p class="font-bold">${park}</p><a href="https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/park-closure-descriptions#x" class="a"> ${reason} </a><br /> ${text} <br /><a href="https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/${slug}">Details &gt;</a></div>`;
+
+test('South Australia: the notices page gives each park, its words and its own page', () => {
+  const html = `<h1>Closures</h1>${saNotice('Example Conserva\u00adtion Park', 'Pub\u00adlic&nbsp;safety', 'The west gate is closed.', 'example-1')}${saNotice('Test National Park, Other National Park', 'Introduced', 'Bees are about.', 'bees')}`;
+  assert.deepEqual(parseSaList(html), [
+    { park: 'Example Conservation Park', reason: 'Public safety', text: 'The west gate is closed.', url: 'https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/example-1' },
+    { park: 'Test National Park, Other National Park', reason: 'Introduced', text: 'Bees are about.', url: 'https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/bees' }]);
+  assert.deepEqual(parseSaNotice('<nav>x</nav><h1 class="a"> Part closure </h1><div><p> Published: 01 October 2026 </p><div><div class="c-text light"><p>Gully Track is shut.</p></div></div></div></main><aside>menu</aside>'),
+    { title: 'Part closure', published: '01 October 2026', text: 'Gully Track is shut.' });
+});
+
+test('South Australia: only an open-ended closure of the whole park shuts it', () => {
+  const kind = (text) => saKind('Example Conservation Park', text);
+  assert.equal(kind('Example Conservation Park is closed until further notice for public safety.'), 'park-closed');
+  assert.equal(kind('Example Conservation Park will be closed from 6pm until midnight every Wednesday.'), 'area-closed');
+  assert.equal(kind('Parts of Example Conservation Park remain closed until further notice.'), 'area-closed');
+  assert.equal(kind('Kangaroo ticks are common in the park.'), 'other');
 });

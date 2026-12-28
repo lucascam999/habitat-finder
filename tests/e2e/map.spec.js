@@ -1230,6 +1230,45 @@ test('the kept forecast stays out of the space walks are saved in, however many 
   expect(kept.store).toBeGreaterThan(1000);
 });
 
+test('best potential score: tapping it shows when to go, the weather to wait for and what could be found @site', async ({ page }) => {
+  await atHour(page, 9);
+  await page.goto('/index.html#spot=narrabeen-lagoon-trail-deep-creek');
+  const line = page.locator('#tab-spot .ss-under .ss-best');
+  const screen = page.locator('#best-screen');
+  const score = screen.locator('[data-best-score]');
+  await page.locator('#tab-spot [data-box="night-all"]').click({ timeout: 15000 });
+  const text = await line.textContent();
+  await line.click();
+  // The number is the one on the spot's page.
+  await expect(screen.locator('.help-top')).toContainText('Narrabeen');
+  expect(text).toBe(`Best potential score ${await score.textContent()}`);
+  for (const step of ['1. Go in these months', '2. Wait for this weather', '3. What you could find']) await expect(screen.getByRole('heading', { name: step })).toBeVisible();
+  // Frogs want their own weather, and only frogs are listed.
+  const weather = screen.locator('.bs-weather');
+  const all = await weather.textContent();
+  await screen.locator('[data-best="frogs"]').click();
+  await expect(score).toHaveText(/^\d+%$/);
+  expect(await weather.textContent()).not.toBe(all);
+  await expect(screen.locator('[data-notable]').first()).toBeVisible();
+  // An animal opens its profile, and back comes back to the same screen.
+  await screen.locator('[data-notable]').first().click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
+  await expect(screen).toHaveCount(0);
+  await page.goBack();
+  await expect(screen.locator('[data-best="frogs"]')).toHaveAttribute('aria-pressed', 'true');
+  // By day there are no frogs, so it shows everything again.
+  await screen.locator('[data-best="day"]').click();
+  await expect(screen.locator('[data-best="frogs"]')).toHaveCount(0);
+  await expect(score).toHaveText(/^\d{1,3}\/100$/);
+  // Back closes it and stays on the spot (Escape stands in for the phone's back button, as in tidy.spec.js).
+  await page.keyboard.press('Escape');
+  await expect(screen).toHaveCount(0);
+  await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', 'narrabeen-lagoon-trail-deep-creek');
+  await line.click();
+  await screen.locator('.help-x').click();
+  await expect(screen).toHaveCount(0);
+});
+
 test('spot scores: a grid of day and night by animal, each box with its reasons, species and ideal weather @site', async ({ page }) => {
   await atHour(page, 9);
   await page.goto('/index.html#spot=narrabeen-lagoon-trail-deep-creek');

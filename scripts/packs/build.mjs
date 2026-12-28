@@ -174,6 +174,9 @@ export async function build({ site, version, photos, map, states, out = join(sit
   // without them, so they come with a state. Every state names the same one part.
   const heatFiles = existsSync(at('data/heat')) ? (await walk(at('data/heat'))).map((f) => relative(site, f)) : [];
   const heat = await part('heat', await loadAll(heatFiles));
+  // When each spot is at its best (src/spot-best.js), read only when that screen opens: the same way.
+  const bestFiles = existsSync(at('data/spot-best')) ? (await walk(at('data/spot-best'))).map((f) => relative(site, f)) : [];
+  const best = await part('spot-best', await loadAll(bestFiles));
   // One file per route on the live site, `records/routes/`: the app asks for them one by one.
   const routeFiles = (await walk(at('records/routes'))).map((f) => relative(site, f)).filter((f) => !/\/_/.test(f));
   for (let g = 0; g < ROUTE_GROUPS; g++) app.push(await part(`routes-${g}`, await loadAll(routeFiles.filter((f) => groupOf(f, ROUTE_GROUPS) === g))));
@@ -197,7 +200,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
     const mine = spots.filter(covers);
     const shapes = codes.map((k) => borders[k]);
     const inState = (keys, zoom) => (keys || []).filter((k) => shapes.some((shape) => touches(shape, tileBox(k, zoom))));
-    const parts = [heat];
+    const parts = [heat, best];
 
     // The whole state zoomed out, by the big squares.
     const far = [...inState(habitat.bushlandTiles, habitat.bushlandZoom).map((k) => `data/habitat/bushland/${k}.json`)];
