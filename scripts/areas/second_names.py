@@ -3,6 +3,7 @@ with no mapped track. Adds both to the `places` of a shortlist, and puts the one
 
 Usage: python3 -I scripts/areas/second_names.py <shortlist-ranked.json> <reserves.json> <habitatDir> <cacheDir> <out.json>
 
+Outside NSW there is no such second map, so only the named reserves from OpenStreetMap are gone through again.
 The government map gives a point, not an outline, so bush and tracks are measured within 200 m of it. That is a guide
 to where to look, not a boundary: the full check still has to settle what is public.
 """
@@ -40,6 +41,18 @@ def ask(url, **p):
 
 def inside(url, lat, lng, where='1=1'):
     return bool(ask(url, where=where, geometry=f'{lng},{lat}', geometryType='esriGeometryPoint', inSR=4326, spatialRel='esriSpatialRelIntersects', returnGeometry='false', outFields='*'))
+
+
+def shut(states, lat, lng):
+    state = states.state_of(lng, lat)
+    if state == 'NSW': return inside(CATCHMENT, lat, lng, 'schedule=1')
+    return any(g.contains(Point(lng, lat)) for g in states.adapter(state).no_entry((lng - 0.002, lat - 0.002, lng + 0.002, lat + 0.002)))
+
+
+def in_park(states, lat, lng):
+    state = states.state_of(lng, lat)
+    if state == 'NSW': return inside(ESTATE, lat, lng)
+    return any(shapely.make_valid(shape(f['geometry'])).contains(Point(lng, lat)) for f in states.adapter(state).estate((lng - 0.002, lat - 0.002, lng + 0.002, lat + 0.002)))
 
 
 def government_parks(box):
@@ -95,8 +108,8 @@ def main(src, reserves, habitat, cache, out):
         if len(live.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'live'
         elif len(listed.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'listed'
         elif track < MIN_TRACK_M: rec.update(status='left out', why=f'under {MIN_TRACK_M} m of track in bush on any map')
-        elif inside(CATCHMENT, lat, lng, 'schedule=1'): rec.update(status='left out', why='no entry')
-        elif inside(ESTATE, lat, lng): added['inside a national park, already checked as part of it'] += 1; continue
+        elif shut(find.states, lat, lng): rec.update(status='left out', why='no entry')
+        elif in_park(find.states, lat, lng): added['inside a national park, already checked as part of it'] += 1; continue
         else:
             rec.update(status='put back', why='its name is only on the government map' if key.startswith('gov') else 'no walk found on its land')
             d['spots'].append(short.place_entry(rec))

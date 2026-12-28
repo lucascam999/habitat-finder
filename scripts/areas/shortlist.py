@@ -16,6 +16,7 @@ The list is private working data. Nothing in it goes in the app until it passes 
 import importlib.util, json, math, re, subprocess, sys
 from collections import Counter
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -79,20 +80,49 @@ def rough(r):
     return bool(r['forestTrack'] or re.search(r'trail|track|stock route', r['road'], re.I))
 
 
+@lru_cache(None)
+def state_of(at):
+    spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.state_of(at[1], at[0])
+
+
+def crocodiles(at):
+    """Crocodile country, roughly: Queensland from Gladstone north, the Top End, and Western Australia from Broome north."""
+    lat, lng = at
+    return lat > -24 and lng > 138 or lat > -18 and lng > 128.5 or lat > -19
+
+
 def to_check(r):
+    out = ['crocodile country: the red warning goes on the page'] if crocodiles(r['path'][0]) else []
+    return out + faults(r)
+
+
+def forest_road(r):
+    """A forest road or four-wheel-drive track cars use: better driven than walked, and there are hundreds of them."""
+    return any('State Forest' in (x or '') for x in r['land']) and bool(re.search(r'\b(road|rd|4wd)\b', r['name'], re.I))
+
+
+def faults(r):
     out = []
     if r['kind'] == 'cruise':
-        out = ['whether a gate shuts at night', 'a safe place to stop']
+        out = ['a gate is mapped on this road: say when it shuts, with the big warning' if r.get('gateOnRoad') else 'whether a gate shuts at night', 'a safe place to stop']
         if r['throughRoad'] or r['topSpeed'] >= 80: out.append('how busy it is at night' + (f": signed {r['topSpeed']} km/h" if r['topSpeed'] else ''))
+        if r.get('privateBushPct', 0) >= 25: out.append(f"{r['privateBushPct']}% of the bush beside it is private land: look from the road only, never step over a fence")
         if rough(r): out.append('that an ordinary car is allowed and can get through: ' + ('part is a forest track' if r['forestTrack'] else 'the name says trail'))
         return out
     if not r['parking']['mappedCarPark']: out.append('which street to park on: no car park is mapped, which is normal')
-    if r['fastRoad']: out.append('the start is on a main or fast road')
-    if r['unprovenLandM'] > 60: out.append(f"who owns {r['unprovenLandM']} m of the route: only its conservation zoning is known")
+    if r['parking'].get('gateOnTheWay'): out.append('a gate on the drive in may lock the car in: find its hours and put the big warning on the page')
+    if r['parking'].get('mainRoad'): out.append('where to stop: the track meets a main road and no car park is mapped there')
+    elif r['fastRoad']: out.append('the start is on a main or fast road')
+    if r['unprovenLandM'] > 60: out.append(f"who owns {r['unprovenLandM']} m of the route: " + ('only its conservation zoning is known' if state_of(tuple(r['path'][0])) == 'NSW' else 'the land map puts the track just inside a private lot, or a boundary is out'))
     if r['nearCliffM']: out.append(f"{r['nearCliffM']} m runs near a mapped cliff")
     if r['namedPct'] < 50 and r['twoMapsPct'] < 70: out.append('what the track is called: it has no name on the map')
     if any('State Forest' in (x or '') for x in r['land']): out.append('forest closures, logging and bike tracks')
+    if r["kind"] == "walk" and state_of(tuple(r["path"][0])) != "NSW" and r["land"][:1] == ["council or Crown reserve"]: out.append("what this reserve is for and who looks after it")
     if any('Nature Reserve' in (x or '') for x in r['land']): out.append('whether this nature reserve lets walkers in')
+    if forest_road(r): out.append('whether cars use this road at night: it may be better as a drive')
     if r['hours'] == 'unknown': out.append('opening hours')
     return out
 
@@ -104,9 +134,10 @@ def rank(r):
     if r['kind'] == 'cruise':
         s += r['bushBothSidesPct'] / 50 + (r['distanceKm'] >= 4) - 1.5 * (r['throughRoad'] or r['topSpeed'] >= 80) - 1.5 * rough(r)
     if r['kind'] == 'walk':
-        s -= 1.5 * r['fastRoad'] + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
+        s -= 1.5 * (r['fastRoad'] or r['parking'].get('mainRoad', False)) + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
         s -= r['distanceKm'] < 1
         s -= 2 * any('State Forest' in (x or '') for x in r['land'])
+        s -= 1.5 * forest_road(r)
     return round(s, 1)
 
 
@@ -115,11 +146,20 @@ def join(inner, radius, results, out, centres):
     live = {i: set().union(*(points(o['path']) for o in r['options'])) for i, r in ((r['id'], r) for r in routes)}
     live = set().union(*live.values())
     rows, seconds, files = [], 0, sorted(Path(results).rglob('cell_*.json'))
-    left, missing, fate, places = Counter(), set(), {}, {}
+    left, missing, fate, places, trails, bush, patchy = Counter(), set(), {}, {}, {}, set(), {}
     for f in files:
         d = json.loads(f.read_text())
         seconds += d['seconds']['total']
         left.update(d['leftOut']); missing.update(d['missingHabitatTiles'])
+        bush |= {tuple(p) for p in d.get('bushTrack', []) if inner <= min(km((p[0] / 1000, p[1] / 1000), c) for c in centres) <= radius}
+        for x in d.get('patchyRoads', []):
+            if not inner <= min(km(x['at'], c) for c in centres) <= radius: continue
+            key = next((k for k, t in patchy.items() if t['name'] == x['name'] and km(t['at'], x['at']) < CELL_KM / 2), (x['name'], *x['at']))
+            if key not in patchy or patchy[key]['km'] < x['km']: patchy[key] = x
+        for x in d.get('trails', []):  # squares overlap: keep the one that saw most of the trail
+            if not inner <= min(km(x['at'], c) for c in centres) <= radius: continue
+            key = next((k for k, t in trails.items() if t['name'] == x['name'] and km(t['at'], x['at']) < CELL_KM / 2), (x['name'], *x['at']))
+            if key not in trails or trails[key]['bushM'] < x['bushM']: trails[key] = x
         for x in d.get('places', []):
             if not inner <= min(km(x['at'], c) for c in centres) <= radius: continue
             p = places.setdefault(x['key'], {**x, 'live': [], 'spots': []})
@@ -140,6 +180,7 @@ def join(inner, radius, results, out, centres):
         if seen_share(mine, seen[r['kind']]) > 0.5: drops['same track as a better one'] += 1; fate[r['id']] = 'listed'; continue
         seen[r['kind']] |= mine
         kept.append(r); fate[r['id']] = 'listed'
+    for t in trails.values(): t['listed'] = any((round(t['at'][0] * 2000) + i, round(t['at'][1] * 1700) + j) in seen['walk'] | live for i in (-1, 0, 1) for j in (-1, 0, 1))
     for p in places.values():
         got = {fate.get(i) for i in p.pop('spots')}
         p['status'] = 'live' if p['live'] or 'live' in got else 'listed' if 'listed' in got else 'left out'
@@ -147,7 +188,7 @@ def join(inner, radius, results, out, centres):
         if p['status'] != 'left out': p.pop('why', None)
         elif p['why'] not in REAL: p['status'] = 'put back'
     Path(out).write_text(json.dumps({'schemaVersion': 1, 'built': date.today().isoformat(), 'status': 'UNCHECKED: private shortlist, never for the app until fully checked',
-                                     'centres': centres, 'fromKm': inner, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
+                                     'centres': centres, 'fromKm': inner, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'trailsNotListed': sorted((t for t in trails.values() if not t.pop('listed')), key=lambda t: -t['bushM']), 'roadsNotListed': sorted((x for x in patchy.values() if not any(k['kind'] == 'cruise' and k['road'] == x['name'] and km(k['path'][0], x['at']) < 20 for k in kept)), key=lambda x: -x['km'] * x['bushPct']), 'bushTrack': sorted(bush), 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
                                      'places': sorted(places.values(), key=lambda p: min(p['kmFrom'])), 'spots': kept}, separators=(',', ':')))
     print(len(files), 'squares,', len(kept), 'kept', Counter(r['kind'] for r in kept), dict(drops), 'finder seconds', seconds)
 

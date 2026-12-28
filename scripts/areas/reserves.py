@@ -18,8 +18,9 @@ from shapely import wkb
 ROOT = Path(__file__).resolve().parents[2]
 CLASSES = ['park', 'nature_reserve', 'species_management_area', 'recreation_ground', 'environmental', 'conservation']
 MAX_KM2 = 40  # bigger shapes are parks the NPWS layer has, or marine and world heritage areas
-# National parks come from the NPWS layer. Clubs, schools and paid places are not open bush.
-SKIP = re.compile(r'golf|school|college|private|cemetery|memorial gardens|scout|caravan|holiday|zoo|wildlife park|showground|racecourse|retirement', re.I)
+# National parks come from the NPWS layer. Clubs, schools and paid places are not open bush. Nature refuges, covenants
+# and heritage agreements are private land under a conservation deal: nobody may walk in.
+SKIP = re.compile(r'golf|school|college|private|cemetery|memorial gardens|scout|caravan|holiday|zoo|wildlife park|showground|racecourse|retirement|nature refuge|covenant|heritage agreement|trust for nature|bush heritage|wildlife conservancy|indigenous protected', re.I)
 
 
 def main():

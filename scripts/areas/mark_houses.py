@@ -25,6 +25,7 @@ def main(src, out):
         return mod
     houses, protected = load('houses'), load('protected').Protected()
     d = json.loads(Path(src).read_text())
+    if d['spots']: protected = protected.with_states(houses.box_of([r['path'] for r in d['spots']]))
 
     def out_of_bounds(r):
         m = protected.measure([r['path']] + ([[(r['parking']['lat'], r['parking']['lng'])]] if (r.get('parking') or {}).get('lat') else []))

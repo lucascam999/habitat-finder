@@ -259,6 +259,21 @@ def zoning(box):
     return [feature(f, SYM_CODE='RE1') for f in public] + [feature(f, SYM_CODE='R2') for f in homes]
 
 
+def public(box):
+    """Land anyone may walk on, for the area finder. The land register doesn't say what a reserve is for."""
+    return query(f'{PARKS}/10', box, "esttype<>'NS'", 'esttype') + parcels(box, "tenure IN ('Reserve','State Land')") + council_parks(box)
+
+
+def road_land(box):
+    """Road reserves, made or not: public land, and what many old tracks run along (the Bump Track)."""
+    return query(LAND, box, "parcel_typ='Road Type Parcel'", 'parcel_typ')
+
+
+def forests(box):
+    return [feature(f, stateforestname=re.sub(r'\s+(State Forest|Forest Reserve|Timber Reserve)$', '', f['properties']['estatename'] or '', flags=re.I))
+            for f in query(f'{PARKS}/10', box, "esttype IN ('SF','FR','TR')", 'estatename')]
+
+
 def no_entry(box):
     """National park (scientific): closed to everyone without a permit."""
     return [shape(f['geometry']).buffer(0) for f in query(f'{PARKS}/10', box, "esttype='NS'", 'estatename')]

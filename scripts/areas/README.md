@@ -1,6 +1,6 @@
 # Area finder
 
-Finds possible walks and road cruises around any point in NSW from public maps,
+Finds possible walks and road cruises around any point in Australia from public maps,
 with no AI. Every result is **unchecked**: the maps say it can be done, nobody
 has looked. Results are written to a file, never into `records/`.
 
@@ -16,8 +16,10 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
 ## How it works
 
 1. **Tracks and roads** from OpenStreetMap (Overture Maps). A start is where a
-   track on public land meets a road a car can reach without passing a mapped
-   gate. Starts on main roads count only with a mapped car park.
+   track on public land meets a road a car can reach. A gate on an ordinary road
+   is marked, never a reason to leave a place out: it may lock a car in at night,
+   so the page needs the big warning. A gate on a track, or signed private, stops
+   the car. Starts on main roads count only with a mapped car park.
 2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
    on anything else drops the walk. Council bushland zoned C2 but not Crown is
@@ -27,6 +29,9 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    canyon, climb, private, closed or similar. A public track that leads to an
    Aboriginal site is not ruled out; `mark_houses.py` notes a walk that goes inside
    a declared Aboriginal Place, so the full check can look.
+   Outside NSW the land, tracks, creeks and closed areas come from that state's
+   own maps (`scripts/states`); a named track up to 50 m outside public land is
+   kept there with a note, because old land boundaries can be that far out.
 4. **Best walk per start**: up to 2.5 km each way, picked for the most good
    habitat. Sightings are not used: they follow people, not animals.
 5. **Houses**: a walk must not run beside houses and should start near wide
@@ -42,13 +47,17 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    mapped cliff lines.
 7. **Cruises**: 2 to 15 km stretches of named public road with habitat on both
    sides for at least half the way. Short gaps are fine. A stretch ends at a
-   mapped gate or a no-entry area: only road a car can reach from the main road
+   gate that stops cars or a no-entry area: only road a car can reach from the main road
    network counts. Main roads (trunk, primary) and anything signed 90 km/h or
    more are out. Secondary roads stay in, lower in the rank, with traffic listed
    as something to check. Forest tracks count only inside State Forests. A mapped
    place to stop lifts the rank but is not required, because rural pull-offs are
    rarely mapped. The first version (3 km unbroken, mapped car park, no secondary
    roads) found 10 cruises in the whole 100 km area and missed most live ones.
+
+   Bush on private land counts beside a public road (`private-bush`, worth less),
+   because far from the coast nearly all land is large properties. Three or more
+   homes a kilometre rules that out: it is then an acreage suburb.
 
 All limits in `config.json` are judgement calls.
 
@@ -103,6 +112,24 @@ places are found or how they rank.
 `published.py` reads the walk pages National Parks publishes into
 `published.json` (facts and links only). `shortlist.py publish` marks those
 walks, moves them up, and lists the published walks the finder missed.
+
+## The whole country: how much has been looked at
+
+No area is a standard for another and there is no number of spots to reach (Lucas, 28 Dec 2026). An area is done when all
+its reachable good bush has been looked at, and every place found is live or left out for an allowed reason.
+
+1. `screen.py measure <squares.json>` reads the public land and OpenStreetMap roads and tracks of all of Australia in
+   0.5 degree squares (about 50 km), to choose where to run the finder next.
+2. The Area shortlist workflow runs on those centres. Its `shortlist-early` artifact comes about 10 minutes before the
+   full `shortlist`, without the land shapes. `tiles_run` reuses an earlier run's habitat tiles.
+3. `export.py <shortlist-ranked.json> <outPrefix>` writes the private working files. `-trails-not-listed` and
+   `-roads-not-listed` hold named tracks and quiet roads the search saw but made no spot from: read those as well.
+4. Whoever checks a place writes what came of it in a private CSV, one per thread. The columns and the allowed reasons are
+   at the top of `progress.py`.
+5. `progress.py` puts these together: for each square, how much track in bush has been looked at, is waiting, or has no
+   walk on it yet. `queries.csv` lists decisions with a reason that doesn't count.
+
+The lists and decisions stay out of this repo and out of the app. A place goes in only after the full checks.
 
 ## Trial, 25 Dec 2026
 
