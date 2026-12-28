@@ -5,10 +5,11 @@ The files are trails-<STATE>.parquet, one row per missing piece, on the `habitat
 fetches them into the folder named in TRAILS (default ~/.cache/herp-trails). With no file, nothing is added.
 
 Columns: id, name, type (path, track or road), public and cars (yes, no or unknown, only as the source says), source,
-sourceUrl, licence, sourceDate, trust (high or low), inBush, xmin, ymin, xmax, ymax (degrees) and geometry (WKB LineString, longitude first).
+sourceUrl, licence, sourceDate, trust (high, medium or low), inBush, xmin, ymin, xmax, ymax (degrees) and geometry (WKB LineString, longitude first).
 
 A piece the source marks as not public stays in, refused: nobody may walk it, and it must not look like a gap.
-Low trust pieces are left out here: on aerial photos only 1 or 2 in 10 of them still show on the ground (28 Dec 2026).
+High means the park service's own track, surveyed, or seen on an aerial photo. Medium means it has an official name, or only part
+of it shows: the area finder counts it as half and asks for a look at a photo. Low trust pieces are left out here: on aerial photos only 1 or 2 in 10 of them still show on the ground (28 Dec 2026).
 """
 import math, os
 from pathlib import Path
@@ -31,7 +32,7 @@ def folder(): return Path(os.environ.get('TRAILS') or Path.home() / '.cache' / '
 def read(box):
     """Every extra piece touching (west, south, east, north), as plain records."""
     w, s, e, n = box
-    hit = (pc.field('xmin') < e) & (pc.field('xmax') > w) & (pc.field('ymin') < n) & (pc.field('ymax') > s) & (pc.field('trust') == 'high')
+    hit = (pc.field('xmin') < e) & (pc.field('xmax') > w) & (pc.field('ymin') < n) & (pc.field('ymax') > s) & pc.field('trust').isin(['high', 'medium'])
     rows, d = {}, folder()
     for f in sorted(d.glob('trails-*.parquet')) if d.exists() else []:
         for r in pq.read_table(f, columns=FIELDS, filters=hit).to_pylist(): rows.setdefault(r['id'], r)
@@ -45,7 +46,7 @@ def as_segment(r):
     kind = {'path': 'path', 'track': 'track'}.get(r['type']) or ('unclassified' if r['cars'] == 'yes' else 'service')
     stops = [CLOSED] if r['public'] == 'no' else [NO_CARS] if r['cars'] == 'no' else []
     return {'names': {'primary': r['name'] or None}, 'class': kind, 'subclass': None, 'access_restrictions': stops, 'speed_limits': None,
-            'geometry': r['geometry'], 'extra': {k: r[k] for k in ('id', 'source', 'sourceUrl', 'licence', 'public')}}
+            'geometry': r['geometry'], 'extra': {k: r[k] for k in ('id', 'source', 'sourceUrl', 'licence', 'public', 'trust')}}
 
 
 def with_vertices(line, at):

@@ -117,8 +117,10 @@ def faults(r):
     if r['parking'].get('mainRoad'): out.append('where to stop: the track meets a main road and no car park is mapped there')
     elif r['fastRoad']: out.append('the start is on a main or fast road')
     if r['unprovenLandM'] > 60: out.append(f"who owns {r['unprovenLandM']} m of the route: " + ('only its conservation zoning is known' if state_of(tuple(r['path'][0])) == 'NSW' else 'the land map puts the track just inside a private lot, or a boundary is out'))
-    if any(p['public'] != 'yes' for p in r.get('notOnOsm', {}).get('pieces', [])):
-        out.append(f"that the trail is still there: {r['notOnOsm']['m']} m is only on a government fire trail map, so look at an aerial photo")
+    pieces = r.get('notOnOsm', {}).get('pieces', [])
+    if any(p.get('trust') != 'high' for p in pieces):
+        out.append(f"that the trail is still there: {r['notOnOsm']['m']} m is only on a government map, so look at an aerial photo")
+    if any(p['public'] != 'yes' for p in pieces): out.append('that people may walk the trail: the government map it comes from does not say')
     if r['nearCliffM']: out.append(f"{r['nearCliffM']} m runs near a mapped cliff")
     if r['namedPct'] < 50 and r['twoMapsPct'] < 70: out.append('what the track is called: it has no name on the map')
     if any('State Forest' in (x or '') for x in r['land']): out.append('forest closures, logging and bike tracks')

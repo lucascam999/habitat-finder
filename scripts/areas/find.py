@@ -368,7 +368,7 @@ class Area:
             w = ways[owner[k]]
             self.edges[k] = {'len': float(length[k]), 'zone': zone[k], 'houses': bool(houses[k]), 'cliff': bool(near_cliff[k]), 'gov': bool(gov[k]), 'creek': bool(creek[k]),
                              'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k]),
-                             'unseen': bool(w['extra']) and w['extra']['public'] != 'yes'}  # on a fire trail map only: about half still show on photos
+                             'unseen': bool(w['extra']) and w['extra']['trust'] != 'high'}  # nobody has seen it on a photo yet, and many have grown over
             self.adj[a[k]].append((b[k], k)); self.adj[b[k]].append((a[k], k))
         # Roads a car can reach from the main network without passing a gate.
         # A gate tagged open to everyone does not stop a car; any other gate might be locked at night.

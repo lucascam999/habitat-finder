@@ -95,7 +95,7 @@ def main(habitat, out, *box):
             finds.setdefault(spot, []).append({'option': option['id'], 'walkKm': option['lengthKm'], 'newM': m, 'awayM': round(max(0, here.distance(line) - SAME_M)),
                                               'kind': 'loop' if len(ends) > 1 else 'joins' if ends else 'near', 'meetsAt': [latlng(shapely.LineString([c, c]))[0] for c in ends],
                                               'trails': sorted({rows[i]['id'] for i, _ in new}), 'names': sorted({rows[i]['name'] for i, _ in new if rows[i]['name']}),
-                                              'sources': sorted({rows[i]['source'] for i, _ in new}), 'public': 'yes' if all(rows[i]['public'] == 'yes' for i, _ in new) else 'unknown',
+                                              'sources': sorted({rows[i]['source'] for i, _ in new}), 'trust': 'high' if all(rows[i]['trust'] == 'high' for i, _ in new) else 'medium', 'public': 'yes' if all(rows[i]['public'] == 'yes' for i, _ in new) else 'unknown',
                                               'paths': [latlng(p) for _, p in new]})
     order = {'loop': 0, 'joins': 1, 'near': 2}
     spots, left = [], {'poor habitat': 0, 'no entry': 0}
