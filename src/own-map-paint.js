@@ -101,10 +101,15 @@ export function painter(store, onMore = () => {}) {
 
   /** The far zooms, about 1 MB for the country, so a quick zoom out never waits for them. */
   let farOut = false;
-  async function outward() {
-    if (farOut) return;
-    farOut = true;
-    for (const level of [6, 4]) await store.slice('m', level, 0, 0).catch(() => { farOut = false; });
+  async function outward({ origin, w, tall, zoom }) {
+    if (!farOut) {
+      farOut = true;
+      for (const level of [6, 4]) await store.slice('m', level, 0, 0).catch(() => { farOut = false; });
+    }
+    for (const level of [10, 8].filter((l) => l < levelFor(zoom))) { // around here only
+      const s = 1024 * 2 ** (zoom - level);
+      await store.slice('m', level, Math.floor((origin[0] + w / 2) / s), Math.floor((origin[1] + tall / 2) / s)).catch(() => {});
+    }
   }
   const bush = new Map(); // address of a coarse habitat tile -> its shapes, the latest used last
   function bushTile(url, gz) {
@@ -190,7 +195,7 @@ export function painter(store, onMore = () => {}) {
     await new Promise((r) => { setTimeout(r); }); // lets a newer job in first: a dragged slider asks for dozens
     if (latest[sort] !== job) return null;
     const waiting = all.some((t) => t.value === undefined && !t.failed);
-    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') outward().then(() => ahead(job)); });
+    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') outward(job).then(() => ahead(job)); });
 
     const g = {};
     for (const [name, dots] of Object.entries(ratio)) {

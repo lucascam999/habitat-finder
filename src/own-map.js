@@ -91,7 +91,6 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
 
   /** Put every picture where the map is now, or is going. */
   function follow(zoom = map.getZoom(), corner = map.getPixelOrigin()) {
-    canvas.world.hidden = zoom > WORLD.until || abroad;
     const size = map.getSize();
     const view = corner.subtract(map._getMapPanePos());
     /** Least room between a side of the screen and that side of a picture, as a share of the screen. */
@@ -100,6 +99,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       const [x, y] = [view.x - origin.x * scale, view.y - origin.y * scale];
       return Math.min(x / size.x, y / size.y, (w * scale - x) / size.x - 1, (tall * scale - y) / size.y - 1);
     };
+    // Close in it is far too rough, but still better than bare ground after a jump out.
+    canvas.world.hidden = abroad || (zoom > WORLD.until && (!drawn.wide || room(drawn.wide) >= 0));
     const colours = real();
     if (colours) {
       const half = size.multiplyBy(0.5 + colours.pad);

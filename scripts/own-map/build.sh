@@ -1,12 +1,13 @@
 #!/bin/sh
 # Our own background map, start to finish (README.md here).
-#   scripts/own-map/build.sh <work-dir> <out-dir>
+#   scripts/own-map/build.sh <work-dir> <out-dir> <habitat-dir>
+# <habitat-dir> is the app's habitat map, unpacked: which tracks are bush tracks.
 # <work-dir> keeps what never changes between runs: lines.mbtiles and shade/,
 # made from heights.py when they are missing.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$1" "$2"
-WORK=$(cd "$1" && pwd); OUT=$(cd "$2" && pwd)
+WORK=$(cd "$1" && pwd); OUT=$(cd "$2" && pwd); HABITAT=$(cd "$3" && pwd)
 
 OSM=https://download.openstreetmap.fr/extracts/oceania/australia
 JAR="$WORK/planetiler-0.12.0.jar"
@@ -25,6 +26,7 @@ fi
 
 node "$HERE/near.mjs" "$WORK/near.json"
 python3 -I "$HERE/creeks.py" "$WORK"
+python3 -I "$HERE/tracks.py" "$WORK" "$HABITAT"
 [ -f "$WORK/lines.mbtiles" ] && [ -d "$WORK/shade" ] || python3 -I "$HERE/heights.py" "$WORK"
 
 mkdir -p "$WORK/classes" "$WORK/none"
