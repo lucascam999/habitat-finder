@@ -1,0 +1,139 @@
+{
+  "id": "bellevue-hill-trails-cowra",
+  "name": "Bellevue Hill trails",
+  "suburb": "Cowra",
+  "subareaId": "cowra",
+  "location": {
+    "lat": -33.829,
+    "lng": 148.699,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Summit car park, Len Whiteley Drive",
+    "lat": -33.82957,
+    "lng": 148.69545,
+    "note": "Council car park at the summit lookout.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "A gate is mapped on Len Whiteley Drive beside the summit car park, and council publishes no hours for it."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "bellevue-hill-cowra",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bellevue Hill reserve trails",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Cowra Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://cowracouncil.com.au/files/assets/public/v/1/council/forms-policies-and-documents/public-exhibition/20250212_exhibition-notice_draft-pom_bellevue-hill.pdf",
+      "title": "Cowra Council: Bellevue Hill Crown Reserve 84154, managed by council",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.829&lng=148.699&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 51,
+    "last90Days": 13,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Grassy box woodland on the hillside",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.6,
+    "ascentM": 100,
+    "surface": "Dirt path"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Shared with mountain bikes",
+    "Little or no phone signal",
+    "Hot and dry in summer: carry water"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.visitcowra.com.au/bellevue-hill-lookout",
+        "title": "Visit Cowra: Bellevue Hill lookout, drive to the summit via Len Whiteley Drive, ample parking",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://cowracouncil.com.au/files/assets/public/v/1/council/forms-policies-and-documents/public-exhibition/20250212_exhibition-notice_draft-pom_bellevue-hill.pdf",
+        "title": "Cowra Council: Bellevue Hill Crown Reserve 84154, managed by council",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.829&lng=148.699&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}
