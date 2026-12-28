@@ -30,12 +30,9 @@ test('a refresh or a dropped app goes back to its place, a fresh start does not'
 
 test('tells a dropped app from a refresh and a fresh start', () => {
   const perf = (type) => ({ getEntriesByType: () => [{ type }] });
-  assert.equal(howOpened({ perf: perf('navigate'), doc: { cookie: '' } }), null);
-  assert.equal(howOpened({ perf: perf('reload'), doc: { cookie: '' } }), 'refresh');
-  assert.equal(howOpened({ perf: perf('navigate'), doc: { cookie: '', wasDiscarded: true } }), 'dropped');
-  const doc = { cookie: 'a=2; hf-back=1' };
-  assert.equal(howOpened({ perf: perf('navigate'), doc }), 'dropped');
-  assert.match(doc.cookie, /Max-Age=0/);
+  assert.equal(howOpened({ perf: perf('navigate'), doc: {} }), null);
+  assert.equal(howOpened({ perf: perf('reload'), doc: {} }), 'refresh');
+  assert.equal(howOpened({ perf: perf('navigate'), doc: { wasDiscarded: true } }), 'dropped');
 });
 
 test('a pull has to be a real one', () => {

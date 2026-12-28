@@ -14,8 +14,18 @@ What the app adds, all of it doing nothing in a browser (`src/native.js`):
   app; swiping the app away stops it, which is Apple's rule for every app. It
   stops itself after 14 hours.
 - The share sheet, saved files, the back button and the colour of the status bar.
-- Coming back where you were after Android dropped the app to free memory
-  (`MainActivity.java`, `src/reopen.js`).
+- Opening the captures file FrogID emails: "Open with" and Share on Android, the
+  share sheet on iPhone (`src/open-file.js`).
+- A second copy of the walks and settings (`KeptPlugin.java`, `src/phone-copy.js`),
+  as Android can close the app before the web view has them on disk. It also brings
+  the app back where it was after Android dropped it to free memory.
+- Checking the FrogID profile a person has linked (`src/frogid-profile.js`): FrogID
+  answers phone apps but not other websites, so the link field shows only here.
+- Links to the site open in the app, once the person allows it in the phone's own
+  settings for the app (Open by default). Android only.
+- Notifications the phone shows by itself at a set time (Capacitor's
+  LocalNotifications). Built in so the site can use it later; nothing does yet.
+  Always send `isExactNotification: false`, or Android opens a settings page first.
 - `web/index.html`: what shows with no signal and no saved copy of the site.
 
 The app shares the site's address, so logins, the offline copy (`sw.js`) and
@@ -30,9 +40,10 @@ The Capacitor command line needs Node 24. `npx cap sync` after changing a plugin
 or `capacitor.config.json`.
 
 Never commit a signing key, a password or an Apple certificate: the repo is
-public. The workflow signs with the repository's Actions secrets `APP_KEYSTORE`
-(the key file in base64, alias `herpfinder`) and `APP_KEYSTORE_PASSWORD`. Until
-those are set, each build gets a one-off key. Android will not install an update
-signed with a different key over the old app: it has to be removed first.
+public. The workflow makes the signing key from one Actions secret,
+`APP_SIGNING_TEXT`, a long random text: the same text always gives the same key
+(`signing-key.mjs`), so a new version installs over the old one. Every build
+tests that (`test/update.sh`). Without the secret a build gets a one-off key, and
+the old app has to be removed first.
 
 `appId` (`io.github.lucascam999.herpfinder`) can never change once it is in a store.

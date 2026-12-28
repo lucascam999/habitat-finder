@@ -25,7 +25,6 @@ concurrency:
 
 jobs:
   android:
-    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -39,25 +38,33 @@ jobs:
       - run: npm ci && npm ci --prefix app
       - name: Build the app to install
         env:
-          KEY: ${{ secrets.APP_KEYSTORE }}
-          HF_KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+          APP_SIGNING_TEXT: ${{ secrets.APP_SIGNING_TEXT }}
         run: |
           export JAVA_HOME=$JAVA_HOME_21_X64
-          export HF_KEYSTORE="$RUNNER_TEMP/app.jks"
-          if [ -n "$KEY" ]; then
-            echo "$KEY" | base64 -d > "$HF_KEYSTORE"
+          export HF_KEYSTORE="$RUNNER_TEMP/app.p12"
+          export HF_KEYSTORE_PASSWORD="$(openssl rand -hex 24)" # for this run's file only
+          mkdir -p to-install
+          if [ -n "$APP_SIGNING_TEXT" ]; then
+            node app/signing-key.mjs "$HF_KEYSTORE"
           else
-            echo "::notice::No signing key saved, so this build has a one-off key: an earlier app must be removed before installing it."
-            export HF_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
-            keytool -genkeypair -keystore "$HF_KEYSTORE" -storepass:env HF_KEYSTORE_PASSWORD -alias herpfinder -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Herp Finder test build' 2> /dev/null
+            echo "::notice::No signing text saved, so this build has a one-off key: an earlier app must be removed before installing it."
+            keytool -genkeypair -keystore "$HF_KEYSTORE" -storetype PKCS12 -storepass:env HF_KEYSTORE_PASSWORD -alias herpfinder -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Herp Finder test build' 2> /dev/null
           fi
           (cd app && npx cap sync android)
           (cd app/android && ./gradlew --no-daemon assembleRelease -PappVersion="$APP_VERSION")
-          rm -f "$RUNNER_TEMP/app.jks"
+          cp app/android/app/build/outputs/apk/release/*.apk to-install/
+          if [ -n "$APP_SIGNING_TEXT" ]; then # the next version, its key made afresh, for test/update.sh
+            rm "$HF_KEYSTORE"
+            node app/signing-key.mjs "$HF_KEYSTORE"
+            (cd app/android && ./gradlew --no-daemon assembleRelease -PappVersion="$((APP_VERSION + 1))")
+            cp app/android/app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/next.apk"
+          fi
+          rm -f "$HF_KEYSTORE"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs to-install/*.apk
       - uses: actions/upload-artifact@v7
         with:
           name: android-app
-          path: app/android/app/build/outputs/apk/release/*.apk
+          path: to-install
           retention-days: 30
       - name: Build the copy to test
         run: |
@@ -77,6 +84,8 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emulator.log 2>&1 &
           timeout 400 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { cat /tmp/emulator.log; exit 1; }
+      - name: Install the next version over this one
+        run: if [ -f "$RUNNER_TEMP/next.apk" ]; then app/test/update.sh to-install/*.apk "$RUNNER_TEMP/next.apk"; fi
       - name: Record a walk with the phone locked, the app closed and no site
         run: node app/test/android.mjs app/android/app/build/outputs/apk/debug/app-debug.apk shots
       - uses: actions/upload-artifact@v7

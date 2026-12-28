@@ -1,4 +1,4 @@
-import { inApp, onAppBack, setUpApp } from './native.js';
+import { appOpenedLink, inApp, onAppBack, setUpApp } from './native.js';
 import { onOpenedFile } from './open-file.js';
 import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
@@ -26,7 +26,8 @@ import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
 import { homeCard } from './home-ui.js';
-import { keepPlace, lastPlace, restoreScroll } from './reopen.js';
+import { startPhoneCopy } from './phone-copy.js';
+import { howOpened, keepPlace, lastPlace, restoreScroll } from './reopen.js';
 import { mountHelp } from './help.js';
 import { walkGuard, watchBack } from './back.js';
 import { toolFold } from './fold.js';
@@ -2288,6 +2289,7 @@ function mountBack() {
 
 async function start() {
   setUpApp();
+  const dropped = inApp() && await startPhoneCopy();
   watchTheme(() => mapCtl?.refreshTheme());
   const line = document.getElementById('loading-line');
   if (line) trackLoading(line);
@@ -2307,7 +2309,7 @@ async function start() {
     else if (document.body.dataset.view === 'explore' && exploreApi?.isOpen()) exploreApi.close();
   });
   // Lucas: a fresh start opens on the map (21 Dec), a refresh stays where you were (26 Dec).
-  const back = lastPlace();
+  const back = lastPlace(dropped ? 'dropped' : howOpened());
   keptIntel = back.intel;
   keptExplore = back.explore;
   let first = VIEWS.includes(back.view) && back.view !== 'spot' ? back.view : 'map';
@@ -2482,6 +2484,10 @@ async function start() {
   });
   checkFrogid();
   onReturn((long) => { if (long) checkFrogid(); });
+  appOpenedLink((hash) => {
+    const [, kind, id] = hash.match(/^#(species|spot)=([a-z0-9-]+)$/) || [];
+    if (kind === 'species') { if (data.species.some((s) => s.id === id)) openSpecies(id); } else if (kind === 'spot') { if (data.spots.some((s) => s.id === id)) openSpot(id); } else if (REGION_HASH.test(hash)) { history.pushState(null, '', hash); openRegionLink(); } else location.hash = hash;
+  });
   onOpenedFile((file) => { showTab('me'); meApi?.openFile(file); });
   if (backup) {
     watchBackup(backup);

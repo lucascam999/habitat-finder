@@ -4,7 +4,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createTracker } from '../../src/gps.js';
-import { appOpenedFile, inApp, onAppBack, phoneLocation, setUpApp, walkRecorder } from '../../src/native.js';
+import { appOpenedFile, inApp, linkHash, onAppBack, phoneLocation, setUpApp, walkRecorder } from '../../src/native.js';
 
 const T0 = Date.parse('2026-12-27T10:00:00Z');
 const settle = () => new Promise((r) => setTimeout(r, 5));
@@ -144,4 +144,39 @@ test('a file opened with the app is read once, and its iPhone copy removed', asy
   for (const url of ['https://example.org/', 'content://mail/1', 'file:///Inbox/a.zip', 'content://mail/gone']) { phone.fix({ url }); await settle(); }
   assert.deepEqual(got, ['id,user', 'id,user', '']);
   assert.deepEqual(did, [['readFile', 'content://mail/1'], ['readFile', 'file:///Inbox/a.zip'], ['deleteFile', 'file:///Inbox/a.zip'], ['readFile', 'content://mail/gone']]);
+});
+
+test('only a link to the site itself opens a page in the app', () => {
+  assert.equal(linkHash('https://lucascam999.github.io/habitat-finder/#species=bandy-bandy'), '#species=bandy-bandy');
+  assert.equal(linkHash('https://lucascam999.github.io/habitat-finder/'), null);
+  assert.equal(linkHash('https://example.com/habitat-finder/#species=bandy-bandy'), null);
+  assert.equal(linkHash('content://made.up/1'), null);
+});
+
+test('what opened the app reaches both the file and the link reader, though the phone tells only the first', async () => {
+  const { appOpenedFile: files, appOpenedLink: links } = await import('../../src/native.js?fresh');
+  Capacitor.PluginHeaders = [{ name: 'App' }, { name: 'Filesystem' }];
+  Capacitor.nativePromise = async () => ({ data: btoa('id,user') });
+  let waiting = { url: 'content://mail/1' }; // kept by the phone until someone listens, then gone
+  Capacitor.addListener = (_, __, f) => { if (waiting) queueMicrotask(() => { f(waiting); waiting = null; }); };
+  const got = [];
+  links((hash) => got.push(hash));
+  await settle();
+  files(async (f) => got.push(await f.text()));
+  await settle();
+  assert.deepEqual(got, ['id,user']);
+});
+
+test('the app keeps the place when the phone says it was left', async () => {
+  const { keepPlace } = await import('../../src/reopen.js');
+  const on = {};
+  const kept = {};
+  globalThis.addEventListener = () => {};
+  Capacitor.PluginHeaders = [{ name: 'App' }];
+  Capacitor.addListener = (_, name, f) => { on[name] = f; };
+  try {
+    keepPlace(() => ({ view: 'plan' }), [{ setItem: (k, v) => { kept[k] = JSON.parse(v); } }], () => 5);
+    on.pause();
+  } finally { delete globalThis.addEventListener; }
+  assert.deepEqual(kept, { 'hf-place': { view: 'plan', at: 5 } });
 });
