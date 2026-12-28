@@ -1,0 +1,216 @@
+{
+  "id": "mckenzie-river-rainforest-walk",
+  "name": "McKenzie River Rainforest Walk",
+  "subareaId": "cann-valley-forests",
+  "location": {
+    "lat": -37.631,
+    "lng": 148.886,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "McKenzie River rest area",
+    "lat": -37.62752,
+    "lng": 148.88859,
+    "note": "Car park at the reserve entrance beside the highway.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks Victoria lists no closing hours or night gate for this reserve, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "bemm-river-scenic-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "McKenzie River Rainforest Walk",
+    "source": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/sites/mckenzie-river-rainforest-walk",
+      "title": "Parks Victoria: McKenzie River Rainforest Walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks Victoria",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on State forest or other public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.631&lng=148.886&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 20,
+    "last90Days": 3,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creek edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "haswells-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.5,
+    "ascentM": 21,
+    "surface": "Path and boardwalk"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at creeks, soaks and pools.",
+    "Check fern trunks and mossy logs from the path. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Slippery boards when wet",
+    "Keep back from the river edge",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.vic.gov.au/places-to-see/sites/mckenzie-river-rainforest-walk",
+        "title": "Parks Victoria: McKenzie River Rainforest Walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.vic.gov.au/recreational-activities",
+        "title": "Conservation Regulator Victoria: recreational activities in State forests",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on State forest or other public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.631&lng=148.886&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Club Terrace",
+  "state": "VIC"
+}

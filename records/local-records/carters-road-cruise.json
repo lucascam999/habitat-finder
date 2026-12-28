@@ -1,0 +1,46 @@
+{
+  "id": "carters-road-cruise",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 15,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-smooth-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 4,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.089&lng=146.367&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

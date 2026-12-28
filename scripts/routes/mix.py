@@ -19,12 +19,13 @@ whose adapter has vegetation()). That sets the mix only: nothing extra is drawn.
 import json, math, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from shapely import STRtree, affinity
+from shapely import STRtree, affinity, make_valid
 from shapely.geometry import LineString, box, shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts' / 'states'))
 import states
+ZONE_FILE = Path(__file__).resolve().parents[2] / 'data' / 'habitat-zones.json'
 BLANK_FROM = 50  # % of a drive with no habitat drawn beside it
 CELL = 0.03      # degrees: the vegetation is asked for in boxes this big along the road
 KY = 110574
@@ -49,6 +50,14 @@ def bounds(t, zoom):
     return x / n * 360 - 180, lat(y + 1), (x + 1) / n * 360 - 180, lat(y)
 
 
+def bush(part):
+    """[(shape, zone)] from what a state's vegetation() gives: ready-made rows (Queensland) or map features (the rest)."""
+    if part and isinstance(part[0], dict):
+        zone = {f: z['id'] for z in json.loads(ZONE_FILE.read_text())['zones'] for f in z['formations']}
+        return [(make_valid(shape(f['geometry'])), zone.get(f['properties']['formation'])) for f in part]
+    return [row[:2] for row in part]
+
+
 def verge_zones(path):
     """[(shape, zone)] of the vegetation beside a road, public land or not. None where the state has no such map here."""
     lat, lng = path[0]
@@ -60,7 +69,7 @@ def verge_zones(path):
     near = line.buffer(0.0008)
     with ThreadPoolExecutor(3) as pool:
         found = pool.map(lambda c: veg((c[0] * CELL, c[1] * CELL, (c[0] + 1) * CELL, (c[1] + 1) * CELL)), sorted(cells))
-        return [(g.intersection(near), z) for part in found for g, z, *_ in part if z and g.intersects(near)]
+        return [(g.intersection(near), z) for part in found for g, z in bush(part) if z and g.intersects(near)]
 
 
 def mix_of(path, tiles, zoom, reach=10, extra=None):

@@ -21,6 +21,7 @@ Requires shapely 2.
 """
 import glob, heapq, importlib.util, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date
+import shapely
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import unary_union, substring, linemerge
 from shapely.strtree import STRtree
@@ -150,6 +151,7 @@ OSM_CLASS = {'path': 9, 'footway': 9, 'steps': 9, 'bridleway': 9, 'cycleway': 9,
              'residential': 6, 'unclassified': 6, 'living_street': 6, 'service': 7, 'tertiary': 4, 'secondary': 3, 'primary': 2}
 
 _zone_cache = {}
+_zone_shapes = []
 def zone_at(lng, lat):
     """Land zoning code at a point (NSW EPI primary planning layer)."""
     key = (round(lng, 5), round(lat, 5))
@@ -165,8 +167,16 @@ def zone_at(lng, lat):
                 feats = json.load(r).get('features', [])
             disk[k] = feats[0]['attributes']['SYM_CODE'] if feats else None
         else:
-            here = [f for f in states.other(ZONING, (lng, lat, lng + 1e-6, lat + 1e-6))[0] if shape(f['geometry']).intersects(Point(lng, lat))]
-            disk[k] = here[0]['properties']['SYM_CODE'] if here else None
+            # A zone over a State forest is a huge shape and slow to fetch: keep it for the next points along the line.
+            at = Point(lng, lat)
+            code = next((c for g, c in _zone_shapes if g.intersects(at)), None)
+            if code is None:
+                got = [(shape(f['geometry']), f['properties']['SYM_CODE']) for f in states.other(ZONING, (lng, lat, lng + 1e-6, lat + 1e-6))[0]]
+                for g, _ in got: shapely.prepare(g)
+                here = [(g, c) for g, c in got if g.intersects(at)]
+                _zone_shapes.extend(here)
+                code = here[0][1] if here else None
+            disk[k] = code
         json.dump(disk, open(path, 'w'))
     _zone_cache[key] = disk[k]
     return disk[k]
