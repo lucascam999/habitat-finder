@@ -646,10 +646,7 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .loading-line i { display: block; height: 100%; width: 8%; background: var(--accent); border-radius: 3px; transition: width 0.3s ease; box-shadow: 0 0 6px var(--accent); }
 @media (prefers-reduced-motion: reduce) { .loading-line i { transition: none; } }
 
-/* Today search (21 Dec). */
-.q-searchbar { margin: 10px 0 6px; }
-.q-search { width: 100%; margin: 0; }
-.q-hits { margin: 6px 4px 8px; }
+/* A search result (src/search-page.js). */
 .q-hit { cursor: pointer; }
 .q-hit-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 /* Three small map chips: Filter, Target, Legend (Lucas, 21 Dec 2026) */

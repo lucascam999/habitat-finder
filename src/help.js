@@ -47,6 +47,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found).'],
       ['Intel', `A guide to ${speciesCount} kinds of frogs, snakes, lizards and turtles: photos, lookalikes and how to find each one.`]])]],
     ['find', 'How do I...', () => [list([
+      ['Find a spot by name?', 'Tap the magnifying glass at the top and type a name, suburb, park or animal. It looks through every spot, however far away.'],
       ['Look for one animal?', 'On Map, tap Target and pick it. Spots are ranked for that animal, and red shows where people have reported it.'],
       ['Save a spot?', 'Open it and tap the star. It is then on Me.'],
       ['Stay out late?', 'Tap Late night on Today or Plan, or under Filter on the Map. It shows only spots where no gate should lock your car in. The park itself may still close, so read the spot page.'],

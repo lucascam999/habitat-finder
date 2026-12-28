@@ -272,18 +272,52 @@ test('spot detail: live sightings feed, night species first, tap for records', a
   await expect(card.locator('.sf-row').first().locator('.sf-recs li').nth(1)).toContainText('awaiting ID');
 });
 
-test('Today search finds any verified spot and opens it', async ({ page }) => {
-  await ready(page, '?data=tests/fixtures/good');
+test('search in the top bar finds any spot from any tab, opens it, and comes back to the results @site', async ({ page }) => {
+  await ready(page);
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await page.locator('#search-btn').click();
   const box = page.getByRole('searchbox', { name: 'Search all spots' });
+  await expect(box).toBeFocused();
+  const results = page.locator('#spot-search .find-list');
   await box.fill('zzzz nothing');
-  await expect(page.locator('#tab-tonight .q-results')).toContainText('No spots match');
-  await box.fill('gully');
-  const hit = page.locator('#tab-tonight .q-results [data-spot-id="test-gully-walk"]');
-  await expect(hit).toBeVisible();
+  await expect(results).toContainText('No spots match');
+  await box.fill('creek');
+  await expect(results.locator('[data-spot-id]')).toHaveCount(30);
+  await expect(results.getByRole('status')).toContainText('showing 30');
+  await results.getByRole('button', { name: /^Show \d+ more$/ }).click();
+  await expect(results.locator('[data-spot-id]')).toHaveCount(60);
+  await box.fill('death adder west head');
+  const hit = results.locator('[data-spot-id]').first();
+  await expect(hit).toContainText('West Head');
+  await expect(hit.locator('.find-why')).toContainText('Death Adder');
   await hit.click();
   await expect(page.locator('#tab-spot')).toBeVisible();
+  await expect(page.locator('#spot-search')).toHaveCount(0);
+  await page.goBack();
+  await expect(box).toHaveValue('death adder west head');
+  await page.getByRole('button', { name: 'Close search' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  await expect(page.locator('#tab-tonight input[type="search"]')).toHaveCount(0);
 });
 
+test('the top bar fits at every width, with the longest place name @site', async ({ page }) => {
+  await ready(page);
+  for (const width of [320, 360, 390, 412, 480, 800]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const name of ['Home', 'My location', 'Glass House Mountains']) {
+      const fit = await page.evaluate((text) => {
+        const place = document.getElementById('place-btn');
+        place.firstChild.textContent = text;
+        const bar = document.querySelector('.topbar').getBoundingClientRect();
+        const logo = document.querySelector('.topbar .logo').getBoundingClientRect();
+        const kids = [...document.querySelectorAll('.topbar > button')].map((b) => b.getBoundingClientRect());
+        return { inside: kids.every((r) => r.right <= bar.right && r.width >= 34), apart: kids.every((r, i) => !i || r.left >= kids[i - 1].right), logo: logo.width > 20 && logo.right <= kids[0].left, place: kids[0].width };
+      }, name);
+      expect(fit, `${name} at ${width}`).toMatchObject({ inside: true, apart: true, logo: true });
+      expect(fit.place, `${name} at ${width}`).toBeGreaterThan(45);
+    }
+  }
+});
 
 test('Today Saved filter lists saved spots with a green star; targets carry the target mark', async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('hf.savedSpots.v1', JSON.stringify(['test-gully-walk'])); localStorage.setItem('hf-targets', JSON.stringify(['test-night-frog'])); });

@@ -2,21 +2,8 @@
 // town, its state, an animal recorded there, a park or walk in it, or words
 // about it. Pure functions, tested in Node.
 import { kmBetween } from './data.js';
-import { searchText } from './spot-search.js';
+import { FAMILY_WORDS, STATE_NAMES, STATE_WORDS, plainText as clean, searchText, typedWords as wordsOf } from './spot-search.js';
 
-const STATE_NAMES = {
-  NSW: 'New South Wales', ACT: 'Australian Capital Territory', VIC: 'Victoria', QLD: 'Queensland',
-  SA: 'South Australia', WA: 'Western Australia', TAS: 'Tasmania', NT: 'Northern Territory'
-};
-/** Never the start of an animal's name: "frogs in Victoria" is not Geocrinia victoriana. */
-const STATE_WORDS = new Set(['victoria', 'queensland', 'tasmania', 'australia', ...Object.keys(STATE_NAMES).map((id) => id.toLowerCase())]);
-/** What people call each family, on top of the names in the species list. */
-const FAMILY_WORDS = {
-  Varanidae: 'goanna monitor', Elapidae: 'elapid snake', Pythonidae: 'python snake', Colubridae: 'snake', Typhlopidae: 'blind snake',
-  Scincidae: 'skink', Agamidae: 'dragon', Carphodactylidae: 'gecko', Diplodactylidae: 'gecko', Gekkonidae: 'gecko', Pygopodidae: 'legless lizard'
-};
-/** Joining words, as in "frogs near Cairns". */
-const SKIP = new Set(['a', 'an', 'and', 'around', 'at', 'by', 'for', 'in', 'near', 'of', 'on', 'the', 'to', 'with']);
 
 /** What a match was on, the surest first. The last kind is loose: words about a region, matched whole. */
 const KINDS = ['name', 'state', 'town', 'suburb', 'species', 'park', 'walk', 'about'];
@@ -27,8 +14,6 @@ const UNSURE = KINDS.indexOf('park');
 /** A match on loose words is worth less than two sure ones. */
 const costOf = (part) => (part.kind === 'about' ? 2.5 : 1);
 const PLACES = ['name', 'state', 'town', 'suburb'];
-/** Text to compare, with "Mt" and "Mount" the same. */
-const clean = (t) => searchText(t).replace(/\bmt\b/g, 'mount');
 
 /**
  * Everything each region can be found by.
@@ -108,12 +93,6 @@ function reasonFor(parts, region) {
     return names.length > 3 ? `${names.slice(0, 2).join(', ')} and ${names.length - 2} more` : names.join(', ');
   }).filter(Boolean).join('. ');
 }
-
-const wordsOf = (query) => {
-  const all = clean(query).split(' ').filter(Boolean).slice(0, 8);
-  const kept = all.filter((w) => !SKIP.has(w));
-  return kept.length ? kept : all;
-};
 
 /**
  * @param {ReturnType<typeof buildRegionIndex>} index
