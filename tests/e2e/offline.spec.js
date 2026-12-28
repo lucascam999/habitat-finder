@@ -99,7 +99,7 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
-  let stall = true; // the background map hangs, so the download is caught half way
+  let stall = false; // true: the background map hangs, so the download is caught half way
   let asked = 0;
   await noStates(context);
   const png = { contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } };
@@ -117,9 +117,10 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
 
   // First download, cancelled: back to off with nothing left on the phone.
   const close = () => page.locator('#offline-page .help-x').click();
-  // The map on screen asks for its own pieces first: they are not part of the download.
-  await expect(page.locator('#map')).toHaveClass(/own-ground/);
+  // The map on screen gets its own pieces first: left hanging, it asks again by itself and that looks like the download.
+  await expect(page.locator('#map')).toHaveAttribute('data-own-map-whole', 'true');
   await page.waitForTimeout(500);
+  stall = true;
   const before = asked;
   await btn.click();
   await nearSwitch(page).click();
