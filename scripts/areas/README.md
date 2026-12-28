@@ -116,7 +116,8 @@ places are found or how they rank.
 
 `extend.py` lists spots already in the app that a trail missing from OpenStreetMap could make bigger: `loop` (it meets the
 walk in two places), `joins` (in one) or `near` (within 250 m, so look for a track between them). The Area shortlist run
-does it too and puts `extend.json` in `shortlist-early`. Add such a trail to the spot as a longer loop or another route
+does it too and puts `extend.json` in `shortlist-early`. `sameName` means it may be the
+walk itself on another map: compare the two before adding it. Add such a trail to the spot as a longer loop or another route
 option, not as a new spot.
 
 `published.py` reads the walk pages National Parks publishes into
