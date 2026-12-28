@@ -11,11 +11,12 @@ Sources, all CC BY 4.0, read 27 Dec 2026:
   Ecological Vegetation Classes (EVCs). Kept as one file, see VEG below.
 - Geoscience Australia: 1:1 million surface geology, 1 second and 5 m heights
 - Melbourne Water catchments, Parks Victoria Reference Areas
+- EPA Victoria: licences, and the Priority Sites Register (28 Dec 2026)
 
 What Victoria does not publish, or not where a script may read it:
 - a list of Aboriginal places: saved as "no-list"
-- EPA priority sites and licences: the server that holds them never answered,
-  so pollution is saved as unknown
+- PFAS sites: no map found. EPA Victoria's licences and priority sites are read
+  from data.vic.gov.au; how each kind of licence is counted is in LICENSED
 - the edge of tidal water: boxes near the coast raise until that is added
 """
 import json, os, re, time, urllib.error, urllib.parse, urllib.request
@@ -42,6 +43,8 @@ ROCK = 'https://services.ga.gov.au/gis/rest/services/GA_Surface_Geology/MapServe
 CATCHMENTS = 'https://services5.arcgis.com/ZSYwjtv8RKVhkXIL/arcgis/rest/services/WS_Catchment_OpenData/FeatureServer/0'
 REFERENCE = 'https://services.arcgis.com/eWtBtpDzVX6pO9iZ/arcgis/rest/services/ReferenceAreas_PLM25overlay/FeatureServer/0'
 RESERVES = 'https://services1.arcgis.com/gtRkYQyUQLMTM1uS/arcgis/rest/services/CAPAD2024_terrestrial_ExcSensitive_incGAZ_YEAR_20250117/FeatureServer/0'
+EPA_REGISTER = 'https://www.epa.vic.gov.au/contaminated-land-and-groundwater'
+EPA = 'https://opendata.maps.vic.gov.au/geoserver/wfs'
 HEIGHTS = 'https://services.ga.gov.au/gis/services/%s/MapServer/WCSServer'
 # One shape per row: g (WKB, lng lat), evc, name, and its box x0 y0 x1 y1.
 VEG = Path(os.environ.get('VIC_VEG') or '/tmp/vicveg.parquet')
@@ -358,8 +361,56 @@ def aboriginal_places(box):
     return None
 
 
+# Licence activity codes that put waste or waste water on the land or in a creek,
+# worst first: a licence for several is counted as the first one here. C01 covers
+# quarries as well as mines, so it gets the shorter reach of a site that releases water.
+LICENSED = [
+    ('sewage', 'sewage treatment plant', r'\bA03\b'),
+    ('landfill', 'landfill', r'\bA05[ab]?\b|\bA06\b'),
+    ('animals', 'abattoir', r'\bD0[12]\b'),
+    ('discharge', 'fish farm', r'\bB03\b'),
+    ('discharge', 'waste water treatment works', r'\bA04\b'),
+    ('discharge', 'paper mill', r'\bF03\b'),
+    ('discharge', 'quarry or mine', r'\bC01\b')
+]
+PRIORITY = [('landfill', 'old landfill', 'Former landfill'), ('landfill', 'landfill', 'Current landfill'), ('contaminated', 'service station', 'service station'),
+            ('contaminated', 'fuel site', 'petroleum'), ('contaminated', 'chemical site', 'chemical'), ('contaminated', 'dumped waste', 'dump'),
+            ('contaminated', 'mine tailings', 'tailings'), ('contaminated', 'shooting range', 'rifle'), ('contaminated', 'spill', 'spill'),
+            ('contaminated', 'contaminated soil', 'soil'), ('contaminated', 'industrial site', '')]
+
+
+def epa(layer):
+    """Every row of an EPA Victoria layer. A short read stops the run: it must never look like fewer sources."""
+    d = ask(EPA, {'service': 'WFS', 'version': '2.0.0', 'request': 'GetFeature', 'typeNames': f'open-data-platform:{layer}', 'outputFormat': 'application/json', 'srsName': 'EPSG:4326'})
+    if not d.get('features') or len(d['features']) < d['numberMatched']:
+        raise SystemExit(f'EPA Victoria {layer}: read {len(d.get("features") or [])} of {d.get("numberMatched")} rows')
+    return d['features']
+
+
+def epa_sites(layer, number):
+    """One entry per licence or notice: its area where EPA drew one, else its map pin."""
+    out = {}
+    for kind in ('polygon', 'point'):
+        got = {}
+        for f in epa(f'{layer}_{kind}'):
+            if f['geometry']:
+                got.setdefault(f['properties'][number], []).append(f)
+        for n, rows in got.items():
+            out.setdefault(n, (rows[0]['properties'], shapely.union_all([sound(shape(f['geometry'])) for f in rows])))
+    return out.values()
+
+
 def pollution_sources():
-    return None
+    """EPA Victoria's licensed sites and Priority Sites Register. Nothing here names a licence holder."""
+    out = []
+    for p, g in epa_sites('epa_licence', 'licence_number'):
+        hit = next(((kind, what) for kind, what, code in LICENSED if re.search(code, p['permission_activity'] or '')), None)
+        if hit and p['status'] in ('Issued', 'Suspended'):
+            out.append({'kind': hit[0], 'what': hit[1], 'place': (p['suburb'] or '').strip().title() or None, 'shape': g})
+    for p, g in epa_sites('psr', 'notice_number'):
+        kind, what = next((k, w) for k, w, words in PRIORITY if words.lower() in (p['psr_description'] or '').lower())
+        out.append({'kind': kind, 'what': what, 'place': (p['suburb'] or '').strip().title() or None, 'url': EPA_REGISTER, 'shape': g})
+    return out
 
 
 # Zoning that is somebody's home or business. Farms are left to the public land map.

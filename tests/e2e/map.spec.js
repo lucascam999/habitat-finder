@@ -556,7 +556,7 @@ test('map: search a place to start from', async ({ page }) => {
 test('map: the place search says what it covers instead of showing places overseas', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [
     { name: 'Awayville', admin1: 'Ohio', country_code: 'US', latitude: 40, longitude: -82 },
-    { name: 'Awayville', admin1: 'Queensland', country_code: 'AU', latitude: -20, longitude: 146 }] } }));
+    { name: 'Awayville', admin1: 'Western Australia', country_code: 'AU', latitude: -30, longitude: 118 }] } }));
   await openMap(page, '?data=tests/fixtures/good');
   await page.locator('#place-btn').click();
   const input = page.locator('#start-panel input[type="search"]');
@@ -565,7 +565,7 @@ test('map: the place search says what it covers instead of showing places overse
   await expect(results).toHaveText(['Type a town or suburb in NSW.']);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-nsw.png` });
   await input.fill('Awayville');
-  await expect(results).toHaveText(['No spots near Awayville, Queensland yet.']);
+  await expect(results).toHaveText(['No spots near Awayville, Western Australia yet.']);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/search-away.png` });
 });
 
