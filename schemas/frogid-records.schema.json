@@ -1,0 +1,31 @@
+{
+  "$id": "frogid-records",
+  "title": "FrogID records near spots",
+  "description": "From the Australian Museum's public FrogID release (CC BY-NC 4.0, through the Atlas of Living Australia), made by scripts/frogid/build.mjs. Per spot: nights any frog was recorded within its radius (one person, one evening, one 2 km square), and the same per species. Threatened frogs are left out, and so are places FrogID has blurred.",
+  "file": { "key": "spots" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "radiusKm", "nights", "species"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "radiusKm": { "type": "number", "minimum": 0.1, "maximum": 50 },
+        "nights": { "type": "integer", "minimum": 0 },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "nights"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "nights": { "type": "integer", "minimum": 1 },
+              "visits": { "type": "integer", "minimum": 1, "description": "Different people or evenings in the 5 years before the file was made, placed to 300 m, within 300 m of the spot's walks. Left out when none." }
+            }
+          }
+        }
+      }
+    }
+  }
+}

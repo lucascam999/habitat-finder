@@ -114,19 +114,27 @@ export function mergeFrogid(saved, { user, captures }) {
 
 // "phyllochroa" and "phyllochrous" are one frog under two genera.
 // Frogs FrogID still lists under an older genus, where the ending alone fits two of ours.
-const OLD_NAMES = { 'litoria peronii': 'pengilleyia peronii', 'litoria tyleri': 'pengilleyia tyleri', 'litoria littlejohni': 'rawlinsonia littlejohni', 'lechriodus fletcheri': 'platyplectrum fletcheri' };
+const OLD_NAMES = { 'litoria peronii': 'pengilleyia peronii', 'litoria tyleri': 'pengilleyia tyleri', 'litoria littlejohni': 'rawlinsonia littlejohni', 'lechriodus fletcheri': 'platyplectrum fletcheri', 'papurana daemeli': 'hylarana daemeli', 'neobatrachus sudellae': 'neobatrachus sudelli', 'limnodynastes dumerilii grayi': 'limnodynastes grayi' };
 const cleanStem = (name) => (name.toLowerCase().split(' ')[1] || '').replace(/(?:ous|us|um|is|oa|a|e)$/, '');
 
 /**
  * FrogID's name for a frog to our species. FrogID and we both follow current
- * names; when only the genus or ending differs, one clear match is enough.
+ * names; when only the ending differs, one clear match is enough. The genus may
+ * differ only for tree frogs FrogID still keeps in Litoria: elsewhere a shared
+ * ending is another animal (Crinia tasmaniensis is not Limnodynastes tasmaniensis).
  */
 export function frogMatcher(species) {
   const frogs = species.filter((s) => s.group === 'frogs');
   const exact = new Map(frogs.map((s) => [s.scientificName.toLowerCase(), s.id]));
   const byStem = new Map();
-  for (const s of frogs) { const k = cleanStem(s.scientificName); byStem.set(k, byStem.has(k) ? null : s.id); }
-  return (name) => exact.get(name.toLowerCase()) ?? exact.get(OLD_NAMES[name.toLowerCase()]) ?? byStem.get(cleanStem(name)) ?? null;
+  const put = (k, id) => byStem.set(k, byStem.has(k) ? null : id);
+  const genus = (name) => name.toLowerCase().split(' ')[0];
+  for (const s of frogs) {
+    const stem = cleanStem(s.scientificName);
+    put(`${genus(s.scientificName)} ${stem}`, s.id);
+    if (s.family === 'Pelodryadidae' && genus(s.scientificName) !== 'litoria') put(`litoria ${stem}`, s.id);
+  }
+  return (name) => exact.get(name.toLowerCase()) ?? exact.get(OLD_NAMES[name.toLowerCase()]) ?? byStem.get(`${genus(name)} ${cleanStem(name)}`) ?? null;
 }
 
 /**

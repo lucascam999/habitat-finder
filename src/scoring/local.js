@@ -107,15 +107,18 @@ export function nearWalk(lat, lng, spot, route, m = VISIT_M) {
  * person's ten photos from one night are one visit. Obscured records
  * (threatened species, private positions) never count here: their places are
  * hidden on purpose.
+ * @param {Record<string, string[]>} [counted] Species id to days already counted from FrogID: many
+ *   people put one frog in both, so a find on such a day adds nothing.
  * @returns {Record<string, number>}
  */
-export function countVisits(observations, species, spot, route) {
+export function countVisits(observations, species, spot, route, counted = {}) {
   const byTaxon = taxonMap(species.filter((s) => !isStray(s, spot.location?.lat)), spot.location?.lat, spot.location?.lng);
   const seen = {};
   for (const o of observations) {
     if (o.obscured || !o.location || !o.observed_on || (o.positional_accuracy ?? 0) > VISIT_M) continue;
     const ids = [o.taxon?.id, ...(o.taxon?.ancestor_ids ?? [])].map((t) => byTaxon.get(t)).filter(Boolean);
     if (!ids.length) continue;
+    if (counted[ids[0]]?.includes(o.observed_on)) continue;
     const [lat, lng] = o.location.split(',').map(Number);
     if (!nearWalk(lat, lng, spot, route)) continue;
     (seen[ids[0]] ??= new Set()).add(`${o.user?.id}|${o.observed_on}`);
