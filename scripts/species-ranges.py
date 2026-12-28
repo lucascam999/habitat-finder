@@ -80,6 +80,7 @@ BOXES = [
     (-29.2, -28.6001, 134.6, 135.1999),  # South Australia: Coober Pedy (28 Dec)
     (-31.8, -31.2001, 138.2, 138.9999),  # South Australia: Wilpena and Ikara-Flinders Ranges (28 Dec)
     (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
+    (-33.2, -31.4001, 115.6, 117.3999),  # Western Australia: Perth Hills, Dryandra and Dwellingup (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
@@ -123,6 +124,8 @@ CONRAN = {'Liopholis whitii': 'southern-whites-skink'}
 OTWAYS = NAMES['otways']['alias']
 # South Australia, where several old names are real animals of their own (names.json, southAustralia).
 SA = NAMES['southAustralia']
+# Western Australia, the same way (names.json, westernAustralia).
+WA = NAMES['westernAustralia']
 
 
 def where(sp, boxes):
@@ -142,6 +145,15 @@ def where(sp, boxes):
         if sp['id'] in (TROPICS if south < TROPICS_SOUTH else NAMES['tropics']['notHere']):
             continue
         if south < CARPET_NORTH if sp['id'] == 'jungle-carpet-python' else south >= CARPET_NORTH and sp['id'] == 'coastal-carpet-python':
+            continue
+        if east < WA['west']:  # old names of an eastern animal mean the local one here
+            if sp['id'] in WA['notHere'] or sp['id'] in SA['species'] and sp['id'] not in WA['alias'].values():
+                continue
+            use = [n for n in names if WA['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in WA['alias'].items() if i == sp['id'] and n not in names]
+            listed = ' OR '.join(f'"{n}"' for n in use)
+            parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
+            continue
+        if east > WA['reach'] and sp['id'] in WA['species']:
             continue
         in_sa = east < SA['west']
         if sp['id'] in (SA['notHere'] if in_sa else SA['species']):
