@@ -13,7 +13,7 @@
 //
 // A state gets a pack once its first pass is done (`filled` in src/states.js).
 // Every pack comes with the app and the lists it starts with, which cover every
-// state. The state's own part is its habitat map, trails and photos. Detailed
+// state. The state's own part is its spots, habitat map, trails and photos. Detailed
 // habitat is kept around spots, not for the whole state: all of NSW is about
 // four times the size.
 import { existsSync } from 'node:fs';
@@ -21,11 +21,12 @@ import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promi
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { AREA_SETS, INDEX } from '../../src/areas.js';
+import { AREA_SETS, INDEX, areaFile } from '../../src/areas.js';
 import { DATASETS } from '../../src/data.js';
 import { PARK_SPECIES } from '../../src/found-here.js';
 import { optionBounds } from '../../src/route-lines.js';
 import { SEARCH_FILE } from '../../src/spot-search.js';
+import { unpackSpots } from '../../src/spot-index.js';
 import { STATES } from '../../src/states.js';
 import { tilesFor } from '../../src/tiles.js';
 import { squareOf } from '../../src/habitat-detail.js';
@@ -34,9 +35,7 @@ import { readIndex } from '../../src/own-map-tile.js';
 import { FORMAT, makePart, packGeo } from './format.mjs';
 
 const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement call
-const ROUTE_GROUPS = 16;
 const PHOTO_GROUPS = 8; // for each set of states that share species, so a change fetches a few again, not all
-const AREA_GROUPS = 48; // files, however many areas there are
 /** The checked lists a phone asks for whole. The rest come by area (src/areas.js). */
 export const WHOLE = DATASETS.filter((d) => !AREA_SETS.includes(d)).map((d) => `data/${d}.json`);
 // App files and data a phone asks for besides those.
@@ -167,6 +166,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
   }
 
   const { spots } = await json(at('data/spots.json'));
+  const areaOf = new Map(unpackSpots(await json(at(INDEX))).map((s) => [s.id, s.light.area]));
   const routes = new Map((await json(at('data/routes-light.json'))).routes.map((r) => [r.id, r]));
   const habitat = await json(at('data/habitat/index.json'));
   const inPack = ([k, state]) => !state.packWith && (states ? states.includes(k) : state.filled);
@@ -196,9 +196,17 @@ export async function build({ site, version, photos, map, states, out = join(sit
   for (const p of APP) code.push(...(/\./.test(p) ? [p] : (await walk(at(p))).map((f) => relative(site, f))));
   app.push(await part('app', await loadAll(code)));
   for (const p of [...WHOLE, ...EXTRA]) app.push(await part(p, [p === HABITAT ? { path: p, body: Buffer.from(JSON.stringify(habitatIndex)), how: 'gz' } : await load(p)]));
-  // Every area's spots, so any spot page opens with no signal.
-  const areaFiles = (await walk(at('data/areas'))).map((f) => relative(site, f)).filter((f) => !/\/\./.test(f));
-  for (let g = 0; g < AREA_GROUPS; g++) app.push(await part(`areas-${g}`, await loadAll(areaFiles.filter((f) => groupOf(f, AREA_GROUPS) === g))));
+  // Every area's spots, then its route lines (which change far less often), so any
+  // spot page there opens with no signal. A phone keeps the areas near where it is
+  // used (src/packs.js), and a state brings all of its own.
+  const areas = [];
+  const inArea = Map.groupBy(spots, (s) => areaOf.get(s.id));
+  for (const [id, own] of [...inArea].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const middle = (k) => Number((own.reduce((n, s) => n + s.location[k], 0) / own.length).toFixed(2));
+    const lines = own.filter((s) => routes.has(s.id)).map((s) => `records/routes/${s.id}.json`).sort();
+    const made = [await part(`area-${id}`, [await load(areaFile(id))]), await part(`lines-${id}`, await loadAll(lines))];
+    areas.push({ id, at: [middle('lat'), middle('lng')], parts: made.filter(Boolean).map(slim) });
+  }
   // The red species heatmaps are a quarter of the size of all that, and the app opens
   // without them, so they come with a state. Every state names the same one part.
   const heatFiles = existsSync(at('data/heat')) ? (await walk(at('data/heat'))).map((f) => relative(site, f)) : [];
@@ -206,9 +214,6 @@ export async function build({ site, version, photos, map, states, out = join(sit
   // When each spot is at its best (src/spot-best.js), read only when that screen opens: the same way.
   const bestFiles = existsSync(at('data/spot-best')) ? (await walk(at('data/spot-best'))).map((f) => relative(site, f)) : [];
   const best = await part('spot-best', await loadAll(bestFiles));
-  // One file per route on the live site, `records/routes/`: the app asks for them one by one.
-  const routeFiles = (await walk(at('records/routes'))).map((f) => relative(site, f)).filter((f) => !/\/_/.test(f));
-  for (let g = 0; g < ROUTE_GROUPS; g++) app.push(await part(`routes-${g}`, await loadAll(routeFiles.filter((f) => groupOf(f, ROUTE_GROUPS) === g))));
 
   // Each state's own.
   const trails = await json(at('data/trails/index.json'));
@@ -231,6 +236,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
     const shapes = codes.map((k) => borders[k]);
     const inState = (keys, zoom) => (keys || []).filter((k) => shapes.some((shape) => touches(shape, tileBox(k, zoom))));
     const parts = [heat, best];
+    const ownAreas = new Set(mine.map((s) => areaOf.get(s.id)));
 
     // The whole state zoomed out, by the big squares.
     const far = [...inState(habitat.bushlandTiles, habitat.bushlandZoom).map((k) => `data/habitat/bushland/${k}.json`)];
@@ -274,10 +280,10 @@ export async function build({ site, version, photos, map, states, out = join(sit
     // The background map comes with every state. Hill shape and height lines are the
     // bigger half of it, so they are extras to pick, like the photos (Lucas, 28 Dec 2026).
     const ground = (kind) => mapParts.filter((p) => p.kind === kind && shapes.some((shape) => touches(shape, p.box))).map(slim);
-    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: [...parts.filter(Boolean).map(slim), ...ground('m')], photos: pics.filter(Boolean).map(slim), shade: ground('s'), lines: ground('c') };
+    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: [...parts.filter(Boolean).map(slim), ...areas.filter((a) => ownAreas.has(a.id)).flatMap((a) => a.parts), ...ground('m')], photos: pics.filter(Boolean).map(slim), shade: ground('s'), lines: ground('c') };
   }
 
-  const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), packs };
+  const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), areas, packs };
   await writeFile(join(out, 'index.json'), JSON.stringify(list));
   if (plain) console.warn(`${plain} habitat tiles did not pack exactly, so they are only zipped`);
   if (missing.length) console.warn(`${missing.length} files not found, left out: ${missing.slice(0, 5).join(', ')}`);
@@ -289,7 +295,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const option = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
   const list = await build({ site, version, photos: option('--photos'), map: option('--map') });
   const mb = (xs) => `${(xs.reduce((n, x) => n + x.size, 0) / 1e6).toFixed(1)} MB`;
-  console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts`);
+  console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts; ${list.areas.length} areas: ${mb(list.areas.flatMap((a) => a.parts))}`);
   for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts, hill shape ${mb(pack.shade)}, height lines ${mb(pack.lines)}`);
   // Nothing but photos may be missing: the live site without its habitat map is not worth downloading.
   if (!process.argv.includes('--sample') && Object.values(list.packs).some((x) => x.parts.length < 2 || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }

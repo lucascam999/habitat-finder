@@ -208,8 +208,7 @@ test('states, tiles and species are sorted into the right pack', () => {
 test('every data file the app names is in the download, so it works with no signal', () => {
   const src = new URL('../../src/', import.meta.url);
   const named = new Set(readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js')).flatMap((f) => [...readFileSync(new URL(f, src), 'utf8').matchAll(/['"`](data\/[a-z0-9/-]+\.json)['"`]/g)].map((m) => m[1])));
-  // data/routes.json is only for the topo map copy: a download holds each route's own file.
-  const held = new Set([...EXTRA, ...WHOLE, 'data/routes.json']);
+  const held = new Set([...EXTRA, ...WHOLE]);
   assert.deepEqual([...named].filter((f) => !held.has(f)), [], 'add it to EXTRA in scripts/packs/build.mjs');
 });
 
@@ -243,4 +242,51 @@ test('a file that drops out half way is tried again, and the download still fini
   drops.clear();
   limit = Infinity;
   await assert.rejects(packs.download(w.live.list, { packs: ['NSW'], photos: true }, { retryWait: 0 }), /Failed to fetch/);
+});
+
+const area = (id, at, size, n = 1) => ({ id, at, parts: Array.from({ length: n }, (_, i) => ({ hash: `${id}${i}`, size })) });
+
+test('with no state, a phone keeps the areas in use and then the nearest ones that fit', () => {
+  const list = [area('far', [-20, 145], 3), area('near', [-33.8, 151], 3, 2), area('mid', [-30, 151], 3), area('star', [-38, 145], 3)];
+  const ids = (near, room) => packs.areasNear(list, near, room).map((a) => a.id);
+  const from = { lat: -33.7, lng: 151.1 };
+  assert.deepEqual(ids({ from, first: ['star'] }, 9), ['star', 'near']);
+  assert.deepEqual(ids({ from, first: ['star'] }, 12), ['star', 'near', 'mid']);
+  assert.deepEqual(ids({ from }, 100), ['near', 'mid', 'star', 'far']);
+  assert.equal(ids(undefined, 100).length, 4);
+  assert.ok(packs.AREAS_KEPT < packs.APP_ALONE);
+});
+
+test('an area is kept by a phone near it, answered from there, and its new spots fetched once', async (t) => {
+  const base = site('1', { app: { 'index.html': 'one' } });
+  const more = (v, files) => {
+    const s = site(v, { app: { 'index.html': 'one' }, ...files });
+    s.list.areas = ['near', 'far'].map((id, i) => ({ id, at: [-30 - i * 5, 150], parts: s.list.app.filter((p) => p.id.endsWith(`-${id}`)).map(({ hash, size }) => ({ hash, size })) }));
+    s.list.app = s.list.app.filter((p) => p.id === 'app');
+    s.files.set('packs/index.json', Buffer.from(JSON.stringify(s.list)));
+    return s;
+  };
+  const files = (now) => Object.fromEntries(['near', 'far'].flatMap((id) => [[`area-${id}`, { [`data/areas/${id}.json`]: `${id} ${now}` }], [`lines-${id}`, { [`records/routes/${id}-walk.json`]: `line ${id}` }]]));
+  const w = setup(t, base);
+  w.live = more('1', files('a'));
+  const near = { first: ['near'], from: { lat: -30, lng: 150 } };
+  // Only one area fits.
+  w.live.list.areas[1].parts[0].size = packs.AREAS_KEPT;
+  assert.deepEqual([...packs.plan(w.live.list, { packs: [], near }).all.keys()], [w.live.list.app[0].hash, ...w.live.list.areas[0].parts.map((p) => p.hash)]);
+  w.live.list.areas = w.live.list.areas.slice(0, 1);
+  w.live.files.set('packs/index.json', Buffer.from(JSON.stringify(w.live.list)));
+  await w.install({ packs: [], near });
+  await w.open();
+  assert.equal(await w.get('data/areas/near.json.gz'), 'near a');
+  assert.equal(await w.get('records/routes/near-walk.json.gz'), 'line near');
+  assert.equal(await w.get('data/areas/far.json'), null, 'not kept, so the network answers');
+  // New spots there: the new part is fetched once. The lines did not change.
+  w.live = more('2', files('b'));
+  await w.open();
+  w.asked.length = 0;
+  assert.equal(await w.get('data/areas/near.json'), 'near b');
+  assert.equal(await w.get('data/areas/near.json'), 'near b');
+  assert.equal(await w.get('records/routes/near-walk.json'), 'line near');
+  assert.equal(await w.get('data/areas/far.json'), null);
+  assert.deepEqual(w.asked, [`packs/${w.live.list.areas[0].parts[0].hash}.bin`]);
 });
