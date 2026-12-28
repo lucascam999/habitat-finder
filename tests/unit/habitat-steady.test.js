@@ -28,3 +28,12 @@ test('every community name has a number of its own', () => {
   const names = Array.from({ length: 5000 }, (_, i) => `Community ${i}`);
   assert.equal(new Set(communityNumbers(names)).size, names.length);
 });
+
+test('old tiles with a new list, or the other way round, never name the wrong community', () => {
+  const [older, newer] = [['Heath', 'Woodland'], ['Dune scrub', 'Heath', 'Woodland', 'Wet forest']];
+  const [a, b] = [older, newer].map((names) => { const n = communityNumbers(names); return Object.fromEntries(n.map((c, i) => [c, names[i]])); });
+  for (const [c, name] of Object.entries(a)) assert.equal(b[c], name);
+  // Tiles and lists from before the numbers were steady: small ones, that now match nothing.
+  for (let c = 0; c < 5000; c++) assert.equal(b[c], undefined);
+  for (const c of Object.keys(b)) assert.equal(newer[c], undefined);
+});

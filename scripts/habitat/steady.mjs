@@ -11,6 +11,8 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const PAST_OLD = 1e6;
+
 /** @param {Iterable<[string, string]>} tiles  "x_y" and the text of each zones tile, in order. */
 export function shapeNumbers(tiles) {
   const out = {};
@@ -22,12 +24,17 @@ export function shapeNumbers(tiles) {
   return out;
 }
 
-/** A number for each name that depends on nothing but the name. */
+/**
+ * A number for each name that depends on nothing but the name, so a phone with older
+ * tiles and a newer list, or the other way round, never shows the wrong name (Lucas saw
+ * a wet forest named on heath, 29 Dec 2026). All are past any number combine.py gives,
+ * so tiles from before this match no name at all.
+ */
 export function communityNumbers(names) {
   const taken = new Set();
   const by = new Map();
   for (const name of [...new Set(names)].sort()) {
-    let n = createHash('sha256').update(name).digest().readUInt32LE(0) >>> 4;
+    let n = PAST_OLD + createHash('sha256').update(name).digest().readUIntLE(0, 5);
     while (taken.has(n)) n++;
     taken.add(n);
     by.set(name, n);
