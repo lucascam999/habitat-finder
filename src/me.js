@@ -1,9 +1,11 @@
 // Me tab (layout B, Lucas picked 21 Dec 2026 from mockups/personal-tab/).
 // A short profile strip, then one list at a time: Saved spots, Walks (the
-// old Log tab), Targets and Life list. Personalise (the iNaturalist
-// username) sits behind Settings and is saved on this phone only.
+// old Log tab), Targets and Life list. Settings holds the
+// iNaturalist username and FrogID link, saved with the account.
 
 import { loadFrogid, readFrogid } from './frogid.js';
+import { cleanFrogidUser, CONSENT, FROGID_ERRORS, frogidLine, getFrogidUser, setFrogidUser, syncFrogid } from './frogid-profile.js';
+import { askRelay } from './frogid-relay.js';
 import { THEME_CHOICES, themeChoice, setThemeChoice } from './theme.js';
 import { siteGo } from './scoring/go.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -46,7 +48,10 @@ export function renderMe(root, data, ctx = {}) {
   const spots = new Map(data.spots.map((s) => [s.id, s]));
   const species = new Map(data.species.map((s) => [s.id, s]));
   let pane = (() => { try { const v = sessionStorage.getItem(PANE_KEY); return PANES.some(([k]) => k === v) ? v : 'saved'; } catch { return 'saved'; } })();
-  let editOpen = false;
+  let isNew = Boolean(ctx.isNewAccount?.()); // just made an account: Settings is open to add these
+  let editOpen = isNew;
+  let frogLink = null; // a FrogID link typed but not accepted yet
+  let frogNote = ''; // about the link
   let note = '';
   let frogSaid = ''; // about the file just loaded
   let frogPlaced = ''; // and the walks it reached
@@ -116,7 +121,7 @@ export function renderMe(root, data, ctx = {}) {
     }
     parts.push(el('p', { class: 'meta' }, 'Your public frog and reptile finds on iNaturalist fill your life list. No password needed.'));
     parts.push(frogidBox(), themePicker());
-    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), ...parts, ctx.olderWalks?.()));
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, askRelay ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ...parts, ctx.olderWalks?.()));
   }
 
   // A FrogID file, picked here or opened from another app (src/open-file.js).
@@ -135,6 +140,48 @@ export function renderMe(root, data, ctx = {}) {
     draw();
   }
 
+  // The person's own FrogID profile (src/frogid-profile.js). The first link needs a yes to CONSENT.
+  async function linkFrogid(id) {
+    frogLink = null;
+    setFrogidUser(id, store);
+    frogNote = 'Saved. Checking FrogID...';
+    draw();
+    const r = await syncFrogid({ store, force: true });
+    if (getFrogidUser(store) !== id) return;
+    frogNote = r?.error ? `Saved. ${FROGID_ERRORS[r.error]}` : 'Saved.';
+    if (r?.changed) { ctx.onFrogid?.(); globalThis.dispatchEvent(new Event('hf-frogid')); }
+    draw();
+  }
+  function frogidLink() {
+    const id = getFrogidUser(store);
+    if (!askRelay) return []; // nothing to ask FrogID through yet: only the file
+    if (frogLink) {
+      const yes = el('button', { type: 'button', class: 'btn pri', 'data-frogid-accept': '' }, 'Accept');
+      yes.addEventListener('click', () => linkFrogid(frogLink));
+      const no = el('button', { type: 'button', class: 'linkish' }, 'Cancel');
+      no.addEventListener('click', () => { frogLink = null; draw(); });
+      return [el('p', { 'data-frogid-consent': '' }, CONSENT), el('div', { class: 'me-row' }, yes, no)];
+    }
+    const input = el('input', { type: 'text', class: 'in-search me-input', id: 'me-frogid-link', value: id, placeholder: 'e.g. frogid.net.au/p/your-name-123', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done' });
+    const status = el('p', { class: 'meta me-status', role: 'status' }, frogNote);
+    const form = el('form', { class: 'me-form' }, el('label', { class: 'meta', for: 'me-frogid-link' }, 'FrogID profile link'),
+      el('div', { class: 'me-row' }, input, el('button', { type: 'submit', class: 'btn pri', 'aria-label': `${id ? 'Change' : 'Save'} FrogID link` }, id ? 'Change' : 'Save')));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const next = cleanFrogidUser(input.value);
+      if (!next) { status.textContent = 'That does not look like a FrogID profile link. It ends in a number.'; return; }
+      frogNote = '';
+      if (id) { if (next !== id) linkFrogid(next); return; }
+      frogLink = next;
+      draw();
+      root.querySelector('[data-frogid-accept]')?.focus();
+    });
+    const remove = id ? el('button', { type: 'button', class: 'linkish' }, 'Remove link') : null;
+    remove?.addEventListener('click', () => { setFrogidUser('', store); frogNote = 'Removed. Frogs already on your walks and life list stay.'; draw(); });
+    return [form, status, id ? el('p', { class: 'meta' }, frogidLine(store), ' ', remove)
+      : el('p', { class: 'meta' }, 'Log in at ', el('a', { href: 'https://www.frogid.net.au/login', target: '_blank', rel: 'noopener' }, 'frogid.net.au'), ', set your profile to public under Edit profile, then copy your public profile link. No password needed here.')];
+  }
+
   // Frogs FrogID has confirmed, from the file it emails (Lucas, 27 Dec 2026).
   function frogidBox() {
     const status = el('p', { class: 'meta', role: 'status' });
@@ -147,9 +194,9 @@ export function renderMe(root, data, ctx = {}) {
       if (!file) return;
       await openFrogid(file);
     });
-    return el('div', { class: 'me-frogid' }, el('div', { class: 'label' }, 'FrogID'),
+    return el('div', { class: 'me-frogid' }, el('div', { class: 'label' }, 'FrogID'), ...frogidLink(),
       el('label', { class: 'btn lg-photo-btn' }, input, el('span', { 'aria-hidden': 'true' }, have.length ? 'Load a newer file' : 'Load FrogID file')), status,
-      el('p', { class: 'meta' }, 'Ask FrogID to email you your captures, then open or share that file with Herp Finder, or pick it here. Confirmed frogs go on your life list, and on the walk they were recorded on. Nothing is sent to FrogID.'));
+      el('p', { class: 'meta' }, `${askRelay ? 'No link? Ask' : 'Ask'} FrogID to email you your captures, then ${askRelay ? 'load that file instead' : 'open or share that file with Herp Finder, or pick it here'}. Confirmed frogs go on your life list and on the walk they were recorded on, and are never counted twice.`));
   }
 
   // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).
@@ -171,7 +218,7 @@ export function renderMe(root, data, ctx = {}) {
     const life = ctx.getLife?.() || new Map();
     const walks = walkCount();
     const edit = el('button', { type: 'button', class: 'linkish me-editbtn', 'aria-expanded': String(editOpen) }, editOpen ? 'Done' : 'Settings');
-    edit.addEventListener('click', () => { editOpen = !editOpen; draw(); });
+    edit.addEventListener('click', () => { editOpen = !editOpen; isNew = false; draw(); });
     const who = user ? `@${user} \u00b7 ` : '';
     return el('div', { class: 'me-head' },
       el('div', { class: 'me-av', 'aria-hidden': 'true' }, user ? user[0].toUpperCase() : personIcon()),
@@ -279,6 +326,8 @@ export function renderMe(root, data, ctx = {}) {
   return {
     refresh: () => draw(),
     frogsPlaced,
+    /** An account was just made: offer the iNaturalist and FrogID details. */
+    setUp: () => { isNew = true; editOpen = true; draw(); },
     /** A file opened with the app: shown where it can also be picked. */
     openFile: async (file) => { editOpen = true; await openFrogid(file); root.querySelector('.me-frogid')?.scrollIntoView({ block: 'center' }); },
     showPane: (id) => { if (PANES.some(([k]) => k === id)) { pane = id; draw(); } },

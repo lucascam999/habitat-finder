@@ -1,5 +1,6 @@
 import { inApp, onAppBack, setUpApp } from './native.js';
 import { onOpenedFile } from './open-file.js';
+import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
@@ -55,7 +56,7 @@ import { renderIntel } from './intel.js';
 import { renderMe } from './me.js';
 import * as photoStore from './photo-store.js';
 import { backupReady, createBackup, explain, watchBackup } from './backup.js';
-import { accountCard } from './backup-ui.js';
+import { accountCard, takeNewAccount } from './backup-ui.js';
 import { readJoined } from './shared-core.js';
 import { createSharing } from './sharing.js';
 import { shareCard, takeJoinLink } from './sharing-ui.js';
@@ -2078,7 +2079,7 @@ const RENDERERS = {
   // life list and the iNaturalist username.
   me(root, data) {
     // The owner's setup tools have no button: they show only at the address ending in #setup.
-    const account = () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { setup: () => location.hash === '#setup' && isOwner(getInatUser()), copyRules })) : null);
+    const account = () => (backup ? (accountBox ||= accountCard(backup, (id) => walkLabel(data, id), { onNew: () => meApi?.setUp(), setup: () => location.hash === '#setup' && isOwner(getInatUser()), copyRules })) : null);
     window.addEventListener('hashchange', () => { if (location.hash === '#setup') { accountBox?.draw(); showTab('me'); } });
     meApi = renderMe(root, data, {
       homeCard: () => (homeBox ||= homeCard({
@@ -2093,11 +2094,13 @@ const RENDERERS = {
       olderWalks: () => account()?.older ?? null,
       editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
       shareCard: () => (sharing ? (shareBox ||= shareCard(sharing, backup)).node : null),
+      isNewAccount: takeNewAccount,
       renderWalks: (box) => { logApi = renderLog(box, data, {
         getScorer: () => scorer, kmTo, walkMap: () => (mapCtl ? walkMap : null),
         getTargets: () => starred, lines: routeLines,
         openLog: () => meApi?.showPane('walks'),
         onFrogsPlaced: (walks) => meApi?.frogsPlaced(walks),
+        onFrogid: () => intelApi?.lifeNodes(),
         onInat: () => { intelApi?.lifeNodes(); meApi?.refresh(); },
         get sharing() { return backup?.status().on ? sharing : null; },
         // Walks belong to an account (Lucas, 25 Dec). Looking around needs none.
@@ -2341,6 +2344,13 @@ async function start() {
     try { meApi?.showPane('walks'); logApi?.resume(); } catch (err) { console.warn('[habitat-finder] could not reopen the walk', err); walkMap?.close(); }
   }
   document.body.dataset.ready = 'true';
+  // FrogID, like iNaturalist: on opening and after a long time away, at most every 6 hours.
+  const checkFrogid = () => syncFrogid().then((r) => {
+    if (r?.changed) { intelApi?.lifeNodes(); dispatchEvent(new Event('hf-frogid')); } // the Log puts them on walks
+    if (r && !document.activeElement?.closest?.('input, textarea')) meApi?.refresh();
+  });
+  checkFrogid();
+  onReturn((long) => { if (long) checkFrogid(); });
   onOpenedFile((file) => { showTab('me'); meApi?.openFile(file); });
   if (backup) {
     watchBackup(backup);

@@ -90,6 +90,7 @@ test('look around, log in to an account, close and reopen, log out, start a new 
     // A new account starts empty and can record.
     await enter(page, 'two@test.example', 'Create account');
     await expect(card(page)).toContainText('two@test.example');
+    await expect(page.getByLabel('iNaturalist username'), 'a new account is offered this straight away').toBeVisible();
     await expect(page.locator('.me-head')).toContainText('0 species');
     await expect(page.locator('.me-head')).toContainText('0 walks');
     await page.locator('[data-me-pane="walks"]').click();
