@@ -1,0 +1,59 @@
+{
+  "$id": "atlas-records",
+  "title": "Frogs near spots from the wildlife atlases",
+  "description": "From the state wildlife atlases, museums and survey groups that share records for reuse through the Atlas of Living Australia (each source and its licence is at the top of the file), made by scripts/frogid/atlases.mjs. Per spot: days any frog was recorded within its radius since 2000 (one day in one 2 km square), and the same per species. Threatened frogs and blurred places are left out.",
+  "file": {
+    "key": "spots"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "radiusKm",
+        "nights",
+        "species"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "radiusKm": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 50
+        },
+        "nights": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "nights"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "nights": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "visits": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Different days in the 5 years before the file was made, placed to 300 m, within 300 m of the spot's walks. Left out when none."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
