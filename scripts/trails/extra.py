@@ -40,9 +40,10 @@ def read(box):
 
 def as_segment(r):
     """The shape Overture gives a road or track, so the readers of its map need no special case.
-    A road whose source says nothing about cars counts as a service road: a start only on land shown to be public."""
+    A road whose source says nothing about cars counts as a service road: a start only on land shown to be public.
+    A track is never a start, and counts for a drive only in a State Forest, the same as one on OpenStreetMap."""
     kind = {'path': 'path', 'track': 'track'}.get(r['type']) or ('unclassified' if r['cars'] == 'yes' else 'service')
-    stops = [CLOSED] if r['public'] == 'no' else [NO_CARS] if r['cars'] == 'no' or (kind == 'track' and r['cars'] != 'yes') else []
+    stops = [CLOSED] if r['public'] == 'no' else [NO_CARS] if r['cars'] == 'no' else []
     return {'names': {'primary': r['name'] or None}, 'class': kind, 'subclass': None, 'access_restrictions': stops, 'speed_limits': None,
             'geometry': r['geometry'], 'extra': {k: r[k] for k in ('id', 'source', 'sourceUrl', 'licence', 'public')}}
 
