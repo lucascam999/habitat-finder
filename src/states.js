@@ -49,7 +49,7 @@ export const STATES = {
     }
   },
   SA: {
-    name: 'South Australia', timeZone: 'Australia/Adelaide',
+    name: 'South Australia', filled: true, timeZone: 'Australia/Adelaide',
     closures: {
       who: 'National Parks SA', page: ['National Parks SA closures and alerts', 'https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts'],
       gaps: { text: 'Road closures and forest reserves are not tracked here. Check', links: [['Traffic SA', 'https://www.traffic.sa.gov.au/'], ['CFS warnings', 'https://www.cfs.sa.gov.au/warnings-restrictions/']] }

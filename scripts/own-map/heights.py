@@ -29,11 +29,11 @@ BLOCK = 0.5  # degrees read at once
 PAD = 0.01
 STEP = 20  # metres between lines: the heights are too coarse for 10
 SECOND = 1 / 3600
-BOUNDS = 137.9, -40, 154.2, -9  # the mainland: BOUNDS in build.sh, less open sea and Lord Howe Island
+BOUNDS = 129, -40, 154.2, -9  # the mainland: BOUNDS in build.sh, less open sea and Lord Howe Island
 Z = 12  # shading is made for this zoom, about 32 m a dot, like the heights
 SIDE = 8  # tiles worked out at once, each way
-WEST, NORTH = 137.0, -8.5
-COLS, ROWS = int(17.25 * 3600), int(31.5 * 3600)
+WEST, NORTH = 128.0, -8.5
+COLS, ROWS = int(26.25 * 3600), int(31.5 * 3600)
 
 
 def land():

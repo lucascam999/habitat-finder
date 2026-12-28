@@ -88,6 +88,10 @@ BOXES = [
     (-332, -328, 1374, 1378),  # South Australia: Whyalla
     (-308, -302, 1390, 1394),  # South Australia: northern Flinders and Gammon Ranges
     (-292, -286, 1346, 1352),  # South Australia: Coober Pedy
+    (-366, -358, 1394, 1402),  # South Australia: the Coorong
+    (-376, -368, 1394, 1402),  # South Australia: Robe and Little Dip
+    (-376, -366, 1402, 1410),  # South Australia: Naracoorte and Bool Lagoon
+    (-382, -376, 1404, 1410),  # South Australia: Mount Gambier
 ]
 MIN_RECORDS = 2
 

@@ -45,7 +45,11 @@ jobs:
         run: |
           mkdir -p /tmp/work
           if gh release download own-map -p heights.tar -D /tmp/old; then tar -xf /tmp/old/heights.tar -C /tmp/work && rm -r /tmp/old; fi
+      - name: Fetch the South Australian map files (made by sa-maps.yml)
+        run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - name: Make the map
+        env:
+          SA_MAPS: /tmp/sa-maps
         run: |
           node scripts/records/sync.mjs
           scripts/own-map/build.sh /tmp/work /tmp/map
@@ -53,7 +57,7 @@ jobs:
         run: |
           tar -cf map.tar -C /tmp/map .
           tar -cf heights.tar -C /tmp/work lines.mbtiles shade
-          gh release view own-map >/dev/null 2>&1 || gh release create own-map --title "Background map" --notes "Made by own-map.yml. Map data (c) OpenStreetMap contributors, ODbL. Creeks: NSW Spatial Services, State of Victoria, State of Queensland, CC BY. Heights: Geoscience Australia, CC BY 4.0. Details: scripts/own-map/README.md." --latest=false
+          gh release view own-map >/dev/null 2>&1 || gh release create own-map --title "Background map" --notes "Made by own-map.yml. Map data (c) OpenStreetMap contributors, ODbL. Creeks: NSW Spatial Services, State of Victoria, State of Queensland, Government of South Australia, CC BY. Heights: Geoscience Australia, CC BY 4.0. Details: scripts/own-map/README.md." --latest=false
           gh release upload own-map map.tar heights.tar --clobber
       - name: Redeploy the site with it
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/ci.yml/dispatches -f ref=main
