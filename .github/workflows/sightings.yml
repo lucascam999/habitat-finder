@@ -21,8 +21,8 @@ concurrency:
 jobs:
   sightings:
     runs-on: ubuntu-latest
-    # About 6 requests a spot, one a second: 441 spots take about 50 minutes.
-    timeout-minutes: 180
+    # 7 or 8 requests a spot, for up to 1,150 spots a day (scripts/sightings-turn.mjs): about 9 seconds each, under 3 hours.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

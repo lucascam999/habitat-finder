@@ -51,56 +51,47 @@ test('the saved map covers the same ground from a light route', () => {
   assert.deepEqual(offlinePlan(few, byId(lightFile.routes)), offlinePlan(few, byId(routes)));
 });
 
-// Made up: two walks and what the network and the saved copy hold.
+// Made up: two walks and what the network holds.
 const src = [{ title: 'Made up', url: 'https://example.org', checked: '2026-12-26' }];
 const walk = (id, options = ['a']) => ({
   id, sources: src,
   options: options.map((x) => ({ id: x, label: 'Loop', mode: 'walk', pick: 'main', summary: 'A loop.', return: 'loop', lengthKm: 1, climbM: 5, steepestPct: 3, level: 'easy', surface: {}, habitatMix: {}, path: [[-33, 151], [-33.01, 151.01]], profile: [[0, 5], [30, 6]] }))
 });
-function setup({ net = {}, saved = null, online = true } = {}) {
+function setup({ net = {} } = {}) {
   const routes = new Map(['one', 'two'].map((id) => [id, slimRoute(walk(id))]));
   const asked = [];
-  let opened = 0;
-  const state = { online, net };
+  const state = { net };
   const lines = createRouteLines({
-    routes, schema, online: () => state.online,
-    get: async (url) => { asked.push(url); const id = url.match(/([^/]+)\.json$/)[1]; if (!state.net[id]) throw new Error('no signal'); return state.net[id]; },
-    savedFile: async () => { opened++; return saved && { routes: saved }; }
+    routes, schema,
+    get: async (url) => { asked.push(url); const id = url.match(/([^/]+)\.json$/)[1]; if (!state.net[id]) throw new Error('no signal'); return state.net[id]; }
   });
-  return { routes, asked, lines, state, opened: () => opened };
+  return { routes, asked, lines, state };
 }
 
 test('a line is fetched once, when asked for, and only for that spot', async () => {
-  const { lines, asked, routes, opened } = setup({ net: { one: walk('one') } });
+  const { lines, asked, routes } = setup({ net: { one: walk('one') } });
   assert.equal(lines.whole('one'), null);
   assert.equal(lines.bounds('one').length, 1);
   assert.deepEqual(await Promise.all([lines.load('one'), lines.load('one')]), [true, true]);
   assert.equal(await lines.load('one'), true);
   assert.deepEqual(asked, ['records/routes/one.json']);
-  assert.equal(opened(), 0);
   assert.equal(routes.get('one').options[0].path.length, 2);
   assert.ok(!lines.has('two'));
   assert.equal(await lines.load('not-a-spot'), true, 'nothing to fetch');
 });
 
-test('with no signal every line comes from the saved copy, read once', async () => {
-  const { lines, asked, opened } = setup({ saved: [walk('one'), walk('two')], online: false });
+test('several spots are fetched once each, and one that fails is asked for once more', async () => {
+  const { lines, asked } = setup({ net: { one: walk('one') } });
   await lines.loadAll(['one', 'two', 'one']);
-  assert.ok(lines.has('one') && lines.has('two'));
-  assert.deepEqual(asked, []);
-  assert.equal(opened(), 1);
-});
-
-test('signal that drops half way falls back to the saved copy', async () => {
-  const { lines } = setup({ saved: [walk('one')] });
-  assert.equal(await lines.load('one'), true);
+  assert.ok(lines.has('one') && !lines.has('two'));
+  assert.deepEqual(asked.sort(), ['records/routes/one.json', 'records/routes/two.json', 'records/routes/two.json']);
 });
 
 test('no signal and no copy says so, and works on the next try', async () => {
-  const { lines, state } = setup({ online: false });
+  const { lines, state } = setup();
   assert.equal(await lines.load('one'), false);
   assert.ok(!lines.has('one'));
-  Object.assign(state, { online: true, net: { one: walk('one') } });
+  Object.assign(state, { net: { one: walk('one') } });
   assert.equal(await lines.load('one'), true);
 });
 

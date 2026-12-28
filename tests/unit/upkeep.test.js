@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readJson } from './helpers.js';
-import { allowed, classify, collectPages, pageFlags, rememberPages, rememberTracks, report, resting, trackFlags } from '../../scripts/upkeep/core.mjs';
+import { allowed, askOrder, classify, collectPages, pageFlags, rememberPages, rememberTracks, report, resting, trackFlags } from '../../scripts/upkeep/core.mjs';
 
 const PAGE = 'https://parks.example/walks/made-up-track';
 
@@ -118,4 +118,9 @@ ns = {}
 exec(compile(tree, 'overture', 'exec'), ns)
 print(ns['newest'](['release/2026-11-18.0', 'release/2026-12-16.2', 'release/2026-12-16.10/']))`], { encoding: 'utf8' });
   assert.equal(src.trim(), '2026-12-16.10');
+});
+
+test('pages are asked in turn: failed ones, new ones, then those asked longest ago', () => {
+  const known = { a: { is: 'ok', asked: '2026-02-01' }, b: { is: 'ok', asked: '2026-01-01' }, c: { is: 'gone', asked: '2026-02-01' }, d: { is: 'trouble', asked: '2026-01-15' } };
+  assert.deepEqual(askOrder(['a', 'b', 'c', 'd', 'e'], known), ['c', 'd', 'e', 'b', 'a']);
 });

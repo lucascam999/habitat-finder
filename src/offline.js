@@ -112,14 +112,6 @@ async function finishedCopy() {
   return names.includes(SAVED) ? SAVED : null;
 }
 
-/** A file from the finished copy as JSON, or null. */
-export async function savedJson(path) {
-  if (typeof caches === 'undefined') return null;
-  const name = await finishedCopy();
-  const hit = name && await (await caches.open(name)).match(new URL(path, location.href).href);
-  return hit ? hit.json() : null;
-}
-
 /** Something kept in the finished copy, as a Blob, or null. */
 export async function fromSavedCopy(key) {
   if (typeof caches === 'undefined') return null;
@@ -194,8 +186,8 @@ export async function saveOffline(o) {
   const app = new Set([here.href, new URL('index.html', here).href]);
   for (const e of performance.getEntriesByType('resource')) {
     const u = new URL(e.name);
-    // Single route files are left out: `files` brings every route in one. Downloads too:
-    // `map` has what is needed of them. So are parts of downloads: `map` has what it needs of them.
+    // Route files opened earlier are left out: `files` has the ones these spots need. So are
+    // parts of downloads: `map` has what it needs of them.
     if (u.origin === location.origin && !/\/sw\.js$|\/records\/routes\/|\/packs\//.test(u.pathname)) app.add(u.href);
   }
   const needed = (o.files || []).map((f) => new URL(f, here).href);

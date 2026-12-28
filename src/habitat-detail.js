@@ -14,6 +14,9 @@ export const squareOf = (key, zoom = 12) => key.split('_').map((v) => v >> (zoom
 
 const lists = new Map(); // part hash -> promise of path -> [start, bytes]
 
+/** The kinds of tile that parts hold. The zoomed-out ones (bushland, overview) are always files of their own. */
+const IN_PARTS = new Set(['zones', 'communities', 'private']);
+
 /** What a part holds, read from the front of it. */
 export function readList(bytes) {
   const size = new DataView(bytes.buffer, bytes.byteOffset, 4).getUint32(0, true);
@@ -45,13 +48,13 @@ async function fromFile(url, gz, signal) {
 /**
  * One tile's bytes, as they are kept.
  * @param {string} dir    data/habitat
- * @param {'zones'|'communities'|'private'} kind
+ * @param {'zones'|'communities'|'private'|'bushland'|'overview'} kind
  * @param {string} key    "x_y"
  * @param {object} index  data/habitat/index.json. Its parts are brought up to date if a new version of the site took one away.
  */
 export async function detailBlob(dir, kind, key, index, signal) {
   const path = `${dir}/${kind}/${key}.json`;
-  const part = () => index?.parts?.[squareOf(key, index.tileZoom)];
+  const part = () => (IN_PARTS.has(kind) ? index?.parts?.[squareOf(key, index.tileZoom)] : undefined);
   let why = null;
   for (let again = 0; part() && again < 2; again++) {
     const tried = part()[0];

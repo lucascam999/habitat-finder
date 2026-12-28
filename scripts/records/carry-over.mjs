@@ -31,10 +31,13 @@ export function carried(set, read, main, start) {
   return `${JSON.stringify({ ...spot, sightings }, null, 2)}\n`;
 }
 
+/** The sightings feed as a file, a line for each spot: GitHub takes no file over 100 MB, and this is about half the size. */
+export const feedText = ({ spots, ...file }) => `${JSON.stringify(file).slice(0, -1)},"spots":[\n${spots.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`;
+
 /** The sightings feed without spots that main has taken out. */
 export function feedFor(read, ids) {
   const file = JSON.parse(read);
-  return `${JSON.stringify({ ...file, spots: file.spots.filter((f) => ids.has(f.id)) }, null, 2)}\n`;
+  return feedText({ ...file, spots: file.spots.filter((f) => ids.has(f.id)) });
 }
 
 function main([from, base]) {

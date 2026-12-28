@@ -6,7 +6,7 @@ import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { goForTen, hundred } from './scoring/scale.js';
 import { loadAll, dataDir, fetchJson, fetchSmall } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
-import { ALL_ROUTES, createRouteLines } from './route-lines.js';
+import { createRouteLines, routeFile } from './route-lines.js';
 import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
 import { localRecords } from './frogid-records.js';
 import { kmBetween } from './data.js';
@@ -34,7 +34,7 @@ import { mountHelp } from './help.js';
 import { walkGuard, watchBack } from './back.js';
 import { toolFold } from './fold.js';
 import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
-import { savedJson, spotsToSave } from './offline.js';
+import { spotsToSave } from './offline.js';
 import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
@@ -48,7 +48,7 @@ import { whyList } from './why-card.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor, trackingOf } from './closures.js';
 import { mountOffline } from './offline-ui.js';
-import { readKept } from './packs.js';
+import { packedName } from './packed.js';
 import { cruiseRoads } from './cruise.js';
 import { createConfirm } from './confirm-ui.js';
 import { createRecce } from './recce-ui.js';
@@ -2424,9 +2424,7 @@ async function start() {
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
-  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchSmall, savedFile: () => savedJson(ALL_ROUTES), finish,
-    // What the phone keeps answers with no signal too (sw-pack.js).
-    online: () => navigator.onLine !== false || Boolean(readKept()),
+  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchSmall, finish,
     lightOf: (id) => spotById.get(id)?.light ?? null });
   areas?.onJoin(areaJoined);
   window.addEventListener('online', () => {
@@ -2537,7 +2535,9 @@ async function start() {
     window.__hfMap = mapCtl;
     mountSplit(document.getElementById('sheet'), document.querySelector('.dock'), (share) => mapCtl.setSplit(share));
     // Offline mode B (Lucas, 20 Dec): keep today's spots saved on the phone.
-    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat', files: dataDir() === 'data' ? [ALL_ROUTES, PARK_SPECIES] : [] });
+    offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat',
+      files: (spots) => (dataDir() === 'data' ? [PARK_SPECIES, ...spots.filter((s) => spotRoutes.has(s.id)).map((s) => packedName(routeFile(s.id)))] : []),
+      near: () => ({ first: wantedAreas(), from: currentFilter.origin || START }) });
     window.__hfOffline = offlineApi;
     offlineApi.spotsChanged();
   } catch (err) {

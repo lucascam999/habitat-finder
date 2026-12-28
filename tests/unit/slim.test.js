@@ -35,7 +35,7 @@ function onLiveSite(t) {
 test('small files are zipped, lists that come by area go, and the page says so once', async (t) => {
   const dir = site(t);
   const { removed } = await slim(dir);
-  assert.deepEqual(removed, ['spots.json']);
+  assert.deepEqual(removed, ['routes.json', 'spots.json']);
   for (const d of ZIPPED) assert.ok(existsSync(join(dir, `${d}/one.json.gz`)) && !existsSync(join(dir, `${d}/one.json`)), d);
   assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /<html data-packed="gz" lang="en-AU">/);
   await assert.rejects(slim(dir), /already slim/);

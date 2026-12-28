@@ -78,6 +78,12 @@ export function classify(url, { status, finalUrl, title, error }) {
 /** Should this run leave a page alone because it lately said no? */
 export const resting = (was, today) => was?.is === 'refused' && daysBetween(was.asked, today) < REFUSED_DAYS;
 
+/** The order to ask in, for a run that may not get through them all: failed last time, then never asked, then asked longest ago. */
+export const askOrder = (urls, known) => {
+  const at = (u) => (['gone', 'trouble'].includes(known[u]?.is) ? '0' : known[u]?.asked ?? '1');
+  return [...urls].sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : a < b ? -1 : 1));
+};
+
 /**
  * What is known of each page after a run. `since` is when its present state began.
  * @param {object} was     url -> { is, since, asked, ok }

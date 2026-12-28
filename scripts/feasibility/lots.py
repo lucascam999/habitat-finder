@@ -9,6 +9,8 @@ map. A point counts as public when it is on:
 - a street or bigger road on the state's own road map: country roads often wander off their reserve
 - a national park, state forest or other land the state lists as open to the public
 - Crown land not let to anyone, or land zoned for public recreation (RE1)
+- a reserve the NSW Government's map of green space in Greater Sydney (CC BY, Existing Green Assets) marks as public,
+  which covers most council bush there. On 24 places left out over private land it cleared none that crossed any.
 Anything else is inside a lot nobody has shown to be public. That is a question, not an answer: councils own a lot of
 bush that no open map names, and NSW doesn't publish who owns a lot. So this never takes a place out by itself. It says
 which lots to look up, and a person settles each one with a source. A gap in the maps is never a reason to drop a place.
@@ -27,7 +29,8 @@ ENV = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
 LOTS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8'
 CROWN = f'{ENV}/ePlanning/Planning_Portal_Crown_Land/MapServer'
 OPEN = [(f'{ENV}/Tenure/NPWS_AllManagedLand/MapServer/0', '1=1'), ('https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/MapServer/3', '1=1'),
-        (f'{CROWN}/258', '1=1'), (f'{CROWN}/312', '1=1'), (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE='RE1'")]
+        (f'{CROWN}/258', '1=1'), (f'{CROWN}/312', '1=1'), (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE='RE1'"),
+        (f'{ENV}/ePlanning/Planning_Portal_Public_Spaces/MapServer/252', "LAND_STATUS='Public'")]
 ROADS = ('https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5', 'functionhierarchy <= 6')  # 6 is a street; 7 a service road and 8 a vehicle track prove nothing
 LET = [(f'{CROWN}/{n}', '1=1') for n in (313, 314, 315)]  # leased, licensed or enclosed Crown land
 STEP, DRIVE_M = 10, 5000
@@ -72,10 +75,10 @@ class Ground:
         if 'NSW' in states.states_in(box):
             with ThreadPoolExecutor(4) as pool: got = list(pool.map(lambda x: touching(x, line), [(LOTS, '1=1'), *OPEN, *LET]))
             self.lots = list(zip(flat(got[0]), [f['properties'].get('lotidstring') for f in got[0]]))
-            crown = flat(got[3]) + flat(got[4])
-            let = flat(got[6]) + flat(got[7]) + flat(got[8])
+            leasable = flat(got[3]) + flat(got[4]) + flat(got[6])
+            let = flat(got[7]) + flat(got[8]) + flat(got[9])
             roads += flat(touching(ROADS, line, box=True))
-            public = flat(got[1]) + flat(got[2]) + flat(got[5]) + [shapely.union_all(crown).difference(shapely.union_all(let))]
+            public = flat(got[1]) + flat(got[2]) + flat(got[5]) + [shapely.union_all(leasable).difference(shapely.union_all(let))]
         for s in states.beyond(box):
             a = states.adapter(s)
             open_land = flat([f for f in a.public(box) if f.get('geometry')])

@@ -6,7 +6,7 @@
    "label": "Popes Glen Track",
    "mode": "walk",
    "pick": "main",
-   "summary": "Down the glen beside Popes Glen Creek, turning back before the cliff tops.",
+   "summary": "Down the glen beside Popes Glen Creek, turning back well before the cliff tops.",
    "waypoints": [
     [
      150.29397,
@@ -26,7 +26,9 @@
     ]
    ],
    "return": "same-way",
-   "source": "osm"
+   "source": "osm",
+   "cutAtM": 1580,
+   "allowOffBushland": "The first 140 m is Popes Glen Park, which the NSW Government's map of green space (Existing Green Assets) marks as a public reserve."
   }
  ],
  "noBestHabitat": true
