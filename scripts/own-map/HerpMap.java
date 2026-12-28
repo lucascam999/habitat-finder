@@ -80,6 +80,7 @@ public class HerpMap implements Profile {
       Object[] r = h == null ? null : ROADS.get(h);
       if (r != null && !f.hasTag("footway", "sidewalk", "crossing", "traffic_island") && !f.hasTag("service", "driveway", "parking_aisle", "drive-through") && !f.hasTag("indoor", "yes")) {
         String k = (String) r[0];
+        if (TOWN.contains(f.id()) && (k.equals("path") || k.equals("track"))) return;
         out.line("road").setZoomRange((int) r[1], MAX).setAttr("k", k)
           .setAttrWithMinzoom("a", priv(f) ? 1 : null, 11)
           .setAttrWithMinzoom("r", k.equals("major") ? f.getTag("ref") : null, 8)
@@ -123,6 +124,7 @@ public class HerpMap implements Profile {
     return layers;
   }
   static final Set<String> OFFICIAL = new HashSet<>();
+  static final Set<Long> TOWN = new HashSet<>(); // paths and tracks nowhere near bush (tracks.py)
   @Override public String name() { return "herp-map"; }
   @Override public String attribution() { return "(c) OpenStreetMap contributors"; }
   static double LTOL, CTOL;
@@ -139,6 +141,7 @@ public class HerpMap implements Profile {
     if (WORLD) p.addShapefileSource("ocean", work.resolve("sea.zip"));
     else if (what.equals("base")) {
       for (String s : Files.readString(work.resolve("creeks-done.json")).split("[^0-9_]+")) OFFICIAL.add(s);
+      for (String s : Files.readAllLines(work.resolve("town-paths.txt"))) if (!s.isBlank()) TOWN.add(Long.parseLong(s));
       p.addShapefileSource("ocean", work.resolve("sea.zip")).addOsmSource("osm", work.resolve("osm.pbf")).addGeoPackageSource("creeks", work.resolve("creeks.gpkg"), null);
     } else p.addGeoPackageSource("contours", work.resolve("contours.gpkg"), null);
     p.overwriteOutput(Path.of(a.getString("output", "output file", "map.mbtiles"))).run();

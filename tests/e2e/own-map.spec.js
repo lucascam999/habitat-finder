@@ -40,15 +40,16 @@ async function openMap(page) {
 }
 
 test('own map: drawn from small pieces, each layer has its switch, and past its edge the online map takes over', async ({ page }) => {
+  test.slow(); // opens the app three times and tries every switch: over 30 s on a busy GitHub machine
   const { box, errors, osm, pieces } = await openMap(page);
   expect(pieces.length).toBeGreaterThan(0);
   expect(osm).toEqual([]);
 
-  /** How many dots of a layer's canvas are painted. */
+  /** How much of a layer's canvas is painted, counted on a copy a quarter the width. */
   const painted = (pane) => page.evaluate((p) => {
     const shown = document.querySelector(`.leaflet-own-${p}-pane canvas`);
-    const c = Object.assign(document.createElement('canvas'), { width: shown.width, height: shown.height });
-    c.getContext('2d').drawImage(shown, 0, 0);
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(shown.width / 4), height: Math.round(shown.height / 4) });
+    c.getContext('2d').drawImage(shown, 0, 0, c.width, c.height);
     const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
     let n = 0;
     for (let i = 3; i < a.length; i += 4) if (a[i]) n++;

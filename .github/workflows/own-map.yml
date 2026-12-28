@@ -47,12 +47,14 @@ jobs:
           if gh release download own-map -p heights.tar -D /tmp/old; then tar -xf /tmp/old/heights.tar -C /tmp/work && rm -r /tmp/old; fi
       - name: Fetch the South Australian map files (made by sa-maps.yml)
         run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
+      - name: Fetch the habitat map, to tell bush tracks from suburban paths
+        run: mkdir -p /tmp/habitat && gh release download habitat-data -p habitat.tar.gz -O - | tar -xzf - -C /tmp/habitat
       - name: Make the map
         env:
           SA_MAPS: /tmp/sa-maps
         run: |
           node scripts/records/sync.mjs
-          scripts/own-map/build.sh /tmp/work /tmp/map
+          scripts/own-map/build.sh /tmp/work /tmp/map /tmp/habitat
       - name: Save it
         run: |
           tar -cf map.tar -C /tmp/map .
