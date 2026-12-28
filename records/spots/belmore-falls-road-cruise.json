@@ -1,0 +1,148 @@
+{
+  "id": "belmore-falls-road-cruise",
+  "name": "Belmore Falls Road cruise",
+  "suburb": "Belmore Falls",
+  "subareaId": "belmore-falls",
+  "location": {
+    "lat": -34.635,
+    "lng": 150.556,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hindmarsh lookout car park, Belmore Falls",
+    "lat": -34.6436,
+    "lng": 150.55719,
+    "note": "National Parks parking at Hindmarsh lookout, the first of the Belmore Falls lookouts. Start and finish the drive here.",
+    "nightGate": {
+      "status": "none",
+      "why": "No gate is mapped on the drive in, and National Parks lists the park as always open."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/belmore-falls-walking-track/visitor-info",
+        "title": "NPWS: Belmore Falls walking track visitor info (narrow winding dirt road from Robertson)",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "morton-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Belmore Falls Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.635&lng=150.556&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 11,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Tall forest in the gullies",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 8.5,
+    "ascentM": 237,
+    "surface": "Sealed road"
+  },
+  "howTo": [
+    "Drive slowly after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Watch the pale gravel for snakes and geckos on warm nights.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Kangaroos and wombats on the road",
+    "Narrow, winding dirt road towards Robertson: drive with care (National Parks)"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park",
+        "title": "NPWS: Morton National Park, always open",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/belmore-falls-walking-track/visitor-info",
+        "title": "NPWS: Belmore Falls walking track visitor info (parking at Hindmarsh lookout; narrow winding dirt road from Robertson)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.635&lng=150.556&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "It is a public road. OpenStreetMap maps no gate on this stretch.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  }
+}
