@@ -64,7 +64,7 @@ import { accountCard, takeNewAccount } from './backup-ui.js';
 import { readJoined } from './shared-core.js';
 import { createSharing } from './sharing.js';
 import { shareCard, takeJoinLink } from './sharing-ui.js';
-import { buildSpotIndex, searchSpots } from './spot-search.js';
+import { mountSearch } from './search-page.js';
 import { trackLoading } from './loading.js';
 import { warningsUrl } from './states.js';
 import { loadSaved, toggleSaved } from './saved.js';
@@ -111,7 +111,7 @@ function setSheet(state) {
 // Never from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
 /** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
-const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
+const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#spot-search, #tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
 function newDay(view, longAway = false) {
   const old = longAway && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
@@ -151,16 +151,16 @@ function openSpecies(id) {
   const best = bestShown(); // tapped on a spot's best potential score screen, which comes back with it
   closeBest();
   if (tab !== 'intel') {
-    speciesFrom = { tab, best, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+    speciesFrom = { tab, best, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
   }
   intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
   showTab('intel');
 }
 function backFromSpecies() {
-  const { tab, top, folds, spotFrom, route, best } = speciesFrom;
+  const { tab, top, folds, spotFrom, search, route, best } = speciesFrom;
   speciesFrom = null;
   const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
-  if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; } else if (REGION_HASH.test(location.hash)) openRegionLink();
+  if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; fromSearch = search; } else if (REGION_HASH.test(location.hash)) openRegionLink();
   else showTab(tab === 'spot' ? spotFrom : tab);
   // After Intel has put its own list back.
   setTimeout(() => {
@@ -736,7 +736,7 @@ function drawTonight() {
   }) : null;
   let times = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
-  const t = tonightSearchBox(data, root);
+  const body = el('div', { class: 'q-body-list' });
   root.replaceChildren(
     el('h2', {}, 'Today'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
@@ -744,13 +744,10 @@ function drawTonight() {
     todayBubbles(),
     ...(scored ? [nightVerdict(data), ...(times ? [times] : [])] : []),
     ...(fit ? [fit] : []),
-    t.wrap,
     toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
       el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
-    t.results,
-    t.body);
-  t.fill();
-  t.body.replaceChildren(
+    body);
+  body.replaceChildren(
     el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
     ...(rough ? [rough] : []),
     spots.length ? list : emptyCard(savedIds ? noSavedText() : noFrogsByDay() ?? 'No spots match the map filters.'),
@@ -847,40 +844,17 @@ function savedChip() {
   return b;
 }
 
-// Search every verified spot (Lucas, 21 Dec): by name, suburb, park, habitat,
-// method or target species. The box survives redraws so typing is not lost.
-let tonightSearch = null;
-function tonightSearchBox(data, root) {
-  if (tonightSearch?.data === data) return tonightSearch;
-  const index = buildSpotIndex(data);
-  const input = el('input', { type: 'search', class: 'in-search q-search', placeholder: 'Search spots: name, suburb, habitat, species', 'aria-label': 'Search all spots', autocomplete: 'off', enterkeyhint: 'search' });
-  const results = el('div', { class: 'q-results', hidden: '' });
-  const body = el('div', { class: 'q-body-list' });
-  const wrap = el('div', { class: 'q-searchbar' }, input);
-  function fill() {
-    const q = input.value.trim();
-    results.hidden = !q;
-    body.hidden = !!q;
-    if (!q) { results.replaceChildren(); return; }
-    const hits = searchSpots(index, q);
-    const origin = currentFilter.origin || START;
-    const list = el('ul', { class: 'spot-list' });
-    for (const spot of hits) {
-      const row = scorer?.rows.get(spot.id);
-      const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
-      const site = row ? siteAt(spot.id, km) : null;
-      const sub = (data.subareas || []).find((x) => x.id === spot.subareaId)?.name;
-      list.append(el('li', { class: 'row q-hit', 'data-spot-id': spot.id },
-        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {})),
-        el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
-    }
-    results.replaceChildren(
-      el('div', { class: 'meta q-hits' }, hits.length ? `${hits.length} spot${hits.length === 1 ? '' : 's'} match "${q}"` : `No spots match "${q}". Try a suburb, park, habitat (creek, heath, swamp) or a species.`),
-      ...(hits.length ? [list] : []));
-  }
-  input.addEventListener('input', fill);
-  tonightSearch = { data, wrap, results, body, fill, input };
-  return tonightSearch;
+// Search every spot, from the top bar on any tab (Lucas, 28 Dec 2026; it was a box on Today).
+let spotSearch = null;
+let fromSearch = false; // the open spot was a search result, so closing it goes back to the results
+function searchRow(spot, km) {
+  const row = scorer?.rows.get(spot.id);
+  const site = row ? siteAt(spot.id, km) : null;
+  const area = appData.subareas?.find((x) => x.id === spot.subareaId)?.name.replace(/ \(.*\)$/, '');
+  return [
+    el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {})),
+    el('div', { class: 'meta' }, [area, spot.state, `${km < 10 ? km : Math.round(km)} km`, isClosed(spot.id) ? 'closed today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))
+  ];
 }
 
 // Planner (Lucas, 20 Dec): the next 7 nights. Layout "strip with best
@@ -1143,7 +1117,7 @@ function openSpot(id, optionId, fit = true) {
   if (!spot) return;
   const root = document.getElementById('tab-spot');
   if (!root) return;
-  if (document.body.dataset.view !== 'spot') spotReturnTab = document.body.dataset.view || 'tonight';
+  if (document.body.dataset.view !== 'spot') { spotReturnTab = document.body.dataset.view || 'tonight'; fromSearch = false; }
   const route = spotRoutes.get(id) || null;
   const selected = optionId || defaultOption(route)?.id || null;
   const species = new Map(appData.species.map((s) => [s.id, s]));
@@ -1256,6 +1230,8 @@ function leaveSpot() {
 function closeSpot() {
   leaveSpot();
   showTab(spotReturnTab === 'spot' ? 'tonight' : spotReturnTab);
+  if (fromSearch) spotSearch.back();
+  fromSearch = false;
 }
 
 let picked = [];
@@ -2272,7 +2248,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#help .help-x'), tap('#best-screen .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
@@ -2439,6 +2415,7 @@ async function start() {
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
         drawTonight();
+        spotSearch?.refresh();
         if (ranking === 'tonight') intelApi?.weatherIn();
         // A spot opened from a link before scoring finished gets its score now.
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
@@ -2457,10 +2434,11 @@ async function start() {
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);
   }
+  spotSearch = mountSearch({ button: document.getElementById('search-btn'), data, park: dataDir() === 'data' ? loadParkSpecies : null, kmTo, row: searchRow, onOpen: (id) => { openSpot(id); fromSearch = true; } });
   const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
   if (!back.view && REGION_HASH.test(location.hash)) openRegionLink();
   if (deep) openSpot(deep[1], spotRoutes.get(deep[1])?.options?.some((o) => o.id === back.route) ? back.route : undefined);
-  if (back.search && tonightSearch) { tonightSearch.input.value = back.search; tonightSearch.fill(); }
+  if (back.search) spotSearch?.open(back.search);
   if (back.view === document.body.dataset.view) restoreScroll(document.getElementById('sheet'), back.scroll);
   keepPlace(() => {
     const view = document.body.dataset.view;
@@ -2468,7 +2446,7 @@ async function start() {
     return {
       view, from: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || null,
       scroll: document.getElementById('sheet')?.scrollTop || 0, metric: planMetric, day: planDay,
-      search: tonightSearch?.input.value || '', intel: intelApi?.place(), explore: exploreApi?.place(),
+      search: spotSearch?.text() || '', intel: intelApi?.place(), explore: exploreApi?.place(),
       map: map ? { lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() } : null
     };
   });
