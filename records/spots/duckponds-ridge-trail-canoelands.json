@@ -1,0 +1,133 @@
+{
+  "id": "duckponds-ridge-trail-canoelands",
+  "name": "Duckponds Ridge Trail",
+  "suburb": "Canoelands",
+  "subareaId": "marramarra-canoelands",
+  "location": {
+    "lat": -33.524,
+    "lng": 151.04,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Dirt pull-off at the Duckponds Ridge Trail gate, Old Northern Road",
+    "lat": -33.52075,
+    "lng": 151.0264,
+    "note": "Wide bare apron off Old Northern Road at the trail entrance. Pull right off the highway and keep the gate clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "marramarra-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Duckponds Ridge Trail",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.524&lng=151.04&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 8,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Ridge woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Heath and rock on the ridge",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 6.2,
+    "ascentM": 154,
+    "surface": "Fire trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Little or no phone signal",
+    "Old Northern Road is fast: take care pulling in and out"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/marramarra-national-park",
+        "title": "NPWS: Marramarra National Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.524&lng=151.04&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}
