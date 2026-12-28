@@ -7,11 +7,13 @@ import { painter } from './own-map-paint.js';
 // Name, height among the map's layers, and the sharpest it is ever drawn: only lines and
 // names need nearly every dot. Three for the view, because the habitat colours would hide tracks
 // and creeks: the ground goes under them, hill shape and detail over them. `far` is a rough
-// picture of the country around, seen past the edges while zooming out.
-const PANES = [['far', 205, 1], ['ground', 210, 2], ['shade', 385, 1], ['detail', 390, 2.5]];
+// picture of the country around, seen past the edges while zooming out, and `world` the
+// coast of this side of the world, for zooming out faster than that.
+const PANES = [['world', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['shade', 385, 1], ['detail', 390, 2.5]];
 const PINCHING = 1.4; // sharp enough while fingers move, and ready in a third of the time
 const PAD = 0.2; // drawn past each edge, as a share of the screen, so a small move shows no blank
 const FAR = 2; // zooms further out the rough picture is: four screens across
+const WORLD = { zoom: 4.4, from: [18, 88], to: [-62, 192], until: 8.5 }; // what it shows, and the zoom it is hidden from
 const FIRST_MS = 350; // with nothing on screen yet, what has come is drawn after this
 const PATIENCE_MS = 2500; // with an older picture on screen, a whole new one is worth waiting for
 const PINCH_STEP = 0.7; // zooms a pinch goes before the picture is made again under it
@@ -71,10 +73,13 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const drawn = {}; // name -> { origin, zoom, w, tall } of the picture on each canvas
   let [turn, shown, busy, gone] = [0, 0, false, false];
   let [pinsAt, asking] = ['', ''];
+  let abroad = false; // zoomed in on a country with no map of ours
 
   /** Put every picture where the map is now, or is going. */
   function follow(zoom = map.getZoom(), corner = map.getPixelOrigin()) {
+    canvas.world.hidden = zoom > WORLD.until || abroad;
     for (const [name, d] of Object.entries(drawn)) {
+      if (canvas[name].hidden) continue;
       const scale = map.getZoomScale(zoom, d.zoom);
       const to = map.project(map.unproject(d.origin, d.zoom), zoom).subtract(corner);
       L.DomUtil.setTransform(canvas[name], scale === 1 ? to.round() : to, scale);
@@ -118,7 +123,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   async function draw({ again = false, center = map.getCenter(), zoom = map.getZoom() } = {}) {
     if (gone || !map._loaded) return;
     const dots = Math.min(map.touchZoom?._zooming ? PINCHING : 9, window.devicePixelRatio || 1);
-    const ratio = Object.fromEntries(PANES.slice(1).map(([name, , sharpest]) => [name, Math.min(sharpest, dots)]));
+    const ratio = Object.fromEntries(PANES.slice(2).map(([name, , sharpest]) => [name, Math.min(sharpest, dots)]));
     const want = job('view', center, zoom, PAD, ratio);
     if (!want.on.shade) delete want.ratio.shade;
     want.pins = pins(L.point(want.origin), want.zoom);
@@ -136,13 +141,25 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (gone || mine < shown) return;
     shown = mine;
     canvas.shade.hidden = !done.pictures.shade;
+    abroad = canvas.far.hidden = done.gaps; // they would cover the online map
+    box.classList.toggle('own-ground', !done.gaps);
     show(done.pictures, want);
     if (done.noHills) onNoHills();
     onGaps(done.gaps);
-    canvas.far.hidden = done.gaps; // it would cover the online map
     box.dataset.ownMap = `${done.level}`;
     box.dataset.ownMapParts = done.parts;
     if (mine === turn && !done.gaps) drawFar();
+    if (!drawn.world) drawWorld();
+  }
+
+  /** Drawn once, and again for a new theme. */
+  async function drawWorld() {
+    const [a, b] = [WORLD.from, WORLD.to].map((p) => map.project(p, WORLD.zoom).round());
+    const { inks, on } = style();
+    const want = { sort: 'world', origin: [a.x, a.y], w: b.x - a.x, tall: b.y - a.y, zoom: WORLD.zoom, inks, on: Object.fromEntries(Object.keys(on).map((k) => [k, false])), ratio: { ground: 1 }, patience: 20000 };
+    const done = await brush.paint(want).catch(() => null);
+    await still();
+    if (done && !gone) show({ world: done.pictures.ground }, want);
   }
 
   /** The rough picture, made again only once the map nears its edge or has changed zoom. */
@@ -196,11 +213,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   for (const [name, run] of Object.entries(events)) map.on(name, run);
   window.addEventListener('online', afresh);
   if (!brush.away) document.fonts?.ready.then(afresh);
-  brush.onMore = (sort) => (sort === 'far' ? drawFar(true) : afresh());
+  brush.onMore = (sort) => (sort === 'far' ? drawFar(true) : sort === 'world' ? drawWorld() : afresh());
   redraw();
   return {
     /** Draw again, after a change of theme or layers. */
-    redraw() { afresh(); if (drawn.far) drawFar(true); },
+    redraw() { afresh(); if (drawn.far) drawFar(true); if (drawn.world) drawWorld(); },
     remove() {
       gone = true;
       brush.onMore = null;
@@ -210,6 +227,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       for (const [name, run] of Object.entries(events)) map.off(name, run);
       window.removeEventListener('online', afresh);
       for (const [name] of PANES) canvas[name].remove();
+      box.classList.remove('own-ground');
       delete box.dataset.ownMap;
       delete box.dataset.ownMapParts;
     }

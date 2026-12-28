@@ -1,7 +1,7 @@
 // Paints our own background map: tiles in, pictures out. No page and no Leaflet
 // here, because it runs in a worker (src/own-map-worker.js), so a big city never
 // holds up a finger on the screen. Without workers src/own-map.js runs it itself.
-import { levelFor, readTile, sliceOf } from './own-map-tile.js';
+import { insideMap, levelFor, readTile, sliceOf } from './own-map-tile.js';
 import { styleFor } from './own-map-style.js';
 
 const KEEP = 200; // tiles held ready to draw
@@ -14,6 +14,7 @@ const keyOf = (layer, q) => {
   if (layer === 'road') return `road.${q.k}${q.a && (q.k === 'track' || q.k === 'path') ? '.private' : ''}`;
   if (layer === 'stream') return `stream.${q.k}${q.i ? '.dry' : ''}`;
   if (layer === 'contour') return q.h % 100 ? 'contour' : 'contour.bold';
+  if (layer === 'sea') return 'water';
   return layer === 'water' && q.k === 'dry' ? 'water.dry' : layer;
 };
 
@@ -34,7 +35,7 @@ function prepare(bytes) {
         for (let i = 2; i < r.length; i += 2) path.lineTo(r[i], r[i + 1]);
       }
       const name = key === 'contour.bold' ? String(q.h) : q.n || q.r;
-      if (name && layer !== 'water') names.push({ kind: layer === 'contour' ? 'contour.h' : `${layer}.${q.k}`, name, rings, extent });
+      if (name && !/water|sea/.test(layer)) names.push({ kind: layer === 'contour' ? 'contour.h' : `${layer}.${q.k}`, name, rings, extent });
     }
   }
   return { shapes, names, points };
@@ -55,6 +56,15 @@ async function readShade(bytes) {
   }
   g.putImageData(all, 0, 0);
   return canvas;
+}
+
+/** Zoomed in on another country, where only its coast is ours: not one corner of the picture is in the map's bounds. */
+function outside([west, south, east, north], { origin: [left, top], w, tall, zoom }) {
+  if (levelFor(zoom) <= 6) return false;
+  const n = 256 * 2 ** zoom;
+  const lng = (x) => (x / n) * 360 - 180;
+  const lat = (y) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI;
+  return lng(left) > east || lng(left + w) < west || lat(top) < south || lat(top + tall) > north;
 }
 
 /**
@@ -82,6 +92,13 @@ export function painter(store, onMore = () => {}) {
     return t;
   }
 
+  /** The far zooms, about 1 MB for the country, so a quick zoom out never waits for them. */
+  let farOut = false;
+  async function outward() {
+    if (farOut) return;
+    farOut = true;
+    for (const level of [6, 4]) await store.slice('m', level, 0, 0).catch(() => { farOut = false; });
+  }
   /** Fetch what zooming in to the middle of the screen will need. */
   async function ahead({ origin, w, tall, zoom }) {
     const level = NEXT[levelFor(zoom)];
@@ -96,7 +113,7 @@ export function painter(store, onMore = () => {}) {
   }
 
   /**
-   * @param {object} job { sort: 'view' or 'far', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
+   * @param {object} job { sort: 'view', 'far' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
    *   inks, on: from readLayers(), ratio: dots to a pixel for each picture asked for, pins: [[x0, y0, x1, y1]] to
    *   keep names clear of, patience: ms to wait before going without a tile }
    * @returns {Promise<object | null>} { pictures, level, gaps, parts, noHills }, or null when a newer job took over.
@@ -109,15 +126,18 @@ export function painter(store, onMore = () => {}) {
     const s = 256 * 2 ** (zoom - level);
     const at = [];
     for (let x = Math.floor(left / s); x <= Math.floor((left + w) / s); x++) for (let y = Math.max(0, Math.floor(top / s)); y <= Math.min(2 ** level - 1, Math.floor((top + tall) / s)); y++) at.push([x, y]);
-    const want = (kind, wanted) => (wanted ? at.map(([x, y]) => tile(kind, level, x, y)) : []);
+    const round = 2 ** level; // the world starts again past 180 degrees
+    const want = (kind, wanted) => (wanted ? at.map(([x, y]) => tile(kind, level, ((x % round) + round) % round, y)) : []);
+    // Past the detailed map the far zooms carry on, enlarged: the coast of the whole world, in the same style.
+    const beyond = at.map(([x, y]) => (store.bounds && level > 6 && !insideMap(store.bounds, level, x, y) ? [6, 4].map((l) => ({ level: l, t: tile('m', l, x >> (level - l), y >> (level - l)) })) : null));
     const [m, c, h] = [want('m', true), want('c', look.lines && level === 12), want('s', look.shade && level === 12)];
-    const all = [...m, ...c, ...h];
+    const all = [...m, ...c, ...h, ...beyond.flatMap((b) => b?.map(({ t }) => t) ?? [])];
     const whole = Promise.all(all.map((t) => t.ready));
     if (all.some((t) => t.value === undefined)) await Promise.race([whole, new Promise((r) => { setTimeout(r, patience); })]);
     await new Promise((r) => { setTimeout(r); }); // lets a newer job in first: a dragged slider asks for dozens
     if (latest[sort] !== job) return null;
     const waiting = all.some((t) => t.value === undefined && !t.failed);
-    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') ahead(job); });
+    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') outward().then(() => ahead(job)); });
 
     const g = {};
     for (const [name, dots] of Object.entries(ratio)) {
@@ -127,7 +147,7 @@ export function painter(store, onMore = () => {}) {
     const place = ([x, y]) => [x * s - left, y * s - top];
 
     /** Runs the style's rules over some tiles, each kept inside its own square. */
-    function draw(ctx, tiles, rules) {
+    function draw(ctx, tiles, rules, under = false) {
       const dpr = ctx.getTransform().a;
       for (const r of rules) {
         if (zoom < (r.min ?? 0) || zoom >= (r.max ?? 99)) continue;
@@ -137,15 +157,21 @@ export function painter(store, onMore = () => {}) {
         // Round corners don't show on a hairline, and a city has thousands of them.
         if (r.line) { ctx.strokeStyle = r.line; ctx.lineJoin = wide < 2 ? 'bevel' : 'round'; ctx.lineCap = r.dash || wide < 2 ? 'butt' : 'round'; }
         tiles.forEach((t, i) => {
-          const shapes = r.keys.map((k) => t.value?.shapes.get(k)).filter(Boolean);
+          const shapes = r.keys.map((k) => t?.value?.shapes.get(k)).filter(Boolean);
           if (!shapes.length) return;
-          const [ox, oy] = place(at[i]);
+          let [ox, oy] = place(at[i]);
           ctx.save();
           ctx.beginPath();
           ctx.rect(ox, oy, s, s);
           ctx.clip();
+          let side = s;
+          if (under) { // a small corner of a far tile: the whole tile starts further up and left
+            const up = level - t.level;
+            side = s * 2 ** up;
+            [ox, oy] = place([(at[i][0] >> up) << up, (at[i][1] >> up) << up]);
+          }
           for (const { extent, path } of shapes) {
-            const k = s / extent;
+            const k = side / extent;
             ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
             if (r.fill) ctx.fill(path);
             else {
@@ -164,9 +190,12 @@ export function painter(store, onMore = () => {}) {
     g.ground.fillStyle = look.land;
     g.ground.fillRect(0, 0, w, tall);
     draw(g.ground, m, look.ground);
-    // A hole where our map ends, for the plain online map to show through, and where
-    // a tile has not come yet, for the rough picture underneath.
-    m.forEach((t, i) => { if (!t.value) { const [x, y] = place(at[i]); g.ground.clearRect(Math.floor(x), Math.floor(y), Math.ceil(s) + 1, Math.ceil(s) + 1); } });
+    const past = beyond.map((b, i) => { const f = !m[i].value && b?.find(({ t }) => t.value); return f ? { level: f.level, value: f.t.value } : null; });
+    draw(g.ground, past, look.ground, true);
+    // A hole where a tile has not come yet, for the rough picture underneath, and where there
+    // is no map of ours at all, for the plain online map to show through.
+    const overseas = store.bounds ? outside(store.bounds, job) : m.some((t) => t.value === null);
+    m.forEach((t, i) => { if (t.value === undefined || (t.value === null && overseas)) { const [x, y] = place(at[i]); g.ground.clearRect(Math.floor(x), Math.floor(y), Math.ceil(s) + 1, Math.ceil(s) + 1); } });
 
     if (h.length && g.shade) {
       // Joined first, then enlarged once, so the edges of tiles never show.
@@ -186,7 +215,7 @@ export function painter(store, onMore = () => {}) {
     return {
       pictures: Object.fromEntries(Object.entries(g).map(([name, { canvas }]) => [name, canvas.transferToImageBitmap?.() ?? canvas])),
       level,
-      gaps: m.some((t) => t.value === null),
+      gaps: overseas,
       parts: [c.some((t) => t.value) && 'lines', h.some((t) => t.value) && 'shade'].filter(Boolean).join(' '),
       noHills: [...c, ...h].some((t) => t.failed)
     };

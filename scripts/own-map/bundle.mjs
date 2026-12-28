@@ -1,6 +1,6 @@
 // Turns the built tiles into the files the app reads (layout: src/own-map-tile.js).
 //   node scripts/own-map/bundle.mjs <work-dir> <out-dir>
-// Reads base.mbtiles, lines.mbtiles, cover.json and shade/ from the work folder. Writes
+// Reads base.mbtiles, world.mbtiles, lines.mbtiles and shade/ from the work folder. Writes
 // index.json and one file per part, named by its contents: a part with
 // nothing new keeps its name, so a phone that has it does not fetch it again.
 // The parts double as the parts of a downloaded state (scripts/packs/).
@@ -8,9 +8,13 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { FORMAT, LEVELS, partOf, readTile, sliceOf, slicePath, writeLines, writeSlice } from '../../src/own-map-tile.js';
+import { FORMAT, LEVELS, insideMap, partOf, readTile, sliceOf, slicePath, writeLines, writeSlice } from '../../src/own-map-tile.js';
 import { makePart } from '../packs/format.mjs';
 
+/** What the detailed map covers: Australia and the sea around it, west, south, east and north. */
+export const BOUNDS = [112.8, -44.2, 155.2, -9];
+/** Zoom 4 holds the coast of the whole world and zoom 6 of this much, so there is no edge to pan or zoom past. */
+const NEARBY = [100, -52, 170, 2];
 const GRID = 1024; // height lines are kept to about 8 m: the heights are 30 m apart
 
 /** Height lines on a coarser grid, all of one height together. About half the size. */
@@ -33,10 +37,12 @@ export function slimLines(bytes) {
 
 /**
  * Collects tiles and writes them as parts.
+ * @param {string} out
+ * @param {number[]} bounds  What the map covers in full, for the app (insideMap in src/own-map-tile.js).
  * @returns {{ add, saveAll, finish }} add(groups, level, x, y, body) puts a tile in a Map of parts, saveAll(kind, level,
  *   groups) writes them, finish() writes the list. Parts of one kind and zoom must not be split between two saveAlls.
  */
-export function partsWriter(out) {
+export function partsWriter(out, bounds = BOUNDS) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const parts = [];
@@ -64,7 +70,7 @@ export function partsWriter(out) {
     },
     saveAll(kind, level, groups) { for (const [key, slices] of [...groups].sort()) save(kind, level, ...key.split('_').map(Number), slices); },
     finish() {
-      const list = { format: FORMAT, built: new Date().toISOString().slice(0, 10), parts };
+      const list = { format: FORMAT, built: new Date().toISOString().slice(0, 10), bounds, parts };
       writeFileSync(join(out, 'index.json'), JSON.stringify(list));
       return list;
     }
@@ -73,30 +79,38 @@ export function partsWriter(out) {
 
 function bundle(work, out) {
   const { add, saveAll, finish } = partsWriter(out);
-  const cover = JSON.parse(readFileSync(join(work, 'cover.json')));
-  for (const [kind, file, levels] of [['m', 'base', LEVELS], ['c', 'lines', [12]]]) {
+  // The far zooms: the sea of the whole world, joined to what the detailed map has there.
+  const far = new DatabaseSync(join(work, 'world.mbtiles'), { readOnly: true });
+  const near = new DatabaseSync(join(work, 'base.mbtiles'), { readOnly: true });
+  for (const level of LEVELS.filter((l) => l <= 6)) {
+    const groups = new Map();
+    const read = (db) => new Map(db.prepare('SELECT tile_column AS x, tile_row AS r, tile_data AS d FROM tiles WHERE zoom_level = ?').all(level).map(({ x, r, d }) => [`${x}_${2 ** level - 1 - r}`, gunzipSync(d)]));
+    const [sea, land] = [read(far), read(near)];
+    for (let x = 0; x < 2 ** level; x++) {
+      for (let y = 0; y < 2 ** level; y++) {
+        const key = `${x}_${y}`;
+        if (level > 4 && !land.has(key) && !insideMap(NEARBY, level, x, y)) continue;
+        add(groups, level, x, y, Buffer.concat([sea.get(key), land.get(key)].filter(Boolean))); // two tiles end to end are one with the layers of both
+      }
+    }
+    saveAll('m', level, groups);
+  }
+  far.close();
+  near.close();
+  for (const [kind, file, levels] of [['m', 'base', LEVELS.filter((l) => l > 6)], ['c', 'lines', [12]]]) {
     const db = new DatabaseSync(join(work, `${file}.mbtiles`), { readOnly: true });
     for (const level of levels) {
       // One column of parts at a time, so the whole country is never in memory.
-      const wide = level <= 6 ? level : 4;
-      const { in: inside = [], out: outside = [] } = (kind === 'm' && cover[level]) || {};
-      const blank = new Set(inside);
-      const foreign = new Set(outside);
-      const columns = db.prepare('SELECT DISTINCT tile_column >> ? AS c FROM tiles WHERE zoom_level = ? ORDER BY c').all(wide, level);
+      const columns = db.prepare('SELECT DISTINCT tile_column >> 4 AS c FROM tiles WHERE zoom_level = ? ORDER BY c').all(level);
       const get = db.prepare('SELECT tile_column AS x, tile_row AS r, tile_data AS d FROM tiles WHERE zoom_level = ? AND tile_column BETWEEN ? AND ?');
       for (const { c } of columns) {
         const groups = new Map();
-        for (const { x, r, d } of get.iterate(level, c << wide, ((c + 1) << wide) - 1)) {
+        for (const { x, r, d } of get.iterate(level, c << 4, ((c + 1) << 4) - 1)) {
           const y = 2 ** level - 1 - r;
-          blank.delete(`${x}_${y}`);
-          if (foreign.has(`${x}_${y}`)) continue;
+          if (kind === 'm' && !insideMap(BOUNDS, level, x, y)) continue; // cut off halfway: the far zooms have it whole
           const raw = gunzipSync(d);
           const body = kind === 'c' ? slimLines(new Uint8Array(raw)) : raw;
           if (body) add(groups, level, x, y, body);
-        }
-        for (const key of blank) {
-          const [x, y] = key.split('_').map(Number);
-          if (x >> wide === c) add(groups, level, x, y, Buffer.alloc(0)); // empty country, not a hole in the map
         }
         saveAll(kind, level, groups);
       }
@@ -115,7 +129,7 @@ function bundle(work, out) {
   for (const [k, , , , size] of parts) total[k] = (total[k] || 0) + size;
   for (const [k, n] of Object.entries(total)) console.log(`${k}: ${(n / 1e6).toFixed(1)} MB in ${parts.filter((p) => p[0] === k).length} parts`);
   // A map with most of it missing must never replace a good one.
-  if ((total.m12 || 0) < 40e6 || !total.s12 || !total.c12) throw new Error('the map came out too small: something was not read');
+  if ((total.m12 || 0) < 60e6 || !total.m4 || !total.s12 || !total.c12) throw new Error('the map came out too small: something was not read');
 }
 
 if (process.argv[1]?.endsWith('bundle.mjs')) bundle(...process.argv.slice(2));
