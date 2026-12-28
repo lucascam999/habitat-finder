@@ -52,5 +52,5 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 | --- | --- | --- |
 | Roads, tracks, gates, parking, names, water | [OpenStreetMap](https://www.openstreetmap.org/copyright), by state from [openstreetmap.fr](https://download.openstreetmap.fr/extracts/oceania/australia/) | ODbL |
 | Sea | [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/water-polygons.html) | ODbL |
-| Creeks near walks | NSW Spatial Services, State of Victoria (Vicmap), State of Queensland | CC BY |
+| Creeks near walks | NSW Spatial Services, State of Victoria (Vicmap), State of Queensland, Government of South Australia | CC BY |
 | Hill shape and height lines | [Geoscience Australia 1 second DEM-S](https://pid.geoscience.gov.au/dataset/ga/72759) | CC BY 4.0 |
