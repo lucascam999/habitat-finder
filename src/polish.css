@@ -135,6 +135,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .help-list li b { color: var(--accent); }
 .help-steps { margin: 8px 0 4px; padding-left: 24px; }
 .help-steps li { padding: 4px 0; }
+.help-part > p { margin: 8px 2px; }
+.help-part h3 { margin: 14px 2px 0; font-size: 0.95rem; }
 .help-body a { color: var(--accent); }
 .welcome { display: grid; place-items: center; padding: 16px; }
 .welcome .card { width: min(420px, 100%); padding: 22px 18px; margin: 0; }
