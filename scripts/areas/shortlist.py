@@ -145,11 +145,12 @@ def join(inner, radius, results, out, centres):
     live = {i: set().union(*(points(o['path']) for o in r['options'])) for i, r in ((r['id'], r) for r in routes)}
     live = set().union(*live.values())
     rows, seconds, files = [], 0, sorted(Path(results).rglob('cell_*.json'))
-    left, missing, fate, places, trails = Counter(), set(), {}, {}, {}
+    left, missing, fate, places, trails, bush = Counter(), set(), {}, {}, {}, set()
     for f in files:
         d = json.loads(f.read_text())
         seconds += d['seconds']['total']
         left.update(d['leftOut']); missing.update(d['missingHabitatTiles'])
+        bush |= {tuple(p) for p in d.get('bushTrack', []) if inner <= min(km((p[0] / 1000, p[1] / 1000), c) for c in centres) <= radius}
         for x in d.get('trails', []):  # squares overlap: keep the one that saw most of the trail
             if not inner <= min(km(x['at'], c) for c in centres) <= radius: continue
             key = next((k for k, t in trails.items() if t['name'] == x['name'] and km(t['at'], x['at']) < CELL_KM / 2), (x['name'], *x['at']))
@@ -182,7 +183,7 @@ def join(inner, radius, results, out, centres):
         if p['status'] != 'left out': p.pop('why', None)
         elif p['why'] not in REAL: p['status'] = 'put back'
     Path(out).write_text(json.dumps({'schemaVersion': 1, 'built': date.today().isoformat(), 'status': 'UNCHECKED: private shortlist, never for the app until fully checked',
-                                     'centres': centres, 'fromKm': inner, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'trailsNotListed': sorted((t for t in trails.values() if not t.pop('listed')), key=lambda t: -t['bushM']), 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
+                                     'centres': centres, 'fromKm': inner, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'trailsNotListed': sorted((t for t in trails.values() if not t.pop('listed')), key=lambda t: -t['bushM']), 'bushTrack': sorted(bush), 'dropped': dict(drops), 'leftOut': dict(left.most_common()),
                                      'places': sorted(places.values(), key=lambda p: min(p['kmFrom'])), 'spots': kept}, separators=(',', ':')))
     print(len(files), 'squares,', len(kept), 'kept', Counter(r['kind'] for r in kept), dict(drops), 'finder seconds', seconds)
 

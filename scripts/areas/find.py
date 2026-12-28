@@ -235,6 +235,7 @@ class Area:
         if self.reserves:
             named = shapely.union_all([g for g, _ in self.reserves]).buffer(6)
             self.public, self.proven = self.public.union(named), self.proven.union(named)
+        for g in [x[0] for x in self.parks + self.forests]: shapely.prepare(g)
         self.reserve_tree = STRtree([g for g, _ in self.reserves])
         self.road = shapely.union_all(geo(got['corridor'])).buffer(3)
         if states.beyond(self.box):  # few states map road reserves: 10 m either side of every public street and road
@@ -349,7 +350,8 @@ class Area:
             # Outside NSW old land boundaries can be 50 m out. A named track the state maps too, that near public land or
             # a road reserve, is kept for a person to settle (it counts as land of unknown ownership).
             named = np.array([bool(ways[i]['name']) for i in owner], bool)
-            open_land = open_land | (foot & gov & named & shapely.dwithin(pts, self.public.union(self.road), CFG['looseBoundaryM']))
+            maybe = np.flatnonzero(foot & gov & named & ~open_land)
+            if len(maybe): open_land[maybe] = shapely.dwithin(self.public, pts[maybe], CFG['looseBoundaryM']) | shapely.dwithin(self.road, pts[maybe], CFG['looseBoundaryM'])
         length = np.hypot(*(self.xy[a] - self.xy[b]).T)
         idx = np.flatnonzero(walk)
         zone = dict(zip(idx, self.zones_at(pts[idx])))
@@ -758,6 +760,16 @@ def trails(area, spots):
     return out
 
 
+def bush_track(area):
+    """Every 0.001 degree square with public track in bush that a walker can get to from a road, for progress.py."""
+    reach, todo = set(area.heads), list(area.heads)
+    while todo:
+        for v, k in area.adj[todo.pop()]:
+            if v not in reach and area.edges[k]['open']: reach.add(v); todo.append(v)
+    t = area.tracks
+    return sorted({tuple(round(v * 1000) for v in area.ll(t['mid'][k])) for k, e in area.edges.items() if e['open'] and e['zone'] != 'none' and t['a'][k] in reach})
+
+
 def best_stretches(sides, reach, least, both, most):
     """Good runs along a road sampled at even steps. Short gaps in the bush are fine, a point out of reach is not.
     sides: 0 to 2 sides with habitat at each point. Returns (first, last) pairs."""
@@ -816,8 +828,9 @@ def main():
     doc = {'schemaVersion': 1, 'built': date.today().isoformat(), 'centre': [a.lat, a.lng], 'radiusKm': a.km, 'tier': 'unchecked',
            'seconds': {**area.took, 'total': round(time.time() - t0)}, 'missingHabitatTiles': area.missing_tiles, 'leftOut': dict(area.why.most_common()), 'spots': kept}
     if a.reserves: doc['places'], doc['trails'] = coverage(area, kept), trails(area, kept)
+    doc['bushTrack'] = bush_track(area)
     Path(a.out).write_text(json.dumps(doc, separators=(',', ':'), default=lambda x: x.item()))
-    print(json.dumps({**{k: v for k, v in doc.items() if k not in ('spots', 'places', 'trails')}, 'walks': sum(r['kind'] == 'walk' for r in kept), 'cruises': sum(r['kind'] == 'cruise' for r in kept),
+    print(json.dumps({**{k: v for k, v in doc.items() if k not in ('spots', 'places', 'trails', 'bushTrack')}, 'walks': sum(r['kind'] == 'walk' for r in kept), 'cruises': sum(r['kind'] == 'cruise' for r in kept),
                       'strong': sum(r.get('confidence') == 'strong' for r in kept)}, indent=1))
 
 
