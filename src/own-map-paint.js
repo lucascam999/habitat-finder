@@ -5,7 +5,7 @@ import { fetchTile } from './habitat-tile.js';
 import { insideMap, levelFor, readTile, sliceOf } from './own-map-tile.js';
 import { styleFor } from './own-map-style.js';
 
-const KEEP = 200; // tiles held ready to draw
+const KEEP = 320; // tiles held ready to draw: a screen, its surroundings and the zooms around it, with every switch on
 const LINE_HEIGHT = 1.12;
 const NEXT = { 4: 6, 6: 8, 8: 10, 10: 12 }; // the tiles wanted next when zooming in
 
@@ -59,8 +59,8 @@ async function readShade(bytes) {
   return canvas;
 }
 
-/** Zoomed in on another country, where only its coast is ours: not one corner of the picture is in the map's bounds. */
-function outside([west, south, east, north], { origin: [left, top], w, tall, zoom }) {
+/** Zoomed in on another country, where only its coast is ours: not one corner of the view is in the map's bounds. */
+export function outside([west, south, east, north], { left, top, w, tall, zoom }) {
   if (levelFor(zoom) <= 6) return false;
   const n = 256 * 2 ** zoom;
   const lng = (x) => (x / n) * 360 - 180;
@@ -70,17 +70,16 @@ function outside([west, south, east, north], { origin: [left, top], w, tall, zoo
 
 const WORLD_UNITS = 2 ** 20; // a path in shares of the world would be rounded away
 const KEEP_BUSH = 24;
-export const SOFT = 40; // dots over which hills and lines fade out at the edge of a picture
+/** Side of the squares the map is painted in, in dots at their own zoom. */
+export const SQUARE = 512;
 /** Longitude and latitude as shares of the web map's square world, from its top left. */
 const toWorld = ([lng, lat]) => [(lng + 180) / 360, (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2];
 
-/**
- * @param {object} store  From openStore().
- * @param {() => void} onMore  Tiles that a picture had to go without have come.
- */
-export function painter(store, onMore = () => {}) {
+/** @param {object} store  From openStore(). */
+export function painter(store) {
   const held = new Map(); // "m12/x_y" -> { ready, value }, the latest used last
-  const latest = {}; // the newest job of each sort: an older one still waiting for tiles is dropped
+  const spare = new Map(); // canvases used again for every square, by size
+  let names = null; // the newest picture of names asked for: an older one still waiting is dropped
 
   /** A tile ready to draw. value: undefined still coming, null not in our map. */
   function tile(kind, level, x, y) {
@@ -92,25 +91,13 @@ export function painter(store, onMore = () => {}) {
       t.ready = store.slice(kind, level, ...sliceOf(level, x, y)).then(async (slice) => {
         const bytes = slice?.get(`${x}_${y}`);
         t.value = !bytes ? null : kind === 's' ? await readShade(bytes) : prepare(bytes);
-      }).catch(() => { t.failed = true; }); // no signal: asked for again on the next move
+      }).catch(() => { t.failed = true; }); // no signal: src/own-map.js asks again
     }
     held.set(key, t);
     if (held.size > KEEP) held.delete(held.keys().next().value);
     return t;
   }
 
-  /** The far zooms, about 1 MB for the country, so a quick zoom out never waits for them. */
-  let farOut = false;
-  async function outward({ origin, w, tall, zoom }) {
-    if (!farOut) {
-      farOut = true;
-      for (const level of [6, 4]) await store.slice('m', level, 0, 0).catch(() => { farOut = false; });
-    }
-    for (const level of [10, 8].filter((l) => l < levelFor(zoom))) { // around here only
-      const s = 1024 * 2 ** (zoom - level);
-      await store.slice('m', level, Math.floor((origin[0] + w / 2) / s), Math.floor((origin[1] + tall / 2) / s)).catch(() => {});
-    }
-  }
   const bush = new Map(); // address of a coarse habitat tile -> its shapes, the latest used last
   function bushTile(url, gz) {
     const t = bush.get(url) ?? fetchTile(url, gz).then((fc) => {
@@ -133,82 +120,74 @@ export function painter(store, onMore = () => {}) {
     if (bush.size > KEEP_BUSH) bush.delete(bush.keys().next().value);
     return t;
   }
-  /** The coarse habitat colours, kept inside the search ring like the real ones. Solid: the page makes them see-through. */
-  async function habitat({ origin: [left, top], w, tall, zoom, habitat: { dir, tiles, level, gz, colours, ring } }) {
-    const n = 256 * 2 ** zoom;
-    let [x0, y0, x1, y1] = [left / n, top / n, (left + w) / n, (top + tall) / n];
-    let circle = null;
-    if (ring) {
-      const [x, y] = toWorld([ring.lng, ring.lat]);
-      const r = y - toWorld([ring.lng, ring.lat + (ring.km * 1000) / 111320])[1];
-      circle = [x * n - left, y * n - top, r * n];
-      [x0, y0, x1, y1] = [Math.max(x0, x - r), Math.max(y0, y - r), Math.min(x1, x + r), Math.min(y1, y + r)];
-    }
-    const across = 2 ** level;
-    const wanted = tiles.filter((key) => { const [x, y] = key.split('_').map(Number); return (x + 1) / across > x0 && x / across < x1 && (y + 1) / across > y0 && y / across < y1; });
-    if (!wanted.length || wanted.length > KEEP_BUSH) return null;
-    const shapes = (await Promise.all(wanted.map((key) => bushTile(`${dir}/${key}.json`, gz).catch(() => null)))).filter(Boolean);
-    const g = makeCanvas(Math.round(w), Math.round(tall)).getContext('2d');
-    if (circle) { g.beginPath(); g.arc(...circle, 0, Math.PI * 2); g.clip(); }
-    const k = n / WORLD_UNITS;
-    g.setTransform(k, 0, 0, k, -left, -top);
-    g.lineWidth = 0.8 / k; // closes the cuts between tiles
-    for (const by of shapes) for (const [zone, path] of by) { g.fillStyle = g.strokeStyle = colours[zone]; g.fill(path, 'evenodd'); g.stroke(path); }
+
+  function blank(side) {
+    let g = spare.get(side);
+    if (!g) spare.set(side, g = makeCanvas(side, side).getContext('2d'));
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, side, side);
     return g;
   }
-  /** Fetch what zooming in to the middle of the screen will need. */
-  async function ahead({ origin, w, tall, zoom }) {
-    const level = NEXT[levelFor(zoom)];
-    if (!level || globalThis.navigator?.connection?.saveData) return;
-    const s = 1024 * 2 ** (zoom - level); // a slice is four tiles across
-    const [x, y] = [origin[0] + w / 2, origin[1] + tall / 2];
-    for (let sx = Math.floor((x - w / 5) / s); sx <= Math.floor((x + w / 5) / s); sx++) {
-      for (let sy = Math.floor((y - tall / 7) / s); sy <= Math.floor((y + tall / 7) / s); sy++) {
-        await (level <= 6 ? store.slice('m', level, 0, 0) : store.slice('m', level, sx, sy)).catch(() => {});
-      }
-    }
+  function take(g) {
+    if (g.canvas.transferToImageBitmap) return g.canvas.transferToImageBitmap();
+    spare.delete(g.canvas.width);
+    return g.canvas;
   }
 
-  /**
-   * @param {object} job { sort: 'view', 'far', 'wide', 'near' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
-   *   inks, on: from readLayers(), ratio: dots to a pixel for each picture asked for, pins: [[x0, y0, x1, y1]] to
-   *   keep names clear of, patience: ms to wait before going without a tile, habitat: { dir, tiles, level, gz, colours,
-   *   ring: { lat, lng, km } or null } for a picture of the habitat colours too }
-   * @returns {Promise<object | null>} { pictures, level, gaps, parts, noHills }, or null when a newer job took over.
-   */
-  async function paint(job) {
-    const { sort, origin: [left, top], w, tall, zoom, on, ratio, patience } = job;
-    latest[sort] = job;
-    const look = styleFor((name) => job.inks[name], on);
+  /** The coarse habitat colours of one square, for where the real ones are not there yet. Solid: the page makes them see-through. */
+  async function bushSquare({ zoom, x, y, ratio, habitat: { dir, tiles, level, gz, colours } }) {
+    const across = 2 ** level;
+    const [n, wide] = [256 * 2 ** zoom, SQUARE / (256 * 2 ** zoom)];
+    const wanted = tiles.filter((key) => { const [a, b] = key.split('_').map(Number); return (a + 1) / across > x * wide && a / across < (x + 1) * wide && (b + 1) / across > y * wide && b / across < (y + 1) * wide; });
+    if (!wanted.length) return { pictures: {} };
+    const got = await Promise.all(wanted.map((key) => bushTile(`${dir}/${key}.json`, gz).catch(() => null)));
+    const g = blank(Math.round(SQUARE * ratio));
+    const k = (n / WORLD_UNITS) * ratio;
+    g.setTransform(k, 0, 0, k, -x * SQUARE * ratio, -y * SQUARE * ratio);
+    g.lineWidth = (0.8 * ratio) / k; // closes the cuts between tiles
+    for (const by of got) if (by) for (const [zone, path] of by) { g.fillStyle = g.strokeStyle = colours[zone]; g.fill(path, 'evenodd'); g.stroke(path); }
+    return { pictures: { bush: take(g) }, late: got.includes(null) };
+  }
+
+  /** The tiles under a piece of the map, `edge` dots past it too. */
+  function under({ left, top, w, tall, zoom }, edge = 0) {
     const level = levelFor(zoom);
     const s = 256 * 2 ** (zoom - level);
+    const past = (edge * s) / 256;
     const at = [];
-    for (let x = Math.floor(left / s); x <= Math.floor((left + w) / s); x++) for (let y = Math.max(0, Math.floor(top / s)); y <= Math.min(2 ** level - 1, Math.floor((top + tall) / s)); y++) at.push([x, y]);
+    for (let x = Math.floor((left - past) / s); x < (left + w + past) / s; x++) for (let y = Math.max(0, Math.floor((top - past) / s)); y <= 2 ** level - 1 && y < (top + tall + past) / s; y++) at.push([x, y]);
     const round = 2 ** level; // the world starts again past 180 degrees
-    const want = (kind, wanted) => (wanted ? at.map(([x, y]) => tile(kind, level, ((x % round) + round) % round, y)) : []);
+    return { level, s, at, want: (kind) => at.map(([x, y]) => tile(kind, level, ((x % round) + round) % round, y)) };
+  }
+  const inTime = (tiles, patience) => (tiles.some((t) => t.value === undefined && !t.failed)
+    ? Promise.race([Promise.all(tiles.map((t) => t.ready)), new Promise((r) => { setTimeout(r, patience); })]) : null);
+
+  /**
+   * One square of the map: the ground, and what goes over the habitat colours.
+   * @param {object} job { zoom, x, y: the square, at a whole zoom, inks, on: from readLayers(), ratio: { under, over } dots to a pixel, patience: ms }
+   * @returns {Promise<object>} { pictures: { under, over } (none while the ground has not come, `over` only with something on it),
+   *   late: something is still missing, parts, noHills }
+   */
+  async function square({ zoom, x, y, inks, on, ratio, patience }) {
+    const look = styleFor((name) => inks[name], on);
+    const [left, top] = [x * SQUARE, y * SQUARE];
+    const area = { left, top, w: SQUARE, tall: SQUARE, zoom };
+    const { level, s, at, want } = under(area);
+    const hills = look.shade && level === 12 ? under(area, 2) : null; // the ones beside it too, or an edge would show where the shading is enlarged
     // Past the detailed map the far zooms carry on, enlarged: the coast of the whole world, in the same style.
-    const beyond = at.map(([x, y]) => (store.bounds && level > 6 && !insideMap(store.bounds, level, x, y) ? [6, 4].map((l) => ({ level: l, t: tile('m', l, x >> (level - l), y >> (level - l)) })) : null));
-    const [m, c, h] = [want('m', true), want('c', look.lines && level === 12), want('s', look.shade && level === 12)];
-    const all = [...m, ...c, ...h, ...beyond.flatMap((b) => b?.map(({ t }) => t) ?? [])];
-    const whole = Promise.all(all.map((t) => t.ready));
-    if (all.some((t) => t.value === undefined)) await Promise.race([whole, new Promise((r) => { setTimeout(r, patience); })]);
-    await new Promise((r) => { setTimeout(r); }); // lets a newer job in first: a dragged slider asks for dozens
-    if (latest[sort] !== job) return null;
-    const waiting = all.some((t) => t.value === undefined && !t.failed);
-    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') outward(job).then(() => ahead(job)); });
+    const beyond = at.map(([a, b]) => (store.bounds && level > 6 && !insideMap(store.bounds, level, a, b) ? [6, 4].map((l) => ({ level: l, t: tile('m', l, a >> (level - l), b >> (level - l)) })) : null));
+    const [m, c, h] = [want('m'), look.lines && level === 12 ? want('c') : [], hills ? hills.want('s') : []];
+    const ground = [...m, ...beyond.flatMap((b) => b?.map(({ t }) => t) ?? [])];
+    await inTime([...ground, ...c, ...h], patience);
+    const missing = (tiles) => tiles.some((t) => t.value === undefined);
+    if (missing(ground)) return { pictures: {}, late: true };
 
-    const g = {};
-    for (const [name, dots] of Object.entries(ratio)) {
-      g[name] = makeCanvas(Math.round(w * dots), Math.round(tall * dots)).getContext('2d');
-      g[name].scale(dots, dots);
-    }
-    const place = ([x, y]) => [x * s - left, y * s - top];
-    const bushAt = job.habitat ? await habitat(job) : null;
-    if (latest[sort] !== job) return null;
-
+    const paper = (dots) => { const g = blank(Math.round(SQUARE * dots)); g.scale(dots, dots); return g; };
+    const place = ([a, b]) => [a * s - left, b * s - top];
+    let marks = 0;
     /** Runs the style's rules over some tiles, each kept inside its own square. */
-    function draw(ctx, tiles, rules, under = false) {
-      const dpr = ctx.getTransform().a;
+    function draw(ctx, dots, tiles, rules, far = false) {
       for (const r of rules) {
         if (zoom < (r.min ?? 0) || zoom >= (r.max ?? 99)) continue;
         ctx.globalAlpha = r.alpha ?? 1;
@@ -219,20 +198,21 @@ export function painter(store, onMore = () => {}) {
         tiles.forEach((t, i) => {
           const shapes = r.keys.map((k) => t?.value?.shapes.get(k)).filter(Boolean);
           if (!shapes.length) return;
+          marks++;
           let [ox, oy] = place(at[i]);
           ctx.save();
           ctx.beginPath();
           ctx.rect(ox, oy, s, s);
           ctx.clip();
           let side = s;
-          if (under) { // a small corner of a far tile: the whole tile starts further up and left
+          if (far) { // a small corner of a far tile: the whole tile starts further up and left
             const up = level - t.level;
             side = s * 2 ** up;
             [ox, oy] = place([(at[i][0] >> up) << up, (at[i][1] >> up) << up]);
           }
           for (const { extent, path } of shapes) {
             const k = side / extent;
-            ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+            ctx.setTransform(dots * k, 0, 0, dots * k, dots * ox, dots * oy);
             if (r.fill) ctx.fill(path);
             else {
               ctx.lineWidth = wide / k;
@@ -247,55 +227,77 @@ export function painter(store, onMore = () => {}) {
       ctx.setLineDash([]);
     }
 
-    g.ground.fillStyle = look.land;
-    g.ground.fillRect(0, 0, w, tall);
-    draw(g.ground, m, look.ground);
+    const pictures = {};
+    let g = paper(ratio.under);
+    g.fillStyle = look.land;
+    g.fillRect(0, 0, SQUARE, SQUARE);
+    draw(g, ratio.under, m, look.ground);
     const past = beyond.map((b, i) => { const f = !m[i].value && b?.find(({ t }) => t.value); return f ? { level: f.level, value: f.t.value } : null; });
-    draw(g.ground, past, look.ground, true);
-    // A hole where a tile has not come yet, for the rough picture underneath, and where there
-    // is no map of ours at all, for the plain online map to show through.
-    const overseas = store.bounds ? outside(store.bounds, job) : m.some((t) => t.value === null);
-    m.forEach((t, i) => { if (t.value === undefined || (t.value === null && overseas)) { const [x, y] = place(at[i]); g.ground.clearRect(Math.floor(x), Math.floor(y), Math.ceil(s) + 1, Math.ceil(s) + 1); } });
+    draw(g, ratio.under, past, look.ground, true);
+    pictures.under = take(g);
 
-    if (h.length && g.shade) {
+    marks = 0;
+    g = paper(ratio.over);
+    if (h.some((t) => t.value)) {
       // Joined first, then enlarged once, so the edges of tiles never show.
-      const [x0, y0] = at[0];
-      const [x1, y1] = at.at(-1);
+      const [x0, y0] = hills.at[0];
+      const [x1, y1] = hills.at.at(-1);
       const joined = makeCanvas((x1 - x0 + 1) * 256, (y1 - y0 + 1) * 256);
       const j = joined.getContext('2d');
-      h.forEach((t, i) => { if (t.value) j.drawImage(t.value, (at[i][0] - x0) * 256, (at[i][1] - y0) * 256); });
-      g.shade.globalAlpha = look.shade(zoom);
-      g.shade.imageSmoothingQuality = 'high';
-      g.shade.drawImage(joined, ...place(at[0]), (joined.width * s) / 256, (joined.height * s) / 256);
+      h.forEach((t, i) => { if (t.value) j.drawImage(t.value, (hills.at[i][0] - x0) * 256, (hills.at[i][1] - y0) * 256); });
+      g.globalAlpha = look.shade(zoom);
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(joined, ...place(hills.at[0]), (joined.width * s) / 256, (joined.height * s) / 256);
+      g.globalAlpha = 1;
+      marks++;
     }
-    if (bushAt) g.bush = bushAt;
-    const lines = g.detail ?? g.ground; // the rough picture is all one
-    if (look.lines) draw(lines, c, look.lines);
-    draw(lines, m, look.detail);
-    if (g.detail && (look.names || Object.values(look.points).some((p) => p.icon))) label(g.detail, look, zoom, [...m, ...c].map((t, i) => [t.value, place(at[i % at.length])]), s, w, tall, job.pins ?? []);
-    for (const ctx of [g.shade, g.detail]) if (ctx) soften(ctx, w, tall);
+    if (look.lines) draw(g, ratio.over, c, look.lines);
+    draw(g, ratio.over, m, look.detail);
+    if (marks) pictures.over = take(g);
     return {
-      pictures: Object.fromEntries(Object.entries(g).map(([name, { canvas }]) => [name, canvas.transferToImageBitmap?.() ?? canvas])),
-      level,
-      gaps: overseas,
-      parts: [c.some((t) => t.value) && 'lines', h.some((t) => t.value) && 'shade'].filter(Boolean).join(' '),
+      pictures,
+      late: missing([...c, ...h]),
+      parts: [c.some((t) => t.value) && 'lines', h.some((t) => t.value) && 'shade'].filter(Boolean),
       noHills: [...c, ...h].some((t) => t.failed)
     };
   }
-  return { paint };
-}
 
-/** Fades a picture out towards its edges, so if one is ever seen it is no hard line. */
-function soften(ctx, w, tall) {
-  ctx.globalCompositeOperation = 'destination-out';
-  for (const [x0, y0, x1, y1] of [[0, 0, SOFT, 0], [w, 0, w - SOFT, 0], [0, 0, 0, SOFT], [0, tall, 0, tall - SOFT]]) {
-    const fade = ctx.createLinearGradient(x0, y0, x1, y1);
-    fade.addColorStop(0, '#000');
-    fade.addColorStop(1, 'transparent');
-    ctx.fillStyle = fade;
-    ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1), x0 === x1 ? w : SOFT, y0 === y1 ? tall : SOFT);
+  /**
+   * Icons and names, over a whole view at once so none is cut or doubled.
+   * @param {object} job { left, top: its corner in map dots at `zoom`, w, tall, zoom, inks, on, ratio, patience, pins: [[x0, y0, x1, y1]] to keep names clear of }
+   * @returns {Promise<object | null>} null when a newer one was asked for meanwhile.
+   */
+  async function lettering(job) {
+    names = job;
+    const { left, top, w, tall, zoom, inks, on, ratio, patience, pins } = job;
+    const look = styleFor((name) => inks[name], on);
+    const { level, s, at, want } = under(job);
+    const all = [...want('m'), ...(look.lines && level === 12 ? want('c') : [])];
+    await inTime(all, patience);
+    if (names !== job) return null;
+    const g = makeCanvas(Math.round(w * ratio), Math.round(tall * ratio)).getContext('2d');
+    g.scale(ratio, ratio);
+    label(g, look, zoom, all.map((t, i) => [t.value, [at[i % at.length][0] * s - left, at[i % at.length][1] * s - top]]), s, w, tall, pins);
+    return { pictures: { names: g.canvas.transferToImageBitmap?.() ?? g.canvas }, late: all.some((t) => t.value === undefined) };
   }
-  ctx.globalCompositeOperation = 'source-over';
+
+  /** Fetch what zooming in to the middle of the screen will need. */
+  async function ahead({ left, top, w, tall, zoom }) {
+    const level = NEXT[levelFor(zoom)];
+    if (!level || globalThis.navigator?.connection?.saveData) return null;
+    const s = 1024 * 2 ** (zoom - level); // a slice is four tiles across
+    const [x, y] = [left + w / 2, top + tall / 2];
+    for (let sx = Math.floor((x - w / 5) / s); sx <= Math.floor((x + w / 5) / s); sx++) {
+      for (let sy = Math.floor((y - tall / 7) / s); sy <= Math.floor((y + tall / 7) / s); sy++) {
+        await (level <= 6 ? store.slice('m', level, 0, 0) : store.slice('m', level, sx, sy)).catch(() => {});
+      }
+    }
+    return null;
+  }
+
+  const sorts = { square, bush: bushSquare, names: lettering, ahead };
+  /** @param {object} job { sort: 'square', 'bush', 'names' or 'ahead', and what that one takes } */
+  return { paint: (job) => sorts[job.sort](job) };
 }
 
 /** Icons and names, the most useful first, never on top of each other. */
