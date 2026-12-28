@@ -321,7 +321,7 @@ export function createScorer(data, opts = {}) {
   const regions = data['regional-profiles'] || [];
   const region = regionsOf(allSpots, regions);
   // What 100 means in each region: its best real nights (src/scoring/scale.js).
-  const scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney');
+  const scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney', regions);
   /** A chance as a score out of 10 against the best real nights for it in the spot's region (null: no reference). */
   const chanceTen = (spot, chance, { group = null, speciesId = null } = {}) => {
     const ref = scale.chance(region.get(spot.id), { group: group ?? (speciesId ? speciesGroup.get(speciesId) : null), speciesId });

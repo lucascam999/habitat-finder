@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
+import { crocodileWarning } from '../../src/crocodiles.js';
 
 // A little south of Gladstone (23.85 S), because the page says "near Gladstone".
 const CROC_COUNTRY_SOUTH = -24.2;
@@ -28,12 +29,18 @@ test('no stop on a walk up there sends anyone to the water', () => {
   assert.deepEqual(bad, [], 'CROC_TEXT in scripts/routes/build.py');
 });
 
-test('a walk up there with tidal water close by never takes anyone to a creek', () => {
-  const up = new Set(readJson('data/spots.json').spots.filter((s) => s.state === 'QLD' && s.location.lat > CROC_COUNTRY_SOUTH).map((s) => s.id));
-  const tidal = new Set(readJson('data/spot-habitat.json').checks.filter((c) => up.has(c.id)).flatMap((c) => c.options.filter((o) => o.tidalM > 0).map((o) => `${c.id}/${o.id}`)));
-  const bad = [];
-  for (const r of readJson('data/routes.json').routes.filter((x) => up.has(x.id))) for (const o of r.options.filter((x) => tidal.has(`${r.id}/${x.id}`))) for (const s of o.stops ?? []) {
-    if (['crossing', 'waterfall', 'creekside'].includes(s.kind)) bad.push(`${r.id}: ${s.title}`);
-  }
-  assert.deepEqual(bad, [], 'turn the walk back before the creek');
+test('a spot up there with tidal water beside it has the red crocodile warning, and never says there are none', () => {
+  const spots = readJson('data/spots.json').spots.filter((s) => s.state === 'QLD' && s.location.lat > CROC_COUNTRY_SOUTH);
+  const tidal = new Set(readJson('data/spot-habitat.json').checks.filter((c) => c.options.some((o) => o.tidalM > 0)).map((c) => c.id));
+  assert.deepEqual(spots.filter((s) => tidal.has(s.id) && !s.crocodiles).map((s) => s.id), [], 'add `crocodiles` (where, source) to these');
+  const text = (s) => [...s.hazards, ...s.howTo ?? [], s.crocodiles?.where ?? ''].join(' ');
+  assert.deepEqual(spots.filter((s) => /crocodile.free|no crocodiles|crocodiles? (are|is)(n't| not) /i.test(text(s))).map((s) => s.id), []);
+});
+
+test('the red warning says where, what to do and links the official page', () => {
+  const w = crocodileWarning({ route: { kind: 'walking-track' }, crocodiles: { where: 'The bridge.', source: { url: 'https://example.org' } } });
+  assert.match(w.text, /can kill/);
+  assert.match(w.text, /more than 5 m/);
+  assert.equal(w.where, 'The bridge.');
+  assert.equal(crocodileWarning({ route: {} }), null);
 });
