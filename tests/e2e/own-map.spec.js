@@ -218,6 +218,19 @@ test('own map: a touch on colours whose shapes are still coming opens the card o
   expect(errors).toEqual([]);
 });
 
+test('own map: a long loss of signal mends itself soon after, with no touch', async ({ page }) => {
+  test.slow();
+  const { box } = await openMap(page);
+  let down = true;
+  await page.route(/\/packs\/\w+\.bin/, (r) => (down ? r.abort() : r.fallback()));
+  await page.evaluate((on) => { window.__hfMap.setLayers(on); }, everything);
+  await page.waitForTimeout(3500);
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.7, 151.1], 13.3, { animate: false }); }); // new squares fail for the first time while others have waited longer
+  await page.waitForTimeout(6000);
+  down = false;
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true', { timeout: 9000 });
+});
+
 test('own map: after quick moves every layer comes by itself, also when the signal fails for a moment', async ({ page }) => {
   test.slow();
   const { box, errors } = await openMap(page);
@@ -241,6 +254,8 @@ test('own map: a touch on a habitat zone opens its card, at every zoom that show
   const zone = () => patch(page);
   for (const zoom of [13, 14, 15.5]) {
     await page.evaluate((z) => { window.__hfMap.map.setView([-33.72, 151.15], z, { animate: false }); }, zoom);
+    // Once the colours are their own: those standing in from another zoom reach a few dots past a zone's edge, where there is none to open.
+    await expect(box).toHaveAttribute('data-own-map-whole', 'true');
     await expect.poll(zone, { message: `a zone at zoom ${zoom}` }).not.toBeNull();
     const at = await zone();
     await page.touchscreen.tap(at.x, at.y);
@@ -255,6 +270,7 @@ test('own map: a touch on a habitat zone opens its card, at every zoom that show
   await touch('touchEnd');
   await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
   await expect.poll(zone).not.toBeNull();
   const at = await zone();
   await page.touchscreen.tap(at.x, at.y);
