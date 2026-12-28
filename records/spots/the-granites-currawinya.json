@@ -1,0 +1,186 @@
+{
+  "id": "the-granites-currawinya",
+  "name": "The Granites, Currawinya",
+  "subareaId": "currawinya",
+  "location": {
+    "lat": -28.781,
+    "lng": 144.468,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "The Granites",
+    "lat": -28.78205,
+    "lng": 144.4622,
+    "note": "Clearing at the start of the walk, off Boorara Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says the park is open 24 hours a day."
+    },
+    "roadIn": {
+      "level": "4wd-advised",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/currawinya/visiting-safely",
+        "title": "Queensland Parks: visiting Currawinya safely (open 24 hours a day, 4WD recommended)",
+        "checked": "2026-12-28"
+      },
+      "wet": "can-close",
+      "dirtKm": 12
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "currawinya-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "The Granites walk",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/currawinya/things-to-do",
+      "title": "Queensland Parks: The Granites, 1.5 km return, from Boorara Road",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.781&lng=144.468&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 4,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Granite outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "inland-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Mulga and red sand",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "desert-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-beaked-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "hooded-scaly-foot",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.4,
+    "ascentM": 11,
+    "surface": "Uneven path"
+  },
+  "howTo": [
+    "Shine across the granite and into its cracks for geckos. Look, never climb on or lift the rock.",
+    "Scan big trunks, dead trees and boulders for geckos. Hold the light to one side so the outline throws a shadow.",
+    "On warm nights watch the track ahead and low branches for snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Summer days are dangerously hot: go out after sunset with plenty of water",
+    "Do not climb the granite",
+    "Very remote, with no phone signal in most places: carry water, food, spare fuel and a way to call for help",
+    "Even a little rain can make the roads impassable: leave early if rain is coming",
+    "Kangaroos and stock on the road after dark: go slowly",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/currawinya/things-to-do",
+        "title": "Queensland Parks: The Granites, 1.5 km return, from Boorara Road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/currawinya/visiting-safely",
+        "title": "Queensland Parks: visiting Currawinya safely (open 24 hours a day, 4WD recommended)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.781&lng=144.468&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Hungerford"
+}
