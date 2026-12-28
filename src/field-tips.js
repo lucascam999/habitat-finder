@@ -114,15 +114,32 @@ export function tipsLink(records = [], onOpen = () => {}) {
 export function tipsPage(records = [], state = {}, store = globalThis.localStorage) {
   const kinds = kindsWith(records);
   const body = el('div', { class: 'card ft-page' });
+  // Shown once something is ticked (Lucas, 28 Dec 2026).
+  const note = el('p', { class: 'ft-reset', role: 'status' });
+  let timer;
+  /** Match the boxes and the reminder to what is still ticked, and look again when the 12 hours are up. */
+  const refresh = () => {
+    clearTimeout(timer);
+    const done = readTicks(store);
+    for (const box of body.querySelectorAll('input[data-tick]')) box.checked = done.has(box.dataset.tick);
+    note.textContent = done.size ? 'This checklist resets after 12 hours' : '';
+    if (done.size) timer = setTimeout(() => { if (note.isConnected) refresh(); }, readStore(store, TICKS_KEY, null).at + TICKS_LAST - Date.now() + 50);
+  };
+  // A phone asleep in a pocket pauses timers, so look again when the app is back on screen.
+  const onShow = () => {
+    if (!note.isConnected) document.removeEventListener('visibilitychange', onShow);
+    else if (!document.hidden) refresh();
+  };
+  document.addEventListener('visibilitychange', onShow);
   const chips = el('div', { class: 'in-groups', role: 'group', 'aria-label': 'Tips for' });
   const check = (kind, t) => {
     const key = `${kind}|${t.title}`;
-    const box = el('input', { type: 'checkbox' });
-    box.checked = readTicks(store).has(key);
+    const box = el('input', { type: 'checkbox', 'data-tick': key });
     box.addEventListener('change', () => {
       const done = readTicks(store);
       if (box.checked) done.add(key); else done.delete(key);
       writeStore(store, TICKS_KEY, { at: Date.now(), done: [...done] });
+      refresh();
     });
     return el('li', {}, el('label', {}, box, el('span', {}, el('b', {}, t.title), el('span', { class: 'ft-text' }, t.text))), sourceLine(BASIS[t.basis], t.sources));
   };
@@ -135,6 +152,7 @@ export function tipsPage(records = [], state = {}, store = globalThis.localStora
         const tips = r.tips.filter((t) => t.when === when);
         return tips.length ? [el('h3', {}, title), el('ul', { class: 'ft-checks' }, ...tips.map((t) => check(id, t)))] : [];
       })].filter(Boolean));
+    refresh();
   };
   for (const { label, r } of kinds) {
     const b = el('button', { type: 'button', class: 'chip', 'data-tips': r.id }, label);
@@ -142,5 +160,5 @@ export function tipsPage(records = [], state = {}, store = globalThis.localStora
     chips.append(b);
   }
   if (kinds.length) show(kinds.some((k) => k.r.id === state.tipsKind) ? state.tipsKind : kinds[0].r.id);
-  return [chips, body, el('p', { class: 'meta in-foot' }, 'Ticks clear by themselves after 12 hours, ready for the next trip.')];
+  return [chips, note, body];
 }

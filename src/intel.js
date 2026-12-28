@@ -625,7 +625,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      tipsLink(data['field-tips'], openTips), peakCard(), search, groups, fold,
+      tipsLink(data['field-tips'], openTips), peakCard(), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
