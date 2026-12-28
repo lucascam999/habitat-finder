@@ -77,6 +77,10 @@ BOXES = [
     (-358, -342, 1380, 1394),  # South Australia: Fleurieu, Adelaide Hills and Barossa (28 Dec)
     (-332, -322, 1378, 1386),  # South Australia: Telowie, Mount Remarkable and Quorn
     (-318, -312, 1382, 1390),  # South Australia: Wilpena and Ikara-Flinders Ranges
+    (-354, -350, 1390, 1394),  # South Australia: Monarto and Ferries-McDonald mallee
+    (-346, -342, 1394, 1398),  # South Australia: Brookfield
+    (-346, -342, 1404, 1408),  # South Australia: Katarapko, Riverland
+    (-360, -350, 1406, 1410),  # South Australia: Karte and Ngarkat
 ]
 MIN_RECORDS = 2
 
