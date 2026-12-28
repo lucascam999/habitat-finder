@@ -36,6 +36,9 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install pyarrow shapely
+      - name: Fetch the trails OpenStreetMap lacks, or walks on them would look gone
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash scripts/trails/get.sh
       - name: Last week's report
         env:
           GH_TOKEN: ${{ github.token }}

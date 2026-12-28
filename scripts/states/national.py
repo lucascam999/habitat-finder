@@ -30,11 +30,15 @@ ATLAS = FIRE  # Digital Atlas of Australia
 
 
 def sound(g):
-    """A shape made valid, by the slower repair where the exact one fails."""
+    """A shape made valid, by the slower repair where the exact one fails. The repair can leave stray lines and points
+    beside an area, and a union of such mixtures stops later sums, so an area keeps only its areas."""
     try:
-        return shapely.make_valid(g)
+        out = shapely.make_valid(g)
     except shapely.GEOSException:
-        return shapely.make_valid(g, method='structure', keep_collapsed=False)
+        out = shapely.make_valid(g, method='structure', keep_collapsed=False)
+    if g.geom_type not in ('Polygon', 'MultiPolygon') or out.geom_type in ('Polygon', 'MultiPolygon'): return out
+    parts = [p for x in shapely.get_parts(out) for p in shapely.get_parts(x) if p.geom_type == 'Polygon']
+    return shapely.MultiPolygon(parts)
 
 
 def ask(url, q):

@@ -20,6 +20,9 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    is marked, never a reason to leave a place out: it may lock a car in at night,
    so the page needs the big warning. A gate on a track, or signed private, stops
    the car. Starts on main roads count only with a mapped car park.
+   Trails and bush roads that only government, park or fire trail maps have are
+   joined on (`scripts/trails/extra.py`, fetched by `scripts/trails/get.sh`). A walk
+   that uses one says so in `notOnOsm`, with the map it came from.
 2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
    on anything else drops the walk. Council bushland zoned C2 but not Crown is
