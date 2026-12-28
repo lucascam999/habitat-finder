@@ -41,9 +41,10 @@ const PRIOR = { a: 0.5, b: 1.5 };
  *    skip: spot ids to leave out (validation).
  *   exclude: species that are not field targets. zones: species id to the habitat zones its profile
  *   says it uses (species-profiles where.zones): the science gate, so a species is only expected in its own habitat.
+ *   counted: { n, k } counted before, from every spot, when only some of them are here (src/areas.js).
  * @returns {{rate: (habitat: string, speciesId: string) => number|null, pool: (habitat: string) => {speciesId: string, group: string, rate: number}[], n: Record<string, number>}}
  */
-export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set(), groundOf = null } = {}) {
+export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set(), groundOf = null, counted = null } = {}) {
   // A spot's habitats: its researched zones plus what the vegetation map shows
   // along its main route (the map misses soaks and rock; the zones can miss
   // whole ridges, as at Long Trail).
@@ -58,9 +59,9 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
   const usable = new Map(species.filter((s) => !s.escapee && !exclude.has(s.id)).map((s) => [s.id, s]));
   // A key is a habitat, or a habitat on one kind of ground ("woodland-ridge|clay").
   const fits = (id, key) => !zones || (zones.get(id) ?? []).includes(key.split('|')[0]);
-  const n = {};
-  const k = {};
-  for (const spot of spots) {
+  const n = counted?.n ?? {};
+  const k = counted?.k ?? {};
+  for (const spot of counted ? [] : spots) {
     if (skip.has(spot.id)) continue;
     const rec = records.get(spot.id);
     if (!rec || rec.herpTotal < WELL_SURVEYED) continue;
@@ -104,7 +105,7 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     }
     return nearby.get(spot.id).has(id);
   };
-  return { rate, pool: (h) => pools[h] ?? [], n, habitatsOf, near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
+  return { rate, pool: (h) => pools[h] ?? [], n, k, habitatsOf, near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
 }
 
 /**
@@ -176,8 +177,9 @@ export const profileNeeds = (profiles = []) => new Map(profiles.filter((p) => p.
  *   survey and citizen science records in the Atlas of Living Australia)
  *   reaches the spot.
  * All of these are labelled estimates, like every habitat inference.
- * @param {{checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[]}} [opts]
- * @returns {(spot: object) => ReturnType<typeof buildHabitatPrior> & {lacks: (id: string) => boolean}}
+ * @param {{checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[], everywhere?: {n: object, k: object}}} [opts]
+ *   everywhere: the counts over every spot in the app, when `spots` holds only those of the areas loaded.
+ * @returns {((spot: object) => ReturnType<typeof buildHabitatPrior> & {lacks: (id: string) => boolean}) & {everywhere: object|null}}
  */
 export function regionalPriors(spots, records, species, opts = {}) {
   const region = regionsOf(spots, opts.regions);
@@ -186,12 +188,16 @@ export function regionalPriors(spots, records, species, opts = {}) {
   const needs = opts.needs ?? new Map();
   const o = { ...opts, groundOf };
   const priors = new Map();
-  for (const n of new Set(region.values())) priors.set(n, buildHabitatPrior(spots.filter((s) => region.get(s.id) === n), records, species, o));
+  const inRegion = new Map(); // each region's own spots and routes, sorted out once
+  const file = (x, list) => { const n = region.get(x.id); if (n) { if (!inRegion.has(n)) inRegion.set(n, { spots: [], routes: [] }); inRegion.get(n)[list].push(x); } };
+  for (const s of spots) file(s, 'spots');
+  for (const r of opts.routes ?? []) file(r, 'routes');
+  for (const [n, own] of inRegion) priors.set(n, buildHabitatPrior(own.spots, records, species, { ...o, routes: own.routes }));
   const empty = buildHabitatPrior([], records, species, o);
   const ranges = opts.ranges?.length ? new Map(opts.ranges.map((r) => [r.id, r.squares])) : null;
-  const everywhere = ranges ? buildHabitatPrior(spots, records, species, o) : null;
+  const everywhere = ranges ? buildHabitatPrior(spots, records, species, { ...o, counted: opts.everywhere ?? null }) : null;
   const cache = new Map();
-  return (spot) => {
+  const priorOf = (spot) => {
     if (cache.has(spot.id)) return cache.get(spot.id);
     const own = priors.get(region.get(spot.id)) ?? empty;
     const g = groundOf(spot);
@@ -220,6 +226,7 @@ export function regionalPriors(spots, records, species, opts = {}) {
     cache.set(spot.id, prior);
     return prior;
   };
+  return Object.assign(priorOf, { everywhere: everywhere && { n: everywhere.n, k: everywhere.k } });
 }
 
 /** Species that are not field targets (strays, pets, marine), from species-profiles. */

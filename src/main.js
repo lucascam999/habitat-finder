@@ -12,6 +12,8 @@ import { localRecords } from './frogid-records.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
+import { isLight, lastAreas } from './areas.js';
+import { breather } from './breathe.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { LAYERS, readLayers, readStyle, saveLayers, saveStyle } from './own-map-style.js';
@@ -330,6 +332,45 @@ function kmFrom(origin, spot) {
 }
 /** Today and Plan show only what is inside the search distance (Lucas, 27 Dec 2026). */
 const inRadius = (spot) => kmFrom(currentFilter.origin || START, spot) <= (currentFilter.radiusKm || 30);
+// Spots come in by area (src/areas.js): the app starts with those in reach. Null with test fixtures, which come whole.
+let areas = null;
+const scoredAreas = new Set(); // those whose spots are scored too
+/** Every area a search needs. Starred spots always count, wherever they are. */
+const wantedAreas = (f = currentFilter) => (areas ? [...new Set([...areas.needed({ origin: f.origin || START, radiusKm: f.radiusKm || 30 }), ...areas.areasOf(loadSaved())])] : []);
+async function joinAreas(ids) {
+  const got = await areas.bring(ids);
+  try { await scorer?.grow(); } catch (err) { console.warn('[habitat-finder] scores of the new spots', err); }
+  if (scorer) for (const id of got) scoredAreas.add(id);
+}
+/** Null once every spot a search needs is here and scored, else a promise of that. */
+function bringFor(f) {
+  const ids = wantedAreas(f).filter((id) => !scoredAreas.has(id));
+  const coming = [...ids.filter((id) => areas.here.has(id)), ...(ids.length ? areas.waiting(ids) : [])];
+  return coming.length ? joinAreas(coming) : null;
+}
+/** An area has just loaded: the parts of it kept outside the data lists. */
+function areaJoined({ spots, routes, sightings }) {
+  if (newSightings) for (const f of sightings) Object.assign(f, withNew(f, newSightings, sightingsChecked, localDate()));
+  for (const s of spots) closures.delete(s.id);
+  for (const [id, c] of closuresOf(spots)) closures.set(id, c);
+  for (const r of routes) if (!routeLines?.whole(r.id)) spotRoutes.set(r.id, withWalkStops(r, spots.find((s) => s.id === r.id), appData.spots));
+}
+const closuresOf = (spots) => closuresFor(spots, appData.access, [...(appData['park-alerts'] || []), ...(appData['state-alerts'] || [])], new Map((appData.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])])));
+/** Said on Today and Plan when some spots in reach could not be fetched. */
+function lostLine() {
+  if (!areas?.lost(wantedAreas()).length) return null;
+  const again = el('button', { type: 'button', class: 'link' }, 'Try again');
+  again.addEventListener('click', () => { areas.forget(); mapCtl?.setFilter({}); });
+  return el('div', { class: 'meta', 'data-areas-lost': '' }, 'Some spots in reach could not load, so they are not in this list. They need signal. ', again);
+}
+/** The loaded spots inside the search distance, kept until either changes. */
+let reach = { key: null, spots: [] };
+function spotsInReach() {
+  const o = currentFilter.origin || START;
+  const key = `${o.lat},${o.lng},${currentFilter.radiusKm},${areas?.here.size}`;
+  if (reach.key !== key) reach = { key, spots: appData.spots.filter((s) => !isLight(s) && inRadius(s)) };
+  return reach.spots;
+}
 /**
  * How good a day or night is within the search distance (scoring/day-rating.js).
  * Today and Plan both use this, so they always agree. scoreOf gives a spot's
@@ -358,7 +399,7 @@ function markTodayTab(go) {
 /** The day and the night by themselves, before any spot: overall and per night group. */
 function nightVerdict(data) {
   const parts = partsNow();
-  const rate = (part, chase) => ratingFor(data.spots, (s) => scorer.rows.get(s.id)?.score, part, chase);
+  const rate = (part, chase) => ratingFor(spotsInReach(), (s) => scorer.rows.get(s.id)?.score, part, chase);
   const none = { go: { level: 'na', word: 'No forecast', why: 'No forecast yet' } };
   const verdicts = parts.map((p) => rate(p) ?? none);
   const all = betterRating(verdicts.filter((v) => v !== none)) ?? none;
@@ -543,7 +584,7 @@ function fitCard(data, tab, { spot, score = null, which, scores, part, day, when
   return forecastCard({
     ids: only ? [...new Set([only, ...chartSpecies(scores, ALL_GROUPS)])] : chartSpecies(scores, ALL_GROUPS), wx: scorer.weatherAt(spot, day), place: `${which}, ${spot.name}`, when, part, start, seen: new Set(seenIds()),
     hours: { day: windowText('day', score ?? scores[0]), night: windowText('night', score ?? scores[0]) },
-    speciesById, groupModels: scorer.groupModels, targets: starred, common: (commonCounts ??= recordCounts(data['local-records'])), state: only ? Object.assign(fitState[tab], { focus: only }) : fitState[tab], mark: (id) => targetMark(id, starred)
+    speciesById, groupModels: scorer.groupModels, targets: starred, common: (commonCounts ??= data.everySpot ? new Map(Object.entries(data.everySpot.recordCounts)) : recordCounts(data['local-records'])), state: only ? Object.assign(fitState[tab], { focus: only }) : fitState[tab], mark: (id) => targetMark(id, starred)
   });
 }
 const ALL_GROUPS = ['snakes', 'geckos', 'frogs', DAY_GROUP];
@@ -603,7 +644,7 @@ function timesItems(data, savedSpots) {
   // One species is charted over its own hours; otherwise the Day / Night / All choice.
   const time = timesPart();
   const origin = currentFilter.origin || START;
-  return (savedSpots || candidates(data.spots, currentFilter)).filter((s) => !isClosed(s.id) && scorer.rows.get(s.id)).map((spot) => {
+  return (savedSpots || candidates(currentFilter.savedOnly ? data.spots : spotsInReach(), currentFilter)).filter((s) => !isClosed(s.id) && scorer.rows.get(s.id)).map((spot) => {
     const { score } = scorer.rows.get(spot.id);
     if (!evenings.has(score)) evenings.set(score, {});
     const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
@@ -692,7 +733,7 @@ function drawTonight() {
   const sortBar = el('label', { class: 'q-sortbar' }, el('span', {}, 'Sort by'), sort);
 // Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
-  const rest = savedIds ? [] : data.spots.filter((s) => !shown.has(s.id) && !isClosed(s.id) && inRadius(s));
+  const rest = savedIds ? [] : spotsInReach().filter((s) => !shown.has(s.id) && !isClosed(s.id));
   const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${spots.length + rest.length} spots within ${currentFilter.radiusKm} km`));
   const restList = el('ul', { class: 'spot-list' });
   const vetoed = [];
@@ -718,7 +759,7 @@ function drawTonight() {
   // The loop is a night drive, so it stays off the page when only day is on.
   try { cruise = currentFilter.time === 'day' ? null : cruiseLoopCard(data); } catch (err) { console.warn('[habitat-finder] cruise loop', err.message); }
   // Spots in a closed park or on a closed track: out of the ranking, listed with the reason.
-  const shut = data.spots.filter((s) => isClosed(s.id) && inRadius(s));
+  const shut = spotsInReach().filter((s) => isClosed(s.id));
   const shutCard = shut.length ? el('details', { class: 'card closed-list', 'data-closed-count': String(shut.length) },
     el('summary', {}, `${shut.length} spot${shut.length === 1 ? '' : 's'} closed today`),
     ...shut.map((s) => el('div', { class: 'closed-row', 'data-spot-id': s.id }, el('b', {}, s.name), el('div', { class: 'meta' }, closures.get(s.id).reason)))) : null;
@@ -741,6 +782,7 @@ function drawTonight() {
     el('h2', {}, 'Today'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
     ...(scored ? [goLegend()] : [el('div', { class: 'meta' }, note)]),
+    ...[lostLine()].filter(Boolean),
     todayBubbles(),
     ...(scored ? [nightVerdict(data), ...(times ? [times] : [])] : []),
     ...(fit ? [fit] : []),
@@ -884,7 +926,7 @@ function readyPlan(data) {
   planReadied = scorer;
   setTimeout(() => {
     if (document.visibilityState !== 'visible' || planReadied !== scorer) return;
-    scorer.scoreWeek(data.spots.filter((s) => !isClosed(s.id)), scorer.nextDates(7), { quiet: true }).catch((err) => console.warn('[habitat-finder] week ahead', err));
+    scorer.scoreWeek(data.spots.filter((s) => !isLight(s) && !isClosed(s.id)), scorer.nextDates(7), { quiet: true }).catch((err) => console.warn('[habitat-finder] week ahead', err));
   }, 4000);
 }
 
@@ -907,7 +949,7 @@ async function drawPlanner() {
     : matchesTime(s, when, kind?.id) && !(s.openHoursOnly && when === 'night'));
   const byDay = when === 'day';
   // Colours compare the whole region, so all of it is scored, but only these are shown.
-  const compared = data.spots.filter((s) => !isClosed(s.id) && fits(s));
+  const compared = data.spots.filter((s) => !isLight(s) && !isClosed(s.id) && fits(s));
   const spots = compared.filter(inRadius);
   const within = `within ${currentFilter.radiusKm} km of ${{ 'My location': 'you', Home: 'home' }[origin.name] || shortName(origin.name || 'your start point')}`;
   const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
@@ -915,13 +957,19 @@ async function drawPlanner() {
   const closest = [...spots].sort((a, b) => kmFrom(origin, a) - kmFrom(origin, b))[0];
   const wxAt = (spot, d, day) => (spot ? scorer.weatherAt(spot, d)?.[day ? 'dusk' : 'night'] ?? null : null);
   const wxOn = (d) => wxAt(closest, d, byDay);
-  const shutN = data.spots.filter((s) => isClosed(s.id) && inRadius(s)).length;
+  const shutN = spotsInReach().filter((s) => isClosed(s.id)).length;
   const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 days, ${spots.length} spot${spots.length === 1 ? '' : 's'} ${within}.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by the park left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
     root.replaceChildren(...head, emptyCard('The forecast loads on the real data only.'));
     return;
   }
   const token = ++planToken;
+  if (areas && bringFor(currentFilter)) { // the map draws Plan again once they are in
+    root.replaceChildren(...head, el('div', { class: 'meta', 'data-planner-loading': '' }, 'Scoring the week ahead...'));
+    return;
+  }
+  const lost = lostLine();
+  if (lost) head.push(lost);
   const dates = scorer.nextDates(7);
   const have = compared.every((s) => dates.every((d) => scorer.weekRows.has(`${s.id}|${d}`)));
   if (!have) {
@@ -1117,6 +1165,7 @@ function openSpot(id, optionId, fit = true) {
   if (!spot) return;
   const root = document.getElementById('tab-spot');
   if (!root) return;
+  if (isLight(spot)) { openFar(spot, optionId, fit); return; }
   if (document.body.dataset.view !== 'spot') { spotReturnTab = document.body.dataset.view || 'tonight'; fromSearch = false; }
   const route = spotRoutes.get(id) || null;
   const selected = optionId || defaultOption(route)?.id || null;
@@ -1176,6 +1225,34 @@ function openSpot(id, optionId, fit = true) {
   spotEditsShown = recce?.print(id);
   if (waiting && !linesFailed) bringLines(id);
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
+}
+
+/** A spot whose area is not here yet: its name at once, the rest when it comes. */
+function openFar(spot, optionId, fit) {
+  const root = document.getElementById('tab-spot');
+  if (document.body.dataset.view !== 'spot') { spotReturnTab = document.body.dataset.view || 'tonight'; fromSearch = false; }
+  openSpotId = spot.id;
+  const back = el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Close' }, '\u00d7');
+  back.addEventListener('click', closeSpot);
+  const line = el('div', { class: 'meta', role: 'status', 'data-spot-loading': '' }, 'Loading this spot...');
+  root.replaceChildren(el('div', { class: 'q-top' }, el('h2', {}, spot.name), back), line);
+  root.dataset.spot = spot.id;
+  root.dataset.route = '';
+  showTab('spot');
+  if (location.hash !== `#spot=${spot.id}`) history.pushState(null, '', `#spot=${spot.id}`);
+  areas.forget(); // tapped, so tried now
+  const still = () => openSpotId === spot.id && document.body.dataset.view === 'spot';
+  areas.bring(areas.areasOf([spot.id])).then(async (got) => {
+    if (still() && !isLight(spot)) openSpot(spot.id, optionId, fit);
+    else if (still()) {
+      const again = el('button', { type: 'button', class: 'btn' }, 'Try again');
+      again.addEventListener('click', () => openFar(spot, optionId, fit));
+      line.replaceChildren('This spot could not load. It needs signal. ', again);
+    }
+    if (!got.length) return;
+    await joinAreas(got);
+    if (still() && !recce?.isOpen()) redrawSpot();
+  });
 }
 
 // Share a night (option A, picture card, Lucas 20 Dec). The phone's share sheet
@@ -1285,7 +1362,7 @@ let offlineApi = null;
 let toSave = { key: null, spots: [] };
 function offlineSpots() {
   const origin = currentFilter.origin || START;
-  const all = tonightData?.spots || [];
+  const all = (tonightData?.spots || []).filter((s) => !isLight(s));
   const stars = new Set(loadSaved());
   const key = JSON.stringify([origin.lat, origin.lng, picked.map((p) => p.spot.id), [...stars]]);
   if (key !== toSave.key) toSave = { key, spots: picked.length || scorer ? spotsToSave(picked.slice(0, 20).map((p) => p.spot), all, origin, spotRoutes, all.filter((s) => stars.has(s.id))) : [] };
@@ -1298,7 +1375,7 @@ let cruiseScoring = false;
 // range, linked into one drive from the start point.
 function cruiseLoopCard(data) {
   const origin = currentFilter.origin || START;
-  const inRange = data.spots.filter((s) => !isClosed(s.id) && kmBetween(origin, s.location) <= (currentFilter.radiusKm || 30));
+  const inRange = spotsInReach().filter((s) => !isClosed(s.id));
   const accessById = new Map(data.access.map((a) => [a.id, a]));
   const missing = [];
   const roads = cruiseRoads(inRange, (s) => spotRoutes.get(s.id), (s) => accessById.get(s.accessId),
@@ -2139,6 +2216,7 @@ const RENDERERS = {
       today: localDate,
       trips: () => fetchJson(TRIPS_URL).then((file) => readTrips(file, localDate()), () => null),
       findPlace: placesNamed,
+      bring: (spots) => { const ids = areas?.waiting(areas.areasOf(spots.map((s) => s.id))) ?? []; return ids.length ? areas.bring(ids) : null; },
       openSpot: (id) => openSpot(id),
       openSpecies,
       scroller: document.getElementById('sheet'),
@@ -2266,7 +2344,7 @@ async function start() {
   const line = document.getElementById('loading-line');
   if (line) trackLoading(line);
   prefetchHabitat();
-  if (dataDir() === 'data') prefetchShared();
+  if (dataDir() === 'data' && lastAreas().length) prefetchShared(undefined, lastAreas());
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
@@ -2303,16 +2381,26 @@ async function start() {
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
     const asked = askNew(); // side by side with the data
-    const result = await loadAll();
+    const first = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
+    const result = await loadAll(dataDir(), {
+      need: (all) => {
+        areas = all;
+        const ids = [...new Set([...wantedAreas(), ...all.areasOf(first ? [first] : [])])];
+        prefetchShared(undefined, ids);
+        return ids;
+      },
+      onIssues: renderIssues
+    });
     data = result.data;
+    appData = data;
     alertsChecked = result.alertsChecked;
     alertStates = result.alertStates;
     sightingsChecked = result.sightingsChecked;
     // Weak signal must not hold the app up: after 3 seconds it goes on with the daily file.
     newSightings = await Promise.race([asked, new Promise((r) => setTimeout(r, 3000, null))]);
     if (newSightings) data.sightings = (data.sightings || []).map((f) => withNew(f, newSightings, sightingsChecked, localDate()));
-    const routeNames = new Map((data.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])]));
-    closures = closuresFor(data.spots, data.access, [...(data['park-alerts'] || []), ...(data['state-alerts'] || [])], routeNames);
+    closures = closuresOf(data.spots.filter((s) => !isLight(s)));
+    for (const s of data.spots) if (s.light?.closed) closures.set(s.id, { status: 'closed', alerts: [], others: [], reason: '' });
     scorer?.recolour();
     useSpecies(data.species);
     refreshWalked(data);
@@ -2328,7 +2416,14 @@ async function start() {
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
   routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish,
     // What the phone keeps answers with no signal too (sw-pack.js).
-    online: () => navigator.onLine !== false || Boolean(readKept()) });
+    online: () => navigator.onLine !== false || Boolean(readKept()),
+    lightOf: (id) => spotById.get(id)?.light ?? null });
+  areas?.onJoin(areaJoined);
+  window.addEventListener('online', () => {
+    if (!areas?.lost(wantedAreas()).length) return;
+    areas.forget();
+    mapCtl?.setFilter({});
+  });
   window.addEventListener('online', () => { if (openSpotId && linesFailed === openSpotId) { linesFailed = null; bringLines(openSpotId); } });
   walkMap = createWalkMap({
     getMap: () => mapCtl,
@@ -2356,6 +2451,7 @@ async function start() {
     onChange: (id) => { if (openSpotId === id) redrawSpot(); },
     decide: (fn) => fn().catch((err) => mapNote(explain(err), 6000))
   });
+  const rest = breather(30);
   for (const name of VIEWS) {
     if (!RENDERERS[name]) continue;
     const root = document.getElementById(`tab-${name}`);
@@ -2366,11 +2462,13 @@ async function start() {
       root.replaceChildren(el('p', { class: 'error' }, `This tab failed to draw: ${err.message}`));
       console.warn(`[habitat-finder] tab ${name} failed`, err);
     }
+    await rest(); // a slow phone answers taps between tabs
   }
   try {
-    if (dataDir() === 'data') scorer = createScorer(data, { repoWalks: repoWalksFor(data, localStorage), walks: readStore(localStorage, LOGS_KEY, []), learn: readStore(localStorage, LEARN_KEY, 'on') !== 'off' });
+    if (dataDir() === 'data') scorer = createScorer(data, { repoWalks: repoWalksFor(data, localStorage), walks: readStore(localStorage, LOGS_KEY, []), learn: readStore(localStorage, LEARN_KEY, 'on') !== 'off', bring: (spots) => joinAreas(areas?.areasOf(spots.map((s) => s.id)) ?? []) });
+    if (areas) for (const id of areas.here) scoredAreas.add(id);
     // Colours follow the same rating as Today's icon, for whichever outings are on.
-    scorer?.setRating((day, parts) => betterRating(parts.map((part) => ratingFor(data.spots, (s) => (day === scorer.date ? scorer.rows.get(s.id) : scorer.weekRows.get(`${s.id}|${day}`))?.score, part))));
+    scorer?.setRating((day, parts) => betterRating(parts.map((part) => ratingFor(spotsInReach(), (s) => (day === scorer.date ? scorer.rows.get(s.id) : scorer.weekRows.get(`${s.id}|${day}`))?.score, part))));
     scorer?.setPlace(currentFilter.origin || START);
     if (currentFilter.speciesId && !speciesById.has(currentFilter.speciesId)) currentFilter = { ...currentFilter, speciesId: null };
     if (currentFilter.unseen || currentFilter.targetsOnly) applyKeep(currentFilter);
@@ -2394,6 +2492,7 @@ async function start() {
       },
       view: back.map,
       scorer,
+      bring: (f) => (areas ? bringFor(f) : null),
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
       onZoneTap: (info) => {
         if (walkMap?.isOpen()) return;
@@ -2421,7 +2520,7 @@ async function start() {
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
-        if (ranking === 'tonight') { readyPlan(data); readyLines(); }
+        if (ranking === 'tonight') { readyPlan(data); readyLines(); areas?.remember(wantedAreas()); }
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
@@ -2434,7 +2533,14 @@ async function start() {
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);
   }
-  spotSearch = mountSearch({ button: document.getElementById('search-btn'), data, park: dataDir() === 'data' ? loadParkSpecies : null, kmTo, row: searchRow, onOpen: (id) => { openSpot(id); fromSearch = true; } });
+  spotSearch = mountSearch({
+    button: document.getElementById('search-btn'), data, get: areas ? fetchJson : null, kmTo,
+    // Results far away get their scores too, a few areas at a time.
+    onShown: areas ? (list) => {
+      const ids = areas.waiting(areas.areasOf(list.map((s) => s.id))).slice(0, 6);
+      if (ids.length) joinAreas(ids).then(() => spotSearch.refresh());
+    } : undefined,
+    row: searchRow, onOpen: (id) => { openSpot(id); fromSearch = true; } });
   const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
   if (!back.view && REGION_HASH.test(location.hash)) openRegionLink();
   if (deep) openSpot(deep[1], spotRoutes.get(deep[1])?.options?.some((o) => o.id === back.route) ? back.route : undefined);

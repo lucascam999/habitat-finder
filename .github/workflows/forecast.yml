@@ -50,13 +50,15 @@ jobs:
       - name: Publish to the forecast branch
         run: |
           if [ ! -f "$RUNNER_TEMP/forecast.json" ]; then echo "Nothing new to publish"; exit 0; fi
-          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          # One file per area for phones, and the whole one for the jobs that read every spot.
+          node scripts/forecast/by-area.mjs "$RUNNER_TEMP/forecast.json" "$RUNNER_TEMP/pub/areas"
+          cd "$RUNNER_TEMP/pub"
           cp "$RUNNER_TEMP/forecast.json" forecast.json
           printf 'Shared forecast for Herp Finder, written by .github/workflows/forecast.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/), CC BY 4.0.\n' > README.md
           git init -q -b forecast
           git config user.name "habitat-finder-forecast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add forecast.json README.md
+          git add forecast.json areas README.md
           git commit -qm "Shared forecast $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" forecast
         env:

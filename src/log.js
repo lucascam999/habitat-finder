@@ -872,7 +872,7 @@ export function renderLog(root, data, ctx = {}) {
     const ids = [...listed, ...(spot?.zones || []).flatMap((z) => z.targets.map((t) => t.speciesId)), ...log.found.map((f) => f.speciesId)];
     const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()) });
     if (!fit.rows.length) return null;
-    return fitNodes(fit, { name: speciesName, common: recordCounts(data['local-records']), kind: (id) => species.get(id)?.taxon, mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
+    return fitNodes(fit, { name: speciesName, common: data.everySpot ? new Map(Object.entries(data.everySpot.recordCounts)) : recordCounts(data['local-records']), kind: (id) => species.get(id)?.taxon, mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
   }
   let peopleBox = null; // keeps a half-typed name through a redraw
   function peopleNode({ id, joined }) {
@@ -1216,7 +1216,7 @@ export function renderLog(root, data, ctx = {}) {
       setActive({ spotId, title: spotName(spotId), date: nightDate(startedAt), startedAt, gps: tracker.available, ...(before ? { before } : {}), method: method.querySelector('[aria-pressed="true"]')?.dataset.value || 'walk', finds: {}, note: '' });
       flashMsg = null;
       // Scores still loading: save today's as soon as it is in.
-      if (!before) getScorer()?.whenAll().then(() => { const w = active(); const b = w?.startedAt === startedAt && !w.before && scoreNow(spotId, 'start'); if (b) { w.before = b; setActive(w); } }, () => {});
+      if (!before) getScorer()?.scoreAll([spots.get(spotId)].filter(Boolean)).then(() => { const w = active(); const b = w?.startedAt === startedAt && !w.before && scoreNow(spotId, 'start'); if (b) { w.before = b; setActive(w); } }, () => {});
       draw({ top: true });
       openLiveMap();
     });

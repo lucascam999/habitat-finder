@@ -2,7 +2,7 @@
 // 28 Dec 2026): the magnifying glass in the top bar, on any tab. A page over the
 // app, like the help page. It works from what is already on the phone, so it
 // needs no signal. What matches is worked out in src/spot-search.js.
-import { animalLine, findSpots, startSpotIndex } from './spot-search.js';
+import { SEARCH_FILE, animalLine, findSpots, readMore, startSpotIndex } from './spot-search.js';
 import { localRecords } from './frogid-records.js';
 
 /** Results shown at first, and added by each tap on Show more. */
@@ -29,18 +29,21 @@ function whyLine(animals) {
  * @param {object} o
  * @param {HTMLElement} o.button
  * @param {object} o.data
- * @param {(() => object|Promise<object|null>|null)|null} o.park  loadParkSpecies, or null
+ * @param {((url: string) => Promise<object>)|null} [o.get]  reads SEARCH_FILE, when only the spots around are loaded whole
+ * @param {((spots: object[]) => void)} [o.onShown]  the results on screen, once typing stops
  * @param {(spot: object) => number} o.kmTo
  * @param {(spot: object, km: number) => Node[]} o.row  what a result shows above its reason
  * @param {(id: string) => void} o.onOpen
  */
-export function mountSearch({ button, data, park, kmTo, row, onOpen }) {
+export function mountSearch({ button, data, get = null, onShown = () => {}, kmTo, row, onOpen }) {
   let making = null; // the index, made a little at a time
-  let lists; // the park lists the index was made with
+  let more = null; // everything else about the spots that are not loaded
+  let asking = null;
+  let settle = 0;
   let page = null; // { box, input, list, shown, hits, query }
   let kept = null; // where the results were when one was opened
 
-  const start = () => { making ??= startSpotIndex(data, { records: localRecords(data), park: lists ?? null }); return making; };
+  const start = () => { making ??= startSpotIndex(data, { records: localRecords(data), more }); return making; };
   /** All of it, now: a search is waiting. */
   function wholeIndex() {
     while (start().step()) { /* to the end */ }
@@ -52,16 +55,12 @@ export function mountSearch({ button, data, park, kmTo, row, onOpen }) {
     const go = () => { if (making === mine && mine.step()) setTimeout(go, 8); };
     setTimeout(go, 100);
   }
-  function readLists() {
-    if (lists || !park) return;
-    const got = park();
-    if (typeof got?.then !== 'function') { lists = got; return; }
-    got.then((d) => {
-      if (!d || lists) return;
-      lists = d;
-      making = null;
-      if (page?.query) find(); else makeAhead();
-    });
+  function readRest() {
+    // Nothing but this file knows the animals and parking of a spot far away.
+    if (!get || more || asking) return;
+    asking = get(SEARCH_FILE).then((d) => { more = readMore(d); making = null; if (page?.query) find(); else makeAhead(); })
+      .catch((err) => { console.info('[habitat-finder] search list did not load:', err.message); if (page) { page.lost = true; draw(); } })
+      .finally(() => { asking = null; });
   }
 
   function draw() {
@@ -70,19 +69,22 @@ export function mountSearch({ button, data, park, kmTo, row, onOpen }) {
       list.replaceChildren(el('p', { class: 'meta' }, `Type a spot, suburb, park, animal or kind of bush. This looks through all ${data.spots.length} spots, however far away.`));
       return;
     }
+    const partly = page.lost && !more ? el('p', { class: 'meta', 'data-search-partly': '' }, 'With no signal, spots further away are found by name, suburb and park, not by animal.') : null;
+    clearTimeout(settle);
+    if (hits.length) settle = setTimeout(() => { if (page?.hits === hits) onShown(hits.slice(0, page.shown).map((h) => h.spot)); }, 700);
     if (!hits.length) {
-      list.replaceChildren(el('p', { class: 'meta', role: 'status' }, `No spots match "${query}". Try fewer words, or a nearby suburb, a park or an animal.`));
+      list.replaceChildren(el('p', { class: 'meta', role: 'status' }, asking ? 'Looking through every spot...' : `No spots match "${query}". Try fewer words, or a nearby suburb, a park or an animal.`), ...(partly ? [partly] : []));
       return;
     }
     const count = `${hits.length} spot${hits.length === 1 ? '' : 's'}`;
     const rows = hits.slice(0, shown).map(({ spot, km, animals }) =>
       el('li', { class: 'row q-hit', 'data-spot-id': spot.id, role: 'button', tabindex: '0' }, ...row(spot, km), whyLine(animals)));
     const rest = hits.length - rows.length;
-    const more = rest > 0 ? el('button', { type: 'button', class: 'btn find-more' }, `Show ${Math.min(PAGE, rest)} more`) : null;
-    more?.addEventListener('click', () => { page.shown += PAGE; draw(); });
+    const next = rest > 0 ? el('button', { type: 'button', class: 'btn find-more' }, `Show ${Math.min(PAGE, rest)} more`) : null;
+    next?.addEventListener('click', () => { page.shown += PAGE; draw(); });
     list.replaceChildren(...[
       el('p', { class: 'meta', role: 'status' }, `${count}${rest > 0 ? `, showing ${rows.length}` : ''}.${hits.length > 1 ? ' Best matches first, then the nearest.' : ''}`),
-      el('ul', { class: 'spot-list' }, ...rows), more].filter(Boolean));
+      partly, el('ul', { class: 'spot-list' }, ...rows), next].filter(Boolean));
   }
   function find() {
     page.query = page.input.value.trim();
@@ -133,7 +135,7 @@ export function mountSearch({ button, data, park, kmTo, row, onOpen }) {
     document.body.append(box);
     // Straight away, inside the tap: a phone only brings up its keyboard then.
     if (type) input.focus();
-    readLists();
+    readRest();
     find();
     list.scrollTop = top;
     makeAhead();

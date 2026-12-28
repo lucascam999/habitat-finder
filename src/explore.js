@@ -40,6 +40,7 @@ const button = (attrs, onClick, ...kids) => {
  * @param {{ kmTo: (at: {lat: number, lng: number}) => number, month: () => number, closures: () => Map,
  *   today: () => string, trips: () => Promise<object|null>,
  *   findPlace: (name: string) => Promise<{ places: object[], note: string|null }>,
+ *   bring?: (spots: object[]) => Promise|null (loads what is not here yet, src/areas.js),
  *   openSpot: (id: string) => void, openSpecies: (id: string) => void, scroller: HTMLElement, place?: object }} ctx
  */
 export function renderExplore(root, data, ctx) {
@@ -421,10 +422,20 @@ export function renderExplore(root, data, ctx) {
       if (plans === undefined) { root.replaceChildren(...tripCards()); return; }
       const time = plans?.times.find((t) => t.id === state.trip);
       const trip = time?.trips.find((t) => t.region === region.id);
-      if (trip) { drawTrip(region, time, trip); return; }
+      if (trip) { drawTrip(region, time, trip); fillIn(region); return; }
       state.trip = null; // that time has passed: the region itself is still worth opening
     }
-    if (region) drawRegion(region); else drawList();
+    if (region) { drawRegion(region); fillIn(region); } else drawList();
+  }
+  /** What only a spot's own area knows (closure notices, walks shut): drawn again in place once it is here. */
+  let asking = null;
+  function fillIn(region) {
+    const at = page();
+    if (asking === at) return;
+    const coming = ctx.bring?.(found.get(region.id));
+    if (!coming) return;
+    asking = at;
+    coming.then(() => { asking = null; if (page() === at && document.body.dataset.view === 'explore') api.refresh(); });
   }
   const land = () => { ctx.scroller.scrollTop = tops.get(page()) || 0; };
 
@@ -446,14 +457,15 @@ export function renderExplore(root, data, ctx) {
     draw();
     land();
   }
-  draw();
-  return {
+  const api = {
     show, close,
     isOpen: () => state.region !== null,
     /** The tab is on screen again: the start point, stars or closures may have changed. */
     refresh() { const top = tops.get(page()) || 0; draw(); tops.set(page(), top); land(); },
     place: () => ({ ...state })
   };
+  draw();
+  return api;
 }
 
 const SEASON_NOTE = 'An estimate, from the months people record frogs, snakes and geckos in each region. It does not know this week\u2019s weather.';

@@ -13,7 +13,7 @@ import { stormLevel } from './scoring/storms.js';
 import { nightInputs, timeIndex, windowHours, roughLines } from './scoring/weather.js';
 import { DAY_GROUP, groupInputs, hhmm, onlyParts, partChance, partsOf } from './scoring/day.js';
 import { sunsetUtc } from './scoring/astro.js';
-import { fetchEarly, getSnapshot, gridKey, liveSharedUrl } from './scoring/forecast.js';
+import { fetchEarly, getSnapshot, gridKey, joinFeeds, keepSnapshot, liveSharedUrl } from './scoring/forecast.js';
 import { forecastStore } from './forecast-store.js';
 import { localUrls, parseLocal, since90 } from './scoring/local.js';
 import { learnFromWalks, mergeLogs, spotMix } from './scoring/learn.js';
@@ -34,6 +34,7 @@ import { timeLeft } from './gate-hours.js';
 import { recentFinds, recentAt } from './scoring/recent.js';
 import { kindChance, kindOf } from './animals.js';
 import { localRecords } from './frogid-records.js';
+import { isLight } from './areas.js';
 
 const CONCURRENCY = 4;
 const DAY_TAXA = ['snake', 'lizard', 'turtle'];
@@ -53,7 +54,7 @@ export function recordsFromFile(rec) {
 
 /**
  * @param {object} data   Loaded datasets (needs scoring-model, activity-profiles, walk-logs, species).
- * @param {object} [opts] { fetcher, date, walks: walks logged on this phone, repoWalks: which of the app's own walks count here (all by default), learn: false to leave walks out }
+ * @param {object} [opts] { bring: (spots) -> loads their areas and calls grow() (src/areas.js), fetcher, date, walks: walks logged on this phone, repoWalks: which of the app's own walks count here (all by default), learn: false to leave walks out }
  */
 export function createScorer(data, opts = {}) {
   const date = opts.date || localDate();
@@ -76,24 +77,40 @@ export function createScorer(data, opts = {}) {
   const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
   const speciesById = new Map((data.species || []).map((s) => [s.id, s]));
   const threatened = new Set((data.species || []).filter((s) => s.threatened).map((s) => s.id));
-  const fileRecords = localRecords(data);
-  const allSpots = data.spots || [];
-  // What similar habitat nearby supports (23 Dec): science first, records refine.
-  const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []) });
+  // Spots whose area is loaded (src/areas.js); grow() takes in more. Without areas, all of them.
+  const everySpot = data.spots || [];
+  const loaded = () => everySpot.filter((s) => !isLight(s));
+  let allSpots = loaded();
+  // Read from the lists again each time areas join.
+  let fileRecords, habitatFor, runoff, fresh, besideHouses, waterAt, ownAt, fireAt, landAt, coverAt, accessById, routesById, region, scale;
+  const regions = data['regional-profiles'] || [];
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
-  const runoff = runoffSpots(data['spot-habitat'] || []);
   const lift = visitLift(data.species || [], data['species-profiles'] || []);
-  // Finds beside a walk in the last month or two (scoring/recent.js).
-  const fresh = recentFinds(data.sightings || [], threatened);
-  const besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
   const waterOf = waterNeed(data['species-profiles'] || [], (id) => speciesGroup.get(id));
   const ephemeral = new Set((data['species-profiles'] || []).filter((p) => p.needs?.ephemeral).map((p) => p.id));
   const brackish = new Set((data['species-profiles'] || []).filter((p) => p.needs?.brackish).map((p) => p.id));
-  const waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf, (id) => speciesGroup.get(id), ephemeral, brackish);
-  const ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
-  const fireAt = fireShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], Number(String(date ?? '').slice(0, 4)) || new Date().getFullYear());
-  const landAt = landShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
-  const coverAt = coverShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || []);
+  /** What the scores ask of the lists, for these spots. */
+  function readLists(spots) {
+    fileRecords = localRecords(data);
+    // What similar habitat nearby supports (23 Dec): science first, records refine.
+    habitatFor = regionalPriors(spots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []), everywhere: data.everySpot?.everywhere });
+    runoff = runoffSpots(data['spot-habitat'] || []);
+    // Finds beside a walk in the last month or two (scoring/recent.js).
+    fresh = recentFinds(data.sightings || [], threatened);
+    besideHouses = searchedShare(data.feasibility || [], data.routes || [], data['species-profiles'] || []);
+    waterAt = waterShare(data['spot-habitat'] || [], data.routes || [], waterOf, (id) => speciesGroup.get(id), ephemeral, brackish);
+    ownAt = habitatShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf);
+    const year = Number(String(date ?? '').slice(0, 4)) || new Date().getFullYear();
+    fireAt = fireShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], year, data.everySpot?.usualFire[year]);
+    landAt = landShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf, data.everySpot?.usualLand);
+    coverAt = coverShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || []);
+    accessById = new Map((data.access || []).map((a) => [a.id, a]));
+    routesById = new Map((data.routes || []).map((r) => [r.id, r]));
+    region = regionsOf(spots, regions);
+    // What 100 means in each region: its best real nights (src/scoring/scale.js).
+    scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney', data.everySpot?.bestAnywhere);
+  }
+  readLists(allSpots);
   // Share of the walk worth searching for a species: away from houses, for
   // species tied to fresh water within reach of it, in its own habitat and on
   // the shape of land its sources name (26 Dec), and with enough bush around
@@ -133,7 +150,20 @@ export function createScorer(data, opts = {}) {
 
   // One forecast snapshot for every spot, fetched once per scorer.
   let snapshotP = null;
-  const snapshot = () => (snapshotP ??= getSnapshot({ places: allSpots.map((s) => s.location), fetcher, storage, now, sharedUrl }));
+  const forecastOf = (spots, store) => getSnapshot({
+    places: spots.map((s) => s.location), fetcher, storage: store, now, sharedUrl,
+    areas: data.everySpot ? [...new Set(spots.map((s) => region.get(s.id)))] : null
+  });
+  const snapshot = () => (snapshotP ??= forecastOf(allSpots, storage));
+  /** Add the forecast for spots that have just come in to the one in hand. */
+  async function widen(was, spots) {
+    if (!was) return forecastOf(loaded(), storage);
+    const more = await forecastOf(spots, null);
+    if (!more) return was;
+    const all = { ...joinFeeds([was, more]), stale: was.stale || more.stale };
+    if (!all.stale) await keepSnapshot(storage, all);
+    return all;
+  }
   let snap = null;
 
   // Records: the daily file, else one live lookup; null when neither works.
@@ -251,11 +281,9 @@ export function createScorer(data, opts = {}) {
     return roughLines(hours, gm.vetoes.find((v) => v.input === 'gustMax')?.above ?? null);
   }
 
-  const accessById = new Map((data.access || []).map((a) => [a.id, a]));
-  const routesById = new Map((data.routes || []).map((r) => [r.id, r]));
   const mixFor = (spot) => spotMix(spot, routesById.get(spot.id));
   const gateWalks = new Map();
-  const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, allSpots, routesById.get(spot.id))); return gateWalks.get(spot.id); };
+  const gateWalk = (spot) => { if (!gateWalks.has(spot.id)) gateWalks.set(spot.id, gateWalkInKm(spot, everySpot, routesById.get(spot.id))); return gateWalks.get(spot.id); };
 
   let sunset = null; // asked for every score shown, and the same all day
   /**
@@ -263,8 +291,8 @@ export function createScorer(data, opts = {}) {
    * row) on the day being scored? Then All means tonight only. Day, picked on
    * its own, still shows the day.
    */
-  const dayOver = (day = date) => day === date && allSpots.length > 0
-    && now() > (sunset ??= sunsetUtc(date, allSpots[0].location.lat, allSpots[0].location.lng)) - (groupModels.get(DAY_GROUP)?.window.best ?? 0) * 3600000;
+  const dayOver = (day = date) => day === date && everySpot.length > 0
+    && now() > (sunset ??= sunsetUtc(date, everySpot[0].location.lat, everySpot[0].location.lng)) - (groupModels.get(DAY_GROUP)?.window.best ?? 0) * 3600000;
   /** The outings a Day / Night / All choice still covers. */
   const partsNow = (time, day = date) => (time === 'all' && dayOver(day) ? ['night'] : partsOf(time));
   /** Late in the day, what is left for a road behind a gate; null when it is not late, not such a road, or one drive no longer fits. */
@@ -309,10 +337,6 @@ export function createScorer(data, opts = {}) {
     const row = rows.get(spotId);
     return row ? siteOf(row.spot, row.score, km, time) : null;
   }
-  const regions = data['regional-profiles'] || [];
-  const region = regionsOf(allSpots, regions);
-  // What 100 means in each region: its best real nights (src/scoring/scale.js).
-  const scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney');
   /** A chance as a score out of 10 against the best real nights for it in the spot's region (null: no reference). */
   const chanceTen = (spot, chance, { group = null, speciesId = null } = {}) => {
     const ref = scale.chance(region.get(spot.id), { group: group ?? (speciesId ? speciesGroup.get(speciesId) : null), speciesId });
@@ -336,7 +360,7 @@ export function createScorer(data, opts = {}) {
   // Only spots in the start point's own region count: a Blue Mountains night
   // is often nothing like a Sydney one.
   const refresh = () => {
-    if (!resolved()) return;
+    if (growing || !resolved()) return;
     setCurrentNight([...rows.values()].filter(inScale).map((r) => r.score.night));
     // Spot tables: each spot's best-night potential, for the spot half of a colour.
     const t = { site: [], siteDay: [], groups: {}, species: {} };
@@ -413,6 +437,27 @@ export function createScorer(data, opts = {}) {
     refresh();
   }
 
+  // Areas joining (src/areas.js). The new spots are scored before they count, so
+  // nothing on screen is ever compared with half a region.
+  let growing = null;
+  /** Take in the spots loaded since. Resolves once they are scored; the scores already there never change. */
+  function grow() {
+    growing = (growing ?? Promise.resolve()).then(async () => {
+      const spots = loaded();
+      const had = new Set(allSpots);
+      const added = spots.filter((s) => !had.has(s));
+      if (!added.length) return;
+      readLists(spots);
+      for (const s of added) unscored.delete(s.id);
+      const was = snapshot();
+      snapshotP = was.then((s) => widen(s, added), () => widen(null, added));
+      await scoreAll(added);
+      allSpots = spots;
+    });
+    const mine = growing;
+    return mine.finally(() => { if (growing === mine) { growing = null; refresh(); } });
+  }
+
   // Score every spot up front (one shared forecast, records from a file, so
   // this is quick) so comparisons always cover the same set.
   const whenAll = () => scoreAll(allSpots);
@@ -441,8 +486,17 @@ export function createScorer(data, opts = {}) {
     return pending.get(spot.id);
   }
 
+  /** Load these spots' areas if they are not in yet. Without signal they stay out, and say why. */
+  async function haveAreas(spots) {
+    const out = () => spots.filter((s) => !region.has(s.id));
+    if (!out().length) return;
+    await opts.bring?.(out());
+    for (const s of out()) unscored.set(s.id, 'It has not loaded yet: that needs signal');
+  }
+
   /** Score these spots (a few at a time). Resolves to their rows. */
   async function scoreAll(spots) {
+    await haveAreas(spots);
     const queue = [...spots];
     const out = [];
     const breathe = breather();
@@ -521,6 +575,7 @@ export function createScorer(data, opts = {}) {
 
   /** Score `spots` on each of `dates`, in the background if `quiet`. Resolves to [{ spot, date, score }]. */
   async function scoreWeek(spots, dates = nextDates(), { quiet = false } = {}) {
+    spots = spots.filter((s) => region.has(s.id));
     const jobs = spots.flatMap((s) => dates.map((d) => [s, d]));
     const out = [];
     const breathe = quiet ? breather(20, { quiet }) : breather();
@@ -550,7 +605,8 @@ export function createScorer(data, opts = {}) {
    * @param {object} o { spot, om, date, windows, km }  windows from walkWindows(), or null; km from home; walkId of the walk being judged
    */
   async function scorePast({ spot, om, date: day, windows = null, km = null, walkId = null }) {
-    const rec = await recordsFor(spot);
+    await haveAreas([spot]);
+    const rec = region.has(spot.id) && await recordsFor(spot);
     if (!rec) return null;
     // Judged by what the other walks taught, never by its own finds.
     let others = calibration;
@@ -574,5 +630,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bestChance, chanceTen, date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { bestChance, chanceTen, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

@@ -164,8 +164,12 @@ export function habitatShare(checks = [], routes = [], profiles = [], water = ()
  */
 export const LAND = { floor: 0.6, full: 0.4, avoid: 0.4, cap: 1.5 };
 
-/** @returns {(spotId: string) => (speciesId: string) => number} */
-export function landShare(checks = [], routes = [], profiles = [], water = () => null) {
+/**
+ * @param {Record<string, number>|null} [usual]  Each species' median walk, worked out before from every
+ *   spot in the app, when only some of them are here (src/areas.js). usual() on the result gives it.
+ * @returns {((spotId: string) => (speciesId: string) => number) & { usual: () => Record<string, number> }}
+ */
+export function landShare(checks = [], routes = [], profiles = [], water = () => null, usual = null) {
   const land = new Map(profiles.filter((p) => p.land && (p.land.likes?.length || p.land.avoids?.length)).map((p) => [p.id, p.land]));
   const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
   const at = new Map();
@@ -186,7 +190,7 @@ export function landShare(checks = [], routes = [], profiles = [], water = () =>
   // walk, so better land lifts and poorer land cuts, and the chance shown stays
   // a real chance rather than drifting down everywhere (most walks have little
   // rock face, for example).
-  const typical = new Map();
+  const typical = new Map(Object.entries(usual ?? {}));
   const median = (id, l) => {
     if (!typical.has(id)) {
       const v = [...at.values()].map((t) => raw(t, l, id)).sort((a, b) => a - b);
@@ -194,7 +198,7 @@ export function landShare(checks = [], routes = [], profiles = [], water = () =>
     }
     return typical.get(id);
   };
-  return (spotId) => {
+  const share = (spotId) => {
     const t = at.get(spotId);
     return (id) => {
       const l = t && land.get(id);
@@ -202,6 +206,7 @@ export function landShare(checks = [], routes = [], profiles = [], water = () =>
       return Math.min(raw(t, l, id) / median(id, l), LAND.cap);
     };
   };
+  return Object.assign(share, { usual: () => Object.fromEntries([...land].map(([id, l]) => [id, median(id, l)])) });
 }
 
 /**
@@ -216,8 +221,11 @@ export const FIRE_TESTED = new Set(['copper-tailed-skink', 'eastern-banjo-frog']
 /** Years since a fire still counted as recent, and by when the walk counts as long unburnt; the least a walk keeps (judgement calls). */
 export const FIRE = { recentYears: 5, longYears: 20, floor: 0.7, cap: 1.5 };
 
-/** @returns {(spotId: string) => (speciesId: string) => number} */
-export function fireShare(checks = [], routes = [], profiles = [], year = new Date().getFullYear()) {
+/**
+ * @param {Record<string, number>|null} [usual]  As for landShare, by preference, for this year.
+ * @returns {((spotId: string) => (speciesId: string) => number) & { usual: () => Record<string, number> }}
+ */
+export function fireShare(checks = [], routes = [], profiles = [], year = new Date().getFullYear(), usual = null) {
   const pref = new Map(profiles.filter((p) => FIRE_TESTED.has(p.id) && ['recent', 'long-unburnt'].includes(p.fire?.prefers)).map((p) => [p.id, p.fire.prefers]));
   const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
   const since = new Map();
@@ -230,7 +238,7 @@ export function fireShare(checks = [], routes = [], profiles = [], year = new Da
   }
   const ramp = (y) => Math.min(1, Math.max(0, (y - FIRE.recentYears) / (FIRE.longYears - FIRE.recentYears)));
   const raw = (y, p) => (p === 'recent' ? 1 - (1 - FIRE.floor) * ramp(y) : FIRE.floor + (1 - FIRE.floor) * ramp(y));
-  const typical = new Map();
+  const typical = new Map(Object.entries(usual ?? {}));
   const median = (p) => {
     if (!typical.has(p)) {
       const v = [...since.values()].map((y) => raw(y, p)).sort((a, b) => a - b);
@@ -238,7 +246,7 @@ export function fireShare(checks = [], routes = [], profiles = [], year = new Da
     }
     return typical.get(p);
   };
-  return (spotId) => {
+  const share = (spotId) => {
     const y = since.get(spotId);
     return (id) => {
       const p = pref.get(id);
@@ -246,6 +254,7 @@ export function fireShare(checks = [], routes = [], profiles = [], year = new Da
       return Math.min(raw(y, p) / median(p), FIRE.cap);
     };
   };
+  return Object.assign(share, { usual: () => Object.fromEntries([...new Set(pref.values())].map((p) => [p, median(p)])) });
 }
 
 /** Separate visits that show a water species is found at a walk whatever the map says about water there. */

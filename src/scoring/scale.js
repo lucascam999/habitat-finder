@@ -35,17 +35,23 @@ export function goForTen(ten, { vetoed = false, unit = 'night' } = {}) {
   return { level, word: WORDS[level], fill: t / 10, pct: t * 10, why, unit };
 }
 
+/** Each species' best reference in any region. */
+export function bestAnywhere(records) {
+  const out = {};
+  for (const r of records) for (const [id, v] of Object.entries(r.species ?? {})) out[id] = Math.max(out[id] ?? 0, v);
+  return out;
+}
+
 /**
  * References for each region. Regions not fitted (too few spots) and spots
  * outside every region use the reference region's. A species never seen at
  * a region's spots on its fitted nights takes its best reference in any
- * region, then its group's here.
+ * region, then its group's here (`best`: worked out before, when only some regions are loaded).
  */
-export function makeScale(records = [], referenceId = 'sydney') {
+export function makeScale(records = [], referenceId = 'sydney', best = null) {
   const byId = new Map(records.map((r) => [r.id, r]));
   const fallback = byId.get(referenceId) ?? records[0] ?? null;
-  const anySpecies = new Map();
-  for (const r of records) for (const [id, v] of Object.entries(r.species ?? {})) anySpecies.set(id, Math.max(anySpecies.get(id) ?? 0, v));
+  const anySpecies = new Map(Object.entries(best ?? bestAnywhere(records)));
   const of = (regionId) => byId.get(regionId) ?? fallback;
   return {
     of,

@@ -50,6 +50,7 @@ async function setUp(context, page, world = {}) {
   await page.evaluate(() => navigator.serviceWorker.ready);
   return errors;
 }
+const walks = JSON.parse(readFileSync('data/routes-light.json')).routes.filter((r) => r.options[0]?.mode === 'walk').map((r) => r.id);
 const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
 
 test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
@@ -79,8 +80,8 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   // Every file comes from the phone, and only the list and the first page are asked for.
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  const fromPhone = await page.evaluate(async () => Promise.all(['data/spots.json', 'data/species-profiles.json', 'src/map.js', 'records/routes/' + (await (await fetch('data/spots.json')).json()).spots[0].id + '.json'].map(async (f) => (await fetch(f)).headers.get('x-from-pack'))));
-  expect(fromPhone).toEqual(['1', '1', '1', '1']);
+  const fromPhone = await page.evaluate(async () => Promise.all(['data/spot-index.json', 'data/spot-search.json', 'data/areas/sydney.json', 'data/species-profiles.json', 'src/map.js', 'records/routes/' + (await (await fetch('data/areas/sydney.json')).json()).spots[0].id + '.json'].map(async (f) => (await fetch(f)).headers.get('x-from-pack'))));
+  expect(fromPhone).toEqual(Array(6).fill('1'));
 
   world.offline = true;
   await context.setOffline(true);
@@ -88,7 +89,7 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(btn).toHaveAttribute('data-state', 'offline');
   // Any NSW spot, never opened before, with its line and its climb.
-  const id = await page.evaluate(async () => (await (await fetch('data/routes-light.json')).json()).routes.find((r) => r.options[0]?.mode === 'walk').id);
+  const id = walks[0];
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await expect(page.locator('#tab-spot .profile polyline')).toHaveCount(1);
@@ -157,7 +158,7 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  const id = await page.evaluate(async () => (await (await fetch('data/routes-light.json')).json()).routes.findLast((r) => r.options[0]?.mode === 'walk').id);
+  const id = walks.at(-1);
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await context.setOffline(false);
