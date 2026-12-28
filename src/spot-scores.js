@@ -2,6 +2,7 @@
 // lizards and snakes down the side, day beside night, and under it whatever is
 // behind the box he taps: why, the most likely species, and the weather beside
 // the ideal for them. It took in the old Why this spot card and Most likely list.
+import { hundred } from './scoring/scale.js';
 import { FILTER_KINDS, kindChance, kindOf } from './animals.js';
 import { DAY_GROUP, PART_GROUPS } from './scoring/day.js';
 import { goFor, siteGo } from './scoring/go.js';
@@ -26,7 +27,7 @@ const FIRST = 3;
 export function scoreBoxes(score, sites, taxonOf) {
   const all = PARTS.map((part) => {
     const has = sites[part] && PART_GROUPS[part].some((g) => score.groups[g]?.species.length);
-    return has ? { part, kind: 'all', text: sites[part].ten.toFixed(1), best: `${bestTen(sites[part]).toFixed(1)}/10`, go: siteGo(sites[part]) } : null;
+    return has ? { part, kind: 'all', text: String(hundred(sites[part].ten)), best: `${hundred(bestTen(sites[part]))}/100`, go: siteGo(sites[part]) } : null;
   });
   const kinds = FILTER_KINDS.map((kind) => PARTS.map((part) => {
     const on = sites[part] ? kindChance(score, kind, [part], taxonOf) : null;
@@ -124,8 +125,8 @@ export function spotScores({ score, sites, taxonOf, start, onPick, whyOf, specie
 
   const cell = (b, row, i) => {
     if (!b) return el('span', { class: 'ss-none', role: 'img', 'aria-label': `No ${row.toLowerCase()} ${WORD[PARTS[i]]}` }, '\u2013');
-    const node = el('button', { type: 'button', class: `ss-box go-${b.go.level}`, 'data-box': `${b.part}-${b.kind}`, title: `${b.go.word}: ${b.go.why}`, 'aria-label': `${row} ${WORD[b.part]}: ${b.text}${b.kind === 'all' ? ' out of 10' : ''}, ${b.go.word}` },
-      el('b', {}, b.text, b.kind === 'all' ? el('small', {}, '/10') : null));
+    const node = el('button', { type: 'button', class: `ss-box go-${b.go.level}`, 'data-box': `${b.part}-${b.kind}`, title: `${b.go.word}: ${b.go.why}`, 'aria-label': `${row} ${WORD[b.part]}: ${b.text}${b.kind === 'all' ? ' out of 100' : ''}, ${b.go.word}` },
+      el('b', {}, b.text, b.kind === 'all' ? el('small', {}, '/100') : null));
     node.addEventListener('click', () => { onPick?.({ part: b.part, kind: b.kind }); show(b); });
     buttons.set(b, node);
     return node;

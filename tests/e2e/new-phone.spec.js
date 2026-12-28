@@ -109,9 +109,9 @@ test('the question mark opens the guide and closes again', async ({ page }) => {
   await expect(help).toContainText('Quick start');
   // How scoring works comes straight after the first steps, in plain words.
   await expect(help.locator('.help-part').nth(1)).toHaveAttribute('data-help', 'scoring');
-  await expect(help.getByText('score out of 10')).toBeHidden();
+  await expect(help.getByText('score out of 100 for how good')).toBeHidden();
   await help.locator('summary', { hasText: 'How does scoring work?' }).click();
-  await expect(help.getByText('score out of 10')).toBeVisible();
+  await expect(help.getByText('score out of 100 for how good')).toBeVisible();
   // The disclaimer sits with the safety advice, which starts closed.
   const risk = help.locator('[data-help="safe"]');
   await expect(risk.getByText('at your own risk')).toBeHidden();

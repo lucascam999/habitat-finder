@@ -6,6 +6,8 @@
 // Places stay at the level the app already shows (the spot's area and its
 // public parking). No precise records of any species go on the card.
 
+import { hundred } from './scoring/scale.js';
+
 export const WINDOW = '8 to 11pm'; // the scored walk window (project rules)
 
 /** Forecast line for the hours out, from the scorer's weather summary. */
@@ -36,7 +38,7 @@ export function nightCard(o) {
     hours: o.hours || WINDOW,
     part: o.site?.part === 'day' ? 'by day' : 'tonight',
     when: `${dateText(o.date)}, ${o.hours || WINDOW}`,
-    score: o.site ? o.site.ten.toFixed(1) : null,
+    score: o.site ? String(hundred(o.site.ten)) : null,
     targets: top.map((s) => `${s.name} ${s.pct}%`),
     parking: p?.name || '',
     forecast: forecastText(o.weather),
@@ -111,7 +113,7 @@ export async function cardImage(c) {
     const sw = x.measureText(c.score).width;
     x.fillStyle = C.muted;
     x.font = font(38, 500);
-    x.fillText(`/10 ${c.part}`, L + sw + 16, y + 70);
+    x.fillText(`/100 ${c.part}`, L + sw + 16, y + 70);
     y += 130;
   }
   const section = (label, lines, colour = C.text) => {

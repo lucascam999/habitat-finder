@@ -512,3 +512,16 @@ Later the same day Lucas settled it: for now his walks move no number at all (`W
 ## Found beside the walk, so listed (27 Dec 2026)
 
 The check of chances against real finds (scorecard branch, past.md) found about 35 finds over 80 days of species the walk did not list at all, for example Eastern Water Dragon at Bargo River and five frogs and skinks at Blackheath Glen. A walk's list came from its researched zones and its habitat, so a species the zones left out had no chance there whatever the records said. Now a species with one or more separate visits within 300 m of the walk (`visits` in local records) is listed as possible, zone "Found beside the walk", and its chance comes from the records like any listed species. Threatened species never join this way (their records are hidden), and parks open in daylight only gain day species alone. Across 679 walks this added about 440 species; scores moved by more than 0.3 at 10 walks, Blackheath Glen most (0.8 to 1.3). This fixes a missing listing only: the same check found ranking within lists (Lace Monitor and Mountain Dragon low, Blue-tongue high) is partly posting habits, so those are left until the predictions saved beforehand build up.
+
+## Scores out of 100 against the best real nights (28 Dec 2026)
+
+Lucas asked what the best score near Sydney could ever be. The live scorer was run on every second night of 10 years of real weather (Open-Meteo archive) for all 205 Sydney-region spots. The best any spot ever reached was 4.9 out of 10, a typical summer night's top spot about 2.5, and even a perfect night (season and weather all at 1) about 5.8. The old scale had been set on 26 Dec, before the bush, water, house and land-shape cuts lowered every walk.
+
+Lucas (28 Dec): "10 should just be perfect conditions (as good as it can get)", a Definitely go night should read high whatever the actual chance, and the scores should be out of 100. So:
+
+- Each region's reference is the 98th percentile of the nightly best over real past nights (about the best 7 nights a year): `scripts/fit-score-scale.mjs` writes `data/score-scale.json`, monthly in `score-scale.yml`. For All it is the site value of the region's top spot (night and day apart); for a kind of animal or a species, the chance at its best spot. Regions with fewer than 5 spots, and spots outside every region, use Sydney's. A species never seen at a region's spots takes its best reference elsewhere.
+- Score = 100 x value / reference, capped at 100, as a whole number (`src/scoring/scale.js`). Spots still differ on the same night, a safety veto still makes 0, and missing data is still unscored. The chances shown with a % sign are unchanged.
+- The go word follows the score so the two never disagree: 80 or more Definitely go, 60 Good, 40 Fair, 20 Poor (judgement calls). Day ratings on Today and Plan and the great-night alert still come from night bands.
+- The drive from home no longer counts in the score (it said how far, not how good). A hard track or a walk-in past a locked gate still takes a little off, because it cuts real search time at the spot.
+
+Sydney, before and after (scorer run on 28 Dec): tonight's top spot 3.8 out of 10 became 93; a typical summer night's top spot about 69, 1 summer night in 10 at 97 or more; a poor winter night 5; Bandy-bandy reaches 100 at about a 4% chance.
