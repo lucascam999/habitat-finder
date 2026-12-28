@@ -27,3 +27,13 @@ test('no stop on a walk up there sends anyone to the water', () => {
   }
   assert.deepEqual(bad, [], 'CROC_TEXT in scripts/routes/build.py');
 });
+
+test('a walk up there with tidal water close by never takes anyone to a creek', () => {
+  const up = new Set(readJson('data/spots.json').spots.filter((s) => s.state === 'QLD' && s.location.lat > CROC_COUNTRY_SOUTH).map((s) => s.id));
+  const tidal = new Set(readJson('data/spot-habitat.json').checks.filter((c) => up.has(c.id)).flatMap((c) => c.options.filter((o) => o.tidalM > 0).map((o) => `${c.id}/${o.id}`)));
+  const bad = [];
+  for (const r of readJson('data/routes.json').routes.filter((x) => up.has(x.id))) for (const o of r.options.filter((x) => tidal.has(`${r.id}/${x.id}`))) for (const s of o.stops ?? []) {
+    if (['crossing', 'waterfall', 'creekside'].includes(s.kind)) bad.push(`${r.id}: ${s.title}`);
+  }
+  assert.deepEqual(bad, [], 'turn the walk back before the creek');
+});

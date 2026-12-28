@@ -46,6 +46,7 @@ BOXES = [
     (-20.6, -20.0001, 144.0, 144.7999),  # Porcupine Gorge (28 Dec)
     (-27.6, -27.0001, 150.8, 151.1999),  # Dalby and Lake Broadwater (28 Dec)
     (-26.0, -25.4001, 150.8, 151.3999),  # Auburn River (28 Dec)
+    (-27.8, -27.4001, 151.4, 152.1999),  # Toowoomba (28 Dec)
     (-31.2, -29.8001, 148.4, 150.5999),  # Warrumbungles, Pilliga and Kaputar (27 Dec)
     (-29.6, -28.6001, 150.8, 151.5999),  # New England tablelands, inland side (27 Dec)
     (-29.0, -28.6001, 151.6, 152.1999),  # New England tablelands, Bald Rock and Boonoo Boonoo (27 Dec)
