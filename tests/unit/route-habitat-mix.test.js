@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 // The finished map really has no habitat colour along these.
 const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
   'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
+  // Paperbark forest on land beside the park that the map leaves out.
+  'keatings-lagoon-walk',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 

@@ -481,7 +481,7 @@ def after_gate(spot, spots, access, extra=()):
     parking outside the gate with the shortest real walk to the trackhead,
     along mapped tracks and roads (never a never-walk road). The app draws it
     as a second parking pin and a dotted walk-in line."""
-    if not spot['parking'].get('insideGate'): return None
+    if not spot['parking'].get('insideGate') or spot['parking'].get('noWalkIn'): return None
     acc = {a['id']: a for a in access}
     target = (spot['parking']['lng'], spot['parking']['lat'])
     cands, seen = [], set()
@@ -715,6 +715,8 @@ def main():
                     if inside < 30: continue
                     crossed.append(name)
                     rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+| \(cape york peninsula aboriginal land\)', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                    # A park whose only record is a gate for cars: people can still walk in, and the page says when the gate locks.
+                    rec = rec or next((a for a in access if a['name'].lower() == name.lower() and a['closure'] == 'vehicle-gate' and a['nightWalkInLegal']), None)
                     if rec is None:
                         raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
                     # Walks may enter a park that closes at night (Lucas, 22 Dec): the app

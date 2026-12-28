@@ -240,6 +240,8 @@ COUNCIL_PARKS = [
     ((150.56, -23.36, 150.60, -23.32), LAND, "cover_typ='Base' AND lotplan='10SP246217'"),
     # Lake Broadwater's lakeside recreation area: Queensland Parks says Western Downs Regional Council manages it for visitors (parks.qld.gov.au/parks/lake-broadwater/things-to-do).
     ((151.07, -27.37, 151.11, -27.33), LAND, "cover_typ='Base' AND lotplan='67SP139357'"),
+    # Cattana Wetlands: Cairns Regional Council lists it as its own environmental park with public walks (cairns.qld.gov.au, Cattana Wetlands).
+    ((145.69, -16.84, 145.71, -16.82), LAND, "cover_typ='Base' AND lotplan IN ('2SP305721','3SP305721','5RP865122')"),
 ]
 
 

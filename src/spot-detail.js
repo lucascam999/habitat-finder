@@ -365,7 +365,7 @@ function gateBackup(ctx) {
  * straight-line km to walk back in. Null when the parking is outside.
  */
 export function outsideParking(spot, spots = [], route = null) {
-  if (!spot.parking?.insideGate) return null;
+  if (!spot.parking?.insideGate || spot.parking.noWalkIn) return null;
   // Built route: the real walk along mapped tracks and roads (the dotted line on the map).
   if (route?.afterGate) return { parking: route.afterGate.parking, km: route.afterGate.lengthKm, walked: true, openRoadM: route.afterGate.openRoadM || 0, unconfirmed: !!route.afterGate.parking.unconfirmed, note: route.afterGate.parking.note };
   let best = null;
@@ -414,7 +414,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight${when}.${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight${when}.${otherClose} ${spot.parking.noWalkIn || `Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`}`
           : `Tonight${when} only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
