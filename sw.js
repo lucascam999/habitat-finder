@@ -117,6 +117,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.method === 'POST' && url.href === new URL('open-file', self.registration.scope).href) { e.respondWith(keepShared(req)); return; }
   if (req.method !== 'GET') return;
+  // Parts of downloads and of the background map: no copy to fall back on here, and a slow one says nothing about the signal.
+  if (url.origin === self.location.origin && /\/packs\/\w+\.bin$/.test(url.pathname)) return;
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (url.hostname === 'inaturalist-open-data.s3.amazonaws.com') e.respondWith(photo(req));
   else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS) || req.url.startsWith(TRIP_PLANS)) e.respondWith(forecast(req));
