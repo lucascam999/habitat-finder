@@ -157,6 +157,7 @@ test('species page: four tabs, tips first, and a new species starts on Find it',
   await pane(page, 'About');
   await expect(how).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Good to know' })).toBeVisible();
+  await expect(page.locator('.in-sec', { has: page.getByRole('heading', { name: 'Interesting facts' }) }).locator('li').first()).toContainText('strikes with its mouth shut');
   await pane(page, 'Season');
   await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
   // Time of year lives here, not under where to look.

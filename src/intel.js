@@ -787,6 +787,7 @@ export function renderIntel(root, data, ctx = {}) {
       ['about', 'About', [
         facts.childElementCount ? facts : null,
         section('Good to know', tips?.facts),
+        section('Interesting facts', tips?.odd),
         section('How it lives', ...howItLives(id, p)),
         section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
         section('Notes', para(p.notes || sp.notes)),
