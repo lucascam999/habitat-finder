@@ -41,3 +41,18 @@ print(json.dumps([[i, round(g.length * dot), round(min(g.distance(o) for o in os
     assert.ok(Math.abs(metres - want) < 30, `piece ${i} is ${metres} m`);
   }
 });
+
+test('a track is trusted by who mapped it and what the photo shows', { skip: python('import geopandas, shapely, scipy, requests, PIL').status !== 0 && 'needs geopandas, scipy, requests and pillow' }, () => {
+  const run = python(`
+import importlib.util, json
+import pandas as pd
+spec = importlib.util.spec_from_file_location('photos', 'scripts/own-map/photos.py')
+p = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(p)
+rows = [('path', True, 'nsw-parks', None, ''), ('track', False, 'nsw-fire-trails', None, ''), ('track', False, 'nsw-fire-trails', None, 'not seen'),
+        ('track', False, 'nsw-fire-trails', None, 'part'), ('track', False, 'nsw', None, ''), ('track', False, 'nsw', None, 'seen'), ('track', True, 'qld-park-roads', None, 'not seen')]
+print(json.dumps(p.judge(pd.DataFrame(rows, columns=['type', 'sure', 'src', 'name', 'photo'])).tolist()))
+`);
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), ['high', 'medium', 'low', 'medium', 'low', 'high', 'medium']);
+});
