@@ -1,0 +1,263 @@
+{
+  "id": "fantin-road-koah",
+  "name": "Fantin Road, Koah",
+  "subareaId": "mareeba-koah-dimbulah",
+  "location": {
+    "lat": -16.837,
+    "lng": 145.532,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Fantin Road, start of the drive",
+    "lat": -16.852142,
+    "lng": 145.536173,
+    "note": "Where the drive starts. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "The state land map shows this as public road. Nothing published says whether a gate on it is ever shut at night. Leave any gate as you found it, and do not pass one marked private or locked."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Transportation/RoadsAndTracks/MapServer/10",
+        "title": "Queensland Government roads and tracks map",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "mareeba-shire-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Fantin Road",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Mareeba Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-16.837&lng=145.532&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 17,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marbled-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dubious-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-spotted-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-throated-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "frilled-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creeks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "wood-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-laughing-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "kuranda-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-sedge-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bumpy-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tawny-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "desert-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "javelin-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "freshwater-crocodile",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 5.5,
+    "ascentM": 81,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Cattle and kangaroos on the road",
+    "Creeks can cover the road after rain: never drive through moving water",
+    "Stay on the road: the land beside it is mostly private",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+        "title": "Queensland land register map: this road is public road land, not private land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-16.837&lng=145.532&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road on the state land map. No gate is named on it.",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Koah"
+}

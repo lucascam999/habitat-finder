@@ -298,27 +298,14 @@ def groups():
     return json.loads(Path(__file__).with_name('qld-vegetation.json').read_text())['groups']
 
 
-def ground(box):
-    """Public land, private land and vegetation for the habitat map."""
+def vegetation(box):
+    """[(shape, zone, name, source)] of native bush in the box, whoever owns the land."""
     geom = lambda f: shapely.make_valid(shape(f['geometry']))
-    with ThreadPoolExecutor(5) as pool:
-        parks = pool.submit(query, f'{PARKS}/10', box, "esttype<>'NS'", 'esttype')
-        shut = pool.submit(no_entry, box)
-        public = pool.submit(parcels, box, "tenure IN ('Reserve','State Land')")
-        council = pool.submit(council_parks, box)
-        private = pool.submit(parcels, box, "tenure IN ('Freehold','Lands Lease','Housing Land','Industrial Estates','Railway')")
+    with ThreadPoolExecutor(3) as pool:
         veg = pool.submit(query, ECOSYSTEMS, box, "dbvg1m NOT IN ('non-remnant','water','plantation')", 'dbvg1m', maxAllowableOffset=0.00005)
         regrowth = pool.submit(query, REGROWTH, box, '1=1', 'objectid', maxAllowableOffset=0.00005)
         before = pool.submit(query, BEFORE_CLEARING, box, '1=1', 'dbvg1m', maxAllowableOffset=0.00005)
-    names = groups()
-    parks_council = [geom(f) for f in council.result()]
-    ours = shapely.union_all(parks_council) if parks_council else None
-    freehold = [(geom(f), f) for f in private.result() if f['properties']['tenure'] != 'Lands Lease']
-    if ours is not None: freehold = [(g, f) for g, f in freehold if g.intersection(ours).area < 0.5 * g.area]
-    closed = shapely.union_all(shut.result()) if shut.result() else None
-    open_land = [geom(f) for f in parks.result() + public.result()] + parks_council
-    if closed is not None: open_land = [g.difference(closed) for g in open_land]
-    out = []
+    names, out = groups(), []
     # Regrowth is mapped without saying what grew back: take the vegetation that stood there before clearing.
     grown = shapely.union_all([geom(f) for f in regrowth.result()]) if regrowth.result() else None
     back = [(geom(f).intersection(grown), f) for f in before.result()] if grown is not None else []
@@ -326,8 +313,28 @@ def ground(box):
         code = f['properties'].get('dbvg1m')
         zone, name = names.get(code, (None, None))
         if name and not g.is_empty: out.append((g, zone, name, f'Queensland vegetation group {code}'))
+    return out
+
+
+def ground(box):
+    """Public land, private land and vegetation for the habitat map."""
+    geom = lambda f: shapely.make_valid(shape(f['geometry']))
+    with ThreadPoolExecutor(6) as pool:
+        parks = pool.submit(query, f'{PARKS}/10', box, "esttype<>'NS'", 'esttype')
+        shut = pool.submit(no_entry, box)
+        public = pool.submit(parcels, box, "tenure IN ('Reserve','State Land')")
+        council = pool.submit(council_parks, box)
+        private = pool.submit(parcels, box, "tenure IN ('Freehold','Lands Lease','Housing Land','Industrial Estates','Railway')")
+        veg = pool.submit(vegetation, box)
+    parks_council = [geom(f) for f in council.result()]
+    ours = shapely.union_all(parks_council) if parks_council else None
+    freehold = [(geom(f), f) for f in private.result() if f['properties']['tenure'] != 'Lands Lease']
+    if ours is not None: freehold = [(g, f) for g, f in freehold if g.intersection(ours).area < 0.5 * g.area]
+    closed = shapely.union_all(shut.result()) if shut.result() else None
+    open_land = [geom(f) for f in parks.result() + public.result()] + parks_council
+    if closed is not None: open_land = [g.difference(closed) for g in open_land]
     homes = [g for g, f in freehold if (f['properties']['lot_area'] or 0) <= 4000]
-    return {'public': open_land, 'private': [g for g, _ in freehold], 'lots': homes, 'veg': out}
+    return {'public': open_land, 'private': [g for g, _ in freehold], 'lots': homes, 'veg': veg.result()}
 
 
 # ---- Rock and fire --------------------------------------------------------

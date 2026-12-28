@@ -86,7 +86,7 @@ BOXES = [
     (-16.0, -15.8001, 145.0, 145.5999),  # Bloomfield (28 Dec)
     (-15.8, -15.2001, 144.6, 144.9999),  # Battlecamp Road (28 Dec)
     (-16.8, -16.2001, 144.8, 144.9999),  # Hurricane Road, Mount Carbine (28 Dec)
-    (-19.4, -18.0001, 145.4, 145.7999),  # Mount Fox and Kirrama (28 Dec)
+    (-19.6, -18.0001, 145.4, 145.7999),  # Mount Fox and Kirrama (28 Dec)
     (-20.0, -19.6001, 146.6, 147.1999),  # South of Townsville (28 Dec)
     (-43.8, -40.4001, 144.4, 148.5999),  # Tasmania (28 Dec)
 ]
@@ -204,6 +204,8 @@ def where(sp, boxes):
             use = [n for n in use if SA['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in SA['alias'].items() if i == sp['id'] and n not in use]
         if in_otways:
             use += [n for n, i in OTWAYS.items() if i == sp['id']]
+        if south >= TROPICS_SOUTH and west >= NAMES['tropics']['aliasFrom']:
+            use += [n for n, i in NAMES['tropics']['alias'].items() if i == sp['id']]
         if not use:  # every name of it means another animal here
             continue
         listed = ' OR '.join(f'"{n}"' for n in use)

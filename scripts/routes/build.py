@@ -456,7 +456,11 @@ def load_closed(entries):
         merged = linemerge(unary_union(lines))
         parts = [merged] if merged.geom_type == 'LineString' else list(merged.geoms)
         gate, beyond = Point(m(e['gate'])), Point(m(e['beyond']))
-        ln = min(parts, key=lambda l: l.distance(gate))
+        # A map can hold the same road twice (Lake Morris Road), which cuts the joined
+        # line into scraps, so each line as mapped is a candidate too: of those at
+        # the gate, take the one that gets nearest the far point.
+        near = [l for l in parts + lines if l.distance(gate) <= 30]
+        ln = min(near or parts, key=lambda l: l.distance(beyond) if near else l.distance(gate))
         if ln.distance(gate) > 30: raise SystemExit(f"closedAtNight: gate is {ln.distance(gate):.0f} m from {e['road']}")
         g, b = ln.project(gate), ln.project(beyond)
         piece = substring(ln, g, ln.length) if b > g else substring(ln, 0, g)

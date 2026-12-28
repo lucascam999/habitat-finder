@@ -1,0 +1,33 @@
+{
+  "id": "tablelands-roads",
+  "name": "Tablelands roads",
+  "landManager": "Tablelands Regional Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road where there is room, clear of driveways and gates."
+  },
+  "notes": "Public road on the state land map. Stay on the road: the land beside it is mostly private. Creeks here flood the road in heavy rain, so check Queensland Traffic the same day.",
+  "sources": [
+    {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    },
+    {
+      "url": "https://www.trc.qld.gov.au/roads/",
+      "title": "Tablelands Regional Council: which roads are council and state roads",
+      "checked": "2026-12-28"
+    },
+    {
+      "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+      "title": "Queensland Traffic, Far North: no closure on this road",
+      "checked": "2026-12-28"
+    }
+  ]
+}
