@@ -23,7 +23,7 @@ import { recordsFromFile } from '../../src/scores.js';
 import { FORMAT, numbered, packSpot } from '../../src/spot-index.js';
 import { SEARCH_FILE, packMore } from '../../src/spot-search.js';
 import { notFieldTargets, profileNeeds, profileZones, regionalPriors, regionsOf } from '../../src/scoring/habitat-prior.js';
-import { bestAnywhere } from '../../src/scoring/scale.js';
+import { bestAnywhere, standIns } from '../../src/scoring/scale.js';
 import { fireShare, landShare, waterNeed } from '../../src/spot-habitat.js';
 import { ROOT, sync } from './sync.mjs';
 
@@ -94,6 +94,8 @@ export function makeAreas(root = ROOT) {
       for (const id of into) areas.get(id)?.[name].push(x);
     }
   }
+  // A region with no scale of its own borrows one, which it must have at hand.
+  for (const [id, record] of standIns(data['score-scale'], regions)) areas.get(id)['score-scale'].push(record);
   return { index, search, areas };
 }
 
@@ -102,7 +104,7 @@ export function syncAreas(root = ROOT) {
   const hash = createHash('sha1');
   for (const name of [...FROM.map((n) => `data/${n}.json`), PARK_SPECIES]) hash.update(readFileSync(root + name));
   // The code that makes them counts too.
-  for (const f of ['scripts/records/areas.mjs', 'src/spot-index.js', 'src/areas.js', 'src/scoring/habitat-prior.js', 'src/spot-habitat.js', 'src/frogid-records.js', 'src/closures.js', 'src/spot-search.js', 'src/found-here.js']) hash.update(readFileSync(`${root}${f}`));
+  for (const f of ['scripts/records/areas.mjs', 'src/spot-index.js', 'src/areas.js', 'src/scoring/habitat-prior.js', 'src/scoring/scale.js', 'src/spot-habitat.js', 'src/frogid-records.js', 'src/closures.js', 'src/spot-search.js', 'src/found-here.js']) hash.update(readFileSync(`${root}${f}`));
   const now = hash.update(String(new Date().getFullYear())).digest('hex');
   let was = null;
   try { was = JSON.parse(readFileSync(root + STAMP, 'utf8')); } catch { /* never made */ }

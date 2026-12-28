@@ -10,6 +10,7 @@ import { speciesLink, speciesLinks } from './species-link.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
+import { crocodileWarning } from './crocodiles.js';
 import { hasLines } from './route-lines.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
@@ -518,6 +519,11 @@ export function renderSpotDetail(root, ctx) {
   }
 
   const parts = [head];
+  const croc = crocodileWarning(spot);
+  if (croc) parts.push(el('div', { class: 'gate-warn', role: 'note', 'data-crocodiles': '' },
+    el('div', { class: 'gate-title' }, croc.title),
+    el('div', {}, croc.where),
+    el('div', {}, `${croc.text} `, el('a', { href: croc.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))));
   const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),

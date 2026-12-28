@@ -10,6 +10,8 @@
 // The go word follows the score, so the two never disagree: 8 or more is
 // Definitely go, 6 Good, 4 Fair, 2 Poor, below 2 Don't bother (judgement
 // calls, the same steps as the go colours).
+import { kmBetween } from '../data.js';
+
 /** The go words, the same as BANDS in go.js (kept here so the two files do not import each other). */
 const WORDS = ["Don't bother", 'Poor', 'Fair', 'Good', 'Definitely go'];
 
@@ -41,18 +43,42 @@ export function bestAnywhere(records) {
   for (const r of records) for (const [id, v] of Object.entries(r.species ?? {})) out[id] = Math.max(out[id] ?? 0, v);
   return out;
 }
+/** How far away a fitted region can be and still stand in for one with too few spots, km (a judgement call). */
+const NEAR_KM = 300;
+
+/** The fitted region each unfitted one borrows from: region id to record. */
+export function standIns(records, regions) {
+  const fitted = new Set(records.map((r) => r.id));
+  const centres = new Map(regions.map((r) => [r.id, r.centre]));
+  const nearest = new Map();
+  for (const [id, at] of centres) {
+    if (fitted.has(id) || !at) continue;
+    let best = null;
+    for (const r of records) {
+      const c = centres.get(r.id);
+      const km = c ? kmBetween(at, c) : Infinity;
+      if (km <= NEAR_KM && (!best || km < best.km)) best = { r, km };
+    }
+    if (best) nearest.set(id, best.r);
+  }
+  return nearest;
+}
 
 /**
- * References for each region. Regions not fitted (too few spots) and spots
- * outside every region use the reference region's. A species never seen at
+ * References for each region. A region not fitted (too few spots) uses the
+ * nearest fitted one within NEAR_KM, whose animals and climate are the most
+ * alike: against Sydney's, any wet night in the tropics read 100 out of 100.
+ * With none that close, and for spots outside every region, it is the
+ * reference region's. A species never seen at
  * a region's spots on its fitted nights takes its best reference in any
  * region, then its group's here (`best`: worked out before, when only some regions are loaded).
  */
-export function makeScale(records = [], referenceId = 'sydney', best = null) {
+export function makeScale(records = [], referenceId = 'sydney', regions = [], best = null) {
   const byId = new Map(records.map((r) => [r.id, r]));
   const fallback = byId.get(referenceId) ?? records[0] ?? null;
   const anySpecies = new Map(Object.entries(best ?? bestAnywhere(records)));
-  const of = (regionId) => byId.get(regionId) ?? fallback;
+  const nearest = standIns(records, regions);
+  const of = (regionId) => byId.get(regionId) ?? nearest.get(regionId) ?? fallback;
   return {
     of,
     /** Reference site value for a night or day out. */

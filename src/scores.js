@@ -110,7 +110,7 @@ export function createScorer(data, opts = {}) {
     routesById = new Map((data.routes || []).map((r) => [r.id, r]));
     region = regionsOf(spots, regions);
     // What 100 means in each region: its best real nights (src/scoring/scale.js).
-    scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney', data.everySpot?.bestAnywhere);
+    scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney', regions, data.everySpot?.bestAnywhere);
   }
   readLists(allSpots);
   // Share of the walk worth searching for a species: away from houses, for
