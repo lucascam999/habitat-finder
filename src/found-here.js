@@ -1,7 +1,8 @@
 // "Species expected at this site" on a spot page (Lucas, 27 and 28 Dec 2026): which species turn
 // up at this spot all year, on real records, apart from the scores for today.
 //
-// Kept apart on purpose:
+// Three parts, each opening on a tap (Lucas, 28 Dec 2026): recorded here, one part
+// a source; expected from the habitat; threatened. Kept apart on purpose:
 // - on record around the spot (iNaturalist, FrogID and the wildlife atlases, src/frogid-records.js), ranked;
 // - on a published list for the park or reserve (data/park-species.json), which
 //   says somewhere in the park and never this walk;
@@ -15,7 +16,7 @@ import { photoUrl } from './species-photos.js';
 
 export const PARK_SPECIES = 'data/park-species.json';
 /** Rows shown before "Show all". */
-const FIRST = 6;
+const FIRST = 5;
 /** Judgement calls: from 100 records a spot counts as well surveyed (as in scoring/habitat-prior.js), under 20 the order means little. */
 const WELL = 100;
 const THIN = 20;
@@ -47,6 +48,16 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
     .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0, ...(r.frogid ? { frogid: r.frogid } : {}), ...(r.atlas ? { atlas: r.atlas } : {}) }));
   const seen = here.filter((r) => !r.threatened).sort((a, b) => b.records - a.records || b.visits - a.visits || byName(a, b));
 
+  // The same animals, one list a source, each with that source's own count. Only one
+  // seen on visits but missing from the totals has no count of its own: it is iNaturalist's.
+  const from = (count) => seen.map((r) => ({ ...r, records: count(r) })).filter((r) => r.records > 0).sort((a, b) => b.records - a.records || byName(a, b));
+  const allTime = new Map((record?.species ?? []).map((r) => [r.id, r.allTime]));
+  const sources = {
+    inat: from((r) => { const own = (allTime.get(r.id) ?? 0) - (r.frogid ?? 0) - (r.atlas ?? 0); return own > 0 || r.frogid || r.atlas ? own : r.visits; }),
+    frogid: from((r) => r.frogid ?? 0),
+    atlas: from((r) => r.atlas ?? 0)
+  };
+
   // The spot's own reserve first, then its park.
   const lists = { ...(park?.places?.[spot.accessId] ?? {}), ...(park?.places?.[spot.id] ?? {}) };
   const listed = Object.entries(lists).filter(([id]) => usable(id)).map(([id, p]) => ({ ...of(id), ...p, source: park.sources[p.source] }));
@@ -73,6 +84,8 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
     radiusKm: record?.radiusKm ?? null,
     night: seen.filter((r) => r.night),
     day: seen.filter((r) => !r.night),
+    sources,
+    recorded: seen.length + inPark.length,
     park: inPark,
     threatened: [...threatened.values()].sort(byName),
     expected
@@ -82,15 +95,12 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
 /** How much looking the list rests on, in a sentence or two. */
 export function effortLine(f) {
   if (f.total === null) return 'Nearby records have not been looked up for this spot yet.';
-  const calls = [
-    f.frogid ? ` Frog calls were also recorded with FrogID here on ${plural(f.frogid, 'night')}, 2017 to 2024.` : '',
-    f.atlas ? ` Wildlife surveys and museums recorded frogs here on ${plural(f.atlas, 'day')} since 2000.` : ''
-  ].join('');
-  if (!f.total) return calls ? `Nobody has put a reptile or frog on iNaturalist within ${f.radiusKm} km yet.${calls}` : `Nobody has logged a reptile or frog within ${f.radiusKm} km yet. That means unknown, not empty.`;
+  const heard = f.frogid || f.atlas;
+  if (!f.total) return heard ? `Nobody has put a reptile or frog on iNaturalist within ${f.radiusKm} km yet.` : `Nobody has logged a reptile or frog within ${f.radiusKm} km yet. That means unknown, not empty.`;
   const count = `${plural(f.total, 'reptile and frog record')} within ${f.radiusKm} km, all years.`;
-  if (f.total < THIN) return `Only ${count} Few people have looked here, so plenty more could live here.${calls}`;
-  if (f.total < WELL) return `${count} A fair start, but animals missing from the list may still live here.${calls}`;
-  return `${count} Well looked at, so the top of the list is a good guide.${calls}`;
+  if (f.total < THIN) return `Only ${count} Few people have looked here, so plenty more could live here.`;
+  if (f.total < WELL) return `${count} A fair start, but animals missing from the list may still live here.`;
+  return `${count} Well looked at, so the top of the list is a good guide.`;
 }
 
 /** The small line under a species: how close and how lately. */
@@ -127,76 +137,86 @@ function picture(name, photo) {
   return box;
 }
 
-/** A nested dropdown, like the ones under Water and Rock. */
-const fold = (key, title, note, ...body) => el('details', { class: 'sd-zone', 'data-found': key },
-  el('summary', {}, el('span', { class: 'name' }, title), el('span', { class: 'meta' }, note)), ...body);
+// Which parts are open, kept while the same spot is drawn again (a score or the park lists arriving).
+const opened = { spot: null, keys: new Set() };
+
+/** A part that opens on a tap: its name, a line on what it means, and how many animals. */
+function fold(key, title, note, count, ...body) {
+  const d = el('details', { class: 'fh-fold', 'data-found': key },
+    el('summary', {}, el('span', { class: 'fh-text' }, el('b', {}, title), el('small', {}, note)), count === null ? null : el('b', { class: 'fh-count' }, String(count))),
+    el('div', { class: 'fh-body' }, ...body));
+  d.open = opened.keys.has(key);
+  // On the tap itself, not the later toggle event: a redraw between the two shut it again.
+  d.firstElementChild.addEventListener('click', () => { opened.keys[d.open ? 'delete' : 'add'](key); });
+  return d;
+}
+
+const partOf = (r) => (r.night ? 'After dark' : 'By day');
 
 /**
  * The section for a spot page. `park` is loadParkSpecies or null; the park
  * lists come a moment later and the section is drawn again with them.
  */
 export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], onOpenSpecies }) {
+  if (opened.spot !== spot.id) { opened.spot = spot.id; opened.keys = new Set(); }
   const beside = spot.route.kind === 'public-road' && spot.methods.includes('road-cruise') ? 'road' : 'walk';
   const body = el('div', {});
-  const name = (r) => {
-    const b = el('button', { type: 'button', class: 'linkish fh-go' }, targetMark(r.id), r.name);
-    b.addEventListener('click', () => onOpenSpecies?.(r.id));
-    return r.level ? el('span', { class: 'fh-tagged' }, b, levelTag(r.level)) : b;
-  };
-  const row = (r) => {
+  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+  const meta = (...x) => el('div', { class: 'meta' }, ...x);
+  /** One animal: photo, name, a small line, and what the source says of it on the right. */
+  const row = (r, small, end, more = null) => {
     const b = el('button', { type: 'button', class: 'fh-row', 'data-found-species': r.id },
       picture(r.name, photosOf(r.id)[0]),
-      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), el('small', {}, closeLine(r, beside))),
-      el('span', { class: 'fh-n' }, el('b', {}, String(r.records)), el('small', {}, r.records === 1 ? 'record' : 'records')));
+      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), el('small', {}, small)),
+      end);
     b.addEventListener('click', () => onOpenSpecies?.(r.id));
-    return el('li', {}, b);
+    return el('li', {}, b, more);
   };
-  const ranked = (key, title, rows) => (rows.length ? el('div', { 'data-found': key },
-    el('div', { class: 'label fh-label' }, title),
-    el('ul', { class: 'fh-list' }, ...rows.slice(0, FIRST).map(row)),
-    rows.length > FIRST ? el('details', { class: 'sc-more' }, el('summary', {}, `Show all ${rows.length}`), el('ul', { class: 'fh-list' }, ...rows.slice(FIRST).map(row))) : null) : null);
-  // One list entry with the source's own words and a link to it.
-  const sourced = (r, note) => el('li', {},
-    el('div', { class: 'fh-top' }, name(r), el('span', { class: 'lk' }, note)),
-    r.text ? el('div', { class: 'meta' }, `${r.text} `, el('a', { href: r.source.url, target: '_blank', rel: 'noopener' }, 'Source')) : null);
+  const word = (text) => el('span', { class: 'fh-word' }, text);
+  const number = (n, one) => el('span', { class: 'fh-n' }, el('b', {}, String(n)), el('small', {}, n === 1 ? one : `${one}s`));
+  const list = (items) => el('ul', { class: 'fh-list' }, ...items);
+  const ranked = (items) => [list(items.slice(0, FIRST)), items.length > FIRST ? el('details', { class: 'sc-more' }, el('summary', {}, `Show all ${items.length}`), list(items.slice(FIRST))) : null];
+  const quote = (r) => (r.text ? el('div', { class: 'meta fh-quote' }, `${r.text} `, link(r.source.url, 'Source')) : null);
 
   const draw = (lists, failed = false) => {
     const f = foundHere({ spot, record, speciesById, park: lists, suited });
-    // One block a source, so its name and place are said once. A doubted record keeps the source's words.
-    const bySource = new Map();
+    const { inat, frogid, atlas } = f.sources;
+    // One block a park list, so its name and place are said once. A doubted record keeps the source's words.
+    const byList = new Map();
     for (const r of f.park) {
       if (r.doubt) continue;
       const key = `${r.source.url}|${r.place}`;
-      bySource.set(key, [...(bySource.get(key) ?? []), r]);
+      byList.set(key, [...(byList.get(key) ?? []), r]);
     }
-    const blocks = [...bySource.values()].sort((x, y) => y.length - x.length);
+    const blocks = [...byList.values()].sort((x, y) => y.length - x.length);
     const doubted = f.park.filter((r) => r.doubt);
-    const inat = `https://www.inaturalist.org/observations?lat=${spot.location.lat}&lng=${spot.location.lng}&radius=${f.radiusKm}&taxon_ids=20978,26036&quality_grade=research`;
+    const inatUrl = `https://www.inaturalist.org/observations?lat=${spot.location.lat}&lng=${spot.location.lng}&radius=${f.radiusKm}&taxon_ids=20978,26036&quality_grade=research`;
     body.replaceChildren(...[
-      el('div', { class: 'meta' }, 'What people have recorded around here, all year round. Tonight\u2019s weather makes no difference to this list.'),
-      el('p', { class: 'fh-effort', 'data-found': 'effort' }, effortLine(f)),
-      ranked('night', 'After dark', f.night),
-      ranked('day', 'By day', f.day),
-      el('div', { class: 'sd-zones fh-more' }, ...[
-        f.park.length ? fold('park', 'Also known from the park', String(f.park.length),
-          el('div', { class: 'meta' }, `On a survey or park list, with none logged close by. Somewhere in the park or reserve, not always near this ${beside}.`),
+      fold('recorded', 'Recorded here', 'Seen or heard by real people, any time of year', f.recorded, ...[
+        el('p', { class: 'fh-effort', 'data-found': 'effort' }, effortLine(f)),
+        inat.length ? fold('inat', 'iNaturalist', `Sightings within ${f.radiusKm} km, all years`, inat.length,
+          ...ranked(inat.map((r) => row(r, r.visits || r.last90 ? `${partOf(r)}. ${closeLine(r, beside)}` : partOf(r), number(r.records, 'record')))),
+          meta('People log most finds near houses, roads and trails, so the numbers show what turns up most, not exactly what is most common.'),
+          link(inatUrl, 'See the records on iNaturalist')) : null,
+        frogid.length ? fold('frogid', 'FrogID', 'Frog calls, named by experts', frogid.length,
+          ...ranked(frogid.map((r) => row(r, partOf(r), number(r.records, 'night')))),
+          meta(`Frogs were recorded here on ${plural(f.frogid, 'night')}, 2017 to 2024. From the `, link(FROGID_SOURCE.url, FROGID_SOURCE.title), '.')) : null,
+        atlas.length ? fold('atlas', 'Wildlife surveys and museums', 'From state wildlife records', atlas.length,
+          ...ranked(atlas.map((r) => row(r, partOf(r), number(r.records, 'day')))),
+          meta(`Recorded here on ${plural(f.atlas, 'day')} since 2000. From `, link(ATLAS_PAGE, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.')) : null,
+        f.park.length ? fold('park', 'Park and reserve lists', `Somewhere in the park, not always near this ${beside}`, f.park.length,
           ...blocks.map((rows) => el('div', { class: 'fh-block' },
-            el('div', { class: 'meta' }, `${rows[0].place}, from `, el('a', { href: rows[0].source.url, target: '_blank', rel: 'noopener' }, rows[0].source.title)),
-            el('ul', { class: 'fh-listed' }, ...rows.map((r) => el('li', {}, el('div', { class: 'fh-top' }, name(r), el('span', { class: 'lk' }, yearWords(r)))))))),
-          doubted.length ? el('div', { class: 'fh-block' }, el('div', { class: 'label' }, 'Older records in doubt'), el('ul', { class: 'fh-listed' }, ...doubted.map((r) => sourced(r, yearWords(r))))) : null) : null,
-        f.threatened.length ? fold('threatened', 'Threatened species in the area', String(f.threatened.length),
-          el('div', { class: 'meta' }, `Known from the wider area only. Exact places are kept hidden to protect them, so this does not mean they are on this ${beside}.`),
-          el('ul', { class: 'fh-listed' }, ...f.threatened.map((r) => sourced(r, r.text ? yearWords(r) : 'wider area')))) : null,
-        f.expected.length ? fold('expected', 'Expected, but no record yet', 'estimate',
-          el('div', { class: 'meta' }, 'The habitat suits them, but nobody has logged one nearby. An estimate, not a sighting.'),
-          el('ul', { class: 'fh-listed' }, ...f.expected.map((r) => el('li', {}, el('div', { class: 'fh-top' }, name(r), el('span', { class: 'lk' }, `${r.likelihood}${r.threatened ? ', threatened' : ''}`)))))) : null,
-        zones ? fold('zones', 'What suits each habitat zone', 'estimate', el('div', { class: 'meta' }, 'Potential, never a guarantee.'), zones) : null
+            meta(`${rows[0].place}, from `, link(rows[0].source.url, rows[0].source.title)),
+            list(rows.map((r) => row(r, partOf(r), word(yearWords(r))))))),
+          doubted.length ? el('div', { class: 'fh-block' }, el('div', { class: 'label' }, 'Older records in doubt'), list(doubted.map((r) => row(r, partOf(r), word(yearWords(r)), quote(r))))) : null) : null,
+        failed ? meta('No signal to load the park survey lists.') : null
       ].filter(Boolean)),
-      failed ? el('div', { class: 'meta' }, 'No signal to load the park survey lists.') : null,
-      el('div', { class: 'meta' }, 'People log most finds near houses, roads and trails, and animals that are easy to photograph get logged more. So the numbers show what turns up most, not exactly what is most common.'),
-      f.frogid ? el('div', { class: 'meta' }, 'Frog calls: ', el('a', { href: FROGID_SOURCE.url, target: '_blank', rel: 'noopener' }, FROGID_SOURCE.title), ', named by its experts.') : null,
-      f.atlas ? el('div', { class: 'meta' }, 'Frog surveys: ', el('a', { href: ATLAS_PAGE, target: '_blank', rel: 'noopener' }, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.') : null,
-      f.total ? el('a', { class: 'fh-inat', href: inat, target: '_blank', rel: 'noopener' }, 'See the records on iNaturalist') : null
+      f.expected.length ? fold('expected', 'Expected from the habitat', 'It suits them, but no record yet. An estimate', f.expected.length,
+        list(f.expected.map((r) => row(r, `${partOf(r)}${r.threatened ? '. Threatened' : ''}`, word(r.likelihood))))) : null,
+      f.threatened.length ? fold('threatened', 'Threatened, wider area', 'Exact places are kept hidden to protect them', f.threatened.length,
+        meta(`Known from the wider area only, so this does not mean they are on this ${beside}.`),
+        list(f.threatened.map((r) => row(r, r.text ? yearWords(r) : 'Wider area only', null, quote(r))))) : null,
+      zones ? fold('zones', 'What suits each habitat', `By type of bush along the ${beside}. An estimate`, null, zones) : null
     ].filter(Boolean));
   };
   const got = park?.() ?? null;
