@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseFeed, kindOf } from '../../scripts/park-alerts.mjs';
 import { spotClosure, closuresFor, norm } from '../../src/closures.js';
+import { readFileSync } from 'node:fs';
 
 // Made-up feed in the NPWS shape: one item per park, double-encoded HTML.
 const FEED = `<?xml version="1.0"?><rss><channel><title>Fires, floods and park closures</title>
@@ -146,4 +147,10 @@ test('feed date is the newest build or item date, so a stalled feed shows its ag
   const xml = '<rss><channel><lastBuildDate>Tue, 20 Oct 2026 19:09:41 +1100</lastBuildDate><item><pubDate>Mon, 19 Oct 2026 10:00:00 +1100</pubDate></item></channel></rss>';
   assert.equal(feedDate(xml), '2026-10-20');
   assert.ok(daysBetween(feedDate(xml), '2026-12-26') > STALE_DAYS);
+});
+
+test('only National Parks land names an npwsPark, so the closures job finds a page for it', () => {
+  const access = JSON.parse(readFileSync(new URL('../../data/access.json', import.meta.url), 'utf8')).access;
+  const wrong = access.filter((a) => a.npwsPark && !/National Parks and Wildlife Service/.test(a.landManager)).map((a) => `${a.id}: ${a.landManager}`);
+  assert.deepEqual(wrong, []);
 });

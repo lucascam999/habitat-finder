@@ -276,11 +276,14 @@ export function robotsAllow(robots, path) {
 async function fromParkPages(parks, checked) {
   const pages = parkPages(await get(`${SITE}/sitemap.xml`), parks);
   const failed = [];
+  const missing = [];
   const info = [];
   const apis = new Set();
   for (const [park, slugName] of pages) {
+    // A name with no page on the parks website (a typo, or land National Parks
+    // does not manage) is reported, but does not stop the other parks.
+    if (!slugName) { missing.push(park); continue; }
     try {
-      if (!slugName) throw new Error('no page in the sitemap');
       const pageUrl = `${SITE}/visit-a-park/parks/${slugName}/local-alerts`;
       const { alertsUrl, locationId } = pageInfo(await get(pageUrl));
       if (!alertsUrl || !locationId) throw new Error('page has no data-alerts-url or data-location-id');
@@ -308,7 +311,7 @@ async function fromParkPages(parks, checked) {
   }
   const alerts = info.filter((i) => answers.has(i.alertsUrl))
     .flatMap((i) => parseApi(answers.get(i.alertsUrl), i.park, i.locationId, i.pageUrl, checked));
-  return { alerts, failed, read: info.filter((i) => answers.has(i.alertsUrl)).map((i) => i.park) };
+  return { alerts, failed, missing, read: info.filter((i) => answers.has(i.alertsUrl)).map((i) => i.park) };
 }
 
 /** What was read, plus the last known alerts of every park that was not, under the earlier date. */
@@ -332,6 +335,7 @@ async function main() {
   if (source === 'parks') {
     const got = await fromParkPages(parks, checked);
     for (const f of got.failed) console.error(`failed: ${f}`);
+    for (const m of got.missing) console.warn(`not tracked: ${m} has no page on the parks website; fix its npwsPark in records/access`);
     alerts = got.alerts;
     dataAsOf = checked;
     // A park that could not be read keeps its last alerts, so no closure is
