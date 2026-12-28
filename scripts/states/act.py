@@ -185,14 +185,22 @@ UNITS = {'NG': 'grassy-woodland', 'NTG': 'grassy-woodland', 'DNS': 'grassy-woodl
 NOT_BUSH = {'URB', 'EXG', 'PLE', 'UOS', 'EPN', 'EXF', 'EXS', 'EXW', 'APN', 'APE', 'ARB', 'PWR', 'Water', 'Sand'}
 
 
+def public(box):
+    """Land anyone may walk on, for the area finder."""
+    return query(RESERVES, box, fields='OBJECTID') + query(CUSTODIANS, box, PARKS, 'OBJECTID') + zones(box, "LAND_USE_ZONE_CODE_ID='PRZ1'")
+
+
+def forests(box):
+    return []
+
+
 def ground(box):
     """Public land, private land and vegetation for the habitat map."""
     geom = lambda f: shapely.make_valid(shape(f['geometry']))
-    reserves = [geom(f) for f in query(RESERVES, box, fields='OBJECTID')]
-    public = reserves + [geom(f) for f in query(CUSTODIANS, box, PARKS, 'OBJECTID') + zones(box, "LAND_USE_ZONE_CODE_ID='PRZ1'")]
+    open_land = [geom(f) for f in public(box)]
     # Rural and broadacre zones run on under some reserves, which are public all the same.
     leased = [geom(f) for f in zones(box, LEASED)]
-    if public: leased = [g.difference(shapely.union_all(public)) for g in leased]
+    if open_land: leased = [g.difference(shapely.union_all(open_land)) for g in leased]
     veg = []
     for f in query(VEGETATION, box, fields='vegCommunity,umcID,formation,class', maxAllowableOffset=0.00003):
         p = f['properties']
@@ -201,7 +209,7 @@ def ground(box):
         zone = UNITS.get(unit) or (ALPINE.get(p['class']) if form == 'ALPINE COMPLEX' else ZONE.get(form))
         name = re.sub(r'\s+', ' ', (p['vegCommunity'] or '').rsplit('_', 1)[0].replace('\u2013', '-').replace('\u2019', "'")).strip()
         veg.append((geom(f), zone, name, f'ACT {form.capitalize()}'))
-    return {'public': public, 'private': [geom(f) for f in zones(box, f'{HOMES} OR {BUSINESS}')] + [g for g in leased if not g.is_empty], 'lots': [geom(f) for f in lots(box)], 'veg': veg}
+    return {'public': open_land, 'private': [geom(f) for f in zones(box, f'{HOMES} OR {BUSINESS}')] + [g for g in leased if not g.is_empty], 'lots': [geom(f) for f in lots(box)], 'veg': veg}
 
 
 # ---- Rock -----------------------------------------------------------------

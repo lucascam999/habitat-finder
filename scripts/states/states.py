@@ -23,6 +23,9 @@ It may also have:
   for the habitat map. public is land anyone may walk on, private is housing and
   business land, lots are house lots; the last two are cut out of it with a
   margin.
+- public(box): features anyone may walk on, forests(box): state forests, each with
+  stateforestname, and road_land(box): road reserves. Only the area finder (scripts/areas) asks. Without them it reads
+  public land from ground(), which is much slower, and names no forest.
 - no_entry(box): shapes nobody may walk into; aboriginal_places(box): shapes of
   declared places, or None when the state keeps its list private (saved as
   "no-list"). Needs both, or no spot in that state can be checked.

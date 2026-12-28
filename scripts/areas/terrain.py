@@ -93,7 +93,7 @@ RULE = json.loads((ROOT / 'scripts' / 'feasibility' / 'bush-rule.json').read_tex
 def bush_faults(t, r):
     """The same rule as tests/unit/bush-beside.test.js, on a shortlist place (Lucas, 27 Dec 2026)."""
     b, out = t.get('bushBeside'), []
-    if not b: return out
+    if not b or r['kind'] != 'walk': return out  # the rule is for walks: a road through private bush reads as none
     if b['m100'] < RULE['minBeside100']: out.append(f"only {b['m100']}% real bush within 100 m either side: likely park or built-up ground")
     land, f = t.get('land') or {}, RULE['features']
     feature = t.get('near', 0) >= f['near'] or t.get('gully', 0) >= f['gully'] or land.get('rockFace', 0) >= f['rockFace']

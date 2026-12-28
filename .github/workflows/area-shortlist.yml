@@ -73,7 +73,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: tiles-${{ matrix.shard.n }}
-          path: out/zones
+          path: |
+            out/zones
+            out/private
           if-no-files-found: ignore
           retention-days: 7
 
@@ -93,10 +95,10 @@ jobs:
         with: { python-version: '3.12' }
       - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
       - uses: actions/download-artifact@v7
-        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
+        with: { pattern: 'tiles-*', path: habitat, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v7
         if: inputs.tile_shards != ''
-        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true }
+        with: { pattern: 'tiles-*', path: habitat, merge-multiple: true }
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
       - name: Search each square
@@ -128,16 +130,19 @@ jobs:
         with: { pattern: cells-*, path: results }
       - run: python -m pip install 'shapely==2.*' numpy pyarrow rasterio
       - uses: actions/download-artifact@v7
-        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
+        with: { pattern: 'tiles-*', path: habitat, merge-multiple: true, run-id: '${{ inputs.tiles_run || github.run_id }}', github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v7
         if: inputs.tile_shards != ''
-        with: { pattern: 'tiles-*', path: habitat/zones, merge-multiple: true }
+        with: { pattern: 'tiles-*', path: habitat, merge-multiple: true }
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
       - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-first.json
       - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-named.json
       - run: python -I scripts/areas/mark_houses.py shortlist-named.json shortlist-marked.json
+      # The list is usable from here; the land shapes below take the longest.
+      - uses: actions/upload-artifact@v7
+        with: { name: shortlist-early, path: shortlist-marked.json, retention-days: 7 }
       # Water, gullies, rock, ridges and sunny ground beside each line, and which animals each place suits.
       - run: python -m pip install pysheds pyproj scipy
       - name: Land shapes

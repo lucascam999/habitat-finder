@@ -319,17 +319,25 @@ BUILT = ('R2', 'R5', 'RU5', 'E4')
 OPEN = ('C2', 'RE1')
 
 
+def public(box):
+    """Land anyone may walk on, for the area finder."""
+    # A council reserve counts where the land use map and the planning zone both say so.
+    open_zones = shapely.union_all([national.sound(shape(f['geometry'])) for f in zoning(box) if f['properties']['SYM_CODE'] in OPEN])
+    reserves = [national.sound(g).intersection(open_zones) for g, p in rows('landuse', box) if p['descriptio'] in ('RESERVE', 'RECREATION')]
+    return protected(box) + [feature(g, {}) for g in reserves if not g.is_empty]
+
+
+def forests(box):
+    return made([f for f in protected(box) if f['properties']['TYPE'] == 'Forest Reserve'], lambda p: {'stateforestname': p['NAME']})
+
+
 def ground(box):
     """Public land, private land and vegetation for the habitat map."""
     geom = lambda f: national.sound(shape(f['geometry']))
     zone = {f: z['id'] for z in json.loads(ZONE_FILE.read_text())['zones'] for f in z['formations']}
-    parks = [geom(f) for f in protected(box)]
     zoned = zoning(box)
-    # A council reserve counts where the land use map and the planning zone both say so.
-    open_zones = shapely.union_all([geom(f) for f in zoned if f['properties']['SYM_CODE'] in OPEN])
-    reserves = [national.sound(g).intersection(open_zones) for g, p in rows('landuse', box) if p['descriptio'] in ('RESERVE', 'RECREATION')]
     veg = [(geom(f), zone.get(f['properties']['formation']), f['properties']['name'], f['properties']['formation'] or 'Not classified') for f in vegetation(box)]
-    return {'public': parks + [g for g in reserves if not g.is_empty], 'private': [geom(f) for f in zoned if f['properties']['SYM_CODE'] in BUILT],
+    return {'public': [geom(f) for f in public(box)], 'private': [geom(f) for f in zoned if f['properties']['SYM_CODE'] in BUILT],
             'lots': [geom(f) for f in lots(box)], 'veg': veg}
 
 

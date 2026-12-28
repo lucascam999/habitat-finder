@@ -1,6 +1,6 @@
 # Area finder
 
-Finds possible walks and road cruises around any point in NSW from public maps,
+Finds possible walks and road cruises around any point in Australia from public maps,
 with no AI. Every result is **unchecked**: the maps say it can be done, nobody
 has looked. Results are written to a file, never into `records/`.
 
@@ -16,8 +16,10 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
 ## How it works
 
 1. **Tracks and roads** from OpenStreetMap (Overture Maps). A start is where a
-   track on public land meets a road a car can reach without passing a mapped
-   gate. Starts on main roads count only with a mapped car park.
+   track on public land meets a road a car can reach. A gate on an ordinary road
+   is marked, never a reason to leave a place out: it may lock a car in at night,
+   so the page needs the big warning. A gate on a track, or signed private, stops
+   the car. Starts on main roads count only with a mapped car park.
 2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
    on anything else drops the walk. Council bushland zoned C2 but not Crown is
@@ -27,6 +29,9 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    canyon, climb, private, closed or similar. A public track that leads to an
    Aboriginal site is not ruled out; `mark_houses.py` notes a walk that goes inside
    a declared Aboriginal Place, so the full check can look.
+   Outside NSW the land, tracks, creeks and closed areas come from that state's
+   own maps (`scripts/states`); a named track up to 50 m outside public land is
+   kept there with a note, because old land boundaries can be that far out.
 4. **Best walk per start**: up to 2.5 km each way, picked for the most good
    habitat. Sightings are not used: they follow people, not animals.
 5. **Houses**: a walk must not run beside houses and should start near wide
@@ -42,13 +47,17 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    mapped cliff lines.
 7. **Cruises**: 2 to 15 km stretches of named public road with habitat on both
    sides for at least half the way. Short gaps are fine. A stretch ends at a
-   mapped gate or a no-entry area: only road a car can reach from the main road
+   gate that stops cars or a no-entry area: only road a car can reach from the main road
    network counts. Main roads (trunk, primary) and anything signed 90 km/h or
    more are out. Secondary roads stay in, lower in the rank, with traffic listed
    as something to check. Forest tracks count only inside State Forests. A mapped
    place to stop lifts the rank but is not required, because rural pull-offs are
    rarely mapped. The first version (3 km unbroken, mapped car park, no secondary
    roads) found 10 cruises in the whole 100 km area and missed most live ones.
+
+   Bush on private land counts beside a public road (`private-bush`, worth less),
+   because far from the coast nearly all land is large properties. Three or more
+   homes a kilometre rules that out: it is then an acreage suburb.
 
 All limits in `config.json` are judgement calls.
 

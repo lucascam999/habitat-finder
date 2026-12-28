@@ -248,6 +248,15 @@ def estate(box):
     return made(land(box, PARKS), lambda p: {'NAME': park_name(p['name']), 'NAME_SHORT': park_name(p['name']), 'TYPE': p['mmgt_ongrd']})
 
 
+def public(box):
+    """Land anyone may walk on, for the area finder."""
+    return land(box, PARKS + BUSH + ('STATE FOREST',))
+
+
+def forests(box):
+    return made(land(box, ('STATE FOREST',)), lambda p: {'stateforestname': re.sub(r'\s+State Forest$', '', p['name'] or '', flags=re.I)})
+
+
 def lots(box):
     """House-sized lots. The checks measure each one again, so the map's own area (stretched by its projection) only trims."""
     return made(shapes(PARCELS, box, 'Shape__Area>150 AND Shape__Area<8000', 'Shape__Area'), lambda p: {'shape_Area': p['Shape__Area'] * 0.62})
