@@ -103,6 +103,9 @@ export function effortLine(f) {
   return `${count} Well looked at, so the top of the list is a good guide.`;
 }
 
+/** How much a source of its own rests on: FrogID's nights, the wildlife atlases' days. */
+export const nightsLine = (f, source) => (source === 'frogid' ? `Frog calls were recorded here on ${plural(f.frogid, 'night')}, 2017 to 2024.` : `Recorded here on ${plural(f.atlas, 'day')} since 2000.`);
+
 /** The small line under a species: how close and how lately. */
 export function closeLine(r, beside) {
   const parts = [];
@@ -200,10 +203,10 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
           link(inatUrl, 'See the records on iNaturalist')) : null,
         frogid.length ? fold('frogid', 'FrogID', 'Frog calls, named by experts', frogid.length,
           ...ranked(frogid.map((r) => row(r, partOf(r), number(r.records, 'night')))),
-          meta(`Frogs were recorded here on ${plural(f.frogid, 'night')}, 2017 to 2024. From the `, link(FROGID_SOURCE.url, FROGID_SOURCE.title), '.')) : null,
+          meta(`${nightsLine(f, 'frogid')} From the `, link(FROGID_SOURCE.url, FROGID_SOURCE.title), '.')) : null,
         atlas.length ? fold('atlas', 'Wildlife surveys and museums', 'From state wildlife records', atlas.length,
           ...ranked(atlas.map((r) => row(r, partOf(r), number(r.records, 'day')))),
-          meta(`Recorded here on ${plural(f.atlas, 'day')} since 2000. From `, link(ATLAS_PAGE, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.')) : null,
+          meta(`${nightsLine(f, 'atlas')} From `, link(ATLAS_PAGE, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.')) : null,
         f.park.length ? fold('park', 'Park and reserve lists', `Somewhere in the park, not always near this ${beside}`, f.park.length,
           ...blocks.map((rows) => el('div', { class: 'fh-block' },
             meta(`${rows[0].place}, from `, link(rows[0].source.url, rows[0].source.title)),

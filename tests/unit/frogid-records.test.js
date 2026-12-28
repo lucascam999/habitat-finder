@@ -5,7 +5,7 @@ import { activity, columns, parseLine, spotRecord } from '../../scripts/frogid/b
 import { applyFrogid, blend } from '../../scripts/frogid/seasons.mjs';
 import { localRecords, withFrogid } from '../../src/frogid-records.js';
 import { countVisits } from '../../src/scoring/local.js';
-import { effortLine, foundHere } from '../../src/found-here.js';
+import { effortLine, foundHere, nightsLine } from '../../src/found-here.js';
 
 // Every record here is made up.
 const col = { who: 0, name: 1, lat: 2, lng: 3, acc: 4, date: 5, time: 6 };
@@ -48,8 +48,10 @@ test('Spot records: FrogID nights and visits join iNaturalist\u2019s, and the pa
   assert.equal(inat.species[0].allTime, 3, 'the file\u2019s own record is left alone');
   assert.equal(withFrogid(inat, undefined), inat);
   const f = foundHere({ spot: { id: 's', zones: [] }, record: got, speciesById: new Map([['a', { id: 'a', commonName: 'A', activity: 'nocturnal' }], ['b', { id: 'b', commonName: 'B', activity: 'nocturnal' }]]) });
-  assert.match(effortLine(f), /4 reptile and frog records.*FrogID here on 6 nights/);
-  assert.match(effortLine({ ...f, total: 0 }), /^Nobody has put .*FrogID/);
+  assert.match(effortLine(f), /4 reptile and frog records/);
+  assert.match(nightsLine(f, 'frogid'), /on 6 nights/);
+  assert.deepEqual(f.sources.inat.map((r) => [r.id, r.records]), [['a', 3]]);
+  assert.match(effortLine({ ...f, total: 0 }), /^Nobody has put .* on iNaturalist/);
 });
 
 test('Season blend: leaves a frog with few nights alone, follows which frogs call, and gives the same twice', () => {
