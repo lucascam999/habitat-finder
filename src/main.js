@@ -66,7 +66,7 @@ import { createSharing } from './sharing.js';
 import { shareCard, takeJoinLink } from './sharing-ui.js';
 import { buildSpotIndex, searchSpots } from './spot-search.js';
 import { trackLoading } from './loading.js';
-import { warningsUrl } from './states.js';
+import { stateOf, warningsUrl } from './states.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
@@ -623,7 +623,7 @@ function timesCard(all, savedSpots) {
     const out = items.filter((x) => partsOf(x.part).includes(part) && matchesTime(x.spot, part));
     return out.filter((x) => !vetoesFor(scoreShown(x.spot, x.score), f.speciesId ? { speciesId: f.speciesId } : { part }).length).length < out.length * SAFE_SHARE;
   };
-  const now = Math.round((Date.now() - Date.parse(localIso(scorer.date, '00:00'))) / 60000);
+  const now = Math.round((Date.now() - Date.parse(localIso(scorer.date, '00:00', stateOf(items[0].spot).timeZone))) / 60000);
   const n = items.length;
   return bestTimesCard({
     day: averaged.day, over: savedSpots ? `${n === 1 ? 'your saved spot' : `your ${n} saved spots`}` : `${n === 1 ? 'the 1 spot' : `${n} spots`} within ${f.radiusKm} km`,

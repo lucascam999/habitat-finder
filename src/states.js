@@ -83,17 +83,20 @@ export const stateOf = (spot) => STATES[spot?.state ?? 'NSW'] ?? STATES.NSW;
 /** The BOM's warnings page for a state. NSW's covers the ACT too. */
 export const warningsUrl = (state) => `https://www.bom.gov.au/${{ VIC: 'vic', QLD: 'qld', SA: 'sa', WA: 'wa' }[state] ?? 'nsw'}/warnings/`;
 
-const offset = (timeZone, at) => {
+/** What the clock says in a zone at a moment, as if it were UTC, in ms. */
+export const offset = (timeZone, at) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(at).map((x) => [x.type, Number(x.value)]));
   return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
 };
 
-/** The app runs on Sydney time. Says so where the local clock is different that night, else null. */
+/** A spot's hours are on its own clock (scoring/local-clock.js). Says so where that is not Sydney's that night, else null. */
 export function clockNote(spot, date) {
   const s = stateOf(spot);
   const at = new Date(`${date}T10:00:00Z`);
   const behind = (offset('Australia/Sydney', at) - offset(s.timeZone, at)) / 60000;
   if (!behind) return null;
-  const by = Math.abs(behind) === 60 ? 'an hour' : Math.abs(behind) === 30 ? 'half an hour' : `${Math.abs(behind) / 60} hours`;
-  return `Times here are Sydney time. Clocks in ${s.name} are ${by} ${behind > 0 ? 'behind' : 'ahead'}.`;
+  const hours = Math.trunc(behind / 60); // how far onLocalClock moves the forecast
+  const rest = behind - hours * 60;
+  if (rest) return `Clocks in ${s.name} are ${Math.abs(rest)} minutes ${rest > 0 ? 'behind' : 'ahead of'} the times shown here.`;
+  return `Times here are local. Clocks in ${s.name} are ${Math.abs(hours) === 1 ? 'an hour' : `${Math.abs(hours)} hours`} ${hours > 0 ? 'behind' : 'ahead of'} Sydney.`;
 }

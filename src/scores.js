@@ -31,6 +31,8 @@ import { visitLift } from './scoring/fidelity.js';
 import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare, coverShare, waterAfterVisits } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 import { timeLeft } from './gate-hours.js';
+import { onLocalClock } from './scoring/local-clock.js';
+import { stateOf } from './states.js';
 import { recentFinds, recentAt } from './scoring/recent.js';
 import { kindChance, kindOf } from './animals.js';
 import { localRecords } from './frogid-records.js';
@@ -150,6 +152,8 @@ export function createScorer(data, opts = {}) {
     return liveRecords.get(spot.id);
   }
 
+  /** A snapshot's forecast at a spot, on the spot's own clock; undefined without one. */
+  const forecastAt = (from, spot) => onLocalClock(from?.byKey[gridKey(spot.location.lat, spot.location.lng)], stateOf(spot).timeZone);
   const listed = new Map(); // spot id -> its species, the same on every date
   /** Score a spot on a date from the snapshot, or { reason } when it cannot be. */
   async function scoreFor(spot, day) {
@@ -157,7 +161,7 @@ export function createScorer(data, opts = {}) {
     snap = s;
     if (!s) return { reason: 'No forecast: the weather service did not answer' };
     if (!rec) return { reason: 'No sighting records for this spot yet' };
-    const om = s.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    const om = forecastAt(s, spot);
     if (!om) return { reason: 'New here, so its forecast is still on the way' };
     const inputs = {};
     try {
@@ -200,15 +204,15 @@ export function createScorer(data, opts = {}) {
     let bd = Infinity;
     for (const s of allSpots) {
       const d = (s.location.lat - place.lat) ** 2 + (s.location.lng - place.lng) ** 2;
-      if (d < bd && snap.byKey[gridKey(s.location.lat, s.location.lng)]) { bd = d; best = s; }
+      if (d < bd && forecastAt(snap, s)) { bd = d; best = s; }
     }
     if (!best) return null;
-    try { return groupInputs(snap.byKey[gridKey(best.location.lat, best.location.lng)], date, gm, best.location); } catch { return null; }
+    try { return groupInputs(forecastAt(snap, best), date, gm, best.location); } catch { return null; }
   }
 
   /** The forecast at one spot on a date, for night and day (`dusk`) animals; null when there is none. */
   function weatherAt(spot, day = date) {
-    const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    const om = forecastAt(snap, spot);
     const at = (id) => { try { return inputsAt(om, day, groupModels.get(id), spot); } catch { return null; } };
     return om ? { night: at('snakes'), dusk: at('dusk') } : null;
   }
@@ -216,7 +220,7 @@ export function createScorer(data, opts = {}) {
   /** Today at a scored spot, half hour by half hour (scoring/times.js), for a Day / Night / All choice; null without a score. */
   function eveningAt(spot, time = 'night') {
     const row = rows.get(spot.id);
-    const om = snap?.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    const om = forecastAt(snap, spot);
     return row && om ? evening(row.score, { om, date, place: spot.location, groupModels: modelsAt(spot, date), profiles: profilesAt(spot), parts: partsOf(time) }) : null;
   }
 
@@ -230,7 +234,7 @@ export function createScorer(data, opts = {}) {
   function stormHours(day = date, from = 15) {
     const level = new Map();
     if (!snap) return { likely: [], possible: [] };
-    for (const om of new Set(allSpots.filter(inArea).map((s) => snap.byKey[gridKey(s.location.lat, s.location.lng)]).filter(Boolean))) {
+    for (const om of new Set(allSpots.filter(inArea).map((s) => forecastAt(snap, s)).filter(Boolean))) {
       for (let h = from; h < 24; h++) {
         const i = timeIndex(om.hourly.time, `${day}T${String(h).padStart(2, '0')}:00`);
         if (i >= 0) level.set(h, Math.max(level.get(h) ?? 0, stormLevel(om, i)));
@@ -245,7 +249,7 @@ export function createScorer(data, opts = {}) {
     const gm = groupModels.get(group);
     if (!snap || !gm) return [];
     const hours = spots.map((s) => {
-      const om = snap.byKey[gridKey(s.location.lat, s.location.lng)];
+      const om = forecastAt(snap, s);
       try { return om ? windowHours(om, date, gm.window.best ? groupInputs(om, date, gm, s.location).window : gm.window) : []; } catch { return []; }
     }).filter((h) => h.length);
     return roughLines(hours, gm.vetoes.find((v) => v.input === 'gustMax')?.above ?? null);
