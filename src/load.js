@@ -1,6 +1,7 @@
 // Browser side: fetch schemas and data files, then check them.
 import { DATASETS, buildSchema, checkAll } from './data.js';
 import { lightSchema } from './route-lines.js';
+import { readPacked } from './packed.js';
 import { AREA_SETS, INDEX, areaFile, createAreas, lastAreas, startLists } from './areas.js';
 
 export async function fetchJson(url, signal) {
@@ -8,6 +9,9 @@ export async function fetchJson(url, signal) {
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.json();
 }
+
+/** One of the many small files (src/packed.js): an area, or a spot's route lines. */
+export const fetchSmall = (url, signal) => readPacked(url, { cache: 'no-cache', signal });
 
 /**
  * Data folder. Tests point this at fixtures with ?data=tests/fixtures/<name>.
@@ -29,7 +33,7 @@ export async function loadAll(dir = dataDir(), { need = () => [], onIssues } = {
   const byArea = dir === 'data';
   const index = byArea ? fetchJson(INDEX) : null;
   index?.catch(() => {}); // dealt with below
-  const early = new Map(byArea ? lastAreas().map((id) => [id, fetchJson(areaFile(id))]) : []);
+  const early = new Map(byArea ? lastAreas().map((id) => [id, fetchSmall(areaFile(id))]) : []);
   for (const p of early.values()) p.catch(() => {});
   const common = fetchJson('schemas/common.json');
   const schemas = {};
@@ -60,7 +64,7 @@ export async function loadAll(dir = dataDir(), { need = () => [], onIssues } = {
   let areas = null;
   if (start?.everySpot) {
     let started = false;
-    areas = createAreas({ data: result.data, schemas, get: fetchJson, early, onIssues: (more) => (started ? onIssues?.(more) : issues.push(...more)) });
+    areas = createAreas({ data: result.data, schemas, get: fetchSmall, early, onIssues: (more) => (started ? onIssues?.(more) : issues.push(...more)) });
     await areas.bring(need(areas, result.data));
     started = true;
   }

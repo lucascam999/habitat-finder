@@ -4,7 +4,7 @@ import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { goForTen, hundred } from './scoring/scale.js';
-import { loadAll, dataDir, fetchJson } from './load.js';
+import { loadAll, dataDir, fetchJson, fetchSmall } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
 import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
@@ -2414,7 +2414,7 @@ async function start() {
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
-  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchJson, savedFile: () => savedJson(ALL_ROUTES), finish,
+  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchSmall, savedFile: () => savedJson(ALL_ROUTES), finish,
     // What the phone keeps answers with no signal too (sw-pack.js).
     online: () => navigator.onLine !== false || Boolean(readKept()),
     lightOf: (id) => spotById.get(id)?.light ?? null });

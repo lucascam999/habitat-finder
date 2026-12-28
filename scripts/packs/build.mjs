@@ -35,7 +35,7 @@ import { FORMAT, makePart, packGeo } from './format.mjs';
 const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement call
 const AREA_ZOOM = 9; // detailed tiles travel in squares this size, so a new spot changes one
 const ROUTE_GROUPS = 16;
-const PHOTO_GROUPS = 32;
+const PHOTO_GROUPS = 8; // for each set of states that share species, so a change fetches a few again, not all
 const AREA_GROUPS = 48; // files, however many areas there are
 /** The checked lists a phone asks for whole. The rest come by area (src/areas.js). */
 export const WHOLE = DATASETS.filter((d) => !AREA_SETS.includes(d)).map((d) => `data/${d}.json`);
@@ -198,11 +198,17 @@ export async function build({ site, version, photos, map, states, out = join(sit
   const idPhotos = (await json(at('data/species-photos.json'))).photos;
   const regions = (await json(at('data/explore-regions.json'))).regions;
   const borders = (await json(new URL('../states/borders.json', import.meta.url))).states;
+  // An animal's photos are in one part however many states it lives in, so the site
+  // holds them once and a second state fetches only what is new to the phone.
+  const codesOf = (k) => [k, ...Object.keys(STATES).filter((c) => STATES[c].packWith === k)];
+  const livesIn = new Map(); // species id -> the states with it, whether or not they are filled yet
+  if (photos) for (const k of Object.keys(STATES)) if (!STATES[k].packWith) for (const id of codesOf(k).flatMap((c) => [...stateSpecies(borders[c], ranges, lookalikes)])) livesIn.set(id, (livesIn.get(id) ?? new Set()).add(k));
+  const photoParts = new Map(); // made once, by name
   const packs = {};
   for (const [code_, state] of Object.entries(STATES)) {
     if (state.packWith || !(states ? states.includes(code_) : state.filled)) continue;
     // A state that comes with this one (`packWith`: the ACT with NSW) is part of it.
-    const codes = [code_, ...Object.keys(STATES).filter((k) => STATES[k].packWith === code_)];
+    const codes = codesOf(code_);
     const covers = (x) => codes.includes(x.state ?? 'NSW');
     const mine = spots.filter(covers);
     const shapes = codes.map((k) => borders[k]);
@@ -241,10 +247,15 @@ export async function build({ site, version, photos, map, states, out = join(sit
         missing.push(path);
         return null;
       };
-      const wanted = new Set(shapes.flatMap((shape) => [...stateSpecies(shape, ranges, lookalikes)]));
-      for (let g = 0; g < PHOTO_GROUPS; g++) {
-        const list = idPhotos.filter((s) => wanted.has(s.id) && groupOf(s.id, PHOTO_GROUPS) === g).flatMap((s) => s.photos);
-        pics.push(await part(`id-photos-${g}`, await Promise.all(list.map((p) => read(`photo/${p.photoId}`, 'id', p.photoId)))));
+      const groups = new Map();
+      for (const s of idPhotos) {
+        if (!livesIn.get(s.id)?.has(code_)) continue;
+        const name = `id-photos-${[...livesIn.get(s.id)].sort().join('-')}-${groupOf(s.id, PHOTO_GROUPS)}`;
+        groups.set(name, [...(groups.get(name) ?? []), ...s.photos]);
+      }
+      for (const [name, list] of [...groups].sort(([a], [b]) => (a < b ? -1 : 1))) {
+        if (!photoParts.has(name)) photoParts.set(name, await part(name, await Promise.all(list.map((p) => read(`photo/${p.photoId}`, 'id', p.photoId)))));
+        pics.push(photoParts.get(name));
       }
       for (const r of regions.filter(covers)) {
         pics.push(await part(`explore-${r.id}`, await Promise.all(r.photos.map((p) => read(`data/explore/${p.file}`, 'explore', p.file.replace(/\.\w+$/, ''))))));
