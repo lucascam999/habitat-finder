@@ -28,6 +28,8 @@ iNaturalist research-grade and needs-ID records timed 7pm to midnight, per 100 o
 - Frogs: the bottom two bands hold up (0.2 and 0.6), but Good and Definitely go barely beat Fair. Frog colours separate bad nights from OK ones well, good from great only weakly.
 - Safety veto nights still had snake records (warm stormy nights); the veto is for safety, not because animals hide.
 
+Refitted 28 Dec 2026 after FrogID went into the frog curves ([`frogid-data.md`](frogid-data.md)): frogs 0.23, 0.77, 1, 0.89, 1.15, and 0.91 on veto nights. The table above is the first fit; the newest is always in `night-bands-check.json`.
+
 ## Limits
 
 - The weather curves were fitted on all years (inat-sydney-weather-fit), so the held-out check covers the cut points, not the curves. It is not fully independent.

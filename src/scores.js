@@ -32,6 +32,7 @@ import { searchedShare } from './feasibility.js';
 import { timeLeft } from './gate-hours.js';
 import { recentFinds, recentAt } from './scoring/recent.js';
 import { kindChance, kindOf } from './animals.js';
+import { localRecords } from './frogid-records.js';
 
 const CONCURRENCY = 4;
 const DAY_TAXA = ['snake', 'lizard', 'turtle'];
@@ -74,7 +75,7 @@ export function createScorer(data, opts = {}) {
   const taxonOf = new Map((data.species || []).map((s) => [s.id, s.taxon]));
   const speciesById = new Map((data.species || []).map((s) => [s.id, s]));
   const threatened = new Set((data.species || []).filter((s) => s.threatened).map((s) => s.id));
-  const fileRecords = new Map((data['local-records'] || []).map((r) => [r.id, r]));
+  const fileRecords = localRecords(data);
   const allSpots = data.spots || [];
   // What similar habitat nearby supports (23 Dec): science first, records refine.
   const habitatFor = regionalPriors(allSpots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []) });

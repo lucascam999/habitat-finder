@@ -423,11 +423,11 @@ test('conditions chart: iNaturalist finds are plotted with the weather at their 
 
 test('peaking this month: shut at first, targets first with their stage, opens a species', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-24T09:00:00Z'));
-  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['golden-crowned-snake', 'giant-burrowing-frog'])));
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['golden-crowned-snake', 'leaf-green-tree-frog'])));
   await openIntel(page);
   const card = page.locator('#tab-intel .pk-card');
   await expect(card.locator('summary')).toContainText('Peaking in December');
-  await expect(card.locator('summary')).toContainText('Your targets at their best: Giant Burrowing Frog');
+  await expect(card.locator('summary')).toContainText('Your targets at their best: Leaf Green Tree Frog');
   await expect(card.locator('[data-peak-id]').first()).toBeHidden();
   // One season answer everywhere: list bars, the filter and the species page agree with the card.
   const bars = (sel) => page.locator(`${sel} .in-months`).first().getAttribute('aria-label');
@@ -435,7 +435,7 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   expect(adder).toBe('Best months: January, February');
   await page.locator('#tab-intel .tool-fold > summary').click();
   await page.getByRole('button', { name: 'Peaking now' }).click();
-  await expect(page.locator('#tab-intel [data-species-id="giant-burrowing-frog"]')).toBeVisible();
+  await expect(page.locator('#tab-intel [data-species-id="leaf-green-tree-frog"]')).toBeVisible();
   await expect(page.locator('#tab-intel [data-species-id="southern-death-adder"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Peaking now' }).click();
   await card.locator('summary').click();

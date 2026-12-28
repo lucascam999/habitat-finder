@@ -32,6 +32,8 @@ jobs:
         run: node scripts/refit-profiles.mjs --cache "$RUNNER_TEMP/inat-cache.json"
       - name: Regional rarity and best months (fair in any climate)
         run: node scripts/fit-regions.mjs --cache "$RUNNER_TEMP/regions-cache.json"
+      - name: Average in FrogID's calendar (data/frogid-activity.json)
+        run: node scripts/frogid/seasons.mjs
       - name: Check weather curves against history
         run: node scripts/fit-weather.mjs --cache "$RUNNER_TEMP/inat-cache.json" --out docs/research/weather-fit.json
       - name: Unit and data tests

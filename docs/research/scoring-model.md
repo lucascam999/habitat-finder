@@ -102,6 +102,8 @@ Sized by `scripts/fit-guilds.mjs` (results in `docs/research/guild-fit.json`): e
 | Tree frogs | Peron's, Eastern Dwarf, Leaf-green, Green, Screaming, Verreaux's | Own 3-day rain curve, nearly flat | 0.8 vs 1 |
 | Everything else | Stream frogs, bell frog and the rest | Frog group curve | 0.5 vs 1, so 2x |
 
+Since 28 Dec 2026 five frogs have their own temperature and rain curves from FrogID (Striped Marsh, Peron's, Leaf Green, Green, Verreaux's), and frog seasons average in FrogID's calendar: [`frogid-data.md`](frogid-data.md).
+
 Judgement calls: banjo and Ornate Burrowing frogs share the Giant Burrowing Frog curve (too few records to fit alone); Uperoleia share the Pseudophryne-led toadlet curve; heavy-rain bins for burrowing frogs had wide intervals, so the curve follows the tracking study and stays full above 5 mm. Next: snakes and geckos by species once enough records exist (the group fits found no rain effect for snakes).
 
 Golden-crowned Snake (21 Dec, after Lucas asked why it scored so low on a 19 C night): `scripts/fit-guilds.mjs --group snakes` found its share of night snake records 1.7 to 4.4 times higher on 16 to 22 C evenings than on 24 C ones, so it now has its own temperature curve (0.75 at 20 C, full from 21.5 C, versus the group's 0.33 and 0.51). Death adders, marsh snakes and blind snakes pooled leaned the other way, towards hot nights; not changed yet (116 records across three species).

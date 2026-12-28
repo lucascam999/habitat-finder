@@ -1,0 +1,50 @@
+name: FrogID records
+
+# Weekly, no AI: if the Australian Museum has put out a new yearly FrogID
+# release, or a new spot has no line yet, read the release again
+# (scripts/frogid/build.mjs), average its calendar into the frog seasons, test
+# and redeploy. Most weeks it asks one question and stops.
+
+on:
+  schedule:
+    - cron: '7 14 * * 3' # Thursday, early morning in Sydney
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  frogid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --max-old-space-size=6000 scripts/frogid/build.mjs --if-new
+      - name: Anything new?
+        id: new
+        run: if [ -z "$(git status --porcelain data)" ]; then echo "yes=false" >> "$GITHUB_OUTPUT"; else echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Seasons, then unit and data tests
+        if: steps.new.outputs.yes == 'true'
+        run: |
+          node scripts/frogid/seasons.mjs
+          npm run test:unit
+      - name: Commit and redeploy (pushes from this job do not trigger other workflows)
+        if: steps.new.outputs.yes == 'true'
+        run: |
+          git config user.name "habitat-finder-frogid"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "FrogID records: newest public release"
+          git pull --rebase
+          git push
+          gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

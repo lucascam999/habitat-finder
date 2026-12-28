@@ -47,6 +47,7 @@
               "records": { "type": "integer", "minimum": 0 },
               "share": { "description": "Share of the region's herp records, shrunk toward the Sydney share.", "$ref": "#/$defs/unit" },
               "season": { "description": "Jan to Dec, 1 = best month in this region, shrunk toward the Sydney season.", "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
+              "seasonBase": { "description": "Frogs only: the season before FrogID's calendar was averaged in (scripts/frogid/seasons.mjs), or null when there was none. The app never reads it.", "type": ["array", "null"], "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
               "seasonWeight": { "$ref": "#/$defs/unit" }
             }
           }
