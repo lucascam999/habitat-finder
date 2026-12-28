@@ -1,0 +1,176 @@
+{
+  "id": "arve-falls-hartz",
+  "name": "Arve Falls, Hartz",
+  "subareaId": "tas-huon",
+  "location": {
+    "lat": -43.21,
+    "lng": 146.771,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Arve Falls car park",
+    "lat": -43.20767,
+    "lng": 146.76949,
+    "note": "The small car park on Hartz Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "hartz-mountains-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Arve Falls, Hartz",
+    "source": {
+      "url": "https://parks.tas.gov.au/explore-our-parks/hartz-mountains-national-park/arve-falls",
+      "title": "Tasmania Parks and Wildlife Service: Arve Falls",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-43.21&lng=146.771&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 30,
+    "last90Days": 4,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Alpine heath and rock",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "tasmanian-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "moss-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-snow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-skink-tasmania",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Subalpine eucalypt woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.2,
+    "ascentM": 32,
+    "surface": "Dirt track, stairs and platform"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Check pool edges and track drains by headlamp from the track.",
+    "Look over wet moss and sedges beside the boardwalk by headlamp. Look only.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges."
+  ],
+  "hazards": [
+    "Stay on the platform side of the rail at the falls",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/explore-our-parks/hartz-mountains-national-park/arve-falls",
+        "title": "Tasmania Parks and Wildlife Service: Arve Falls",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-43.21&lng=146.771&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Southwest",
+  "state": "TAS"
+}

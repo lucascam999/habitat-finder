@@ -1,0 +1,171 @@
+{
+  "id": "mount-gnomon-dial-range",
+  "name": "Mount Gnomon, Dial Range",
+  "subareaId": "tas-north-west",
+  "location": {
+    "lat": -41.174,
+    "lng": 146.03,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Gnomon car park",
+    "lat": -41.17742,
+    "lng": 146.02775,
+    "note": "The car park on Ironcliffe Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 2
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "dial-range-regional-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Dial - Gnomon Track",
+    "source": {
+      "url": "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves/mount-gnomon-lookout",
+      "title": "Tasmania Parks and Wildlife Service: Mount Gnomon lookout",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-41.174&lng=146.03&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 6,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 1.6,
+    "ascentM": 164,
+    "surface": "Dirt track, steep in places"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges.",
+    "All three Tasmanian snakes are out by day. On warm, sunny mornings scan the track ahead and its sunny edges."
+  ],
+  "hazards": [
+    "Turn back before the lookout at night: it is a bare cliff edge with a sheer drop",
+    "Steep, loose sections",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves/mount-gnomon-lookout",
+        "title": "Tasmania Parks and Wildlife Service: Mount Gnomon lookout",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-41.174&lng=146.03&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Riana",
+  "state": "TAS"
+}

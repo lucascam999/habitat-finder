@@ -1,0 +1,41 @@
+{
+  "id": "mount-mangana-bruny",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 20,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "metallic-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-whites-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "tasmanian-tree-skink",
+      "allTime": 5,
+      "last90": 2
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 9,
+      "last90": 0,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-43.365&lng=147.286&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

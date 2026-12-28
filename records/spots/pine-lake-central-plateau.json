@@ -1,0 +1,155 @@
+{
+  "id": "pine-lake-central-plateau",
+  "name": "Pine Lake",
+  "subareaId": "tas-central",
+  "location": {
+    "lat": -41.743,
+    "lng": 146.706,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Pine Lake car park",
+    "lat": -41.74073,
+    "lng": 146.7061,
+    "note": "The car park on Highland Lakes Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "central-plateau-conservation-area",
+  "route": {
+    "kind": "walking-track",
+    "name": "Pine Lake Nature Trail",
+    "source": {
+      "url": "https://parks.tas.gov.au/things-to-do/60-great-short-walks",
+      "title": "Tasmania Parks and Wildlife Service: Pine Lake, 60 Great Short Walks",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-41.743&lng=146.706&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 27,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Alpine heath and rock",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "tasmanian-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-snow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 0.9,
+    "ascentM": 11,
+    "surface": "Boardwalk"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Look over wet moss and sedges beside the boardwalk by headlamp. Look only.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges.",
+    "Clean and dry boots before you come: the frog disease chytrid is a threat here."
+  ],
+  "hazards": [
+    "Snow and ice in the colder months: stay on the boardwalk",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/things-to-do/60-great-short-walks",
+        "title": "Tasmania Parks and Wildlife Service: Pine Lake, 60 Great Short Walks",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-41.743&lng=146.706&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Central Plateau",
+  "state": "TAS"
+}

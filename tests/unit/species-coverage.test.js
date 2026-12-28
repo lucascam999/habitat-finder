@@ -9,7 +9,7 @@ const species = readJson('data/species.json').species;
 const spots = readJson('data/spots.json').spots;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
 const squares = readJson('scripts/species-coverage/recorded.json').squares;
-const { alias, leftOut, north, middle, mallee, lowlands, otways, tropics, southAustralia, westernAustralia } = readJson('scripts/species-coverage/names.json');
+const { alias, leftOut, north, middle, mallee, lowlands, otways, tropics, southAustralia, westernAustralia, tasmania } = readJson('scripts/species-coverage/names.json');
 const HELP = 'see scripts/species-coverage/README.md';
 
 const byName = new Map(species.map((s) => [s.scientificName, s.id]));
@@ -43,7 +43,7 @@ test('names.json points at real species and gives reasons', () => {
   for (const [n, id] of Object.entries(alias)) assert.ok(ids.has(id), `${n}: ${id}`);
   for (const id of [...Object.values(north.alias), ...north.species, ...Object.values(middle.alias)]) assert.ok(ids.has(id), id);
   for (const id of [...tropics.species, ...tropics.notHere]) assert.ok(ids.has(id), id);
-  for (const id of [...Object.values(mallee.alias), ...mallee.notHere, ...Object.values(lowlands.alias), ...Object.values(otways.alias), ...Object.values(southAustralia.alias), ...southAustralia.species, ...southAustralia.notHere, ...Object.values(westernAustralia.alias), ...westernAustralia.species, ...westernAustralia.notHere]) assert.ok(ids.has(id), id);
+  for (const id of [...Object.values(mallee.alias), ...mallee.notHere, ...Object.values(lowlands.alias), ...Object.values(otways.alias), ...Object.values(southAustralia.alias), ...southAustralia.species, ...southAustralia.notHere, ...Object.values(westernAustralia.alias), ...westernAustralia.species, ...westernAustralia.notHere, ...Object.values(tasmania.alias), ...tasmania.species, ...tasmania.notHere]) assert.ok(ids.has(id), id);
   for (const id of middle.species) assert.ok(north.species.includes(id), id);
   for (const [n, why] of Object.entries(leftOut)) assert.ok(why.length > 15 && !byName.has(n), n);
 });
@@ -86,6 +86,13 @@ test('names that mean another animal in South Australia are kept apart there', (
   const west = ([, lng]) => lng < southAustralia.west;
   for (const id of southAustralia.species) assert.ok(rows.get(id).length && rows.get(id).every(west), id);
   for (const id of southAustralia.notHere) assert.ok(!(rows.get(id) || []).some(west), id);
+});
+
+test('names that mean another animal in Tasmania are kept apart there', () => {
+  const rows = new Map(readJson('data/species-ranges.json').ranges.map((r) => [r.id, r.squares]));
+  const south = ([lat]) => lat < tasmania.north;
+  for (const id of tasmania.species) assert.ok(rows.get(id).length && rows.get(id).every(south), id);
+  for (const id of tasmania.notHere) assert.ok(!(rows.get(id) || []).some(south), id);
 });
 
 test('names that mean another animal in Western Australia are kept apart there', () => {

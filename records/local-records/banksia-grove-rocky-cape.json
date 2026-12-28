@@ -1,0 +1,45 @@
+{
+  "id": "banksia-grove-rocky-cape",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 45,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 8,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "eastern-three-lined-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 24,
+      "last90": 1,
+      "visits": 9
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-whites-skink",
+      "allTime": 7,
+      "last90": 1,
+      "visits": 3
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-40.905&lng=145.542&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

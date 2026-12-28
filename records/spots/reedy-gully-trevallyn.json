@@ -1,0 +1,164 @@
+{
+  "id": "reedy-gully-trevallyn",
+  "name": "Reedy Gully, Trevallyn",
+  "subareaId": "tas-launceston",
+  "location": {
+    "lat": -41.444,
+    "lng": 147.098,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hoo Hoo Hut car park",
+    "lat": -41.44465,
+    "lng": 147.09285,
+    "note": "The car park near the Hoo Hoo Hut.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The reserve page says the gates close at sunset. For an evening walk, park on a street outside the reserve and walk in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "trevallyn-nature-recreation-area",
+  "route": {
+    "kind": "walking-track",
+    "name": "Reedy Gully Fire Trail (North)",
+    "source": {
+      "url": "https://parks.tas.gov.au/explore-our-parks/trevallyn-nature-recreation-area",
+      "title": "Tasmania Parks and Wildlife Service: Trevallyn Nature Recreation Area",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-41.444&lng=147.098&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 277,
+    "last90Days": 9,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 77,
+    "surface": "Fire trail"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Check pool edges and track drains by headlamp from the track.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges.",
+    "All three Tasmanian snakes are out by day. On warm, sunny mornings scan the track ahead and its sunny edges."
+  ],
+  "hazards": [
+    "Bikes use these trails",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/explore-our-parks/trevallyn-nature-recreation-area",
+        "title": "Tasmania Parks and Wildlife Service: Trevallyn Nature Recreation Area",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-41.444&lng=147.098&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Trevallyn",
+  "state": "TAS"
+}

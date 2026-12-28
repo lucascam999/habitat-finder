@@ -88,6 +88,7 @@ BOXES = [
     (-16.8, -16.2001, 144.8, 144.9999),  # Hurricane Road, Mount Carbine (28 Dec)
     (-19.4, -18.0001, 145.4, 145.7999),  # Mount Fox and Kirrama (28 Dec)
     (-20.0, -19.6001, 146.6, 147.1999),  # South of Townsville (28 Dec)
+    (-43.8, -40.4001, 144.4, 148.5999),  # Tasmania (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
@@ -106,6 +107,7 @@ ALSO = {
     'eastern-tree-dtella': ['Gehyra variegata'],
     'freckled-monitor': ['Varanus tristis'],
     'water-holding-frog': ['Cyclorana platycephalus'],
+    'moss-froglet': ['Crinia nimba'],
     'ribbon-ctenotus': ['Ctenotus brooksi'], 'yellow-tailed-slider': ['Lerista xanthura'],
 }
 # West of the ranges a plain carpet python is the inland one (isInland in src/scoring/local.js).
@@ -134,6 +136,8 @@ OTWAYS = NAMES['otways']['alias']
 SA = NAMES['southAustralia']
 # Western Australia, the same way (names.json, westernAustralia).
 WA = NAMES['westernAustralia']
+# Tasmania, the same way (names.json, tasmania).
+TAS = NAMES['tasmania']
 
 
 def where(sp, boxes):
@@ -158,10 +162,15 @@ def where(sp, boxes):
             if sp['id'] in WA['notHere'] or sp['id'] in SA['species'] and sp['id'] not in WA['alias'].values():
                 continue
             use = [n for n in names if WA['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in WA['alias'].items() if i == sp['id'] and n not in names]
+            if not use:
+                continue
             listed = ' OR '.join(f'"{n}"' for n in use)
             parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
             continue
         if east > WA['reach'] and sp['id'] in WA['species']:
+            continue
+        in_tas = north < TAS['north']
+        if sp['id'] in (TAS['notHere'] if in_tas else TAS['species']):
             continue
         in_sa = east < SA['west']
         if sp['id'] in (SA['notHere'] if in_sa else SA['species']):
@@ -195,6 +204,8 @@ def where(sp, boxes):
             use = [n for n in use if SA['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in SA['alias'].items() if i == sp['id'] and n not in use]
         if in_otways:
             use += [n for n, i in OTWAYS.items() if i == sp['id']]
+        if not use:  # every name of it means another animal here
+            continue
         listed = ' OR '.join(f'"{n}"' for n in use)
         parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
     return parts

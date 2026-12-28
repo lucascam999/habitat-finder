@@ -1,0 +1,42 @@
+{
+  "id": "south-cape-track-cockle-creek",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 14,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lowland-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "metallic-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tasmanian-sheoak-skink",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tasmanian-tree-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 3,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-43.59&lng=146.879&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

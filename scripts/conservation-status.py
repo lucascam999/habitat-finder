@@ -35,8 +35,8 @@ BIONET = 'https://data.bionet.nsw.gov.au/biosvcapp/odata/SpeciesNames'
 LEVEL = {'Not Listed': 'NL', 'Vulnerable': 'V', 'Endangered': 'E', 'Critically Endangered': 'CE'}
 RED = {'LEAST_CONCERN': 'LC', 'NEAR_THREATENED': 'NT', 'VULNERABLE': 'V', 'ENDANGERED': 'E', 'CRITICALLY_ENDANGERED': 'CE', 'DATA_DEFICIENT': 'DD'}
 LISTED = {'V', 'E', 'CE'}
-LISTS = {'vic': 'dr655', 'qld': 'dr652', 'sa': 'dr653', 'wa': 'dr2201', 'national': 'dr656'}
-LIST_TITLE = {'vic': 'Victorian threatened list', 'qld': 'Queensland threatened list', 'sa': 'South Australian threatened list', 'wa': 'Western Australian threatened list', 'national': 'National (EPBC Act) threatened list'}
+LISTS = {'vic': 'dr655', 'qld': 'dr652', 'sa': 'dr653', 'wa': 'dr2201', 'tas': 'dr654', 'national': 'dr656'}
+LIST_TITLE = {'vic': 'Victorian threatened list', 'qld': 'Queensland threatened list', 'sa': 'South Australian threatened list', 'wa': 'Western Australian threatened list', 'tas': 'Tasmanian threatened list', 'national': 'National (EPBC Act) threatened list'}
 LIST_LEVEL = {'Near Threatened': 'NT', 'Rare': 'NT', 'Vulnerable': 'V', 'Endangered': 'E', 'Critically Endangered': 'CE'}
 # Listed there under an older name, or as the subspecies the app has.
 LIST_NAME = {'vic': {
@@ -58,7 +58,7 @@ NOT_NSW = {'inland-taipan', 'baw-baw-frog', 'collared-delma', 'cooloola-tree-fro
 NOT_NSW |= set(json.loads((pathlib.Path(__file__).resolve().parent / 'species-coverage' / 'names.json').read_text())['tropics']['species']) - {
     'zigzag-velvet-gecko', 'eastern-fat-tailed-gecko', 'eastern-firetail-skink', 'short-footed-frog'}
 
-for state in ('southAustralia', 'westernAustralia'):
+for state in ('southAustralia', 'westernAustralia', 'tasmania'):
     NOT_NSW |= set(json.loads((pathlib.Path(__file__).resolve().parent / 'species-coverage' / 'names.json').read_text())[state]['species'])
 
 TURTLES = {'url': 'https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles', 'title': 'Australian Government: Marine turtles in Australia', 'checked': '2026-12-27'}
@@ -120,7 +120,7 @@ def on_list(sp, key, lists):
     if not level:
         return {}
     return {key: {'level': level, **({'listedAs': name} if name != sp['scientificName'] else {}),
-                  'source': {'url': f'https://lists.ala.org.au/speciesListItem/list/{LISTS[key]}', 'title': f'{LIST_TITLE[key]}{" (listed as Rare)" if key == "sa" and level == "NT" else ""}, copy in the Atlas of Living Australia', 'checked': TODAY}}}
+                  'source': {'url': f'https://lists.ala.org.au/speciesListItem/list/{LISTS[key]}', 'title': f'{LIST_TITLE[key]}{" (listed as Rare)" if key in ("sa", "tas") and level == "NT" else ""}, copy in the Atlas of Living Australia', 'checked': TODAY}}}
 
 
 def stem(word):
@@ -163,6 +163,7 @@ def status_for(sp, rows, lists):
     out.update(on_list(sp, 'qld', lists))
     out.update(on_list(sp, 'sa', lists))
     out.update(on_list(sp, 'wa', lists))
+    out.update(on_list(sp, 'tas', lists))
     level = bool(out)
     if not row:
         out.update(on_list(sp, 'national', lists))
@@ -204,7 +205,7 @@ def main():
             changed += 1
             print(f"{sp['id']}: {levels(sp.get('status')) or 'none'} -> {levels(status) or 'none'}")
         # Another state's list counts when NSW has no such animal.
-        at_home = status and [v for k, v in status.items() if k in (('nsw', 'national') if 'nsw' in status else ('vic', 'qld', 'sa', 'wa', 'national'))]
+        at_home = status and [v for k, v in status.items() if k in (('nsw', 'national') if 'nsw' in status else ('vic', 'qld', 'sa', 'wa', 'tas', 'national'))]
         on_a_list = bool(at_home and {x['level'] for x in at_home} & LISTED)
         if status and not {x['level'] for x in at_home} & (LISTED | {'NT'}):  # on no law's list: the Red List decides, as levelOf in src/status.js does
             on_a_list = status.get('redList', {}).get('level') in LISTED

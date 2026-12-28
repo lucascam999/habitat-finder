@@ -104,6 +104,7 @@ BOXES = [
     (-354, -340, 1160, 1188),  # Western Australia: Shannon, Walpole, Denmark, Albany and the Stirling Range
     (-344, -334, 1194, 1216),  # Western Australia: Stokes and Fitzgerald River
     (-342, -334, 1216, 1234),  # Western Australia: Esperance, Cape Le Grand and Cape Arid
+    (-438, -404, 1444, 1486),  # Tasmania
 ]
 MIN_RECORDS = 2
 

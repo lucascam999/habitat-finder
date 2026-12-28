@@ -75,13 +75,27 @@ export const STATES = {
       contaminated: 'contaminated site',
       licences: 'https://www.dcceew.gov.au/environment/protection/npi'
     }
+  },
+  TAS: {
+    name: 'Tasmania', filled: true, timeZone: 'Australia/Hobart',
+    closures: {
+      who: 'Parks and Wildlife Tasmania', page: ['Parks and Wildlife Tasmania alerts', 'https://parks.tas.gov.au/explore-our-parks/know-before-you-go/alerts'],
+      gaps: { text: 'Road closures and planned burns are not tracked here. Check', links: [['Tasmania Police community alerts', 'https://www.police.tas.gov.au/community-alerts/'], ['TasALERT', 'https://alert.tas.gov.au/']] }
+    },
+    pollution: {
+      link: 'National Pollutant Inventory',
+      none: 'No factory, mine or treatment plant here or just upstream reports to the National Pollutant Inventory, which does not prove the water is clean.',
+      gaps: 'Small sites, old mines, contaminated land, drains, sewer overflows and spills are not on this list.',
+      contaminated: 'contaminated site',
+      licences: 'https://www.dcceew.gov.au/environment/protection/npi'
+    }
   }
 };
 
 export const stateOf = (spot) => STATES[spot?.state ?? 'NSW'] ?? STATES.NSW;
 
 /** The BOM's warnings page for a state. NSW's covers the ACT too. */
-export const warningsUrl = (state) => `https://www.bom.gov.au/${{ VIC: 'vic', QLD: 'qld', SA: 'sa', WA: 'wa' }[state] ?? 'nsw'}/warnings/`;
+export const warningsUrl = (state) => `https://www.bom.gov.au/${{ VIC: 'vic', QLD: 'qld', SA: 'sa', WA: 'wa', TAS: 'tas' }[state] ?? 'nsw'}/warnings/`;
 
 /** What the clock says in a zone at a moment, as if it were UTC, in ms. */
 export const offset = (timeZone, at) => {
