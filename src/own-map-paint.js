@@ -164,7 +164,7 @@ export function painter(store, onMore = () => {}) {
   }
 
   /**
-   * @param {object} job { sort: 'view', 'far' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
+   * @param {object} job { sort: 'view', 'far', 'wide' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
    *   inks, on: from readLayers(), ratio: dots to a pixel for each picture asked for, pins: [[x0, y0, x1, y1]] to
    *   keep names clear of, patience: ms to wait before going without a tile, habitat: { dir, tiles, level, gz, colours,
    *   ring: { lat, lng, km } or null } for a picture of the habitat colours too }

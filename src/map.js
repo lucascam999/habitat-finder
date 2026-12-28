@@ -161,6 +161,7 @@ export function mountMap(el, options = {}) {
   }
   function drawBase() {
     const b = BASEMAPS[el.dataset.basemap];
+    if (own && b.credit) return; // the same map under both, so it never blinks
     own?.remove();
     own = null;
     for (const { credit } of Object.values(BASEMAPS)) if (credit) map.attributionControl.removeAttribution(credit);
@@ -168,7 +169,7 @@ export function mountMap(el, options = {}) {
     setTiles(null);
     if (!ownStore) return; // drawn as soon as the list is read
     map.attributionControl.addAttribution(b.credit);
-    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? b : null); }, onNoHills, habitat: habitatAround, real: habitatNow });
+    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatAround, real: habitatNow });
   }
   openStore().then((s) => { ownStore = s.empty ? null : s; }, () => { ownStore = null; }).then(drawBase);
   function setBasemap(key) {

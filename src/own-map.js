@@ -7,13 +7,14 @@ import { painter } from './own-map-paint.js';
 // Name, height among the map's layers, and the sharpest it is ever drawn: only lines and
 // names need nearly every dot. Three for the view, because the habitat colours would hide tracks
 // and creeks: the ground goes under them, hill shape and detail over them. `far` is a rough
-// picture of the country around, seen past the edges while zooming out, and `world` the
+// picture of the country around, seen past the edges while zooming out, `wide` the same for
+// twice as far, and `world` the
 // coast of this side of the world, for zooming out faster than that. `bush` is the habitat
 // colours of the rough picture, in place of the real ones while those don't fill the screen.
-const PANES = [['world', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['bush', 379, 1], ['shade', 385, 1], ['detail', 390, 2.5]];
+const PANES = [['world', 203, 1], ['wide', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['bush', 379, 1], ['shade', 385, 1], ['detail', 390, 2.5]];
 const PINCHING = 1.4; // sharp enough while fingers move, and ready in a third of the time
 const PAD = 0.2; // drawn past each edge, as a share of the screen, so a small move shows no blank
-const FAR = 2; // zooms further out the rough picture is: four screens across
+const FAR = { far: 2, wide: 4 }; // zooms further out the rough pictures are: four and sixteen screens across
 const WORLD = { zoom: 4.4, from: [18, 88], to: [-62, 192], until: 8.5 }; // what it shows, and the zoom it is hidden from
 const FIRST_MS = 350; // with nothing on screen yet, what has come is drawn after this
 const PATIENCE_MS = 2500; // with an older picture on screen, a whole new one is worth waiting for
@@ -166,14 +167,14 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (gone || mine < shown) return;
     shown = mine;
     canvas.shade.hidden = !done.pictures.shade;
-    abroad = canvas.far.hidden = done.gaps; // they would cover the online map
+    abroad = canvas.far.hidden = canvas.wide.hidden = done.gaps; // they would cover the online map
     box.classList.toggle('own-ground', !done.gaps);
     show(done.pictures, want);
     if (done.noHills) onNoHills();
     onGaps(done.gaps);
     box.dataset.ownMap = `${done.level}`;
     box.dataset.ownMapParts = done.parts;
-    if (mine === turn && !done.gaps) drawFar();
+    if (mine === turn && !done.gaps) drawFar().then(() => drawFar('wide'));
     if (!drawn.world) drawWorld();
   }
 
@@ -188,25 +189,26 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
 
   /** The rough picture, made again only once the map nears its edge, has changed zoom or shows other habitat. */
-  async function drawFar(again = false) {
-    const zoom = map.getZoom() - FAR;
+  async function drawFar(name = 'far', again = false) {
+    const zoom = map.getZoom() - FAR[name];
     if (zoom < 3) return;
-    const d = drawn.far;
-    const colours = habitat();
+    const d = drawn[name];
+    const colours = name === 'far' ? habitat() : null;
     const key = JSON.stringify({ ...colours, tiles: null });
-    if (d && !again && key === coloured && Math.abs(d.zoom - zoom) < 0.8) {
+    if (d && !again && (name === 'wide' || key === coloured) && Math.abs(d.zoom - zoom) < 0.8) {
       const off = map.project(map.getCenter(), d.zoom).subtract(d.origin);
       if (Math.min(off.x / d.w, off.y / d.tall, 1 - off.x / d.w, 1 - off.y / d.tall) > 0.3) return;
     }
-    coloured = key;
-    const want = { ...job('far', map.getCenter(), zoom, 0, { ground: 1 }), patience: 6000, habitat: colours };
+    if (name === 'far') coloured = key;
+    const want = { ...job(name, map.getCenter(), zoom, 0, { ground: 1 }), patience: 6000, habitat: colours };
     want.on = { ...want.on, lines: false, shade: false, tracks: false, gates: false, names: false };
     const done = await brush.paint(want).catch(() => null);
     await still();
     if (!done || gone) return;
-    const { ground: far, bush } = done.pictures;
+    const { ground, bush } = done.pictures;
+    if (name === 'wide') { show({ wide: ground }, want); return; }
     if (!bush) { delete drawn.bush; canvas.bush.hidden = true; }
-    show({ far, ...(bush && { bush }) }, want);
+    show({ far: ground, ...(bush && { bush }) }, want);
   }
 
   let asked = null;
@@ -253,11 +255,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   for (const [name, run] of Object.entries(events)) map.on(name, run);
   window.addEventListener('online', afresh);
   if (!brush.away) document.fonts?.ready.then(afresh);
-  brush.onMore = (sort) => (sort === 'far' ? drawFar(true) : sort === 'world' ? drawWorld() : afresh());
+  brush.onMore = (sort) => (sort === 'far' || sort === 'wide' ? drawFar(sort, true) : sort === 'world' ? drawWorld() : afresh());
   redraw();
   return {
     /** Draw again, after a change of theme or layers. */
-    redraw() { afresh(); if (drawn.far) drawFar(true); if (drawn.world) drawWorld(); },
+    redraw() { afresh(); for (const name of Object.keys(FAR)) if (drawn[name]) drawFar(name, true); if (drawn.world) drawWorld(); },
     place,
     /** The habitat colours may have changed: the rough picture follows. */
     recolour() { if (drawn.far) drawFar(); },
