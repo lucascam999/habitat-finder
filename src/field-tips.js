@@ -75,6 +75,8 @@ export function weatherLine(w, day, place) {
   return `${place ? `Near ${place} ` : ''}${day ? 'today' : 'tonight'}: ${[`${day ? 'up to' : 'about'} ${Math.round(temp)} °C`, sky, rain].filter(Boolean).join(', ')}.`.replace(/^t/, 'T');
 }
 
+const factList = (facts) => (facts?.length ? el('ul', { class: 'ft-facts' }, ...facts.map((f) => el('li', {}, `${f.text} `, sourceLine('Source', f.sources)))) : null);
+
 /**
  * The tips for one species, or null when none are written yet: where to look
  * in this weather, how to spot it, what to plan for, and facts. Tips are null
@@ -84,7 +86,7 @@ export function speciesTips(id, records = [], { weather = null, day = false, pla
   const r = records.find((x) => x.kind === 'species' && x.id === id);
   if (!r) return null;
   const t = sortTips(r.tips, conditionsNow(weather, day));
-  return { look: tipList(t.look), spot: tipList(t.spot), plan: tipList(t.plan), weather: weatherLine(weather, day, place), facts: r.facts?.length ? el('ul', { class: 'ft-facts' }, ...r.facts.map((f) => el('li', {}, `${f.text} `, sourceLine('Source', f.sources)))) : null };
+  return { look: tipList(t.look), spot: tipList(t.spot), plan: tipList(t.plan), weather: weatherLine(weather, day, place), facts: factList(r.facts), odd: factList(r.odd) };
 }
 
 export const TICKS_KEY = 'hf.tipTicks.v1';
