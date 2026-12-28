@@ -1,0 +1,167 @@
+{
+  "id": "coorong-lakes-nature-trail",
+  "name": "Coorong lakes trail",
+  "subareaId": "sa-coorong",
+  "location": {
+    "lat": -36.264,
+    "lng": 139.712,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lakes Nature Trail car park",
+    "lat": -36.26023,
+    "lng": 139.71045,
+    "note": "The Lakes Nature Trail car park on Loop Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "National Parks lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://data.sa.gov.au/data/dataset/roads",
+        "title": "South Australian Government road map",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 1
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "coorong-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Coorong lakes trail",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/coorong-national-park",
+      "title": "National Parks and Wildlife Service SA: Coorong: Lakes Nature Walk Trail",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.264&lng=139.712&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 18,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Coastal mallee and heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-worm-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Salt lakes and soaks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.6,
+    "ascentM": 0,
+    "surface": "Sand and dirt track"
+  },
+  "howTo": [
+    "Listen from the track beside the lakes after rain.",
+    "Shine across open sand between the shrubs for gecko eyeshine.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Lake beds are soft and boggy: stay on the track",
+    "Summer heat and wind can be fierce: carry water",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/coorong-national-park",
+        "title": "National Parks and Wildlife Service SA: Coorong: Lakes Nature Walk Trail",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.264&lng=139.712&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Coorong",
+  "state": "SA"
+}

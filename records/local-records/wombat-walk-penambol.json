@@ -1,0 +1,26 @@
+{
+  "id": "wombat-walk-penambol",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "shingleback",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 2
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.971&lng=140.884&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

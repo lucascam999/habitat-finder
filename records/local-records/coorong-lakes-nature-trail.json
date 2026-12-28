@@ -1,0 +1,31 @@
+{
+  "id": "coorong-lakes-nature-trail",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 18,
+  "species": [
+    {
+      "id": "painted-dragon",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "robust-ctenotus",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 14,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.264&lng=139.712&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
