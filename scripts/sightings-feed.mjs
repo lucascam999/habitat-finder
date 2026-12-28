@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { VISIT_M, nearWalk, taxonMap } from '../src/scoring/local.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fetchNew } from './new-sightings.mjs';
+import { feedText } from './records/carry-over.mjs';
 import { sync } from './records/sync.mjs';
 import { readTurn } from './sightings-turn.mjs';
 
@@ -160,7 +161,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 1100)); // stay well under iNaturalist's rate limit
   }
   const file = new URL('data/sightings.json', ROOT);
-  writeFileSync(file, `${JSON.stringify({ schemaVersion: 1, checked: today, spots: out }, null, 2)}\n`);
+  writeFileSync(file, feedText({ schemaVersion: 1, checked: today, spots: out }));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

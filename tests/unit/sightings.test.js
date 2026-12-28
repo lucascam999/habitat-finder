@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { keepUp, toRecord, feedFor, matchSpecies, daysBack, besideWalk, forScores } from '../../scripts/sightings-feed.mjs';
 import { areaUrl, newBySpot } from '../../scripts/new-sightings.mjs';
 import { turnOf } from '../../scripts/sightings-turn.mjs';
+import { feedText } from '../../scripts/records/carry-over.mjs';
 import { troubles } from '../../scripts/sightings-health.mjs';
 import { feedBySpecies, speciesLine, ago, clock, readNew, withNew, checkedWords } from '../../src/sightings.js';
 import { checkAll } from '../../src/data.js';
@@ -165,4 +166,11 @@ test('daily read: a spot between turns gains new posts and loses what is over 90
   assert.equal(now.source.checked, '2026-12-21');
   assert.match(now.source.url, /&d1=2026-09-22&captive/);
   assert.equal(old.records.length, 3);
+});
+
+test('daily read: the file has a line for each spot and reads the same', () => {
+  const file = { schemaVersion: 1, checked: '2026-12-28', spots: [{ id: 'a', records: [] }, { id: 'b', records: [] }] };
+  assert.deepEqual(JSON.parse(feedText(file)), file);
+  assert.equal(feedText(file).trimEnd().split('\n').length, 4);
+  assert.deepEqual(JSON.parse(feedText({ ...file, spots: [] })).spots, []);
 });
