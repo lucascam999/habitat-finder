@@ -5,6 +5,8 @@
 // from iNaturalist's open data bucket, or from a downloaded state (sw-pack.js),
 // which carries small copies with the same credits.
 
+import { creditLine } from './photo-credit.js';
+
 const BUCKET = 'https://inaturalist-open-data.s3.amazonaws.com/photos';
 
 export const VIEW = {
@@ -13,15 +15,8 @@ export const VIEW = {
   pair: 'Mating pair', defensive: 'Defensive pose', another: 'Another look'
 };
 
-const LICENCE = {
-  cc0: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
-  'cc-by': ['CC BY', 'https://creativecommons.org/licenses/by/4.0/'],
-  'cc-by-sa': ['CC BY-SA', 'https://creativecommons.org/licenses/by-sa/4.0/'],
-  'cc-by-nd': ['CC BY-ND', 'https://creativecommons.org/licenses/by-nd/4.0/'],
-  'cc-by-nc': ['CC BY-NC', 'https://creativecommons.org/licenses/by-nc/4.0/'],
-  'cc-by-nc-sa': ['CC BY-NC-SA', 'https://creativecommons.org/licenses/by-nc-sa/4.0/'],
-  'cc-by-nc-nd': ['CC BY-NC-ND', 'https://creativecommons.org/licenses/by-nc-nd/4.0/']
-};
+/** The licence as people write it. iNaturalist's are all version 4.0. */
+const licenceName = (code) => (code === 'cc0' ? 'CC0' : `CC ${code.slice(3).toUpperCase()} 4.0`);
 
 /** @param {'square'|'small'|'medium'|'large'} size  75, 240, 500 or 1024 px on the long side. */
 export const photoUrl = (photo, size) => `${BUCKET}/${photo.photoId}/${size}.${photo.ext}`;
@@ -42,8 +37,8 @@ function el(tag, attrs = {}, ...kids) {
   node.append(...kids);
   return node;
 }
-const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
-export const credit = (p) => `Photo: ${p.by}, ${LICENCE[p.licence][0]}, via iNaturalist`;
+/** The name, with the licence and iNaturalist's page behind a tap on it. */
+export const photoCredit = (p, sp) => creditLine({ by: p.by, licence: licenceName(p.licence), page: photoSource(p, sp), from: 'iNaturalist' });
 const altFor = (photo, sp) => `${sp.commonName}: ${photo.shows || VIEW[photo.view].toLowerCase()}`;
 /** What the caption says: the ID feature to look for, or just which view it is. */
 export const captionFor = (photo) => (photo.shows ? `Look for: ${photo.shows}` : VIEW[photo.view]);
@@ -91,7 +86,7 @@ export function photoGallery(sp, photos) {
     shownIndex.set(sp.id, i);
     const p = photos[i];
     label.textContent = captionFor(p);
-    caption.textContent = credit(p);
+    caption.textContent = p.by; // tap the photo: the name there opens its licence
     [...dots.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
   }
   track.addEventListener('scroll', () => {
@@ -110,7 +105,7 @@ function openViewer(sp, photos, start, onMove) {
   let index = start;
   const track = el('div', { class: 'pv-track', tabindex: '0', 'aria-label': 'Photos, swipe or use the arrow keys' }, ...photos.map((p) => el('figure', { class: 'pv-slide' },
     el('img', { src: photoUrl(p, 'large'), alt: altFor(p, sp), decoding: 'async' }),
-    el('figcaption', {}, el('b', {}, captionFor(p)), el('span', {}, `Photo: ${p.by}, `, link(LICENCE[p.licence][1], LICENCE[p.licence][0]), ', ', link(photoSource(p, sp), 'iNaturalist'))))));
+    el('figcaption', {}, el('b', {}, captionFor(p)), photoCredit(p, sp)))));
   const count = el('span', { class: 'pv-count' });
   const close = el('button', { type: 'button', class: 'pv-close', 'aria-label': 'Close photos' }, '\u00d7');
   const box = el('dialog', { class: 'pv', 'aria-label': `${sp.commonName} photos` }, el('div', { class: 'pv-top' }, el('span', { class: 'pv-name' }, sp.commonName), count, close), track);

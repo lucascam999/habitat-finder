@@ -7,6 +7,9 @@ import { routeFakeForecast } from './fake-forecast.js';
 const LIVE = 'https://example.github.io';
 const LOCAL = 'http://127.0.0.1:4173';
 
+// A file still on its way when a test ends is not a fault.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+
 async function openLive(page, answer) {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));

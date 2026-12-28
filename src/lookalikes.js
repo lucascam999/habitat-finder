@@ -1,7 +1,7 @@
 // Lookalikes on each Intel species page: the two animals side by side, then
 // the features that separate them. Pairs live in data/lookalikes.json; one
 // record serves both pages, with the open species always on the left.
-import { VIEW, credit, photoUrl } from './species-photos.js';
+import { VIEW, photoCredit, photoUrl } from './species-photos.js';
 
 /** Pairs for one species, turned so it comes first. */
 export function lookalikesFor(id, pairs = []) {
@@ -27,7 +27,7 @@ function side(sp, photo) {
   const img = el('img', { src: photoUrl(photo, 'small'), alt: `${sp.commonName}: ${VIEW[photo.view].toLowerCase()}`, loading: 'lazy', decoding: 'async' });
   const box = el('div', { class: 'lk-photo' }, img);
   img.addEventListener('error', () => { box.classList.add('failed'); box.textContent = 'No photo offline'; });
-  return el('figure', {}, box, el('figcaption', {}, `${VIEW[photo.view]}. ${credit(photo)}`));
+  return el('figure', {}, box, el('figcaption', {}, VIEW[photo.view], photoCredit(photo, sp)));
 }
 
 /**
