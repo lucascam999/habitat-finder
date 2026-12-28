@@ -767,4 +767,4 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 /* In the heading of a closed fold a tap opens the fold, name included; once open, the name is a link. */
 details:not([open]) > summary .sp-link { pointer-events: none; font-weight: inherit; }
 /* Names on photos and rows that open a profile match. The status tag after a name keeps its own weight. */
-.fh-go, .fh-name, .why-name { font-weight: 700; }
+.fh-name, .why-name { font-weight: 700; }

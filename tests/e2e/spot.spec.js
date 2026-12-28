@@ -91,6 +91,8 @@ test('spot detail: a spot with no route says so and still shows species and acce
   await detail.locator('[data-open-all]').click();
   // Park with closing hours: red warning first thing on the page.
   await expect(detail.locator('.gate-warn[data-gate="whole-park"][data-level="warn"]')).toContainText('Whole park closed');
+  // The species parts start closed; what suits each habitat is the last of them.
+  await detail.locator('[data-found="zones"] > summary').click();
   await expect(detail.locator('.sd-zone').first()).toBeVisible();
   await expect(detail).toContainText('Access, parking and hazards');
 });
@@ -355,10 +357,15 @@ test('spot detail: species expected here keeps records, park lists and estimates
   await expect(box).toHaveCount(1);
   await expect(page.locator('#tab-spot details[data-fold="Species by zone"]')).toHaveCount(0);
   await box.locator('> summary').click();
+  // It starts as a few closed parts, each with how many animals.
+  await expect(box.locator('[data-found-species]:visible')).toHaveCount(0);
+  await expect(box.locator('[data-found="recorded"] > summary .fh-count')).toHaveText(/^\d+$/);
+  await box.locator('[data-found="recorded"] > summary').click();
   await expect(box.locator('[data-found="effort"]')).toContainText(/within 2 km, all years/);
-  await expect(box.locator('[data-found="night"] [data-found-species]').first()).toBeVisible();
+  await box.locator('[data-found="inat"] > summary').click();
+  await expect(box.locator('[data-found="inat"] [data-found-species]').first()).toBeVisible();
   // Most records first.
-  const counts = (await box.locator('[data-found="day"] .fh-n b').allTextContents()).map(Number);
+  const counts = (await box.locator('[data-found="inat"] .fh-n b').allTextContents()).map(Number);
   expect(counts.length).toBeGreaterThan(3);
   expect(counts).toEqual([...counts].sort((a, b) => b - a));
   // The park list arrives after the page, each block with its source.
@@ -369,8 +376,11 @@ test('spot detail: species expected here keeps records, park lists and estimates
   await expect(box.locator('[data-found="threatened"] .fh-n')).toHaveCount(0);
   await box.locator('[data-found="zones"] > summary').click();
   await expect(box.locator('[data-found="zones"] .sd-zone').first()).toBeVisible();
+  // What is open stays open when the page is drawn again.
+  await page.locator('#tab-spot .sd-save').click();
+  await expect(box.locator('[data-found="inat"] [data-found-species]').first()).toBeVisible();
   // A tap opens that species in Intel.
-  await box.locator('[data-found-species]').first().click();
+  await box.locator('[data-found="inat"] [data-found-species]').first().click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
 });
 
