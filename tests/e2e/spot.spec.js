@@ -349,9 +349,9 @@ test('spot detail: signal lost with the app open, saved spots still have their l
   testInfo.errors_ = testInfo.errors_.filter((e) => !(/ERR_INTERNET_DISCONNECTED/.test(e) && !/records\/routes/.test(e)));
 });
 
-test('spot detail: usually found here keeps records, park lists and estimates apart @site', async ({ page }) => {
+test('spot detail: species expected here keeps records, park lists and estimates apart @site', async ({ page }) => {
   await ready(page, '#spot=108-management-trail-waterfall-dusk');
-  const box = page.locator('#tab-spot details[data-fold="Usually found here"]');
+  const box = page.locator('#tab-spot details[data-fold="Species expected at this site"]');
   await expect(box).toHaveCount(1);
   await expect(page.locator('#tab-spot details[data-fold="Species by zone"]')).toHaveCount(0);
   await box.locator('> summary').click();
