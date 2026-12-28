@@ -50,6 +50,7 @@ async function seedOldLog(page) {
 }
 
 test('live walk: map with my dot, trail and stops; a find is pinned where I stand', async ({ page, context }) => {
+  test.setTimeout(60000); // up to 26 s on GitHub's machines
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -33.7193, longitude: 151.1501, accuracy: 6 });
   await openLog(page);
