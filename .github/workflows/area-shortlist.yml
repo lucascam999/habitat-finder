@@ -110,6 +110,9 @@ jobs:
       - name: Fetch the map files some states have no live service for
         env: { GH_TOKEN: '${{ github.token }}' }
         run: bash scripts/areas/state-maps.sh "$RADIUS" $CENTRES
+      - name: Fetch the trails OpenStreetMap lacks
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash scripts/trails/get.sh
       - name: Search each square
         run: |
           mkdir results
@@ -152,9 +155,13 @@ jobs:
       - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-first.json
       - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-named.json
       - run: python -I scripts/areas/mark_houses.py shortlist-named.json shortlist-marked.json
+      # Spots already in the app that a trail OpenStreetMap lacks could make bigger.
+      - name: Longer loops and extra routes
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash scripts/trails/get.sh && python -I scripts/areas/extend.py habitat extend.json
       # The list is usable from here; the land shapes below take the longest.
       - uses: actions/upload-artifact@v7
-        with: { name: shortlist-early, path: shortlist-marked.json, retention-days: 7 }
+        with: { name: shortlist-early, path: "shortlist-marked.json\nextend.json", retention-days: 7 }
       # Water, gullies, rock, ridges and sunny ground beside each line, and which animals each place suits.
       - run: python -m pip install pysheds pyproj scipy
       - name: Land shapes

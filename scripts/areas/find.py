@@ -44,6 +44,7 @@ def module(name, rel):
 
 feas = module('feasibility', 'scripts/feasibility/check.py')
 states = feas.states
+extra = feas.extra  # trails and bush roads OpenStreetMap lacks
 
 ENV = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
 SPATIAL = 'https://portal.spatial.nsw.gov.au/server/rest/services'
@@ -211,6 +212,7 @@ class Area:
             osm = pool.submit(overture, self.box, cache)
             got = dict(zip(LAYERS, pool.map(lambda n: layer(n, self.box, cache), LAYERS)))
             osm = osm.result()
+        osm['seg'] = extra.join(osm['seg'], self.box)
         self.took['download'] = round(time.time() - t)
         t = time.time()
         geo = lambda fs: [shapely.make_valid(self.m(shape(f['geometry']))) for f in fs]
@@ -255,7 +257,7 @@ class Area:
         self.housing = shapely.union_all([g.buffer(CFG['houses']['zoneM']) for g in geo(got['housing'])])
         self.map = feas.Map(osm['seg'], osm['inf'])
         for w, r in zip(self.map.ways, osm['seg']):
-            w['noFoot'] = no_foot(r['access_restrictions'])
+            w['noFoot'], w['extra'] = no_foot(r['access_restrictions']), r.get('extra')
         self.load_habitat(Path(habitat))
         self.build_graph()
         self.took['prepare'] = round(time.time() - t)
@@ -347,6 +349,7 @@ class Area:
         gov = np.zeros(len(a), bool)
         if len(self.gov.geometries):
             gov[np.unique(self.gov.query(pts, predicate='dwithin', distance=25)[0])] = True
+        gov |= np.array([bool(ways[i]['extra']) for i in owner], bool)  # these come from a government or park map
         creek = np.zeros(len(a), bool)
         if len(self.creeks.geometries):
             creek[np.unique(self.creeks.query(pts, predicate='dwithin', distance=100)[0])] = True
@@ -364,7 +367,8 @@ class Area:
         for k in idx:
             w = ways[owner[k]]
             self.edges[k] = {'len': float(length[k]), 'zone': zone[k], 'houses': bool(houses[k]), 'cliff': bool(near_cliff[k]), 'gov': bool(gov[k]), 'creek': bool(creek[k]),
-                             'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k])}
+                             'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k]),
+                             'unseen': bool(w['extra']) and w['extra']['public'] != 'yes'}  # on a fire trail map only: about half still show on photos
             self.adj[a[k]].append((b[k], k)); self.adj[b[k]].append((a[k], k))
         # Roads a car can reach from the main network without passing a gate.
         # A gate tagged open to everyone does not stop a car; any other gate might be locked at night.
@@ -466,7 +470,7 @@ class Area:
 
     def value(self, k, used):
         e = self.edges[k]
-        return e['len'] * CFG['zoneWeight'][e['zone']] * (0.15 if e['way'] in used else 1) * (CFG['houses']['worth'] if e['houses'] else 1)
+        return e['len'] * CFG['zoneWeight'][e['zone']] * (0.15 if e['way'] in used else 1) * (CFG['houses']['worth'] if e['houses'] else 1) * (CFG['unseenTrailWorth'] if e['unseen'] else 1)
 
     def best_from(self, head, used):
         """Best there-and-back from one start: most good habitat per outing, on shortest paths up to maxOneWayM.
@@ -591,11 +595,15 @@ class Area:
         if o['endToBusyRoadM'] < F['endToBusyRoadM']: return None, 'turns around beside a main road'
         zones = Counter()
         for e in es: zones[e['zone']] += e['len']
+        added = Counter()
+        for e in es:
+            if self.map.ways[e['way']]['extra']: added[json.dumps(self.map.ways[e['way']]['extra'])] += e['len']
         line = LineString(xy)
         centre = self.ll(line.interpolate(0.5, normalized=True).coords[0])
         mix = {z: round(100 * v / total) for z, v in zones.most_common()}
         score = 10 * sum(v / total * CFG['zoneWeight'][z] for z, v in zones.items())
         return {
+            **({'notOnOsm': {'m': round(sum(added.values())), 'pieces': [json.loads(k) for k, _ in added.most_common(5)]}} if added else {}),
             'id': spot['id'], 'kind': 'walk', 'name': name, 'road': info['road'], 'location': dict(zip(('lat', 'lng'), centre)),
             'parking': {**spot['parking'], 'mappedCarPark': info['lot'], 'gateOnTheWay': info['gate'], 'mainRoad': info['main']}, 'distanceKm': spot['difficulty']['distanceKm'],
             'habitatMix': mix, 'habitatScore': round(score, 1), 'habitats': len([z for z in zones if z != 'none' and zones[z] / total > 0.05]),

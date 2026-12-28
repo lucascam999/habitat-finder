@@ -46,6 +46,9 @@ KX, KY = 111320 * math.cos(math.radians(LAT)), 110574
 spec = importlib.util.spec_from_file_location('states', os.path.join(ROOT, 'scripts', 'states', 'states.py'))
 states = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(states)
+spec = importlib.util.spec_from_file_location('extra', os.path.join(ROOT, 'scripts', 'trails', 'extra.py'))
+extra = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(extra)
 STEP = 10
 FOOT = {'footway', 'path', 'steps', 'track', 'pedestrian', 'cycleway', 'bridleway'}
 MAIN = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary'}
@@ -74,6 +77,8 @@ def fetch(bbox):
         return d.to_table(filter=f if extra is None else f & extra, columns=cols).to_pylist()
     seg = rows('theme=transportation/type=segment', ['names', 'class', 'subclass', 'access_restrictions', 'speed_limits', 'geometry'], pc.field('subtype') == 'road')
     inf = rows('theme=base/type=infrastructure', ['class', 'source_tags', 'geometry'], pc.field('class').isin(['gate', 'lift_gate', 'swing_gate', 'parking']))
+    # Trails only government or park maps have. One its source says is not public stays unmapped here, so a walk on it fails.
+    seg += [r for r in map(extra.as_segment, extra.read(bbox)) if r['extra']['public'] != 'no']
     return seg, inf
 
 def no_cars(r):
