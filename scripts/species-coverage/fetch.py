@@ -85,6 +85,9 @@ BOXES = [
     (-354, -350, 1368, 1370),  # South Australia: Innes, Yorke Peninsula
     (-350, -346, 1356, 1360),  # South Australia: Lincoln
     (-348, -344, 1352, 1356),  # South Australia: Coffin Bay
+    (-332, -328, 1374, 1378),  # South Australia: Whyalla
+    (-308, -302, 1390, 1394),  # South Australia: northern Flinders and Gammon Ranges
+    (-292, -286, 1346, 1352),  # South Australia: Coober Pedy
 ]
 MIN_RECORDS = 2
 

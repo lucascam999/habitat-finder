@@ -1,6 +1,7 @@
 {
   "note": "Atlas of Living Australia names that are not species of their own in Intel. alias: an older or lumped name for a species Intel has. leftOut: not living wild around our spots, with the reason. tests/unit/species-coverage.test.js fails on any recorded name that is in neither list and not in Intel.",
   "alias": {
+    "Rhynchoedura ornata": "eyrean-beaked-gecko",
     "Aprasia pulchella": "pink-tailed-worm-lizard",
     "Cryptoblepharus virgatus": "snake-eyed-skink",
     "Hemiergis decresiensis": "three-toed-earless-skink",
@@ -107,7 +108,6 @@
     "Lerista emmotti": "Noonbah Robust Slider, known only from Queensland (Reptile Database). Two old records near Mungo are taken as mistakes (27 Dec 2026).",
     "Indotyphlops braminus": "Flowerpot Blind Snake, brought in with pot plants from overseas. It lives in gardens and is not a native animal (28 Dec 2026).",
     "Lepidodactylus lugubris": "Mourning Gecko, a house gecko that people have carried around the Pacific. Treated as introduced in south-east Queensland (judgement call, 28 Dec 2026).",
-    "Varanus giganteus": "Perentie, a desert monitor. Records in south-east Queensland, far from its range, are taken as captive or escaped animals (judgement call, 28 Dec 2026).",
     "Varanus mertensi": "Mertens' Water Monitor, from the tropical north. Records in south-east Queensland are taken as captive or escaped animals (judgement call, 28 Dec 2026).",
     "Hydrophis curtus": "A sea snake: never met on a walk. The few records are strandings (judgement call).",
     "Eremiascincus isolepis": "A north-western skink. The two records near Paluma are old names (judgement call).",
@@ -391,7 +391,8 @@
       "Ctenophorus decresii": "tawny-dragon",
       "Suta spectabilis": "mallee-black-headed-snake",
       "Liopholis whitii": "southern-whites-skink",
-      "Austrelaps superbus": "lowland-copperhead"
+      "Austrelaps superbus": "lowland-copperhead",
+      "Rhynchoedura ornata": "eyrean-beaked-gecko"
     },
     "species": [
       "flinders-ranges-rock-skink",
@@ -409,7 +410,7 @@
       "southern-four-toed-slider",
       "swift-rock-dragon",
       "tawny-dragon",
-      "bight-coast-ctenotus"
+      "bight-coast-ctenotus", "bronzeback", "gibber-dragon", "gawler-earless-dragon", "helmeted-gecko", "woomera-slider", "southern-three-toed-slider"
     ],
     "notHere": [
       "three-toed-earless-skink",

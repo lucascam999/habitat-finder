@@ -75,6 +75,9 @@ BOXES = [
     (-35.4, -34.0001, 135.0, 136.3999),  # South Australia: southern Eyre Peninsula (28 Dec)
     (-35.4, -34.0001, 136.8, 137.9999),  # South Australia: Yorke Peninsula (28 Dec)
     (-33.4, -32.0001, 137.8, 138.5999),  # South Australia: Telowie, Mount Remarkable and Quorn (28 Dec)
+    (-33.2, -32.8001, 137.2, 137.7999),  # South Australia: Whyalla (28 Dec)
+    (-30.8, -30.2001, 139.0, 139.3999),  # South Australia: Gammon Ranges (28 Dec)
+    (-29.2, -28.6001, 134.6, 135.1999),  # South Australia: Coober Pedy (28 Dec)
     (-31.8, -31.2001, 138.2, 138.9999),  # South Australia: Wilpena and Ikara-Flinders Ranges (28 Dec)
     (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
 ]
