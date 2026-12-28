@@ -8,6 +8,7 @@
 // is what stops it hopping between parallel tracks. The distances and costs
 // below are judgement calls, tried on made-up wobbly lines over real trails.
 import { metresBetween } from './log-core.js';
+import { readPacked } from './packed.js';
 import { pathMetres } from './walk-core.js';
 import { tilesFor } from './tiles.js';
 
@@ -197,7 +198,7 @@ export function createTrails(dir = 'data/trails') {
   const kept = new Map();
   const get = (name) => {
     if (!kept.has(name)) {
-      kept.set(name, fetch(`${dir}/${name}.json`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      kept.set(name, readPacked(`${dir}/${name}.json`)
         .then((x) => (Array.isArray(x) ? readLines(x) : x)).catch((err) => { kept.delete(name); throw err; }));
     }
     return kept.get(name);

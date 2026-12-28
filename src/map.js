@@ -10,6 +10,7 @@ import { TILE_ZOOM, tilesFor } from './tiles.js';
 import { optionBounds } from './route-lines.js';
 import { heatBounds, heatOpacity, heatPixels } from './heat.js';
 import { ownMap } from './own-map.js';
+import { readPacked } from './packed.js';
 import { openStore } from './own-map-store.js';
 import { inksFor, readLayers } from './own-map-style.js';
 
@@ -766,7 +767,7 @@ export function mountMap(el, options = {}) {
       if (wait) await new Promise((r) => setTimeout(r, wait));
       if (heatFor !== id) return;
       try {
-        const grid = await fetchJson(`${heatDir}/${id}.json`);
+        const grid = await readPacked(`${heatDir}/${id}.json`);
         if (heatFor !== id) return;
         drawHeat(grid);
         onHeat(heat ? 'shown' : 'none', heat && grid);

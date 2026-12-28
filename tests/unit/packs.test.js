@@ -111,6 +111,7 @@ test('a downloaded state: opening the app asks only for the list', async (t) => 
   assert.equal(await w.get('src/main.js?v=1'), 'main 1');
   assert.equal(await w.get('data/spots.json'), '["a","b"]');
   assert.equal(await w.get('data/habitat/zones/1_1.json.gz'), 'zone');
+  assert.equal(await w.get('data/spots.json.gz'), '["a","b"]', 'zipped files on the live site (src/packed.js)');
   const photo = await w.worker.respond({ url: 'https://inaturalist-open-data.s3.amazonaws.com/photos/55/medium.jpg', mode: 'no-cors' });
   assert.equal(photo.headers.get('content-type'), 'image/jpeg');
   assert.deepEqual(w.asked, ['packs/index.json']);
