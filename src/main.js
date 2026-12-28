@@ -1993,9 +1993,19 @@ function showZone(info, data) {
     box.replaceChildren(head, strip);
     // Swiping lights up the pin of the card in the middle.
     if ('IntersectionObserver' in window) {
+      // The map only follows a real swipe: the cards also come into view when a
+      // spot is closed, and the map must stay where it was left.
+      let at = 0;
+      let swiped = false;
+      strip.addEventListener('scroll', () => {
+        if (!strip.clientWidth || strip.scrollLeft === at) return;
+        at = strip.scrollLeft;
+        swiped = true;
+      }, { passive: true });
       cardObserver = new IntersectionObserver((entries) => {
+        if (!strip.clientWidth) { swiped = false; return; }
         const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (seen && strip.scrollLeft > 4) mapCtl?.focusSpot(seen.target.dataset.card);
+        if (seen && strip.scrollLeft > 4) mapCtl?.focusSpot(seen.target.dataset.card, swiped);
       }, { root: strip, threshold: 0.75 });
       for (const c of strip.children) cardObserver.observe(c);
     }
@@ -2548,12 +2558,11 @@ async function start() {
   if (back.view === document.body.dataset.view) restoreScroll(document.getElementById('sheet'), back.scroll);
   keepPlace(() => {
     const view = document.body.dataset.view;
-    const map = view === 'map' && mapCtl?.map;
     return {
       view, from: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || null,
       scroll: document.getElementById('sheet')?.scrollTop || 0, metric: planMetric, day: planDay,
       search: spotSearch?.text() || '', intel: intelApi?.place(), explore: exploreApi?.place(),
-      map: map ? { lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() } : null
+      map: (['map', 'spot'].includes(view) && mapCtl?.browseView()) || null
     };
   });
   // A reload in the middle of a walk goes straight back to the live map.

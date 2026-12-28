@@ -298,6 +298,10 @@ export function mountMap(el, options = {}) {
   let dragKm = null;
   // An open spot shows its colours wherever it is: the ring is hidden then.
   let siteOn = false;
+  let browse = null; // where the map was when a spot was opened: closing it goes back there (Lucas, 28 Dec 2026)
+  // Leaflet ignores a move asked for while a zoom is still easing, so end that zoom first.
+  const settle = () => map._onZoomTransitionEnd();
+  const viewNow = () => ({ lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() });
   function clipCircle() {
     if (siteOn || !filter?.origin || !filter.radiusKm) return null;
     const o = L.latLng(filter.origin.lat, filter.origin.lng);
@@ -790,9 +794,9 @@ export function mountMap(el, options = {}) {
     placeRing();
     drawSpots();
     updateHeat();
-    if ((patch.origin && patch.origin !== before) || (fit && !siteOn)) {
-      showWhole();
-    }
+    const moved = patch.origin && patch.origin !== before;
+    if (moved || fit) browse = null; // a new start point or distance: the old view no longer fits it
+    if (moved || (fit && !siteOn)) showWhole();
   }
   placeRing();
   drawSpots();
@@ -905,6 +909,8 @@ export function mountMap(el, options = {}) {
       bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
     }
     if (!siteOn) {
+      settle();
+      browse = viewNow();
       heat?.layer.remove(); // a walk is looked at on its own ground
       markers.remove(); extras.remove(); ring.remove(); originDot.remove(); handle.remove();
       site.addTo(map);
@@ -929,7 +935,11 @@ export function mountMap(el, options = {}) {
     framed = null;
     delete el.dataset.site;
     delete el.dataset.siteRoute;
-    showWhole();
+    settle();
+    // Straight there, no glide: a spot tapped mid-glide would keep a half way view.
+    if (browse) map.setView([browse.lat, browse.lng], browse.zoom, { animate: false });
+    else showWhole();
+    browse = null;
   }
 
   /** Fade the habitat colours to this opacity, or null for normal. */
@@ -965,6 +975,8 @@ export function mountMap(el, options = {}) {
     focusStop,
     showAfterGate,
     setSplit,
+    /** Where the main map is, or will be once the open spot is closed. Null for the whole radius. */
+    browseView: () => (siteOn ? browse : viewNow()),
     map,
     ready,
     setBasemap,
@@ -979,13 +991,13 @@ export function mountMap(el, options = {}) {
     getFilter: () => filter,
     picked: () => picked,
     // Spot cards (layout A): light up one pin and bring it into view.
-    focusSpot(id) {
+    focusSpot(id, pan = true) {
       for (const n of el.querySelectorAll('.hf-spot.hl')) n.classList.remove('hl');
       const p = picked.find((x) => x.spot.id === id);
       if (!p) return;
       markers.eachLayer((m) => { if (m.getElement()?.dataset.mapSpot === id) m.getElement().classList.add('hl'); });
       const ll = L.latLng(p.spot.location.lat, p.spot.location.lng);
-      if (!map.getBounds().pad(-0.15).contains(ll)) map.panTo(ll);
+      if (pan && !map.getBounds().pad(-0.15).contains(ll)) map.panTo(ll);
     },
     // Nearest verified spot to a point, for the tapped-zone tile.
     nearestSpot(latlng) {
