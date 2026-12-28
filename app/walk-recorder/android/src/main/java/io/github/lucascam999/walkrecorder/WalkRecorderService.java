@@ -37,6 +37,8 @@ public class WalkRecorderService extends Service implements LocationListener {
     static final Object LOCK = new Object();
     /** Set while the app's page is alive, to say there is something new to read. */
     static volatile Runnable onFix = null;
+    /** The walk is finished: a last fix still on its way must not start the file again. */
+    static boolean finished = false;
 
     private static final String TAG = "WalkRecorder";
     private static final String CHANNEL = "walk";
@@ -80,6 +82,9 @@ public class WalkRecorderService extends Service implements LocationListener {
 
     @SuppressLint("MissingPermission") // asked for in WalkRecorderPlugin; refused is caught above
     private void listen() {
+        synchronized (LOCK) {
+            finished = false;
+        }
         if (recording) return;
         LocationManager manager = getSystemService(LocationManager.class);
         manager.requestLocationUpdates(LocationManager.GPS_PROVIDER, EVERY_MS, 0, this, Looper.getMainLooper());
@@ -94,6 +99,7 @@ public class WalkRecorderService extends Service implements LocationListener {
         String line = String.format(Locale.ROOT, "%d,%.6f,%.6f,%.1f,%.2f,%.1f\n", at.getTime(), at.getLatitude(), at.getLongitude(),
             at.hasAccuracy() ? at.getAccuracy() : 9999f, at.hasSpeed() ? at.getSpeed() : -1f, at.hasBearing() ? at.getBearing() : -1f);
         synchronized (LOCK) {
+            if (finished) return;
             try (FileWriter out = new FileWriter(file(this), true)) {
                 out.write(line);
             } catch (IOException e) {
