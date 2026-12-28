@@ -3,6 +3,7 @@
 // card. Planning lives in src/cruise.js.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { planLoop, directionsLink, hm } from './cruise.js';
+import { directionsUrl } from './google-maps.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -53,7 +54,7 @@ export function showLoop(map, origin, loop, onClose) {
 
   document.getElementById('cruise-float')?.remove();
   const close = el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Close the cruise loop' }, '\u00d7');
-  const list = el('ol', { class: 'cruise-stops' }, ...numbered.filter((s) => s.kind === 'search').map((s) => el('li', {}, el('b', {}, s.title), s.note ? el('div', { class: 'meta' }, s.note) : null)));
+  const list = el('ol', { class: 'cruise-stops' }, ...numbered.filter((s) => s.kind === 'search').map((s) => el('li', {}, el('b', {}, s.title), s.note ? el('div', { class: 'meta' }, s.note) : null, el('a', { class: 'meta', href: directionsUrl(s.at), target: '_blank', rel: 'noopener' }, 'Directions'))));
   const card = el('section', { id: 'cruise-float', class: 'cruise-float card', 'aria-label': 'Cruise loop' },
     el('div', { class: 'q-top' }, el('b', {}, `Cruise loop, ${hm(loop.minutes)}`), close),
     el('div', { class: 'meta' }, `${roadNames(loop)}. About ${Math.round(loop.km)} km, ${Math.round(loop.cruiseKm)} km of it slow cruising. Small dots: creek crossings, ease right down.`),

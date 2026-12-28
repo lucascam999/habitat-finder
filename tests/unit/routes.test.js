@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { checkAll, kmBetween } from '../../src/data.js';
 import { loadSchemas, loadFiles } from './helpers.js';
 import { driveMin, sydneyDst, timeLeft } from '../../src/gate-hours.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, directionsUrl, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock } from '../../src/spot-detail.js';
+import { directionsUrl, pinUrl, routeMapUrl } from '../../src/google-maps.js';
+import { metresToLine } from '../../src/nearest-trail.js';
+import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock } from '../../src/spot-detail.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -116,6 +118,19 @@ test('profile mirrors an out-and-back route and fits the box', () => {
 
 test('directions link only carries the parking point', () => {
   assert.equal(directionsUrl({ lat: -33.7, lng: 151.1 }), 'https://www.google.com/maps/dir/?api=1&destination=-33.7,151.1&travelmode=driving');
+});
+
+test('every route opens Google Maps on its own ground, close enough to show its tracks', () => {
+  assert.equal(pinUrl(-33.7000001, 151.1), 'https://www.google.com/maps/search/?api=1&query=-33.7,151.1');
+  for (const r of data.routes) for (const o of r.options) {
+    const url = new URL(routeMapUrl(o));
+    const [lat, lng] = url.searchParams.get('center').split(',').map(Number);
+    const zoom = Number(url.searchParams.get('zoom'));
+    assert.ok(zoom >= (o.mode === 'cruise' ? 11 : 15) && zoom <= 17, `${r.id} ${o.id}: zoom ${zoom}`);
+    // The line comes within the middle part of a phone's screen (340 dots wide).
+    const metresPerDot = (40075016 * Math.cos((lat * Math.PI) / 180)) / (256 * 2 ** zoom);
+    assert.ok(metresToLine([lat, lng], o.path) < 240 * metresPerDot, `${r.id} ${o.id}: the link misses the route`);
+  }
 });
 
 test('species by zone lists night targets before dusk ones', () => {
