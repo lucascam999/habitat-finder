@@ -4,11 +4,15 @@ name: Refit what 100 means in each region
 # region (scripts/fit-score-scale.mjs), so a score of 100 stays about the best
 # few nights of the year at the best spots there as spots and records change.
 # Regions fitted longest ago go first; a run stops at 150 minutes and the rest
-# wait for the next one. Commits to main if the tests pass, then redeploys.
+# wait for the next one. A change to the regions fits the new ones straight away,
+# so a new part of the country is never left on Sydney's scale. Commits to main if the tests pass, then redeploys.
 
 on:
   schedule:
     - cron: '23 15 9 * *' # the 10th of the month, early morning in Sydney
+  push:
+    branches: [main]
+    paths: [data/regional-profiles.json, scripts/fit-score-scale.mjs]
   workflow_dispatch:
 
 permissions:
@@ -31,7 +35,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Score past nights in every region
-        run: node scripts/fit-score-scale.mjs --minutes 150
+        run: node scripts/fit-score-scale.mjs --minutes 150 ${{ github.event_name == 'push' && '--missing' || '' }}
       - name: Unit and data tests
         run: npm run test:unit
       - name: Commit if anything changed

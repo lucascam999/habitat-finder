@@ -36,23 +36,32 @@ export function monthlyOn(values, date) {
   return a + (b - a) * f;
 }
 
+/** How far past a region's edge a place still belongs to it when no region holds it, km (a judgement call). */
+const PAST_EDGE_KM = 30;
+
 /**
  * The region a place belongs to: the closest centre relative to its radius,
- * among regions whose circle holds it. Outside every circle: the reference
- * region, flagged, so nothing changes where nothing was fitted.
+ * among regions whose circle holds it. In a gap between circles: the region
+ * whose edge is nearest, up to PAST_EDGE_KM away (the Bump Track near Port
+ * Douglas sat 2 km outside the Daintree's and was scored as if in Sydney).
+ * Further out: the reference region.
  */
 export function regionFor(place, regions) {
   const ref = regions.find((r) => r.reference) ?? null;
   if (!place) return ref;
   let best = null;
   let bestRatio = Infinity;
+  let near = null;
+  let nearKm = PAST_EDGE_KM;
   for (const r of regions) {
     // Most are plainly too far north or south: a degree of latitude is more than 111 km.
-    if (Math.abs(place.lat - r.centre.lat) * 111 > r.radiusKm) continue;
-    const ratio = kmBetween(place, r.centre) / r.radiusKm;
+    if (Math.abs(place.lat - r.centre.lat) * 111 > r.radiusKm + PAST_EDGE_KM) continue;
+    const km = kmBetween(place, r.centre);
+    const ratio = km / r.radiusKm;
     if (ratio <= 1 && ratio < bestRatio) { best = r; bestRatio = ratio; }
+    if (km - r.radiusKm <= nearKm) { near = r; nearKm = km - r.radiusKm; }
   }
-  return best ?? ref;
+  return best ?? near ?? ref;
 }
 
 /** Temperature shifts (C) for a region on a date: how much cooler its animals are used to. */

@@ -15,6 +15,10 @@ test('a place takes the region whose circle holds it, else the reference', () =>
   assert.equal(regionFor({ lat: -30, lng: 149.05 }, regions).id, 'hills');
   assert.equal(regionFor({ lat: -30, lng: 150.1 }, regions).id, 'home');
   assert.equal(regionFor({ lat: -40, lng: 140 }, regions).id, 'home');
+  // In a gap between circles it is the region whose edge is nearest, up to 30 km.
+  const gap = [{ id: 'home', reference: true, centre: { lat: -34, lng: 151 }, radiusKm: 50 }, { id: 'north', centre: { lat: -16, lng: 145 }, radiusKm: 30 }];
+  assert.equal(regionFor({ lat: -16.4, lng: 145 }, gap).id, 'north');
+  assert.equal(regionFor({ lat: -17, lng: 145 }, gap).id, 'home');
   assert.equal(regionFor({ lat: -40, lng: 140 }, [cool]), null);
 });
 
