@@ -34,7 +34,7 @@ from pathlib import Path
 
 import numpy as np
 from shapely import STRtree, transform
-from shapely.geometry import LineString, Point, Polygon, mapping, shape
+from shapely.geometry import LineString, Point, Polygon, box as square, mapping, shape
 from shapely.ops import nearest_points, unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -202,9 +202,12 @@ class Creeks:
         found = {}
         for x in range(t(x0 - d, K[0]), t(x1 + d, K[0]) + 1):
             for y in range(t(y0 - d, K[1]), t(y1 + d, K[1]) + 1):
+                # A mine in scattered pieces can span hundreds of tiles and touch only a few.
+                if square(x / 10 * K[0], y / 10 * K[1], (x + 1) / 10 * K[0], (y + 1) / 10 * K[1]).distance(g) > d:
+                    continue
                 self.tile(x, y)
                 ids, tree = self.trees[(x, y)]
-                for n in tree.query(g.buffer(d)):
+                for n in tree.query(g, predicate='dwithin', distance=d):
                     found[ids[n]] = self.lines[ids[n]]['g'].distance(g)
         return sorted((m, i) for i, m in found.items() if m <= d)
 

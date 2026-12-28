@@ -33,10 +33,12 @@ export function since90(date) {
  * place it reads as Sydney.
  * West of the ranges the parent means the Inland Carpet Python (`inland`). The
  * line is a judgement call from where iNaturalist has each subspecies (27 Dec 2026).
+ * In Queensland every carpet python named to subspecies from the coast to about
+ * 148 E is the coastal one, Carnarvon Gorge included (274 records, 28 Dec 2026).
  */
 // East Gippsland is on the coast side, though it lies west of 149.5: its pythons are Diamond Pythons.
 // North of 23 S the coast bends west: everything covered there so far is on the coast side.
-export const isInland = (lat, lng) => lat < -23 && lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : 151.6);
+export const isInland = (lat, lng) => lat < -23 && lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : lat < -29 ? 151.6 : 148);
 /** A species that is wild further north: south of its line a record is an escaped pet, a stowaway or a moved animal. */
 export const isStray = (s, lat) => s?.nativeNorthOf !== undefined && lat !== undefined && lat <= s.nativeNorthOf;
 const [NORTHERN_SKINK, SOUTHERN_SKINK, SKINK_LINE] = [1677839, 38592, 149.2];

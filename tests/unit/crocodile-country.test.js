@@ -22,7 +22,7 @@ test('every Queensland spot from Gladstone north warns about crocodiles, with th
 test('no stop on a walk up there sends anyone to the water', () => {
   const up = new Set(readJson('data/spots.json').spots.filter((s) => s.state === 'QLD' && s.location.lat > CROC_COUNTRY_SOUTH).map((s) => s.id));
   const bad = [];
-  for (const r of readJson('data/routes.json').routes.filter((x) => up.has(x.id))) for (const o of r.options) for (const s of o.stops) {
+  for (const r of readJson('data/routes.json').routes.filter((x) => up.has(x.id))) for (const o of r.options) for (const s of o.stops ?? []) {
     if (['crossing', 'waterfall', 'creekside'].includes(s.kind) && !/crocodile country/i.test(s.text)) bad.push(`${r.id}: ${s.title}`);
   }
   assert.deepEqual(bad, [], 'CROC_TEXT in scripts/routes/build.py');
