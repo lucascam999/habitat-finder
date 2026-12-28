@@ -72,7 +72,7 @@
                   "parkPct": { "$ref": "#/$defs/pct" },
                   "fires": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["season", "type", "pct", "source"], "properties": {
                     "season": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }, "type": { "enum": ["wildfire", "planned"] }, "pct": { "$ref": "#/$defs/pct" },
-                    "source": { "type": "array", "minItems": 1, "items": { "enum": ["npws", "rfs"] } } } } },
+                    "source": { "type": "array", "minItems": 1, "items": { "enum": ["npws", "rfs", "state"] } } } } },
                   "lastSeason": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }, "lastPct": { "$ref": "#/$defs/pct" }, "lastType": { "enum": ["wildfire", "planned"] },
                   "seasons10": { "type": "integer", "minimum": 0 }, "seasons20": { "type": "integer", "minimum": 0 }, "seasons30": { "type": "integer", "minimum": 0 },
                   "severity": { "type": "array", "description": "Per season from 2016-17: share of the burnt part in each FESM class, from n samples.", "items": { "type": "object", "additionalProperties": false, "required": ["season", "n"], "properties": {

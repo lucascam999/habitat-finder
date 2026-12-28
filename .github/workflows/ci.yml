@@ -77,7 +77,7 @@ jobs:
         run: |
           scripts/build.sh _site "${GITHUB_SHA::8}"
           scripts/habitat/pack.sh _site/data/habitat
-          node scripts/packs/build.mjs _site "${GITHUB_SHA::8}"
+          node scripts/packs/build.mjs _site "${GITHUB_SHA::8}" --sample
           SITE_DIR=_site npx playwright test --grep @site
         env:
           CI: true

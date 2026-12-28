@@ -1,6 +1,9 @@
 // Make the packs a phone can download, one per state, from a built site.
 //
-//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>]
+//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>] [--sample]
+//
+// --sample: the site has only the repo's own map, a piece of Sydney (the checks
+// on GitHub), so a state with no map in it is fine. Never used for the live site.
 //
 // Writes <site-dir>/packs: index.json (the list, asked for each time the app
 // opens) and one file per part, named by its contents. A deploy that changes one
@@ -60,9 +63,21 @@ function insideRing(ring, x, y) {
   }
   return inside;
 }
+/** [west, south, east, north] around a state, worked out once. */
+const extents = new WeakMap();
+function extentOf(shape, polygons) {
+  if (!extents.has(shape)) {
+    const e = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of polygons.flatMap((p) => p[0])) { e[0] = Math.min(e[0], x); e[1] = Math.min(e[1], y); e[2] = Math.max(e[2], x); e[3] = Math.max(e[3], y); }
+    extents.set(shape, e);
+  }
+  return extents.get(shape);
+}
 /** Does a state's outline touch a box? Border corners inside it, or any of a grid of its points inside the state. */
 export function touches(shape, [w, s, e, n]) {
   const polygons = shape.type === 'MultiPolygon' ? shape.coordinates : [shape.coordinates];
+  const [west, south, east, north] = extentOf(shape, polygons);
+  if (e < west || w > east || n < south || s > north) return false;
   const inBox = ([x, y]) => x >= w && x <= e && y >= s && y <= n;
   if (polygons.some((p) => p.some((r) => r.some(inBox)))) return true;
   const steps = [0, 0.25, 0.5, 0.75, 1];
@@ -83,7 +98,13 @@ const areaOf = (key) => key.split('_').map((v) => v >> (12 - AREA_ZOOM)).join('_
 
 /** Species of a state: anything recorded in it, and the lookalikes shown beside them. */
 export function stateSpecies(shape, ranges, lookalikes, step = 0.2) {
-  const out = new Set(ranges.filter((r) => r.squares.some(([lat, lng]) => touches(shape, [lng, lat, lng + step, lat + step]))).map((r) => r.id));
+  const seen = new Map(); // many species share a square, and a border has thousands of corners
+  const inState = ([lat, lng]) => {
+    const key = `${lat},${lng}`;
+    if (!seen.has(key)) seen.set(key, touches(shape, [lng, lat, lng + step, lat + step]));
+    return seen.get(key);
+  };
+  const out = new Set(ranges.filter((r) => r.squares.some(inState)).map((r) => r.id));
   const pairs = lookalikes.map(({ a, b }) => [a.speciesId, b.speciesId]).filter((pair) => pair.some((id) => out.has(id)));
   for (const id of pairs.flat()) out.add(id);
   return out;
@@ -213,5 +234,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts`);
   for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts`);
   // Nothing but photos may be missing: the live site without its habitat map is not worth downloading.
-  if (Object.values(list.packs).some((x) => !x.parts.length || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
+  if (!process.argv.includes('--sample') && Object.values(list.packs).some((x) => !x.parts.length || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
 }

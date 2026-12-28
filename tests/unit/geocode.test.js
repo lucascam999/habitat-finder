@@ -4,7 +4,7 @@ import { placeLabel, searchPlaces } from '../../src/geocode.js';
 
 const place = (name, admin1, country_code, latitude, longitude) => ({ name, admin1, country_code, latitude, longitude });
 const spots = [{ location: { lat: -33.6, lng: 151.2 } }];
-const world = [place('Testville', 'Tennessee', 'US', 35, -89), place('Testville', 'Victoria', 'AU', -37.8, 144.9), place('Testville', 'New South Wales', 'AU', -33.7, 151.1), place('Testville Park', 'New South Wales', 'AU', -33.6, 151.2), place('Farville', 'Ohio', 'US', 40, -82)];
+const world = [place('Testville', 'Tennessee', 'US', 35, -89), place('Testville', 'Tasmania', 'AU', -42.9, 147.3), place('Testville', 'New South Wales', 'AU', -33.7, 151.1), place('Testville Park', 'New South Wales', 'AU', -33.6, 151.2), place('Farville', 'Ohio', 'US', 40, -82)];
 const answer = async (url) => {
   const q = new URL(url).searchParams;
   return { ok: true, json: async () => ({ results: world.filter((r) => r.name.toLowerCase().startsWith(q.get('name').toLowerCase()) && (!q.get('countryCode') || r.country_code === q.get('countryCode'))) }) };
