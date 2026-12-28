@@ -3,6 +3,9 @@
 // <file>.json.gz there, and as plain <file>.json everywhere else.
 const zipped = () => globalThis.document?.documentElement.dataset.packed === 'gz';
 
+/** The name a file has on this site. */
+export const packedName = (url) => (zipped() ? `${url}.gz` : url);
+
 /** Bytes as they were before zipping. A server or a downloaded state may have unzipped them already: the first two say. */
 export async function unzipped(buf) {
   const [a, b] = new Uint8Array(buf, 0, 2);

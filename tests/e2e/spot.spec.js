@@ -371,7 +371,7 @@ test('spot detail: signal lost with the app open, saved spots still have their l
   await ready(page);
   await expect.poll(() => got.size).toBeGreaterThan(5);
   await page.waitForLoadState('networkidle');
-  const other = await page.evaluate(async (have) => (await (await fetch('data/routes.json')).json()).routes.find((r) => !have.includes(r.id) && r.options[0]?.mode === 'walk').id, [...got]);
+  const other = JSON.parse(readFileSync('data/routes.json')).routes.find((r) => !got.has(r.id) && r.options[0]?.mode === 'walk').id;
   await context.setOffline(true);
   await page.evaluate(() => { location.hash = '#spot=darri-track'; });
   await expect(page.locator('#map .hf-route')).toHaveCount(5);
@@ -381,8 +381,8 @@ test('spot detail: signal lost with the app open, saved spots still have their l
   await context.setOffline(false);
   await expect(page.locator('#map .hf-route').first()).toBeAttached();
   await expect(page.locator('#tab-spot [data-lines-failed]')).toHaveCount(0);
-  // Map pictures nobody saved fail to load with no signal; anything else is a bug.
-  testInfo.errors_ = testInfo.errors_.filter((e) => !(/ERR_INTERNET_DISCONNECTED/.test(e) && !/records\/routes/.test(e)));
+  // Map pictures and that other spot's line, which nobody saved, fail to load with no signal; anything else is a bug.
+  testInfo.errors_ = testInfo.errors_.filter((e) => !(/ERR_INTERNET_DISCONNECTED/.test(e) && (!/records\/routes/.test(e) || e.includes(`/${other}.json`))));
 });
 
 test('spot detail: species expected here keeps records, park lists and estimates apart @site', async ({ page }) => {

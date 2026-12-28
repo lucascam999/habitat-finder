@@ -173,7 +173,7 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   await context.setOffline(false);
 });
 
-test('offline: every route line is in the saved copy, for any spot and for a walk being recorded', async ({ page, context }) => {
+test('offline: the lines of every saved spot are there, opened before or not, and for a walk being recorded', async ({ page, context }) => {
   test.setTimeout(90000);
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
@@ -188,16 +188,13 @@ test('offline: every route line is in the saved copy, for any spot and for a wal
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(async () => { await window.__hfOffline.saveNow(); return JSON.parse(localStorage.getItem('hf-offline'))?.spotIds.length ?? 0; }), { timeout: 60000 }).toBeGreaterThan(0);
 
-  const { far, count } = await page.evaluate(async () => {
-    const { spotIds } = JSON.parse(localStorage.getItem('hf-offline'));
-    const { routes } = await (await fetch('data/routes.json')).json();
-    const r = routes.find((x) => !spotIds.includes(x.id) && x.options[0]?.mode === 'walk');
-    return { far: r.id, count: r.options.length };
-  });
+  // One of the spots near the start point, never opened.
+  const opened = new Set(await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name.match(/records\/routes\/([^/.]+)/)?.[1]).filter(Boolean)));
+  const { spotIds } = await page.evaluate(() => JSON.parse(localStorage.getItem('hf-offline')));
+  const { id: far, options: { length: count } } = JSON.parse(readFileSync('data/routes.json')).routes.find((x) => spotIds.includes(x.id) && !opened.has(x.id) && x.options[0]?.mode === 'walk');
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  // A spot nobody opened or saved, further away than the maps on the phone.
   await page.evaluate((id) => { location.hash = `#spot=${id}`; }, far);
   await expect(page.locator('#map .hf-route')).toHaveCount(count);
   await expect(page.locator('#tab-spot .profile polyline')).toHaveCount(1);

@@ -7,6 +7,7 @@
 // phone holds under that name never needs downloading again, which is also
 // why a download that was cut off carries on where it stopped.
 
+import { kmBetween } from './data.js';
 import { STATES } from './states.js';
 
 export const PACK_CACHE = 'hf-pack-v1';
@@ -21,9 +22,13 @@ const PART_TRIES = 3;
 // A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
 export const SMALL_UPDATE = 8e6;
 // The app by itself, with no state, must always get onto the phone, or it won't
-// open with no signal. It is about 6 MB and grows with every spot; this only
-// stops a mistake in the build from using up someone's data.
+// open with no signal. It is about 7 MB; this only stops a mistake in the build
+// from using up someone's data.
 export const APP_ALONE = 16e6;
+// Of that, spots and their route lines: this much of the areas nearest to where
+// the app is used, about 2,000 spots. Judgement call: they change daily, so more
+// would use too much mobile data. A downloaded state brings all of its own.
+export const AREAS_KEPT = 8e6;
 
 /** What a state can come with, and whether it does to start with. Each is a list of parts beside `parts`. */
 export const EXTRAS = { photos: true, shade: false, lines: false };
@@ -52,15 +57,34 @@ export async function fetchList(signal) {
 }
 
 /**
+ * The areas a phone keeps with no state downloaded: those in use, then the nearest
+ * others, as many as fit. Pure.
+ * @param {{ id: string, at: number[], parts: { hash: string, size: number }[] }[]} areas  From fetchList().
+ * @param {{ first?: string[], from?: { lat: number, lng: number } }} [near]
+ */
+export function areasNear(areas, { first = [], from } = {}, room = AREAS_KEPT) {
+  const wanted = new Set(first);
+  const km = (a) => (from ? kmBetween(from, { lat: a.at[0], lng: a.at[1] }) : 0);
+  const order = areas.map((a) => [wanted.has(a.id) ? 0 : 1, km(a), a]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , a]) => a);
+  const out = [];
+  for (const a of order) {
+    room -= a.parts.reduce((n, p) => n + p.size, 0);
+    if (room < 0) break;
+    out.push(a);
+  }
+  return out;
+}
+
+/**
  * The parts a choice needs, and what of that is still to download. Pure.
  * @param {object} list   From fetchList().
- * @param {{ packs: string[], photos?: boolean, shade?: boolean, lines?: boolean }} choice
+ * @param {{ packs: string[], photos?: boolean, shade?: boolean, lines?: boolean, near?: object }} choice  `near` is for areasNear().
  * @param {Set<string>} [held]  Names of the parts already on the phone.
  */
 export function plan(list, choice, held = new Set()) {
   const own = choice.packs.map((k) => list.packs[k]).filter(Boolean);
   const all = new Map();
-  for (const p of [...list.app, ...own.flatMap((x) => x.parts), ...Object.keys(EXTRAS).filter((k) => choice[k]).flatMap((k) => own.flatMap((x) => x[k] ?? []))]) all.set(p.hash, p.size);
+  for (const p of [...list.app, ...areasNear(list.areas ?? [], choice.near).flatMap((a) => a.parts), ...own.flatMap((x) => x.parts), ...Object.keys(EXTRAS).filter((k) => choice[k]).flatMap((k) => own.flatMap((x) => x[k] ?? []))]) all.set(p.hash, p.size);
   const missing = [...all].filter(([hash]) => !held.has(hash));
   const sum = (xs) => xs.reduce((n, [, size]) => n + size, 0);
   return { all, missing, bytes: sum(missing), total: sum([...all]) };

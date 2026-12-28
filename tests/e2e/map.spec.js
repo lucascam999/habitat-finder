@@ -1433,3 +1433,21 @@ test('an open spot past the search distance still shows its habitat colours @sit
     return painted();
   }).toBeLessThan(1000);
 });
+
+test('map: zoomed out, the live site\'s tiled habitat is drawn', async ({ page }) => {
+  // The repo's own map is one small file, so this gives it the live site's tiles for zoomed-out views.
+  const bush = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { z: 'heath-rock', made: 'up' }, geometry: { type: 'Polygon', coordinates: [[[151.1, -33.7], [151.2, -33.7], [151.2, -33.6], [151.1, -33.7]]] } }] };
+  await page.route(/data\/habitat\/index\.json/, async (route) => {
+    const index = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...index, bushlandZoom: 8, bushlandTiles: ['235_153'], overviewZoom: 10, overviewTiles: ['942_613'], parts: { '235_153': ['not-asked-for', 10], '942_613': ['not-asked-for', 10] } } });
+  });
+  const asked = [];
+  await page.route(/data\/habitat\/(bushland|overview)\/\d+_\d+\.json/, (route) => { asked.push(route.request().url().match(/(bushland|overview)\/\d+_\d+/)[0]); return route.fulfill({ json: bush }); });
+  await openMap(page);
+  const drawn = () => page.evaluate(() => { let n = 0; window.__hfMap.map.eachLayer((l) => { if (l.feature?.properties.made) n++; }); return n; });
+  for (const [zoom, tile] of [[9, 'bushland/235_153'], [12, 'overview/942_613']]) {
+    await page.evaluate((z) => { window.__hfMap.map.setView([-33.65, 151.15], z, { animate: false }); }, zoom);
+    await expect.poll(() => asked).toContain(tile);
+    await expect.poll(drawn).toBe(1);
+  }
+});

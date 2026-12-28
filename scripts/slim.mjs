@@ -14,7 +14,6 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { ALL_ROUTES } from '../src/route-lines.js';
 import { EXTRA, WHOLE } from './packs/build.mjs';
 
 export const ZIPPED = ['data/areas', 'data/heat', 'data/trails', 'data/spot-best', 'records/routes'];
@@ -53,7 +52,7 @@ export async function slim(site) {
       }));
     }
   }
-  const asked = new Set([...WHOLE, ...EXTRA, ALL_ROUTES]);
+  const asked = new Set([...WHOLE, ...EXTRA]);
   const removed = (await readdir(join(site, 'data'))).filter((f) => f.endsWith('.json') && !asked.has(`data/${f}`));
   for (const f of removed) {
     saved += (await stat(join(site, 'data', f))).size;
