@@ -13,8 +13,8 @@ export const PACK_CACHE = 'hf-pack-v1';
 export const PACK_KEY = 'hf-pack';
 export const NET_KEY = 'hf-pack-net';
 export const FORMAT = 1;
-const INSTALLED = 'https://pack.invalid/installed';
-const PART = 'https://pack.invalid/part/';
+export const INSTALLED = 'https://pack.invalid/installed';
+export const PART = 'https://pack.invalid/part/';
 const AT_ONCE = 5;
 const PART_TRIES = 3;
 // Judgement call: an update up to this size runs by itself on mobile data too.
@@ -25,7 +25,12 @@ export const SMALL_UPDATE = 8e6;
 // stops a mistake in the build from using up someone's data.
 export const APP_ALONE = 16e6;
 
-/** What is on this phone: { at, v, packs: ['NSW'], photos, bytes }, or null. With no state picked it is the app alone. */
+/** What a state can come with, and whether it does to start with. Each is a list of parts beside `parts`. */
+export const EXTRAS = { photos: true, shade: false, lines: false };
+/** Only the switches out of a choice, missing ones as they start. */
+export const extrasOf = (choice) => Object.fromEntries(Object.entries(EXTRAS).map(([k, on]) => [k, choice?.[k] ?? on]));
+
+/** What is on this phone: { at, v, packs: ['NSW'], photos, shade, lines, bytes }, or null. With no state picked it is the app alone. */
 export function readKept() {
   try {
     const got = JSON.parse(localStorage.getItem(PACK_KEY));
@@ -49,13 +54,13 @@ export async function fetchList(signal) {
 /**
  * The parts a choice needs, and what of that is still to download. Pure.
  * @param {object} list   From fetchList().
- * @param {{ packs: string[], photos: boolean }} choice
+ * @param {{ packs: string[], photos?: boolean, shade?: boolean, lines?: boolean }} choice
  * @param {Set<string>} [held]  Names of the parts already on the phone.
  */
 export function plan(list, choice, held = new Set()) {
   const own = choice.packs.map((k) => list.packs[k]).filter(Boolean);
   const all = new Map();
-  for (const p of [...list.app, ...own.flatMap((x) => x.parts), ...(choice.photos ? own.flatMap((x) => x.photos) : [])]) all.set(p.hash, p.size);
+  for (const p of [...list.app, ...own.flatMap((x) => x.parts), ...Object.keys(EXTRAS).filter((k) => choice[k]).flatMap((k) => own.flatMap((x) => x[k] ?? []))]) all.set(p.hash, p.size);
   const missing = [...all].filter(([hash]) => !held.has(hash));
   const sum = (xs) => xs.reduce((n, [, size]) => n + size, 0);
   return { all, missing, bytes: sum(missing), total: sum([...all]) };
@@ -97,7 +102,7 @@ async function fetchPart(hash, size, signal, wait) {
  * Download what is missing, then switch to it in one step. Until that step the
  * phone keeps using what it had. Rejects with an AbortError if o.signal aborts.
  * @param {object} list
- * @param {{ packs: string[], photos: boolean }} choice
+ * @param {{ packs: string[], photos?: boolean, shade?: boolean, lines?: boolean }} choice
  * @param {{ signal?: AbortSignal, onProgress?: (share: number) => void, retryWait?: number }} [o]
  */
 export async function download(list, choice, { signal, onProgress, retryWait = 2000 } = {}) {
@@ -128,7 +133,7 @@ export async function download(list, choice, { signal, onProgress, retryWait = 2
   }
   signal?.throwIfAborted();
   await cache.put(INSTALLED, new Response(JSON.stringify({ format: FORMAT, v: list.v, where })));
-  const meta = { at: Date.now(), v: list.v, packs: choice.packs.filter((k) => list.packs[k]), photos: choice.photos, bytes: want.total };
+  const meta = { at: Date.now(), v: list.v, packs: choice.packs.filter((k) => list.packs[k]), ...extrasOf(choice), bytes: want.total };
   try { localStorage.setItem(PACK_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
   tellWorker();
   for (const hash of await heldParts()) if (!want.all.has(hash)) await cache.delete(PART + hash);

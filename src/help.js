@@ -71,7 +71,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, el('b', {}, 'Wildlife surveys'), ' ', link(ATLAS_PAGE, 'State wildlife atlases, museums and survey groups'), ', through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Bush and rock'), ' Government vegetation and geology maps'),
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
-      el('li', {}, el('b', {}, 'Maps and tracks'), ' OpenStreetMap and NSW Government'),
+      el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian and Queensland governments (creeks), Geoscience Australia (hills)'),
       el('li', {}, el('b', {}, 'Animal facts'), ' Museums and published studies, linked on each animal\u2019s page in Intel')),
       p(`${spotCount} spots so far, in NSW, the ACT, Victoria and Queensland.`)]],
     ['privacy', 'Your privacy', () => [

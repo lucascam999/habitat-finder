@@ -24,7 +24,7 @@ const LINE = { walk: 'var(--walk-line)', drive: 'var(--drive-line)' };
 const ZONE_FADE = 0.16;
 const TRAIL_CREDIT = 'trails &copy; OpenStreetMap contributors';
 const MAP_KEY = 'hf.walkMap.v1';
-const MAPS = ['dark', 'topo', 'satellite'];
+const MAPS = ['dark', 'satellite'];
 const PIN = { frogs: 'F', snakes: 'S', geckos: 'G', dusk: 'D' };
 
 /** A tap that needs a second tap to go through, so a pocket cannot end a walk. */

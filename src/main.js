@@ -14,6 +14,7 @@ import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
+import { LAYERS, readLayers, saveLayers } from './own-map-style.js';
 import { onReturn } from './away.js';
 import { mountPull } from './pull.js';
 import { ROCK_COLOURS } from './rock.js';
@@ -213,6 +214,7 @@ function emptyCard(text) {
 const TASK_MARK = { done: 'Done', active: 'Now', next: 'Next', todo: '' };
 
 let mapCtl = null;
+let hillsAsked = false; // a hills switch was just turned on, so say why nothing shows
 // Today (the Tonight tab until 26 Dec 2026, id kept): the map's picked spots with their live chances. Lucas (19 Dec):
 // the quick view is just the name, the overall chance and each group's
 // chance. Tap a row to open the full overview as a drop-down; tap again to
@@ -2026,19 +2028,36 @@ const RENDERERS = {
     }
     const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat zones'), legend,
       el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'));
-    const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style', hidden: '' });
+    const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style and layers', hidden: '' });
+    const styles = el('div', { class: 'map-styles' });
     for (const [key, b] of Object.entries(BASEMAPS)) {
       const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
       btn.addEventListener('click', () => {
-        pressOne(bases, btn);
+        pressOne(styles, btn);
         mapCtl?.setBasemap(key);
         // The rock map hides the habitat zones, so the legend swaps its key too.
         rockKey.hidden = !b.rock;
         zoneKey.hidden = Boolean(b.rock);
+        switches.hidden = !b.credit;
         closeBasemaps();
       });
-      bases.append(btn);
+      styles.append(btn);
     }
+    // What our own map shows (Lucas, 28 Dec 2026): as busy or as clean as he likes.
+    const layersOn = readLayers();
+    const switches = el('div', { class: 'map-switches', role: 'group', 'aria-label': 'Show on the map' });
+    for (const [name, label] of LAYERS) {
+      const btn = el('button', { type: 'button', role: 'switch', 'data-layer': name, 'aria-checked': String(layersOn[name]) }, label, el('i', { class: 'knob', 'aria-hidden': 'true' }));
+      btn.addEventListener('click', () => {
+        layersOn[name] = !layersOn[name];
+        hillsAsked = layersOn[name] && /shade|lines/.test(name);
+        btn.setAttribute('aria-checked', String(layersOn[name]));
+        saveLayers(layersOn);
+        mapCtl?.setLayers(layersOn);
+      });
+      switches.append(btn);
+    }
+    bases.append(styles, switches);
     // Layout A (Lucas, 19 Dec 2026): spot cards float over the map; the sheet stays
     // out of the way on the Map view. The zone key sits behind Legend, and the map
     // styles behind their own round layers button beside it (Lucas, 27 Dec 2026).
@@ -2056,7 +2075,7 @@ const RENDERERS = {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
     });
-    const baseBtn = el('button', { type: 'button', id: 'basemap-btn', class: 'chip basemap-btn', 'aria-expanded': 'false', 'aria-controls': 'basemap-panel', 'aria-label': 'Map style', title: 'Map style' });
+    const baseBtn = el('button', { type: 'button', id: 'basemap-btn', class: 'chip basemap-btn', 'aria-expanded': 'false', 'aria-controls': 'basemap-panel', 'aria-label': 'Map style and layers', title: 'Map style and layers' });
     baseBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/></svg>';
     baseBtn.addEventListener('click', () => {
       bases.hidden = !bases.hidden;
@@ -2389,6 +2408,10 @@ async function start() {
         heatShown = grid;
         document.querySelector('[data-heat-key]')?.replaceWith(heatKey());
         document.querySelector('[data-heat-hint]')?.toggleAttribute('hidden', !grid);
+      },
+      onNoHills: () => {
+        if (hillsAsked) mapNote('That layer needs signal, or its download on the Offline page.', 6000);
+        hillsAsked = false;
       },
       view: back.map,
       scorer,

@@ -1,12 +1,14 @@
 // Offline: the cloud button in the top pill and the page behind it. The page
 // is a map of Australia: tap a state to download it whole (src/packs.js). Under it
-// is a switch for the topo map around the spots near the start point
+// is a switch for the map around the spots near the start point
 // (src/offline.js). Lucas picked the map, layout C of
 // mockups/offline-packs/options.png, 28 Dec 2026. The cloud is grey until
 // something is saved, spins while downloading and has a tick once saved.
-// Tapping it while the topo map saves stops that (Lucas, 26 Dec 2026).
+// Tapping it while that map saves stops that (Lucas, 26 Dec 2026).
 import { forgetSave, keepStored, needsSave, netOk, readMeta, readMode, register, removeOffline, saveMode, saveOffline, serviceWorkerOk } from './offline.js';
-import { NET_KEY, SMALL_UPDATE, APP_ALONE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
+import { extrasOf, NET_KEY, SMALL_UPDATE, APP_ALONE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
+import { mapNear } from './own-map-store.js';
+import { readLayers } from './own-map-style.js';
 import { OUTLINES, OUTLINE_BOX } from './state-outlines.js';
 import { STATES } from './states.js';
 
@@ -30,6 +32,7 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+const EXTRA_ROWS = [['photos', 'Species photos', 'For ID with no signal'], ['shade', 'Hill shape', 'For the map, with no signal'], ['lines', 'Height lines', 'For the map, with no signal']];
 const timeOf = (ms) => new Date(ms).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).replace(' ', '').toLowerCase();
 const dayOf = (ms) => {
   const d = new Date(ms);
@@ -56,7 +59,7 @@ export function mountOffline(o) {
   const bar = document.querySelector('.topbar');
   if (!bar || !serviceWorkerOk()) return { spotsChanged() {}, saveNow: async () => {}, checkPack: async () => {} };
   register();
-  // The topo map near the start point.
+  // The map near the start point.
   let saving = null;
   let last = null; // the latest save, which may still be clearing up after a cancel
   let abort = null; // stops the save that is running
@@ -69,7 +72,7 @@ export function mountOffline(o) {
   let list = null; // the live list, once asked for
   let listError = false;
   let held = new Set();
-  let photos = readPack()?.photos ?? true;
+  let extras = extrasOf(readPack());
   let checkedAt = 0;
   let chosen = readPack()?.packs[0] ?? 'NSW'; // the state picked on the map
   let removing = null; // the state whose Remove was tapped once
@@ -124,12 +127,13 @@ export function mountOffline(o) {
     const size = (xs) => xs.reduce((n, x) => n + x.size, 0);
     const mine = job && !job.quiet && job.code === code;
     const busy = Boolean(job);
-    const choice = { packs: [...new Set([...(pack?.packs || []), code])], photos };
+    const choice = { packs: [...new Set([...(pack?.packs || []), code])], ...extras };
     const need = list ? plan(list, choice, held) : null;
-    const parts = [row(name, info ? `${info.spots} spots, habitat map, trails and Intel` : 'Spots, habitat map, trails and Intel', info && el('b', { class: 'off-size' }, mb(size(list.app) + size(info.parts))))];
-    if (info?.photos.length) {
-      parts.push(row('Species photos', 'For ID with no signal', el('b', { class: 'off-size' }, mb(size(info.photos))),
-        toggle('photos', 'Species photos', photos, (on) => { photos = on; if (pack) startPack(pack.packs, code); else drawPage(); }, busy)));
+    const parts = [row(name, info ? `${info.spots} spots, the map, habitat, trails and Intel` : 'Spots, the map, habitat, trails and Intel', info && el('b', { class: 'off-size' }, mb(size(list.app) + size(info.parts))))];
+    for (const [key, title, small] of EXTRA_ROWS) {
+      if (!info?.[key]?.length) continue;
+      parts.push(row(title, small, el('b', { class: 'off-size' }, mb(size(info[key]))),
+        toggle(key, title, extras[key], (on) => { extras = { ...extras, [key]: on }; if (have) startPack(pack.packs, code); else drawPage(); }, busy)));
     }
     if (mine) {
       parts.push(bars(job.share), el('div', { class: 'meta', role: 'status' }, 'Keep the app open until it finishes.'),
@@ -177,8 +181,8 @@ export function mountOffline(o) {
     const mode = readMode();
     const net = readNet();
     const small = saving ? `Saving, ${Math.round(progress * 100)}%`
-      : mode !== 'off' && meta?.at ? `Background map around ${meta.spotIds.length} spots: near your start point, and your starred ones. Saved ${dayOf(meta.at)}.`
-        : 'Background map around the best spots near your start point, and your starred spots';
+      : mode !== 'off' && meta?.at ? `Around ${meta.spotIds.length} spots: near your start point, and your starred ones. Saved ${dayOf(meta.at)}.`
+        : 'Around the best spots near your start point, and your starred spots';
     const seg = el('div', { class: 'off-seg', role: 'group', 'aria-label': 'Update on' }, ...[['wifi', 'Wi-Fi only'], ['always', 'Any signal']].map(([k, label]) => button({ 'aria-pressed': String(net === k), 'data-mode': k }, label, () => {
       try { localStorage.setItem(NET_KEY, k); } catch { /* private mode */ }
       if (readMode() !== 'off') saveMode(k);
@@ -187,7 +191,7 @@ export function mountOffline(o) {
       spotsChanged();
     })));
     return el('section', { class: 'card' },
-      row('Topo map near me', small, toggle('near', 'Topo map near me', mode !== 'off', setNear)),
+      row('Map near me', small, toggle('near', 'Map near me', mode !== 'off', setNear)),
       lastError && el('p', { class: 'meta warn' }, `Last save failed: ${lastError}. The earlier copy is kept.`),
       mode !== 'off' && (saving || meta?.at) && button({ class: 'off-second', 'data-save-now': '' }, saving ? 'Cancel' : 'Update now', () => (saving ? cancel() : saveNow())),
       row('Update on', null, seg));
@@ -210,7 +214,6 @@ export function mountOffline(o) {
 
   async function startPack(packs, code, quiet = false) {
     if (job || !list) return;
-    const first = packs.length > 0 && !readPack();
     const mine = { ctl: new AbortController(), code, share: 0, quiet };
     job = mine;
     jobError = '';
@@ -218,12 +221,10 @@ export function mountOffline(o) {
     keepStored();
     draw();
     try {
-      const { bytes } = plan(list, { packs, photos }, held);
+      const { bytes } = plan(list, { packs, ...extras }, held);
       const { quota, usage } = await navigator.storage?.estimate?.() ?? {};
       if (quota && quota - usage < bytes * 1.1) throw new Error(`your phone needs ${mb(bytes)} free`);
-      list = await downloadLatest(list, { packs, photos }, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
-      // The background map is what a downloaded state lacks, so it comes on with the first one.
-      if (first && readMode() === 'off') saveMode(readNet());
+      list = await downloadLatest(list, { packs, ...extras }, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
     } catch (err) {
       if (mine.ctl.signal.aborted) { if (!readKept()) await removePacks(); }
       else {
@@ -232,7 +233,7 @@ export function mountOffline(o) {
       }
     }
     held = await heldParts();
-    photos = readPack()?.photos ?? photos;
+    if (readPack()) extras = extrasOf(readPack());
     job = null;
     draw();
     spotsChanged();
@@ -273,7 +274,7 @@ export function mountOffline(o) {
    * (Lucas could not open a spot in the bush, 27 Dec 2026).
    */
   async function checkPack() {
-    const pack = readKept() ?? { packs: [], photos };
+    const pack = readKept() ?? { packs: [], ...extras };
     if (job || !netOk(readNet(), connection())) return;
     checkedAt = Date.now();
     await askList();
@@ -284,7 +285,7 @@ export function mountOffline(o) {
     if (need.bytes <= (pack.packs.length ? SMALL_UPDATE : APP_ALONE) || wifi) await startPack(pack.packs, pack.packs[0], true);
   }
 
-  // --- Topo map near the start point ----------------------------------------
+  // --- Map near the start point ---------------------------------------------
 
   async function saveNow() {
     if (saving) return saving;
@@ -310,7 +311,7 @@ export function mountOffline(o) {
           zoneZoom = idx.tileZoom || 12;
           if (idx.gz) zoneExt = 'json.gz';
         } catch { /* save without habitat tiles */ }
-        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneExt, habitatDir: o.habitatDir, files: o.files, have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
+        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneExt, habitatDir: o.habitatDir, files: o.files, map: await mapNear(spots, o.routesById, readLayers()).catch(() => []), have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
       } catch (err) {
         if (ctl.signal.aborted) return;
         lastError = err.message;

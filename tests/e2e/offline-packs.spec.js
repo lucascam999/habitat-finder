@@ -1,9 +1,10 @@
-import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, existsSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { fakeForecastBody } from './fake-forecast.js';
 import { build } from '../../scripts/packs/build.mjs';
+import { madeUpMap } from './made-up-map.js';
 
 // A downloaded state, with the app's real data and a real service worker.
 test.use({ serviceWorkers: 'allow' });
@@ -11,15 +12,22 @@ test.describe.configure({ mode: 'serial' });
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+let top;
 let dir;
+let mapList;
 let list;
 test.beforeAll(async () => {
   test.setTimeout(90000);
-  dir = mkdtempSync(join(tmpdir(), 'hf-packs-'));
+  top = mkdtempSync(join(tmpdir(), 'hf-packs-'));
+  [dir, mapList] = [join(top, 'packs'), madeUpMap(join(top, 'map'))];
+  // The repo's own files with the made-up background map in place of its empty list.
+  const site = join(top, 'site');
+  mkdirSync(join(site, 'data'), { recursive: true });
+  for (const f of ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor', 'records', ...readdirSync('data').filter((x) => x !== 'map').map((x) => `data/${x}`)]) symlinkSync(resolve(f), join(site, f));
   // The test server sends files with no version, so the pack has none either.
-  list = await build({ site: '.', version: '', out: dir });
+  list = await build({ site, version: '', out: dir, map: join(top, 'map') });
 });
-test.afterAll(() => rmSync(dir, { recursive: true, force: true }));
+test.afterAll(() => rmSync(top, { recursive: true, force: true }));
 
 async function setUp(context, page, world = {}) {
   const errors = [];
@@ -29,8 +37,10 @@ async function setUp(context, page, world = {}) {
   await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: cors }));
   await context.route(/api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}', headers: cors }));
   await context.route(/api\.open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()), headers: cors }));
+  await context.route(/\/data\/map\/index\.json/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(mapList) }));
   await context.route(/\/packs\//, async (r) => {
     const name = r.request().url().split('/packs/')[1].split('?')[0];
+    if (world.offline) return r.abort();
     if (name !== 'index.json') await world.hold;
     if (name === 'index.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(world.list || list) });
     return existsSync(join(dir, name)) ? r.fulfill({ body: readFileSync(join(dir, name)) }) : r.fulfill({ status: 404 });
@@ -57,11 +67,14 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   // The ACT comes with NSW, so it is not on the map by itself.
   await expect(sheet.locator('[data-pack="NSW"]')).toContainText('NSW and ACT');
   await expect(sheet.locator('[data-state-tap="ACT"]')).toHaveCount(0);
+  // The bigger layers are only for those who want them: off to start with, each with its size.
+  for (const extra of ['shade', 'lines']) await expect(sheet.locator(`[data-pack="NSW"] [data-switch="${extra}"]`)).toHaveAttribute('aria-checked', 'false');
+  await sheet.locator('[data-pack="NSW"] [data-switch="lines"]').click();
   await sheet.locator('[data-pack-get="NSW"]').click();
   await expect(sheet.locator('[data-state-tap="NSW"]')).toHaveAttribute('data-kind', 'saved', { timeout: 60000 });
   await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date');
   await expect(btn).toHaveAttribute('data-state', 'ready');
-  expect(await parts(page)).toBe(new Set([...list.app, ...list.packs.NSW.parts].map((p) => p.hash)).size + 1);
+  expect(await parts(page)).toBe(new Set([...list.app, ...list.packs.NSW.parts, ...list.packs.NSW.lines].map((p) => p.hash)).size + 1);
 
   // Every file comes from the phone, and only the list and the first page are asked for.
   await page.reload();
@@ -79,6 +92,14 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await expect(page.locator('#tab-spot .profile polyline')).toHaveCount(1);
+  // The background map comes from the phone, and a layer left out of the download says so.
+  await page.evaluate(() => { window.location.hash = ''; window.__hfMap.map.setView([-33.72, 151.15], 14, { animate: false }); });
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await page.locator('#basemap-btn').click();
+  await page.locator('[data-layer="lines"]').click();
+  await expect(page.locator('#map')).toHaveAttribute('data-own-map-parts', 'lines');
+  await page.locator('[data-layer="shade"]').click();
+  await expect(page.locator('#map-note')).toContainText('needs signal');
   world.offline = false;
   await context.setOffline(false);
 
