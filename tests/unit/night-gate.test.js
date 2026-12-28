@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
-import { gateUnknown, gateWarning } from '../../src/spot-detail.js';
+import { accessLine, gateUnknown, gateWarning } from '../../src/spot-detail.js';
 
 const spots = readJson('data/spots.json').spots;
 const checks = new Map(readJson('data/feasibility.json').checks.map((c) => [c.id, c]));
@@ -32,6 +32,7 @@ test('every gate that locks is a warning on the spot page, and every unknown one
     const winter = gateWarning(s, access.get(s.accessId), new Date('2027-07-10T08:00:00Z'));
     if (status === 'locks') for (const g of [summer, winter]) if (!g || !/\d ?[ap]m/.test(`${g.title} ${g.text}`)) bad.push(`${s.id}: the page does not say when the gate locks`);
     if (status === 'unknown' && !gateUnknown(s)?.includes(why)) bad.push(`${s.id}: the page does not say the gate is unknown`);
+    if (status !== 'none' && /No closing time/.test(accessLine(s, access.get(s.accessId)))) bad.push(`${s.id}: says there is no closing time`);
     if (status !== 'unknown' && gateUnknown(s)) bad.push(`${s.id}: says unknown but it is ${status}`);
   }
   assert.deepEqual(bad, []);

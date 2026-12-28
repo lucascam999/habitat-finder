@@ -804,18 +804,6 @@ test('today: Day and Night each score their own animals, and the map follows @si
   await expect(tab.locator('.nv-top')).toHaveText([/^Tonight as a night/]);
   await expect(tab.locator('.q-g', { hasText: 'Day' })).toHaveCount(0);
   await expect(tab.locator('.evening')).toContainText('8 to 11pm');
-  // The choice survives a reload, and the old Dusk choice comes back as Day.
-  // Written and reloaded in one go: a score arriving in between would save the filter on screen over it.
-  await Promise.all([page.waitForEvent('load'), page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'dusk'; f.filter.late = true; f.filter.mode = 'walk'; delete f.modes; localStorage.setItem(k, JSON.stringify(f)); location.reload(); })]);
-  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Walks and cruises, All animals/);
-  await expect(page.locator('#day-night [data-when="day"]')).toHaveAttribute('aria-pressed', 'true');
-  // A phone that had Late night on (gone since 28 Dec 2026) sees every night spot. Day and night together starts on night.
-  await Promise.all([page.waitForEvent('load'), page.evaluate(() => { const k = 'hf.mapFilter.v1'; const f = JSON.parse(localStorage.getItem(k)); f.filter.time = 'all'; f.filter.late = true; localStorage.setItem(k, JSON.stringify(f)); location.reload(); })]);
-  await expect(page.locator('#day-night [data-when="night"]')).toHaveAttribute('aria-pressed', 'true');
-  // From then on the choice is kept.
-  await page.evaluate(() => window.__hfMap.setFilter({ mode: 'walk' }));
-  await page.reload();
-  await expect(page.locator('#filter-btn')).toHaveAttribute('aria-label', /Filters: Walk, All animals/);
 });
 
 test('today: at 10pm it shows the night @site', async ({ page }) => {

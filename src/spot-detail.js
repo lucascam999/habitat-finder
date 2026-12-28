@@ -214,7 +214,8 @@ export function accessLine(spot, access) {
   const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
   if (cruise && access.closure === 'vehicle-gate') return 'Road cruising only until the gate locks.';
   if (cruise) return access.roadCruiseLegal ? 'Road cruising legal at night.' : 'Road cruising not allowed at night.';
-  if (access.closure === 'none') return 'Walk-in legal at night. No closing time.';
+  const gate = spot.parking?.nightGate?.status;
+  if (access.closure === 'none') return `Walk-in legal at night. ${gate === 'locks' ? 'The car gate has set hours.' : gate === 'unknown' ? 'Not known if a gate shuts.' : 'No closing time.'}`;
   if (access.closure === 'vehicle-gate') return 'Walk-in legal at night. Only a vehicle gate closes.';
   return access.nightWalkInLegal ? 'Walk-in legal at night.' : 'Park closes at night: no walk-ins after dark.';
 }
