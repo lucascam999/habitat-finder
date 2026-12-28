@@ -178,8 +178,8 @@ def main(work, minutes):
         some = d[d.inBush]
         km = some.to_crs(3577).length / 1000
         print(state, json.dumps({k: round(v) for k, v in km.groupby(some.src + ' ' + some.trust + ' ' + some.photo).sum().items()}), flush=True)
-        # Faint: closed to the public, or not to be relied on.
-        drawn.append(gpd.GeoDataFrame({'kind': some['type'], 'n': some['name'], 'a': ((some.public == 'no') | (some.trust == 'low')).astype(int)}, geometry=some.geometry, crs=4326))
+        # Only what is closed to the public is drawn differently (Lucas, 29 Dec 2026).
+        drawn.append(gpd.GeoDataFrame({'kind': some['type'], 'n': some['name'], 'a': (some.public == 'no').astype(int)}, geometry=some.geometry, crs=4326))
         d.drop(columns=['src', 'key']).to_parquet(work / 'trails' / f'trails-{state}.parquet', index=False)
     pd.concat(drawn, ignore_index=True).to_file(work / 'extra.gpkg', layer='extra', driver='GPKG', engine='pyogrio')
 

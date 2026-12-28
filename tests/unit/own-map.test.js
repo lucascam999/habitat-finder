@@ -34,3 +34,13 @@ test('each switch takes its own things off the map, and every colour is in both 
   assert.ok(!drawn(look(['creeks'])).includes('stream'));
   for (const name of asked) assert.equal(css.split(`${name}:`).length - 1, 2, name);
 });
+
+test('every trail has the same line, and only the ones closed to the public differ', () => {
+  const look = styleFor((name) => name, Object.fromEntries(LAYERS.map(([n]) => [n, true])));
+  const rules = (key) => [...look.far, ...look.detail].filter((r) => r.keys.includes(key));
+  assert.ok(rules('road.track').length > 1);
+  assert.deepEqual(rules('road.track'), rules('road.path'));
+  assert.deepEqual(look.along['road.track'], look.along['road.path']);
+  assert.ok(rules('road.track.private').every((r) => r.alpha <= 0.5));
+  assert.equal(LAYERS.find(([n]) => n === 'names')[1], 'Labels');
+});

@@ -63,7 +63,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, 'Go with someone, or tell someone where you are going.'),
       el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
-      el('li', {}, 'Don\u2019t rely on the faint tracks on the map. They are private, closed, or only on an older map and may have grown over.'),
+      el('li', {}, 'The faint tracks on the map are private or closed, so stay off them. Some of the others come from older government maps and may have grown over.'),
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.')),
       p('Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person. Tracks, gates, parking and weather can change, so check conditions and follow the signs. You go at your own risk.')]],
     ['data', 'Where the information comes from', () => [el('ul', { class: 'help-list' },
