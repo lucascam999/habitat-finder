@@ -9,6 +9,7 @@
 // be (OSMF tile usage policy).
 
 import { kmBetween } from './data.js';
+import { detailBlob } from './habitat-detail.js';
 import { inApp } from './native.js';
 import { optionBounds } from './route-lines.js';
 
@@ -183,7 +184,7 @@ export function register() {
  * `files` are app files the page may not have loaded, but the copy is no good without.
  * `map` is our background map around the spots, in pieces: each has the name it is kept under and how to get it.
  * `have` says which files a downloaded state already holds, so they are not kept twice.
- * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneExt?: string, habitatDir: string, files?: string[], map?: { key: string, get: (signal) => Promise<Blob> }[], have?: (url: string) => boolean, signal?: AbortSignal, onProgress?: (done, total) => void }} o
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneIndex?: object, habitatDir: string, files?: string[], map?: { key: string, get: (signal) => Promise<Blob> }[], have?: (url: string) => boolean, signal?: AbortSignal, onProgress?: (done, total) => void }} o
  */
 export async function saveOffline(o) {
   const zones = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
@@ -199,7 +200,9 @@ export async function saveOffline(o) {
   }
   const needed = (o.files || []).map((f) => new URL(f, here).href);
   for (const u of needed) app.add(u);
-  for (const k of zones) app.add(new URL(`${o.habitatDir}/zones/${k}.${o.zoneExt || 'json'}`, here).href);
+  // Kept under the name a tile has as a file of its own, wherever its bytes come from.
+  const tiles = new Map(zones.map((k) => [new URL(`${o.habitatDir}/zones/${k}.${o.zoneIndex?.gz ? 'json.gz' : 'json'}`, here).href, k]));
+  for (const u of tiles.keys()) app.add(u);
   const mapPieces = new Map((o.map || []).map((m) => [m.key, m.get]));
   const urls = [...[...app].filter((u) => !o.have?.(u)), ...mapPieces.keys()];
   const { signal } = o;
@@ -222,7 +225,7 @@ export async function saveOffline(o) {
         // A piece of the map is named by its contents: one already saved is never fetched again.
         const kept = get && await old?.match(url);
         if (kept) { await cache.put(url, kept); done++; o.onProgress?.(done, urls.length); continue; }
-        const res = get ? new Response(await get(signal)) : await fetch(url, { cache: 'no-cache', signal });
+        const res = get ? new Response(await get(signal)) : tiles.has(url) ? new Response(await detailBlob(o.habitatDir, 'zones', tiles.get(url), o.zoneIndex, signal)) : await fetch(url, { cache: 'no-cache', signal });
         if (res.ok) await cache.put(url, res);
         else missed(url);
       } catch {

@@ -1,0 +1,441 @@
+{
+  "id": "kahlpahlim-ridge-trail",
+  "name": "Kahlpahlim ridge trail",
+  "subareaId": "mareeba-davies-creek",
+  "location": {
+    "lat": -17.019,
+    "lng": 145.611,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Kahlpahlim Rock car park",
+    "lat": -17.02573,
+    "lng": 145.59882,
+    "note": "Car park about 11 km along Davies Creek Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says these parks are open 24 hours a day, seven days a week, and names no gate that locks at night."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/visiting-safely",
+        "title": "Queensland Parks: visiting Davies Creek, Dinden and Bare Hill safely",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine",
+      "wet": "can-close",
+      "dirtKm": 10
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "dinden-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Kahlpahlim Rock track, Ridge Trail",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/journeys",
+      "title": "Queensland Parks: Kahlpahlim Rock circuit, Lamb Range",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-17.019&lng=145.611&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 154,
+    "last90Days": 9,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Tall forest on the ridge",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-laughing-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bumpy-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tawny-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "black-headed-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dubious-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-spotted-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "upland-zigzag-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-throated-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "coastal-taipan",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "frilled-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tommy-roundhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "freckled-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lined-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shaded-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "collared-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "black-throated-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "excitable-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "outcrop-rock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rainforest higher up",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "northern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "orange-thighed-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mottled-barred-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-ornate-nursery-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "waterfall-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-barred-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-whistling-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "slaty-grey-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jungle-carpet-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-leaf-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-cape-york-nactus",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "chameleon-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-red-throated-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boyds-forest-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "keelback",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "prickly-forest-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 7.7,
+    "ascentM": 504,
+    "surface": "Formed track, steep"
+  },
+  "howTo": [
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "Scan big trunks and buttress roots for the Northern Leaf-tailed Gecko. Hold the light to one side so its outline throws a shadow.",
+    "Scan granite boulders and big trunks for geckos. Hold the light to one side so the outline throws a shadow.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Queensland Parks says to finish this walk in daylight and never go in rain or cloud: go with someone and carry a spare light",
+    "The road in crosses creeks that can flood fast: do not go in heavy rain",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Leeches, and mites that cause scrub itch: use repellent and do not sit on the ground",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/journeys",
+        "title": "Queensland Parks: Kahlpahlim Rock circuit, Lamb Range",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/visiting-safely",
+        "title": "Queensland Parks: visiting Davies Creek, Dinden and Bare Hill safely",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-17.019&lng=145.611&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Mareeba"
+}

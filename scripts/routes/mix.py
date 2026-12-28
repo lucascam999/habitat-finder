@@ -66,7 +66,7 @@ def main():
         for o in r['options']:
             if (r['id'] not in only) if only else (o.get('habitatMix') != {'none': 100}): continue
             mix = mix_of(o['path'], index['tiles'], index['tileZoom'])
-            if mix == {'none': 100} and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], 40)
+            if mix.get('none', 0) >= 95 and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], 40)
             print(r['id'], o['id'], mix)
             if mix != o.get('habitatMix'):
                 o['habitatMix'] = mix

@@ -1,0 +1,323 @@
+{
+  "id": "davies-creek-road-night-drive",
+  "name": "Davies Creek Road",
+  "subareaId": "mareeba-davies-creek",
+  "location": {
+    "lat": -16.976,
+    "lng": 145.549,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Start of Davies Creek Road",
+    "lat": -16.978068,
+    "lng": 145.532295,
+    "note": "Where the drive starts, off the Kennedy Highway. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says these parks are open 24 hours a day, seven days a week, and names no gate that locks at night."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/visiting-safely",
+        "title": "Queensland Parks: visiting Davies Creek, Dinden and Bare Hill safely",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine",
+      "wet": "can-close"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "davies-creek-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Davies Creek Road",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/visiting-safely",
+      "title": "Queensland Parks: visiting Davies Creek, Dinden and Bare Hill safely",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-16.976&lng=145.549&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 55,
+    "last90Days": 5,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry forest on granite",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-laughing-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bumpy-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tawny-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "marbled-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "black-headed-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "black-striped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dubious-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "frilled-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "coastal-taipan",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tommy-roundhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lined-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "collared-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Davies Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "waterfall-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "wood-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-sedge-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "desert-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "javelin-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jungle-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesser-black-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 16.5,
+    "ascentM": 301,
+    "surface": "Unsealed, corrugated"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "The road in crosses creeks that can flood fast: do not go in heavy rain",
+    "Cattle on the road",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/visiting-safely",
+        "title": "Queensland Parks: visiting Davies Creek, Dinden and Bare Hill safely",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-16.976&lng=145.549&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road. No gate is named on it.",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/davies-dinden-bare-hill/visiting-safely",
+      "title": "Queensland Parks: visiting Davies Creek, Dinden and Bare Hill safely",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Mareeba"
+}

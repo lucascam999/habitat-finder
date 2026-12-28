@@ -50,6 +50,10 @@ export function typedWords(query) {
   return kept.length ? kept : all;
 }
 
+/** What the short list of spots (src/spot-index.js) leaves out, for every spot: made by scripts/records/areas.mjs, read when search opens. */
+export const SEARCH_FILE = 'data/spot-search.json';
+const LIKELIHOODS = [null, 'likely', 'possible', 'occasional'];
+
 /** What a match was on, the surest first. */
 const KINDS = ['name', 'suburb', 'park', 'area', 'state', 'target', 'record', 'habitat', 'about'];
 const RANK = Object.fromEntries(KINDS.map((k, i) => [k, i]));
@@ -72,8 +76,10 @@ function wordFits(typed, { words, runs }, whole) {
 /**
  * Everything each spot can be found by.
  * @param {object} data
- * @param {{ records?: Map<string, object>, park?: object|null }} [o]
+ * @param {{ records?: Map<string, object>, park?: object|null, more?: Map<string, object>|null }} [o]
  *   records: localRecords(data). park: data/park-species.json, once it is here.
+ *   more: readMore(SEARCH_FILE), for spots with only the short copy here. Until it
+ *   is, those are found by name, suburb, park, area and state.
  */
 export function buildSpotIndex(data, o) {
   const making = startSpotIndex(data, o);
@@ -81,9 +87,9 @@ export function buildSpotIndex(data, o) {
   return making.index;
 }
 /** The same in small steps, so a slow phone never stops while it is made. step() is false once done. */
-export function startSpotIndex(data, { records = new Map(), park = null } = {}) {
+export function startSpotIndex(data, { records = new Map(), park = null, more = null } = {}) {
   const byId = (set) => new Map((data[set] || []).map((x) => [x.id, x]));
-  const [sub, acc, speciesById] = [byId('subareas'), byId('access'), byId('species')];
+  const [sub, acc] = [byId('subareas'), byId('access')];
   const areas = new Map();
   const regions = data['explore-regions'] || [];
   for (const [id, spots] of spotsByRegion(regions, data.spots || [])) {
@@ -92,24 +98,26 @@ export function startSpotIndex(data, { records = new Map(), park = null } = {}) 
   }
   // Parks, areas and habitats are shared by many spots: split into words once.
   const split = new Map();
+  const moreOf = searchMore(data, { records, park });
   const wordsOnce = (text) => split.get(text) ?? split.set(text, wordsIn(text)).get(text);
   const rowOf = (spot) => {
     const access = acc.get(spot.accessId);
+    const own = more?.get(spot.id) ?? (spot.light ? SHORT : moreOf(spot));
     const entries = [];
     const add = (kind, label, ...text) => { if (label) entries.push({ kind, label, ...wordsOnce([label, ...text].filter(Boolean).join(' ')) }); };
     add('name', spot.name);
     for (const old of spot.formerNames || []) add('name', old);
     add('suburb', spot.suburb);
     add('park', access?.name);
-    add('park', spot.tenure?.landManager);
+    add('park', own.manager);
     add('area', sub.get(spot.subareaId)?.name);
     for (const a of areas.get(spot.id) ?? (spot.location && kmBetween(SYDNEY, spot.location) <= SYDNEY.km ? ['Sydney'] : [])) add('area', a);
-    for (const z of spot.zones || []) add('habitat', z.name, ZONE_WORDS[z.habitat] || z.habitat);
+    (spot.zones || []).forEach((z, i) => add('habitat', own.zones[i] ?? z.habitat.replace(/-/g, ' '), ZONE_WORDS[z.habitat] || z.habitat));
     for (const m of spot.methods || []) add('habitat', m.replace(/-/g, ' '), METHOD_WORDS[m]);
-    add('about', 'about', spot.parking?.name, spot.route?.name, sub.get(spot.subareaId)?.notes, ...(spot.howTo || []));
-    return { spot, state: spot.state || 'NSW', entries, animals: animalsAt(spot, { record: records.get(spot.id) || null, speciesById, park }) };
+    add('about', 'about', own.about);
+    return { spot, state: spot.state || 'NSW', entries, animals: own.animals };
   };
-  const species = [...speciesById.values()].filter((s) => !s.escapee)
+  const species = (data.species || []).filter((s) => !s.escapee)
     .map((s) => ({ id: s.id, name: s.commonName, ...wordsIn(`${s.commonName} ${s.scientificName} ${s.taxon} ${FAMILY_WORDS[s.family] ?? ''} ${GENUS_WORDS[s.scientificName?.split(' ')[0]] ?? ''}`) }));
   const spots = data.spots || [];
   const rows = [];
@@ -120,6 +128,39 @@ export function startSpotIndex(data, { records = new Map(), park = null } = {}) 
       return rows.length < spots.length;
     }
   };
+}
+
+const SHORT = { manager: null, zones: [], about: null, animals: new Map() };
+/** For a spot that is all here: the parts of it search needs and the short list leaves out. */
+function searchMore(data, { records, park }) {
+  const byId = (set) => new Map((data[set] || []).map((x) => [x.id, x]));
+  const [sub, speciesById] = [byId('subareas'), byId('species')];
+  return (spot) => ({
+    manager: spot.tenure?.landManager ?? null,
+    zones: (spot.zones || []).map((z) => z.name),
+    about: [spot.parking?.name, spot.route?.name, sub.get(spot.subareaId)?.notes, ...(spot.howTo || [])].filter(Boolean).join(' '),
+    animals: animalsAt(spot, { record: records.get(spot.id) || null, speciesById, park })
+  });
+}
+/** That for every spot, to publish: SEARCH_FILE. Animals are runs of five numbers. */
+export function packMore(data, o) {
+  const of = searchMore(data, o);
+  const number = new Map((data.species || []).map((s, i) => [s.id, i]));
+  return {
+    species: (data.species || []).map((s) => s.id),
+    spots: data.spots.map((spot) => {
+      const { manager, zones, about, animals } = of(spot);
+      return [spot.id, manager, zones, plainText(about), [...animals].flatMap(([id, a]) => [number.get(id), LIKELIHOODS.indexOf(a.target ?? null), a.records, a.listed ? 1 : 0, a.area ? 1 : 0])];
+    })
+  };
+}
+/** @returns {Map<string, object>} spot id to its parts */
+export function readMore({ species, spots }) {
+  return new Map(spots.map(([id, manager, zones, about, runs]) => {
+    const animals = new Map();
+    for (let i = 0; i < runs.length; i += 5) animals.set(species[runs[i]], { target: LIKELIHOODS[runs[i + 1]], records: runs[i + 2], listed: Boolean(runs[i + 3]), area: Boolean(runs[i + 4]) });
+    return [id, { manager, zones, about, animals }];
+  }));
 }
 
 /**

@@ -4,7 +4,7 @@
 // any other failure of these, and any failure of anything else, still counts.
 const TILES = /^https:\/\/(tile\.openstreetmap\.org|[a-z.]*basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au)\//;
 
-const ROUTE_LINE = /\/records\/routes\/[a-z0-9-]+\.json$/;
+const ROUTE_LINE = /\/records\/routes\/[a-z0-9-]+\.json(\.gz)?$/;
 
 export function recordFailedRequests(page, errors) {
   page.on('requestfailed', (req) => {

@@ -36,6 +36,7 @@ export function spotsByRegion(regions, spots) {
   for (const spot of spots) {
     let best = null;
     for (const r of regions) {
+      if (Math.abs(spot.location.lat - r.centre.lat) * 111 > r.radiusKm) continue; // as in regionFor
       const at = kmBetween(r.centre, spot.location) / r.radiusKm;
       if (at <= 1 && (!best || at < best.at)) best = { id: r.id, at };
     }

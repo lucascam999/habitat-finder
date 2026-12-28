@@ -167,8 +167,8 @@
     if (path.startsWith('packs/')) return null;
     if (req.mode === 'navigate') return path === '' || path === 'index.html' ? 'index.html' : null;
     if (url.search && !/^\?v=[\w.-]*$/.test(url.search)) return null;
-    // Habitat tiles are asked for zipped on the live site; the app takes either.
-    return path.startsWith('data/habitat/') ? path.replace(/\.gz$/, '') : path || 'index.html';
+    // Many files are asked for zipped on the live site (src/packed.js); the app takes either.
+    return path.replace(/\.json\.gz$/, '.json') || 'index.html';
   }
 
   /** An answer from the phone's packs, or null to carry on as if there were none. */

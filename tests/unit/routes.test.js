@@ -240,7 +240,9 @@ test('every spot whose parking is described as inside a gate carries the insideG
     const text = `${s.parking.name}. ${s.parking.note || ''}`;
     if (!s.openHoursOnly && /inside the (\w+ ){0,3}gate/i.test(text)) {
       assert.equal(s.parking.insideGate, true, `${s.id}: parking.insideGate missing`);
-      assert.ok(outsideParking(s, spots, data.routes.find((r) => r.id === s.id)), `${s.id}: no parking outside the gate in the data`);
+      // Lucas, 28 Dec: a gate that can lock the car in is no reason to leave a walk out. With no
+      // legal parking outside, the gate warning at the top of the page (nightGate locks) carries it.
+      if (s.parking.nightGate?.status !== 'locks') assert.ok(outsideParking(s, spots, data.routes.find((r) => r.id === s.id)), `${s.id}: no parking outside the gate in the data`);
     }
   }
 });
@@ -249,7 +251,7 @@ test('a place to stop and look is published, sits beside a walk, and is never a 
   const sites = data.routes.flatMap((r) => r.options.flatMap((o) => (o.stops || []).filter((st) => st.kind === 'site').map((st) => ({ ...st, id: r.id }))));
   assert.ok(sites.length, 'some walks pass one');
   for (const st of sites) {
-    assert.match(st.source?.url ?? '', /^https:\/\/(www\.nationalparks\.nsw\.gov\.au|[\w.-]+\.nsw\.gov\.au|www\.parks\.vic\.gov\.au|www\.parks\.sa\.gov\.au|visitcanberra\.com\.au)\//, `${st.id}: only sites National Parks (NSW or SA), Parks Victoria, a council or the ACT Government publishes for visitors`);
+    assert.match(st.source?.url ?? '', /^https:\/\/(www\.nationalparks\.nsw\.gov\.au|[\w.-]+\.nsw\.gov\.au|www\.parks\.vic\.gov\.au|parks\.qld\.gov\.au|www\.parks\.sa\.gov\.au|visitcanberra\.com\.au)\//, `${st.id}: only sites National Parks (NSW, Queensland or SA), Parks Victoria, a council or the ACT Government publishes for visitors`);
     assert.match(st.text, /never touch/i, `${st.id}: says not to touch`);
     assert.deepEqual(stopTargets({ zones: [{ habitat: st.habitat, targets: [{ speciesId: 'diamond-python', group: 'snakes', likelihood: 'likely' }] }] }, st, 'night'), []);
   }

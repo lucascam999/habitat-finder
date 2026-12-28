@@ -481,7 +481,7 @@ def after_gate(spot, spots, access, extra=()):
     parking outside the gate with the shortest real walk to the trackhead,
     along mapped tracks and roads (never a never-walk road). The app draws it
     as a second parking pin and a dotted walk-in line."""
-    if not spot['parking'].get('insideGate'): return None
+    if not spot['parking'].get('insideGate') or spot['parking'].get('noWalkIn'): return None
     acc = {a['id']: a for a in access}
     target = (spot['parking']['lng'], spot['parking']['lat'])
     cands, seen = [], set()
@@ -636,6 +636,7 @@ def main():
                              'summary': f'Built for herping: the stretch of mapped track within {budget / 1000:g} km of the start that passes the most habitat suited to this spot\'s night targets, there and back.'})
         def build_option(o):
                 allowed = {9, 8, 6, 7, 11, 2, 3, 4, 5} if o['mode'] == 'walk' else {1, 2, 3, 4, 5, 6, 7, 11}
+                if o.get('trackIsRoad'): allowed = allowed | {8}  # a public road the maps class as a track: the recipe says who says it is public
                 src = o.get('source', 'nsw')
                 if src == 'osm' and not osm: raise SystemExit(f"{r['spotId']}/{o['id']}: no OSM cache, run the fetch job")
                 g = build_graph((osm if src == 'osm' else roads)['features'], allowed)
@@ -714,6 +715,8 @@ def main():
                     if inside < 30: continue
                     crossed.append(name)
                     rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+| \(cape york peninsula aboriginal land\)', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                    # A park whose only record is a gate for cars: people can still walk in, and the page says when the gate locks.
+                    rec = rec or next((a for a in access if a['name'].lower() == name.lower() and a['closure'] == 'vehicle-gate' and a['nightWalkInLegal']), None)
                     if rec is None:
                         raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
                     # Walks may enter a park that closes at night (Lucas, 22 Dec): the app

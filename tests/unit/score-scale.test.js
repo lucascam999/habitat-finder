@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
 import { DATASETS } from '../../src/data.js';
-import { readRecords } from '../../scripts/fit-score-scale.mjs';
+import { readRecords, regionsToFit } from '../../scripts/fit-score-scale.mjs';
 import { goForTen, hundred, makeScale, tenOf } from '../../src/scoring/scale.js';
 
 test('a score reaches 100 at the reference and never passes it', () => {
@@ -36,6 +36,16 @@ test('regions without their own scale, and species never fitted there, fall back
   assert.equal(scale.site('made-up-b', 'day'), 0.5);
   assert.equal(scale.chance('made-up-a', { speciesId: 'made-up-snake', group: 'snakes' }), 0.05);
   assert.equal(scale.chance('made-up-b', { speciesId: 'made-up-other', group: 'frogs' }), 0.7);
+});
+
+test('a region with too few spots takes the scale of the nearest fitted one, not of one far away', () => {
+  const regions = [
+    { id: 'made-up-cool', centre: { lat: -33, lng: 151 } }, { id: 'made-up-wet', centre: { lat: -17, lng: 145 } },
+    { id: 'made-up-few', centre: { lat: -16, lng: 145 } }, { id: 'made-up-desert', centre: { lat: -25, lng: 125 } }
+  ];
+  const scale = makeScale([{ id: 'made-up-cool', night: 0.4, day: 0.6 }, { id: 'made-up-wet', night: 0.7, day: 0.8 }], 'made-up-cool', regions);
+  assert.equal(scale.site('made-up-few'), 0.7);
+  assert.equal(scale.site('made-up-desert'), 0.4, 'nothing fitted near it: the reference region');
 });
 
 test('every fitted region has a night and day scale from real nights', () => {
@@ -76,4 +86,13 @@ test('the best potential score is never below the score now', async () => {
   const { bestTen } = await import('../../src/scoring/site.js');
   assert.equal(bestTen({ ten: 9.3, best: 0.39, ref: 0.4243, parts: { place: 1, trip: 1 } }), 9.3);
   assert.equal(bestTen({ ten: 5, best: 0.39, ref: 0.4243, parts: { place: 1, trip: 1 } }), 9.1);
+});
+
+test('a region far from every other one gets its own scale, however few its spots', () => {
+  const at = (id, lat, lng) => ({ id, centre: { lat, lng }, radiusKm: 40 });
+  const regions = [at('big', -34, 150), at('small-near', -34, 151), at('small-far', -32, 116), at('empty-far', -20, 119)];
+  const spots = { big: 9, 'small-near': 2, 'small-far': 2 };
+  const ids = (fitted) => regionsToFit(regions, (id) => spots[id] ?? 0, fitted).map((r) => r.id);
+  assert.deepEqual(ids(), ['big', 'small-far']);
+  assert.deepEqual(ids(new Map([['small-near', {}]])), ['big', 'small-near', 'small-far'], 'one fitted before is kept up to date');
 });

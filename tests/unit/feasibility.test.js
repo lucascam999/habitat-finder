@@ -61,6 +61,18 @@ test('a made-up walk along a main road, behind houses, with a bad pin, is caught
   assert.ok(unsettled(found, [{ issue: 'parking' }]).every((p) => p.issue !== 'parking'));
 });
 
+test('land no open map shows as public needs a written reason, on the walk, the parking or the drive in', () => {
+  const spot = { route: { name: 'Test Track' }, difficulty: {} };
+  const route = { options: [{ id: 'a', pick: 'main' }] };
+  const walk = { id: 'a', mode: 'walk', oneWayM: 1000, trackM: 1000, footpathM: 0, streetM: 0, busyM: 0, unmappedM: 0, parkingToStartM: 5, endToBusyRoadM: 100, housesPct: 0, bushStartM: 0, noEntryM: 0, aboriginalPlace: 'clear' };
+  const check = (more, line = {}) => problems(spot, route, { parkingToRoadM: 5, ...more, options: [{ ...walk, ...line }] }).map((p) => `${p.issue} ${p.option || ''}`.trim());
+  assert.deepEqual(check({ parkingUnproven: false, driveUnprovenM: 40 }, { unprovenM: 20 }), []);
+  assert.deepEqual(check({ parkingUnproven: null, driveUnprovenM: null }), [], 'not known is not a fault');
+  assert.deepEqual(check({ driveUnprovenM: 1179, driveLots: ['1//DP1'] }), ['land']);
+  assert.deepEqual(check({ parkingUnproven: true }), ['land']);
+  assert.deepEqual(check({}, { unprovenM: 900, unprovenLots: ['1//DP1'] }), ['land a']);
+});
+
 test('a catchment stops a walk and a cruise; a declared Aboriginal Place needs the land manager page that invites visitors, and passing near one is fine', () => {
   const spot = { route: { name: 'Test Track' }, difficulty: {} };
   const route = { options: [{ id: 'a', pick: 'main' }] };

@@ -3,15 +3,13 @@
 // by scripts/fit-score-scale.mjs from 10 years of real weather. Read only when
 // the screen opens. No DOM here.
 import { FILTER_KINDS, kindWho } from './animals.js';
+import { readPacked } from './packed.js';
 
 const files = new Map(); // region -> promise of its spots by id
 /** One spot's record, or null when its region is not worked out yet. Throws with no signal; the next tap tries again. */
 export function loadSpotBest(region, spotId, fetcher = (u) => fetch(u)) {
   if (!files.has(region)) {
-    files.set(region, fetcher(`data/spot-best/${region}.json`).then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    }).then((d) => new Map(d.spots.map((s) => [s.id, s]))).catch((err) => { files.delete(region); throw err; }));
+    files.set(region, readPacked(`data/spot-best/${region}.json`, {}, fetcher).then((d) => new Map(d.spots.map((s) => [s.id, s]))).catch((err) => { files.delete(region); throw err; }));
   }
   return files.get(region).then((spots) => spots.get(spotId) ?? null);
 }

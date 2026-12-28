@@ -136,6 +136,9 @@ def roads(box):
     return out
 
 
+MOST_SQUARES = 30  # about 35 square km
+
+
 def fine_covers(fine, coarse, box):
     """True when at least 95% of the 10 m lines have a fine line within about 100 m."""
     clip = lambda lines: [g for g in shapely.clip_by_rect([shape(f['geometry']) for f in lines], *box) if not g.is_empty]
@@ -146,8 +149,10 @@ def fine_covers(fine, coarse, box):
 
 
 def fine_contours(box):
-    """The fine lines, asked for in small squares, or [] if the server can't draw one of them in 30 seconds."""
+    """The fine lines, asked for in small squares, or [] if the server can't draw one of them in 30 seconds.
+    Also [] for a long drive over steep country: a box of more than MOST_SQUARES fills several GB of memory."""
     nx, ny = (max(1, math.ceil((box[i + 2] - box[i]) / 0.01)) for i in (0, 1))
+    if nx * ny > MOST_SQUARES: return []
     w, h = (box[2] - box[0]) / nx, (box[3] - box[1]) / ny
     squares = [(box[0] + x * w, box[1] + y * h, box[0] + (x + 1) * w, box[1] + (y + 1) * h) for x in range(nx) for y in range(ny)]
     ask = lambda b: query(f'{CONTOURS}/30', b, 'MOD(elevation_m,2)=0', 'elevation_m', quick=True)
@@ -198,10 +203,13 @@ def salt_marsh(box):
     return [feature(f, StateForm='Saline Wetlands') for f in query(ECOSYSTEMS, box, "dbvg1m IN ('35a','35b')", 'dbvg1m')]
 
 
-def pieces(f, most=2000):
-    """One feature cut in halves until each is small: the tidal land behind the Gold Coast is a single shape with over a million corners."""
+def pieces(f, box, most=2000):
+    """One feature cut in halves until each is small: the tidal land behind the Gold Coast is a single shape with over a million corners.
+    First only the part within about 5 km of the box is kept: mending the whole Daintree coast took over 10 minutes a spot."""
     g = shape(f['geometry'])
-    if shapely.get_num_coordinates(g) <= most: return [f]
+    if shapely.get_num_coordinates(g) > most: g = shapely.clip_by_rect(g, box[0] - 0.05, box[1] - 0.05, box[2] + 0.05, box[3] + 0.05)
+    if g.is_empty: return []
+    if shapely.get_num_coordinates(g) <= most: return [{**f, 'geometry': shapely.geometry.mapping(g)}]
     todo, out = [g if g.is_valid else g.buffer(0)], []
     while todo:
         g = todo.pop()
@@ -217,7 +225,7 @@ def pieces(f, most=2000):
 
 def estuary(box):
     # Corners rounded to about 5 m: this only settles which creeks are mostly tidal.
-    tidal = [p for f in query(WETLANDS, box, "eco_wsys_h IN ('INT','INS')", 'eco_wsys_h', maxAllowableOffset=0.00005) for p in pieces(f)]
+    tidal = [p for f in query(WETLANDS, box, "eco_wsys_h IN ('INT','INS')", 'eco_wsys_h', maxAllowableOffset=0.00005) for p in pieces(f, box)]
     return [feature(f, TYPE='ESTUARY') for f in tidal] + [feature(f, TYPE='ESTUARY') for f in salt_marsh(box)]
 
 
@@ -232,6 +240,8 @@ COUNCIL_PARKS = [
     ((150.56, -23.36, 150.60, -23.32), LAND, "cover_typ='Base' AND lotplan='10SP246217'"),
     # Lake Broadwater's lakeside recreation area: Queensland Parks says Western Downs Regional Council manages it for visitors (parks.qld.gov.au/parks/lake-broadwater/things-to-do).
     ((151.07, -27.37, 151.11, -27.33), LAND, "cover_typ='Base' AND lotplan='67SP139357'"),
+    # Cattana Wetlands: Cairns Regional Council lists it as its own environmental park with public walks (cairns.qld.gov.au, Cattana Wetlands).
+    ((145.69, -16.84, 145.71, -16.82), LAND, "cover_typ='Base' AND lotplan IN ('2SP305721','3SP305721','5RP865122')"),
 ]
 
 
@@ -363,17 +373,22 @@ def fires(box):
 def dem(box, path):
     """The state's best ground model (LiDAR where it flew, else 30 m satellite radar) at 5 m, or coarser for a big box."""
     from pyproj import Transformer
-    import rasterio
+    import numpy as np, rasterio
+    from rasterio.io import MemoryFile
     to = Transformer.from_crs(4326, 28356, always_xy=True)
     xs, ys = zip(*(to.transform(x, y) for x in (box[0], box[2]) for y in (box[1], box[3])))
     x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
     cell = next(c for c in (5, 10, 20, 40) if max(x1 - x0, y1 - y0) / c <= 4000)
-    size = f'{int((x1 - x0) / cell)},{int((y1 - y0) / cell)}'
-    q = urllib.parse.urlencode({'bbox': f'{x0},{y0},{x1},{y1}', 'bboxSR': 28356, 'imageSR': 28356, 'size': size, 'format': 'tiff', 'pixelType': 'F32', 'noData': -9999,
-                                'interpolation': 'RSP_BilinearInterpolation', 'f': 'image'})
-    Path(path).write_bytes(get(f'{DEM}?{q}', raw=True))
-    with rasterio.open(path) as d: good = (d.read(1) > -9000).mean() > 0.5
-    if not good: Path(path).unlink()
+    w, h = int((x1 - x0) / cell), int((y1 - y0) / cell)
+    out = np.full((h, w), -9999, 'float32')
+    for top in range(0, h, 2000):  # the server draws at most 2048 cells from top to bottom
+        rows = min(2000, h - top)
+        q = urllib.parse.urlencode({'bbox': f'{x0},{y1 - (top + rows) * cell},{x0 + w * cell},{y1 - top * cell}', 'bboxSR': 28356, 'imageSR': 28356, 'size': f'{w},{rows}', 'format': 'tiff', 'pixelType': 'F32',
+                                    'noData': -9999, 'interpolation': 'RSP_BilinearInterpolation', 'f': 'image'})
+        with MemoryFile(get(f'{DEM}?{q}', raw=True)) as m, m.open() as d: out[top:top + rows] = d.read(1)
+    good = (out > -9000).mean() > 0.5
+    if good:
+        with rasterio.open(path, 'w', driver='GTiff', height=h, width=w, count=1, dtype='float32', crs='EPSG:28356', transform=rasterio.transform.from_origin(x0, y1, cell, cell), nodata=-9999) as d: d.write(out, 1)
     return bool(good)
 
 
