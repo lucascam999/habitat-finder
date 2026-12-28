@@ -118,6 +118,7 @@ h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 
 /* Map (roadmap step 4). Kept at the end of the file on purpose. */
 .map-canvas.leaflet-container { background: var(--map-bg); font: inherit; }
+.map-canvas.leaflet-container.own-ground { background: var(--om-land); }
 .map-canvas .leaflet-top { top: calc(var(--topbar-h) + 110px + env(safe-area-inset-top)); }
 .map-canvas .leaflet-control-attribution {
   background: var(--attrib-bg); color: var(--muted); font-size: 9px; border-radius: 6px 0 0 6px;

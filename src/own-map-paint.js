@@ -92,6 +92,13 @@ export function painter(store, onMore = () => {}) {
     return t;
   }
 
+  /** The far zooms, about 1 MB for the country, so a quick zoom out never waits for them. */
+  let farOut = false;
+  async function outward() {
+    if (farOut) return;
+    farOut = true;
+    for (const level of [6, 4]) await store.slice('m', level, 0, 0).catch(() => { farOut = false; });
+  }
   /** Fetch what zooming in to the middle of the screen will need. */
   async function ahead({ origin, w, tall, zoom }) {
     const level = NEXT[levelFor(zoom)];
@@ -106,7 +113,7 @@ export function painter(store, onMore = () => {}) {
   }
 
   /**
-   * @param {object} job { sort: 'view' or 'far', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
+   * @param {object} job { sort: 'view', 'far' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
    *   inks, on: from readLayers(), ratio: dots to a pixel for each picture asked for, pins: [[x0, y0, x1, y1]] to
    *   keep names clear of, patience: ms to wait before going without a tile }
    * @returns {Promise<object | null>} { pictures, level, gaps, parts, noHills }, or null when a newer job took over.
@@ -119,7 +126,8 @@ export function painter(store, onMore = () => {}) {
     const s = 256 * 2 ** (zoom - level);
     const at = [];
     for (let x = Math.floor(left / s); x <= Math.floor((left + w) / s); x++) for (let y = Math.max(0, Math.floor(top / s)); y <= Math.min(2 ** level - 1, Math.floor((top + tall) / s)); y++) at.push([x, y]);
-    const want = (kind, wanted) => (wanted ? at.map(([x, y]) => tile(kind, level, x, y)) : []);
+    const round = 2 ** level; // the world starts again past 180 degrees
+    const want = (kind, wanted) => (wanted ? at.map(([x, y]) => tile(kind, level, ((x % round) + round) % round, y)) : []);
     // Past the detailed map the far zooms carry on, enlarged: the coast of the whole world, in the same style.
     const beyond = at.map(([x, y]) => (store.bounds && level > 6 && !insideMap(store.bounds, level, x, y) ? [6, 4].map((l) => ({ level: l, t: tile('m', l, x >> (level - l), y >> (level - l)) })) : null));
     const [m, c, h] = [want('m', true), want('c', look.lines && level === 12), want('s', look.shade && level === 12)];
@@ -129,7 +137,7 @@ export function painter(store, onMore = () => {}) {
     await new Promise((r) => { setTimeout(r); }); // lets a newer job in first: a dragged slider asks for dozens
     if (latest[sort] !== job) return null;
     const waiting = all.some((t) => t.value === undefined && !t.failed);
-    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') ahead(job); });
+    whole.then(() => { if (latest[sort] !== job) return; if (waiting) onMore(sort); else if (sort === 'view') outward().then(() => ahead(job)); });
 
     const g = {};
     for (const [name, dots] of Object.entries(ratio)) {

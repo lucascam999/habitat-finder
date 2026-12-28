@@ -140,7 +140,7 @@ export function mountMap(el, options = {}) {
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, minZoom: 3.4, maxZoom: 19 }); // the whole country, and fine steps, so any radius fills the screen
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, minZoom: 3.4, maxZoom: 19, bounceAtZoomLimits: false }); // the whole country, and fine steps, so any radius fills the screen
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
   const v = options.view; // where the map was before a refresh
