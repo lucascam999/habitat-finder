@@ -11,7 +11,8 @@ import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
-import { markTried, newerVersion, versionIn } from './new-version.js';
+import { onReturn } from './away.js';
+import { mountPull } from './pull.js';
 import { ROCK_COLOURS } from './rock.js';
 import { dayText, localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
@@ -96,26 +97,17 @@ function setSheet(state) {
 
 
 // Left open past midnight, the app would keep calling yesterday "today".
-// Coming back to the map, Today or Plan on a new day loads that day. Never
-// from a spot page, Me or Intel, so a walk in progress is not interrupted.
+// Opening the map, Today or Plan on a new day loads that day. Coming back after
+// a long time away starts afresh too, for newer weather, sightings, closures and
+// app version. A quick look at another app never does (Lucas, 28 Dec 2026).
+// Never from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
-// Coming back after 3 hours starts afresh too: newer forecast, sightings and closures.
-const OPENED = Date.now();
-const STALE_MS = 3 * 3600 * 1000;
-// So does coming back once a newer version of the app is live.
-let newer = null;
 /** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
 const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
-async function cameBack() {
-  if (newDay(document.body.dataset.view, true) || !navigator.onLine) return;
-  newer = await newerVersion(versionIn(import.meta.url));
-  if (newer && document.visibilityState === 'visible') newDay(document.body.dataset.view, true);
-}
-function newDay(view, back = false) {
-  const old = back && (newer || Date.now() - OPENED > STALE_MS) && navigator.onLine && !busy();
+function newDay(view, longAway = false) {
+  const old = longAway && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
   try { sessionStorage.setItem(REOPEN_KEY, view); } catch { /* private mode */ }
-  if (newer) markTried(newer);
   location.reload();
   return true;
 }
@@ -2197,7 +2189,8 @@ async function start() {
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cameBack(); });
+  onReturn((long) => { if (long) newDay(document.body.dataset.view, true); });
+  mountPull({ sheet: document.getElementById('sheet'), bar: document.querySelector('.topbar'), blocked: busy, refresh: () => location.reload() });
 
   let routesSchema = null;
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };

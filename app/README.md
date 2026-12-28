@@ -16,6 +16,8 @@ What the app adds, all of it doing nothing in a browser (`src/native.js`):
 - The share sheet, saved files, the back button and the colour of the status bar.
 - Opening the captures file FrogID emails: "Open with" and Share on Android, the
   share sheet on iPhone (`src/open-file.js`).
+- Coming back where you were after Android dropped the app to free memory
+  (`MainActivity.java`, `src/reopen.js`).
 - `web/index.html`: what shows with no signal and no saved copy of the site.
 
 The app shares the site's address, so logins, the offline copy (`sw.js`) and

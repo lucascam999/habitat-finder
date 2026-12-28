@@ -8,6 +8,7 @@
 // photo and setting is known to be online. Anything else is put away under
 // their name and comes back at their next login (src/account-data.js).
 
+import { onReturn } from './away.js';
 import { LOGS_KEY, writeStore } from './log-core.js';
 import { changedAt, planSync, prints, readLocal } from './backup-core.js';
 import { BackupError, createApi } from './backup-api.js';
@@ -386,13 +387,14 @@ export function createBackup({ storage = globalThis.localStorage, photos = null,
   };
 }
 
-/** Back up on opening, on coming back to the app or online, and after changes. */
+/** Back up on opening, on coming back online or after a long time away, and after changes. */
 export function watchBackup(backup, wait = 4000) {
   let timer = null;
   const soon = (ms) => { clearTimeout(timer); timer = setTimeout(() => { if (navigator.onLine !== false) backup.sync(); }, ms); };
   addEventListener('hf-logs-changed', () => soon(wait));
   addEventListener('online', () => soon(500));
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') soon(500); });
+  // A quick look at another app fetches nothing, unless the last try was cut off or a walk is on.
+  onReturn((long) => { if (long || backup.status().error || walkRunning(localStorage)) soon(500); });
   soon(1500);
   // Someone logged in or out in another tab: this one is showing the wrong person.
   let uid = backup.status().uid;
