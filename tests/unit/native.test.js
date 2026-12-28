@@ -152,3 +152,17 @@ test('only a link to the site itself opens a page in the app', () => {
   assert.equal(linkHash('https://example.com/habitat-finder/#species=bandy-bandy'), null);
   assert.equal(linkHash('content://made.up/1'), null);
 });
+
+test('what opened the app reaches both the file and the link reader, though the phone tells only the first', async () => {
+  const { appOpenedFile: files, appOpenedLink: links } = await import('../../src/native.js?fresh');
+  Capacitor.PluginHeaders = [{ name: 'App' }, { name: 'Filesystem' }];
+  Capacitor.nativePromise = async () => ({ data: btoa('id,user') });
+  let waiting = { url: 'content://mail/1' }; // kept by the phone until someone listens, then gone
+  Capacitor.addListener = (_, __, f) => { if (waiting) queueMicrotask(() => { f(waiting); waiting = null; }); };
+  const got = [];
+  links((hash) => got.push(hash));
+  await settle();
+  files(async (f) => got.push(await f.text()));
+  await settle();
+  assert.deepEqual(got, ['id,user']);
+});

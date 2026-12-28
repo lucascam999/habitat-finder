@@ -144,6 +144,15 @@ function showPhoto(href) {
 
 // ---- A file opened with the app ----------------------------------------------
 
+// One listener for all: the phone hands over what opened the app only to the first.
+let openers = null;
+let openedUrl = null;
+function onOpened(callback) {
+  if (openers) { openers.push(callback); if (openedUrl) callback(openedUrl); return; }
+  openers = [callback];
+  cap().addListener('App', 'appUrlOpen', ({ url }) => { openedUrl = url; for (const f of openers) f(url); });
+}
+
 /**
  * Calls back with a file the person opened with, or shared to, the app. The
  * phone gives its address: content:// on Android, a copy in the app's own inbox
@@ -152,7 +161,7 @@ function showPhoto(href) {
  */
 export function appOpenedFile(callback) {
   if (!inApp() || !has('App') || !has('Filesystem')) return;
-  cap().addListener('App', 'appUrlOpen', async ({ url }) => {
+  onOpened(async (url) => {
     if (!/^(content|file):/.test(url || '')) return;
     let bytes = new Uint8Array(); // nothing in it: the page says it is not a FrogID file
     try {
@@ -170,7 +179,7 @@ export const linkHash = (url) => String(url || '').match(/^https:\/\/lucascam999
 /** Calls back with each link to the site that the phone opened in the app. */
 export function appOpenedLink(callback) {
   if (!inApp() || !has('App')) return;
-  cap().addListener('App', 'appUrlOpen', ({ url }) => { const hash = linkHash(url); if (hash) callback(hash); });
+  onOpened((url) => { const hash = linkHash(url); if (hash) callback(hash); });
 }
 
 // ---- A second copy on the phone ------------------------------------------------
