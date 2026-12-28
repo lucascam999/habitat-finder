@@ -18,9 +18,9 @@ const EPA_NSW = {
 // town in it, however far the nearest spot is (src/geocode.js).
 export const STATES = {
   NSW: { closures: { who: 'NPWS' }, name: 'NSW', filled: true, timeZone: 'Australia/Sydney', pollution: EPA_NSW },
-  ACT: { closures: { who: 'ACT Government', page: ['ACT Parks alerts', 'https://www.parks.act.gov.au/before-you-go/alerts'] }, name: 'the ACT', timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'NSW EPA', none: 'NSW lists no pollution source just upstream, and the ACT has no list we could check.', gaps: 'Drains, sewer overflows and spills are not on any list.' } },
+  ACT: { closures: { who: 'ACT Government', page: ['ACT Parks alerts', 'https://www.parks.act.gov.au/before-you-go/alerts'] }, name: 'the ACT', filled: true, timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'NSW EPA', none: 'NSW lists no pollution source just upstream, and the ACT has no list we could check.', gaps: 'Drains, sewer overflows and spills are not on any list.' } },
   VIC: {
-    name: 'Victoria', timeZone: 'Australia/Melbourne',
+    name: 'Victoria', filled: true, timeZone: 'Australia/Melbourne',
     closures: {
       who: 'Parks Victoria', page: ['Parks Victoria changed conditions', 'https://www.parks.vic.gov.au/coc-listing'],
       gaps: { text: 'Road closures and planned burns are not tracked here. Check', links: [['VicTraffic', 'https://traffic.transport.vic.gov.au/'], ['VicEmergency', 'https://emergency.vic.gov.au/respond/']] }

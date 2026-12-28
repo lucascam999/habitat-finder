@@ -15,7 +15,7 @@ the maps say for each walk option in data/spot-habitat.json as `fire`:
 - severity: for seasons from 2016-17 on, the share of the burnt part in each
   FESM class (low, moderate, high, extreme), sampled every SEVERITY_STEP m.
 - outside NSW the fires come from that state's own map (scripts/states), with
-  no severity.
+  no severity and `state` as their source.
 - parkPct: share of the walk inside NPWS estate, where the NPWS map is kept
   for every fire. Outside it the maps hold only the fires other agencies sent
   in, so a walk outside parks with no fire is unknown, never unburnt.
@@ -80,11 +80,13 @@ def season_of(npws_year=None, rfs_season=None, rfs_year=None):
 def fires_near(box, cache):
     tag = '_'.join(f'{v:.2f}' for v in box)
     out = []
+    # Outside NSW the query below is answered from that state's own fire map.
+    own = 'npws' if streams.states.state_of((box[0] + box[2]) / 2, (box[1] + box[3]) / 2) == 'NSW' else 'state'
     for f in streams.query(NPWS, box, '1=1', 'FireYear,FireType,Label', cache, f'npwsfire_{tag}'):
         p = f['properties']
         s = season_of(npws_year=p['FireYear'])
         if s and f['geometry']:
-            out.append((s, 'wildfire' if p['FireType'] == 1 else 'planned', 'npws', shape(f['geometry']).buffer(0)))
+            out.append((s, 'wildfire' if p['FireType'] == 1 else 'planned', own, shape(f['geometry']).buffer(0)))
     for f in streams.query(RFS, box, '1=1', 'fireseason,yearoffire,firetypecategory', cache, f'rfsfire_{tag}'):
         p = f['properties']
         s = season_of(rfs_season=p['fireseason'], rfs_year=p['yearoffire'])
