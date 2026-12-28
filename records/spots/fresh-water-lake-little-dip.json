@@ -1,0 +1,201 @@
+{
+  "id": "fresh-water-lake-little-dip",
+  "name": "Fresh Water Lake Walk",
+  "subareaId": "sa-limestone-coast",
+  "location": {
+    "lat": -37.258,
+    "lng": 139.812,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Fresh Water Lake car park",
+    "lat": -37.25735,
+    "lng": 139.817,
+    "note": "The small turning loop at the start of the walk, just off Nora Creina Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "National Parks lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://data.sa.gov.au/data/dataset/roads",
+        "title": "South Australian Government road map",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 8
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "little-dip-conservation-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Fresh Water Lake Walk",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/little-dip-conservation-park",
+      "title": "National Parks and Wildlife Service SA: Little Dip: Fresh Water Lake Walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.258&lng=139.812&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 9,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Freshwater lake edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coastal mallee and heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-worm-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowlands-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.9,
+    "ascentM": 13,
+    "surface": "Dirt and sand track"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs around the lake.",
+    "Shine the reeds at the water edge from the track.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Tiger Snakes and copperheads hunt frogs here: watch where you put your feet, and keep well back.",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/little-dip-conservation-park",
+        "title": "National Parks and Wildlife Service SA: Little Dip: Fresh Water Lake Walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.258&lng=139.812&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Nora Creina",
+  "state": "SA"
+}

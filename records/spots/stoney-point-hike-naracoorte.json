@@ -1,0 +1,206 @@
+{
+  "id": "stoney-point-hike-naracoorte",
+  "name": "Stoney Point Hike",
+  "subareaId": "sa-limestone-coast",
+  "location": {
+    "lat": -37.055,
+    "lng": 140.805,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Victoria Fossil Cave car park",
+    "lat": -37.04685,
+    "lng": 140.80325,
+    "note": "The car park at Victoria Fossil Cave, beside Caves Road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "The park website gives hours of 9am to 5pm, and no source says whether a gate is shut then. None is mapped at this car park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "naracoorte-caves-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Stoney Point Hike",
+    "source": {
+      "url": "https://www.naracoortecaves.sa.gov.au/discover/above-the-ground/walking-trails",
+      "title": "Naracoorte Caves: walking trails",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.055&lng=140.805&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 46,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "River red gum and swamp edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "growling-grass-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "painted-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowland-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Stringybark and manna gum",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.8,
+    "ascentM": 11,
+    "surface": "Dirt track"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs in the swampy flats.",
+    "Check the tops and ends of fallen logs from the track by headlamp. Look only.",
+    "Scan trunks for geckos by headlamp.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Caves and sinkholes lie off the track: never leave it",
+    "Red gums drop limbs without warning",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.naracoortecaves.sa.gov.au/discover/above-the-ground/walking-trails",
+        "title": "Naracoorte Caves: walking trails",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.055&lng=140.805&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Joanna",
+  "state": "SA"
+}
