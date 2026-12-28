@@ -118,7 +118,8 @@ export function createAreas({ data, schemas, get, early = new Map(), onIssues = 
     for (const s of data.spots) {
       const km = kmBetween(origin, s.location);
       if (km <= radiusKm) want.add(areaOf.get(s.id));
-      if (!nearest || km < nearest.km) nearest = { km, id: s.id };
+      const apart = (s.location.lat - origin.lat) ** 2 + (s.location.lng - origin.lng) ** 2; // as scores.js picks it
+      if (!nearest || apart < nearest.apart) nearest = { apart, id: s.id };
     }
     if (nearest) want.add(areaOf.get(nearest.id));
     const own = regionFor(origin, regions)?.id;
