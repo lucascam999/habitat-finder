@@ -63,6 +63,8 @@ test('explore: sorting by most species', async ({ page }) => {
   await open(page);
   await list(page);
   await tab(page).getByLabel('Sort regions').selectOption('species');
+  // Big enough to tap, like every other control.
+  expect((await tab(page).getByLabel('Sort regions').boundingBox()).height).toBeGreaterThanOrEqual(40);
   const counts = (await tab(page).locator('.ex-nums b').allTextContents()).map(parseFloat);
   expect(counts).toEqual([...counts].sort((a, b) => b - a));
 });
