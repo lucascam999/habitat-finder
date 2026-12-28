@@ -17,7 +17,7 @@ back a list of features with the properties listed. Return everything in the
 box: `where` is applied here. A layer the state has no map for must raise
 NoMap: "nothing here" and "nobody has mapped this" are never the same answer.
 It may also have:
-- dem(box, path): write a ground model, metres, EPSG:28356, about 5 m cells, and return
+- dem(box, path): write a ground model, metres, EPSG:28356 (national.py's grid() in the far west), about 5 m cells, and return
   True, or return False when there is none.
 - ground(box): {'public': [shape], 'private': [shape], 'lots': [shape], 'veg': [(shape, zone id or None, community, formation)]}
   for the habitat map. public is land anyone may walk on, private is housing and

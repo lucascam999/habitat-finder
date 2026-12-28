@@ -7,6 +7,8 @@ All CC BY 4.0:
   5 m laser and 1 second (about 30 m) heights
 - National bushfire map (states' own fire histories, passed on): to mid 2025
 - CAPAD 2024 (DCCEEW): national parks and other protected areas
+- National Pollutant Inventory (DCCEEW): big polluters, as they report themselves
+- Administrative boundaries (Geoscape): suburbs and localities
 """
 import json, re, time, urllib.parse, urllib.request
 from datetime import date, timedelta
@@ -24,6 +26,7 @@ WATER = 'https://services.ga.gov.au/gis/rest/services/Surface_Hydrology/MapServe
 PARKS = 'https://services1.arcgis.com/gtRkYQyUQLMTM1uS/arcgis/rest/services/CAPAD2024_terrestrial_ExcSensitive_incGAZ_YEAR_20250117/FeatureServer/0'
 HEIGHTS = 'https://services.ga.gov.au/gis/services/%s/MapServer/WCSServer'
 CONTOUR_M = 10
+ATLAS = FIRE  # Digital Atlas of Australia
 
 
 def sound(g):
@@ -166,8 +169,13 @@ def heights(box):
     return None
 
 
+def grid(lng):
+    """The map grid heights are saved on: EPSG:28356 everywhere it was always used, and the local zone west of 134 E, where that one would stretch the ground."""
+    return 28356 if lng >= 134 else 28300 + int((lng + 180) // 6) + 1
+
+
 def dem(box, path):
-    """Heights at 5 m or so in EPSG:28356."""
+    """Heights at 5 m or so in the grid() of the box."""
     import numpy as np, rasterio
     from pyproj import Transformer
     from rasterio.warp import Resampling, reproject
@@ -175,13 +183,14 @@ def dem(box, path):
     if got is None:
         return False
     a, from_ = got
-    xs, ys = Transformer.from_crs(4326, 28356, always_xy=True).transform([box[0], box[2], box[0], box[2]], [box[1], box[1], box[3], box[3]])
+    epsg = grid(box[0])
+    xs, ys = Transformer.from_crs(4326, epsg, always_xy=True).transform([box[0], box[2], box[0], box[2]], [box[1], box[1], box[3], box[3]])
     x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
     cell = next(c for c in (5, 10, 20, 40) if max(x1 - x0, y1 - y0) / c <= 4000)
     out = np.full((int((y1 - y0) / cell), int((x1 - x0) / cell)), -9999, 'float32')
     at = rasterio.transform.from_origin(x0, y1, cell, cell)
-    reproject(a, out, src_transform=from_, src_crs='EPSG:4326', dst_transform=at, dst_crs='EPSG:28356', src_nodata=-9999, dst_nodata=-9999, resampling=Resampling.bilinear)
-    with rasterio.open(path, 'w', driver='GTiff', height=out.shape[0], width=out.shape[1], count=1, dtype='float32', crs='EPSG:28356', transform=at, nodata=-9999) as d:
+    reproject(a, out, src_transform=from_, src_crs='EPSG:4326', dst_transform=at, dst_crs=f'EPSG:{epsg}', src_nodata=-9999, dst_nodata=-9999, resampling=Resampling.bilinear)
+    with rasterio.open(path, 'w', driver='GTiff', height=out.shape[0], width=out.shape[1], count=1, dtype='float32', crs=f'EPSG:{epsg}', transform=at, nodata=-9999) as d:
         d.write(out, 1)
     return True
 
@@ -203,3 +212,30 @@ def contours(box):
             if len(line) > 1:
                 out.append(feature(shapely.simplify(shapely.LineString(line), 2e-5), {'elevation': level}))
     return out
+
+
+# What a polluter's line of work puts in water, first match wins. Airports, gas plants, warehouses and the like are left out: their reports are about air.
+WORK = [(r'sewer', 'sewage', 'water or sewage works'), (r'waste (treatment|remediation|collection)|other waste', 'landfill', 'waste site'),
+        (r'coal mining', 'mine', 'coal mine'), (r'ore mining|sand mining|bauxite|alumina|smelting|quarrying|other construction material', 'mine', 'mine, quarry or ore works'),
+        (r'feedlot|pig farming|poultry farming', 'animals', 'intensive animal farm'), (r'meat processing|poultry processing', 'discharge', 'abattoir'),
+        (r'dairy|cheese|milk|wine|beer|sugar|fruit and veg|cordial|potato|oil and fat', 'discharge', 'food or wine works'),
+        (r'chemical|fertiliser|pesticide|explosive|petroleum (refin|and coal)|paint|metal coating|iron smelting|scouring|sawmilling|wood chipping|tann', 'discharge', 'factory or mineral works')]
+
+
+def pollution_sources(state, least):
+    """Works that reported to the National Pollutant Inventory in the last ten years. Fewer than `least` means the list was not read."""
+    rows = shapes(f'{ATLAS}/National_Pollutant_Inventory/FeatureServer/0', (96, -45, 169, -9), f"state='{state}'", 'primary_anzsic_class_name,latest_report_year,latest_report_url,suburb', 'objectid')
+    if len(rows) < least:
+        raise SystemExit(f'National Pollutant Inventory: only {len(rows)} works read for {state}')
+    out, since = [], date.today().year - 10
+    for f in rows:
+        p = f['properties']
+        hit = next((h for h in WORK if re.search(h[0], (p['primary_anzsic_class_name'] or '').lower())), None)
+        if hit and int((p['latest_report_year'] or '0')[:4]) >= since:
+            out.append({'kind': hit[1], 'what': hit[2], 'url': (p['latest_report_url'] or 'https://www.npi.gov.au/').replace('http:', 'https:'), 'shape': shape(f['geometry'])})
+    return out
+
+
+def locality(lng, lat):
+    got = ask(f'{ATLAS}/Localities/FeatureServer/0/query', {'geometry': f'{lng},{lat}', 'geometryType': 'esriGeometryPoint', 'inSR': 4326, 'outFields': 'loc_name', 'returnGeometry': 'false', 'f': 'json'})['features']
+    return got[0]['attributes']['loc_name'].title() if got else None
