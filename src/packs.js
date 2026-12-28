@@ -16,11 +16,12 @@ export const FORMAT = 1;
 const INSTALLED = 'https://pack.invalid/installed';
 const PART = 'https://pack.invalid/part/';
 const AT_ONCE = 5;
+const PART_TRIES = 3;
 // Judgement call: an update up to this size runs by itself on mobile data too.
 // A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
 export const SMALL_UPDATE = 8e6;
 // The app by itself, with no state, must always get onto the phone, or it won't
-// open with no signal. It is about 8 MB and grows with every spot; this only
+// open with no signal. It is about 6 MB and grows with every spot; this only
 // stops a mistake in the build from using up someone's data.
 export const APP_ALONE = 16e6;
 
@@ -75,14 +76,31 @@ async function pathsIn(blob) {
 
 const tellWorker = () => navigator.serviceWorker?.controller?.postMessage('hf-pack-changed');
 
+/** One part. A dropped connection is common, so it is tried again before the whole download stops. */
+async function fetchPart(hash, size, signal, wait) {
+  for (let left = PART_TRIES; ; left--) {
+    try {
+      const res = await fetch(`packs/${hash}.bin`, { signal });
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { gone: res.status === 404 });
+      const blob = await res.blob();
+      if (blob.size !== size) throw new Error('a file arrived incomplete');
+      return blob;
+    } catch (err) {
+      if (err.gone || signal?.aborted || left <= 1) throw err;
+      await new Promise((done) => { setTimeout(done, wait); });
+      signal?.throwIfAborted();
+    }
+  }
+}
+
 /**
  * Download what is missing, then switch to it in one step. Until that step the
  * phone keeps using what it had. Rejects with an AbortError if o.signal aborts.
  * @param {object} list
  * @param {{ packs: string[], photos: boolean }} choice
- * @param {{ signal?: AbortSignal, onProgress?: (share: number) => void }} [o]
+ * @param {{ signal?: AbortSignal, onProgress?: (share: number) => void, retryWait?: number }} [o]
  */
-export async function download(list, choice, { signal, onProgress } = {}) {
+export async function download(list, choice, { signal, onProgress, retryWait = 2000 } = {}) {
   const want = plan(list, choice, await heldParts());
   const cache = await caches.open(PACK_CACHE);
   const queue = [...want.missing];
@@ -91,11 +109,7 @@ export async function download(list, choice, { signal, onProgress } = {}) {
     while (queue.length) {
       signal?.throwIfAborted();
       const [hash, size] = queue.shift();
-      const res = await fetch(`packs/${hash}.bin`, { signal });
-      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { gone: res.status === 404 });
-      const blob = await res.blob();
-      if (blob.size !== size) throw new Error('a file arrived incomplete');
-      await cache.put(PART + hash, new Response(blob));
+      await cache.put(PART + hash, new Response(await fetchPart(hash, size, signal, retryWait)));
       got += size;
       onProgress?.(got / want.bytes);
     }
