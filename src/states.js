@@ -63,7 +63,7 @@ export const STATES = {
     }
   },
   WA: {
-    name: 'Western Australia', filled: true, timeZone: 'Australia/Perth',
+    name: 'Western Australia', timeZone: 'Australia/Perth',
     closures: {
       who: 'Parks and Wildlife WA', page: ['Parks and Wildlife WA park alerts', 'https://alerts.dbca.wa.gov.au/'],
       gaps: { text: 'Road closures and planned burns are not tracked here. Check', links: [['Main Roads travel map', 'https://travelmap.mainroads.wa.gov.au/'], ['Emergency WA', 'https://www.emergency.wa.gov.au/']] }

@@ -21,7 +21,7 @@ import { ROCK_COLOURS } from './rock.js';
 import { dayText, localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { mountSplit } from './split.js';
-import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, staysOpen, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, whenOf, whenPatch } from './spot-filter.js';
+import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -64,7 +64,7 @@ import { accountCard, takeNewAccount } from './backup-ui.js';
 import { readJoined } from './shared-core.js';
 import { createSharing } from './sharing.js';
 import { shareCard, takeJoinLink } from './sharing-ui.js';
-import { buildSpotIndex, searchSpots } from './spot-search.js';
+import { mountSearch } from './search-page.js';
 import { trackLoading } from './loading.js';
 import { stateOf, warningsUrl } from './states.js';
 import { loadSaved, toggleSaved } from './saved.js';
@@ -111,7 +111,7 @@ function setSheet(state) {
 // Never from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
 /** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
-const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
+const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#spot-search, #tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
 function newDay(view, longAway = false) {
   const old = longAway && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
@@ -151,16 +151,16 @@ function openSpecies(id) {
   const best = bestShown(); // tapped on a spot's best potential score screen, which comes back with it
   closeBest();
   if (tab !== 'intel') {
-    speciesFrom = { tab, best, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+    speciesFrom = { tab, best, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
   }
   intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
   showTab('intel');
 }
 function backFromSpecies() {
-  const { tab, top, folds, spotFrom, route, best } = speciesFrom;
+  const { tab, top, folds, spotFrom, search, route, best } = speciesFrom;
   speciesFrom = null;
   const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
-  if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; } else if (REGION_HASH.test(location.hash)) openRegionLink();
+  if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; fromSearch = search; } else if (REGION_HASH.test(location.hash)) openRegionLink();
   else showTab(tab === 'spot' ? spotFrom : tab);
   // After Intel has put its own list back.
   setTimeout(() => {
@@ -520,7 +520,7 @@ function sortValue(key, r) {
 /** Map filters that also shape the Today list, named so it is never a surprise. */
 function filterWords() {
   const f = currentFilter;
-  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, whenOf(f) === 'late' ? TIME_TEXT.late : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
+  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
   return bits.length ? `: ${bits.join(', ')}` : '';
 }
 
@@ -736,7 +736,7 @@ function drawTonight() {
   }) : null;
   let times = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
-  const t = tonightSearchBox(data, root);
+  const body = el('div', { class: 'q-body-list' });
   root.replaceChildren(
     el('h2', {}, 'Today'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
@@ -744,13 +744,10 @@ function drawTonight() {
     todayBubbles(),
     ...(scored ? [nightVerdict(data), ...(times ? [times] : [])] : []),
     ...(fit ? [fit] : []),
-    t.wrap,
     toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
       el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
-    t.results,
-    t.body);
-  t.fill();
-  t.body.replaceChildren(
+    body);
+  body.replaceChildren(
     el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
     ...(rough ? [rough] : []),
     spots.length ? list : emptyCard(savedIds ? noSavedText() : noFrogsByDay() ?? 'No spots match the map filters.'),
@@ -763,47 +760,46 @@ function drawTonight() {
 }
 
 /**
- * The bubbles at the top of Plan (Lucas, 26 Dec 2026): when, then which animals. One of each can be on at once, such as Night and Snakes; tap
- * it again to let it go, or All to clear both. A picked species leaves them all off.
+ * The top of Today and Plan (Lucas, 26 and 28 Dec 2026): day or night, then
+ * which animals. One kind can be on at once; tap it again for every animal.
  */
-function bubbles({ time, kind, species, on }) {
-  const add = (value, label, pressed, patch) => {
-    const b = el('button', { type: 'button', 'aria-pressed': String(pressed), 'data-pick': value }, label);
-    b.addEventListener('click', () => on(patch));
-    return b;
-  };
+function bubbles({ time, kind, onTime, onKind }) {
   return el('div', { class: 'plan-chips', role: 'group', 'aria-label': 'When, and which animals' },
-    add('all', 'All', !species && time === 'all' && kind === 'all', { time: 'all', kind: 'all' }),
-    ...TIMES_ON.slice(1).map(([id, label]) => { const at = !species && time === id; return add(id, label, at, { time: at ? 'all' : id, kind }); }),
+    dayNightSwitch({}, time, onTime),
     el('span', { class: 'chips-break', 'aria-hidden': 'true' }),
-    ...FILTER_KINDS.map((k) => { const at = !species && kind === k.id; return add(k.id, k.label, at, { time: species ? 'all' : time, kind: at ? 'all' : k.id }); }));
+    ...FILTER_KINDS.map((k) => {
+      const b = el('button', { type: 'button', 'aria-pressed': String(kind === k.id), 'data-pick': k.id }, k.label);
+      b.addEventListener('click', () => onKind(kind === k.id ? 'all' : k.id));
+      return b;
+    }));
 }
 /**
  * Day or night, never both (Lucas, 28 Dec 2026: it must be obvious which one
  * you are looking at). The same switch sits on the map under Filter and at the
- * top of Today, and both work the one filter.
+ * top of Today and Plan, and all three work the one filter.
  */
 const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z" fill="currentColor"/></svg>';
-function dayNightSwitch(attrs = {}) {
+function dayNightSwitch(attrs = {}, time = currentFilter.time, onTime = pickTime) {
   const side = (value, label, icon) => {
     const b = el('button', { type: 'button', 'data-when': value });
     b.innerHTML = icon;
     b.append(label);
-    b.addEventListener('click', () => { if (currentFilter.time !== value || currentFilter.speciesId) setWhen(value); });
+    b.addEventListener('click', () => onTime(value));
     return b;
   };
   const node = el('div', { class: 'day-night', role: 'group', 'aria-label': 'Day or night', ...attrs }, side('day', 'Day', SUN), side('night', 'Night', MOON));
-  markWhen(node, currentFilter);
+  markWhen(node, { time });
   return node;
 }
 function markWhen(node, f) {
   node.dataset.on = f.time;
   for (const b of node.querySelectorAll('[data-when]')) b.setAttribute('aria-pressed', String(b.dataset.when === f.time));
 }
-/** Go to 'day', 'night' or 'late'. A target that is out at the other time is let go, and says so. */
+const pickTime = (value) => { if (currentFilter.time !== value || currentFilter.speciesId) setWhen(value); };
+/** Go to 'day' or 'night'. A target that is out at the other time is let go, and says so. */
 function setWhen(value) {
-  const patch = whenPatch(value);
+  const patch = { time: value };
   const sp = currentFilter.speciesId && speciesById.get(currentFilter.speciesId);
   if (sp && targetTime(sp) !== patch.time) {
     timeBeforeTarget = null;
@@ -812,29 +808,18 @@ function setWhen(value) {
     mapNote(`${sp.commonName} is out ${patch.time === 'day' ? 'at night' : 'by day'}, so it is no longer your target.`, 5000);
   } else mapCtl?.setFilter(patch);
 }
-const lateOn = () => whenOf(currentFilter) === 'late';
 /** Frogs have no day spots, so say where they are rather than show an empty list. */
 const noFrogsByDay = (f = currentFilter) => (f.group === 'frogs' && f.time === 'day' && !f.speciesId ? 'Frogs are out at night. Switch to Night to see their spots.' : null);
 
 /** Today's switch and bubbles are the map's filters, so the two always agree. */
-function todayBubbles() {
-  const add = (value, label, pressed, tap) => {
-    const b = el('button', { type: 'button', 'aria-pressed': String(pressed), 'data-pick': value }, label);
-    b.addEventListener('click', tap);
-    return b;
-  };
-  const species = Boolean(currentFilter.speciesId);
-  const kind = (id) => () => {
-    if (species) setTarget(null);
+const todayBubbles = () => bubbles({
+  time: currentFilter.time, kind: currentFilter.speciesId ? null : currentFilter.group, onTime: pickTime,
+  onKind: (id) => {
+    if (currentFilter.speciesId) setTarget(null);
     pressToggle('group', id);
     mapCtl?.setFilter({ group: id });
-  };
-  return el('div', { class: 'plan-chips', role: 'group', 'aria-label': 'When, and which animals' },
-    dayNightSwitch(), add('late', 'Late night', lateOn(), () => setWhen(lateOn() ? 'night' : 'late')),
-    el('span', { class: 'chips-break', 'aria-hidden': 'true' }),
-    ...KIND_CHOICES.map(([id, label]) => { const at = !species && currentFilter.group === id; return add(id, label, at, kind(at ? 'all' : id)); }));
-}
-const TIMES_ON = [['all', 'All'], ['day', 'Day'], ['night', 'Night'], ['late', 'Late night']];
+  }
+});
 function pressToggle(key, value) {
   const tog = document.querySelector(`[data-toggle="${key}"]`);
   const btn = tog?.querySelector(`[data-value="${value}"]`);
@@ -859,40 +844,17 @@ function savedChip() {
   return b;
 }
 
-// Search every verified spot (Lucas, 21 Dec): by name, suburb, park, habitat,
-// method or target species. The box survives redraws so typing is not lost.
-let tonightSearch = null;
-function tonightSearchBox(data, root) {
-  if (tonightSearch?.data === data) return tonightSearch;
-  const index = buildSpotIndex(data);
-  const input = el('input', { type: 'search', class: 'in-search q-search', placeholder: 'Search spots: name, suburb, habitat, species', 'aria-label': 'Search all spots', autocomplete: 'off', enterkeyhint: 'search' });
-  const results = el('div', { class: 'q-results', hidden: '' });
-  const body = el('div', { class: 'q-body-list' });
-  const wrap = el('div', { class: 'q-searchbar' }, input);
-  function fill() {
-    const q = input.value.trim();
-    results.hidden = !q;
-    body.hidden = !!q;
-    if (!q) { results.replaceChildren(); return; }
-    const hits = searchSpots(index, q);
-    const origin = currentFilter.origin || START;
-    const list = el('ul', { class: 'spot-list' });
-    for (const spot of hits) {
-      const row = scorer?.rows.get(spot.id);
-      const km = Math.round(kmBetween(origin, spot.location) * 10) / 10;
-      const site = row ? siteAt(spot.id, km) : null;
-      const sub = (data.subareas || []).find((x) => x.id === spot.subareaId)?.name;
-      list.append(el('li', { class: 'row q-hit', 'data-spot-id': spot.id },
-        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {})),
-        el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
-    }
-    results.replaceChildren(
-      el('div', { class: 'meta q-hits' }, hits.length ? `${hits.length} spot${hits.length === 1 ? '' : 's'} match "${q}"` : `No spots match "${q}". Try a suburb, park, habitat (creek, heath, swamp) or a species.`),
-      ...(hits.length ? [list] : []));
-  }
-  input.addEventListener('input', fill);
-  tonightSearch = { data, wrap, results, body, fill, input };
-  return tonightSearch;
+// Search every spot, from the top bar on any tab (Lucas, 28 Dec 2026; it was a box on Today).
+let spotSearch = null;
+let fromSearch = false; // the open spot was a search result, so closing it goes back to the results
+function searchRow(spot, km) {
+  const row = scorer?.rows.get(spot.id);
+  const site = row ? siteAt(spot.id, km) : null;
+  const area = appData.subareas?.find((x) => x.id === spot.subareaId)?.name.replace(/ \(.*\)$/, '');
+  return [
+    el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {})),
+    el('div', { class: 'meta' }, [area, spot.state, `${km < 10 ? km : Math.round(km)} km`, isClosed(spot.id) ? 'closed today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))
+  ];
 }
 
 // Planner (Lucas, 20 Dec): the next 7 nights. Layout "strip with best
@@ -900,7 +862,6 @@ function tonightSearchBox(data, root) {
 // ranked underneath. Chase everything, a group, or one species.
 let plannerRoot = null;
 let plannerData = null;
-let planTime = 'all'; // all | day | night | late
 let planMetric = 'all'; // all, a kind of animal (animals.js) or a species id
 let planDay = null;
 let planToken = 0;
@@ -934,17 +895,16 @@ async function drawPlanner() {
   // Every open spot inside the search distance (Lucas, 27 Dec 2026), not only the map's top few.
   const origin = currentFilter.origin || START;
   const kind = kindOf(planMetric);
-  // A kind of animal is ranked on its better outing, day or night, as on Today.
   const chasing = !kind && planMetric !== 'all'; // one species, by day or by night as it lives
-  const when = chasing ? targetTime(speciesById.get(planMetric)) : planTime === 'late' ? 'night' : planTime;
-  const both = when === 'all' && kind?.id !== 'frogs';
-  // All is scored out of 100; a kind of animal or a species too, with its chance beside it.
+  // Day or night is the same choice as on Map and Today.
+  const when = chasing ? targetTime(speciesById.get(planMetric)) : currentFilter.time;
+  // Every animal together is scored out of 100; a kind of animal or a species too, with its chance beside it.
   const metric = planMetric === 'all' ? when : planMetric;
   // Night chases only rank spots with night targets: a daytime basking cruise
   // would otherwise top a vetoed night with 0% for everything (Lucas, 21 Dec).
   // The same goes for gated roads open only by day.
   const fits = (s) => (chasing ? hasTarget(s, planMetric)
-    : matchesTime(s, s.openHoursOnly && when === 'all' ? 'day' : when, kind?.id) && !(s.openHoursOnly && when === 'night') && (planTime !== 'late' || staysOpen(s)));
+    : matchesTime(s, when, kind?.id) && !(s.openHoursOnly && when === 'night'));
   const byDay = when === 'day';
   // Colours compare the whole region, so all of it is scored, but only these are shown.
   const compared = data.spots.filter((s) => !isClosed(s.id) && fits(s));
@@ -973,8 +933,6 @@ async function drawPlanner() {
   const siteFor = (row, time) => scorer.siteFor(row, kmById.get(row.spot.id) ?? null, time);
   const kindFor = (row, metric) => kindChance(row.score, kindOf(metric), scorer.partsFor(row.spot, when, row.date), taxonOf);
   const zero = planMetric === 'all' ? '0.0' : '0%';
-  /** The outing a listed value is for, named while day and night are compared. */
-  const tag = (x) => (both ? ` ${x.part}` : '');
   const hoursOf = (x) => windowText(x?.part ?? (byDay ? 'day' : 'night'), x?.row.score);
   // Each day's own rating near the start, apart from its best spots.
   const chase = planMetric === 'all' ? {} : kind ? { kind } : { speciesId: planMetric };
@@ -987,8 +945,19 @@ async function drawPlanner() {
   const species = new Map(data.species.map((x) => [x.id, x]));
   const nameOf = (id) => species.get(id)?.commonName || id;
 
+  const noFrogs = noFrogsByDay({ group: kind?.id, time: when });
+
   // What to chase: the bubbles plus a species menu.
-  const chips = bubbles({ time: planTime, kind: kind?.id ?? 'all', species: chasing, on: (to) => { planTime = to.time; planMetric = to.kind; drawPlanner(); } });
+  const chips = bubbles({
+    time: when, kind: kind?.id ?? null,
+    onKind: (id) => { planMetric = id; drawPlanner(); },
+    onTime: (value) => {
+      if (value === when) return;
+      if (chasing) planMetric = 'all'; // it is out at the other time
+      if (currentFilter.time === value) drawPlanner();
+      else setWhen(value);
+    }
+  });
   const pick = el('select', { class: 'q-sort plan-species', 'aria-label': 'Best time for a species' },
     el('option', { value: '' }, 'A species...'),
     ...planSpecies(data, spots).map((x) => el('option', { value: x.id }, x.commonName)));
@@ -1022,19 +991,19 @@ async function drawPlanner() {
   for (const x of [...walks, ...cruises]) {
     if (x === cruises[0]) list.append(el('li', { class: 'q-section plan-cruise-head' }, 'Road cruising'));
     const { score, spot } = x.row;
-    const kindsHere = groupsShown(spotView(spot.openHoursOnly ? onlyParts(score, 'day') : score, species, { time: scorer.partsNow(when, planDay).length > 1 ? 'all' : x.part ?? when, part: x.part ?? when }));
-    const pc = (g) => el('span', { class: goClass(g.chance, { group: g.group, table: g.table, spotBest: g.best }, score.night) }, `${g.pct}%${g.part === 'day' && both ? ' day' : ''}`);
+    const kindsHere = groupsShown(spotView(spot.openHoursOnly ? onlyParts(score, 'day') : score, species, { time: when, part: x.part ?? when }));
+    const pc = (g) => el('span', { class: goClass(g.chance, { group: g.group, table: g.table, spotBest: g.best }, score.night) }, `${g.pct}%`);
     list.append(el('li', { class: 'row', 'data-spot-id': x.row.spot.id },
-      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(x.row.spot.id)].filter(Boolean), x.row.spot.name, placeKm(x.row.spot, kmById.get(x.row.spot.id))), day.best ? el('b', { class: `q-pct${x.go ? ` go-${x.go.level}` : ''}` }, x.label, ...(both ? [el('small', {}, tag(x))] : [])) : el('b', { class: 'q-pct go-0' }, zero, el('small', {}, ` ${x.label} if it eases`))),
+      el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(x.row.spot.id)].filter(Boolean), x.row.spot.name, placeKm(x.row.spot, kmById.get(x.row.spot.id))), day.best ? el('b', { class: `q-pct${x.go ? ` go-${x.go.level}` : ''}` }, x.label) : el('b', { class: 'q-pct go-0' }, zero, el('small', {}, ` ${x.label} if it eases`))),
       el('div', { class: 'meta go-text' }, ...kindsHere.flatMap((g, i) => [i ? `, ${g.label.toLowerCase()} ` : day.best ? `${g.label} ` : `If it eases: ${g.label.toLowerCase()} `, pc(g)]))));
   }
   const dayCard = el('div', { class: 'card plan-daycard' },
     el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`), el('span', { class: 'meta' }, weatherLine(wxOn(planDay)))),
     ...(day.ratings.length ? [el('div', { class: 'plan-rate' }, ...day.ratings.map((r) => el('div', { 'data-rate': r.part },
       `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, r.go.word), ratingWhy(r) ? `, ${ratingWhy(r)}` : '')))] : []),
-    ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : both ? 'this day or night' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
-    el('div', { class: 'label' }, both ? 'Best spots, day or night' : `Best spots, ${hoursOf(shown[0])}`),
-    shown.length ? list : el('div', { class: 'meta' }, !spots.length ? `No spots ${within} for this. Tap the place at the top to search further.` : wxOn(planDay) ? 'No chance at these spots then.' : 'No forecast right now, so these spots can\u2019t be scored. Try again soon.'));
+    ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
+    el('div', { class: 'label' }, `Best spots, ${hoursOf(shown[0])}`),
+    shown.length ? list : el('div', { class: 'meta' }, !spots.length ? noFrogs ?? `No spots ${within} for this. Tap the place at the top to search further.` : wxOn(planDay) ? 'No chance at these spots then.' : 'No forecast right now, so these spots can\u2019t be scored. Try again soon.'));
   if (!day.best) list.classList.add('if-calm');
 
   // The spot at the top of the list below, as on Today.
@@ -1058,12 +1027,12 @@ async function drawPlanner() {
       el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.finds.charAt(0).toUpperCase()}${v.finds.slice(1)}.`),
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
   }
-  const metricName = chasing ? nameOf(planMetric) : [planTime === 'all' ? null : TIMES_ON.find(([id]) => id === planTime)[1], kind?.label].filter(Boolean).join(', ') || 'All';
+  const metricName = chasing ? nameOf(planMetric) : [when === 'day' ? 'Day' : 'Night', kind?.label].filter(Boolean).join(', ');
   const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
   root.replaceChildren(...head, goLegend(), chips, fold, strip, ...(fit ? [fit] : []), dayCard,
     el('div', { class: 'label' }, `Best this week: ${metricName}`),
-    outs.childElementCount ? outs : el('div', { class: 'meta' }, !spots.length ? `No spots ${within} for this.` : days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
+    outs.childElementCount ? outs : el('div', { class: 'meta' }, !spots.length ? noFrogs ?? `No spots ${within} for this.` : days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
 }
 
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
@@ -1148,7 +1117,7 @@ function openSpot(id, optionId, fit = true) {
   if (!spot) return;
   const root = document.getElementById('tab-spot');
   if (!root) return;
-  if (document.body.dataset.view !== 'spot') spotReturnTab = document.body.dataset.view || 'tonight';
+  if (document.body.dataset.view !== 'spot') { spotReturnTab = document.body.dataset.view || 'tonight'; fromSearch = false; }
   const route = spotRoutes.get(id) || null;
   const selected = optionId || defaultOption(route)?.id || null;
   const species = new Map(appData.species.map((s) => [s.id, s]));
@@ -1261,6 +1230,8 @@ function leaveSpot() {
 function closeSpot() {
   leaveSpot();
   showTab(spotReturnTab === 'spot' ? 'tonight' : spotReturnTab);
+  if (fromSearch) spotSearch.back();
+  fromSearch = false;
 }
 
 let picked = [];
@@ -1378,7 +1349,7 @@ function pressOne(group, btn) {
 const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
 /** How you get around a spot: the length of the whole walk, or a drive. */
 const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.difficulty.distanceKm} km walk` : 'road cruise');
-const TIME_TEXT = { day: 'day', night: 'night', late: 'late night', all: 'day and night' };
+const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
 const GROUP_TEXT = { all: '', ...Object.fromEntries(FILTER_KINDS.map((k) => [k.id, `${k.label.toLowerCase()}, `])) };
 const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
@@ -1530,7 +1501,7 @@ function noSpotsForTarget(f, data) {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `${f.savedOnly ? 'Saved' : `Top ${f.top}`}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[whenOf(f)]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, `${f.savedOnly ? 'Saved' : `Top ${f.top}`}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', {}, el('div', { class: 'target-head' },
@@ -1715,7 +1686,6 @@ function drawSummary(f) {
   const btn = document.getElementById('filter-btn');
   if (!btn) return;
   const bits = ['mode', 'group', 'effort'].map((k) => SUMMARY[k][f[k]]);
-  if (lateOn()) bits.push('Late night');
   if (f.savedOnly) bits.push('Saved');
   else if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
@@ -1727,7 +1697,6 @@ function drawSummary(f) {
   btn.classList.toggle('changed', bits.join() !== 'Walks and cruises,All animals,Any difficulty');
   const when = document.getElementById('day-night');
   if (when) markWhen(when, f);
-  document.getElementById('late-only')?.setAttribute('aria-pressed', String(lateOn()));
   // Saved shows them all, so there is no top 10 to choose.
   document.getElementById('filter-panel')?.toggleAttribute('data-saved', !!f.savedOnly);
   const done = document.querySelector('[data-filter-done]');
@@ -2133,12 +2102,9 @@ const RENDERERS = {
     unseen.addEventListener('click', () => setUnseen(unseen.getAttribute('aria-pressed') !== 'true'));
     const targetsOnly = el('button', { type: 'button', id: 'targets-only', class: 'chip', 'aria-pressed': String(!!currentFilter.targetsOnly), title: 'Score only your starred target species' }, 'Target species');
     targetsOnly.addEventListener('click', () => setKeep('targetsOnly', targetsOnly.getAttribute('aria-pressed') !== 'true'));
-    // Late night is its own switch here; day or night is on the map itself (Lucas, 28 Dec 2026).
-    const late = el('button', { type: 'button', id: 'late-only', class: 'chip', 'aria-pressed': String(lateOn()), title: 'Only spots where no gate should lock your car in or out' }, 'Late night: no locked gates');
-    late.addEventListener('click', () => setWhen(lateOn() ? 'night' : 'late'));
     // These sit first, above How (Lucas, 26 Dec).
     body.prepend(el('div', { class: 'label' }, 'Only show'),
-      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly, late), unseenNote);
+      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly), unseenNote);
     const reset = el('button', { type: 'button', class: 'link', 'data-filter-reset': '' }, 'Reset');
     reset.addEventListener('click', () => {
       for (const [key] of TOGGLES) {
@@ -2149,7 +2115,7 @@ const RENDERERS = {
       if (currentFilter.savedOnly) setSaved(false);
       if (currentFilter.unseen) setKeep('unseen', false);
       if (currentFilter.targetsOnly) setKeep('targetsOnly', false);
-      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, late: false, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
+      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
     });
     const done = el('button', { type: 'button', class: 'done', 'data-filter-done': '' }, 'Show spots');
     done.addEventListener('click', closeFilters);
@@ -2282,7 +2248,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#help .help-x'), tap('#best-screen .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
@@ -2320,9 +2286,13 @@ async function start() {
   keptExplore = back.explore;
   let first = VIEWS.includes(back.view) && back.view !== 'spot' ? back.view : 'map';
   if (back.view === 'spot' && TABS.includes(back.from)) first = back.from;
-  if (typeof back.metric === 'string') [planTime, planMetric] = ['day', 'night'].includes(back.metric) ? [back.metric, 'all'] : [back.time ?? 'all', newKind(back.metric)];
+  if (typeof back.metric === 'string') planMetric = ['day', 'night'].includes(back.metric) ? 'all' : newKind(back.metric);
   if (typeof back.day === 'string') planDay = back.day;
-  try { first = sessionStorage.getItem(REOPEN_KEY) || first; sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
+  let reopened = null; // back after a long time away
+  try { reopened = sessionStorage.getItem(REOPEN_KEY); sessionStorage.removeItem(REOPEN_KEY); } catch { /* private mode */ }
+  first = reopened || first;
+  // Opening the app starts on night (Lucas, 28 Dec 2026). A refresh or a quick look away stays as it was, and so does a target out by day.
+  if (((!back.view && howOpened() !== 'refresh') || reopened) && currentFilter.time === 'day' && !currentFilter.speciesId) currentFilter = { ...currentFilter, time: 'night' };
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
@@ -2445,6 +2415,7 @@ async function start() {
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
         drawSummary(f);
         drawTonight();
+        spotSearch?.refresh();
         if (ranking === 'tonight') intelApi?.weatherIn();
         // A spot opened from a link before scoring finished gets its score now.
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
@@ -2463,18 +2434,19 @@ async function start() {
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);
   }
+  spotSearch = mountSearch({ button: document.getElementById('search-btn'), data, park: dataDir() === 'data' ? loadParkSpecies : null, kmTo, row: searchRow, onOpen: (id) => { openSpot(id); fromSearch = true; } });
   const deep = location.hash.match(/^#spot=([a-z0-9-]+)$/);
   if (!back.view && REGION_HASH.test(location.hash)) openRegionLink();
   if (deep) openSpot(deep[1], spotRoutes.get(deep[1])?.options?.some((o) => o.id === back.route) ? back.route : undefined);
-  if (back.search && tonightSearch) { tonightSearch.input.value = back.search; tonightSearch.fill(); }
+  if (back.search) spotSearch?.open(back.search);
   if (back.view === document.body.dataset.view) restoreScroll(document.getElementById('sheet'), back.scroll);
   keepPlace(() => {
     const view = document.body.dataset.view;
     const map = view === 'map' && mapCtl?.map;
     return {
       view, from: spotReturnTab, route: document.getElementById('tab-spot')?.dataset.route || null,
-      scroll: document.getElementById('sheet')?.scrollTop || 0, metric: planMetric, time: planTime, day: planDay,
-      search: tonightSearch?.input.value || '', intel: intelApi?.place(), explore: exploreApi?.place(),
+      scroll: document.getElementById('sheet')?.scrollTop || 0, metric: planMetric, day: planDay,
+      search: spotSearch?.text() || '', intel: intelApi?.place(), explore: exploreApi?.place(),
       map: map ? { lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() } : null
     };
   });

@@ -234,7 +234,12 @@ export function createScorer(data, opts = {}) {
   function stormHours(day = date, from = 15) {
     const level = new Map();
     if (!snap) return { likely: [], possible: [] };
-    for (const om of new Set(allSpots.filter(inArea).map((s) => forecastAt(snap, s)).filter(Boolean))) {
+    // One clock for the whole line, the one most spots here keep: the border has two.
+    const near = allSpots.filter(inArea);
+    const clocks = new Map();
+    for (const s of near) clocks.set(stateOf(s).timeZone, (clocks.get(stateOf(s).timeZone) ?? 0) + 1);
+    const zone = [...clocks].sort((a, b) => b[1] - a[1])[0]?.[0];
+    for (const om of new Set(near.map((s) => onLocalClock(snap.byKey[gridKey(s.location.lat, s.location.lng)], zone)).filter(Boolean))) {
       for (let h = from; h < 24; h++) {
         const i = timeIndex(om.hourly.time, `${day}T${String(h).padStart(2, '0')}:00`);
         if (i >= 0) level.set(h, Math.max(level.get(h) ?? 0, stormLevel(om, i)));

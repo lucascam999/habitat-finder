@@ -139,6 +139,38 @@ test('refresh: Today keeps Day or Night @site', async ({ page }) => {
   }
 });
 
+test('old Dusk, All and Late night choices kept on a phone move over cleanly @site', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto('/index.html');
+  await ready(page);
+  const summary = page.locator('#filter-btn');
+  await expect(summary).toHaveAttribute('aria-label', /^Filters:/);
+  // Written and reloaded in one go: a score arriving in between would save the filter on screen over it.
+  const kept = async (time) => {
+    await leaving(page, () => Promise.all([page.waitForEvent('load'), page.evaluate((t) => {
+      const k = 'hf.mapFilter.v1';
+      const f = JSON.parse(localStorage.getItem(k));
+      Object.assign(f.filter, { time: t, late: true, mode: 'walk' });
+      delete f.modes;
+      localStorage.setItem(k, JSON.stringify(f));
+      location.reload();
+    }, time)]));
+    await ready(page);
+    await expect(summary).toHaveAttribute('aria-label', 'Filters: Walks and cruises, All animals, Any difficulty');
+  };
+  const on = (time) => expect(page.locator(`#day-night [data-when="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await kept('dusk');
+  await on('day');
+  await kept('all');
+  await on('night');
+  await kept('night');
+  await on('night');
+  // From then on the choice is kept.
+  await page.evaluate(() => window.__hfMap.setFilter({ mode: 'walk' }));
+  await refresh(page);
+  await expect(summary).toHaveAttribute('aria-label', /Filters: Walk, All animals/);
+});
+
 test('opening the app fresh starts on the map', async ({ page }) => {
   await page.goto('/index.html');
   await ready(page);

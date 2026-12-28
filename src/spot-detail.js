@@ -214,7 +214,8 @@ export function accessLine(spot, access) {
   const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
   if (cruise && access.closure === 'vehicle-gate') return 'Road cruising only until the gate locks.';
   if (cruise) return access.roadCruiseLegal ? 'Road cruising legal at night.' : 'Road cruising not allowed at night.';
-  if (access.closure === 'none') return 'Walk-in legal at night. No closing time.';
+  const gate = spot.parking?.nightGate?.status;
+  if (access.closure === 'none') return `Walk-in legal at night. ${gate === 'locks' ? 'The car gate has set hours.' : gate === 'unknown' ? 'Not known if a gate shuts.' : 'No closing time.'}`;
   if (access.closure === 'vehicle-gate') return 'Walk-in legal at night. Only a vehicle gate closes.';
   return access.nightWalkInLegal ? 'Walk-in legal at night.' : 'Park closes at night: no walk-ins after dark.';
 }
@@ -375,7 +376,16 @@ export function outsideParking(spot, spots = [], route = null) {
   return best;
 }
 
+/** For a spot whose gate nobody could settle: what was found, in one line. */
+export function gateUnknown(spot) {
+  const g = spot.parking?.nightGate;
+  return g?.status === 'unknown' ? `Not known if a gate shuts at night. ${g.why}` : null;
+}
+
 export function gateWarning(spot, access, now = new Date(), outside = null) {
+  const locks = spot.parking?.nightGate?.status === 'locks' ? spot.parking.nightGate.why : null;
+  // The park stays open but the gate for cars keeps hours: its own words, from the spot.
+  if (access?.closure === 'none' && locks) return { kind: 'vehicle-gate', level: 'note', title: 'Gate hours for cars', text: locks };
   if (!access || access.closure === 'none') return null;
   const dst = sydneyDst(now);
   const h = access.hours?.[dst ? 'daylightSaving' : 'standard'];
@@ -385,6 +395,8 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
   const season = dst ? 'daylight saving' : 'standard time';
   const otherLine = other && (other.close !== h.close || other.open !== h.open)
     ? ` In ${dst ? 'standard time' : 'daylight saving'} it is ${gateClock(other.close)} to ${gateClock(other.open)}.` : '';
+  // Western Australia and Queensland have no daylight saving, and some gates keep one time all year.
+  const when = otherLine ? ` (${season})` : '';
   const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
   // Spots usable only while the gate or park is open (data thread field, optional).
   const only = spot.openHoursOnly;
@@ -401,27 +413,27 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
-          : `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight${when}.${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
+          : `Tonight${when} only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
     return {
       kind: 'whole-park', level: 'note',
       title: `Park closes at ${gateClock(h.close)}`,
-      text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherClose} NPWS says entering after close is an offence.`
+      text: `Tonight${when} the park closes at ${gateClock(h.close)}.${otherClose}${access.npwsPark ? ' NPWS says entering after close is an offence.' : ''}${locks ? ` ${locks}` : ''}`
     };
   }
   if (access.closure === 'vehicle-gate') {
     return {
       kind: 'vehicle-gate', level: 'warn',
       title: `Vehicle gate locked ${tonight}`,
-      text: `Tonight (${season}) the gate locks at ${gateClock(h.close)}.${otherLine} Be out before it locks: cruising past the gate stops then. Never park inside the gate.` + outBy
+      text: `Tonight${when} the gate locks at ${gateClock(h.close)}.${otherLine} Be out before it locks: cruising past the gate stops then. Never park inside the gate.` + outBy
     };
   }
   return {
     kind: 'whole-park', level: 'warn',
     title: `Whole park closed ${tonight}`,
-    text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence.`
+    text: `Tonight${when} the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence.`
       + (access.roadCruiseLegal ? ' Through public roads stay open to drive, but do not stop or walk in.' : ' No cruising after close.') + outBy
   };
 }
@@ -701,6 +713,7 @@ pollution ? el('div', { class: 'sd-pollution' },
     el('div', { class: 'label' }, 'Access, parking and hazards'),
     el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}. ${hours}`),
     el('div', { class: 'meta' }, `Park: ${spot.parking.name}. ${spot.parking.note ?? ''}`),
+    gateUnknown(spot) ? el('div', { class: 'meta', 'data-gate-unknown': '' }, gateUnknown(spot)) : null,
     access?.parking?.rule ? el('div', { class: 'meta' }, access.parking.rule) : null,
     ctx.confirmRow || null,
     hazards,
