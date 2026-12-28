@@ -31,7 +31,8 @@ const SHARE_PRIOR = 500; // records' worth of weight on the Sydney share (judgem
 const MIN_SEASON = 5; // fewer regional records than this: keep the Sydney season
 const CLIMATE_YEARS = ['2016-01-01', '2025-12-31'];
 const EVENING = [20, 21, 22]; // the 8 to 11pm walk window
-const TZ = 'Australia/Sydney';
+/** The clock a region keeps: climate is its own evening. Queensland and South Australia are within an hour of Sydney. */
+const zoneAt = ({ lat, lng }) => (lng < 129 ? 'Australia/Perth' : lng < 138 && lat > -26 ? 'Australia/Darwin' : 'Australia/Sydney');
 
 const args = process.argv.slice(2);
 const budgetMin = args.includes('--minutes') ? Number(args[args.indexOf('--minutes') + 1]) : 0;
@@ -102,7 +103,7 @@ export function climateOf(hourly) {
 }
 
 async function fetchClimate(point) {
-  const p = new URLSearchParams({ latitude: point.lat, longitude: point.lng, start_date: CLIMATE_YEARS[0], end_date: CLIMATE_YEARS[1], hourly: 'temperature_2m', timezone: TZ });
+  const p = new URLSearchParams({ latitude: point.lat, longitude: point.lng, start_date: CLIMATE_YEARS[0], end_date: CLIMATE_YEARS[1], hourly: 'temperature_2m', timezone: zoneAt(point) });
   const d = await get(`${ARCHIVE}?${p}`, 31000); // a 10-year call weighs hundreds of requests: keep under the per-minute limit
   return { ...climateOf(d.hourly), elevationM: Math.round(d.elevation), point, years: CLIMATE_YEARS.map((x) => x.slice(0, 4)).join(' to ') };
 }

@@ -1,0 +1,239 @@
+{
+  "id": "caves-walk-trail-yanchep",
+  "name": "Yanchep Caves Walk",
+  "subareaId": "wa-swan-coastal-plain",
+  "location": {
+    "lat": -31.545,
+    "lng": 115.693,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "McNess House car park",
+    "lat": -31.54454,
+    "lng": 115.68451,
+    "note": "The car park near the visitor centre.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No source says whether the park entrance is shut at night. The visitor centre closes at 4:30pm and the Yanchep Inn inside the park opens until late."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "yanchep-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Yanchep Caves Walk",
+    "source": {
+      "url": "https://trailswa.com.au/trails/caves-walk-trail",
+      "title": "Trails WA: Caves Walk Trail, Yanchep National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.545&lng=115.693&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 139,
+    "last90Days": 15,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Limestone and tuart",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "moaning-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "turtle-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "goulds-hooded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-shovel-nosed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-clawless-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "soft-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "buchanans-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dugite",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "kings-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shrubland-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-crevice-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "two-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "west-coast-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "elegant-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "west-coast-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-heath-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Tuart and banksia woodland",
+      "habitat": "woodland-ridge",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.2,
+    "ascentM": 27,
+    "surface": "Sand, limestone and dirt track"
+  },
+  "howTo": [
+    "Scan trunks and flat rocks for geckos by headlamp. ",
+    "Look into cracks in the limestone from the track by headlamp. Look only.",
+    "Stay on the track: the ground beside it can be hollow.",
+    "On the first wet nights of autumn, look for burrowing frogs moving across the track.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Holes in the limestone lie off the track: never leave it",
+    "Tuart trees drop limbs without warning",
+    "Dugites and Tiger Snakes live here: watch where you put your feet and keep well back",
+    "Kangaroo ticks are common in the warmer months: check yourself after",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://trailswa.com.au/trails/caves-walk-trail",
+        "title": "Trails WA: Caves Walk Trail, Yanchep National Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.545&lng=115.693&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Yanchep",
+  "state": "WA"
+}

@@ -8,7 +8,7 @@ export const LEVEL_NAME = {
   NL: 'Not listed', DD: 'Too little known to say', LC: 'Least concern', NT: 'Near threatened',
   V: 'Vulnerable', E: 'Endangered', CE: 'Critically endangered'
 };
-const LISTS = [['nsw', 'NSW'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['sa', 'South Australia'], ['national', 'Australia'], ['redList', 'Worldwide']];
+const LISTS = [['nsw', 'NSW'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['sa', 'South Australia'], ['wa', 'Western Australia'], ['national', 'Australia'], ['redList', 'Worldwide']];
 
 /**
  * The level a species' tag shows, or null for no tag. The more serious of the
@@ -18,7 +18,7 @@ const LISTS = [['nsw', 'NSW'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['sa'
 export function levelOf(sp) {
   const s = sp?.status;
   if (!s) return null;
-  const worst = Math.max(-1, ...[...(s.nsw ? [s.nsw] : [s.vic, s.qld, s.sa]), s.national].filter(Boolean).map((x) => LEVELS.indexOf(x.level)));
+  const worst = Math.max(-1, ...[...(s.nsw ? [s.nsw] : [s.vic, s.qld, s.sa, s.wa]), s.national].filter(Boolean).map((x) => LEVELS.indexOf(x.level)));
   if (worst >= 0) return LEVELS[worst];
   return LEVELS.includes(s.redList?.level) ? s.redList.level : null;
 }

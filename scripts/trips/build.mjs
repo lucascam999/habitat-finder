@@ -30,6 +30,8 @@ import { regionFor, regionalContext } from '../../src/scoring/regions.js';
 import { worthOf } from '../../src/scoring/site.js';
 import { addStorms, stormUrl } from '../../src/scoring/storms.js';
 import { gridKey, splitStorms } from '../../src/scoring/forecast.js';
+import { onLocalClock } from '../../src/scoring/local-clock.js';
+import { stateOf } from '../../src/states.js';
 import { OPEN_METEO_DAILY, OPEN_METEO_HOURLY } from '../../src/scoring/weather.js';
 import { addDays, daysBetween, timesFrom, TRIP_NIGHTS, TRUST, trustAt } from '../../src/trips-core.js';
 import { sync } from '../records/sync.mjs';
@@ -173,7 +175,7 @@ export function buildTrips({ data, today, store, forecasts, closures = new Map()
 
   for (const region of regions) {
     const past = store.regions[region.id];
-    const om = forecasts[gridKey(region.point.lat, region.point.lng)] ?? null;
+    const om = onLocalClock(forecasts[gridKey(region.point.lat, region.point.lng)], stateOf(region).timeZone) ?? null;
     if (!past) { log(`${region.id}: no past weather yet`); continue; }
     const profiles = new Map(region.spots.map((s) => [s.id, scorer.profilesAt(s)]));
     const anyProfiles = profiles.get(region.spots[0].id);

@@ -28,6 +28,7 @@ CC BY 4.0), DCCEEW Estuaries, the app's habitat tiles.
 """
 import hashlib, importlib.util, json, math, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -61,7 +62,8 @@ STEP = 10
 CHECK = []  # filled by check_method(): mapped samples caught by the ground model
 PAD = 0.006
 SIZE = {'small': 1.0, 'creek': 0.7, 'river': 0.3}
-TO = Transformer.from_crs(4326, 28356, always_xy=True)
+to_grid = lru_cache(None)(lambda epsg: Transformer.from_crs(4326, epsg, always_xy=True))
+TO = to_grid(28356)  # trail_water() swaps in the local grid in the far west
 
 
 def proj(g):
@@ -125,6 +127,8 @@ def trail_water(route, cache):
         return {}
     ys, xs = zip(*(p for path in paths for p in path))
     box = (round(min(xs) - PAD, 4), round(min(ys) - PAD, 4), round(max(xs) + PAD, 4), round(max(ys) + PAD, 4))
+    global TO
+    TO = to_grid(streams.states.adapter('SA').national.grid(box[0]))
     tag = hashlib.sha1(repr(box).encode()).hexdigest()[:10]
     lines = {f['properties']['topoid']: f for f in streams.query(streams.HYDRO, box, 'classsubtype in (1,2)', 'topoid,hydroname,hydronametype,perenniality', cache, f'tl_{tag}') if f['geometry']}
     tidal = set(streams.tidal_lines(lines, box, cache, f'we_{tag}'))

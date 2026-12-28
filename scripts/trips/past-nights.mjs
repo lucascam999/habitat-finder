@@ -8,6 +8,8 @@
 import { OPEN_METEO_DAILY, OPEN_METEO_HOURLY } from '../../src/scoring/weather.js';
 import { groupInputs } from '../../src/scoring/day.js';
 import { addDays } from '../../src/trips-core.js';
+import { onLocalClock } from '../../src/scoring/local-clock.js';
+import { stateOf } from '../../src/states.js';
 
 const ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
 export const YEARS = 10;
@@ -78,7 +80,7 @@ export async function fillPast(store, regions, months, { get, today, budget = 40
 /** One date's weather for a night out and a day out, packed. */
 export function nightsOf(om, date, region) {
   const models = region.models(date);
-  return ['frogs', 'dusk'].map((g) => packNight(groupInputs(om, date, models.get(g), region.point)));
+  return ['frogs', 'dusk'].map((g) => packNight(groupInputs(onLocalClock(om, stateOf(region).timeZone), date, models.get(g), region.point)));
 }
 
 /** Months not needed again for most of a year are dropped, to keep the file small. */

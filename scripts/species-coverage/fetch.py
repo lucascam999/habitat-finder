@@ -92,6 +92,8 @@ BOXES = [
     (-376, -368, 1394, 1402),  # South Australia: Robe and Little Dip
     (-376, -366, 1402, 1410),  # South Australia: Naracoorte and Bool Lagoon
     (-382, -376, 1404, 1410),  # South Australia: Mount Gambier
+    (-332, -316, 1156, 1174),  # Perth Hills, Dwellingup and Dryandra
+    (-318, -312, 1154, 1162),  # Western Australia: Yanchep
 ]
 MIN_RECORDS = 2
 
