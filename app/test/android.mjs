@@ -243,7 +243,11 @@ try {
   assert.ok(sh('cmd package query-activities --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://lucascam999.github.io/habitat-finder/').includes(PKG), 'offered for links');
   sh(`am start -W -a android.intent.action.VIEW -d 'https://lucascam999.github.io/habitat-finder/#species=common-eastern-froglet' -n ${PKG}/.MainActivity`);
   await page.waitForFunction(() => location.hash === '#species=common-eastern-froglet' && document.body.dataset.view === 'intel');
+  await page.locator('#tab-intel').getByText('Crinia signifera').first().waitFor();
+  await wait(1500);
   picture('9c-link');
+  sh('input keyevent 4');
+  await page.waitForFunction(() => !location.hash && document.body.dataset.view === 'me'); // back to where the person was
   await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'schedule', { notifications: [{ id: 5, title: 'Made-up notice', body: 'Test', isExactNotification: false, schedule: { at: new Date(Date.now() + 3000).toISOString(), allowWhileIdle: true } }] }));
   for (let i = 0; i < 40 && !sh('dumpsys notification --noredact').includes('Made-up notice'); i++) await wait(3000);
   assert.ok(sh('dumpsys notification --noredact').includes('Made-up notice'), 'notification shown');
