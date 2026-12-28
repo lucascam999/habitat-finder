@@ -8,16 +8,16 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { SQUARE, outside, painter } from './own-map-paint.js';
 import { levelFor } from './own-map-tile.js';
 
-// Name, height among the map's layers, and the sharpest it is laid out: the habitat colours
-// (380) would hide tracks and creeks, so the ground goes under them, hill shape and lines
-// over them. `bush` is the coarse habitat, only where the real colours have not come.
-const PANES = [['ground', 210, 1.5], ['bush', 379, 1], ['detail', 390, 2], ['names', 391, 2.5]];
-const SHARP = { under: 1.5, over: 2 }; // dots painted to a pixel
-const SOFT = { under: 1, over: 1 }; // for squares only there to stand in for others
+// Name, height among the map's layers, and the sharpest it is laid out: the habitat colours (`bush`)
+// would hide tracks and creeks, so the ground goes under them, hill shape and lines over them.
+const PANES = [['ground', 210, 1.5], ['bush', 379, 1.5], ['detail', 390, 2], ['names', 391, 2.5]];
+const SHARP = { under: 1.5, over: 2, bush: 1.5 }; // dots painted to a pixel
+const SOFT = { under: 1, over: 1, bush: 1 }; // for squares only there to stand in for others
 const LEAN = 0.65; // from this far into a zoom its own squares are used, a little small, rather than those before, enlarged
-const BUSH_ZOOM = 12; // the coarse habitat has no more to show closer in
-const HILLS = 12; // the zoom of squares that hill shape, height lines and most tracks start at
-const HILLS_FROM = 10.7; // from this zoom of the map those squares are shown, however small
+const BUSH_ZOOM = 17; // closer in the habitat colours are enlarged
+// A map made before 28 Dec 2026 has hill shape and tracks at zoom 12 only (store.far): those squares are shown from 10.7, however small.
+const HILLS = 12;
+const HILLS_FROM = 10.7;
 const AT_ONCE = 3; // squares asked for together: few, so what the screen needs now is never behind what it needed before
 const AROUND = 0.35; // of a screen, painted past each edge of it once all of it is there
 const PATIENCE_MS = 1200; // wait for hill shape and height lines this long before showing a square without them
@@ -25,18 +25,21 @@ const AGAIN_MS = [300, 1000, 2000, 4000, 8000, 15000]; // between tries for what
 const PLAN_MS = 60; // while moving, how often what to paint is worked out again
 const NAMES_MS = 140; // names are placed once the map has rested this long
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
-const KEEP_MB = (globalThis.navigator?.deviceMemory ?? 8) >= 6 ? 210 : 120;
+const LACKING = 2; // after so many tries a square that lacks something is shown as it is, rather than one from another zoom
+const KEEP_MB = (globalThis.navigator?.deviceMemory ?? 8) >= 6 ? 300 : 150;
 
 /** A numbered pin, a plain dot, the distance on the ring or the start point. Not the ring: a circle is a dot to Leaflet too. */
 const isPin = (l) => l instanceof L.Marker || (l instanceof L.CircleMarker && !(l instanceof L.Circle));
 
-let made = null; // one worker for the page, kept when the map style changes
-function painting(store) {
-  if (made?.store === store) return made;
+const LANES = ['map', 'habitat']; // a worker each, so neither waits for the other
+const lanes = {}; // kept for the page, when the map style changes too
+function painting(store, lane) {
+  if (lanes[lane]?.store === store) return lanes[lane];
   const waiting = new Map();
-  let [n, worker, here] = [0, null, null];
-  const mine = made = { store, away: false, paint: null };
-  const paintHere = (job) => (here ??= painter(store)).paint(job);
+  let [n, worker, here, habitat] = [0, null, null, null];
+  const mine = lanes[lane] = { store, away: false, paint: null };
+  const local = () => { if (!here) { here = painter(store); here.setHabitat(habitat); } return here; };
+  const paintHere = (job) => local().paint(job);
   const giveUp = () => {
     worker?.terminate();
     worker = null;
@@ -57,6 +60,7 @@ function painting(store) {
     mine.away = true;
   } catch { giveUp(); }
   mine.paint = (job) => (worker ? new Promise((resolve, reject) => { waiting.set(++n, { job, resolve, reject }); worker.postMessage({ id: n, job }); }) : paintHere(job));
+  mine.setHabitat = (from) => { habitat = from; here?.setHabitat(from); worker?.postMessage({ habitat: from }); };
   return mine;
 }
 
@@ -64,11 +68,11 @@ function painting(store) {
  * @param {L.Map} map
  * @param {object} o { store: from openStore(), style: () => ({ inks, on }), onGaps(there): called when the view
  *   goes to or leaves a country our map does not cover, onNoHills(): hill shape or height lines are wanted but
- *   could not be fetched, habitat(): { dir, tiles, level, gz, colours } of the coarse habitat, or null,
- *   real(): where the real habitat colours are, or null: { center, zoom, pad of their canvas, opacity,
- *   ring: { lat, lng, km } or null, groups: [{ zoom, has(x, y) }] } }
+ *   could not be fetched, habitat(): the habitat colours to paint, or null for none: { key: changes when they have to be
+ *   painted again, from: for the painter (setHabitat in src/own-map-paint.js), opacity, ring: { lat, lng, km } they
+ *   stay inside, or null } }
  */
-export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () => {}, habitat = () => null, real = () => null }) {
+export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () => {}, habitat = () => null }) {
   const canvas = {};
   const ink = {};
   for (const [name, z] of PANES) {
@@ -83,10 +87,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const PROBE = 1024;
   Object.assign(probe.style, { position: 'absolute', width: `${PROBE}px`, height: `${PROBE}px`, visibility: 'hidden' });
   const box = map.getContainer();
-  const brush = painting(store);
+  const brushes = Object.fromEntries(LANES.map((lane) => [lane, painting(store, lane)]));
+  const laneOf = (sort) => (sort === 'bush' ? 'habitat' : 'map');
   const squares = new Map(); // "sort/zoom/x_y" -> { pictures, made, sharp, late, tried, tries, next, used, parts, mb }
   const going = new Map(); // the same names -> being painted now
-  let queue = [];
+  let queue = { map: [], habitat: [] };
   let made = 0; // goes up when the theme or a switch changes: squares from before are painted again
   let bushMade = 0;
   let bushKey = '';
@@ -112,13 +117,14 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     return { left: left * scale, top: top * scale, zoom: zoom + Math.log2(scale), w, tall };
   }
   /** The zoom of the squares that lines and hills are taken from. */
-  const overZoom = (zoom) => (zoom >= HILLS_FROM && ['shade', 'lines', 'tracks', 'creeks'].some((k) => style().on[k]) ? Math.max(HILLS, ownZoom(zoom)) : ownZoom(zoom));
+  const overZoom = (zoom) => (!store.far && zoom >= HILLS_FROM && ['shade', 'lines', 'tracks', 'creeks'].some((k) => style().on[k]) ? Math.max(HILLS, ownZoom(zoom)) : ownZoom(zoom));
   const ownZoom = (zoom) => Math.max(4, Math.min(19, Math.floor(zoom + LEAN)));
 
   // --- Laying out -----------------------------------------------------------
 
   const nameOf = (sort, z, x, y) => `${sort}/${z}/${((x % 2 ** (z - 1)) + 2 ** (z - 1)) % 2 ** (z - 1)}_${y}`;
-  const get = (sort, z, x, y) => { const q = squares.get(nameOf(sort, z, x, y)); return q?.pictures ? q : null; };
+  /** A square to show. One that lacks something, such as its hills, waits a little: another zoom has them. */
+  const get = (sort, z, x, y, any = false) => { const q = squares.get(nameOf(sort, z, x, y)); return q?.pictures && (any || !q.late || q.tries >= LACKING) ? q : null; };
   /** The squares of a zoom that a view touches, from the middle out. */
   function cover(view, z, pad = 0) {
     const s = SQUARE * 2 ** (view.zoom - z);
@@ -153,6 +159,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       draw(far.pictures, (x - ((x >> up) << up)) * part, (y - ((y >> up) << up)) * part, part, to);
       return true;
     }
+    const poor = get(sort, z, x, y, true);
+    if (poor) { poor.used = clock; draw(poor.pictures, 0, 0, 1, to); return true; }
     return false;
   }
   function inside(sort, z, x, y, deep) {
@@ -199,13 +207,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
 
   const lngLat = ({ lat, lng }, zoom) => { const p = map.project([lat, lng], zoom); return [p.x, p.y]; };
-  /** The coarse habitat, cut away wherever the real colours are. */
+  /** The habitat colours, inside the search radius. */
   function placeBush(view) {
-    const now = abroad ? null : real();
-    const holes = now && habitat() ? bareOf(view, now) : null;
-    canvas.bush.wanted = Boolean(holes);
-    canvas.bush.hidden = !holes;
-    if (!holes) return;
+    const now = abroad ? null : habitat();
+    canvas.bush.hidden = !now;
+    if (!now) return;
     const [g, dots, w, h] = sized('bush', view);
     g.clearRect(0, 0, w, h);
     canvas.bush.style.opacity = String(now.opacity);
@@ -217,37 +223,10 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       g.arc((x - view.left) * dots, (y - view.top) * dots, r * dots, 0, Math.PI * 2);
       g.clip();
     }
-    for (const at of cover(view, Math.min(BUSH_ZOOM, ownZoom(view.zoom)))) put('bush', view, dots, at, (p, ...where) => paste(g, p.bush, ...where));
+    for (const at of cover(view, bushZoom(view.zoom))) put('bush', view, dots, at, (p, ...where) => paste(g, p.bush, ...where));
     g.restore();
-    for (const [x0, y0, x1, y1] of holes) {
-      const [a, b, c, d] = [x0, y0, x1, y1].map((v) => Math.round(v * dots));
-      g.clearRect(a, b, c - a, d - b);
-    }
   }
-  /** The parts of the screen the real habitat colours have, or null when that is all of it. */
-  function bareOf(view, now) {
-    const scale = map.getZoomScale(view.zoom, now.zoom);
-    const mid = map.project(now.center, now.zoom);
-    const [hw, hh] = [view.w * (0.5 + now.pad), view.tall * (0.5 + now.pad)];
-    const canvasAt = [(mid.x - hw) * scale - view.left, (mid.y - hh) * scale - view.top, (mid.x + hw) * scale - view.left, (mid.y + hh) * scale - view.top];
-    const fills = canvasAt[0] <= 0 && canvasAt[1] <= 0 && canvasAt[2] >= view.w && canvasAt[3] >= view.tall;
-    const out = [];
-    for (const { zoom, has } of now.groups) {
-      const s = 256 * 2 ** (view.zoom - zoom);
-      if (s < 24) continue; // specks: too many to go through, and the next group has it
-      let whole = fills;
-      for (let x = Math.floor(view.left / s); x * s < view.left + view.w; x++) {
-        for (let y = Math.floor(view.top / s); y * s < view.top + view.tall; y++) {
-          if (!has(x, y)) { whole = false; continue; }
-          const at = [x * s - view.left, y * s - view.top, (x + 1) * s - view.left, (y + 1) * s - view.top];
-          const cut = [Math.max(at[0], canvasAt[0]), Math.max(at[1], canvasAt[1]), Math.min(at[2], canvasAt[2]), Math.min(at[3], canvasAt[3])];
-          if (cut[2] > cut[0] && cut[3] > cut[1]) out.push(cut);
-        }
-      }
-      if (whole) return null;
-    }
-    return out;
-  }
+  const bushZoom = (zoom) => Math.min(BUSH_ZOOM, ownZoom(zoom));
 
   /** One picture, moved and stretched with the map until the names are placed again. */
   function placeNames(view, pane = map._getMapPanePos()) {
@@ -276,31 +255,35 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (gone || !map._loaded) return;
     const view = flat(viewNow());
     look(view);
-    queue = [];
+    queue = { map: [], habitat: [] };
     if (abroad) return;
     const z = ownZoom(view.zoom);
     const seen = cover(view, z);
-    const add = (sort, list, sharp = true) => { for (const at of list) if (due(sort, at, sharp) && !queue.some((q) => q.sort === sort && q.z === at.z && q.x === at.x && q.y === at.y)) queue.push({ sort, sharp, ...at }); };
+    const add = (sort, list, sharp = true) => {
+      const line = queue[laneOf(sort)];
+      for (const at of list) if (due(sort, at, sharp) && !line.some((q) => q.z === at.z && q.x === at.x && q.y === at.y)) line.push({ sort, sharp, ...at });
+    };
     // Nothing at all to show somewhere: first a square from far out, which is there soonest.
-    const bare = seen.some(({ x, y }) => { for (let up = 0; z - up >= 4; up++) if (get('map', z - up, x >> up, y >> up)) return false; return true; });
-    if (bare && z > 6) add('map', cover(view, z - 2), false);
-    add('map', seen);
+    const bare = (sort, list) => list.some(({ z: at, x, y }) => { for (let up = 0; at - up >= 4; up++) if (get(sort, at - up, x >> up, y >> up, true)) return false; return true; });
     const top = overZoom(view.zoom);
-    if (top !== z) add('map', cover(view, top), false);
-    const bushZ = Math.min(BUSH_ZOOM, z);
-    if (habitat()) {
-      if (canvas.bush.wanted) add('bush', cover(view, bushZ));
+    const bushes = habitat() ? cover(view, bushZoom(view.zoom)) : [];
+    for (const [sort, on_] of [['map', seen], ['bush', bushes]]) {
+      const at = on_[0]?.z;
+      if (!at) continue;
+      if (at > 6 && bare(sort, on_)) add(sort, cover(view, at - 2), false);
+      add(sort, on_);
+      if (sort === 'map' && top !== z) add('map', cover(view, top), false);
+      if (!moving()) {
+        // Ready before the fingers are: what zooming in shows first, then the same country from further and further away.
+        if (sort === 'map' && !store.far && top < HILLS && view.zoom > HILLS_FROM - 1) add('map', cover(view, HILLS, -0.2), false);
+        for (const up of [1, 2]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
+        if (at < (sort === 'bush' ? BUSH_ZOOM : 19)) add(sort, cover(view, at + 1, -0.15), false);
+      }
+      add(sort, cover(view, at, AROUND));
+      if (!moving()) for (const up of [4, 6]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
     }
-    add('map', cover(view, z, AROUND));
-    if (!moving()) {
-      // Hill shape and most tracks start at the next zoom: there before the fingers are.
-      if (top < HILLS && view.zoom > HILLS_FROM - 1) add('map', cover(view, HILLS, -0.2), false);
-      // Ready before anyone zooms out: the same country from further and further away.
-      for (const up of [1, 2, 4, 6]) if (z - up >= 4) add('map', cover(view, z - up, 0.5), false);
-      if (habitat()) for (const up of [0, 2, 4]) if (bushZ - up >= 4) add('bush', cover(view, bushZ - up, 0.5));
-      if (!queue.length && !going.size) rest(view);
-    }
-    ready(seen);
+    if (!moving() && !queue.map.length && !going.size) rest(view);
+    ready(seen, bushes);
     run();
   }
   const planSoon = (ms = PLAN_MS) => { pause ??= setTimeout(plan, ms); };
@@ -311,7 +294,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const key = `${Math.round(view.zoom)} ${Math.round(view.left / 300)} ${Math.round(view.top / 300)}`;
     if (key === rested) return;
     rested = key;
-    brush.paint({ sort: 'ahead', ...view }).catch(() => {});
+    brushes.map.paint({ sort: 'ahead', ...view }).catch(() => {});
   }
 
   /** Is this a country with no map of ours? Then the online map shows through. */
@@ -326,17 +309,21 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
 
   /** Tells the page once all of the screen is there: tests wait for it. */
-  function ready(seen) {
+  function ready(seen, bushes) {
     const all = seen.map(({ z, x, y }) => squares.get(nameOf('map', z, x, y)));
     if (!all.every((q) => q?.pictures && q.made === made)) { delete box.dataset.ownMapWhole; return; }
     box.dataset.ownMap = `${levelFor(seen[0]?.z ?? 4)}`;
     box.dataset.ownMapParts = ['lines', 'shade'].filter((p) => all.some((q) => q.parts.includes(p))).join(' ');
-    if (all.every((q) => !q.late && q.sharp)) box.dataset.ownMapWhole = 'true'; else delete box.dataset.ownMapWhole;
+    const colours = bushes.map(({ z, x, y }) => squares.get(nameOf('bush', z, x, y)));
+    if (all.every((q) => !q.late && q.sharp) && colours.every((q) => q?.pictures && q.made === bushMade && !q.late && q.sharp)) box.dataset.ownMapWhole = 'true'; else delete box.dataset.ownMapWhole;
   }
 
+  const busy = { map: 0, habitat: 0 };
   function run() {
-    // Painting on the page itself, one at a time leaves room for a finger in between.
-    while (queue.length && going.size < (brush.away ? AT_ONCE : 1)) paint(queue.shift());
+    for (const lane of LANES) {
+      // Painting on the page itself, one at a time leaves room for a finger in between.
+      while (queue[lane].length && busy[lane] < (brushes[lane].away ? AT_ONCE : 1)) { busy[lane]++; paint(queue[lane].shift()); }
+    }
   }
 
   async function paint({ sort, z, x, y, sharp }) {
@@ -347,18 +334,20 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const ratio = sharp ? SHARP : SOFT;
     const dots = window.devicePixelRatio || 1;
     going.set(name, now);
-    const job = sort === 'bush' ? { sort: 'bush', zoom: z, x: kx, y: ky, ratio: 1, habitat: habitat() }
+    const lane = laneOf(sort);
+    const job = sort === 'bush' ? { sort: 'bush', zoom: z, x: kx, y: ky, ratio: Math.min(ratio.bush, dots) }
       : { sort: 'square', zoom: z, x: kx, y: ky, ...style(), ratio: { under: Math.min(ratio.under, dots), over: Math.min(ratio.over, dots) }, patience: was?.late ? 6000 : PATIENCE_MS };
-    const done = sort === 'bush' && !job.habitat ? null : await brush.paint(job).catch((err) => { console.warn(`background map: ${err.message}`); return { pictures: {}, late: true }; });
+    const done = await brushes[lane].paint(job).catch((err) => { console.warn(`background map: ${err.message}`); return { pictures: {}, late: true }; });
+    busy[lane]--;
     if (going.get(name) === now) going.delete(name);
     if (gone) return;
     if (done && now === madeNow(sort)) keep(name, sort, done, { now, sharp });
-    if (!queue.length) planSoon(0); else run();
+    if (!queue[lane].length) planSoon(0); else run();
   }
 
   function keep(name, sort, done, { now, sharp }) {
     const was = squares.get(name);
-    const got = sort === 'bush' || done.pictures.under;
+    const got = sort === 'bush' ? !done.late : done.pictures.under;
     const tries = done.late ? (was?.tried === now ? was.tries : 0) + 1 : 0;
     const next = done.late ? performance.now() + AGAIN_MS[Math.min(tries, AGAIN_MS.length) - 1] : 0;
     if (done.late) { clearTimeout(retry); retry = setTimeout(plan, next - performance.now() + 5); }
@@ -377,7 +366,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     let all = 0;
     for (const q of squares.values()) all += q.mb;
     if (all < KEEP_MB) return;
-    const wanted = new Set(queue.map(({ sort, z, x, y }) => nameOf(sort, z, x, y)));
+    const wanted = new Set(Object.values(queue).flat().map(({ sort, z, x, y }) => nameOf(sort, z, x, y)));
     for (const [name, q] of [...squares].sort(([a, p], [b, q]) => p.used - q.used || (Number(b.split('/')[1]) - Number(a.split('/')[1])))) {
       if (all < KEEP_MB * 0.85) return;
       if (q.used >= clock || wanted.has(name)) continue;
@@ -415,7 +404,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const key = JSON.stringify([at, made, pinKey()]);
     if (names?.key === key && !names.late) return;
     const mine = ++naming;
-    const done = await brush.paint({ sort: 'names', ...at, inks, on, ratio: Math.min(2.5, window.devicePixelRatio || 1), patience: 4000, pins: pins(at) }).catch(() => null);
+    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio: Math.min(2.5, window.devicePixelRatio || 1), patience: 4000, pins: pins(at) }).catch(() => null);
     if (!done || gone || mine !== naming) return;
     const { names: picture } = done.pictures;
     const el = canvas.names;
@@ -433,12 +422,14 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
 
   const follow = () => { place(); planSoon(); namesSoon(); };
   function animate(e) {
-    probe.at = L.point(0, 0);
     probe.zoom = map.getZoom();
-    const from = map.getPixelOrigin();
+    const from = probe.at = map.getPixelOrigin();
+    // Put where it starts from at once. Left to Leaflet's transition it set off from where the last zoom
+    // ended, and the whole map jumped for a moment as the fingers lifted (28 Dec 2026).
+    probe.style.transition = 'none';
     L.DomUtil.setTransform(probe, L.point(0, 0), 1);
-    probe.at = from;
-    void probe.offsetWidth; // where it starts from, before Leaflet's own transition carries it off
+    void probe.offsetWidth;
+    probe.style.transition = '';
     const scale = map.getZoomScale(e.zoom, probe.zoom);
     L.DomUtil.setTransform(probe, from.multiplyBy(scale).subtract(map._getNewPixelOrigin(e.center, e.zoom)), scale);
     cancelAnimationFrame(asked);
@@ -452,17 +443,21 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const events = { move: follow, zoom: follow, viewreset: follow, zoomanim: animate, moveend: settled, zoomend: settled, resize: afresh, 'layeradd layerremove': onPin };
   for (const [name, run_] of Object.entries(events)) map.on(name, run_);
   window.addEventListener('online', afresh);
-  if (!brush.away) document.fonts?.ready.then(() => namesSoon());
+  if (!brushes.map.away) document.fonts?.ready.then(() => namesSoon());
   box.classList.add('own-ground');
   onGaps(false);
   recolour();
   settled();
 
-  /** The habitat colours may have changed: the coarse ones follow. */
+  /** The habitat colours may have changed: another theme, or its list has only now been read. */
   function recolour() {
-    const { colours, dir } = habitat() ?? {};
-    const key = JSON.stringify([colours, dir]);
-    if (key !== bushKey) { bushKey = key; bushMade++; }
+    const now = habitat();
+    const key = now?.key ?? '';
+    if (key !== bushKey) {
+      bushKey = key;
+      bushMade++;
+      if (now) brushes.habitat.setHabitat(now.from);
+    }
     place(true);
     planSoon();
   }

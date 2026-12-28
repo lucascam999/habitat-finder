@@ -39,3 +39,5 @@ for what in base world lines; do
   java -Xmx7g -cp "$JAR:$WORK/classes" HerpMap --what=$what --work="$WORK" --output="$WORK/$what.mbtiles" $around --tmpdir="$WORK/tmp" --force
 done
 node "$HERE/bundle.mjs" "$WORK" "$OUT"
+[ -n "$(find "$WORK/shade" -name '8_*' | head -1)" ] || python3 -I "$HERE/far-hills.py" "$WORK"
+node "$HERE/far.mjs" "$WORK" "$OUT"

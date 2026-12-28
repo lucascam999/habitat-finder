@@ -69,7 +69,12 @@ export function styleFor(css, on) {
   return {
     land: c.land, halo: c.halo,
     room: grow([7, 26], [9, 18], [11, 10], [13, 4]),
-    shade: on.shade ? grow([13, 0.85], [14.5, 0.8], [16.5, 0.4]) : null,
+    shade: on.shade ? grow([8, 0.5], [10, 0.75], [13, 0.85], [14.5, 0.8], [16.5, 0.4]) : null,
+    // Zoomed out, where tracks and creeks come from their own small tiles: finer the further out, never gone all at once.
+    far: [
+      ...(on.creeks ? [{ keys: ['stream.creek'], line: c.creek, w: grow([10, 0.5], [11, 0.7]), alpha: 0.8 }] : []),
+      ...(on.tracks ? [{ keys: road('path'), line: c.track, w: grow([10, 0.45], [11, 0.7]), alpha: 0.7 }, { keys: road('track'), line: c.track, w: grow([10, 0.6], [11, 0.9]), alpha: 0.85 }] : [])
+    ],
     // Under the habitat colours.
     ground: [
       { keys: ['park'], fill: c.park }, { keys: ['town'], fill: c.town }, { keys: ['sand'], fill: c.sand }, { keys: ['rock'], fill: c.rock }, { keys: ['wet'], fill: c.wet },
