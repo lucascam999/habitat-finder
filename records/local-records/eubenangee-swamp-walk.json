@@ -1,0 +1,44 @@
+{
+  "id": "eubenangee-swamp-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 18,
+  "species": [
+    {
+      "id": "cane-toad",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "closed-litter-rainbow-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-short-necked-turtle",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 2,
+      "last90": 2,
+      "visits": 1
+    },
+    {
+      "id": "ruddy-tree-frog",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "saltwater-crocodile",
+      "allTime": 9,
+      "last90": 0,
+      "visits": 5
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-17.413&lng=145.98&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -153,6 +153,10 @@
               "type": "boolean",
               "description": "True when this parking is behind a gate that locks: the car must be out before it does, and a walk after dark starts from outside."
             },
+            "noWalkIn": {
+              "type": "string",
+              "description": "With insideGate, when the only way in on foot from outside runs along a road with traffic: said in place of where to park outside, for the reader. The route builder then maps no walk in."
+            },
             "note": {
               "type": "string"
             },
